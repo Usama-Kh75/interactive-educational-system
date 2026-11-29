@@ -299,6 +299,66 @@ async function renderStudyView() {
   renderCurrentLessonContent(currId, chapters);
 }
 
+const ENGLISH_PRIMARY_READABLE_KINDS = new Set(['reading', 'notice', 'story', 'dialogue', 'transcript']);
+const ENGLISH_SECONDARY_READABLE_KINDS = new Set(['tips', 'vocabulary', 'grammar']);
+
+function getEnglishChunkReadableText(ch) {
+  if (!ch || ch.is_activity_book || ch.activity_book || ch.hide_text_when_exercises) return '';
+  if (Array.isArray(ch.sections) && ch.sections.length > 0) {
+    const primary = ch.sections.filter(s => s && ENGLISH_PRIMARY_READABLE_KINDS.has(s.kind) && s.text);
+    const chosen = primary.length > 0
+      ? primary
+      : ch.sections.filter(s => s && ENGLISH_SECONDARY_READABLE_KINDS.has(s.kind) && s.text);
+    return chosen.map(s => s.text).join('\n\n').trim();
+  }
+  return (ch.content_text || ch.text || '').trim();
+}
+
+function renderEnglishSectionsHTML(ch, isEnCurr) {
+  const sections = Array.isArray(ch.sections) ? ch.sections : [];
+  if (sections.length === 0) return '';
+  const hasPrimary = sections.some(s => s && ENGLISH_PRIMARY_READABLE_KINDS.has(s.kind) && s.text);
+
+  const kindMeta = {
+    reading:    { icon: '📖', label: 'نص القراءة (Reading)', btn: '🔊 استماع للقطعة' },
+    notice:     { icon: '📰', label: 'إعلان / لوحة معلومات', btn: '🔊 استماع للنص' },
+    story:      { icon: '📚', label: 'نص القصة (Story)', btn: '🔊 استماع للقصة' },
+    dialogue:   { icon: '💬', label: 'الحوار (Dialogue)', btn: '🔊 استماع للحوار' },
+    transcript: { icon: '🎙️', label: 'نص الاستماع (Transcript)', btn: '🔊 استماع للنص' },
+    questions:  { icon: '❓', label: 'أسئلة ونشاطات الكتاب', btn: '🔊 قراءة الأسئلة' },
+    grammar:    { icon: '💡', label: 'قاعدة وملاحظة لغوية', btn: '🔊 استماع للقاعدة' },
+    vocabulary: { icon: '📝', label: 'مفردات ومعاني الدرس', btn: '🔊 استماع للمفردات' },
+    tips:       { icon: '✨', label: 'إرشادات ومهارات', btn: '🔊 استماع للإرشادات' }
+  };
+
+  return `<div class="chunk-sections-stack">` + sections.map((sec) => {
+    const kind = sec.kind || 'reading';
+    const meta = kindMeta[kind] || kindMeta.reading;
+    const isReadable = ENGLISH_PRIMARY_READABLE_KINDS.has(kind) || (!hasPrimary && ENGLISH_SECONDARY_READABLE_KINDS.has(kind));
+    const secText = sec.text || '';
+    const formatted = formatTextHighlights(secText, isEnCurr);
+    const isLtr = isEnCurr && /[a-zA-Z]{2,}/.test(secText);
+    const titleStr = sec.title && sec.title !== meta.label ? sec.title : meta.label;
+
+    return `
+      <div class="chunk-section-card kind-${escapeHtml(kind)} ${isReadable ? 'chunk-speech-reading' : 'chunk-speech-nonreading'}">
+        <div class="chunk-section-header">
+          <div class="chunk-section-title-group">
+            <span class="chunk-section-badge kind-${escapeHtml(kind)}">${meta.icon} ${escapeHtml(meta.label)}</span>
+            ${(sec.title && !sec.title.includes(meta.label.split(' ')[0])) ? `<span class="chunk-section-subtitle">${escapeHtml(titleStr)}</span>` : ''}
+          </div>
+          ${isEnCurr ? `
+            <button type="button" class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(secText)}\`, 'en')">
+              ${meta.btn}
+            </button>
+          ` : ''}
+        </div>
+        <div class="chunk-content-text ${isReadable ? 'chunk-reading-body' : ''}" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${isLtr ? 'ltr' : 'rtl'}; text-align: ${isLtr ? 'left' : 'right'}; unicode-bidi: plaintext;">${formatted}</div>
+      </div>
+    `;
+  }).join('') + `</div>`;
+}
+
 async function renderCurrentLessonContent(currId, chapters) {
   const chunksContainer = document.getElementById('lessonChunksContainer');
   const headerSpan = document.getElementById('currentLessonHeader');
@@ -359,9 +419,12 @@ async function renderCurrentLessonContent(currId, chapters) {
     chunks = activeLesson.chunks || [];
   }
 
-  const rawPages = (chunks || []).map(ch => ch.page || ch.page_number).filter(Boolean);
+  const rawPages = (chunks || [])
+    .filter(ch => !(ch.is_activity_book || ch.activity_book))
+    .map(ch => ch.page || ch.page_number)
+    .filter(Boolean);
   const pages = [...new Set(rawPages)];
-  const studentPageText = pages.length > 0 ? pages.join(', ') : '4';
+  const studentPageText = pages.length > 0 ? pages.join(', ') : '';
 
   let activityBookText = '';
   for (const ch of chunks) {
@@ -378,9 +441,11 @@ async function renderCurrentLessonContent(currId, chapters) {
   let bookCoordHtml = '';
   if (isEnCurr) {
     bookCoordHtml = `
-      <div class="coord-badge student-book" id="breadcrumbStudentBookPage">
-        📖 <strong>كتاب الطالب (SB):</strong> صفحة ${studentPageText}
-      </div>
+      ${pages.length > 0 ? `
+        <div class="coord-badge student-book" id="breadcrumbStudentBookPage">
+          📖 <strong>كتاب الطالب (SB):</strong> صفحة ${studentPageText}
+        </div>
+      ` : ''}
       ${activityBookText ? `
         <div class="coord-badge activity-book">
           📝 <strong>كتاب النشاط (AB):</strong> ${activityBookText}
@@ -460,9 +525,11 @@ async function renderCurrentLessonContent(currId, chapters) {
       </h2>
       <div class="breadcrumb-coords-row">
         ${bookCoordHtml}
-        <button class="btn btn-primary btn-sm" onclick="openBookPageModal(${pages[0] || 4}, \`${escapeForAttribute(lessonTitle)}\`, 'student')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem;">
-          🔍 فتح كتاب الطالب (${pages[0] || 4})
-        </button>
+        ${(!isEnCurr || pages.length > 0) ? `
+          <button class="btn btn-primary btn-sm" onclick="openBookPageModal(${pages[0] || 4}, \`${escapeForAttribute(lessonTitle)}\`, 'student')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem;">
+            🔍 فتح كتاب الطالب (${pages[0] || 4})
+          </button>
+        ` : ''}
         ${hasActPages ? `
           <button class="btn btn-sm" onclick="openBookPageModal(${actPages[0]}, \`${escapeForAttribute(lessonTitle)}\`, 'activity')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px; box-shadow: 0 1px 3px rgba(13,148,136,0.3);">
             📝 فتح كراس النشاط (${actPages.join(', ')})
@@ -523,7 +590,18 @@ async function renderCurrentLessonContent(currId, chapters) {
     box.className = (isActivity || isReviewChunk) ? 'chunk-box chunk-box-activity' : 'chunk-box';
     box.id = `chunk-box-${idx}`;
 
-    let innerContentHtml = '';
+    const hasStructuredSections = isEnCurr && !isActivity && !ch.hide_text_when_exercises && Array.isArray(ch.sections) && ch.sections.length > 0;
+    let textContentHtml = '';
+    if (hasStructuredSections) {
+      textContentHtml = renderEnglishSectionsHTML(ch, isEnCurr);
+    } else if (!hasExercises) {
+      const formattedChunkText = (currId === 7 || currId === 8)
+        ? formatPhysicsMath(formatTextHighlights(text, false))
+        : formatTextHighlights(text, isEnCurr);
+      textContentHtml = `<div class="chunk-content-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${(isEnCurr && /[a-zA-Z]{2,}/.test(text)) ? 'ltr' : 'rtl'}; text-align: ${(isEnCurr && /[a-zA-Z]{2,}/.test(text)) ? 'left' : 'right'}; unicode-bidi: plaintext;">${formattedChunkText}</div>`;
+    }
+
+    let exercisesContentHtml = '';
 
     if (hasExercises) {
       let bannerHtml = '';
@@ -655,7 +733,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         `;
       }
 
-      innerContentHtml = bannerHtml + `<div class="activity-exercises-list" id="activityExercisesList_${idx}">`;
+      exercisesContentHtml = bannerHtml + `<div class="activity-exercises-list" id="activityExercisesList_${idx}">`;
 
       ch.exercises.forEach((ex, exIdx) => {
         const exId = ex.id || `ex_${idx}_${exIdx}`;
@@ -716,7 +794,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         const cardBadgeBg = isEnCurr ? '#ccfbf1' : (isBioCurr ? '#dcfce7' : (isChemCurr ? '#d1fae5' : (isSocCurr ? '#fef3c7' : (isArCurr ? '#ecfdf5' : (isMathCurr ? '#f3e8ff' : '#e0f2fe')))));
         const cardBadgeColor = isEnCurr ? '#0f766e' : (isBioCurr ? '#15803d' : (isChemCurr ? '#064e3b' : (isSocCurr ? '#92400e' : (isArCurr ? '#065f46' : (isMathCurr ? '#6b21a8' : '#0284c7')))));
 
-        innerContentHtml += `
+        exercisesContentHtml += `
           <div class="activity-exercise-card" style="background: #ffffff; border: 1.5px solid ${cardBorder}; border-radius: 12px; padding: 0.95rem; margin-bottom: 0.85rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
               <div>
@@ -743,13 +821,12 @@ async function renderCurrentLessonContent(currId, chapters) {
         `;
       });
 
-      innerContentHtml += `</div>`;
-    } else {
-      const formattedChunkText = (currId === 7 || currId === 8)
-        ? formatPhysicsMath(formatTextHighlights(text, false))
-        : formatTextHighlights(text, isEnCurr);
-      innerContentHtml = `<div class="chunk-content-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${(isEnCurr && /[a-zA-Z]{2,}/.test(text)) ? 'ltr' : 'rtl'}; text-align: ${(isEnCurr && /[a-zA-Z]{2,}/.test(text)) ? 'left' : 'right'}; unicode-bidi: plaintext;">${formattedChunkText}</div>`;
+      exercisesContentHtml += `</div>`;
     }
+
+    const innerContentHtml = (textContentHtml && exercisesContentHtml)
+      ? `${textContentHtml}<div style="margin-top: 0.85rem;"></div>${exercisesContentHtml}`
+      : (textContentHtml || exercisesContentHtml);
 
             let chunkDiagramHtml = '';
     if (ch.diagram_id) {
@@ -800,15 +877,18 @@ async function renderCurrentLessonContent(currId, chapters) {
       ? `<button class="mini-listen-btn" style="background: #0d9488; color: #ffffff; font-weight: 700;" onclick="openBookPageModal(${ch.activity_book_page || page}, \`${escapeForAttribute(activeLesson.title)}\`, 'activity')">📝 صورة صفحة النشاط (${ch.activity_book_page || page})</button>`
       : `<button class="mini-listen-btn" style="background: var(--slate-200); color: var(--slate-700);" onclick="openBookPageModal(${page}, \`${escapeForAttribute(activeLesson.title)}\`, 'student')">📖 صورة صفحة (${page})</button>`;
 
+    const chunkReadableText = isEnCurr ? getEnglishChunkReadableText(ch) : '';
+    const hasReadableAudio = isEnCurr && !isActivity && /[a-zA-Z]{3,}/.test(chunkReadableText);
+
     box.innerHTML = `
       <div class="chunk-meta" ${isActivity ? 'style="background: #e6fffa; border-color: #b2f5ea;"' : ''}>
         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <span>📌 ${heading.length > 50 ? heading.substring(0, 48) + '...' : heading} - ${pageLabel}</span>
           ${pageImgBtn}
         </div>
-        ${isEnCurr ? `
-          <button class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(text)}\`, 'en')">
-            🔊 قراءة هذا المقطع
+        ${hasReadableAudio ? `
+          <button class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(chunkReadableText)}\`, 'en')">
+            🔊 قراءة نصوص القطعة
           </button>
         ` : ''}
       </div>
@@ -1115,9 +1195,13 @@ function extractEnglishBookPageAudioText(pageNum) {
   for (const ch of activeChapters) {
     for (const l of (ch.lessons || [ch])) {
       if (l.chunks) {
-        const pageChunks = l.chunks.filter(c => (c.page_number || c.page) === pageNum);
+        const pageChunks = l.chunks.filter(c =>
+          !(c.is_activity_book || c.activity_book) &&
+          !c.hide_text_when_exercises &&
+          (c.page_number || c.page) === pageNum
+        );
         if (pageChunks.length > 0) {
-          pageText = pageChunks.map(c => c.content_text || c.text || '').join('\n');
+          pageText = pageChunks.map(c => getEnglishChunkReadableText(c)).filter(Boolean).join('\n\n');
           break;
         }
       }
@@ -1405,7 +1489,10 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   else if (isChemistry) { imgFolder = 'chemistry/'; bookLabel = 'كتاب الكيمياء'; }
   else if (isBiology) { imgFolder = 'biology/'; bookLabel = 'كتاب علم الأحياء المعتمد (الصور والرسوم الأصلية)'; }
 
-  const rawPages = (chunks || []).map(ch => ch.page_number || ch.page || 1);
+  const rawPages = (chunks || [])
+    .filter(ch => !(ch.is_activity_book || ch.activity_book))
+    .map(ch => ch.page_number || ch.page)
+    .filter(Boolean);
   const pages = [...new Set(rawPages)];
   const mathDiagramsList = (isMath && window.getMathDiagramsForLesson) ? window.getMathDiagramsForLesson(lesson.id) : [];
   const cardData = (window.TOPIC_CARDS && window.TOPIC_CARDS[lesson.id]) ? window.TOPIC_CARDS[lesson.id] : 
@@ -1425,9 +1512,11 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       </div>
       <div style="display: flex; gap: 0.35rem; align-items: center;">
         <span style="font-size: 0.72rem; color: var(--slate-500); margin-left: 0.25rem;">إعداد م. أسامة خليل هاشم</span>
-        <button class="btn btn-secondary btn-sm" onclick="toggleMediaSection('bookPagesSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
-          📖 صور الكتاب (${pages.join(', ')})
-        </button>
+        ${pages.length > 0 ? `
+          <button class="btn btn-secondary btn-sm" onclick="toggleMediaSection('bookPagesSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
+            📖 صور الكتاب (${pages.join(', ')})
+          </button>
+        ` : ''}
         ${cardData ? `
           <button class="btn btn-primary btn-sm" onclick="toggleMediaSection('topicCardSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: ${cardData.themeColor || 'var(--primary)'};">
             ✨ بطاقة المفهوم المصورة

@@ -598,10 +598,22 @@ const audioPlayer = {
       return;
     }
 
-    this.chunks = Array.from(chunkElements).map(el => ({
-      el,
-      text: el.querySelector('.chunk-content-text') ? el.querySelector('.chunk-content-text').innerText : el.innerText
-    }));
+    this.chunks = Array.from(chunkElements).map(el => {
+      const readingBodies = el.querySelectorAll('.chunk-speech-reading .chunk-reading-body');
+      let text = '';
+      if (readingBodies && readingBodies.length > 0) {
+        text = Array.from(readingBodies).map(b => b.innerText.trim()).filter(Boolean).join('\n\n');
+      } else if (!el.classList.contains('chunk-box-activity') && !el.querySelector('.chunk-section-card')) {
+        const fallbackBody = el.querySelector('.chunk-content-text');
+        text = fallbackBody ? fallbackBody.innerText : '';
+      }
+      return { el, text };
+    }).filter(item => item.text && /[a-zA-Z]{3,}/.test(item.text));
+
+    if (this.chunks.length === 0) {
+      alert('لا توجد قطعة قراءة أو نص استماع في هذا الدرس؛ يمكنك استخدام زر «🔊 قراءة الأسئلة» داخل بطاقة النشاط عند الحاجة.');
+      return;
+    }
     this.currentChunkIdx = 0;
     this.isLessonReading = true;
     this.isPlaying = true;

@@ -13,14 +13,41 @@ window.CURRICULUM_DATA = [
             "id": 491,
             "page": 4,
             "heading": "Lesson 1: A school magazine",
-            "text": "Al Mustafa Intermediate School for Girls has its own monthly magazine. A team of four students and an English teacher produces it. Students from different classes write for it. They put their contributions in a box, and the team chooses the best.\n\nA. Read the notice and answer the questions below.\n\nWrite for the school magazine. Choose any of these sections:\n• Puzzles\n• Stories\n• School news\n• Town events\n• Sports reports\n• Poetry\n• Cartoons\n• Jokes\n• Letters\n• Problem page\n• Interviews (Talk to somebody famous in the town.)\nPost them here - NOW - and get your name in print!\n\n1. How many sections are there?\n2. Write them in alphabetical order. (1 Cartoons)\n3. Match the sections to the definitions:\na. funny stories with small pictures\nb. short, funny stories\nc. writing with words that rhyme\nd. asking people questions about themselves\ne. things happening in the town\nf. descriptions of events, for example, football matches\ng. reports about school events\n4. Which section do you think you would read first? Why?\n\nPossessive 's'\nGo and get the boy's bags. = one boy\nBUT\nGo and get the boys' bags. = more than one boy\nThe school's magazine is very interesting. = one school, one magazine\nBUT\nThe schools' magazines are very interesting. = more than one school, more than one magazine"
+            "text": "Al Mustafa Intermediate School for Girls has its own monthly magazine. A team of four students and an English teacher produces it. Students from different classes write for it. They put their contributions in a box, and the team chooses the best.\n\nA. Read the notice and answer the questions below.\n\nWrite for the school magazine. Choose any of these sections:\n• Puzzles\n• Stories\n• School news\n• Town events\n• Sports reports\n• Poetry\n• Cartoons\n• Jokes\n• Letters\n• Problem page\n• Interviews (Talk to somebody famous in the town.)\nPost them here - NOW - and get your name in print!\n\n1. How many sections are there?\n2. Write them in alphabetical order. (1 Cartoons)\n3. Match the sections to the definitions:\na. funny stories with small pictures\nb. short, funny stories\nc. writing with words that rhyme\nd. asking people questions about themselves\ne. things happening in the town\nf. descriptions of events, for example, football matches\ng. reports about school events\n4. Which section do you think you would read first? Why?\n\nPossessive 's'\nGo and get the boy's bags. = one boy\nBUT\nGo and get the boys' bags. = more than one boy\nThe school's magazine is very interesting. = one school, one magazine\nBUT\nThe schools' magazines are very interesting. = more than one school, more than one magazine",
+            "sections": [
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Al Mustafa Intermediate School for Girls has its own monthly magazine. A team of four students and an English teacher produces it. Students from different classes write for it. They put their contributions in a box, and the team chooses the best."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the notice and answer the questions below."
+              },
+              {
+                "kind": "notice",
+                "title": "A.M.I.S.G. MAGAZINE — إعلان المجلة",
+                "text": "A.M.I.S.G. MAGAZINE\nWrite for the school magazine. Choose any of these sections:\n• Puzzles\n• Stories\n• School news\n• Town events\n• Sports reports\n• Poetry\n• Cartoons\n• Jokes\n• Letters\n• Problem page\n• Interviews (Talk to somebody famous in the town.)\nPost them here - NOW - and get your name in print!"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة النشاط (Activity A)",
+                "text": "1. How many sections are there?\n2. Write them in alphabetical order. (1 Cartoons)\n3. Match the sections to the definitions:\na. funny stories with small pictures\nb. short, funny stories\nc. writing with words that rhyme\nd. asking people questions about themselves\ne. things happening in the town\nf. descriptions of events, for example, football matches\ng. reports about school events\n4. Which section do you think you would read first? Why?"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Possessive 's'",
+                "text": "Possessive 's'\nGo and get the boy's bags. = one boy\nBUT\nGo and get the boys' bags. = more than one boy\nThe school's magazine is very interesting. = one school, one magazine\nBUT\nThe schools' magazines are very interesting. = more than one school, more than one magazine"
+              }
+            ]
           },
           {
             "id": 49101,
             "is_activity_book": true,
             "activity_book_page": 4,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 4 و 5): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 1: Activity Book (pp. 4-5)\n\nExercise A (Page 4): Read the notice on SB page 4 and answer the questions:\n1. How many sections are there? -> There are 11 sections.\n2. Write them in alphabetical order: 1. Articles, 2. Cartoons, 3. Interviews, 4. Jokes, 5. Letters, 6. Poetry, 7. Problem page, 8. Puzzles, 9. School news, 10. Sports reports, 11. Town events.\n3. Match definitions: a->Cartoons, b->Jokes, c->Poetry, d->Interviews, e->Town events, f->Sports reports, g->School news.\n4. Which section would you read first? Why? -> Cartoons, because they have funny pictures and make me laugh.\n\nExercise 1 (Page 4): Complete sentences with words from the box [article, cartoon, joke, poetry, report, team, well-known]:\na. Our teacher told us a joke this morning, and we all laughed loudly. (insert adjective: a funny joke)\nb. Noora has written an article for the school magazine. (insert adjective: an interesting article)\nc. Our football team didn't play well in the match yesterday.\nd. We need to interview a well-known person in our town. Can you suggest someone?\ne. I don't like writing stories, but I love writing poetry.\n\nExercise 2 (Pages 4-5): Read and choose a section [joke, letter, poetry, problem page, puzzle, school news, sports report, town event]:\na. 'My friend isn't talking to me. I don't know why.' -> Problem page\nb. 'Rafel scored just before half-time.' -> Sports report\nc. 'Come and join the fun in the main square.' -> Town event\nd. 'Our new English teacher, Mr Smith, starts at the school next month.' -> School news\ne. 'The door and the windows were locked. How did she escape?' -> Puzzle\nf. 'A Knock, knock. B Who's there? A Boo. B Boo who? A Why are you crying?' -> Joke\ng. 'I saw a cat sitting on the mat. Underneath was a mouse that was all flat.' -> Poetry\nh. 'Dear Editor, I'm writing to tell you about ...' -> Letter\n\nGrammar & Exercise 3 (Page 5): Possessive 's' (s التملك):\n- Singular: The boy's bags (one boy)\n- Regular plural: The boys' bags (more than one boy)\n- Irregular plural: The women's glasses, The children's toys\na. My friend's family is visiting us.\nb. This is the school's entrance.\nc. The girls' books are very heavy.\nd. My mum's car is blue.\ne. The women's shoes are on the first floor.\nf. The boys' lunch is on the table.\ng. The children's toys are all over the floor.\nh. The child's teddy bear is new.",
+            "text": "Unit 1 Lesson 1: Activity Book (pp. 4-5)\n\nExercise A (Page 4): Read the notice on SB page 4 and answer the questions:\n1. How many sections are there? -> There are 11 sections.\n2. Write them in alphabetical order: 1. Cartoons, 2. Interviews, 3. Jokes, 4. Letters, 5. Poetry, 6. Problem page, 7. Puzzles, 8. School news, 9. Sports reports, 10. Stories, 11. Town events.\n3. Match definitions: a->Cartoons, b->Jokes, c->Poetry, d->Interviews, e->Town events, f->Sports reports, g->School news.\n4. Which section would you read first? Why? -> Cartoons, because they have funny pictures and make me laugh.\n\nExercise 1 (Page 4): Complete sentences with words from the box [article, cartoon, joke, poetry, report, team, well-known]:\na. Our teacher told us a joke this morning, and we all laughed loudly. (insert adjective: a funny joke)\nb. Noora has written an article for the school magazine. (insert adjective: an interesting article)\nc. Our football team didn't play well in the match yesterday.\nd. We need to interview a well-known person in our town. Can you suggest someone?\ne. I don't like writing stories, but I love writing poetry.\n\nExercise 2 (Pages 4-5): Read and choose a section [joke, letter, poetry, problem page, puzzle, school news, sports report, town event]:\na. 'My friend isn't talking to me. I don't know why.' -> Problem page\nb. 'Rafel scored just before half-time.' -> Sports report\nc. 'Come and join the fun in the main square.' -> Town event\nd. 'Our new English teacher, Mr Smith, starts at the school next month.' -> School news\ne. 'The door and the windows were locked. How did she escape?' -> Puzzle\nf. 'A Knock, knock. B Who's there? A Boo. B Boo who? A Why are you crying?' -> Joke\ng. 'I saw a cat sitting on the mat. Underneath was a mouse that was all flat.' -> Poetry\nh. 'Dear Editor, I'm writing to tell you about ...' -> Letter\n\nGrammar & Exercise 3 (Page 5): Possessive 's' (s التملك):\n- Singular: The boy's bags (one boy)\n- Regular plural: The boys' bags (more than one boy)\n- Irregular plural: The women's glasses, The children's toys\na. My friend's family is visiting us.\nb. This is the school's entrance.\nc. The girls' books are very heavy.\nd. My mum's car is blue.\ne. The women's shoes are on the first floor.\nf. The boys' lunch is on the table.\ng. The children's toys are all over the floor.\nh. The child's teddy bear is new.",
             "exercises": [
               {
                 "id": "u1_l1_exA",
@@ -36,7 +63,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "2. Write them in alphabetical order.",
                     "q_ar": "اكتب أسماء الأقسام بترتيب الحروف الأبجدية الإنجليزية:",
-                    "a": "1. Articles, 2. Cartoons, 3. Interviews, 4. Jokes, 5. Letters, 6. Poetry, 7. Problem page, 8. Puzzles, 9. School news, 10. Sports reports, 11. Town events."
+                    "a": "1. Cartoons, 2. Interviews, 3. Jokes, 4. Letters, 5. Poetry, 6. Problem page, 7. Puzzles, 8. School news, 9. Sports reports, 10. Stories, 11. Town events."
                   },
                   {
                     "q": "3. Match the sections to the definitions (a—g):",
@@ -215,7 +242,29 @@ window.CURRICULUM_DATA = [
             "id": 492,
             "page": 5,
             "heading": "Lesson 2: A new project",
-            "text": "A. Study the words and meanings and answer the questions.\n1. What do (n.) and (v.) mean?\n2. How many meanings of 'printer' are there?\n3. What do 'report' and 'reporter' mean?\n\narticle (n.) a piece of writing in a newspaper or magazine\ncover (n.) the outside of a book or magazine\nedit (v.) to check and correct a piece of writing\neditor (n.) somebody who edits\nprint (v.) to put words or pictures on paper with a machine\nprinter (n.) 1. somebody who prints as a job. 2. a machine that prints.\nreport (v.) to describe an event -> report (n.), reporter (n.)\n\nB. Listen and answer the questions.\n1. What are the boys talking about?\n2. What do they decide to do?\n3. Which boy will do each job?\n(Al-Sayyab Intermediate School for Boys: 'Hey, Usama! Look at this.' / 'I'm a good photographer. Why?')\n\nC. Your project this year is to write your own English magazine. Decide on the following things in groups and then as a class:\n1. the sections you will have in your magazine\n2. the best students for the team\n3. a name for your magazine\n\nAsking for and making suggestions:\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school."
+            "text": "A. Study the words and meanings and answer the questions.\n1. What do (n.) and (v.) mean?\n2. How many meanings of 'printer' are there?\n3. What do 'report' and 'reporter' mean?\n\narticle (n.) a piece of writing in a newspaper or magazine\ncover (n.) the outside of a book or magazine\nedit (v.) to check and correct a piece of writing\neditor (n.) somebody who edits\nprint (v.) to put words or pictures on paper with a machine\nprinter (n.) 1. somebody who prints as a job. 2. a machine that prints.\nreport (v.) to describe an event -> report (n.), reporter (n.)\n\nB. Listen and answer the questions.\n1. What are the boys talking about?\n2. What do they decide to do?\n3. Which boy will do each job?\n(Al-Sayyab Intermediate School for Boys: 'Hey, Usama! Look at this.' / 'I'm a good photographer. Why?')\n\nC. Your project this year is to write your own English magazine. Decide on the following things in groups and then as a class:\n1. the sections you will have in your magazine\n2. the best students for the team\n3. a name for your magazine\n\nAsking for and making suggestions:\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Study the words and meanings and answer the questions.\n1. What do (n.) and (v.) mean?\n2. How many meanings of 'printer' are there?\n3. What do 'report' and 'reporter' mean?"
+              },
+              {
+                "kind": "vocabulary",
+                "title": "مفردات ومعاني الدرس (Vocabulary)",
+                "text": "article (n.) a piece of writing in a newspaper or magazine\ncover (n.) the outside of a book or magazine\nedit (v.) to check and correct a piece of writing\neditor (n.) somebody who edits\nprint (v.) to put words or pictures on paper with a machine\nprinter (n.) 1. somebody who prints as a job. 2. a machine that prints.\nreport (v.) to describe an event -> report (n.), reporter (n.)"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen and answer the questions.\n1. What are the boys talking about?\n2. What do they decide to do?\n3. Which boy will do each job?\n(Al-Sayyab Intermediate School for Boys: 'Hey, Usama! Look at this.' / 'I'm a good photographer. Why?')\n\nC. Your project this year is to write your own English magazine. Decide on the following things in groups and then as a class:\n1. the sections you will have in your magazine\n2. the best students for the team\n3. a name for your magazine"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Asking for and making suggestions:",
+                "text": "Asking for and making suggestions:\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school."
+              }
+            ]
           },
           {
             "id": 49201,
@@ -358,7 +407,19 @@ window.CURRICULUM_DATA = [
             "id": 493,
             "page": 6,
             "heading": "Lesson 3: An interview (Part A)",
-            "text": "A. This is the students' first interview for their magazine. Read it and find words that mean the following:\n1. famous\n2. the opposite of 'to like'\n3. the opposite of 'polite'\n4. a road round a town\n\nMeet a local personality\nThis month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families.\n\nHow long have you worked at Pizza Cabin, Mr James?\nI've worked in the café for ten years, but I've lived in Ashby since I was born.\n\nDo you enjoy your work?\nI enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\n\nWhat do you like doing in your spare time?\nI love painting.\n\nWhat things do you dislike doing?\nI don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\n\nWhat kind of people do you like and dislike?\nI really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\n\nWhat's your favourite food?\nItalian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\n\nWhat's your favourite TV programme?\nI watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something.\n\nDo you have any suggestions for making the town better?\nThere are too many cars in the town centre. Why don't they build a ring road?"
+            "text": "A. This is the students' first interview for their magazine. Read it and find words that mean the following:\n1. famous\n2. the opposite of 'to like'\n3. the opposite of 'polite'\n4. a road round a town\n\nMeet a local personality\nThis month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families.\n\nHow long have you worked at Pizza Cabin, Mr James?\nI've worked in the café for ten years, but I've lived in Ashby since I was born.\n\nDo you enjoy your work?\nI enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\n\nWhat do you like doing in your spare time?\nI love painting.\n\nWhat things do you dislike doing?\nI don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\n\nWhat kind of people do you like and dislike?\nI really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\n\nWhat's your favourite food?\nItalian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\n\nWhat's your favourite TV programme?\nI watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something.\n\nDo you have any suggestions for making the town better?\nThere are too many cars in the town centre. Why don't they build a ring road?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. This is the students' first interview for their magazine. Read it and find words that mean the following:\n1. famous\n2. the opposite of 'to like'\n3. the opposite of 'polite'\n4. a road round a town"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Meet a local personality\nThis month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families.\n\nHow long have you worked at Pizza Cabin, Mr James?\nI've worked in the café for ten years, but I've lived in Ashby since I was born.\n\nDo you enjoy your work?\nI enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\n\nWhat do you like doing in your spare time?\nI love painting.\n\nWhat things do you dislike doing?\nI don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\n\nWhat kind of people do you like and dislike?\nI really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\n\nWhat's your favourite food?\nItalian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\n\nWhat's your favourite TV programme?\nI watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something.\n\nDo you have any suggestions for making the town better?\nThere are too many cars in the town centre. Why don't they build a ring road?"
+              }
+            ]
           },
           {
             "id": 49301,
@@ -478,7 +539,34 @@ window.CURRICULUM_DATA = [
             "id": 494,
             "page": 7,
             "heading": "Lesson 4: An interview (Part B)",
-            "text": "A. Listen to the interview. Then read it aloud.\nB. Ask and answer the questions.\n\n1. Talking about time: for and since\nWe use for to talk about a specific length of time.\nI've worked in the café for ten years.\nWe use since to talk about the time between now and a point in the past.\nI've lived in Ashby since I was born.\n• How long have you been in this school?\n• How long has your family lived in Basra?\n• How long have you been ill?\n• How long have you been in this class?\n\nC. Now ask and answer questions like the ones in the interview. You can use the words and phrases from the boxes. You can also use your own words.\n\n2. Talking about likes and dislikes: like + verb with -ing\nI like cooking. I don't like cleaning up.\nOR I dislike cleaning up.\n• What do you like doing?\n• What don't you like doing?\n[enjoy | hate | love | playing football | watching films]\n\n3. Describing people\nUsing adjectives to describe people:\nI like helpful people. I don't like noisy people.\nUsing relative clauses to describe people:\nI like people who help others. I dislike people who are noisy.\n• What kind of people do you like?\n• What kind of people don't you like?\n[friendly | funny | happy | kind | lazy | quiet | sad | unfriendly]\n[can do puzzles | can play chess | can tell jokes | don't say anything | tell lies]"
+            "text": "A. Listen to the interview. Then read it aloud.\nB. Ask and answer the questions.\n\n1. Talking about time: for and since\nWe use for to talk about a specific length of time.\nI've worked in the café for ten years.\nWe use since to talk about the time between now and a point in the past.\nI've lived in Ashby since I was born.\n• How long have you been in this school?\n• How long has your family lived in Basra?\n• How long have you been ill?\n• How long have you been in this class?\n\nC. Now ask and answer questions like the ones in the interview. You can use the words and phrases from the boxes. You can also use your own words.\n\n2. Talking about likes and dislikes: like + verb with -ing\nI like cooking. I don't like cleaning up.\nOR I dislike cleaning up.\n• What do you like doing?\n• What don't you like doing?\n[enjoy | hate | love | playing football | watching films]\n\n3. Describing people\nUsing adjectives to describe people:\nI like helpful people. I don't like noisy people.\nUsing relative clauses to describe people:\nI like people who help others. I dislike people who are noisy.\n• What kind of people do you like?\n• What kind of people don't you like?\n[friendly | funny | happy | kind | lazy | quiet | sad | unfriendly]\n[can do puzzles | can play chess | can tell jokes | don't say anything | tell lies]",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen to the interview. Then read it aloud.\nB. Ask and answer the questions."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: 1. Talking about time: for and since",
+                "text": "1. Talking about time: for and since\nWe use for to talk about a specific length of time.\nI've worked in the café for ten years.\nWe use since to talk about the time between now and a point in the past.\nI've lived in Ashby since I was born.\n• How long have you been in this school?\n• How long has your family lived in Basra?\n• How long have you been ill?\n• How long have you been in this class?"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Now ask and answer questions like the ones in the interview. You can use the words and phrases from the boxes. You can also use your own words."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: 2. Talking about likes and dislikes: like + verb with -ing",
+                "text": "2. Talking about likes and dislikes: like + verb with -ing\nI like cooking. I don't like cleaning up.\nOR I dislike cleaning up.\n• What do you like doing?\n• What don't you like doing?\n[enjoy | hate | love | playing football | watching films]"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: 3. Describing people",
+                "text": "3. Describing people\nUsing adjectives to describe people:\nI like helpful people. I don't like noisy people.\nUsing relative clauses to describe people:\nI like people who help others. I dislike people who are noisy.\n• What kind of people do you like?\n• What kind of people don't you like?\n[friendly | funny | happy | kind | lazy | quiet | sad | unfriendly]\n[can do puzzles | can play chess | can tell jokes | don't say anything | tell lies]"
+              }
+            ]
           },
           {
             "id": 49401,
@@ -588,7 +676,24 @@ window.CURRICULUM_DATA = [
             "id": 495,
             "page": 8,
             "heading": "Lesson 5: Problems",
-            "text": "A. Look at a magazine problem page.\nWho has a problem? What is it? Explain it.\n\nB. Now read the page and answer the questions.\n\nAsk Aunt Sally\nAunt Sally answers your problems\n\nDear Aunt Sally,\nI am very, very shy. I have just arrived in a new school, and I am afraid to speak to the other students. I cannot make new friends. When the teacher asks me a question in class, I go red. I stammer and can't say the answer even when I know it. The other students laugh at me. Can you help me?\nJill (aged 15)\n\nDear Jill,\nA lot of people are shy, but you can learn to be confident. Don't hurry. It takes time. Here are some tips to help you.\n1. Before you go to school, say to yourself, 'I will speak to somebody today.'\n2. Be friendly. Say 'hello' to the other girls and smile.\n3. To stop stammering, try this. Before you try to speak, count to five and think again about what you want to say.\n4. Talk to your teacher. Ask her to give you a little time to answer.\nGood luck!\nAunt Sally\n\nWhat do you think of each piece of advice Aunt Sally gave Jill?\nIs it ... very good? ... good? ... not very good?"
+            "text": "A. Look at a magazine problem page.\nWho has a problem? What is it? Explain it.\n\nB. Now read the page and answer the questions.\n\nAsk Aunt Sally\nAunt Sally answers your problems\n\nDear Aunt Sally,\nI am very, very shy. I have just arrived in a new school, and I am afraid to speak to the other students. I cannot make new friends. When the teacher asks me a question in class, I go red. I stammer and can't say the answer even when I know it. The other students laugh at me. Can you help me?\nJill (aged 15)\n\nDear Jill,\nA lot of people are shy, but you can learn to be confident. Don't hurry. It takes time. Here are some tips to help you.\n1. Before you go to school, say to yourself, 'I will speak to somebody today.'\n2. Be friendly. Say 'hello' to the other girls and smile.\n3. To stop stammering, try this. Before you try to speak, count to five and think again about what you want to say.\n4. Talk to your teacher. Ask her to give you a little time to answer.\nGood luck!\nAunt Sally\n\nWhat do you think of each piece of advice Aunt Sally gave Jill?\nIs it ... very good? ... good? ... not very good?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at a magazine problem page.\nWho has a problem? What is it? Explain it.\n\nB. Now read the page and answer the questions."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Ask Aunt Sally\nAunt Sally answers your problems\n\nDear Aunt Sally,\nI am very, very shy. I have just arrived in a new school, and I am afraid to speak to the other students. I cannot make new friends. When the teacher asks me a question in class, I go red. I stammer and can't say the answer even when I know it. The other students laugh at me. Can you help me?\nJill (aged 15)\n\nDear Jill,\nA lot of people are shy, but you can learn to be confident. Don't hurry. It takes time. Here are some tips to help you.\n1. Before you go to school, say to yourself, 'I will speak to somebody today.'\n2. Be friendly. Say 'hello' to the other girls and smile.\n3. To stop stammering, try this. Before you try to speak, count to five and think again about what you want to say.\n4. Talk to your teacher. Ask her to give you a little time to answer.\nGood luck!\nAunt Sally"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "What do you think of each piece of advice Aunt Sally gave Jill?\nIs it ... very good? ... good? ... not very good?"
+              }
+            ]
           },
           {
             "id": 49501,
@@ -703,7 +808,29 @@ window.CURRICULUM_DATA = [
             "id": 496,
             "page": 9,
             "heading": "Lesson 6: Ask Aunt Sally",
-            "text": "A. Read the problems. What do you think Aunt Sally will say to the people who sent them in?\n\n1.\nWhen we have exams, I can't sleep at night. Then I am very tired when I get to school, and I do badly in the exams.\n\n2.\nA friend of mine is very lazy and never does her homework. On the school bus, she copies mine. I don't think this is right, but I have to give her my homework because she is a friend.\n\nB. Aunt Sally has made some notes on the problems. Read the notes and answer the questions.\n1. What do the following abbreviations mean?\na. etc.   b. h.w.   c. v.   d. e.g.\n2. How are notes different from sentences and paragraphs?\n\nNotes 1:\nwork hard all semester - don't work too hard before exams - at exam time, try not to worry - before bed, read a story or listen to music, etc. - bed early\n\nNotes 2:\nagree, not right - don't give h.w. - v. unhelpful - not helping your friend - doesn't do own work, won't learn anything - e.g. can't copy in exams - explain"
+            "text": "A. Read the problems. What do you think Aunt Sally will say to the people who sent them in?\n\n1.\nWhen we have exams, I can't sleep at night. Then I am very tired when I get to school, and I do badly in the exams.\n\n2.\nA friend of mine is very lazy and never does her homework. On the school bus, she copies mine. I don't think this is right, but I have to give her my homework because she is a friend.\n\nB. Aunt Sally has made some notes on the problems. Read the notes and answer the questions.\n1. What do the following abbreviations mean?\na. etc.   b. h.w.   c. v.   d. e.g.\n2. How are notes different from sentences and paragraphs?\n\nNotes 1:\nwork hard all semester - don't work too hard before exams - at exam time, try not to worry - before bed, read a story or listen to music, etc. - bed early\n\nNotes 2:\nagree, not right - don't give h.w. - v. unhelpful - not helping your friend - doesn't do own work, won't learn anything - e.g. can't copy in exams - explain",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the problems. What do you think Aunt Sally will say to the people who sent them in?"
+              },
+              {
+                "kind": "reading",
+                "title": "مشاكل ونصائح (1.)",
+                "text": "1.\nWhen we have exams, I can't sleep at night. Then I am very tired when I get to school, and I do badly in the exams.\n\n2.\nA friend of mine is very lazy and never does her homework. On the school bus, she copies mine. I don't think this is right, but I have to give her my homework because she is a friend."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Aunt Sally has made some notes on the problems. Read the notes and answer the questions.\n1. What do the following abbreviations mean?\na. etc.   b. h.w.   c. v.   d. e.g.\n2. How are notes different from sentences and paragraphs?"
+              },
+              {
+                "kind": "reading",
+                "title": "مشاكل ونصائح (Notes 1:)",
+                "text": "Notes 1:\nwork hard all semester - don't work too hard before exams - at exam time, try not to worry - before bed, read a story or listen to music, etc. - bed early\n\nNotes 2:\nagree, not right - don't give h.w. - v. unhelpful - not helping your friend - doesn't do own work, won't learn anything - e.g. can't copy in exams - explain"
+              }
+            ]
           },
           {
             "id": 49601,
@@ -845,7 +972,19 @@ window.CURRICULUM_DATA = [
             "id": 497,
             "page": 10,
             "heading": "Lesson 7: Embarrassing moments",
-            "text": "A. Look at the pictures below and try to guess the stories.\nB. Now read the sentences and put them in the correct order. The Reading tip in your Activity Book will help you.\nC. Listen and check your answers.\n\n1. I nearly died!\nThe first sentence and the last sentence in the stories are in the correct place. Just for fun, we have put the other sentences in the wrong order. Can you work out the stories?\na. One day last week, my mum and I were out shopping in town.\nb. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.'\nc. It was the shop assistant's own mug!\nd. I picked it up to look at the price and spilt hot coffee all over my dress.\ne. Mum saw a really nice mug on the shelf.\nf. We were looking for a present for my uncle, so we went to a gift shop.\ng. I was so embarrassed that I nearly died!\nLiz Ellen – Year 8\n\n2.\na. Last week, my dad took my sister and me to the museum.\nb. I turned round, but he wasn't there.\nc. Suddenly, I saw him and ran towards him.\nd. Bang! I ran into a big mirror.\ne. 'Dad! Dad!' I shouted. I was worried.\nf. I still have a black eye.\ng. We were looking at an old car, and I wanted to ask Dad something.\nh. I feel embarrassed every time I go out.\nWendy Hill – Year 7"
+            "text": "A. Look at the pictures below and try to guess the stories.\nB. Now read the sentences and put them in the correct order. The Reading tip in your Activity Book will help you.\nC. Listen and check your answers.\n\n1. I nearly died!\nThe first sentence and the last sentence in the stories are in the correct place. Just for fun, we have put the other sentences in the wrong order. Can you work out the stories?\na. One day last week, my mum and I were out shopping in town.\nb. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.'\nc. It was the shop assistant's own mug!\nd. I picked it up to look at the price and spilt hot coffee all over my dress.\ne. Mum saw a really nice mug on the shelf.\nf. We were looking for a present for my uncle, so we went to a gift shop.\ng. I was so embarrassed that I nearly died!\nLiz Ellen – Year 8\n\n2.\na. Last week, my dad took my sister and me to the museum.\nb. I turned round, but he wasn't there.\nc. Suddenly, I saw him and ran towards him.\nd. Bang! I ran into a big mirror.\ne. 'Dad! Dad!' I shouted. I was worried.\nf. I still have a black eye.\ng. We were looking at an old car, and I wanted to ask Dad something.\nh. I feel embarrassed every time I go out.\nWendy Hill – Year 7",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at the pictures below and try to guess the stories.\nB. Now read the sentences and put them in the correct order. The Reading tip in your Activity Book will help you.\nC. Listen and check your answers."
+              },
+              {
+                "kind": "reading",
+                "title": "قصص المواقف المحرجة",
+                "text": "1. I nearly died!\nThe first sentence and the last sentence in the stories are in the correct place. Just for fun, we have put the other sentences in the wrong order. Can you work out the stories?\na. One day last week, my mum and I were out shopping in town.\nb. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.'\nc. It was the shop assistant's own mug!\nd. I picked it up to look at the price and spilt hot coffee all over my dress.\ne. Mum saw a really nice mug on the shelf.\nf. We were looking for a present for my uncle, so we went to a gift shop.\ng. I was so embarrassed that I nearly died!\nLiz Ellen – Year 8\n\n2.\na. Last week, my dad took my sister and me to the museum.\nb. I turned round, but he wasn't there.\nc. Suddenly, I saw him and ran towards him.\nd. Bang! I ran into a big mirror.\ne. 'Dad! Dad!' I shouted. I was worried.\nf. I still have a black eye.\ng. We were looking at an old car, and I wanted to ask Dad something.\nh. I feel embarrassed every time I go out.\nWendy Hill – Year 7"
+              }
+            ]
           },
           {
             "id": 49701,
@@ -917,7 +1056,24 @@ window.CURRICULUM_DATA = [
             "id": 498,
             "page": 11,
             "heading": "Lesson 8: The Global Youth Magazine",
-            "text": "A. Read the advertisement for the Global Youth Magazine's competition.\nWould you like to go? Why/Why not?\n\nGLOBAL YOUTH MAGAZINE (GYM)\nTell us about yourself and win a chance to join the editorial team on a road trip around Europe, starting in ... LONDON!\nAre you a writer, a designer, a reporter, a photographer, an editor? Are you interested in the world around you? Do you want to learn from people in lots of different countries?\nFill out the application form below and maybe, just maybe, we'll see you in London.\n(Applicants should be between the ages of 14–17 and available between the 15th June–1st August.)\n\nRoute: London -> Stonehenge -> Paris -> Munich -> Alps -> Venice\n\nName: Jad Aziz Ali\nAge: 15\nAddress: 319, 2, 14, Um Qasr, Basra, Iraq\nTell us about your experience of working on magazines: I've always been very interested in photography. I have worked on the school magazine for three years. Last year, I won the Young Photographer Award here in Iraq.\nWhy do you want to join the GYM team? I want to learn about young people around the world. I believe that by sharing our pictures we can understand each other a little better.\nWhich other countries have you been to? I have been to Canada.\nWhich languages do you speak? I speak Arabic, English and a little French.\nWhat do you do in your spare time? I really enjoy canoeing and rowing. I love anything connected to the water. But I always have my camera with me."
+            "text": "A. Read the advertisement for the Global Youth Magazine's competition.\nWould you like to go? Why/Why not?\n\nGLOBAL YOUTH MAGAZINE (GYM)\nTell us about yourself and win a chance to join the editorial team on a road trip around Europe, starting in ... LONDON!\nAre you a writer, a designer, a reporter, a photographer, an editor? Are you interested in the world around you? Do you want to learn from people in lots of different countries?\nFill out the application form below and maybe, just maybe, we'll see you in London.\n(Applicants should be between the ages of 14–17 and available between the 15th June–1st August.)\n\nRoute: London -> Stonehenge -> Paris -> Munich -> Alps -> Venice\n\nName: Jad Aziz Ali\nAge: 15\nAddress: 319, 2, 14, Um Qasr, Basra, Iraq\nTell us about your experience of working on magazines: I've always been very interested in photography. I have worked on the school magazine for three years. Last year, I won the Young Photographer Award here in Iraq.\nWhy do you want to join the GYM team? I want to learn about young people around the world. I believe that by sharing our pictures we can understand each other a little better.\nWhich other countries have you been to? I have been to Canada.\nWhich languages do you speak? I speak Arabic, English and a little French.\nWhat do you do in your spare time? I really enjoy canoeing and rowing. I love anything connected to the water. But I always have my camera with me.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the advertisement for the Global Youth Magazine's competition.\nWould you like to go? Why/Why not?"
+              },
+              {
+                "kind": "notice",
+                "title": "إعلان مسابقة GLOBAL YOUTH MAGAZINE (GYM)",
+                "text": "GLOBAL YOUTH MAGAZINE (GYM)\nTell us about yourself and win a chance to join the editorial team on a road trip around Europe, starting in ... LONDON!\nAre you a writer, a designer, a reporter, a photographer, an editor? Are you interested in the world around you? Do you want to learn from people in lots of different countries?\nFill out the application form below and maybe, just maybe, we'll see you in London.\n(Applicants should be between the ages of 14–17 and available between the 15th June–1st August.)"
+              },
+              {
+                "kind": "reading",
+                "title": "استمارة التقديم (Application Form)",
+                "text": "Route: London -> Stonehenge -> Paris -> Munich -> Alps -> Venice\n\nName: Jad Aziz Ali\nAge: 15\nAddress: 319, 2, 14, Um Qasr, Basra, Iraq\nTell us about your experience of working on magazines: I've always been very interested in photography. I have worked on the school magazine for three years. Last year, I won the Young Photographer Award here in Iraq.\nWhy do you want to join the GYM team? I want to learn about young people around the world. I believe that by sharing our pictures we can understand each other a little better.\nWhich other countries have you been to? I have been to Canada.\nWhich languages do you speak? I speak Arabic, English and a little French.\nWhat do you do in your spare time? I really enjoy canoeing and rowing. I love anything connected to the water. But I always have my camera with me."
+              }
+            ]
           },
           {
             "id": 49801,
@@ -974,7 +1130,19 @@ window.CURRICULUM_DATA = [
             "id": 499,
             "page": 12,
             "heading": "Unit 1 Round up",
-            "text": "In this unit, you have practised:\n\n1. Asking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.\n\n2. Talking about things you like or dislike\nI love horse riding.\nI hate gardening.\n\n3. Describing people with adjectives and relative clauses\nI like helpful people. or I like people who help others.\nI hate noisy people. or I hate people who are noisy.\n\n4. Saying how long you have done something\nI have known my friend for three years.\nWe have lived in our new house since September.\n\n5. Asking for and giving opinions\nWhat do you think of Zaid's story?\nWhich story is the best?\nI think that Khalid's story is the funniest. Let's choose his.\n\n6. And you have ...\n• worked out the meanings of new words and idioms while you were reading.\n• decided what to put in your magazine.\n• answered interview questions.\n• learnt how to read notes.\n• written a short story.\n• filled in an application form."
+            "text": "In this unit, you have practised:\n\n1. Asking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.\n\n2. Talking about things you like or dislike\nI love horse riding.\nI hate gardening.\n\n3. Describing people with adjectives and relative clauses\nI like helpful people. or I like people who help others.\nI hate noisy people. or I hate people who are noisy.\n\n4. Saying how long you have done something\nI have known my friend for three years.\nWe have lived in our new house since September.\n\n5. Asking for and giving opinions\nWhat do you think of Zaid's story?\nWhich story is the best?\nI think that Khalid's story is the funniest. Let's choose his.\n\n6. And you have ...\n• worked out the meanings of new words and idioms while you were reading.\n• decided what to put in your magazine.\n• answered interview questions.\n• learnt how to read notes.\n• written a short story.\n• filled in an application form.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "ملخص الوحدة",
+                "text": "In this unit, you have practised:"
+              },
+              {
+                "kind": "tips",
+                "title": "1. Asking for and making suggestions",
+                "text": "1. Asking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.\n\n2. Talking about things you like or dislike\nI love horse riding.\nI hate gardening.\n\n3. Describing people with adjectives and relative clauses\nI like helpful people. or I like people who help others.\nI hate noisy people. or I hate people who are noisy.\n\n4. Saying how long you have done something\nI have known my friend for three years.\nWe have lived in our new house since September.\n\n5. Asking for and giving opinions\nWhat do you think of Zaid's story?\nWhich story is the best?\nI think that Khalid's story is the funniest. Let's choose his.\n\n6. And you have ...\n• worked out the meanings of new words and idioms while you were reading.\n• decided what to put in your magazine.\n• answered interview questions.\n• learnt how to read notes.\n• written a short story.\n• filled in an application form."
+              }
+            ]
           },
           {
             "id": 49901,
@@ -1058,13 +1226,32 @@ window.CURRICULUM_DATA = [
             "id": 500,
             "page": 13,
             "heading": "Story time: Jad and Johnny – A tour of London (p. 13)",
-            "text": "A. Listen, read and find out.\n1. Who is telling the story?\n2. Where are Jad and Johnny?\n3. Why do people laugh at Johnny?\n\nThe train journey from my village to London took a long time. I tried to read my book, but I was too excited. I still couldn't believe that I was one of the winners of the competition!\nThe train arrived in London, and I walked to the hostel. When I found my room, there was another boy there.\n'Hi. I'm Jad,' he said. 'I'm from Iraq.'\n'Nice to meet you, Jad. I'm Johnny. Are you a reporter, too?' I asked.\n'No, I'm a photographer,' he replied.\nWe started to talk about the road trip. Jad was just as excited as me.\n'I love travelling and seeing new places,' he said.\n'Me too!' I replied. We were becoming friends.\n'Let's go out and explore London now,' suggested Jad.\n'Maybe we should wait for the others,' I said. I was nervous. London seemed so big.\n'But I've been in this hostel for three hours. It's really boring!' he said. 'Why don't we do a tour? Then we can see all the famous things in the city.'\nWe left the hostel and walked to the centre of London. There were so many tours: bike tours, bus tours, walking tours ... there was even a scooter tour! Then we saw a yellow minibus and a sign that said 'DUCK tours – the London tour with a difference'.\n'This one looks good,' said Jad. 'Let's buy tickets.'\n'I wonder what's different about it,' I said."
+            "text": "A. Listen, read and find out.\n1. Who is telling the story?\n2. Where are Jad and Johnny?\n3. Why do people laugh at Johnny?\n\nThe train journey from my village to London took a long time. I tried to read my book, but I was too excited. I still couldn't believe that I was one of the winners of the competition!\nThe train arrived in London, and I walked to the hostel. When I found my room, there was another boy there.\n'Hi. I'm Jad,' he said. 'I'm from Iraq.'\n'Nice to meet you, Jad. I'm Johnny. Are you a reporter, too?' I asked.\n'No, I'm a photographer,' he replied.\nWe started to talk about the road trip. Jad was just as excited as me.\n'I love travelling and seeing new places,' he said.\n'Me too!' I replied. We were becoming friends.\n'Let's go out and explore London now,' suggested Jad.\n'Maybe we should wait for the others,' I said. I was nervous. London seemed so big.\n'But I've been in this hostel for three hours. It's really boring!' he said. 'Why don't we do a tour? Then we can see all the famous things in the city.'\nWe left the hostel and walked to the centre of London. There were so many tours: bike tours, bus tours, walking tours ... there was even a scooter tour! Then we saw a yellow minibus and a sign that said 'DUCK tours – the London tour with a difference'.\n'This one looks good,' said Jad. 'Let's buy tickets.'\n'I wonder what's different about it,' I said.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ما قبل القراءة (Find out)",
+                "text": "A. Listen, read and find out.\n1. Who is telling the story?\n2. Where are Jad and Johnny?\n3. Why do people laugh at Johnny?"
+              },
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – A tour of London (p. 13)",
+                "text": "The train journey from my village to London took a long time. I tried to read my book, but I was too excited. I still couldn't believe that I was one of the winners of the competition!\nThe train arrived in London, and I walked to the hostel. When I found my room, there was another boy there.\n'Hi. I'm Jad,' he said. 'I'm from Iraq.'\n'Nice to meet you, Jad. I'm Johnny. Are you a reporter, too?' I asked.\n'No, I'm a photographer,' he replied.\nWe started to talk about the road trip. Jad was just as excited as me.\n'I love travelling and seeing new places,' he said.\n'Me too!' I replied. We were becoming friends.\n'Let's go out and explore London now,' suggested Jad.\n'Maybe we should wait for the others,' I said. I was nervous. London seemed so big.\n'But I've been in this hostel for three hours. It's really boring!' he said. 'Why don't we do a tour? Then we can see all the famous things in the city.'\nWe left the hostel and walked to the centre of London. There were so many tours: bike tours, bus tours, walking tours ... there was even a scooter tour! Then we saw a yellow minibus and a sign that said 'DUCK tours – the London tour with a difference'.\n'This one looks good,' said Jad. 'Let's buy tickets.'\n'I wonder what's different about it,' I said."
+              }
+            ]
           },
           {
             "id": 501,
             "page": 14,
             "heading": "Story time: Jad and Johnny – A tour of London (p. 14)",
-            "text": "Our seats were next to the window, and we saw lots of interesting things as the minibus drove through London's busy streets. There were very tall buildings, expensive shops and people in strange clothes. Then something very strange happened. The minibus turned off the road and started driving towards the River Thames.\n'Jad! What's going on?' I asked. But Jad didn't know either. 'Excuse me,' I said to the driver, but he just smiled. 'Excuse me!' I shouted this time. But the driver just kept on smiling and driving into the river. 'Aaaaaarrrgghhh! STOP!' I cried. But when the bus went into the river, it didn't sink. Instead, it floated – the minibus turned into a boat! The driver laughed at me and so did the other passengers. I felt silly, but I laughed, too.\nOur tour went along the river, and we saw some famous tourist attractions, like Big Ben and St Paul's Cathedral. Jad took lots of photographs, and I started writing about our tour. Then, as we reached a bridge, the boat slowed down. I didn't know what was happening.\n'I've seen this on TV,' said Jad. 'This is Tower Bridge.' Everyone watched as part of the bridge lifted up and made space for boats to go through.\n'That's so cool!' I said.\nAfter two hours, the tour finished. 'Now our boat is a bus again,' I laughed. I opened the door and stepped out.\n'Johnny! Stop!' shouted Jad, but he was too late. It was the wrong door, and I was standing in the river! The water reached up to my knees.\n'Oh, no!' I shouted. Before Jad helped me, he took out his camera and took a photograph.\n'That's my favourite photograph of the day,' he laughed.\n'At least I've got something funny to write about in my article,' I said, and I laughed, too."
+            "text": "Our seats were next to the window, and we saw lots of interesting things as the minibus drove through London's busy streets. There were very tall buildings, expensive shops and people in strange clothes. Then something very strange happened. The minibus turned off the road and started driving towards the River Thames.\n'Jad! What's going on?' I asked. But Jad didn't know either. 'Excuse me,' I said to the driver, but he just smiled. 'Excuse me!' I shouted this time. But the driver just kept on smiling and driving into the river. 'Aaaaaarrrgghhh! STOP!' I cried. But when the bus went into the river, it didn't sink. Instead, it floated – the minibus turned into a boat! The driver laughed at me and so did the other passengers. I felt silly, but I laughed, too.\nOur tour went along the river, and we saw some famous tourist attractions, like Big Ben and St Paul's Cathedral. Jad took lots of photographs, and I started writing about our tour. Then, as we reached a bridge, the boat slowed down. I didn't know what was happening.\n'I've seen this on TV,' said Jad. 'This is Tower Bridge.' Everyone watched as part of the bridge lifted up and made space for boats to go through.\n'That's so cool!' I said.\nAfter two hours, the tour finished. 'Now our boat is a bus again,' I laughed. I opened the door and stepped out.\n'Johnny! Stop!' shouted Jad, but he was too late. It was the wrong door, and I was standing in the river! The water reached up to my knees.\n'Oh, no!' I shouted. Before Jad helped me, he took out his camera and took a photograph.\n'That's my favourite photograph of the day,' he laughed.\n'At least I've got something funny to write about in my article,' I said, and I laughed, too.",
+            "sections": [
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – A tour of London (p. 14)",
+                "text": "Our seats were next to the window, and we saw lots of interesting things as the minibus drove through London's busy streets. There were very tall buildings, expensive shops and people in strange clothes. Then something very strange happened. The minibus turned off the road and started driving towards the River Thames.\n'Jad! What's going on?' I asked. But Jad didn't know either. 'Excuse me,' I said to the driver, but he just smiled. 'Excuse me!' I shouted this time. But the driver just kept on smiling and driving into the river. 'Aaaaaarrrgghhh! STOP!' I cried. But when the bus went into the river, it didn't sink. Instead, it floated – the minibus turned into a boat! The driver laughed at me and so did the other passengers. I felt silly, but I laughed, too.\nOur tour went along the river, and we saw some famous tourist attractions, like Big Ben and St Paul's Cathedral. Jad took lots of photographs, and I started writing about our tour. Then, as we reached a bridge, the boat slowed down. I didn't know what was happening.\n'I've seen this on TV,' said Jad. 'This is Tower Bridge.' Everyone watched as part of the bridge lifted up and made space for boats to go through.\n'That's so cool!' I said.\nAfter two hours, the tour finished. 'Now our boat is a bus again,' I laughed. I opened the door and stepped out.\n'Johnny! Stop!' shouted Jad, but he was too late. It was the wrong door, and I was standing in the river! The water reached up to my knees.\n'Oh, no!' I shouted. Before Jad helped me, he took out his camera and took a photograph.\n'That's my favourite photograph of the day,' he laughed.\n'At least I've got something funny to write about in my article,' I said, and I laughed, too."
+              }
+            ]
           },
           {
             "id": 491001,
@@ -1160,13 +1347,37 @@ window.CURRICULUM_DATA = [
             "id": 502,
             "page": 15,
             "heading": "Project 1: My first day at school (p. 15)",
-            "text": "A. Look at the cartoon and answer the questions.\n1. What subject is Emir studying?\n2. Is the question on the board easy or difficult?\n\nB. Label the picture. Use the words from the box.\n[backpack | board | book | calculator | chair | computer | desk | map | student | teacher]\n(Emir's first day at school)\n\nC. Read the clues and complete the crossword.\nAcross:\n3. A lesson at school in which you learn about events in the past\n4. A lesson at school in which you play sport\n6. A person you like\nDown:\n1. A short piece of writing\n2. A time when you stop working and have a rest\n3. Work that teachers give students to do at home\n5. A set of questions to check someone's level"
+            "text": "A. Look at the cartoon and answer the questions.\n1. What subject is Emir studying?\n2. Is the question on the board easy or difficult?\n\nB. Label the picture. Use the words from the box.\n[backpack | board | book | calculator | chair | computer | desk | map | student | teacher]\n(Emir's first day at school)\n\nC. Read the clues and complete the crossword.\nAcross:\n3. A lesson at school in which you learn about events in the past\n4. A lesson at school in which you play sport\n6. A person you like\nDown:\n1. A short piece of writing\n2. A time when you stop working and have a rest\n3. Work that teachers give students to do at home\n5. A set of questions to check someone's level",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at the cartoon and answer the questions.\n1. What subject is Emir studying?\n2. Is the question on the board easy or difficult?\n\nB. Label the picture. Use the words from the box.\n[backpack | board | book | calculator | chair | computer | desk | map | student | teacher]\n(Emir's first day at school)\n\nC. Read the clues and complete the crossword.\nAcross:\n3. A lesson at school in which you learn about events in the past\n4. A lesson at school in which you play sport\n6. A person you like\nDown:\n1. A short piece of writing\n2. A time when you stop working and have a rest\n3. Work that teachers give students to do at home\n5. A set of questions to check someone's level"
+              }
+            ]
           },
           {
             "id": 503,
             "page": 16,
             "heading": "Project 1: My first day at school (p. 16)",
-            "text": "D. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check.\n\nAdam:\nMonday was my first day at school. My first lesson was Maths, and my _______¹ was Mr Hassan. He wrote some questions on the _______². They were difficult, and we couldn't use our new _______³! I sat next to my new _______⁴, Ali. He's a friendly boy. After Maths, we had a _______⁵, and I ate a snack. Then we had my favourite subject – _______⁶! We played football today, and my team won.\n\nRawan:\nMy first lesson was Geography, and my teacher was Mrs Noor. She pointed to a _______⁷ on the wall and told us about the different countries. There are 36 _______⁸ in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a _______⁹ to check our English level. I'm good at English, and so it was easy for me. Then she gave us some _______¹⁰ to do at the weekend. We have to write an _______¹¹ about our first day at school!\n\nE. Work with a partner. Say differences between your first day at school and Adam and Rawan's first day.\n- Adam's first lesson was Maths. My first lesson was Science.\n- There are 36 students in Rawan's class. There are 45 students in my class.\n\nF. Now write about your first day at school for the school magazine. Include information about:\n• the classroom   • the teachers   • the subjects   • other students and friends"
+            "text": "D. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check.\n\nAdam:\nMonday was my first day at school. My first lesson was Maths, and my _______¹ was Mr Hassan. He wrote some questions on the _______². They were difficult, and we couldn't use our new _______³! I sat next to my new _______⁴, Ali. He's a friendly boy. After Maths, we had a _______⁵, and I ate a snack. Then we had my favourite subject – _______⁶! We played football today, and my team won.\n\nRawan:\nMy first lesson was Geography, and my teacher was Mrs Noor. She pointed to a _______⁷ on the wall and told us about the different countries. There are 36 _______⁸ in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a _______⁹ to check our English level. I'm good at English, and so it was easy for me. Then she gave us some _______¹⁰ to do at the weekend. We have to write an _______¹¹ about our first day at school!\n\nE. Work with a partner. Say differences between your first day at school and Adam and Rawan's first day.\n- Adam's first lesson was Maths. My first lesson was Science.\n- There are 36 students in Rawan's class. There are 45 students in my class.\n\nF. Now write about your first day at school for the school magazine. Include information about:\n• the classroom   • the teachers   • the subjects   • other students and friends",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "D. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Adam:\nMonday was my first day at school. My first lesson was Maths, and my _______¹ was Mr Hassan. He wrote some questions on the _______². They were difficult, and we couldn't use our new _______³! I sat next to my new _______⁴, Ali. He's a friendly boy. After Maths, we had a _______⁵, and I ate a snack. Then we had my favourite subject – _______⁶! We played football today, and my team won.\n\nRawan:\nMy first lesson was Geography, and my teacher was Mrs Noor. She pointed to a _______⁷ on the wall and told us about the different countries. There are 36 _______⁸ in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a _______⁹ to check our English level. I'm good at English, and so it was easy for me. Then she gave us some _______¹⁰ to do at the weekend. We have to write an _______¹¹ about our first day at school!"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "E. Work with a partner. Say differences between your first day at school and Adam and Rawan's first day.\n- Adam's first lesson was Maths. My first lesson was Science.\n- There are 36 students in Rawan's class. There are 45 students in my class.\n\nF. Now write about your first day at school for the school magazine. Include information about:\n• the classroom   • the teachers   • the subjects   • other students and friends"
+              }
+            ]
           },
           {
             "id": 491101,
@@ -1302,7 +1513,34 @@ window.CURRICULUM_DATA = [
             "id": 504,
             "page": 17,
             "heading": "Lesson 1: Keep fit!",
-            "text": "A. Read the article. What is each paragraph about?\n\nTake my advice ...\nFitness is very important. Unfit people cannot enjoy life. They get tired very quickly, so they cannot play games. They cannot run. In fact, they cannot even walk without getting tired and out of breath. So, if you want to enjoy life, you should get fit and keep fit.\nHow can you get fit? You should take exercise regularly. Games like football, basketball and netball give you plenty of exercise because you have to run all the time. Swimming and cycling are also very good forms of exercise. If you don't like any of these, you can just go walking. You should walk quickly for about 20 minutes every day. Walking slowly will not make you fit and walking to your bedroom will not either! Some people think that taking exercise is boring, but it doesn't have to be. If you take exercise with your friends, you will have fun.\n\nB. Give advice to the people who are unfit.\nYou should ...\n\nGiving advice with should\nYou need to get fit. You should take some exercise.\nYou're always tired. You shouldn't go to bed late.\n\nWhich of the people do you think is fit?\n1. Zaid: \"They won't let me play. I get tired quickly.\"\n2. Sana: \"I watch TV all the time.\"\n3. Hanaa: \"I love running.\"\n4. Younis: \"I love my car. I drive everywhere.\""
+            "text": "A. Read the article. What is each paragraph about?\n\nTake my advice ...\nFitness is very important. Unfit people cannot enjoy life. They get tired very quickly, so they cannot play games. They cannot run. In fact, they cannot even walk without getting tired and out of breath. So, if you want to enjoy life, you should get fit and keep fit.\nHow can you get fit? You should take exercise regularly. Games like football, basketball and netball give you plenty of exercise because you have to run all the time. Swimming and cycling are also very good forms of exercise. If you don't like any of these, you can just go walking. You should walk quickly for about 20 minutes every day. Walking slowly will not make you fit and walking to your bedroom will not either! Some people think that taking exercise is boring, but it doesn't have to be. If you take exercise with your friends, you will have fun.\n\nB. Give advice to the people who are unfit.\nYou should ...\n\nGiving advice with should\nYou need to get fit. You should take some exercise.\nYou're always tired. You shouldn't go to bed late.\n\nWhich of the people do you think is fit?\n1. Zaid: \"They won't let me play. I get tired quickly.\"\n2. Sana: \"I watch TV all the time.\"\n3. Hanaa: \"I love running.\"\n4. Younis: \"I love my car. I drive everywhere.\"",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the article. What is each paragraph about?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Take my advice ...\nFitness is very important. Unfit people cannot enjoy life. They get tired very quickly, so they cannot play games. They cannot run. In fact, they cannot even walk without getting tired and out of breath. So, if you want to enjoy life, you should get fit and keep fit.\nHow can you get fit? You should take exercise regularly. Games like football, basketball and netball give you plenty of exercise because you have to run all the time. Swimming and cycling are also very good forms of exercise. If you don't like any of these, you can just go walking. You should walk quickly for about 20 minutes every day. Walking slowly will not make you fit and walking to your bedroom will not either! Some people think that taking exercise is boring, but it doesn't have to be. If you take exercise with your friends, you will have fun."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Give advice to the people who are unfit.\nYou should ..."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Giving advice with should",
+                "text": "Giving advice with should\nYou need to get fit. You should take some exercise.\nYou're always tired. You shouldn't go to bed late."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "Which of the people do you think is fit?\n1. Zaid: \"They won't let me play. I get tired quickly.\"\n2. Sana: \"I watch TV all the time.\"\n3. Hanaa: \"I love running.\"\n4. Younis: \"I love my car. I drive everywhere.\""
+              }
+            ]
           },
           {
             "id": 50401,
@@ -1486,7 +1724,24 @@ window.CURRICULUM_DATA = [
             "id": 505,
             "page": 18,
             "heading": "Lesson 2: Eat the right food",
-            "text": "A. Talk about the foods and drinks in the photographs. Which things are good for you? Which things are not so good for you?\n\nB. Now read Layla Ahmed's report in the school magazine and check your ideas.\n\nA report of Nurse Janette's talk by Layla Ahmed\nWhat did Nurse Janette mean? Before her talk, I did not understand, but I do now. This is what she said.\nWe all need food and drink, but what kind and how much do we need? Some kinds of food are very good for us, for example, fish, fruit and vegetables. They keep us healthy. We should eat five pieces of fruit and vegetable every day, but we can eat more. We should also drink a lot of water.\nMeat and cheese are also good, but only if we don't eat too much. They have a lot of fat. We should be very careful about anything that has a lot of fat, salt or sugar in it. This does not mean that we should never eat biscuits, sweets, fries or crisps. It is all right to eat a few. If we eat too many, we will be unhealthy.\nWhen Nurse Janette came to our school, I had a bag of crisps, two chocolate bars and a bottle of cola in my school bag. Today, I have water and fruit in my bag.\n(You are what you eat.)\n\ntoo much   too many   a little   a few   a lot of\nA little sugar is all right, but too much is bad for you.\nA few biscuits are all right, but too many are bad for you.\nEating a lot of sweets is bad for you."
+            "text": "A. Talk about the foods and drinks in the photographs. Which things are good for you? Which things are not so good for you?\n\nB. Now read Layla Ahmed's report in the school magazine and check your ideas.\n\nA report of Nurse Janette's talk by Layla Ahmed\nWhat did Nurse Janette mean? Before her talk, I did not understand, but I do now. This is what she said.\nWe all need food and drink, but what kind and how much do we need? Some kinds of food are very good for us, for example, fish, fruit and vegetables. They keep us healthy. We should eat five pieces of fruit and vegetable every day, but we can eat more. We should also drink a lot of water.\nMeat and cheese are also good, but only if we don't eat too much. They have a lot of fat. We should be very careful about anything that has a lot of fat, salt or sugar in it. This does not mean that we should never eat biscuits, sweets, fries or crisps. It is all right to eat a few. If we eat too many, we will be unhealthy.\nWhen Nurse Janette came to our school, I had a bag of crisps, two chocolate bars and a bottle of cola in my school bag. Today, I have water and fruit in my bag.\n(You are what you eat.)\n\ntoo much   too many   a little   a few   a lot of\nA little sugar is all right, but too much is bad for you.\nA few biscuits are all right, but too many are bad for you.\nEating a lot of sweets is bad for you.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Talk about the foods and drinks in the photographs. Which things are good for you? Which things are not so good for you?\n\nB. Now read Layla Ahmed's report in the school magazine and check your ideas."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "A report of Nurse Janette's talk by Layla Ahmed\nWhat did Nurse Janette mean? Before her talk, I did not understand, but I do now. This is what she said.\nWe all need food and drink, but what kind and how much do we need? Some kinds of food are very good for us, for example, fish, fruit and vegetables. They keep us healthy. We should eat five pieces of fruit and vegetable every day, but we can eat more. We should also drink a lot of water.\nMeat and cheese are also good, but only if we don't eat too much. They have a lot of fat. We should be very careful about anything that has a lot of fat, salt or sugar in it. This does not mean that we should never eat biscuits, sweets, fries or crisps. It is all right to eat a few. If we eat too many, we will be unhealthy.\nWhen Nurse Janette came to our school, I had a bag of crisps, two chocolate bars and a bottle of cola in my school bag. Today, I have water and fruit in my bag.\n(You are what you eat.)"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: too much   too many   a little   a few   a lot of",
+                "text": "too much   too many   a little   a few   a lot of\nA little sugar is all right, but too much is bad for you.\nA few biscuits are all right, but too many are bad for you.\nEating a lot of sweets is bad for you."
+              }
+            ]
           },
           {
             "id": 50501,
@@ -1631,7 +1886,29 @@ window.CURRICULUM_DATA = [
             "id": 506,
             "page": 19,
             "heading": "Lesson 3: In a restaurant",
-            "text": "A. Look at the menu. Use the definitions to work out any dishes you don't know.\n\nMEAT: Lamb curry, Beef curry, Fried chicken, Burgers, Hot dogs\nPIZZA: Cheese and tomato\nFISH: Fried fish, Grilled fish\nVEGETABLES: Baked potato, Fries, Salad, Rice\nDESSERTS: Apple cake, Chocolate cake, Ice cream, Fruit salad\nDRINKS: Fruit juices, Milkshakes, Cola, Lemonade, Tea, Coffee, Mineral water\n\nlamb (n.) the meat of a sheep\nbeef (n.) the meat of a cow\nfried (adj.) cooked in hot fat or oil\ngrilled (adj.) cooked under strong heat\nbaked (adj.) cooked in an oven\n\nWhich things on the menu are good for you? Which things are not so good for you?\nWaleed and Meena are in a restaurant with their father.\n1. The waiter speaks first. Which of the things below do you think he will say?\n2. Who do you think will reply, and what will he or she say?\n\n1.\nWhat do you want?\nGood evening.\nAre you ready to order, sir?\nCan I take your order, sir?\n\n2.\nGood evening.\nWe're not ready.\nNo, sorry, we're not ready.\nYes, thank you.\n\nB. Now listen and check your ideas."
+            "text": "A. Look at the menu. Use the definitions to work out any dishes you don't know.\n\nMEAT: Lamb curry, Beef curry, Fried chicken, Burgers, Hot dogs\nPIZZA: Cheese and tomato\nFISH: Fried fish, Grilled fish\nVEGETABLES: Baked potato, Fries, Salad, Rice\nDESSERTS: Apple cake, Chocolate cake, Ice cream, Fruit salad\nDRINKS: Fruit juices, Milkshakes, Cola, Lemonade, Tea, Coffee, Mineral water\n\nlamb (n.) the meat of a sheep\nbeef (n.) the meat of a cow\nfried (adj.) cooked in hot fat or oil\ngrilled (adj.) cooked under strong heat\nbaked (adj.) cooked in an oven\n\nWhich things on the menu are good for you? Which things are not so good for you?\nWaleed and Meena are in a restaurant with their father.\n1. The waiter speaks first. Which of the things below do you think he will say?\n2. Who do you think will reply, and what will he or she say?\n\n1.\nWhat do you want?\nGood evening.\nAre you ready to order, sir?\nCan I take your order, sir?\n\n2.\nGood evening.\nWe're not ready.\nNo, sorry, we're not ready.\nYes, thank you.\n\nB. Now listen and check your ideas.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at the menu. Use the definitions to work out any dishes you don't know."
+              },
+              {
+                "kind": "notice",
+                "title": "قائمة الطعام (Restaurant Menu)",
+                "text": "MEAT: Lamb curry, Beef curry, Fried chicken, Burgers, Hot dogs\nPIZZA: Cheese and tomato\nFISH: Fried fish, Grilled fish\nVEGETABLES: Baked potato, Fries, Salad, Rice\nDESSERTS: Apple cake, Chocolate cake, Ice cream, Fruit salad\nDRINKS: Fruit juices, Milkshakes, Cola, Lemonade, Tea, Coffee, Mineral water"
+              },
+              {
+                "kind": "vocabulary",
+                "title": "مفردات ومعاني الدرس (Vocabulary)",
+                "text": "lamb (n.) the meat of a sheep\nbeef (n.) the meat of a cow\nfried (adj.) cooked in hot fat or oil\ngrilled (adj.) cooked under strong heat\nbaked (adj.) cooked in an oven"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "Which things on the menu are good for you? Which things are not so good for you?\nWaleed and Meena are in a restaurant with their father.\n1. The waiter speaks first. Which of the things below do you think he will say?\n2. Who do you think will reply, and what will he or she say?\n\n1.\nWhat do you want?\nGood evening.\nAre you ready to order, sir?\nCan I take your order, sir?\n\n2.\nGood evening.\nWe're not ready.\nNo, sorry, we're not ready.\nYes, thank you.\n\nB. Now listen and check your ideas."
+              }
+            ]
           },
           {
             "id": 50601,
@@ -1774,7 +2051,34 @@ window.CURRICULUM_DATA = [
             "id": 507,
             "page": 20,
             "heading": "Lesson 4: Aches and pains",
-            "text": "A. Listen and look at the pictures.\n1. Ansam   2. Anas   3. Jameel   4. Noora\n\nB. Now match the sentences to the pictures.\na. I have a stomach ache.\nb. I have an earache.\nc. I've got a toothache.\nd. I've got a headache.\n\nAches\nWe can say I've got a headache. OR My head aches. They mean the same thing.\n\nC. Listen and read. Then read the conversations aloud.\n• What's the matter, Ansam?\n• I've got a toothache.\n• Oh, dear! You should go to the dentist.\n• Yes, I will.\n\n• What's wrong, Anas?\n• I have a stomach ache, and I feel sick.\n• You shouldn't eat so many crisps in the break.\n• Yes, I think you're right.\n\n• Are you all right, Jameel?\n• No, my ear hurts.\n• Oh, I'm sorry. You should go to the doctor.\n• I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\n• You don't look well, Noora.\n• I've got a bad headache.\n• Oh, dear. Here, take these two pills with some water.\n• Thanks very much.\n\nWhat do you think of the advice the woman gives the children?\n\nD. Now make up your own conversations."
+            "text": "A. Listen and look at the pictures.\n1. Ansam   2. Anas   3. Jameel   4. Noora\n\nB. Now match the sentences to the pictures.\na. I have a stomach ache.\nb. I have an earache.\nc. I've got a toothache.\nd. I've got a headache.\n\nAches\nWe can say I've got a headache. OR My head aches. They mean the same thing.\n\nC. Listen and read. Then read the conversations aloud.\n• What's the matter, Ansam?\n• I've got a toothache.\n• Oh, dear! You should go to the dentist.\n• Yes, I will.\n\n• What's wrong, Anas?\n• I have a stomach ache, and I feel sick.\n• You shouldn't eat so many crisps in the break.\n• Yes, I think you're right.\n\n• Are you all right, Jameel?\n• No, my ear hurts.\n• Oh, I'm sorry. You should go to the doctor.\n• I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\n• You don't look well, Noora.\n• I've got a bad headache.\n• Oh, dear. Here, take these two pills with some water.\n• Thanks very much.\n\nWhat do you think of the advice the woman gives the children?\n\nD. Now make up your own conversations.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen and look at the pictures.\n1. Ansam   2. Anas   3. Jameel   4. Noora\n\nB. Now match the sentences to the pictures.\na. I have a stomach ache.\nb. I have an earache.\nc. I've got a toothache.\nd. I've got a headache."
+              },
+              {
+                "kind": "vocabulary",
+                "title": "الأوجاع الشائعة (Aches)",
+                "text": "Aches\nWe can say I've got a headache. OR My head aches. They mean the same thing."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Listen and read. Then read the conversations aloud."
+              },
+              {
+                "kind": "dialogue",
+                "title": "محادثات العيادة والأوجاع",
+                "text": "• What's the matter, Ansam?\n• I've got a toothache.\n• Oh, dear! You should go to the dentist.\n• Yes, I will.\n\n• What's wrong, Anas?\n• I have a stomach ache, and I feel sick.\n• You shouldn't eat so many crisps in the break.\n• Yes, I think you're right.\n\n• Are you all right, Jameel?\n• No, my ear hurts.\n• Oh, I'm sorry. You should go to the doctor.\n• I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\n• You don't look well, Noora.\n• I've got a bad headache.\n• Oh, dear. Here, take these two pills with some water.\n• Thanks very much."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "What do you think of the advice the woman gives the children?\n\nD. Now make up your own conversations."
+              }
+            ]
           },
           {
             "id": 50701,
@@ -1918,7 +2222,29 @@ window.CURRICULUM_DATA = [
             "id": 508,
             "page": 21,
             "heading": "Lesson 5: Jalal's story",
-            "text": "A. Jalal wrote a story for the school magazine. Read it quickly.\n\nA true story\nby Jalal Abdullah\n\nI sometimes have to look after my little brother for an hour or so when my parents go out. Ibrahim is ten. He always wants me to play with him, but I want him to play by himself. One day, when I was playing a computer game, he said again and again, 'Jalal, I feel sick. I've got a pain in my stomach.'\n'You always say that, Ibrahim. There's nothing wrong with you,' I said angrily. 'You haven't got a pain. You are a pain. Sit down and watch that video.'\nIbrahim started crying and an hour later, he was still crying loudly. I gave him a bag of crisps, but he didn't stop, and he didn't eat the crisps. That was very unusual. I was shouting at him when my parents came home. They were very angry with me. I was very surprised when my father called an ambulance.\n'Something is wrong,' my mother said. 'Can't you see? Ibrahim is in pain.'\nA few hours later, the doctors took out Ibrahim's appendix. They saved his life.\nI was very frightened. Ibrahim nearly died, and it was my fault. I learnt a lesson that day.\n\nB. Which of the lessons do you think Jalal learnt?\n1. You should always believe your brother.\n2. You should always listen to your brother.\n3. You should always play with your brother.\n\nWork it out!\nYou know the meaning of pain, but what do you think Jalal means when he says: You are a pain?"
+            "text": "A. Jalal wrote a story for the school magazine. Read it quickly.\n\nA true story\nby Jalal Abdullah\n\nI sometimes have to look after my little brother for an hour or so when my parents go out. Ibrahim is ten. He always wants me to play with him, but I want him to play by himself. One day, when I was playing a computer game, he said again and again, 'Jalal, I feel sick. I've got a pain in my stomach.'\n'You always say that, Ibrahim. There's nothing wrong with you,' I said angrily. 'You haven't got a pain. You are a pain. Sit down and watch that video.'\nIbrahim started crying and an hour later, he was still crying loudly. I gave him a bag of crisps, but he didn't stop, and he didn't eat the crisps. That was very unusual. I was shouting at him when my parents came home. They were very angry with me. I was very surprised when my father called an ambulance.\n'Something is wrong,' my mother said. 'Can't you see? Ibrahim is in pain.'\nA few hours later, the doctors took out Ibrahim's appendix. They saved his life.\nI was very frightened. Ibrahim nearly died, and it was my fault. I learnt a lesson that day.\n\nB. Which of the lessons do you think Jalal learnt?\n1. You should always believe your brother.\n2. You should always listen to your brother.\n3. You should always play with your brother.\n\nWork it out!\nYou know the meaning of pain, but what do you think Jalal means when he says: You are a pain?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Jalal wrote a story for the school magazine. Read it quickly."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "A true story\nby Jalal Abdullah\n\nI sometimes have to look after my little brother for an hour or so when my parents go out. Ibrahim is ten. He always wants me to play with him, but I want him to play by himself. One day, when I was playing a computer game, he said again and again, 'Jalal, I feel sick. I've got a pain in my stomach.'\n'You always say that, Ibrahim. There's nothing wrong with you,' I said angrily. 'You haven't got a pain. You are a pain. Sit down and watch that video.'\nIbrahim started crying and an hour later, he was still crying loudly. I gave him a bag of crisps, but he didn't stop, and he didn't eat the crisps. That was very unusual. I was shouting at him when my parents came home. They were very angry with me. I was very surprised when my father called an ambulance.\n'Something is wrong,' my mother said. 'Can't you see? Ibrahim is in pain.'\nA few hours later, the doctors took out Ibrahim's appendix. They saved his life.\nI was very frightened. Ibrahim nearly died, and it was my fault. I learnt a lesson that day."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Which of the lessons do you think Jalal learnt?\n1. You should always believe your brother.\n2. You should always listen to your brother.\n3. You should always play with your brother."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Work it out!",
+                "text": "Work it out!\nYou know the meaning of pain, but what do you think Jalal means when he says: You are a pain?"
+              }
+            ]
           },
           {
             "id": 50801,
@@ -2041,7 +2367,19 @@ window.CURRICULUM_DATA = [
             "id": 509,
             "page": 22,
             "heading": "Lesson 6: 'Get well' cards",
-            "text": "A. Talk about the cards with your partner.\n1. Which words are on all the cards?\n2. Do you think any of the cards are funny?\n3. When do we send 'Get well' cards to friends?\n4. Choose a card for a friend. Why did you choose it?\n(Cards 1–6: Get well soon / Get well soon! / Get Well Soon)\n\nB. Match the cards to the messages inside.\nA. You can play anywhere on our team.\nB. You leave a big hole in our lives. We miss you very much.\nC. Cheer up! You'll be better soon.\nD. Hurry up and get better.\nE. Fly back to us as soon as you can.\nF. There's no colour in the house when you're away."
+            "text": "A. Talk about the cards with your partner.\n1. Which words are on all the cards?\n2. Do you think any of the cards are funny?\n3. When do we send 'Get well' cards to friends?\n4. Choose a card for a friend. Why did you choose it?\n(Cards 1–6: Get well soon / Get well soon! / Get Well Soon)\n\nB. Match the cards to the messages inside.\nA. You can play anywhere on our team.\nB. You leave a big hole in our lives. We miss you very much.\nC. Cheer up! You'll be better soon.\nD. Hurry up and get better.\nE. Fly back to us as soon as you can.\nF. There's no colour in the house when you're away.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Talk about the cards with your partner.\n1. Which words are on all the cards?\n2. Do you think any of the cards are funny?\n3. When do we send 'Get well' cards to friends?\n4. Choose a card for a friend. Why did you choose it?\n(Cards 1–6: Get well soon / Get well soon! / Get Well Soon)\n\nB. Match the cards to the messages inside."
+              },
+              {
+                "kind": "reading",
+                "title": "رسائل بطاقات الشفاء (Get well messages)",
+                "text": "A. You can play anywhere on our team.\nB. You leave a big hole in our lives. We miss you very much.\nC. Cheer up! You'll be better soon.\nD. Hurry up and get better.\nE. Fly back to us as soon as you can.\nF. There's no colour in the house when you're away."
+              }
+            ]
           },
           {
             "id": 50901,
@@ -2103,7 +2441,24 @@ window.CURRICULUM_DATA = [
             "id": 510,
             "page": 23,
             "heading": "Lesson 7: A letter",
-            "text": "A. Read the letter.\nSara's friend is in hospital. She wrote her a letter and put it inside the card.\n\n411, 36, 7\nKarrada\nBaghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\nWe have had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good. Then, we had a visit from a netball coach. She was fantastic. We learnt a lot from her. She showed us little things to make our game better. I will show them to you when you are back at school.\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\nLove,\nSara\n\nB. Answer the questions with your partner.\n1. Why did Nurse Janette visit the school?\n2. What advice do you think Nurse Janette gave the students?\n3. Why did the netball coach visit the school?\n4. Why might Friday be a good day for Muna?\n5. Imagine you are Muna. Think of one good thing and one bad thing about being in hospital."
+            "text": "A. Read the letter.\nSara's friend is in hospital. She wrote her a letter and put it inside the card.\n\n411, 36, 7\nKarrada\nBaghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\nWe have had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good. Then, we had a visit from a netball coach. She was fantastic. We learnt a lot from her. She showed us little things to make our game better. I will show them to you when you are back at school.\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\nLove,\nSara\n\nB. Answer the questions with your partner.\n1. Why did Nurse Janette visit the school?\n2. What advice do you think Nurse Janette gave the students?\n3. Why did the netball coach visit the school?\n4. Why might Friday be a good day for Muna?\n5. Imagine you are Muna. Think of one good thing and one bad thing about being in hospital.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the letter."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Sara's friend is in hospital. She wrote her a letter and put it inside the card.\n\n411, 36, 7\nKarrada\nBaghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\nWe have had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good. Then, we had a visit from a netball coach. She was fantastic. We learnt a lot from her. She showed us little things to make our game better. I will show them to you when you are back at school.\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\nLove,\nSara"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Answer the questions with your partner.\n1. Why did Nurse Janette visit the school?\n2. What advice do you think Nurse Janette gave the students?\n3. Why did the netball coach visit the school?\n4. Why might Friday be a good day for Muna?\n5. Imagine you are Muna. Think of one good thing and one bad thing about being in hospital."
+              }
+            ]
           },
           {
             "id": 51001,
@@ -2173,7 +2528,34 @@ window.CURRICULUM_DATA = [
             "id": 511,
             "page": 24,
             "heading": "Lesson 8: Limericks",
-            "text": "Competition! Write a limerick for the school magazine. YOU CAN DO IT. TRY!\n\nA. Listen and read. Then complete the rules below.\n\nThere once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset.\n\nRules for limericks\n• A limerick is a short ...\n• It has ... lines.\n• The last words on lines 1, ... and ... rhyme.\n• The last words on lines 3 and ... also rhyme.\n• A limerick is always ...\n\nB. Listen again. Then say the limericks. Correct your partner.\nC. Write a limerick for your school magazine."
+            "text": "Competition! Write a limerick for the school magazine. YOU CAN DO IT. TRY!\n\nA. Listen and read. Then complete the rules below.\n\nThere once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset.\n\nRules for limericks\n• A limerick is a short ...\n• It has ... lines.\n• The last words on lines 1, ... and ... rhyme.\n• The last words on lines 3 and ... also rhyme.\n• A limerick is always ...\n\nB. Listen again. Then say the limericks. Correct your partner.\nC. Write a limerick for your school magazine.",
+            "sections": [
+              {
+                "kind": "notice",
+                "title": "إعلان مسابقة الشعر الفكاهي",
+                "text": "Competition! Write a limerick for the school magazine. YOU CAN DO IT. TRY!"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen and read. Then complete the rules below."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "There once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Rules for limericks",
+                "text": "Rules for limericks\n• A limerick is a short ...\n• It has ... lines.\n• The last words on lines 1, ... and ... rhyme.\n• The last words on lines 3 and ... also rhyme.\n• A limerick is always ..."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen again. Then say the limericks. Correct your partner.\nC. Write a limerick for your school magazine."
+              }
+            ]
           },
           {
             "id": 51101,
@@ -2248,7 +2630,19 @@ window.CURRICULUM_DATA = [
             "id": 512,
             "page": 25,
             "heading": "Unit 2 Round up",
-            "text": "A. In this unit, you have practised:\n\n1. Giving advice\nYou should get fit and keep fit. You shouldn't watch TV all the time.\nYou should take exercise regularly.\n\n2. Saying how often you do things\nI play chess twice a week. I go walking three times a week. I take exercise regularly.\n\n3. Using words to show amounts\nA little salt on your food is all right.\nToo much sugar is bad for your teeth.\nA few biscuits are OK.\nToo many fries will make you fat.\nI drink a lot of water every day.\n\n4. Saying what is wrong when you are ill\nI don't feel well. I've got a headache.\nI have a pain in my stomach. My arm hurts.\n\n5. Saying how you feel in different situations\nI feel frightened. I feel excited.\n\n6. Using this pattern: want + pronoun + to + infinitive\nYour father wants you to help him in his shop.\nMy mother wants me to eat more vegetables and fruit.\n\n7. And you have ...\n• ordered food from a menu.\n• given advice to friends who feel sick.\n• learnt about food that is good for you and how to stay healthy.\n• read texts quickly to find out what they are about, then more carefully to work out meaning and understand details.\n• used notes to complete a paragraph.\n• learnt how to improve your writing.\n• made a 'Get well' card.\n• written a limerick."
+            "text": "A. In this unit, you have practised:\n\n1. Giving advice\nYou should get fit and keep fit. You shouldn't watch TV all the time.\nYou should take exercise regularly.\n\n2. Saying how often you do things\nI play chess twice a week. I go walking three times a week. I take exercise regularly.\n\n3. Using words to show amounts\nA little salt on your food is all right.\nToo much sugar is bad for your teeth.\nA few biscuits are OK.\nToo many fries will make you fat.\nI drink a lot of water every day.\n\n4. Saying what is wrong when you are ill\nI don't feel well. I've got a headache.\nI have a pain in my stomach. My arm hurts.\n\n5. Saying how you feel in different situations\nI feel frightened. I feel excited.\n\n6. Using this pattern: want + pronoun + to + infinitive\nYour father wants you to help him in his shop.\nMy mother wants me to eat more vegetables and fruit.\n\n7. And you have ...\n• ordered food from a menu.\n• given advice to friends who feel sick.\n• learnt about food that is good for you and how to stay healthy.\n• read texts quickly to find out what they are about, then more carefully to work out meaning and understand details.\n• used notes to complete a paragraph.\n• learnt how to improve your writing.\n• made a 'Get well' card.\n• written a limerick.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "ملخص الوحدة",
+                "text": "A. In this unit, you have practised:"
+              },
+              {
+                "kind": "tips",
+                "title": "1. Giving advice",
+                "text": "1. Giving advice\nYou should get fit and keep fit. You shouldn't watch TV all the time.\nYou should take exercise regularly.\n\n2. Saying how often you do things\nI play chess twice a week. I go walking three times a week. I take exercise regularly.\n\n3. Using words to show amounts\nA little salt on your food is all right.\nToo much sugar is bad for your teeth.\nA few biscuits are OK.\nToo many fries will make you fat.\nI drink a lot of water every day.\n\n4. Saying what is wrong when you are ill\nI don't feel well. I've got a headache.\nI have a pain in my stomach. My arm hurts.\n\n5. Saying how you feel in different situations\nI feel frightened. I feel excited.\n\n6. Using this pattern: want + pronoun + to + infinitive\nYour father wants you to help him in his shop.\nMy mother wants me to eat more vegetables and fruit.\n\n7. And you have ...\n• ordered food from a menu.\n• given advice to friends who feel sick.\n• learnt about food that is good for you and how to stay healthy.\n• read texts quickly to find out what they are about, then more carefully to work out meaning and understand details.\n• used notes to complete a paragraph.\n• learnt how to improve your writing.\n• made a 'Get well' card.\n• written a limerick."
+              }
+            ]
           },
           {
             "id": 51201,
@@ -2366,13 +2760,32 @@ window.CURRICULUM_DATA = [
             "id": 513,
             "page": 26,
             "heading": "Story time: Jad and Johnny – Camping at Stonehenge (p. 26)",
-            "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. Which new characters are introduced?\n3. What happens to Jad?\n\nThe other winners of the competition arrived in London the next morning. There was me, Jad and three other boys – Paolo from Italy, Marcus from the USA and Aziz from Algeria. We all got into a minibus to start our trip. We didn't know where we were going. The leader of the trip was called Tom, and he was driving.\nAfter a few hours, the minibus stopped. We were next to a group of very large stones in a circle.\n'Welcome to Stonehenge!' said Tom.\n'Wow!' said Jad. 'It's beautiful! But ... what is it?'\n'That's a very good question,' said a woman who had joined us. Her name was Clara, and she was a tour guide at Stonehenge. 'Nobody knows because it's over four thousand years old. Come for a walk with me, and I'll tell you more about it,' she said.\n'We think people came here a long time ago to study the sky,' Clara said as we walked around the stones. 'They watched the way the Sun, the Moon and the stars moved.'\n'So, it was for astronomy,' Aziz said.\n'Exactly,' said Clara. 'But the stones are so big and heavy, the question is – how did people build it?'\n'Did they use trucks and cranes?' asked Marcus.\n'Trucks and cranes?' I laughed. 'It was four thousand years ago!'\n'Some people think they were built by giants,' said Clara. 'Or by magic.'\n'Maybe aliens put them here,' Jad joked.\n'Well,' said Clara. 'Some people think that, too. They believe"
+            "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. Which new characters are introduced?\n3. What happens to Jad?\n\nThe other winners of the competition arrived in London the next morning. There was me, Jad and three other boys – Paolo from Italy, Marcus from the USA and Aziz from Algeria. We all got into a minibus to start our trip. We didn't know where we were going. The leader of the trip was called Tom, and he was driving.\nAfter a few hours, the minibus stopped. We were next to a group of very large stones in a circle.\n'Welcome to Stonehenge!' said Tom.\n'Wow!' said Jad. 'It's beautiful! But ... what is it?'\n'That's a very good question,' said a woman who had joined us. Her name was Clara, and she was a tour guide at Stonehenge. 'Nobody knows because it's over four thousand years old. Come for a walk with me, and I'll tell you more about it,' she said.\n'We think people came here a long time ago to study the sky,' Clara said as we walked around the stones. 'They watched the way the Sun, the Moon and the stars moved.'\n'So, it was for astronomy,' Aziz said.\n'Exactly,' said Clara. 'But the stones are so big and heavy, the question is – how did people build it?'\n'Did they use trucks and cranes?' asked Marcus.\n'Trucks and cranes?' I laughed. 'It was four thousand years ago!'\n'Some people think they were built by giants,' said Clara. 'Or by magic.'\n'Maybe aliens put them here,' Jad joked.\n'Well,' said Clara. 'Some people think that, too. They believe",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ما قبل القراءة (Find out)",
+                "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. Which new characters are introduced?\n3. What happens to Jad?"
+              },
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – Camping at Stonehenge (p. 26)",
+                "text": "The other winners of the competition arrived in London the next morning. There was me, Jad and three other boys – Paolo from Italy, Marcus from the USA and Aziz from Algeria. We all got into a minibus to start our trip. We didn't know where we were going. The leader of the trip was called Tom, and he was driving.\nAfter a few hours, the minibus stopped. We were next to a group of very large stones in a circle.\n'Welcome to Stonehenge!' said Tom.\n'Wow!' said Jad. 'It's beautiful! But ... what is it?'\n'That's a very good question,' said a woman who had joined us. Her name was Clara, and she was a tour guide at Stonehenge. 'Nobody knows because it's over four thousand years old. Come for a walk with me, and I'll tell you more about it,' she said.\n'We think people came here a long time ago to study the sky,' Clara said as we walked around the stones. 'They watched the way the Sun, the Moon and the stars moved.'\n'So, it was for astronomy,' Aziz said.\n'Exactly,' said Clara. 'But the stones are so big and heavy, the question is – how did people build it?'\n'Did they use trucks and cranes?' asked Marcus.\n'Trucks and cranes?' I laughed. 'It was four thousand years ago!'\n'Some people think they were built by giants,' said Clara. 'Or by magic.'\n'Maybe aliens put them here,' Jad joked.\n'Well,' said Clara. 'Some people think that, too. They believe"
+              }
+            ]
           },
           {
             "id": 514,
             "page": 27,
             "heading": "Story time: Jad and Johnny – Camping at Stonehenge (p. 27)",
-            "text": "Stonehenge is a landing place for alien spaceships.' The other boys laughed at that idea, but I wasn't laughing.\n'I think this place is scary,' I said.\n'Oh, I don't think it's scary,' said Clara. 'It's beautiful. Especially first thing in the morning.'\n'And I've got some good news,' said Tom. 'We're going to camp here tonight so you can see the sunrise tomorrow morning ... at 5:15.'\n'Camp here?' I asked. I was scared.\n'5:15?' Jad said. 'That's too early!'\nIn the evening, we made a fire and sat in a circle. We toasted marshmallows and drank hot chocolate. The other boys took turns to tell scary stories. They were all having fun and laughing, but I was still scared.\n'I don't feel well,' I said.\n'You should go to bed,' said Jad.\nDuring the night, I woke up in my tent because there was a strange noise.\n'What was that?' I shouted.\nThe strange noise happened again. There was something outside our tent.\n'It could be ... aliens,' I said.\n'Or maybe it's a giant!' said Aziz. He was scared now, too.\nMarcus opened the tent and laughed. There was a sheep, and it was eating our marshmallows.\nTom woke us up early the next morning. It was still dark as we walked to the stones. We stood in the centre of the circle and waited. At exactly 5:00, the sun started to rise.\n'That is beautiful,' said Paolo.\n'It's amazing!' said Marcus. He had his camera, and he was taking a lot of photographs.\n'Aren't you happy you got up early, Jad?' I said. But there was no answer. I turned around and saw him sitting against one of the stones. His eyes were closed, and he was fast asleep!\nI picked up his camera and took a photograph of him.\n'Now it's my turn to take a funny photograph!' I laughed."
+            "text": "Stonehenge is a landing place for alien spaceships.' The other boys laughed at that idea, but I wasn't laughing.\n'I think this place is scary,' I said.\n'Oh, I don't think it's scary,' said Clara. 'It's beautiful. Especially first thing in the morning.'\n'And I've got some good news,' said Tom. 'We're going to camp here tonight so you can see the sunrise tomorrow morning ... at 5:15.'\n'Camp here?' I asked. I was scared.\n'5:15?' Jad said. 'That's too early!'\nIn the evening, we made a fire and sat in a circle. We toasted marshmallows and drank hot chocolate. The other boys took turns to tell scary stories. They were all having fun and laughing, but I was still scared.\n'I don't feel well,' I said.\n'You should go to bed,' said Jad.\nDuring the night, I woke up in my tent because there was a strange noise.\n'What was that?' I shouted.\nThe strange noise happened again. There was something outside our tent.\n'It could be ... aliens,' I said.\n'Or maybe it's a giant!' said Aziz. He was scared now, too.\nMarcus opened the tent and laughed. There was a sheep, and it was eating our marshmallows.\nTom woke us up early the next morning. It was still dark as we walked to the stones. We stood in the centre of the circle and waited. At exactly 5:00, the sun started to rise.\n'That is beautiful,' said Paolo.\n'It's amazing!' said Marcus. He had his camera, and he was taking a lot of photographs.\n'Aren't you happy you got up early, Jad?' I said. But there was no answer. I turned around and saw him sitting against one of the stones. His eyes were closed, and he was fast asleep!\nI picked up his camera and took a photograph of him.\n'Now it's my turn to take a funny photograph!' I laughed.",
+            "sections": [
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – Camping at Stonehenge (p. 27)",
+                "text": "Stonehenge is a landing place for alien spaceships.' The other boys laughed at that idea, but I wasn't laughing.\n'I think this place is scary,' I said.\n'Oh, I don't think it's scary,' said Clara. 'It's beautiful. Especially first thing in the morning.'\n'And I've got some good news,' said Tom. 'We're going to camp here tonight so you can see the sunrise tomorrow morning ... at 5:15.'\n'Camp here?' I asked. I was scared.\n'5:15?' Jad said. 'That's too early!'\nIn the evening, we made a fire and sat in a circle. We toasted marshmallows and drank hot chocolate. The other boys took turns to tell scary stories. They were all having fun and laughing, but I was still scared.\n'I don't feel well,' I said.\n'You should go to bed,' said Jad.\nDuring the night, I woke up in my tent because there was a strange noise.\n'What was that?' I shouted.\nThe strange noise happened again. There was something outside our tent.\n'It could be ... aliens,' I said.\n'Or maybe it's a giant!' said Aziz. He was scared now, too.\nMarcus opened the tent and laughed. There was a sheep, and it was eating our marshmallows.\nTom woke us up early the next morning. It was still dark as we walked to the stones. We stood in the centre of the circle and waited. At exactly 5:00, the sun started to rise.\n'That is beautiful,' said Paolo.\n'It's amazing!' said Marcus. He had his camera, and he was taking a lot of photographs.\n'Aren't you happy you got up early, Jad?' I said. But there was no answer. I turned around and saw him sitting against one of the stones. His eyes were closed, and he was fast asleep!\nI picked up his camera and took a photograph of him.\n'Now it's my turn to take a funny photograph!' I laughed."
+              }
+            ]
           },
           {
             "id": 51301,
@@ -2542,7 +2955,29 @@ window.CURRICULUM_DATA = [
             "id": 515,
             "page": 28,
             "heading": "Lesson 1: The sports centre",
-            "text": "A. Listen and point. Repeat the names of the sports.\n\nASHBY SPORTS CENTRE\nCome to the sports centre and get fit!\nYou can choose from last year's old favourites:\n• swimming   • horse riding   • judo   • sailing   • volleyball   • basketball\n\nAnd, from the beginning of this year, we can give you lessons in these sports:\n• karate   • tennis   • athletics   • gymnastics\n\nCall us on 952841 for more information.\n\nVerbs and sports\nWe play football, tennis, etc.\nWe go swimming, horse riding, etc.\nWe do judo, karate, etc.\nCan you work out the rules?\n\nB. Ask and answer.\nWhat sports would you like to do?\n• I'd like to play volleyball.\n• I'd like to do gymnastics. And I'd like to go horse riding."
+            "text": "A. Listen and point. Repeat the names of the sports.\n\nASHBY SPORTS CENTRE\nCome to the sports centre and get fit!\nYou can choose from last year's old favourites:\n• swimming   • horse riding   • judo   • sailing   • volleyball   • basketball\n\nAnd, from the beginning of this year, we can give you lessons in these sports:\n• karate   • tennis   • athletics   • gymnastics\n\nCall us on 952841 for more information.\n\nVerbs and sports\nWe play football, tennis, etc.\nWe go swimming, horse riding, etc.\nWe do judo, karate, etc.\nCan you work out the rules?\n\nB. Ask and answer.\nWhat sports would you like to do?\n• I'd like to play volleyball.\n• I'd like to do gymnastics. And I'd like to go horse riding.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen and point. Repeat the names of the sports."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "ASHBY SPORTS CENTRE\nCome to the sports centre and get fit!\nYou can choose from last year's old favourites:\n• swimming   • horse riding   • judo   • sailing   • volleyball   • basketball\n\nAnd, from the beginning of this year, we can give you lessons in these sports:\n• karate   • tennis   • athletics   • gymnastics\n\nCall us on 952841 for more information."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Verbs and sports",
+                "text": "Verbs and sports\nWe play football, tennis, etc.\nWe go swimming, horse riding, etc.\nWe do judo, karate, etc.\nCan you work out the rules?"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Ask and answer.\nWhat sports would you like to do?\n• I'd like to play volleyball.\n• I'd like to do gymnastics. And I'd like to go horse riding."
+              }
+            ]
           },
           {
             "id": 51501,
@@ -2705,7 +3140,29 @@ window.CURRICULUM_DATA = [
             "id": 516,
             "page": 29,
             "heading": "Lesson 2: The timetable",
-            "text": "Dave phoned the sports centre and heard a message.\n\nA. Listen to the message. What does Dave have to leave?\nB. Listen and repeat the words.\n[beginners   advanced   team practice]\n\nC. The sports centre sent Dave this leaflet. Ask and answer questions about it.\n• When is the volleyball beginners' class?\n• On Monday, from five o'clock to seven o'clock.\n\nASHBY SPORTS CENTRE\nMen's and boys' lessons: Tuesday, Thursday and Saturday\nWomen's and girls' lessons: Monday, Wednesday and Friday\n\nVolleyball\nBeginners: Mon. 5–7\nTeam practice: Mon. 7–9\n\nAthletics\nStart now!\nWed. and Thur. 5–7\n\nSwimming\nTeam practice:\nThur. 7–9 and Fri. 7–9\n\nTennis\nBeginners: Mon. and Tue. 7–9\nAdvanced: Fri. 5–7 and Sat. 3–5\n\nGymnastics\nBeginners: Tue. and Wed. 7–9\nAdvanced: Thur. and Fri. 7–9\n\nBasketball\nBeginners: Tue. 5–7\nTeam practice: Sat. 3–5\n\nKarate\nLearn a new sport!\nMon. 5–7 and Thur. 5–7\n\nCall 952841 to book a class and for information about other sports.\n\nD. Ask and answer questions. What sports do you want to do?\n• How good are you at volleyball?\n• I'm quite good at volleyball, but I want to practise.\n• I've never played volleyball. I'd like to learn how to play it."
+            "text": "Dave phoned the sports centre and heard a message.\n\nA. Listen to the message. What does Dave have to leave?\nB. Listen and repeat the words.\n[beginners   advanced   team practice]\n\nC. The sports centre sent Dave this leaflet. Ask and answer questions about it.\n• When is the volleyball beginners' class?\n• On Monday, from five o'clock to seven o'clock.\n\nASHBY SPORTS CENTRE\nMen's and boys' lessons: Tuesday, Thursday and Saturday\nWomen's and girls' lessons: Monday, Wednesday and Friday\n\nVolleyball\nBeginners: Mon. 5–7\nTeam practice: Mon. 7–9\n\nAthletics\nStart now!\nWed. and Thur. 5–7\n\nSwimming\nTeam practice:\nThur. 7–9 and Fri. 7–9\n\nTennis\nBeginners: Mon. and Tue. 7–9\nAdvanced: Fri. 5–7 and Sat. 3–5\n\nGymnastics\nBeginners: Tue. and Wed. 7–9\nAdvanced: Thur. and Fri. 7–9\n\nBasketball\nBeginners: Tue. 5–7\nTeam practice: Sat. 3–5\n\nKarate\nLearn a new sport!\nMon. 5–7 and Thur. 5–7\n\nCall 952841 to book a class and for information about other sports.\n\nD. Ask and answer questions. What sports do you want to do?\n• How good are you at volleyball?\n• I'm quite good at volleyball, but I want to practise.\n• I've never played volleyball. I'd like to learn how to play it.",
+            "sections": [
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Dave phoned the sports centre and heard a message."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen to the message. What does Dave have to leave?\nB. Listen and repeat the words.\n[beginners   advanced   team practice]\n\nC. The sports centre sent Dave this leaflet. Ask and answer questions about it.\n• When is the volleyball beginners' class?\n• On Monday, from five o'clock to seven o'clock."
+              },
+              {
+                "kind": "notice",
+                "title": "جدول المركز الرياضي (Timetable)",
+                "text": "ASHBY SPORTS CENTRE\nMen's and boys' lessons: Tuesday, Thursday and Saturday\nWomen's and girls' lessons: Monday, Wednesday and Friday\n\nVolleyball\nBeginners: Mon. 5–7\nTeam practice: Mon. 7–9\n\nAthletics\nStart now!\nWed. and Thur. 5–7\n\nSwimming\nTeam practice:\nThur. 7–9 and Fri. 7–9\n\nTennis\nBeginners: Mon. and Tue. 7–9\nAdvanced: Fri. 5–7 and Sat. 3–5\n\nGymnastics\nBeginners: Tue. and Wed. 7–9\nAdvanced: Thur. and Fri. 7–9\n\nBasketball\nBeginners: Tue. 5–7\nTeam practice: Sat. 3–5\n\nKarate\nLearn a new sport!\nMon. 5–7 and Thur. 5–7\n\nCall 952841 to book a class and for information about other sports."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "D. Ask and answer questions. What sports do you want to do?\n• How good are you at volleyball?\n• I'm quite good at volleyball, but I want to practise.\n• I've never played volleyball. I'd like to learn how to play it."
+              }
+            ]
           },
           {
             "id": 51601,
@@ -2848,7 +3305,24 @@ window.CURRICULUM_DATA = [
             "id": 517,
             "page": 30,
             "heading": "Lesson 3: Booking lessons",
-            "text": "Liz and Dave called the sports centre to find out about lessons.\n\nA. Listen and read. Fill in part of the timetable in your Activity Book.\n\nLiz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock."
+            "text": "Liz and Dave called the sports centre to find out about lessons.\n\nA. Listen and read. Fill in part of the timetable in your Activity Book.\n\nLiz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock.",
+            "sections": [
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Liz and Dave called the sports centre to find out about lessons."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen and read. Fill in part of the timetable in your Activity Book."
+              },
+              {
+                "kind": "dialogue",
+                "title": "حوار حجز الدروس",
+                "text": "Liz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock."
+              }
+            ]
           },
           {
             "id": 51701,
@@ -2968,7 +3442,34 @@ window.CURRICULUM_DATA = [
             "id": 518,
             "page": 31,
             "heading": "Lesson 4: The basketball game",
-            "text": "A. Read and work out the meaning of the words in red.\n\nOpposites\nThis is the result of a basketball game.\nBabil 60   Kirkuk 54\n1. Babil won the game.\n2. Kirkuk lost the game.\n3. Babil beat Kirkuk.\n4. Kirkuk lost to Babil.\n\nB. Read the conversation. What does Samir say? Put each phrase (a–f) in its place (1–6).\nHilal: Samir. That was awful! How did we lose?\nSamir: [1]\nHilal: You? At least you won a few points.\nSamir: [2]\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: [3]\nHilal: Let's have a competition. Just you against me.\nSamir: [4]\nHilal: High jump! But I jumped higher than you last week.\nSamir: [5]\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: [6]\n\nWhat did Samir say?\na. What can we do? We have to get fitter.\nb. That wasn't in a competition. When shall we have it?\nc. What? You won more points than I did. You always do. Let's face it. We're not very fit.\nd. Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\ne. OK. I'll see you next weekend at the sports centre.\nf. It was my fault, Hilal. I was terrible!\n\nC. Listen and check.\nD. Listen. Practise the conversation with your partner.\nHow do the students feel? Friendly? Angry? Happy? Sad?"
+            "text": "A. Read and work out the meaning of the words in red.\n\nOpposites\nThis is the result of a basketball game.\nBabil 60   Kirkuk 54\n1. Babil won the game.\n2. Kirkuk lost the game.\n3. Babil beat Kirkuk.\n4. Kirkuk lost to Babil.\n\nB. Read the conversation. What does Samir say? Put each phrase (a–f) in its place (1–6).\nHilal: Samir. That was awful! How did we lose?\nSamir: [1]\nHilal: You? At least you won a few points.\nSamir: [2]\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: [3]\nHilal: Let's have a competition. Just you against me.\nSamir: [4]\nHilal: High jump! But I jumped higher than you last week.\nSamir: [5]\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: [6]\n\nWhat did Samir say?\na. What can we do? We have to get fitter.\nb. That wasn't in a competition. When shall we have it?\nc. What? You won more points than I did. You always do. Let's face it. We're not very fit.\nd. Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\ne. OK. I'll see you next weekend at the sports centre.\nf. It was my fault, Hilal. I was terrible!\n\nC. Listen and check.\nD. Listen. Practise the conversation with your partner.\nHow do the students feel? Friendly? Angry? Happy? Sad?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read and work out the meaning of the words in red."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Opposites",
+                "text": "Opposites\nThis is the result of a basketball game.\nBabil 60   Kirkuk 54\n1. Babil won the game.\n2. Kirkuk lost the game.\n3. Babil beat Kirkuk.\n4. Kirkuk lost to Babil."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Read the conversation. What does Samir say? Put each phrase (a–f) in its place (1–6)."
+              },
+              {
+                "kind": "dialogue",
+                "title": "حوار مباراة كرة السلة",
+                "text": "Hilal: Samir. That was awful! How did we lose?\nSamir: [1]\nHilal: You? At least you won a few points.\nSamir: [2]\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: [3]\nHilal: Let's have a competition. Just you against me.\nSamir: [4]\nHilal: High jump! But I jumped higher than you last week.\nSamir: [5]\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: [6]"
+              },
+              {
+                "kind": "questions",
+                "title": "خيارات إكمال الحوار",
+                "text": "What did Samir say?\na. What can we do? We have to get fitter.\nb. That wasn't in a competition. When shall we have it?\nc. What? You won more points than I did. You always do. Let's face it. We're not very fit.\nd. Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\ne. OK. I'll see you next weekend at the sports centre.\nf. It was my fault, Hilal. I was terrible!\n\nC. Listen and check.\nD. Listen. Practise the conversation with your partner.\nHow do the students feel? Friendly? Angry? Happy? Sad?"
+              }
+            ]
           },
           {
             "id": 51801,
@@ -3119,7 +3620,24 @@ window.CURRICULUM_DATA = [
             "id": 519,
             "page": 32,
             "heading": "Lesson 5: The Olympic Games",
-            "text": "A. Read about the Olympic Games.\n\nOLYMPIC FACTS AND FIGURES\nThe old Olympic Games took place in Greece 2,000 years ago. In 1896, a Frenchman, Pierre de Coubertin, started the modern Olympic Games. They take place every four years, in a different city each time.\nPierre de Coubertin thought that everybody should enjoy taking part in the Games. He said, 'The most important thing in the Olympic Games is not to win, but to take part.'\nMore than 200 countries took part in the Rio de Janeiro Olympic Games in 2016. Athletes from 87 countries won medals. The athletes competed in 28 different sports.\nThe athletes who come first, second and third win medals. The winner gets a gold medal, the athlete who comes second gets a silver medal, and the third gets a bronze medal.\nThe rings on the Olympic flag show the meeting of athletes from all over the world. The five colours and the white background are the only six colours that were on national flags in 1913, when the Olympic flag was invented.\n\nB. Ask and answer the questions.\n• What do the athletes who come second get?\n• How many countries took part in the Olympic Games in 2016?\n• What do the Olympic rings stand for?\n• Who was Pierre de Coubertin?\n• Did de Coubertin think it was important to win in the Olympic Games?\n• When were the first modern Olympic Games held?\n• How often do the Olympic Games take place?"
+            "text": "A. Read about the Olympic Games.\n\nOLYMPIC FACTS AND FIGURES\nThe old Olympic Games took place in Greece 2,000 years ago. In 1896, a Frenchman, Pierre de Coubertin, started the modern Olympic Games. They take place every four years, in a different city each time.\nPierre de Coubertin thought that everybody should enjoy taking part in the Games. He said, 'The most important thing in the Olympic Games is not to win, but to take part.'\nMore than 200 countries took part in the Rio de Janeiro Olympic Games in 2016. Athletes from 87 countries won medals. The athletes competed in 28 different sports.\nThe athletes who come first, second and third win medals. The winner gets a gold medal, the athlete who comes second gets a silver medal, and the third gets a bronze medal.\nThe rings on the Olympic flag show the meeting of athletes from all over the world. The five colours and the white background are the only six colours that were on national flags in 1913, when the Olympic flag was invented.\n\nB. Ask and answer the questions.\n• What do the athletes who come second get?\n• How many countries took part in the Olympic Games in 2016?\n• What do the Olympic rings stand for?\n• Who was Pierre de Coubertin?\n• Did de Coubertin think it was important to win in the Olympic Games?\n• When were the first modern Olympic Games held?\n• How often do the Olympic Games take place?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read about the Olympic Games."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "OLYMPIC FACTS AND FIGURES\nThe old Olympic Games took place in Greece 2,000 years ago. In 1896, a Frenchman, Pierre de Coubertin, started the modern Olympic Games. They take place every four years, in a different city each time.\nPierre de Coubertin thought that everybody should enjoy taking part in the Games. He said, 'The most important thing in the Olympic Games is not to win, but to take part.'\nMore than 200 countries took part in the Rio de Janeiro Olympic Games in 2016. Athletes from 87 countries won medals. The athletes competed in 28 different sports.\nThe athletes who come first, second and third win medals. The winner gets a gold medal, the athlete who comes second gets a silver medal, and the third gets a bronze medal.\nThe rings on the Olympic flag show the meeting of athletes from all over the world. The five colours and the white background are the only six colours that were on national flags in 1913, when the Olympic flag was invented."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Ask and answer the questions.\n• What do the athletes who come second get?\n• How many countries took part in the Olympic Games in 2016?\n• What do the Olympic rings stand for?\n• Who was Pierre de Coubertin?\n• Did de Coubertin think it was important to win in the Olympic Games?\n• When were the first modern Olympic Games held?\n• How often do the Olympic Games take place?"
+              }
+            ]
           },
           {
             "id": 51901,
@@ -3237,7 +3755,19 @@ window.CURRICULUM_DATA = [
             "id": 520,
             "page": 33,
             "heading": "Lesson 6: Olympic superstars",
-            "text": "A. Read. Which record do you think is the most interesting?\n\nOlympic superstars\nThe Olympic Games are a source of inspiration for people around the world. It's a special kind of person who can train for hours every single day and eat a special and controlled diet. Sprinters train for years for a race that might last less than ten seconds. Athletes who take part in the long jump only need six seconds.\nNot all of us can go to the Olympics (although some of you might), but we can all learn from an Olympian's dedication and hard work. Here are some amazing records to inspire us:\n\nBack in 1988, Florence Griffith Joyner, from the USA, ran the fastest women's 100 metres in Olympic history. Her time was 10.62 seconds. Her record has lasted for well over 30 years.\n\nMichael Phelps, also from the USA, has the record for the biggest number of Olympic gold medals – 23! However, in total he has won 28 medals. He won them across four Olympic Games, between 2004 and 2016.\n\nThe youngest person ever to win an Olympic medal in an individual event was Danish swimmer Inge Sørensen, back in 1936. She was only 12 years and 24 days old.\n\nOn the other hand, the oldest person to win a gold medal was Oscar Swahn from Sweden. He was 64 years and 280 days old when he won his gold medal for shooting.\n\nChina is the best at table tennis. Since 1988, China has won 28 gold medals. South Korea has won three times and Sweden has won once. No other country has won a gold medal for table tennis at the Olympics. Ma Long won the gold for China at the 2016 Rio de Janeiro Olympics.\n\nSerena Williams is probably the greatest tennis player of all time. She has won four gold medals and 23 of the biggest tennis competitions in the world.\n\nThe Olympic record for the longest jump is held by Bob Beamon. In 1968, in the Mexico City Olympics, he jumped so far (8.90 m) that the judges had to find another tape measure – the equipment they had was too short!"
+            "text": "A. Read. Which record do you think is the most interesting?\n\nOlympic superstars\nThe Olympic Games are a source of inspiration for people around the world. It's a special kind of person who can train for hours every single day and eat a special and controlled diet. Sprinters train for years for a race that might last less than ten seconds. Athletes who take part in the long jump only need six seconds.\nNot all of us can go to the Olympics (although some of you might), but we can all learn from an Olympian's dedication and hard work. Here are some amazing records to inspire us:\n\nBack in 1988, Florence Griffith Joyner, from the USA, ran the fastest women's 100 metres in Olympic history. Her time was 10.62 seconds. Her record has lasted for well over 30 years.\n\nMichael Phelps, also from the USA, has the record for the biggest number of Olympic gold medals – 23! However, in total he has won 28 medals. He won them across four Olympic Games, between 2004 and 2016.\n\nThe youngest person ever to win an Olympic medal in an individual event was Danish swimmer Inge Sørensen, back in 1936. She was only 12 years and 24 days old.\n\nOn the other hand, the oldest person to win a gold medal was Oscar Swahn from Sweden. He was 64 years and 280 days old when he won his gold medal for shooting.\n\nChina is the best at table tennis. Since 1988, China has won 28 gold medals. South Korea has won three times and Sweden has won once. No other country has won a gold medal for table tennis at the Olympics. Ma Long won the gold for China at the 2016 Rio de Janeiro Olympics.\n\nSerena Williams is probably the greatest tennis player of all time. She has won four gold medals and 23 of the biggest tennis competitions in the world.\n\nThe Olympic record for the longest jump is held by Bob Beamon. In 1968, in the Mexico City Olympics, he jumped so far (8.90 m) that the judges had to find another tape measure – the equipment they had was too short!",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read. Which record do you think is the most interesting?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Olympic superstars\nThe Olympic Games are a source of inspiration for people around the world. It's a special kind of person who can train for hours every single day and eat a special and controlled diet. Sprinters train for years for a race that might last less than ten seconds. Athletes who take part in the long jump only need six seconds.\nNot all of us can go to the Olympics (although some of you might), but we can all learn from an Olympian's dedication and hard work. Here are some amazing records to inspire us:\n\nBack in 1988, Florence Griffith Joyner, from the USA, ran the fastest women's 100 metres in Olympic history. Her time was 10.62 seconds. Her record has lasted for well over 30 years.\n\nMichael Phelps, also from the USA, has the record for the biggest number of Olympic gold medals – 23! However, in total he has won 28 medals. He won them across four Olympic Games, between 2004 and 2016.\n\nThe youngest person ever to win an Olympic medal in an individual event was Danish swimmer Inge Sørensen, back in 1936. She was only 12 years and 24 days old.\n\nOn the other hand, the oldest person to win a gold medal was Oscar Swahn from Sweden. He was 64 years and 280 days old when he won his gold medal for shooting.\n\nChina is the best at table tennis. Since 1988, China has won 28 gold medals. South Korea has won three times and Sweden has won once. No other country has won a gold medal for table tennis at the Olympics. Ma Long won the gold for China at the 2016 Rio de Janeiro Olympics.\n\nSerena Williams is probably the greatest tennis player of all time. She has won four gold medals and 23 of the biggest tennis competitions in the world.\n\nThe Olympic record for the longest jump is held by Bob Beamon. In 1968, in the Mexico City Olympics, he jumped so far (8.90 m) that the judges had to find another tape measure – the equipment they had was too short!"
+              }
+            ]
           },
           {
             "id": 52001,
@@ -3344,7 +3874,44 @@ window.CURRICULUM_DATA = [
             "id": 521,
             "page": 34,
             "heading": "Lesson 7: Changes",
-            "text": "Saad does judo. The editor of Saad's school magazine asked him to write a paragraph about it.\n\nA. Study how Saad planned his paragraph.\nFirst, he made some notes.\n• one day, do judo for my country\n• no friends, now have lots\n• didn't like competitions, now love them\n• was shy, now confident\n• was weak, unfit, now strong\n• schoolwork was bad, now good at it\n\nThen, he put his notes in order and added some words.\nDoing judo has changed my personality and my life.\nExamples:\n1. personality – was shy, now confident\n2. good for health – was weak + unfit, now strong, fitter\n3. good for schoolwork – was bad, now good at it\n4. no friends, now have lots\n5. like competitions, hate losing\n6. one day, do judo for my country\n\nB. Read Saad's article. What did he write that was not in his notes?\nI used to be shy\nby Saad Salih, Year 8\nI started doing judo two years ago, and it has changed my personality and my life. I used to be very shy, but judo has given me confidence. Judo has also been good for my health. I used to be very unhealthy and unfit. I could not run very fast, and I was often ill. Now I am much stronger and fitter. I also used to be lazy, but now I train every day and I enjoy it. My teachers say that my schoolwork is better now. I used to be bad at it, but now I get good marks all the time. Before I started doing judo, I used to have no friends. I don't know why. Now I have lots. I also used to be afraid of competitions and exams. Now I really enjoy competing against other people, and I hate losing. One day, I hope to do judo for Iraq.\n\nC. Find words that mean the following:\n1. what kind of person you are\n2. the opposite of 'shyness'\n3. practise\n\nTalking about changes\nI used to be shy, but now I'm confident.\nI used to have no friends, but now I have lots.\nTalk about things you used to do but don't do anymore."
+            "text": "Saad does judo. The editor of Saad's school magazine asked him to write a paragraph about it.\n\nA. Study how Saad planned his paragraph.\nFirst, he made some notes.\n• one day, do judo for my country\n• no friends, now have lots\n• didn't like competitions, now love them\n• was shy, now confident\n• was weak, unfit, now strong\n• schoolwork was bad, now good at it\n\nThen, he put his notes in order and added some words.\nDoing judo has changed my personality and my life.\nExamples:\n1. personality – was shy, now confident\n2. good for health – was weak + unfit, now strong, fitter\n3. good for schoolwork – was bad, now good at it\n4. no friends, now have lots\n5. like competitions, hate losing\n6. one day, do judo for my country\n\nB. Read Saad's article. What did he write that was not in his notes?\nI used to be shy\nby Saad Salih, Year 8\nI started doing judo two years ago, and it has changed my personality and my life. I used to be very shy, but judo has given me confidence. Judo has also been good for my health. I used to be very unhealthy and unfit. I could not run very fast, and I was often ill. Now I am much stronger and fitter. I also used to be lazy, but now I train every day and I enjoy it. My teachers say that my schoolwork is better now. I used to be bad at it, but now I get good marks all the time. Before I started doing judo, I used to have no friends. I don't know why. Now I have lots. I also used to be afraid of competitions and exams. Now I really enjoy competing against other people, and I hate losing. One day, I hope to do judo for Iraq.\n\nC. Find words that mean the following:\n1. what kind of person you are\n2. the opposite of 'shyness'\n3. practise\n\nTalking about changes\nI used to be shy, but now I'm confident.\nI used to have no friends, but now I have lots.\nTalk about things you used to do but don't do anymore.",
+            "sections": [
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Saad does judo. The editor of Saad's school magazine asked him to write a paragraph about it."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Study how Saad planned his paragraph.\nFirst, he made some notes.\n• one day, do judo for my country\n• no friends, now have lots\n• didn't like competitions, now love them\n• was shy, now confident\n• was weak, unfit, now strong\n• schoolwork was bad, now good at it"
+              },
+              {
+                "kind": "tips",
+                "title": "ملاحظات تخطيط الفقرة (Saad's notes)",
+                "text": "Then, he put his notes in order and added some words.\nDoing judo has changed my personality and my life.\nExamples:\n1. personality – was shy, now confident\n2. good for health – was weak + unfit, now strong, fitter\n3. good for schoolwork – was bad, now good at it\n4. no friends, now have lots\n5. like competitions, hate losing\n6. one day, do judo for my country"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Read Saad's article. What did he write that was not in his notes?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "I used to be shy\nby Saad Salih, Year 8\nI started doing judo two years ago, and it has changed my personality and my life. I used to be very shy, but judo has given me confidence. Judo has also been good for my health. I used to be very unhealthy and unfit. I could not run very fast, and I was often ill. Now I am much stronger and fitter. I also used to be lazy, but now I train every day and I enjoy it. My teachers say that my schoolwork is better now. I used to be bad at it, but now I get good marks all the time. Before I started doing judo, I used to have no friends. I don't know why. Now I have lots. I also used to be afraid of competitions and exams. Now I really enjoy competing against other people, and I hate losing. One day, I hope to do judo for Iraq."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Find words that mean the following:\n1. what kind of person you are\n2. the opposite of 'shyness'\n3. practise"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Talking about changes",
+                "text": "Talking about changes\nI used to be shy, but now I'm confident.\nI used to have no friends, but now I have lots.\nTalk about things you used to do but don't do anymore."
+              }
+            ]
           },
           {
             "id": 52101,
@@ -3489,7 +4056,34 @@ window.CURRICULUM_DATA = [
             "id": 522,
             "page": 35,
             "heading": "Lesson 8: Have fun with words!",
-            "text": "You practised saying a tongue-twister last year. How fast can you say it now?\n\nA. Listen and say.\nShe sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure.\n\nIt is difficult to say – it twists your tongue – because most of the words begin with 'sh' or 's' sounds. That's what a tongue-twister is – a sentence or two where the words begin with one or two sounds.\n\nB. Listen and try saying another one.\nPeter Piper pecked a pot of pickled pepper.\n\nTongue-twisters don't have very much meaning, but they are funny. They are easy to make. This is what you do:\n1. First, choose a sound, for example, 'b'. Make a list of all the nouns and names you can think of that start with 'b'.\nExamples: Badria, Bashir, brother, ball, bag, balloon, bakery, banana, bed, bicycle, bird, boat, book, boy, bread, bus\n2. Next, make a list of all the verbs you can think of that start with 'b'.\nExamples: bought, brought, broke, brushed, began\n3. Then, make a list of all the describing words (adjectives and adverbs) you can think of beginning with 'b'.\nExamples: big, brown, bad, blue, black, beautiful, busy, badly\n4. Finally, try to make a sentence with five or six of the words. You will probably need to use some words that don't begin with 'b'.\nExamples: the, a, an, and, he, she"
+            "text": "You practised saying a tongue-twister last year. How fast can you say it now?\n\nA. Listen and say.\nShe sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure.\n\nIt is difficult to say – it twists your tongue – because most of the words begin with 'sh' or 's' sounds. That's what a tongue-twister is – a sentence or two where the words begin with one or two sounds.\n\nB. Listen and try saying another one.\nPeter Piper pecked a pot of pickled pepper.\n\nTongue-twisters don't have very much meaning, but they are funny. They are easy to make. This is what you do:\n1. First, choose a sound, for example, 'b'. Make a list of all the nouns and names you can think of that start with 'b'.\nExamples: Badria, Bashir, brother, ball, bag, balloon, bakery, banana, bed, bicycle, bird, boat, book, boy, bread, bus\n2. Next, make a list of all the verbs you can think of that start with 'b'.\nExamples: bought, brought, broke, brushed, began\n3. Then, make a list of all the describing words (adjectives and adverbs) you can think of beginning with 'b'.\nExamples: big, brown, bad, blue, black, beautiful, busy, badly\n4. Finally, try to make a sentence with five or six of the words. You will probably need to use some words that don't begin with 'b'.\nExamples: the, a, an, and, he, she",
+            "sections": [
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "You practised saying a tongue-twister last year. How fast can you say it now?"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen and say.\nShe sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "It is difficult to say – it twists your tongue – because most of the words begin with 'sh' or 's' sounds. That's what a tongue-twister is – a sentence or two where the words begin with one or two sounds."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen and try saying another one.\nPeter Piper pecked a pot of pickled pepper."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Tongue-twisters don't have very much meaning, but they are funny. They are easy to make. This is what you do:\n1. First, choose a sound, for example, 'b'. Make a list of all the nouns and names you can think of that start with 'b'.\nExamples: Badria, Bashir, brother, ball, bag, balloon, bakery, banana, bed, bicycle, bird, boat, book, boy, bread, bus\n2. Next, make a list of all the verbs you can think of that start with 'b'.\nExamples: bought, brought, broke, brushed, began\n3. Then, make a list of all the describing words (adjectives and adverbs) you can think of beginning with 'b'.\nExamples: big, brown, bad, blue, black, beautiful, busy, badly\n4. Finally, try to make a sentence with five or six of the words. You will probably need to use some words that don't begin with 'b'.\nExamples: the, a, an, and, he, she"
+              }
+            ]
           },
           {
             "id": 52201,
@@ -3624,7 +4218,19 @@ window.CURRICULUM_DATA = [
             "id": 523,
             "page": 36,
             "heading": "Unit 3 Round up",
-            "text": "A. In this unit, you have practised:\n\n1. Talking about which sports you would like to do or play\n• What sports would you like to do?\n• I'd like to play tennis.\n• I'd like to do athletics.\n\n2. Asking and answering questions about a timetable\n• When is the advanced horse riding class?\n• On Saturday, from three o'clock to five o'clock in the afternoon.\n\n3. Asking and answering questions about how good people are at sport\n• How good are you at volleyball?\n• I'm quite good, but I'd like to practise.\n• I've never played volleyball. I'd like to learn.\n\n4. Saying numbers and years\n• 28.28 seconds: twenty-eight point two eight seconds\n• 1996: nineteen ninety-six\n• 2015: two thousand and fifteen\n\n5. Describing changes\nI used to have no friends, but now I have lots.\nI used to be lazy, but now I work hard.\n\n6. And you have ...\n• used information from conversations to fill in a timetable.\n• performed a conversation.\n• written sentences to make a story.\n• practised finding information quickly in texts.\n• found new words and worked out their meanings as you read.\n• written a paragraph."
+            "text": "A. In this unit, you have practised:\n\n1. Talking about which sports you would like to do or play\n• What sports would you like to do?\n• I'd like to play tennis.\n• I'd like to do athletics.\n\n2. Asking and answering questions about a timetable\n• When is the advanced horse riding class?\n• On Saturday, from three o'clock to five o'clock in the afternoon.\n\n3. Asking and answering questions about how good people are at sport\n• How good are you at volleyball?\n• I'm quite good, but I'd like to practise.\n• I've never played volleyball. I'd like to learn.\n\n4. Saying numbers and years\n• 28.28 seconds: twenty-eight point two eight seconds\n• 1996: nineteen ninety-six\n• 2015: two thousand and fifteen\n\n5. Describing changes\nI used to have no friends, but now I have lots.\nI used to be lazy, but now I work hard.\n\n6. And you have ...\n• used information from conversations to fill in a timetable.\n• performed a conversation.\n• written sentences to make a story.\n• practised finding information quickly in texts.\n• found new words and worked out their meanings as you read.\n• written a paragraph.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "ملخص الوحدة",
+                "text": "A. In this unit, you have practised:"
+              },
+              {
+                "kind": "tips",
+                "title": "1. Talking about which sports you would like to do or play",
+                "text": "1. Talking about which sports you would like to do or play\n• What sports would you like to do?\n• I'd like to play tennis.\n• I'd like to do athletics.\n\n2. Asking and answering questions about a timetable\n• When is the advanced horse riding class?\n• On Saturday, from three o'clock to five o'clock in the afternoon.\n\n3. Asking and answering questions about how good people are at sport\n• How good are you at volleyball?\n• I'm quite good, but I'd like to practise.\n• I've never played volleyball. I'd like to learn.\n\n4. Saying numbers and years\n• 28.28 seconds: twenty-eight point two eight seconds\n• 1996: nineteen ninety-six\n• 2015: two thousand and fifteen\n\n5. Describing changes\nI used to have no friends, but now I have lots.\nI used to be lazy, but now I work hard.\n\n6. And you have ...\n• used information from conversations to fill in a timetable.\n• performed a conversation.\n• written sentences to make a story.\n• practised finding information quickly in texts.\n• found new words and worked out their meanings as you read.\n• written a paragraph."
+              }
+            ]
           },
           {
             "id": 52301,
@@ -3782,13 +4388,32 @@ window.CURRICULUM_DATA = [
             "id": 524,
             "page": 37,
             "heading": "Story time: Jad and Johnny – The football match (p. 37)",
-            "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. Who do they play a football match against?\n3. Why do the other boys laugh at Johnny?\n\n'I hope you like football,' said Tom. We were in Munich, in southern Germany.\n'I love it!' Aziz shouted. 'I'd like to be a footballer when I'm older.'\n'Me too!' said Paolo.\n'Good,' Tom said. We got out of the minibus and looked up. We were outside of the Allianz Arena, Bayern Munich's football stadium.\n'I don't know anything about football,' said Marcus. 'But that's a strange looking stadium.'\n'It can completely change colour!' said Tom. 'When the lights are turned on, you can see it from Austria. Let's take a tour.'\nWe were standing in front of a big door. Behind the door was Bayern Munich's trophy room.\n'So, are Bayern Munich a good team?' asked Marcus.\n'Why don't you open the door and see?' suggested Paolo.\nMarcus opened the door, and his mouth hung open. 'Wow!' he gasped. There were nearly a hundred trophies in the room – league trophies, cups, Champions League trophies.\nSuddenly, a woman came into the room. She was wearing a Bayern Munich tracksuit.\n'Excuse me,' she said. 'But my team are training on the pitch, and they need some more players for a practice match. Do you guys play football?'\n'Um ... not really,' said Marcus.\n'I do!' said Aziz. He was very excited. 'Come on guys. Let's do it!'\nWe walked onto the pitch and saw the other team.\n'They're young girls!' said Aziz.\n'That's right,' said the woman in"
+            "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. Who do they play a football match against?\n3. Why do the other boys laugh at Johnny?\n\n'I hope you like football,' said Tom. We were in Munich, in southern Germany.\n'I love it!' Aziz shouted. 'I'd like to be a footballer when I'm older.'\n'Me too!' said Paolo.\n'Good,' Tom said. We got out of the minibus and looked up. We were outside of the Allianz Arena, Bayern Munich's football stadium.\n'I don't know anything about football,' said Marcus. 'But that's a strange looking stadium.'\n'It can completely change colour!' said Tom. 'When the lights are turned on, you can see it from Austria. Let's take a tour.'\nWe were standing in front of a big door. Behind the door was Bayern Munich's trophy room.\n'So, are Bayern Munich a good team?' asked Marcus.\n'Why don't you open the door and see?' suggested Paolo.\nMarcus opened the door, and his mouth hung open. 'Wow!' he gasped. There were nearly a hundred trophies in the room – league trophies, cups, Champions League trophies.\nSuddenly, a woman came into the room. She was wearing a Bayern Munich tracksuit.\n'Excuse me,' she said. 'But my team are training on the pitch, and they need some more players for a practice match. Do you guys play football?'\n'Um ... not really,' said Marcus.\n'I do!' said Aziz. He was very excited. 'Come on guys. Let's do it!'\nWe walked onto the pitch and saw the other team.\n'They're young girls!' said Aziz.\n'That's right,' said the woman in",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ما قبل القراءة (Find out)",
+                "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. Who do they play a football match against?\n3. Why do the other boys laugh at Johnny?"
+              },
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The football match (p. 37)",
+                "text": "'I hope you like football,' said Tom. We were in Munich, in southern Germany.\n'I love it!' Aziz shouted. 'I'd like to be a footballer when I'm older.'\n'Me too!' said Paolo.\n'Good,' Tom said. We got out of the minibus and looked up. We were outside of the Allianz Arena, Bayern Munich's football stadium.\n'I don't know anything about football,' said Marcus. 'But that's a strange looking stadium.'\n'It can completely change colour!' said Tom. 'When the lights are turned on, you can see it from Austria. Let's take a tour.'\nWe were standing in front of a big door. Behind the door was Bayern Munich's trophy room.\n'So, are Bayern Munich a good team?' asked Marcus.\n'Why don't you open the door and see?' suggested Paolo.\nMarcus opened the door, and his mouth hung open. 'Wow!' he gasped. There were nearly a hundred trophies in the room – league trophies, cups, Champions League trophies.\nSuddenly, a woman came into the room. She was wearing a Bayern Munich tracksuit.\n'Excuse me,' she said. 'But my team are training on the pitch, and they need some more players for a practice match. Do you guys play football?'\n'Um ... not really,' said Marcus.\n'I do!' said Aziz. He was very excited. 'Come on guys. Let's do it!'\nWe walked onto the pitch and saw the other team.\n'They're young girls!' said Aziz.\n'That's right,' said the woman in"
+              }
+            ]
           },
           {
             "id": 525,
             "page": 38,
             "heading": "Story time: Jad and Johnny – The football match (p. 38)",
-            "text": "the tracksuit. 'They are some of the Munich Under-12's girls team.'\nAziz smiled at us. 'We're going to win,' he said. 'It's going to be easy!'\n'I'm not sure, Aziz,' Jad said as we watched the girls practising.\n'I used to play for my school team in Algeria,' he replied. 'I was the best player!'\n'I'm quite good at football, too,' I said.\n'I'm not very good,' said Marcus. 'I'll be the goalkeeper.'\nThe match started, and Jad passed the ball to me.\n'Johnny! Give me the ball!' shouted Aziz. I tried to pass the ball to him, but one of the girls got it first. She went past me, then past Jad and then past Paolo. Then she kicked the ball very hard, and it went past Marcus and into the goal. It was 1-0 to the other team.\n'Why didn't you catch it, Marcus?' I shouted. 'Use your hands!'\nAfter ten minutes, it was 4-0. The girls were too good. By the end of the match, they won 9-0. We were all very tired and disappointed.\n'Never mind,' said Tom. 'I have some good news. I've got tickets to watch the match tonight.'\n'Come on, Munich!' I shouted. We were watching Bayern Munich against Real Madrid, and we were very close to the pitch. It was a great match, and Bayern Munich were winning 3-1.\n'Never mind about the match we lost,' I said to the other boys. 'It's been a great day.'\nThen the goalkeeper kicked the ball, but it went wrong. The ball left the pitch and went smack – straight into my face!\n'Ow!' I cried.\n'Why didn't you catch it, Johnny?' asked Marcus. 'Use your hands!'\nThe other boys laughed. My face hurt, but I laughed, too.\n'Very funny, Marcus,' I said."
+            "text": "the tracksuit. 'They are some of the Munich Under-12's girls team.'\nAziz smiled at us. 'We're going to win,' he said. 'It's going to be easy!'\n'I'm not sure, Aziz,' Jad said as we watched the girls practising.\n'I used to play for my school team in Algeria,' he replied. 'I was the best player!'\n'I'm quite good at football, too,' I said.\n'I'm not very good,' said Marcus. 'I'll be the goalkeeper.'\nThe match started, and Jad passed the ball to me.\n'Johnny! Give me the ball!' shouted Aziz. I tried to pass the ball to him, but one of the girls got it first. She went past me, then past Jad and then past Paolo. Then she kicked the ball very hard, and it went past Marcus and into the goal. It was 1-0 to the other team.\n'Why didn't you catch it, Marcus?' I shouted. 'Use your hands!'\nAfter ten minutes, it was 4-0. The girls were too good. By the end of the match, they won 9-0. We were all very tired and disappointed.\n'Never mind,' said Tom. 'I have some good news. I've got tickets to watch the match tonight.'\n'Come on, Munich!' I shouted. We were watching Bayern Munich against Real Madrid, and we were very close to the pitch. It was a great match, and Bayern Munich were winning 3-1.\n'Never mind about the match we lost,' I said to the other boys. 'It's been a great day.'\nThen the goalkeeper kicked the ball, but it went wrong. The ball left the pitch and went smack – straight into my face!\n'Ow!' I cried.\n'Why didn't you catch it, Johnny?' asked Marcus. 'Use your hands!'\nThe other boys laughed. My face hurt, but I laughed, too.\n'Very funny, Marcus,' I said.",
+            "sections": [
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The football match (p. 38)",
+                "text": "the tracksuit. 'They are some of the Munich Under-12's girls team.'\nAziz smiled at us. 'We're going to win,' he said. 'It's going to be easy!'\n'I'm not sure, Aziz,' Jad said as we watched the girls practising.\n'I used to play for my school team in Algeria,' he replied. 'I was the best player!'\n'I'm quite good at football, too,' I said.\n'I'm not very good,' said Marcus. 'I'll be the goalkeeper.'\nThe match started, and Jad passed the ball to me.\n'Johnny! Give me the ball!' shouted Aziz. I tried to pass the ball to him, but one of the girls got it first. She went past me, then past Jad and then past Paolo. Then she kicked the ball very hard, and it went past Marcus and into the goal. It was 1-0 to the other team.\n'Why didn't you catch it, Marcus?' I shouted. 'Use your hands!'\nAfter ten minutes, it was 4-0. The girls were too good. By the end of the match, they won 9-0. We were all very tired and disappointed.\n'Never mind,' said Tom. 'I have some good news. I've got tickets to watch the match tonight.'\n'Come on, Munich!' I shouted. We were watching Bayern Munich against Real Madrid, and we were very close to the pitch. It was a great match, and Bayern Munich were winning 3-1.\n'Never mind about the match we lost,' I said to the other boys. 'It's been a great day.'\nThen the goalkeeper kicked the ball, but it went wrong. The ball left the pitch and went smack – straight into my face!\n'Ow!' I cried.\n'Why didn't you catch it, Johnny?' asked Marcus. 'Use your hands!'\nThe other boys laughed. My face hurt, but I laughed, too.\n'Very funny, Marcus,' I said."
+              }
+            ]
           },
           {
             "id": 52401,
@@ -3889,13 +4514,47 @@ window.CURRICULUM_DATA = [
             "id": 526,
             "page": 39,
             "heading": "Project 2: Different sports (p. 39)",
-            "text": "A. Look at the photographs and answer the questions about each sport.\n1. Do you know this sport?   2. Have you ever done it?   3. Would you like to try it?\n\nB. Now read about the three sports. Are the sentences true or false?\n1. Skateboarding is a very old sport.\n2. You can only skateboard in skateparks.\n3. You can play Ultimate with two people.\n4. You need a lot of space to play Ultimate.\n5. Surfing is an old sport.\n6. Surfers always try to win.\n\nTry a new sport!\nSkateboarding began in the USA in the 1940s. In skateboarding, you ride a skateboard and do tricks. You can do skateboarding anywhere with a smooth surface to skate on, but many cities have skateparks designed for skateboarding. You can do it with your friends, but you don't play against anyone. You have to be fit and have strong legs. Most people skateboard to have fun and improve, but the sport has recently been added to the Olympics!\n\nUltimate is quite a new sport. It started in the USA in 1967, and it is similar to football or American football. In Ultimate, you throw a round disc called a Frisbee to your teammates. There are seven players on each team. You play on a big field, and when a player catches the Frisbee at the end of the pitch, their team gets a point.\n\nSurfing is not new – hundreds of years ago, there were surfers in the Pacific Ocean. Surfers swim into the ocean with a surfboard. When a wave comes, they stand up on their board, and the wave moves them towards the beach. Most people surf for fun, but it is a sport, too. Judges give surfers a score, and the surfer with the highest score wins the competition.\n\nC. Which of the three sports would you like to try? Why?"
+            "text": "A. Look at the photographs and answer the questions about each sport.\n1. Do you know this sport?   2. Have you ever done it?   3. Would you like to try it?\n\nB. Now read about the three sports. Are the sentences true or false?\n1. Skateboarding is a very old sport.\n2. You can only skateboard in skateparks.\n3. You can play Ultimate with two people.\n4. You need a lot of space to play Ultimate.\n5. Surfing is an old sport.\n6. Surfers always try to win.\n\nTry a new sport!\nSkateboarding began in the USA in the 1940s. In skateboarding, you ride a skateboard and do tricks. You can do skateboarding anywhere with a smooth surface to skate on, but many cities have skateparks designed for skateboarding. You can do it with your friends, but you don't play against anyone. You have to be fit and have strong legs. Most people skateboard to have fun and improve, but the sport has recently been added to the Olympics!\n\nUltimate is quite a new sport. It started in the USA in 1967, and it is similar to football or American football. In Ultimate, you throw a round disc called a Frisbee to your teammates. There are seven players on each team. You play on a big field, and when a player catches the Frisbee at the end of the pitch, their team gets a point.\n\nSurfing is not new – hundreds of years ago, there were surfers in the Pacific Ocean. Surfers swim into the ocean with a surfboard. When a wave comes, they stand up on their board, and the wave moves them towards the beach. Most people surf for fun, but it is a sport, too. Judges give surfers a score, and the surfer with the highest score wins the competition.\n\nC. Which of the three sports would you like to try? Why?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at the photographs and answer the questions about each sport.\n1. Do you know this sport?   2. Have you ever done it?   3. Would you like to try it?\n\nB. Now read about the three sports. Are the sentences true or false?\n1. Skateboarding is a very old sport.\n2. You can only skateboard in skateparks.\n3. You can play Ultimate with two people.\n4. You need a lot of space to play Ultimate.\n5. Surfing is an old sport.\n6. Surfers always try to win."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Try a new sport!\nSkateboarding began in the USA in the 1940s. In skateboarding, you ride a skateboard and do tricks. You can do skateboarding anywhere with a smooth surface to skate on, but many cities have skateparks designed for skateboarding. You can do it with your friends, but you don't play against anyone. You have to be fit and have strong legs. Most people skateboard to have fun and improve, but the sport has recently been added to the Olympics!\n\nUltimate is quite a new sport. It started in the USA in 1967, and it is similar to football or American football. In Ultimate, you throw a round disc called a Frisbee to your teammates. There are seven players on each team. You play on a big field, and when a player catches the Frisbee at the end of the pitch, their team gets a point.\n\nSurfing is not new – hundreds of years ago, there were surfers in the Pacific Ocean. Surfers swim into the ocean with a surfboard. When a wave comes, they stand up on their board, and the wave moves them towards the beach. Most people surf for fun, but it is a sport, too. Judges give surfers a score, and the surfer with the highest score wins the competition."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Which of the three sports would you like to try? Why?"
+              }
+            ]
           },
           {
             "id": 52602,
             "page": 40,
             "heading": "Project 2: Different sports (p. 40)",
-            "text": "D. Read about three people and complete the table.\n\nMason:\nHello. My name is Mason. I'm 12, and I'm from England. I like lots of different sports, but my favourite sport is swimming. I think it's because I love being in the water. I go swimming twice a week, but I'm not very good at it!\n\nDania:\nHi there, I'm Dania. I'm from Iraq, and I'm 12 years old. My favourite sport is athletics. I like it because I love running. I do athletics three times a week, and I'm quite good at it. I usually do athletics with my friends, but I sometimes go with my brother.\n\nOtto:\nHi. My name is Otto. I'm 13, and I'm from Germany. My favourite sport is football because I like playing in a team. I'm very good at football, and I play on the school football team. We practise twice a week, and we play a match at three o'clock every Saturday.\n\nE. Which of the sports from the magazine article do you think Mason, Dania and Otto would like to try? Why?"
+            "text": "D. Read about three people and complete the table.\n\nMason:\nHello. My name is Mason. I'm 12, and I'm from England. I like lots of different sports, but my favourite sport is swimming. I think it's because I love being in the water. I go swimming twice a week, but I'm not very good at it!\n\nDania:\nHi there, I'm Dania. I'm from Iraq, and I'm 12 years old. My favourite sport is athletics. I like it because I love running. I do athletics three times a week, and I'm quite good at it. I usually do athletics with my friends, but I sometimes go with my brother.\n\nOtto:\nHi. My name is Otto. I'm 13, and I'm from Germany. My favourite sport is football because I like playing in a team. I'm very good at football, and I play on the school football team. We practise twice a week, and we play a match at three o'clock every Saturday.\n\nE. Which of the sports from the magazine article do you think Mason, Dania and Otto would like to try? Why?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "D. Read about three people and complete the table."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Mason:\nHello. My name is Mason. I'm 12, and I'm from England. I like lots of different sports, but my favourite sport is swimming. I think it's because I love being in the water. I go swimming twice a week, but I'm not very good at it!\n\nDania:\nHi there, I'm Dania. I'm from Iraq, and I'm 12 years old. My favourite sport is athletics. I like it because I love running. I do athletics three times a week, and I'm quite good at it. I usually do athletics with my friends, but I sometimes go with my brother.\n\nOtto:\nHi. My name is Otto. I'm 13, and I'm from Germany. My favourite sport is football because I like playing in a team. I'm very good at football, and I play on the school football team. We practise twice a week, and we play a match at three o'clock every Saturday."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "E. Which of the sports from the magazine article do you think Mason, Dania and Otto would like to try? Why?"
+              }
+            ]
           },
           {
             "id": 5261,
@@ -3921,19 +4580,54 @@ window.CURRICULUM_DATA = [
                   }
                 ]
               }
-            ]
+            ],
+            "hide_text_when_exercises": true
           },
           {
             "id": 527,
             "page": 41,
             "heading": "Project 2: The sports survey (p. 41)",
-            "text": "A. Umar and Ali are talking about sport. Listen and answer the questions.\n1. What do they disagree about?\n2. What is a survey?\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQ1: What sports _______¹ you do?\nQ2: What is your _______² sport?\nQ3: How _______³ do you do sport?\nQ4: Which new sport _______⁴ you _______⁵ to try?\n\nC. Umar and Ali have finished their survey. Here are the results of one of their questions. Which question is it?\n• Every day: 7\n• Three to six times a week: 4\n• Twice a week: 11\n• Once a week: 4\n• Less than once a week: 8\n• Never: 2\n\nD. Look at the results again and answer the questions.\n1. How many people did they ask?\n2. How many people do sport twice a week?\n3. How many people never do sport?"
+            "text": "A. Umar and Ali are talking about sport. Listen and answer the questions.\n1. What do they disagree about?\n2. What is a survey?\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQ1: What sports _______¹ you do?\nQ2: What is your _______² sport?\nQ3: How _______³ do you do sport?\nQ4: Which new sport _______⁴ you _______⁵ to try?\n\nC. Umar and Ali have finished their survey. Here are the results of one of their questions. Which question is it?\n• Every day: 7\n• Three to six times a week: 4\n• Twice a week: 11\n• Once a week: 4\n• Less than once a week: 8\n• Never: 2\n\nD. Look at the results again and answer the questions.\n1. How many people did they ask?\n2. How many people do sport twice a week?\n3. How many people never do sport?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Umar and Ali are talking about sport. Listen and answer the questions.\n1. What do they disagree about?\n2. What is a survey?\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQ1: What sports _______¹ you do?\nQ2: What is your _______² sport?\nQ3: How _______³ do you do sport?\nQ4: Which new sport _______⁴ you _______⁵ to try?\n\nC. Umar and Ali have finished their survey. Here are the results of one of their questions. Which question is it?"
+              },
+              {
+                "kind": "notice",
+                "title": "نتائج الاستطلاع (Survey Results)",
+                "text": "• Every day: 7\n• Three to six times a week: 4\n• Twice a week: 11\n• Once a week: 4\n• Less than once a week: 8\n• Never: 2"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "D. Look at the results again and answer the questions.\n1. How many people did they ask?\n2. How many people do sport twice a week?\n3. How many people never do sport?"
+              }
+            ]
           },
           {
             "id": 52702,
             "page": 42,
             "heading": "Project 2: The sports survey (p. 42)",
-            "text": "E. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\n1. What is the most popular sport?\n2. What is the least popular sport?\n3. How many people want to try surfing?\n4. How many people want to try skateboarding?\n5. How many people don't want to try any of the new sports?\n\nChart 1 (What is your favourite sport?): football, volleyball, swimming, basketball, karate, tennis\nChart 2 (Which new sport would you like to try?): surfing, Ultimate, skateboarding, none of these\n\nNow do your own class survey with a partner for the school magazine. Follow the instructions.\n1. Decide on three things you want to know about your classmates' interests and habits.\n2. Write your three questions. Check the grammar and punctuation.\n3. Decide who will ask the questions and who will note down the answers.\n4. Ask your three questions to everyone in the class. Note down all the answers.\n5. Use charts to show the results of your survey.\n6. Present your survey results to the class."
+            "text": "E. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\n1. What is the most popular sport?\n2. What is the least popular sport?\n3. How many people want to try surfing?\n4. How many people want to try skateboarding?\n5. How many people don't want to try any of the new sports?\n\nChart 1 (What is your favourite sport?): football, volleyball, swimming, basketball, karate, tennis\nChart 2 (Which new sport would you like to try?): surfing, Ultimate, skateboarding, none of these\n\nNow do your own class survey with a partner for the school magazine. Follow the instructions.\n1. Decide on three things you want to know about your classmates' interests and habits.\n2. Write your three questions. Check the grammar and punctuation.\n3. Decide who will ask the questions and who will note down the answers.\n4. Ask your three questions to everyone in the class. Note down all the answers.\n5. Use charts to show the results of your survey.\n6. Present your survey results to the class.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "E. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\n1. What is the most popular sport?\n2. What is the least popular sport?\n3. How many people want to try surfing?\n4. How many people want to try skateboarding?\n5. How many people don't want to try any of the new sports?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Chart 1 (What is your favourite sport?): football, volleyball, swimming, basketball, karate, tennis\nChart 2 (Which new sport would you like to try?): surfing, Ultimate, skateboarding, none of these"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "Now do your own class survey with a partner for the school magazine. Follow the instructions.\n1. Decide on three things you want to know about your classmates' interests and habits.\n2. Write your three questions. Check the grammar and punctuation.\n3. Decide who will ask the questions and who will note down the answers.\n4. Ask your three questions to everyone in the class. Note down all the answers.\n5. Use charts to show the results of your survey.\n6. Present your survey results to the class."
+              }
+            ]
           },
           {
             "id": 5271,
@@ -3959,7 +4653,8 @@ window.CURRICULUM_DATA = [
                   }
                 ]
               }
-            ]
+            ],
+            "hide_text_when_exercises": true
           },
           {
             "id": 52601,
@@ -4054,7 +4749,54 @@ window.CURRICULUM_DATA = [
             "id": 530,
             "page": 43,
             "heading": "Lesson 1: Listening",
-            "text": "Remember! Listening can be hard work. You have to do it yourself. Nobody else can do it for you.\n\nA. Read the Listening tips.\n\nListening tip 1 – Look and listen for clues.\nThink about what you have to listen for. Are there any clues in the title, in the pictures, in the questions? If not, listen for clues in the text itself.\n\nB. Listen to two conversations.\nWhere are the people in each conversation? What are they doing?\n\nListening tip 2 – Keep listening!\nIf you don't understand a word or miss something, keep listening. Perhaps you can guess the word. Perhaps you don't need to know the meaning.\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\n'And now, sport. At the end of an exciting game at the new National Stadium, the score was ...'\n\nListening tip 3 – Write notes.\nWhen you have to listen and write answers, you don't have time to write sentences. You need to write notes first and write the complete answer later. Make your own abbreviations. Make sure you can understand them later!\n\nD. Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order?   fr. chick. – r. + sal. – choc. c. – app. ju.\n2. What did Mrs Andrews order?  gr. fish – frs. + sal. – fru. sal. – min. wat."
+            "text": "Remember! Listening can be hard work. You have to do it yourself. Nobody else can do it for you.\n\nA. Read the Listening tips.\n\nListening tip 1 – Look and listen for clues.\nThink about what you have to listen for. Are there any clues in the title, in the pictures, in the questions? If not, listen for clues in the text itself.\n\nB. Listen to two conversations.\nWhere are the people in each conversation? What are they doing?\n\nListening tip 2 – Keep listening!\nIf you don't understand a word or miss something, keep listening. Perhaps you can guess the word. Perhaps you don't need to know the meaning.\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\n'And now, sport. At the end of an exciting game at the new National Stadium, the score was ...'\n\nListening tip 3 – Write notes.\nWhen you have to listen and write answers, you don't have time to write sentences. You need to write notes first and write the complete answer later. Make your own abbreviations. Make sure you can understand them later!\n\nD. Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order?   fr. chick. – r. + sal. – choc. c. – app. ju.\n2. What did Mrs Andrews order?  gr. fish – frs. + sal. – fru. sal. – min. wat.",
+            "sections": [
+              {
+                "kind": "tips",
+                "title": "Remember! Listening can be hard work. You have to do it yourself. Nobody else can do it for you.",
+                "text": "Remember! Listening can be hard work. You have to do it yourself. Nobody else can do it for you."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the Listening tips."
+              },
+              {
+                "kind": "tips",
+                "title": "Listening tip 1 – Look and listen for clues.",
+                "text": "Listening tip 1 – Look and listen for clues.\nThink about what you have to listen for. Are there any clues in the title, in the pictures, in the questions? If not, listen for clues in the text itself."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen to two conversations.\nWhere are the people in each conversation? What are they doing?"
+              },
+              {
+                "kind": "tips",
+                "title": "Listening tip 2 – Keep listening!",
+                "text": "Listening tip 2 – Keep listening!\nIf you don't understand a word or miss something, keep listening. Perhaps you can guess the word. Perhaps you don't need to know the meaning."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio."
+              },
+              {
+                "kind": "transcript",
+                "title": "نص استماع المباراة",
+                "text": "'And now, sport. At the end of an exciting game at the new National Stadium, the score was ...'"
+              },
+              {
+                "kind": "tips",
+                "title": "Listening tip 3 – Write notes.",
+                "text": "Listening tip 3 – Write notes.\nWhen you have to listen and write answers, you don't have time to write sentences. You need to write notes first and write the complete answer later. Make your own abbreviations. Make sure you can understand them later!"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "D. Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order?   fr. chick. – r. + sal. – choc. c. – app. ju.\n2. What did Mrs Andrews order?  gr. fish – frs. + sal. – fru. sal. – min. wat."
+              }
+            ]
           },
           {
             "id": 53001,
@@ -4164,7 +4906,19 @@ window.CURRICULUM_DATA = [
             "id": 531,
             "page": 44,
             "heading": "Lesson 2: Reading",
-            "text": "A. Read the Reading tips. Use them next time you read something.\n\nReading tip 2 – Before you read\nBefore you start reading, look at the title of the text.\nAsk yourself: What do I know about this topic?\nExample: This is the title of an article. What do you know about it?\nCleaner streets\n\nReading tip 3 – Finding different kinds of information\nRead the question or questions very carefully and ask yourself:\nWhat kind of information do I need from this text?\nIf you are looking for general meaning:\n• read the whole text quickly.\n• don't stop at words you don't know.\n• look for topic sentences.\nIf you have to find facts and figures quickly, ask yourself:\nAm I looking for an adjective, a name, a number, a time?\n\nReading tip 4 – New words\nDon't be afraid of new words. Perhaps you won't need to understand them. Perhaps you can work out the meaning. Look for clues in the same sentence or in other sentences.\nExamples:\nI am very, very shy. I am afraid to speak to the other students.\nWhen the teacher asks me a question, I go red.\nI have to share a computer with my brother. He always wants it when I need it.\n\nReading tip 5 – Collecting words\nCollect words in groups in your notebook:\n• nouns: the names of food, buildings, sports\n• adjectives: to describe feelings, places, people\n• adverbs: to describe how people do things, or how often\nYou will read more easily if you:\n• practise all the words you have learnt in class regularly and\n• if you learn more words by yourself.\nTry to learn five new words a day."
+            "text": "A. Read the Reading tips. Use them next time you read something.\n\nReading tip 2 – Before you read\nBefore you start reading, look at the title of the text.\nAsk yourself: What do I know about this topic?\nExample: This is the title of an article. What do you know about it?\nCleaner streets\n\nReading tip 3 – Finding different kinds of information\nRead the question or questions very carefully and ask yourself:\nWhat kind of information do I need from this text?\nIf you are looking for general meaning:\n• read the whole text quickly.\n• don't stop at words you don't know.\n• look for topic sentences.\nIf you have to find facts and figures quickly, ask yourself:\nAm I looking for an adjective, a name, a number, a time?\n\nReading tip 4 – New words\nDon't be afraid of new words. Perhaps you won't need to understand them. Perhaps you can work out the meaning. Look for clues in the same sentence or in other sentences.\nExamples:\nI am very, very shy. I am afraid to speak to the other students.\nWhen the teacher asks me a question, I go red.\nI have to share a computer with my brother. He always wants it when I need it.\n\nReading tip 5 – Collecting words\nCollect words in groups in your notebook:\n• nouns: the names of food, buildings, sports\n• adjectives: to describe feelings, places, people\n• adverbs: to describe how people do things, or how often\nYou will read more easily if you:\n• practise all the words you have learnt in class regularly and\n• if you learn more words by yourself.\nTry to learn five new words a day.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the Reading tips. Use them next time you read something."
+              },
+              {
+                "kind": "tips",
+                "title": "Reading tip 2 – Before you read",
+                "text": "Reading tip 2 – Before you read\nBefore you start reading, look at the title of the text.\nAsk yourself: What do I know about this topic?\nExample: This is the title of an article. What do you know about it?\nCleaner streets\n\nReading tip 3 – Finding different kinds of information\nRead the question or questions very carefully and ask yourself:\nWhat kind of information do I need from this text?\nIf you are looking for general meaning:\n• read the whole text quickly.\n• don't stop at words you don't know.\n• look for topic sentences.\nIf you have to find facts and figures quickly, ask yourself:\nAm I looking for an adjective, a name, a number, a time?\n\nReading tip 4 – New words\nDon't be afraid of new words. Perhaps you won't need to understand them. Perhaps you can work out the meaning. Look for clues in the same sentence or in other sentences.\nExamples:\nI am very, very shy. I am afraid to speak to the other students.\nWhen the teacher asks me a question, I go red.\nI have to share a computer with my brother. He always wants it when I need it.\n\nReading tip 5 – Collecting words\nCollect words in groups in your notebook:\n• nouns: the names of food, buildings, sports\n• adjectives: to describe feelings, places, people\n• adverbs: to describe how people do things, or how often\nYou will read more easily if you:\n• practise all the words you have learnt in class regularly and\n• if you learn more words by yourself.\nTry to learn five new words a day."
+              }
+            ]
           },
           {
             "id": 53101,
@@ -4231,7 +4985,49 @@ window.CURRICULUM_DATA = [
             "id": 532,
             "page": 45,
             "heading": "Lesson 3: Speaking",
-            "text": "Practice makes perfect. You will only improve your speaking if you practise. When you practise, try to remember the following tips.\n\nA. Read the Speaking tips.\n\nSpeaking tip 3 – Reading aloud\nWhen you read aloud, remember the following:\n• You want someone to hear you, so always speak clearly.\n• Try to pronounce words as you have heard them on the audio.\n• Don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n\nB. Listen and read the sentences aloud.\n1. It's very hot today.\n2. It was very hot and windy yesterday.\n3. It was very hot and windy when we went to the beach last weekend.\n\nSpeaking tip 4 – Asking questions\nWhen you ask questions beginning with question words, your voice goes down at the end. Question words are:\nWhat? Why? Who? When? How? Which?\nWhen you ask other questions, your voice goes up at the end.\n\nC. Listen to the conversations. Then read them aloud.\nThe strongest parts of the sentences are underlined. The arrows show where your voice goes up or down.\n\nConversation 1:\n• How are you? You look tired.\n• I feel awful, and I have a headache.\n• Have you been to the doctor?\n• No. I'll go this afternoon.\n\nConversation 2:\n• Can I help you?\n• When do you have swimming lessons?\n• Are you good at swimming?\n• No. I'm a beginner.\n• The beginners' class is at ten o'clock on Saturday morning."
+            "text": "Practice makes perfect. You will only improve your speaking if you practise. When you practise, try to remember the following tips.\n\nA. Read the Speaking tips.\n\nSpeaking tip 3 – Reading aloud\nWhen you read aloud, remember the following:\n• You want someone to hear you, so always speak clearly.\n• Try to pronounce words as you have heard them on the audio.\n• Don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n\nB. Listen and read the sentences aloud.\n1. It's very hot today.\n2. It was very hot and windy yesterday.\n3. It was very hot and windy when we went to the beach last weekend.\n\nSpeaking tip 4 – Asking questions\nWhen you ask questions beginning with question words, your voice goes down at the end. Question words are:\nWhat? Why? Who? When? How? Which?\nWhen you ask other questions, your voice goes up at the end.\n\nC. Listen to the conversations. Then read them aloud.\nThe strongest parts of the sentences are underlined. The arrows show where your voice goes up or down.\n\nConversation 1:\n• How are you? You look tired.\n• I feel awful, and I have a headache.\n• Have you been to the doctor?\n• No. I'll go this afternoon.\n\nConversation 2:\n• Can I help you?\n• When do you have swimming lessons?\n• Are you good at swimming?\n• No. I'm a beginner.\n• The beginners' class is at ten o'clock on Saturday morning.",
+            "sections": [
+              {
+                "kind": "tips",
+                "title": "Practice makes perfect. You will only improve your speaking if you practise. When you practise, try to remember the following tips.",
+                "text": "Practice makes perfect. You will only improve your speaking if you practise. When you practise, try to remember the following tips."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the Speaking tips."
+              },
+              {
+                "kind": "tips",
+                "title": "Speaking tip 3 – Reading aloud",
+                "text": "Speaking tip 3 – Reading aloud\nWhen you read aloud, remember the following:\n• You want someone to hear you, so always speak clearly.\n• Try to pronounce words as you have heard them on the audio.\n• Don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen and read the sentences aloud."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "1. It's very hot today.\n2. It was very hot and windy yesterday.\n3. It was very hot and windy when we went to the beach last weekend."
+              },
+              {
+                "kind": "tips",
+                "title": "Speaking tip 4 – Asking questions",
+                "text": "Speaking tip 4 – Asking questions\nWhen you ask questions beginning with question words, your voice goes down at the end. Question words are:\nWhat? Why? Who? When? How? Which?\nWhen you ask other questions, your voice goes up at the end."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Listen to the conversations. Then read them aloud.\nThe strongest parts of the sentences are underlined. The arrows show where your voice goes up or down."
+              },
+              {
+                "kind": "dialogue",
+                "title": "محادثات التدريب الصوتي",
+                "text": "Conversation 1:\n• How are you? You look tired.\n• I feel awful, and I have a headache.\n• Have you been to the doctor?\n• No. I'll go this afternoon.\n\nConversation 2:\n• Can I help you?\n• When do you have swimming lessons?\n• Are you good at swimming?\n• No. I'm a beginner.\n• The beginners' class is at ten o'clock on Saturday morning."
+              }
+            ]
           },
           {
             "id": 53201,
@@ -4303,7 +5099,24 @@ window.CURRICULUM_DATA = [
             "id": 533,
             "page": 46,
             "heading": "Lesson 4: Writing",
-            "text": "A. Read the Writing tips. Then make notes.\n\nWriting tip 3 – Check your writing.\nAfter you have written a draft, check the following:\n• spelling\n• punctuation\n• wrong words\n• missing words\nThen write a final, correct copy in your best handwriting.\n\nWriting tip 4 – Paint a picture.\nWhen you write a story, try to paint a picture. Use adjectives and adverbs so that the reader can see what happened. Choose your words carefully.\n\nWriting tip 5 – Make your writing interesting.\nWhen you write a story, a postcard or a letter, try to make it interesting for the reader.\nHow can you do this?\n• Try to think of things that will be interesting to the reader.\n• Try to make your reader laugh or smile.\n• Write about your own feelings.\n\nWriting tip 6 – Organize and plan each paragraph.\nTopic sentences\nIt is a good idea to begin a paragraph with a topic sentence – a sentence that says what the paragraph is about.\nExample: My weekend\nTopic sentence: I did lots of nice things at the weekend.\n\nMake notes about what you did at the weekend in a diagram like this:\n[I did lots of nice things at the weekend.]\nWrite notes about each thing you did on a separate arm. Of course, if you did more than three things, draw more arms. Next, number the notes in the best order, for example, in the order you did the things. Then, write your draft."
+            "text": "A. Read the Writing tips. Then make notes.\n\nWriting tip 3 – Check your writing.\nAfter you have written a draft, check the following:\n• spelling\n• punctuation\n• wrong words\n• missing words\nThen write a final, correct copy in your best handwriting.\n\nWriting tip 4 – Paint a picture.\nWhen you write a story, try to paint a picture. Use adjectives and adverbs so that the reader can see what happened. Choose your words carefully.\n\nWriting tip 5 – Make your writing interesting.\nWhen you write a story, a postcard or a letter, try to make it interesting for the reader.\nHow can you do this?\n• Try to think of things that will be interesting to the reader.\n• Try to make your reader laugh or smile.\n• Write about your own feelings.\n\nWriting tip 6 – Organize and plan each paragraph.\nTopic sentences\nIt is a good idea to begin a paragraph with a topic sentence – a sentence that says what the paragraph is about.\nExample: My weekend\nTopic sentence: I did lots of nice things at the weekend.\n\nMake notes about what you did at the weekend in a diagram like this:\n[I did lots of nice things at the weekend.]\nWrite notes about each thing you did on a separate arm. Of course, if you did more than three things, draw more arms. Next, number the notes in the best order, for example, in the order you did the things. Then, write your draft.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the Writing tips. Then make notes."
+              },
+              {
+                "kind": "tips",
+                "title": "Writing tip 3 – Check your writing.",
+                "text": "Writing tip 3 – Check your writing.\nAfter you have written a draft, check the following:\n• spelling\n• punctuation\n• wrong words\n• missing words\nThen write a final, correct copy in your best handwriting.\n\nWriting tip 4 – Paint a picture.\nWhen you write a story, try to paint a picture. Use adjectives and adverbs so that the reader can see what happened. Choose your words carefully.\n\nWriting tip 5 – Make your writing interesting.\nWhen you write a story, a postcard or a letter, try to make it interesting for the reader.\nHow can you do this?\n• Try to think of things that will be interesting to the reader.\n• Try to make your reader laugh or smile.\n• Write about your own feelings.\n\nWriting tip 6 – Organize and plan each paragraph.\nTopic sentences\nIt is a good idea to begin a paragraph with a topic sentence – a sentence that says what the paragraph is about.\nExample: My weekend\nTopic sentence: I did lots of nice things at the weekend."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "Make notes about what you did at the weekend in a diagram like this:\n[I did lots of nice things at the weekend.]\nWrite notes about each thing you did on a separate arm. Of course, if you did more than three things, draw more arms. Next, number the notes in the best order, for example, in the order you did the things. Then, write your draft."
+              }
+            ]
           },
           {
             "id": 53301,
@@ -4353,7 +5166,6 @@ window.CURRICULUM_DATA = [
         "chunks": [
           {
             "id": 533101,
-            "page": 46,
             "is_activity_book": true,
             "activity_book_page": 65,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 65): الأنشطة الإضافية ومخطط كتابة الإنشاء وصيغة Used to والحلول النموذجية",
@@ -4421,7 +5233,24 @@ window.CURRICULUM_DATA = [
             "id": 534,
             "page": 47,
             "heading": "Lesson 1: Old ways of sending information",
-            "text": "A. Read and use the photographs to work out the meanings of the words from the box.\n[drum   flag   horse   lighthouse   pigeon   signal   smoke]\n\n1. In the Arab world, men used to ride for hours, carrying messages. When one horse was tired, they got another one. This messenger service started in 670. It was called Albarid.\n2. People used to build lighthouses near the sea. The lighthouses warned ships of danger.\n3. People used to send messages using flags.\n4. In parts of Africa, people used to use drums to send messages.\n5. Indigenous Americans used to light fires on the tops of mountains and send messages using smoke signals.\n6. People used to use pigeons to carry messages from Egypt to Syria. A good pigeon could fly from Cairo to Damascus without stopping.\n\nB. Now talk about the questions.\n1. When was the best time to use lighthouses – day or night? Why?\n2. How did pigeons know where to take their messages?\n3. Which of these methods was ... the fastest? ... the slowest? ... the safest?\n4. How many modern ways of sending information can you think of?"
+            "text": "A. Read and use the photographs to work out the meanings of the words from the box.\n[drum   flag   horse   lighthouse   pigeon   signal   smoke]\n\n1. In the Arab world, men used to ride for hours, carrying messages. When one horse was tired, they got another one. This messenger service started in 670. It was called Albarid.\n2. People used to build lighthouses near the sea. The lighthouses warned ships of danger.\n3. People used to send messages using flags.\n4. In parts of Africa, people used to use drums to send messages.\n5. Indigenous Americans used to light fires on the tops of mountains and send messages using smoke signals.\n6. People used to use pigeons to carry messages from Egypt to Syria. A good pigeon could fly from Cairo to Damascus without stopping.\n\nB. Now talk about the questions.\n1. When was the best time to use lighthouses – day or night? Why?\n2. How did pigeons know where to take their messages?\n3. Which of these methods was ... the fastest? ... the slowest? ... the safest?\n4. How many modern ways of sending information can you think of?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read and use the photographs to work out the meanings of the words from the box.\n[drum   flag   horse   lighthouse   pigeon   signal   smoke]"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة: وسائل إرسال المعلومات القديمة",
+                "text": "1. In the Arab world, men used to ride for hours, carrying messages. When one horse was tired, they got another one. This messenger service started in 670. It was called Albarid.\n2. People used to build lighthouses near the sea. The lighthouses warned ships of danger.\n3. People used to send messages using flags.\n4. In parts of Africa, people used to use drums to send messages.\n5. Indigenous Americans used to light fires on the tops of mountains and send messages using smoke signals.\n6. People used to use pigeons to carry messages from Egypt to Syria. A good pigeon could fly from Cairo to Damascus without stopping."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Now talk about the questions.\n1. When was the best time to use lighthouses – day or night? Why?\n2. How did pigeons know where to take their messages?\n3. Which of these methods was ... the fastest? ... the slowest? ... the safest?\n4. How many modern ways of sending information can you think of?"
+              }
+            ]
           },
           {
             "id": 53401,
@@ -4544,7 +5373,24 @@ window.CURRICULUM_DATA = [
             "id": 535,
             "page": 48,
             "heading": "Lesson 2: Accessing information",
-            "text": "A. Answer the questions with a partner.\n1. How often do you use a library?\n2. What was the last book you used from a library?\n3. How often do you use the internet?\n4. How do you usually access the internet?\n\nB. Read and choose the best summary.\n\nNowadays, we have access to huge amounts of information. You can use an encyclopedia in the library if you want to find out about Saladdin. If you want to know what the capital of Madagascar is, you can look it up in an atlas. (Do you know the answer?) Or you can go straight to the internet for all the answers. There is an incredible amount of information on the internet. However, remember a lot of information does not always mean good information. We always need to think critically about what we're reading. Who wrote the information? And most importantly, why did they write it? Can we find the same information in different sources? Are there any references we can check? Many websites check all the details carefully to make sure they're correct. Sadly, many websites aren't interested in the truth and just want as many readers as possible.\n\n1. The information in books is always correct.\n2. The information on the internet is always correct.\n3. It's good to ask questions about everything we read.\n\nC. What information can you get from the following?\n1. newspaper   2. dictionary   3. radio\n\nD. Discuss in pairs. You need information about the things in the box. Where can you find it?\n• how to grow plants   • a big world event   • the time of sunset\n• the population of India   • when the museum is open   • the meaning of 'encyclopedia'"
+            "text": "A. Answer the questions with a partner.\n1. How often do you use a library?\n2. What was the last book you used from a library?\n3. How often do you use the internet?\n4. How do you usually access the internet?\n\nB. Read and choose the best summary.\n\nNowadays, we have access to huge amounts of information. You can use an encyclopedia in the library if you want to find out about Saladdin. If you want to know what the capital of Madagascar is, you can look it up in an atlas. (Do you know the answer?) Or you can go straight to the internet for all the answers. There is an incredible amount of information on the internet. However, remember a lot of information does not always mean good information. We always need to think critically about what we're reading. Who wrote the information? And most importantly, why did they write it? Can we find the same information in different sources? Are there any references we can check? Many websites check all the details carefully to make sure they're correct. Sadly, many websites aren't interested in the truth and just want as many readers as possible.\n\n1. The information in books is always correct.\n2. The information on the internet is always correct.\n3. It's good to ask questions about everything we read.\n\nC. What information can you get from the following?\n1. newspaper   2. dictionary   3. radio\n\nD. Discuss in pairs. You need information about the things in the box. Where can you find it?\n• how to grow plants   • a big world event   • the time of sunset\n• the population of India   • when the museum is open   • the meaning of 'encyclopedia'",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Answer the questions with a partner.\n1. How often do you use a library?\n2. What was the last book you used from a library?\n3. How often do you use the internet?\n4. How do you usually access the internet?\n\nB. Read and choose the best summary."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Nowadays, we have access to huge amounts of information. You can use an encyclopedia in the library if you want to find out about Saladdin. If you want to know what the capital of Madagascar is, you can look it up in an atlas. (Do you know the answer?) Or you can go straight to the internet for all the answers. There is an incredible amount of information on the internet. However, remember a lot of information does not always mean good information. We always need to think critically about what we're reading. Who wrote the information? And most importantly, why did they write it? Can we find the same information in different sources? Are there any references we can check? Many websites check all the details carefully to make sure they're correct. Sadly, many websites aren't interested in the truth and just want as many readers as possible."
+              },
+              {
+                "kind": "questions",
+                "title": "خيارات التلخيص والأسئلة",
+                "text": "1. The information in books is always correct.\n2. The information on the internet is always correct.\n3. It's good to ask questions about everything we read.\n\nC. What information can you get from the following?\n1. newspaper   2. dictionary   3. radio\n\nD. Discuss in pairs. You need information about the things in the box. Where can you find it?\n• how to grow plants   • a big world event   • the time of sunset\n• the population of India   • when the museum is open   • the meaning of 'encyclopedia'"
+              }
+            ]
           },
           {
             "id": 53501,
@@ -4677,7 +5523,39 @@ window.CURRICULUM_DATA = [
             "id": 536,
             "page": 49,
             "heading": "Lesson 3: Working out meanings",
-            "text": "A. Read the Reading tip.\n\nReading tip 6 – Dictionaries\nWe need dictionaries to find the meanings of words and to check their spelling.\nRemember:\n1. All the words in a dictionary are in alphabetical order. To find a word quickly, you need to know the alphabet very well.\nWho can put the words below into alphabetical order the fastest?\n[bus | bag | book | boy | bicycle | blue | bright | but | box | belt | build | better]\n\n2. It is also important to know the meaning of the abbreviations below.\n[(n.)  (v.)  (adj.)  (adv.)  (pron.)  (prep.)  (conj.)]\nWork out what the abbreviations mean. Then find an example of each in the sentence below:\nThe black horse ran fast, so it won the race easily.\n\n3. A word can have more than one meaning, and you will find all of them in a dictionary. It is important to choose the correct meaning.\n\nB. Read the dictionary entry. Find the correct definition for 'bank' in each of the sentences a–d. Is it a noun or a verb?\n\nbank (n.) 1. a place where you keep money. 2. a piece of ground higher than the ground around it. 3. a piece of ground next to a river. 4. a piece of ground, usually sand or rock, in the sea, near or above the top of the water.\nbank (v.) 5. to keep money in or put money into a bank. 6. to turn a plane left or right.\n\na. He sat on the grassy bank and put his feet in the water.\nb. The plane banked to the left as it got near the airport.\nc. He wanted to see better, so he walked to the top of the bank.\nd. She banks her money twice a week.\n\nDo you have an English learner's dictionary? If not, see if you can get one, or check out learner's dictionaries on the internet."
+            "text": "A. Read the Reading tip.\n\nReading tip 6 – Dictionaries\nWe need dictionaries to find the meanings of words and to check their spelling.\nRemember:\n1. All the words in a dictionary are in alphabetical order. To find a word quickly, you need to know the alphabet very well.\nWho can put the words below into alphabetical order the fastest?\n[bus | bag | book | boy | bicycle | blue | bright | but | box | belt | build | better]\n\n2. It is also important to know the meaning of the abbreviations below.\n[(n.)  (v.)  (adj.)  (adv.)  (pron.)  (prep.)  (conj.)]\nWork out what the abbreviations mean. Then find an example of each in the sentence below:\nThe black horse ran fast, so it won the race easily.\n\n3. A word can have more than one meaning, and you will find all of them in a dictionary. It is important to choose the correct meaning.\n\nB. Read the dictionary entry. Find the correct definition for 'bank' in each of the sentences a–d. Is it a noun or a verb?\n\nbank (n.) 1. a place where you keep money. 2. a piece of ground higher than the ground around it. 3. a piece of ground next to a river. 4. a piece of ground, usually sand or rock, in the sea, near or above the top of the water.\nbank (v.) 5. to keep money in or put money into a bank. 6. to turn a plane left or right.\n\na. He sat on the grassy bank and put his feet in the water.\nb. The plane banked to the left as it got near the airport.\nc. He wanted to see better, so he walked to the top of the bank.\nd. She banks her money twice a week.\n\nDo you have an English learner's dictionary? If not, see if you can get one, or check out learner's dictionaries on the internet.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "تدريبات القاموس",
+                "text": "A. Read the Reading tip."
+              },
+              {
+                "kind": "tips",
+                "title": "Reading tip 6 – Dictionaries",
+                "text": "Reading tip 6 – Dictionaries\nWe need dictionaries to find the meanings of words and to check their spelling.\nRemember:\n1. All the words in a dictionary are in alphabetical order. To find a word quickly, you need to know the alphabet very well.\nWho can put the words below into alphabetical order the fastest?\n[bus | bag | book | boy | bicycle | blue | bright | but | box | belt | build | better]\n\n2. It is also important to know the meaning of the abbreviations below.\n[(n.)  (v.)  (adj.)  (adv.)  (pron.)  (prep.)  (conj.)]\nWork out what the abbreviations mean. Then find an example of each in the sentence below:\nThe black horse ran fast, so it won the race easily.\n\n3. A word can have more than one meaning, and you will find all of them in a dictionary. It is important to choose the correct meaning."
+              },
+              {
+                "kind": "questions",
+                "title": "تدريبات القاموس",
+                "text": "B. Read the dictionary entry. Find the correct definition for 'bank' in each of the sentences a–d. Is it a noun or a verb?"
+              },
+              {
+                "kind": "vocabulary",
+                "title": "مفردات ومعاني الدرس (Vocabulary)",
+                "text": "bank (n.) 1. a place where you keep money. 2. a piece of ground higher than the ground around it. 3. a piece of ground next to a river. 4. a piece of ground, usually sand or rock, in the sea, near or above the top of the water.\nbank (v.) 5. to keep money in or put money into a bank. 6. to turn a plane left or right."
+              },
+              {
+                "kind": "questions",
+                "title": "تدريبات القاموس",
+                "text": "a. He sat on the grassy bank and put his feet in the water.\nb. The plane banked to the left as it got near the airport.\nc. He wanted to see better, so he walked to the top of the bank.\nd. She banks her money twice a week."
+              },
+              {
+                "kind": "tips",
+                "title": "Reading tip 6 – Dictionaries",
+                "text": "Do you have an English learner's dictionary? If not, see if you can get one, or check out learner's dictionaries on the internet."
+              }
+            ]
           },
           {
             "id": 53601,
@@ -4818,7 +5696,19 @@ window.CURRICULUM_DATA = [
             "id": 537,
             "page": 50,
             "heading": "Lesson 4: From Cairo to Baghdad (Part A)",
-            "text": "A. Read the text and look at the pictures. How long does it take for an article to get from a reporter in Cairo to a reader in Baghdad?\n\n1. On Monday morning, an article is written in Cairo.\n2. Next, it is sent by email to a newspaper office in Baghdad. This takes less than a minute.\n3. When the article arrives, it is read by an editor.\n4. If the editor likes the article, it is edited and inserted into the newspaper."
+            "text": "A. Read the text and look at the pictures. How long does it take for an article to get from a reporter in Cairo to a reader in Baghdad?\n\n1. On Monday morning, an article is written in Cairo.\n2. Next, it is sent by email to a newspaper office in Baghdad. This takes less than a minute.\n3. When the article arrives, it is read by an editor.\n4. If the editor likes the article, it is edited and inserted into the newspaper.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the text and look at the pictures. How long does it take for an article to get from a reporter in Cairo to a reader in Baghdad?"
+              },
+              {
+                "kind": "reading",
+                "title": "رحلة المقال من القاهرة إلى بغداد",
+                "text": "1. On Monday morning, an article is written in Cairo.\n2. Next, it is sent by email to a newspaper office in Baghdad. This takes less than a minute.\n3. When the article arrives, it is read by an editor.\n4. If the editor likes the article, it is edited and inserted into the newspaper."
+              }
+            ]
           },
           {
             "id": 53701,
@@ -4968,7 +5858,24 @@ window.CURRICULUM_DATA = [
             "id": 538,
             "page": 51,
             "heading": "Lesson 5: From Cairo to Baghdad (Part B)",
-            "text": "5. Then, it is sent to the printing press, and at night, the newspapers are printed.\n6. Early on Tuesday morning, the newspapers are sent to the shops.\n7. When the shops open, the newspapers are sold.\n8. Finally, the article is read!\n\nActive and passive\nA reporter writes an article in Cairo. (active)\nAn article is written in Cairo. (passive) — Notice we don't need to add 'by a reporter'.\n\nNext, she sends it to Baghdad. (active)\nNext, it is sent to Baghdad. (passive)\n\nWhen we say what people and things do, we use active verb forms like write and send. When we say what happens to people and things, we use passive verb forms like is written and is sent.\nTo form the present passive, use the verb be + past participle of a verb.\nBooks are sold in Al Mutanabbi Street.\nFind more passive verbs in the text. Are there any active ones?\n\nA. Reread the story. Ask and answer questions about it."
+            "text": "5. Then, it is sent to the printing press, and at night, the newspapers are printed.\n6. Early on Tuesday morning, the newspapers are sent to the shops.\n7. When the shops open, the newspapers are sold.\n8. Finally, the article is read!\n\nActive and passive\nA reporter writes an article in Cairo. (active)\nAn article is written in Cairo. (passive) — Notice we don't need to add 'by a reporter'.\n\nNext, she sends it to Baghdad. (active)\nNext, it is sent to Baghdad. (passive)\n\nWhen we say what people and things do, we use active verb forms like write and send. When we say what happens to people and things, we use passive verb forms like is written and is sent.\nTo form the present passive, use the verb be + past participle of a verb.\nBooks are sold in Al Mutanabbi Street.\nFind more passive verbs in the text. Are there any active ones?\n\nA. Reread the story. Ask and answer questions about it.",
+            "sections": [
+              {
+                "kind": "reading",
+                "title": "رحلة المقال من القاهرة إلى بغداد",
+                "text": "5. Then, it is sent to the printing press, and at night, the newspapers are printed.\n6. Early on Tuesday morning, the newspapers are sent to the shops.\n7. When the shops open, the newspapers are sold.\n8. Finally, the article is read!"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Active and passive",
+                "text": "Active and passive\nA reporter writes an article in Cairo. (active)\nAn article is written in Cairo. (passive) — Notice we don't need to add 'by a reporter'.\n\nNext, she sends it to Baghdad. (active)\nNext, it is sent to Baghdad. (passive)\n\nWhen we say what people and things do, we use active verb forms like write and send. When we say what happens to people and things, we use passive verb forms like is written and is sent.\nTo form the present passive, use the verb be + past participle of a verb.\nBooks are sold in Al Mutanabbi Street.\nFind more passive verbs in the text. Are there any active ones?"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Reread the story. Ask and answer questions about it."
+              }
+            ]
           },
           {
             "id": 53801,
@@ -5031,7 +5938,24 @@ window.CURRICULUM_DATA = [
             "id": 539,
             "page": 52,
             "heading": "Lesson 6: Great inventions",
-            "text": "Do you think the page below comes from:\n1. a dictionary   2. a storybook   3. a reference book?\n\nA. Scan the first paragraph and quickly find the answers to the questions.\n1. Who invented television?   2. What was his nationality?\n3. When did he invent it?   4. Is he alive or dead?\n\nB. Now ask and answer about the radio.\n\nJohn Baird, 1888–1946\nIn London in 1926, Baird, a Scottish inventor, was the first person to show pictures on a television screen. The pictures were not very good, and they did not move. In 1927, however, he was able to send moving pictures from London to Scotland using telephone wires. The following year, he sent pictures to America using radio waves. Baird continued working and, finally, he helped to develop colour television.\n\nGuglielmo Marconi, 1874–1937\nAfter the invention of the telephone by Alexander Bell (1847–1922), inventors worked on radio waves instead of electric signals to carry sound. Marconi, an Italian, was the first to do this. In 1896, he sent a radio message over a distance of more than 1.5 kilometres. The following year, he sent a message from land to a ship at sea, a distance of 29 kilometres. Finally, in 1902, he sent a radio message from America to England.\n\nPast active and past passive tenses\nPast active:\nMarconi invented the radio.\nBaird showed pictures on a television screen.\n\nPast passive:\nThe radio was invented by Marconi.\nPictures were shown on a television screen by Baird."
+            "text": "Do you think the page below comes from:\n1. a dictionary   2. a storybook   3. a reference book?\n\nA. Scan the first paragraph and quickly find the answers to the questions.\n1. Who invented television?   2. What was his nationality?\n3. When did he invent it?   4. Is he alive or dead?\n\nB. Now ask and answer about the radio.\n\nJohn Baird, 1888–1946\nIn London in 1926, Baird, a Scottish inventor, was the first person to show pictures on a television screen. The pictures were not very good, and they did not move. In 1927, however, he was able to send moving pictures from London to Scotland using telephone wires. The following year, he sent pictures to America using radio waves. Baird continued working and, finally, he helped to develop colour television.\n\nGuglielmo Marconi, 1874–1937\nAfter the invention of the telephone by Alexander Bell (1847–1922), inventors worked on radio waves instead of electric signals to carry sound. Marconi, an Italian, was the first to do this. In 1896, he sent a radio message over a distance of more than 1.5 kilometres. The following year, he sent a message from land to a ship at sea, a distance of 29 kilometres. Finally, in 1902, he sent a radio message from America to England.\n\nPast active and past passive tenses\nPast active:\nMarconi invented the radio.\nBaird showed pictures on a television screen.\n\nPast passive:\nThe radio was invented by Marconi.\nPictures were shown on a television screen by Baird.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "Do you think the page below comes from:\n1. a dictionary   2. a storybook   3. a reference book?\n\nA. Scan the first paragraph and quickly find the answers to the questions.\n1. Who invented television?   2. What was his nationality?\n3. When did he invent it?   4. Is he alive or dead?\n\nB. Now ask and answer about the radio."
+              },
+              {
+                "kind": "reading",
+                "title": "مخترعون عظماء (Great inventions)",
+                "text": "John Baird, 1888–1946\nIn London in 1926, Baird, a Scottish inventor, was the first person to show pictures on a television screen. The pictures were not very good, and they did not move. In 1927, however, he was able to send moving pictures from London to Scotland using telephone wires. The following year, he sent pictures to America using radio waves. Baird continued working and, finally, he helped to develop colour television.\n\nGuglielmo Marconi, 1874–1937\nAfter the invention of the telephone by Alexander Bell (1847–1922), inventors worked on radio waves instead of electric signals to carry sound. Marconi, an Italian, was the first to do this. In 1896, he sent a radio message over a distance of more than 1.5 kilometres. The following year, he sent a message from land to a ship at sea, a distance of 29 kilometres. Finally, in 1902, he sent a radio message from America to England."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Past active and past passive tenses",
+                "text": "Past active and past passive tenses\nPast active:\nMarconi invented the radio.\nBaird showed pictures on a television screen.\n\nPast passive:\nThe radio was invented by Marconi.\nPictures were shown on a television screen by Baird."
+              }
+            ]
           },
           {
             "id": 53901,
@@ -5190,7 +6114,24 @@ window.CURRICULUM_DATA = [
             "id": 540,
             "page": 53,
             "heading": "Lesson 7: Telephones",
-            "text": "Look at the photographs. Which of these kinds of telephones have you used?\n1. landline phone   2. mobile phone\n\nA. Read the texts. Find the advantages and disadvantages of each kind of phone.\n\nA landline phone sends and receives signals through a wire. The wire is called the landline. All landlines are connected, so you can phone people all over the world. Landline phones are less useful than mobile phones, because they can only be used in one place. However, they are often more reliable.\n\nA mobile phone does not need a landline because it sends signals to a special mast, using radio waves. The mast sends the radio waves to another phone. There are mobile phone masts in most places, so mobile phones can be used almost anywhere. Many mobile phones can also be used to take photographs, play music and access the internet. These are called 'smartphones'.\n\nPresent passive with can\nLandline phones can be used in one place.\nMobile phones cannot be used without batteries."
+            "text": "Look at the photographs. Which of these kinds of telephones have you used?\n1. landline phone   2. mobile phone\n\nA. Read the texts. Find the advantages and disadvantages of each kind of phone.\n\nA landline phone sends and receives signals through a wire. The wire is called the landline. All landlines are connected, so you can phone people all over the world. Landline phones are less useful than mobile phones, because they can only be used in one place. However, they are often more reliable.\n\nA mobile phone does not need a landline because it sends signals to a special mast, using radio waves. The mast sends the radio waves to another phone. There are mobile phone masts in most places, so mobile phones can be used almost anywhere. Many mobile phones can also be used to take photographs, play music and access the internet. These are called 'smartphones'.\n\nPresent passive with can\nLandline phones can be used in one place.\nMobile phones cannot be used without batteries.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "Look at the photographs. Which of these kinds of telephones have you used?\n1. landline phone   2. mobile phone\n\nA. Read the texts. Find the advantages and disadvantages of each kind of phone."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "A landline phone sends and receives signals through a wire. The wire is called the landline. All landlines are connected, so you can phone people all over the world. Landline phones are less useful than mobile phones, because they can only be used in one place. However, they are often more reliable.\n\nA mobile phone does not need a landline because it sends signals to a special mast, using radio waves. The mast sends the radio waves to another phone. There are mobile phone masts in most places, so mobile phones can be used almost anywhere. Many mobile phones can also be used to take photographs, play music and access the internet. These are called 'smartphones'."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Present passive with can",
+                "text": "Present passive with can\nLandline phones can be used in one place.\nMobile phones cannot be used without batteries."
+              }
+            ]
           },
           {
             "id": 54001,
@@ -5329,7 +6270,29 @@ window.CURRICULUM_DATA = [
             "id": 541,
             "page": 54,
             "heading": "Lesson 8: Making telephone calls",
-            "text": "Talk about some of the things to do and not to do when you are making an important telephone call.\n\nA. Now read the pieces of advice. How many did you talk about?\n\nSPEAK UP! by Susan Ayad, Grade 8\n• Do introduce yourself. Always say who you are.\n• Don't wait for the other person to ask who you are. It is not polite.\n• Do say why you are calling.\n• Don't start before the other person knows what your call is about.\n  ('Excuse me. What are you talking about?')\n• Do think about what you want to say before you make the call.\n• Don't waste time trying to think of things as you speak.\n  ('Can you start again, please?')\n• Do speak slowly and clearly. Remember that the other person can't see you.\n• Don't speak too fast even if you are nervous.\n\nAnas has a stomach ache. He needs to see a doctor. He rings the medical centre to make an appointment.\n\nB. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?\n\nSome things you can say:\nAnas Abdullah here.\nAnas Abdullah speaking.\nI'm calling about ...\nI'd like to make an appointment, please.\n\nSome things you can hear:\nI'm sorry. Could you repeat that, please?\nCan you spell that, please?"
+            "text": "Talk about some of the things to do and not to do when you are making an important telephone call.\n\nA. Now read the pieces of advice. How many did you talk about?\n\nSPEAK UP! by Susan Ayad, Grade 8\n• Do introduce yourself. Always say who you are.\n• Don't wait for the other person to ask who you are. It is not polite.\n• Do say why you are calling.\n• Don't start before the other person knows what your call is about.\n  ('Excuse me. What are you talking about?')\n• Do think about what you want to say before you make the call.\n• Don't waste time trying to think of things as you speak.\n  ('Can you start again, please?')\n• Do speak slowly and clearly. Remember that the other person can't see you.\n• Don't speak too fast even if you are nervous.\n\nAnas has a stomach ache. He needs to see a doctor. He rings the medical centre to make an appointment.\n\nB. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?\n\nSome things you can say:\nAnas Abdullah here.\nAnas Abdullah speaking.\nI'm calling about ...\nI'd like to make an appointment, please.\n\nSome things you can hear:\nI'm sorry. Could you repeat that, please?\nCan you spell that, please?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "Talk about some of the things to do and not to do when you are making an important telephone call.\n\nA. Now read the pieces of advice. How many did you talk about?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "SPEAK UP! by Susan Ayad, Grade 8\n• Do introduce yourself. Always say who you are.\n• Don't wait for the other person to ask who you are. It is not polite.\n• Do say why you are calling.\n• Don't start before the other person knows what your call is about.\n  ('Excuse me. What are you talking about?')\n• Do think about what you want to say before you make the call.\n• Don't waste time trying to think of things as you speak.\n  ('Can you start again, please?')\n• Do speak slowly and clearly. Remember that the other person can't see you.\n• Don't speak too fast even if you are nervous.\n\nAnas has a stomach ache. He needs to see a doctor. He rings the medical centre to make an appointment."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?"
+              },
+              {
+                "kind": "grammar",
+                "title": "عبارات المكالمات الهاتفية",
+                "text": "Some things you can say:\nAnas Abdullah here.\nAnas Abdullah speaking.\nI'm calling about ...\nI'd like to make an appointment, please.\n\nSome things you can hear:\nI'm sorry. Could you repeat that, please?\nCan you spell that, please?"
+              }
+            ]
           },
           {
             "id": 54101,
@@ -5445,7 +6408,19 @@ window.CURRICULUM_DATA = [
             "id": 542,
             "page": 55,
             "heading": "Unit 5 Round up",
-            "text": "A. In this unit, you have practised:\n\n1. Using the abbreviations in a dictionary entry\nand (conj.) is used (1) to link words and (2) to link clauses.\nMy mother and father are at home.\nI came here in 1990, and I have lived here ever since.\nDo you remember what the grammatical abbreviations below mean?\n(v.)   (n.)   (adj.)   (adv.)   (prep.)   (pron.)   (conj.)\n\n2. Forming and using the passive\n• Present passive: is/are + past participle of a main verb\nThe article is written in Cairo. It is edited in Baghdad. Then it is printed in newspapers the same night. They are sold in the shops the next day.\n• Past passive: was/were + past participle of a main verb\nRadio was invented by Marconi.\nPictures were shown on a television screen by Baird.\n• Present passive with can: can + be + past participle of a main verb\nMobile phones can be used almost anywhere.\nIn remote places, landline and mobile phones cannot be used.\n\n3. Making telephone calls properly\n• Always say who you are. ('Layla Ahmed here.')\n• Say why you are calling. ('I'm calling about tomorrow's flight to Bahrain.')\n• Speak slowly and clearly.\nThe other person can ask:\n'I'm sorry. Could you repeat that, please?' / 'Can you spell that, please?'\n\n4. And you have ...\n• listened to people asking for advice on where to find information.\n• listened for mistakes made by someone making a phone call.\n• practised telephone conversations.\n• practised working out meanings without using a dictionary.\n• read texts quickly to find particular information."
+            "text": "A. In this unit, you have practised:\n\n1. Using the abbreviations in a dictionary entry\nand (conj.) is used (1) to link words and (2) to link clauses.\nMy mother and father are at home.\nI came here in 1990, and I have lived here ever since.\nDo you remember what the grammatical abbreviations below mean?\n(v.)   (n.)   (adj.)   (adv.)   (prep.)   (pron.)   (conj.)\n\n2. Forming and using the passive\n• Present passive: is/are + past participle of a main verb\nThe article is written in Cairo. It is edited in Baghdad. Then it is printed in newspapers the same night. They are sold in the shops the next day.\n• Past passive: was/were + past participle of a main verb\nRadio was invented by Marconi.\nPictures were shown on a television screen by Baird.\n• Present passive with can: can + be + past participle of a main verb\nMobile phones can be used almost anywhere.\nIn remote places, landline and mobile phones cannot be used.\n\n3. Making telephone calls properly\n• Always say who you are. ('Layla Ahmed here.')\n• Say why you are calling. ('I'm calling about tomorrow's flight to Bahrain.')\n• Speak slowly and clearly.\nThe other person can ask:\n'I'm sorry. Could you repeat that, please?' / 'Can you spell that, please?'\n\n4. And you have ...\n• listened to people asking for advice on where to find information.\n• listened for mistakes made by someone making a phone call.\n• practised telephone conversations.\n• practised working out meanings without using a dictionary.\n• read texts quickly to find particular information.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "ملخص الوحدة",
+                "text": "A. In this unit, you have practised:"
+              },
+              {
+                "kind": "tips",
+                "title": "1. Using the abbreviations in a dictionary entry",
+                "text": "1. Using the abbreviations in a dictionary entry\nand (conj.) is used (1) to link words and (2) to link clauses.\nMy mother and father are at home.\nI came here in 1990, and I have lived here ever since.\nDo you remember what the grammatical abbreviations below mean?\n(v.)   (n.)   (adj.)   (adv.)   (prep.)   (pron.)   (conj.)\n\n2. Forming and using the passive\n• Present passive: is/are + past participle of a main verb\nThe article is written in Cairo. It is edited in Baghdad. Then it is printed in newspapers the same night. They are sold in the shops the next day.\n• Past passive: was/were + past participle of a main verb\nRadio was invented by Marconi.\nPictures were shown on a television screen by Baird.\n• Present passive with can: can + be + past participle of a main verb\nMobile phones can be used almost anywhere.\nIn remote places, landline and mobile phones cannot be used.\n\n3. Making telephone calls properly\n• Always say who you are. ('Layla Ahmed here.')\n• Say why you are calling. ('I'm calling about tomorrow's flight to Bahrain.')\n• Speak slowly and clearly.\nThe other person can ask:\n'I'm sorry. Could you repeat that, please?' / 'Can you spell that, please?'\n\n4. And you have ...\n• listened to people asking for advice on where to find information.\n• listened for mistakes made by someone making a phone call.\n• practised telephone conversations.\n• practised working out meanings without using a dictionary.\n• read texts quickly to find particular information."
+              }
+            ]
           },
           {
             "id": 54201,
@@ -5608,13 +6583,32 @@ window.CURRICULUM_DATA = [
             "id": 543,
             "page": 56,
             "heading": "Story time: Jad and Johnny – The gondola trip (p. 56)",
-            "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. What happens to Marcus' phone?\n3. Where does Jad go?\n\n'It's good to be back in Italy,' said Paolo. 'Now we can eat the best food in the world.'\nWe were in the bus, driving into Venice in northern Italy.\n'I can't wait to have a proper Italian pizza,' said Jad.\nWe got out of the bus and walked into the centre of the city. It was very crowded.\n'So, what do we do first?' I asked.\n'Go for a pizza?' suggested Jad.\n'It's only half past ten in the morning,' Paolo laughed. 'Let's go on a tour of the city.'\n'Is there a bus tour?' asked Aziz.\n'No, there isn't,' said Paolo. 'Venice isn't a place for buses and cars.'\n'So shall we walk?' I asked.\n'Venice is a water city. Let's ride on a gondola. It's the best way to see Venice,' said Paolo. 'Look, there's one with nobody in it,' and he pointed to a beautiful little boat with a man standing at one end of it. We all got on the gondola, and the man used a long stick to move us along the canal. There were a lot of other gondolas on the canal.\n'This is amazing!' said Marcus. Then he took out his phone and called his father. 'Dad, it's me, Marcus. Look where I am,' he said. Then he stood up and held his phone out.\n'Sit down, Marcus,' said Paolo.\nBut Marcus stayed standing. He wanted to show his dad more of the city. 'Dad, I'm in Venice. It's really cool. We're on a little boat ...'\n'Marcus, look out!' Paolo shouted."
+            "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. What happens to Marcus' phone?\n3. Where does Jad go?\n\n'It's good to be back in Italy,' said Paolo. 'Now we can eat the best food in the world.'\nWe were in the bus, driving into Venice in northern Italy.\n'I can't wait to have a proper Italian pizza,' said Jad.\nWe got out of the bus and walked into the centre of the city. It was very crowded.\n'So, what do we do first?' I asked.\n'Go for a pizza?' suggested Jad.\n'It's only half past ten in the morning,' Paolo laughed. 'Let's go on a tour of the city.'\n'Is there a bus tour?' asked Aziz.\n'No, there isn't,' said Paolo. 'Venice isn't a place for buses and cars.'\n'So shall we walk?' I asked.\n'Venice is a water city. Let's ride on a gondola. It's the best way to see Venice,' said Paolo. 'Look, there's one with nobody in it,' and he pointed to a beautiful little boat with a man standing at one end of it. We all got on the gondola, and the man used a long stick to move us along the canal. There were a lot of other gondolas on the canal.\n'This is amazing!' said Marcus. Then he took out his phone and called his father. 'Dad, it's me, Marcus. Look where I am,' he said. Then he stood up and held his phone out.\n'Sit down, Marcus,' said Paolo.\nBut Marcus stayed standing. He wanted to show his dad more of the city. 'Dad, I'm in Venice. It's really cool. We're on a little boat ...'\n'Marcus, look out!' Paolo shouted.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ما قبل القراءة (Find out)",
+                "text": "A. Listen, read and find out.\n1. Where are the boys?\n2. What happens to Marcus' phone?\n3. Where does Jad go?"
+              },
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The gondola trip (p. 56)",
+                "text": "'It's good to be back in Italy,' said Paolo. 'Now we can eat the best food in the world.'\nWe were in the bus, driving into Venice in northern Italy.\n'I can't wait to have a proper Italian pizza,' said Jad.\nWe got out of the bus and walked into the centre of the city. It was very crowded.\n'So, what do we do first?' I asked.\n'Go for a pizza?' suggested Jad.\n'It's only half past ten in the morning,' Paolo laughed. 'Let's go on a tour of the city.'\n'Is there a bus tour?' asked Aziz.\n'No, there isn't,' said Paolo. 'Venice isn't a place for buses and cars.'\n'So shall we walk?' I asked.\n'Venice is a water city. Let's ride on a gondola. It's the best way to see Venice,' said Paolo. 'Look, there's one with nobody in it,' and he pointed to a beautiful little boat with a man standing at one end of it. We all got on the gondola, and the man used a long stick to move us along the canal. There were a lot of other gondolas on the canal.\n'This is amazing!' said Marcus. Then he took out his phone and called his father. 'Dad, it's me, Marcus. Look where I am,' he said. Then he stood up and held his phone out.\n'Sit down, Marcus,' said Paolo.\nBut Marcus stayed standing. He wanted to show his dad more of the city. 'Dad, I'm in Venice. It's really cool. We're on a little boat ...'\n'Marcus, look out!' Paolo shouted."
+              }
+            ]
           },
           {
             "id": 544,
             "page": 57,
             "heading": "Story time: Jad and Johnny – The gondola trip (p. 57)",
-            "text": "But he was too late. Our boat bumped into another gondola, and Marcus fell. Luckily, Jad and Aziz caught him before he fell in the water.\n'Thanks, guys,' he said, 'but, where's my phone? Oh, no!' We all looked and saw his phone sinking into the water.\n'Can we go for a pizza now?' said Jad.\n'I think I need to go to a phone shop,' said Marcus.\nWe got out of the gondola and looked for a pizza restaurant, but none of them had a table for five people.\n'There are a lot of people in Venice,' I said.\n'Yes,' said Paolo. 'And they're all tourists, looking for pizza!'\nWe walked for half an hour, but we only found restaurants with tables for two people.\n'I'm sorry, Jad,' said Paolo. 'No pizza for us tonight ... Jad?' But Jad had disappeared into the crowd. We couldn't see him anywhere.\nI took out my phone and dialled his number, but there was no answer. Then we noticed Marcus had disappeared, too. We were worried. We looked everywhere for Jad and Marcus. Then, after 20 minutes, we saw them – in a pizza restaurant!\n'Hey!' I said. 'What happened?'\n'I'm sorry,' answered Jad, with his mouth full of pizza. 'I couldn't wait any longer.'\n'You guys got a pizza without us!' said Paolo.\n'And I got a new phone,' said Marcus.\nThen the people at the next table stood up and left. Paolo, Aziz and I quickly sat down.\n'Oh great,' said Jad. 'Now you can order some more pizza.'\n'No, Jad,' I said. I took his plate and put it on our table. Paolo and Aziz both picked up slices. 'Now you can order some more pizza!'"
+            "text": "But he was too late. Our boat bumped into another gondola, and Marcus fell. Luckily, Jad and Aziz caught him before he fell in the water.\n'Thanks, guys,' he said, 'but, where's my phone? Oh, no!' We all looked and saw his phone sinking into the water.\n'Can we go for a pizza now?' said Jad.\n'I think I need to go to a phone shop,' said Marcus.\nWe got out of the gondola and looked for a pizza restaurant, but none of them had a table for five people.\n'There are a lot of people in Venice,' I said.\n'Yes,' said Paolo. 'And they're all tourists, looking for pizza!'\nWe walked for half an hour, but we only found restaurants with tables for two people.\n'I'm sorry, Jad,' said Paolo. 'No pizza for us tonight ... Jad?' But Jad had disappeared into the crowd. We couldn't see him anywhere.\nI took out my phone and dialled his number, but there was no answer. Then we noticed Marcus had disappeared, too. We were worried. We looked everywhere for Jad and Marcus. Then, after 20 minutes, we saw them – in a pizza restaurant!\n'Hey!' I said. 'What happened?'\n'I'm sorry,' answered Jad, with his mouth full of pizza. 'I couldn't wait any longer.'\n'You guys got a pizza without us!' said Paolo.\n'And I got a new phone,' said Marcus.\nThen the people at the next table stood up and left. Paolo, Aziz and I quickly sat down.\n'Oh great,' said Jad. 'Now you can order some more pizza.'\n'No, Jad,' I said. I took his plate and put it on our table. Paolo and Aziz both picked up slices. 'Now you can order some more pizza!'",
+            "sections": [
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The gondola trip (p. 57)",
+                "text": "But he was too late. Our boat bumped into another gondola, and Marcus fell. Luckily, Jad and Aziz caught him before he fell in the water.\n'Thanks, guys,' he said, 'but, where's my phone? Oh, no!' We all looked and saw his phone sinking into the water.\n'Can we go for a pizza now?' said Jad.\n'I think I need to go to a phone shop,' said Marcus.\nWe got out of the gondola and looked for a pizza restaurant, but none of them had a table for five people.\n'There are a lot of people in Venice,' I said.\n'Yes,' said Paolo. 'And they're all tourists, looking for pizza!'\nWe walked for half an hour, but we only found restaurants with tables for two people.\n'I'm sorry, Jad,' said Paolo. 'No pizza for us tonight ... Jad?' But Jad had disappeared into the crowd. We couldn't see him anywhere.\nI took out my phone and dialled his number, but there was no answer. Then we noticed Marcus had disappeared, too. We were worried. We looked everywhere for Jad and Marcus. Then, after 20 minutes, we saw them – in a pizza restaurant!\n'Hey!' I said. 'What happened?'\n'I'm sorry,' answered Jad, with his mouth full of pizza. 'I couldn't wait any longer.'\n'You guys got a pizza without us!' said Paolo.\n'And I got a new phone,' said Marcus.\nThen the people at the next table stood up and left. Paolo, Aziz and I quickly sat down.\n'Oh great,' said Jad. 'Now you can order some more pizza.'\n'No, Jad,' I said. I took his plate and put it on our table. Paolo and Aziz both picked up slices. 'Now you can order some more pizza!'"
+              }
+            ]
           },
           {
             "id": 54301,
@@ -5721,13 +6715,37 @@ window.CURRICULUM_DATA = [
             "id": 545,
             "page": 58,
             "heading": "Project 3: A chat forum (p. 58)",
-            "text": "A. Discuss the questions in small groups.\n1. Do you use the internet?\n2. Which websites do you visit?\n3. What is a chat forum?\n4. What topics do you think people discuss in chat forums?\n5. Have you or anyone you know ever used a chat forum?\n\nB. Look at a chat forum and answer the questions.\n1. What are the people discussing?\n2. How many people give their opinion?\n\nGlobal Chat\n• LaylaIraq123 writes: I was talking to a friend yesterday, and he said he wants to be rich. When I asked him why, he said that money makes people happy. I disagree. I don't believe anyone can buy happiness. What do you think?\n• EnglishTom44 writes: Good question, Layla! I agree with you. Money is nice, but I know a rich man, and he isn't happy at all. He's lonely! Friends, family, health ... all of these things are more important than money. They are the things that make people truly happy.\n• FrancoisF56 writes: You guys are crazy! Everyone wants to be rich because we all know that money means a better life. Rich people can buy a big house, a cool car, and they can travel anywhere in the world. Those things would make anyone happy!\n• Tayyeb101 writes: EnglishTom – you say health is more important than money, but those two things are connected. A rich person can afford healthy food, a gym and good doctors. I think rich people can have a lot of friends, too!\n• PollyP writes: This is a really interesting chat. I think it's difficult to be happy when you are poor. We all need enough money to live. However, I don't think that very rich people are happier than everyone else.\n\nC. Read the chat forum more carefully. Match the opinions to the people.\n1. People can use money to stay healthy.\n2. It's impossible to buy happiness.\n3. Rich people are happy because they can buy nice things.\n4. People need enough money, but you don't need a lot of money to be happy.\n5. Happiness comes from feeling healthy and being with other people."
+            "text": "A. Discuss the questions in small groups.\n1. Do you use the internet?\n2. Which websites do you visit?\n3. What is a chat forum?\n4. What topics do you think people discuss in chat forums?\n5. Have you or anyone you know ever used a chat forum?\n\nB. Look at a chat forum and answer the questions.\n1. What are the people discussing?\n2. How many people give their opinion?\n\nGlobal Chat\n• LaylaIraq123 writes: I was talking to a friend yesterday, and he said he wants to be rich. When I asked him why, he said that money makes people happy. I disagree. I don't believe anyone can buy happiness. What do you think?\n• EnglishTom44 writes: Good question, Layla! I agree with you. Money is nice, but I know a rich man, and he isn't happy at all. He's lonely! Friends, family, health ... all of these things are more important than money. They are the things that make people truly happy.\n• FrancoisF56 writes: You guys are crazy! Everyone wants to be rich because we all know that money means a better life. Rich people can buy a big house, a cool car, and they can travel anywhere in the world. Those things would make anyone happy!\n• Tayyeb101 writes: EnglishTom – you say health is more important than money, but those two things are connected. A rich person can afford healthy food, a gym and good doctors. I think rich people can have a lot of friends, too!\n• PollyP writes: This is a really interesting chat. I think it's difficult to be happy when you are poor. We all need enough money to live. However, I don't think that very rich people are happier than everyone else.\n\nC. Read the chat forum more carefully. Match the opinions to the people.\n1. People can use money to stay healthy.\n2. It's impossible to buy happiness.\n3. Rich people are happy because they can buy nice things.\n4. People need enough money, but you don't need a lot of money to be happy.\n5. Happiness comes from feeling healthy and being with other people.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Discuss the questions in small groups.\n1. Do you use the internet?\n2. Which websites do you visit?\n3. What is a chat forum?\n4. What topics do you think people discuss in chat forums?\n5. Have you or anyone you know ever used a chat forum?\n\nB. Look at a chat forum and answer the questions.\n1. What are the people discussing?\n2. How many people give their opinion?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Global Chat\n• LaylaIraq123 writes: I was talking to a friend yesterday, and he said he wants to be rich. When I asked him why, he said that money makes people happy. I disagree. I don't believe anyone can buy happiness. What do you think?\n• EnglishTom44 writes: Good question, Layla! I agree with you. Money is nice, but I know a rich man, and he isn't happy at all. He's lonely! Friends, family, health ... all of these things are more important than money. They are the things that make people truly happy.\n• FrancoisF56 writes: You guys are crazy! Everyone wants to be rich because we all know that money means a better life. Rich people can buy a big house, a cool car, and they can travel anywhere in the world. Those things would make anyone happy!\n• Tayyeb101 writes: EnglishTom – you say health is more important than money, but those two things are connected. A rich person can afford healthy food, a gym and good doctors. I think rich people can have a lot of friends, too!\n• PollyP writes: This is a really interesting chat. I think it's difficult to be happy when you are poor. We all need enough money to live. However, I don't think that very rich people are happier than everyone else."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Read the chat forum more carefully. Match the opinions to the people.\n1. People can use money to stay healthy.\n2. It's impossible to buy happiness.\n3. Rich people are happy because they can buy nice things.\n4. People need enough money, but you don't need a lot of money to be happy.\n5. Happiness comes from feeling healthy and being with other people."
+              }
+            ]
           },
           {
             "id": 546,
             "page": 59,
             "heading": "Project 3: A chat forum (p. 59)",
-            "text": "D. Complete the table with opinions from Exercise C. Add your own ideas.\nTopic: Money can buy you happiness.\nArguments for: People need enough money.\nArguments against: You don't need a lot of money to be happy.\n\nE. Now join a chat forum by following the instructions.\n• Decide what question you would like to ask other people in the chat forum. You could ask about homework, exams, social media, friends and family, video games, or anything else you can think of.\n• Practise writing your forum post.\n• Write your post neatly at the top of a large piece of paper. Attach the paper to the classroom wall.\n• Walk around the classroom and read other people's posts. Think about how you will reply.\n• Write your replies to the other posts and stick them to the large pieces of paper.\n• Read through all the chat forums.\n\nF. Choose one of the chat forums on the wall. On a new piece of paper, draw a table like the one in Exercise D and fill in the topic and opinions from your chosen chat forum. Add your own ideas. Write a similar number of arguments for and arguments against.\n\nG. Use your table in Exercise F to write a for-and-against essay for the school magazine. Follow the structure.\n• In the first paragraph, introduce the topic.\n• In the second paragraph, give the arguments for.\n• In the third paragraph, give the arguments against.\n• In the fourth paragraph, summarize the arguments and say which side you agree with."
+            "text": "D. Complete the table with opinions from Exercise C. Add your own ideas.\nTopic: Money can buy you happiness.\nArguments for: People need enough money.\nArguments against: You don't need a lot of money to be happy.\n\nE. Now join a chat forum by following the instructions.\n• Decide what question you would like to ask other people in the chat forum. You could ask about homework, exams, social media, friends and family, video games, or anything else you can think of.\n• Practise writing your forum post.\n• Write your post neatly at the top of a large piece of paper. Attach the paper to the classroom wall.\n• Walk around the classroom and read other people's posts. Think about how you will reply.\n• Write your replies to the other posts and stick them to the large pieces of paper.\n• Read through all the chat forums.\n\nF. Choose one of the chat forums on the wall. On a new piece of paper, draw a table like the one in Exercise D and fill in the topic and opinions from your chosen chat forum. Add your own ideas. Write a similar number of arguments for and arguments against.\n\nG. Use your table in Exercise F to write a for-and-against essay for the school magazine. Follow the structure.\n• In the first paragraph, introduce the topic.\n• In the second paragraph, give the arguments for.\n• In the third paragraph, give the arguments against.\n• In the fourth paragraph, summarize the arguments and say which side you agree with.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "D. Complete the table with opinions from Exercise C. Add your own ideas.\nTopic: Money can buy you happiness.\nArguments for: People need enough money.\nArguments against: You don't need a lot of money to be happy.\n\nE. Now join a chat forum by following the instructions.\n• Decide what question you would like to ask other people in the chat forum. You could ask about homework, exams, social media, friends and family, video games, or anything else you can think of.\n• Practise writing your forum post.\n• Write your post neatly at the top of a large piece of paper. Attach the paper to the classroom wall.\n• Walk around the classroom and read other people's posts. Think about how you will reply.\n• Write your replies to the other posts and stick them to the large pieces of paper.\n• Read through all the chat forums.\n\nF. Choose one of the chat forums on the wall. On a new piece of paper, draw a table like the one in Exercise D and fill in the topic and opinions from your chosen chat forum. Add your own ideas. Write a similar number of arguments for and arguments against.\n\nG. Use your table in Exercise F to write a for-and-against essay for the school magazine. Follow the structure.\n• In the first paragraph, introduce the topic.\n• In the second paragraph, give the arguments for.\n• In the third paragraph, give the arguments against.\n• In the fourth paragraph, summarize the arguments and say which side you agree with."
+              }
+            ]
           },
           {
             "id": 54501,
@@ -5811,7 +6829,24 @@ window.CURRICULUM_DATA = [
             "id": 547,
             "page": 60,
             "heading": "Lesson 1: What do they do?",
-            "text": "Lesson 1: What do they do?\n\nA. Listen and read the descriptions. Then match them to the photographs.\n\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\nB. Talk about the photographs.\nNumber 1 is a/an ..."
+            "text": "Lesson 1: What do they do?\n\nA. Listen and read the descriptions. Then match them to the photographs.\n\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\nB. Talk about the photographs.\nNumber 1 is a/an ...",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Listen and read the descriptions. Then match them to the photographs."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "a. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Talk about the photographs.\nNumber 1 is a/an ..."
+              }
+            ]
           },
           {
             "id": 54701,
@@ -6010,7 +7045,19 @@ window.CURRICULUM_DATA = [
             "id": 548,
             "page": 61,
             "heading": "Lesson 2: Two jobs",
-            "text": "Lesson 2: Two jobs\n\nA. Read the two paragraphs. Find the words 1–5 and match them to their meanings a–e.\n1 hard-working | 2 university, college | 3 to study | 4 subjects | 5 clever\na things you learn at school\nb places to study\nc the opposite of 'lazy'\nd to spend time learning about something\ne quick to learn and understand\n\nDr Salwa works in a hospital. She takes care of sick people and makes them better. She is very hard-working. She usually works eight hours a day, but she sometimes has to work 12 hours. At school, she was very clever and good in all subjects. After school, she went to university. She had to study for six years. She likes being a doctor because in this job she can help people.\n\nHanan is an office manager. She answers phone calls, and she sends and receives emails on a computer. She usually works every day from 8 a.m. to 2 p.m., but she sometimes has to work in the afternoon. Sometimes she has to go to different countries. Her best subjects at school were Maths and English. After school, she went to college to study Business Administration. She had to study for four years. She enjoys her job because she meets a lot of different people. She also enjoys travelling."
+            "text": "Lesson 2: Two jobs\n\nA. Read the two paragraphs. Find the words 1–5 and match them to their meanings a–e.\n1 hard-working | 2 university, college | 3 to study | 4 subjects | 5 clever\na things you learn at school\nb places to study\nc the opposite of 'lazy'\nd to spend time learning about something\ne quick to learn and understand\n\nDr Salwa works in a hospital. She takes care of sick people and makes them better. She is very hard-working. She usually works eight hours a day, but she sometimes has to work 12 hours. At school, she was very clever and good in all subjects. After school, she went to university. She had to study for six years. She likes being a doctor because in this job she can help people.\n\nHanan is an office manager. She answers phone calls, and she sends and receives emails on a computer. She usually works every day from 8 a.m. to 2 p.m., but she sometimes has to work in the afternoon. Sometimes she has to go to different countries. Her best subjects at school were Maths and English. After school, she went to college to study Business Administration. She had to study for four years. She enjoys her job because she meets a lot of different people. She also enjoys travelling.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the two paragraphs. Find the words 1–5 and match them to their meanings a–e.\n1 hard-working | 2 university, college | 3 to study | 4 subjects | 5 clever\na things you learn at school\nb places to study\nc the opposite of 'lazy'\nd to spend time learning about something\ne quick to learn and understand"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Dr Salwa works in a hospital. She takes care of sick people and makes them better. She is very hard-working. She usually works eight hours a day, but she sometimes has to work 12 hours. At school, she was very clever and good in all subjects. After school, she went to university. She had to study for six years. She likes being a doctor because in this job she can help people.\n\nHanan is an office manager. She answers phone calls, and she sends and receives emails on a computer. She usually works every day from 8 a.m. to 2 p.m., but she sometimes has to work in the afternoon. Sometimes she has to go to different countries. Her best subjects at school were Maths and English. After school, she went to college to study Business Administration. She had to study for four years. She enjoys her job because she meets a lot of different people. She also enjoys travelling."
+              }
+            ]
           },
           {
             "id": 54801,
@@ -6151,7 +7198,19 @@ window.CURRICULUM_DATA = [
             "id": 549,
             "page": 62,
             "heading": "Lesson 3: A day in the life of a firefighter",
-            "text": "Lesson 3: A day in the life of a firefighter\n\nFirefighter Mazin talked about a day in his life. He began like this:\n\"When I arrived at the fire station yesterday morning, ...\"\n\nA. Use the pictures to tell the rest of the story of his day.\n1. I checked my equipment.\n2. [10:00] The supermarket is on fire! Come quickly!\n3. [10:05] People are trapped inside.\n4. We pointed our hoses at the building. (hoses)\n5. [10:25] We went into the building.\n6. We saved all the people.\n7. [14:00] Accident on the ring road!\n8. (on fire / upside down)\n\nWhat do you think happened next?"
+            "text": "Lesson 3: A day in the life of a firefighter\n\nFirefighter Mazin talked about a day in his life. He began like this:\n\"When I arrived at the fire station yesterday morning, ...\"\n\nA. Use the pictures to tell the rest of the story of his day.\n1. I checked my equipment.\n2. [10:00] The supermarket is on fire! Come quickly!\n3. [10:05] People are trapped inside.\n4. We pointed our hoses at the building. (hoses)\n5. [10:25] We went into the building.\n6. We saved all the people.\n7. [14:00] Accident on the ring road!\n8. (on fire / upside down)\n\nWhat do you think happened next?",
+            "sections": [
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Firefighter Mazin talked about a day in his life. He began like this:\n\"When I arrived at the fire station yesterday morning, ...\""
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Use the pictures to tell the rest of the story of his day.\n1. I checked my equipment.\n2. [10:00] The supermarket is on fire! Come quickly!\n3. [10:05] People are trapped inside.\n4. We pointed our hoses at the building. (hoses)\n5. [10:25] We went into the building.\n6. We saved all the people.\n7. [14:00] Accident on the ring road!\n8. (on fire / upside down)\n\nWhat do you think happened next?"
+              }
+            ]
           },
           {
             "id": 54901,
@@ -6282,7 +7341,34 @@ window.CURRICULUM_DATA = [
             "id": 550,
             "page": 63,
             "heading": "Lesson 4: What's my job?",
-            "text": "Lesson 4: What's my job?\n\nA. Read the instructions for playing games.\n\nGame A\nStudent 1: Think of a job, but don't tell anyone what it is.\nStudent 2: Ask your partner up to five 'yes' or 'no' questions to try to find out what the job is.\n- Do you help people? | Yes.\n- You're a doctor. | No. Wrong.\n\nGame B\nStudent 1: Write the name of a job on a piece of paper and put it on your partner's back.\nStudent 2: Ask questions to try to find out what the job is.\n- Do I work at night? | Sometimes.\n- Is my job dangerous? | Yes.\n- I'm a firefighter. | Yes. Correct.\n\nGame C\nStudent 1: Think of a job and five things you can say about it.\nStudent 2: After each sentence, try to guess what the job is.\n- I work outside.\n- No. I don't wear a uniform. | You're a police officer.\n\nB. Listen and answer the questions.\n1 Which of the three games do you hear?\n2 Which of the jobs in the box do you hear?\n3 Which ones are not in the box?\n\narchitect | artist | bus driver | cook | doctor | editor | engineer | farmer | firefighter | mechanic | nurse | park-keeper | photographer | pilot | police officer | reporter | secretary | shepherd | shop assistant | singer | teacher\n\nC. Now play the games."
+            "text": "Lesson 4: What's my job?\n\nA. Read the instructions for playing games.\n\nGame A\nStudent 1: Think of a job, but don't tell anyone what it is.\nStudent 2: Ask your partner up to five 'yes' or 'no' questions to try to find out what the job is.\n- Do you help people? | Yes.\n- You're a doctor. | No. Wrong.\n\nGame B\nStudent 1: Write the name of a job on a piece of paper and put it on your partner's back.\nStudent 2: Ask questions to try to find out what the job is.\n- Do I work at night? | Sometimes.\n- Is my job dangerous? | Yes.\n- I'm a firefighter. | Yes. Correct.\n\nGame C\nStudent 1: Think of a job and five things you can say about it.\nStudent 2: After each sentence, try to guess what the job is.\n- I work outside.\n- No. I don't wear a uniform. | You're a police officer.\n\nB. Listen and answer the questions.\n1 Which of the three games do you hear?\n2 Which of the jobs in the box do you hear?\n3 Which ones are not in the box?\n\narchitect | artist | bus driver | cook | doctor | editor | engineer | farmer | firefighter | mechanic | nurse | park-keeper | photographer | pilot | police officer | reporter | secretary | shepherd | shop assistant | singer | teacher\n\nC. Now play the games.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the instructions for playing games."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Game A\nStudent 1: Think of a job, but don't tell anyone what it is.\nStudent 2: Ask your partner up to five 'yes' or 'no' questions to try to find out what the job is.\n- Do you help people? | Yes.\n- You're a doctor. | No. Wrong.\n\nGame B\nStudent 1: Write the name of a job on a piece of paper and put it on your partner's back.\nStudent 2: Ask questions to try to find out what the job is.\n- Do I work at night? | Sometimes.\n- Is my job dangerous? | Yes.\n- I'm a firefighter. | Yes. Correct.\n\nGame C\nStudent 1: Think of a job and five things you can say about it.\nStudent 2: After each sentence, try to guess what the job is.\n- I work outside.\n- No. I don't wear a uniform. | You're a police officer."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen and answer the questions.\n1 Which of the three games do you hear?\n2 Which of the jobs in the box do you hear?\n3 Which ones are not in the box?"
+              },
+              {
+                "kind": "vocabulary",
+                "title": "قائمة المهن (Jobs List)",
+                "text": "architect | artist | bus driver | cook | doctor | editor | engineer | farmer | firefighter | mechanic | nurse | park-keeper | photographer | pilot | police officer | reporter | secretary | shepherd | shop assistant | singer | teacher"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Now play the games."
+              }
+            ]
           },
           {
             "id": 55001,
@@ -6441,7 +7527,24 @@ window.CURRICULUM_DATA = [
             "id": 551,
             "page": 64,
             "heading": "Lesson 5: A train timetable",
-            "text": "Lesson 5: A train timetable\n\nA. Look at the timetable and answer the question.\nYou have tickets for a football match in Paris! The match starts at 3 p.m. on Tuesday. You are travelling from London. Which is the best train to catch?\n\nLONDON – PARIS | MONDAY – FRIDAY\nLONDON ST PANCRAS | ASHFORD | CALAIS | PARIS\n06:55 | 07:25 | – | 10:20\n09:30 | – | 11:30 | 12:55\n11:30 | – | – | 14:50\n12:55 | 13:15 | – | 15:25\n15:30 | 15:45 | 17:30 | 18:55\n16:25 | 16:55 | – | 19:50\n18:00 | 18:30 | 20:05 | 21:20\n20:05 | – | 22:00 | 23:25\n\nB. Listen to three passengers in London. Write the letter next to the topic.\n1 A passenger wants to catch the same train as his daughter. ____\n2 A passenger doesn't want to be late. ____\n3 A passenger has forgotten something. ____\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n\nD. Now ask and answer questions.\n- What time is the first train to Paris? -> The first train leaves at 06:55.\n- What time is the next train to Calais? -> The next train is at half past nine.\n- I want to be in Paris before four o'clock. Which train should I catch? -> The 12:55 train."
+            "text": "Lesson 5: A train timetable\n\nA. Look at the timetable and answer the question.\nYou have tickets for a football match in Paris! The match starts at 3 p.m. on Tuesday. You are travelling from London. Which is the best train to catch?\n\nLONDON – PARIS | MONDAY – FRIDAY\nLONDON ST PANCRAS | ASHFORD | CALAIS | PARIS\n06:55 | 07:25 | – | 10:20\n09:30 | – | 11:30 | 12:55\n11:30 | – | – | 14:50\n12:55 | 13:15 | – | 15:25\n15:30 | 15:45 | 17:30 | 18:55\n16:25 | 16:55 | – | 19:50\n18:00 | 18:30 | 20:05 | 21:20\n20:05 | – | 22:00 | 23:25\n\nB. Listen to three passengers in London. Write the letter next to the topic.\n1 A passenger wants to catch the same train as his daughter. ____\n2 A passenger doesn't want to be late. ____\n3 A passenger has forgotten something. ____\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n\nD. Now ask and answer questions.\n- What time is the first train to Paris? -> The first train leaves at 06:55.\n- What time is the next train to Calais? -> The next train is at half past nine.\n- I want to be in Paris before four o'clock. Which train should I catch? -> The 12:55 train.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at the timetable and answer the question.\nYou have tickets for a football match in Paris! The match starts at 3 p.m. on Tuesday. You are travelling from London. Which is the best train to catch?"
+              },
+              {
+                "kind": "notice",
+                "title": "جدول مواعيد القطار (Train Timetable)",
+                "text": "LONDON – PARIS | MONDAY – FRIDAY\nLONDON ST PANCRAS | ASHFORD | CALAIS | PARIS\n06:55 | 07:25 | – | 10:20\n09:30 | – | 11:30 | 12:55\n11:30 | – | – | 14:50\n12:55 | 13:15 | – | 15:25\n15:30 | 15:45 | 17:30 | 18:55\n16:25 | 16:55 | – | 19:50\n18:00 | 18:30 | 20:05 | 21:20\n20:05 | – | 22:00 | 23:25"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen to three passengers in London. Write the letter next to the topic.\n1 A passenger wants to catch the same train as his daughter. ____\n2 A passenger doesn't want to be late. ____\n3 A passenger has forgotten something. ____\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n\nD. Now ask and answer questions.\n- What time is the first train to Paris? -> The first train leaves at 06:55.\n- What time is the next train to Calais? -> The next train is at half past nine.\n- I want to be in Paris before four o'clock. Which train should I catch? -> The 12:55 train."
+              }
+            ]
           },
           {
             "id": 55101,
@@ -6562,7 +7665,39 @@ window.CURRICULUM_DATA = [
             "id": 552,
             "page": 65,
             "heading": "Lesson 6: What are they going to be?",
-            "text": "Lesson 6: What are they going to be?\n\nA. Read about Firas and Halla. Ask and answer the questions.\n1 What do they do in their spare time?\n2 What are they going to be when they finish school?\n\nClues: Remember to look at the photographs first. What do you think the answers will be?\n\nFiras is 17. His favourite school subjects are History, Geography and Art. He loves animals. Every Friday, he goes to the zoo. He takes photographs of birds and animals. Sometimes he has to wait for a long time to take a good photograph, but he is very patient. His favourite animal is the peacock. Next year, he is going to take his last school exam. If he passes, he is going to go to university to study animals. He wants to be a zoologist.\n\nHalla is 18. Her favourite school subjects are Biology and Chemistry. She is also very good at English and Physics. She is interested in helping people. She is very kind and friendly. Sometimes she visits a hospital. Some patients have no visitors. Halla takes flowers to these patients and sits and talks with them. At school, she works hard because she does not want to fail her final school exam. When she finishes school, she is going to be a doctor.\n\nB. Work with words.\n1 Look at the dictionary entry. Which meanings of 'patient' can you find in the texts?\n2 What do you think it means to 'take', 'pass' and 'fail' an exam?\n\npatient (n.) somebody who is taken care of by a doctor.\npatient (adj.) able to wait for a long time and stay calm without getting angry. She is very patient with young children. -> patiently (adv.) He waited patiently for the bus.\n\nbe + going to + infinitive\nHalla is going to work in a hospital.\nWe use be + going to + infinitive to talk about the future when we know for certain what is going to happen."
+            "text": "Lesson 6: What are they going to be?\n\nA. Read about Firas and Halla. Ask and answer the questions.\n1 What do they do in their spare time?\n2 What are they going to be when they finish school?\n\nClues: Remember to look at the photographs first. What do you think the answers will be?\n\nFiras is 17. His favourite school subjects are History, Geography and Art. He loves animals. Every Friday, he goes to the zoo. He takes photographs of birds and animals. Sometimes he has to wait for a long time to take a good photograph, but he is very patient. His favourite animal is the peacock. Next year, he is going to take his last school exam. If he passes, he is going to go to university to study animals. He wants to be a zoologist.\n\nHalla is 18. Her favourite school subjects are Biology and Chemistry. She is also very good at English and Physics. She is interested in helping people. She is very kind and friendly. Sometimes she visits a hospital. Some patients have no visitors. Halla takes flowers to these patients and sits and talks with them. At school, she works hard because she does not want to fail her final school exam. When she finishes school, she is going to be a doctor.\n\nB. Work with words.\n1 Look at the dictionary entry. Which meanings of 'patient' can you find in the texts?\n2 What do you think it means to 'take', 'pass' and 'fail' an exam?\n\npatient (n.) somebody who is taken care of by a doctor.\npatient (adj.) able to wait for a long time and stay calm without getting angry. She is very patient with young children. -> patiently (adv.) He waited patiently for the bus.\n\nbe + going to + infinitive\nHalla is going to work in a hospital.\nWe use be + going to + infinitive to talk about the future when we know for certain what is going to happen.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read about Firas and Halla. Ask and answer the questions.\n1 What do they do in their spare time?\n2 What are they going to be when they finish school?"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Clues: Remember to look at the photographs first. What do you think the answers will be?",
+                "text": "Clues: Remember to look at the photographs first. What do you think the answers will be?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Firas is 17. His favourite school subjects are History, Geography and Art. He loves animals. Every Friday, he goes to the zoo. He takes photographs of birds and animals. Sometimes he has to wait for a long time to take a good photograph, but he is very patient. His favourite animal is the peacock. Next year, he is going to take his last school exam. If he passes, he is going to go to university to study animals. He wants to be a zoologist.\n\nHalla is 18. Her favourite school subjects are Biology and Chemistry. She is also very good at English and Physics. She is interested in helping people. She is very kind and friendly. Sometimes she visits a hospital. Some patients have no visitors. Halla takes flowers to these patients and sits and talks with them. At school, she works hard because she does not want to fail her final school exam. When she finishes school, she is going to be a doctor."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Work with words.\n1 Look at the dictionary entry. Which meanings of 'patient' can you find in the texts?\n2 What do you think it means to 'take', 'pass' and 'fail' an exam?"
+              },
+              {
+                "kind": "vocabulary",
+                "title": "مفردات ومعاني الدرس (Vocabulary)",
+                "text": "patient (n.) somebody who is taken care of by a doctor.\npatient (adj.) able to wait for a long time and stay calm without getting angry. She is very patient with young children. -> patiently (adv.) He waited patiently for the bus."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: be + going to + infinitive",
+                "text": "be + going to + infinitive\nHalla is going to work in a hospital.\nWe use be + going to + infinitive to talk about the future when we know for certain what is going to happen."
+              }
+            ]
           },
           {
             "id": 55201,
@@ -6716,7 +7851,19 @@ window.CURRICULUM_DATA = [
             "id": 553,
             "page": 66,
             "heading": "Lesson 7: Career plans (Part A)",
-            "text": "Lesson 7: Career plans (Part A)\n\nA. Read Sara and Adel's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b hard-working?\n  c patient?\n2 Who is good at\n  a Biology?\n  b French?\n  c English?\n3 What job do you think Sara and Adel want to do when they're older?\n\nSara\nI'm 14 years old. I think I'm quite friendly and hard-working. I passed all my exams last year. At school, I'm good at languages. I'm very good at English and French. I'm not very good at Science. When I finish school, ...\n\nAdel\nI'm very hard-working and patient. I have two little brothers, and they never make me angry. At the weekend, I always go and help on a friend's farm because I love working with animals. I enjoy working with horses most. At school, I'm good at Biology. I'm going to take my last school exam next year. If I get good marks, ..."
+            "text": "Lesson 7: Career plans (Part A)\n\nA. Read Sara and Adel's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b hard-working?\n  c patient?\n2 Who is good at\n  a Biology?\n  b French?\n  c English?\n3 What job do you think Sara and Adel want to do when they're older?\n\nSara\nI'm 14 years old. I think I'm quite friendly and hard-working. I passed all my exams last year. At school, I'm good at languages. I'm very good at English and French. I'm not very good at Science. When I finish school, ...\n\nAdel\nI'm very hard-working and patient. I have two little brothers, and they never make me angry. At the weekend, I always go and help on a friend's farm because I love working with animals. I enjoy working with horses most. At school, I'm good at Biology. I'm going to take my last school exam next year. If I get good marks, ...",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read Sara and Adel's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b hard-working?\n  c patient?\n2 Who is good at\n  a Biology?\n  b French?\n  c English?\n3 What job do you think Sara and Adel want to do when they're older?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Sara\nI'm 14 years old. I think I'm quite friendly and hard-working. I passed all my exams last year. At school, I'm good at languages. I'm very good at English and French. I'm not very good at Science. When I finish school, ...\n\nAdel\nI'm very hard-working and patient. I have two little brothers, and they never make me angry. At the weekend, I always go and help on a friend's farm because I love working with animals. I enjoy working with horses most. At school, I'm good at Biology. I'm going to take my last school exam next year. If I get good marks, ..."
+              }
+            ]
           },
           {
             "id": 55301,
@@ -6812,7 +7959,29 @@ window.CURRICULUM_DATA = [
             "id": 554,
             "page": 67,
             "heading": "Lesson 8: Career plans (Part B)",
-            "text": "Lesson 8: Career plans (Part B)\n\nA. Read Khalid and Dania's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b fit and healthy?\n  c good at making things?\n2 What job do you think Khalid and Dania want to do when they're older?\n\nKhalid\nI think I'm quite friendly. At school, I'm good at Maths, but I'm not very good at the other subjects. However, I'm very good at making things. We have a lesson in Woodwork twice a week, and I love it. I make things at home as well – tables, shelves and cupboards.\n\nDania\nI'm very hard-working. I'm also very fit and healthy because I do a lot of sport. My favourite school subjects are Science and IT. I'm also very good at Geography and English. After school, I'm going to study Science at university. When I finish studying, I'm going to fly to the Moon in a spacecraft.\n\nTalking about the future with when\nWhat are you going to do (future) when you finish (present) school?\nThis sentence is about the future, but we always use the present tense in the when part of the sentence.\n\nB. Talk to your partner about your career plans."
+            "text": "Lesson 8: Career plans (Part B)\n\nA. Read Khalid and Dania's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b fit and healthy?\n  c good at making things?\n2 What job do you think Khalid and Dania want to do when they're older?\n\nKhalid\nI think I'm quite friendly. At school, I'm good at Maths, but I'm not very good at the other subjects. However, I'm very good at making things. We have a lesson in Woodwork twice a week, and I love it. I make things at home as well – tables, shelves and cupboards.\n\nDania\nI'm very hard-working. I'm also very fit and healthy because I do a lot of sport. My favourite school subjects are Science and IT. I'm also very good at Geography and English. After school, I'm going to study Science at university. When I finish studying, I'm going to fly to the Moon in a spacecraft.\n\nTalking about the future with when\nWhat are you going to do (future) when you finish (present) school?\nThis sentence is about the future, but we always use the present tense in the when part of the sentence.\n\nB. Talk to your partner about your career plans.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read Khalid and Dania's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b fit and healthy?\n  c good at making things?\n2 What job do you think Khalid and Dania want to do when they're older?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Khalid\nI think I'm quite friendly. At school, I'm good at Maths, but I'm not very good at the other subjects. However, I'm very good at making things. We have a lesson in Woodwork twice a week, and I love it. I make things at home as well – tables, shelves and cupboards.\n\nDania\nI'm very hard-working. I'm also very fit and healthy because I do a lot of sport. My favourite school subjects are Science and IT. I'm also very good at Geography and English. After school, I'm going to study Science at university. When I finish studying, I'm going to fly to the Moon in a spacecraft."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Talking about the future with when",
+                "text": "Talking about the future with when\nWhat are you going to do (future) when you finish (present) school?\nThis sentence is about the future, but we always use the present tense in the when part of the sentence."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Talk to your partner about your career plans."
+              }
+            ]
           },
           {
             "id": 55401,
@@ -6950,7 +8119,19 @@ window.CURRICULUM_DATA = [
             "id": 555,
             "page": 68,
             "heading": "Unit 6 Round up",
-            "text": "Unit 6 Round up\n\nA. In this unit, you have practised:\n1 Saying what jobs people do\nHe's a mechanic.\nShe's an architect.\n\n2 Talking about timetables\nExcuse me, can you help me, please? What time is the last train to Paris?\n\n3 Describing future events and plans that are certain\nWhen I finish school, I'm going to be a nurse.\nWhen I finish school, I'm going to go to college.\nYou've done no work. You're going to fail the exam.\nIt's going to rain soon.\n\n4 And you have ...\n• played guessing games.\n• used pictures to tell a story.\n• found information on a train timetable.\n• practised scanning – finding information in texts very quickly.\n• talked and written about your career plans."
+            "text": "Unit 6 Round up\n\nA. In this unit, you have practised:\n1 Saying what jobs people do\nHe's a mechanic.\nShe's an architect.\n\n2 Talking about timetables\nExcuse me, can you help me, please? What time is the last train to Paris?\n\n3 Describing future events and plans that are certain\nWhen I finish school, I'm going to be a nurse.\nWhen I finish school, I'm going to go to college.\nYou've done no work. You're going to fail the exam.\nIt's going to rain soon.\n\n4 And you have ...\n• played guessing games.\n• used pictures to tell a story.\n• found information on a train timetable.\n• practised scanning – finding information in texts very quickly.\n• talked and written about your career plans.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "ملخص الوحدة",
+                "text": "A. In this unit, you have practised:"
+              },
+              {
+                "kind": "tips",
+                "title": "ما تم التدرب عليه في الوحدة",
+                "text": "1 Saying what jobs people do\nHe's a mechanic.\nShe's an architect.\n\n2 Talking about timetables\nExcuse me, can you help me, please? What time is the last train to Paris?\n\n3 Describing future events and plans that are certain\nWhen I finish school, I'm going to be a nurse.\nWhen I finish school, I'm going to go to college.\nYou've done no work. You're going to fail the exam.\nIt's going to rain soon.\n\n4 And you have ...\n• played guessing games.\n• used pictures to tell a story.\n• found information on a train timetable.\n• practised scanning – finding information in texts very quickly.\n• talked and written about your career plans."
+              }
+            ]
           },
           {
             "id": 55501,
@@ -7121,7 +8302,19 @@ window.CURRICULUM_DATA = [
             "id": 556,
             "page": 69,
             "heading": "Story time: Jad and Johnny – The Alps (Part 1)",
-            "text": "Story time: Jad and Johnny – The Alps\n\nA. Listen, read and find out.\n1 What are the boys talking about in the minibus?\n2 Why doesn't Jad get off the ski lift?\n3 What happens to Johnny?\n\n'Tom! Can you drive slowly, please?' shouted Marcus.\n'Don't worry,' said Tom. 'I know what I'm doing.'\nWe were all in the minibus, and we were driving through the Alps, the biggest mountain range in Europe. We were very high up. There were tall mountains on one side of the road and a huge drop on the other side.\n'This is so cool,' said Aziz. 'Maybe I'm going to be a bus driver when I'm older.'\nJad was holding his camera and taking photographs of the mountains. 'I'm going to be a photographer,' he said.\n'What are we doing here anyway, Tom?' asked Marcus.\n'We're all going to go skiing,' Tom replied.\n'Yes! I'm good at skiing,' said Marcus.\n'Me too!' said Paolo. 'I'm going to be a ski instructor when I'm older.'\n'What are you going to be when you're older, Johnny?' asked Jad.\n'I don't know,' I said.\n'Just remember, Johnny,' said Tom, 'you're going to go down a blue route. That's the one for beginners.'\n'Paolo and I are going to ski down the red route,' said Marcus. 'That's more difficult.'\n'And nobody is going to go down a black route,' said Tom. 'They are the most difficult.'\n'Blue, red, black ...' I said to myself, 'that's confusing.'\nWe got on the lift that takes people up the mountain. I was sitting next to Jad."
+            "text": "Story time: Jad and Johnny – The Alps\n\nA. Listen, read and find out.\n1 What are the boys talking about in the minibus?\n2 Why doesn't Jad get off the ski lift?\n3 What happens to Johnny?\n\n'Tom! Can you drive slowly, please?' shouted Marcus.\n'Don't worry,' said Tom. 'I know what I'm doing.'\nWe were all in the minibus, and we were driving through the Alps, the biggest mountain range in Europe. We were very high up. There were tall mountains on one side of the road and a huge drop on the other side.\n'This is so cool,' said Aziz. 'Maybe I'm going to be a bus driver when I'm older.'\nJad was holding his camera and taking photographs of the mountains. 'I'm going to be a photographer,' he said.\n'What are we doing here anyway, Tom?' asked Marcus.\n'We're all going to go skiing,' Tom replied.\n'Yes! I'm good at skiing,' said Marcus.\n'Me too!' said Paolo. 'I'm going to be a ski instructor when I'm older.'\n'What are you going to be when you're older, Johnny?' asked Jad.\n'I don't know,' I said.\n'Just remember, Johnny,' said Tom, 'you're going to go down a blue route. That's the one for beginners.'\n'Paolo and I are going to ski down the red route,' said Marcus. 'That's more difficult.'\n'And nobody is going to go down a black route,' said Tom. 'They are the most difficult.'\n'Blue, red, black ...' I said to myself, 'that's confusing.'\nWe got on the lift that takes people up the mountain. I was sitting next to Jad.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ما قبل القراءة (Find out)",
+                "text": "A. Listen, read and find out.\n1 What are the boys talking about in the minibus?\n2 Why doesn't Jad get off the ski lift?\n3 What happens to Johnny?"
+              },
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The Alps (Part 1)",
+                "text": "'Tom! Can you drive slowly, please?' shouted Marcus.\n'Don't worry,' said Tom. 'I know what I'm doing.'\nWe were all in the minibus, and we were driving through the Alps, the biggest mountain range in Europe. We were very high up. There were tall mountains on one side of the road and a huge drop on the other side.\n'This is so cool,' said Aziz. 'Maybe I'm going to be a bus driver when I'm older.'\nJad was holding his camera and taking photographs of the mountains. 'I'm going to be a photographer,' he said.\n'What are we doing here anyway, Tom?' asked Marcus.\n'We're all going to go skiing,' Tom replied.\n'Yes! I'm good at skiing,' said Marcus.\n'Me too!' said Paolo. 'I'm going to be a ski instructor when I'm older.'\n'What are you going to be when you're older, Johnny?' asked Jad.\n'I don't know,' I said.\n'Just remember, Johnny,' said Tom, 'you're going to go down a blue route. That's the one for beginners.'\n'Paolo and I are going to ski down the red route,' said Marcus. 'That's more difficult.'\n'And nobody is going to go down a black route,' said Tom. 'They are the most difficult.'\n'Blue, red, black ...' I said to myself, 'that's confusing.'\nWe got on the lift that takes people up the mountain. I was sitting next to Jad."
+              }
+            ]
           },
           {
             "id": 55601,
@@ -7236,7 +8429,14 @@ window.CURRICULUM_DATA = [
             "id": 557,
             "page": 70,
             "heading": "Story time: Jad and Johnny – The Alps (Part 2)",
-            "text": "Story time: Jad and Johnny – The Alps (continued)\n\n'This is so beautiful,' he said. 'I'm going to take lots of photographs.' He took out his camera and started taking photographs. After a few minutes, I saw the sign telling us to get off the lift.\n'Jad,' I said. 'We're going to get off here.'\n'Yeah, OK,' he replied. 'I just need to take one more photograph'. I got off the lift and it kept on moving. I looked up and Jad was still sitting down.\n'Jad! You need to get off!' Jad took his photograph and tried to slide off the lift. But it was too high, and he landed on his back. He wasn't hurt, but he was covered in snow.\n'This is not a very good start,' he said.\nWe started to ski down the mountain, and we were having lots of fun. We sometimes fell over, but it wasn't steep, and we weren't going very fast.\n'Let's race,' said Jad suddenly, and he skied past me.\n'Wait!' I shouted. I wasn't fast enough, and Jad disappeared down the mountain. After a few minutes, I reached a sign. It showed a blue route to the left and a black route to the right. I tried to remember what Tom had said about the colours.\n'I think Tom said the black routes are easy,' I said to myself, and I started skiing again.\n'Aaaaarrrgghhh!' I screamed. Suddenly, I was skiing down a very steep hill, and there were trees everywhere. I was going so fast, I was overtaking lots of other skiers. I wanted to stop, but I didn't know how. Then I saw a sign that said 'FINISH'. Tom and the other boys were standing next to the sign, and they looked very surprised when I skied past them. Finally, I stopped.\n'Amazing!' said Paolo.\n'You won the race, Johnny!' said Marcus.\n'What race?' I said.\n'Congratulations!' said a man, and he put a gold medal around my neck.\n'I think I know what you're going to be when you're older, Johnny ...,' said Jad. 'A professional skier!'"
+            "text": "Story time: Jad and Johnny – The Alps (continued)\n\n'This is so beautiful,' he said. 'I'm going to take lots of photographs.' He took out his camera and started taking photographs. After a few minutes, I saw the sign telling us to get off the lift.\n'Jad,' I said. 'We're going to get off here.'\n'Yeah, OK,' he replied. 'I just need to take one more photograph'. I got off the lift and it kept on moving. I looked up and Jad was still sitting down.\n'Jad! You need to get off!' Jad took his photograph and tried to slide off the lift. But it was too high, and he landed on his back. He wasn't hurt, but he was covered in snow.\n'This is not a very good start,' he said.\nWe started to ski down the mountain, and we were having lots of fun. We sometimes fell over, but it wasn't steep, and we weren't going very fast.\n'Let's race,' said Jad suddenly, and he skied past me.\n'Wait!' I shouted. I wasn't fast enough, and Jad disappeared down the mountain. After a few minutes, I reached a sign. It showed a blue route to the left and a black route to the right. I tried to remember what Tom had said about the colours.\n'I think Tom said the black routes are easy,' I said to myself, and I started skiing again.\n'Aaaaarrrgghhh!' I screamed. Suddenly, I was skiing down a very steep hill, and there were trees everywhere. I was going so fast, I was overtaking lots of other skiers. I wanted to stop, but I didn't know how. Then I saw a sign that said 'FINISH'. Tom and the other boys were standing next to the sign, and they looked very surprised when I skied past them. Finally, I stopped.\n'Amazing!' said Paolo.\n'You won the race, Johnny!' said Marcus.\n'What race?' I said.\n'Congratulations!' said a man, and he put a gold medal around my neck.\n'I think I know what you're going to be when you're older, Johnny ...,' said Jad. 'A professional skier!'",
+            "sections": [
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The Alps (Part 2)",
+                "text": "'This is so beautiful,' he said. 'I'm going to take lots of photographs.' He took out his camera and started taking photographs. After a few minutes, I saw the sign telling us to get off the lift.\n'Jad,' I said. 'We're going to get off here.'\n'Yeah, OK,' he replied. 'I just need to take one more photograph'. I got off the lift and it kept on moving. I looked up and Jad was still sitting down.\n'Jad! You need to get off!' Jad took his photograph and tried to slide off the lift. But it was too high, and he landed on his back. He wasn't hurt, but he was covered in snow.\n'This is not a very good start,' he said.\nWe started to ski down the mountain, and we were having lots of fun. We sometimes fell over, but it wasn't steep, and we weren't going very fast.\n'Let's race,' said Jad suddenly, and he skied past me.\n'Wait!' I shouted. I wasn't fast enough, and Jad disappeared down the mountain. After a few minutes, I reached a sign. It showed a blue route to the left and a black route to the right. I tried to remember what Tom had said about the colours.\n'I think Tom said the black routes are easy,' I said to myself, and I started skiing again.\n'Aaaaarrrgghhh!' I screamed. Suddenly, I was skiing down a very steep hill, and there were trees everywhere. I was going so fast, I was overtaking lots of other skiers. I wanted to stop, but I didn't know how. Then I saw a sign that said 'FINISH'. Tom and the other boys were standing next to the sign, and they looked very surprised when I skied past them. Finally, I stopped.\n'Amazing!' said Paolo.\n'You won the race, Johnny!' said Marcus.\n'What race?' I said.\n'Congratulations!' said a man, and he put a gold medal around my neck.\n'I think I know what you're going to be when you're older, Johnny ...,' said Jad. 'A professional skier!'"
+              }
+            ]
           },
           {
             "id": 55701,
@@ -7404,7 +8604,19 @@ window.CURRICULUM_DATA = [
             "id": 30011,
             "page": 71,
             "heading": "Lesson 1: World problems",
-            "text": "Lesson 1: World problems\n\nA. Read the newspaper headlines from around the world and match them to the photographs.\n1 Brazil: More and more of the rainforest being destroyed\n2 Kenya: Sixteen elephants found dead\n3 Japan: Air pollution a danger to young and old, doctor warns\n4 UK: Litter drowns town!\n5 Egypt: Population reaches 100 million\n6 France: Waste from factory pollutes town's water supply\n\nB. Talk about the questions.\n• What do you know about the problems in the newspaper headlines?\n• Do you know the reasons for them? What can we do about them?\n\nHeadlines\nNewspaper headlines are usually not complete sentences.\nWhich words are missing?"
+            "text": "Lesson 1: World problems\n\nA. Read the newspaper headlines from around the world and match them to the photographs.\n1 Brazil: More and more of the rainforest being destroyed\n2 Kenya: Sixteen elephants found dead\n3 Japan: Air pollution a danger to young and old, doctor warns\n4 UK: Litter drowns town!\n5 Egypt: Population reaches 100 million\n6 France: Waste from factory pollutes town's water supply\n\nB. Talk about the questions.\n• What do you know about the problems in the newspaper headlines?\n• Do you know the reasons for them? What can we do about them?\n\nHeadlines\nNewspaper headlines are usually not complete sentences.\nWhich words are missing?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the newspaper headlines from around the world and match them to the photographs.\n1 Brazil: More and more of the rainforest being destroyed\n2 Kenya: Sixteen elephants found dead\n3 Japan: Air pollution a danger to young and old, doctor warns\n4 UK: Litter drowns town!\n5 Egypt: Population reaches 100 million\n6 France: Waste from factory pollutes town's water supply\n\nB. Talk about the questions.\n• What do you know about the problems in the newspaper headlines?\n• Do you know the reasons for them? What can we do about them?"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Headlines",
+                "text": "Headlines\nNewspaper headlines are usually not complete sentences.\nWhich words are missing?"
+              }
+            ]
           },
           {
             "id": 30012,
@@ -7512,7 +8724,39 @@ window.CURRICULUM_DATA = [
             "id": 30021,
             "page": 72,
             "heading": "Lesson 2: How can we help?",
-            "text": "Lesson 2: How can we help?\n\nA. Sara was very upset when she read the article. Read it and find out why.\n\nSend a child to school for 100 dollars!\nIn many African countries, people have to pay to go to school. Unfortunately, many parents are too poor to do this, so their children must go without education. This is very bad for their future and for the future of their country. In some countries, just 100 dollars can pay for one child to go to school for a year.\n\nB. Listen and read. What did Sara and her friends decide to do?\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\nshould and must\nWe use should to give advice.\nExample: You should work harder. You'll get better marks in your exam.\nMust is stronger than should. It means have to or have got to.\nExample: You must work harder. If you don't, you'll fail your exam.\n\nC. Find examples of 'must' on the page."
+            "text": "Lesson 2: How can we help?\n\nA. Sara was very upset when she read the article. Read it and find out why.\n\nSend a child to school for 100 dollars!\nIn many African countries, people have to pay to go to school. Unfortunately, many parents are too poor to do this, so their children must go without education. This is very bad for their future and for the future of their country. In some countries, just 100 dollars can pay for one child to go to school for a year.\n\nB. Listen and read. What did Sara and her friends decide to do?\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\nshould and must\nWe use should to give advice.\nExample: You should work harder. You'll get better marks in your exam.\nMust is stronger than should. It means have to or have got to.\nExample: You must work harder. If you don't, you'll fail your exam.\n\nC. Find examples of 'must' on the page.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Sara was very upset when she read the article. Read it and find out why."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Send a child to school for 100 dollars!\nIn many African countries, people have to pay to go to school. Unfortunately, many parents are too poor to do this, so their children must go without education. This is very bad for their future and for the future of their country. In some countries, just 100 dollars can pay for one child to go to school for a year."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen and read. What did Sara and her friends decide to do?"
+              },
+              {
+                "kind": "dialogue",
+                "title": "الحوار (Dialogue)",
+                "text": "Noora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: should and must",
+                "text": "should and must\nWe use should to give advice.\nExample: You should work harder. You'll get better marks in your exam.\nMust is stronger than should. It means have to or have got to.\nExample: You must work harder. If you don't, you'll fail your exam."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Find examples of 'must' on the page."
+              }
+            ]
           },
           {
             "id": 30022,
@@ -7636,7 +8880,19 @@ window.CURRICULUM_DATA = [
             "id": 30031,
             "page": 73,
             "heading": "Lesson 3: Animals in danger (Part A)",
-            "text": "Lesson 3: Animals in danger (Part A)\n\nA. Read about the animals and find two reasons why they are in danger.\n\nSnow leopard\nThe fur of this beautiful animal is grey with biggish black spots and much smaller spots. Nobody knows exactly how many there are, but there are very few. It's hunted for its fur.\n\nIbex\nThis mountain goat is hunted for its horns. They are 70 to 140 centimetres long. Its coat is reddish brown to greyish brown. If it's not protected, it'll soon disappear.\n\nBlue whale\nThis is the largest animal alive today. It's 29 metres long. Whales were hunted for their oil and almost disappeared. Now they're protected.\n\nGolden toad\nThe male is bright gold in colour. The female is much darker. People are draining water from the places where they live. When the water goes completely, the golden toad will disappear.\n\nPolar bear\nPolar bears live on sea ice in one of the coldest environments on Earth. Their white coat is very thick and covers a lot of fat which keeps them warm. Polar bears were hunted for the fur, but now they're in more danger because the sea ice is melting as a result of climate change."
+            "text": "Lesson 3: Animals in danger (Part A)\n\nA. Read about the animals and find two reasons why they are in danger.\n\nSnow leopard\nThe fur of this beautiful animal is grey with biggish black spots and much smaller spots. Nobody knows exactly how many there are, but there are very few. It's hunted for its fur.\n\nIbex\nThis mountain goat is hunted for its horns. They are 70 to 140 centimetres long. Its coat is reddish brown to greyish brown. If it's not protected, it'll soon disappear.\n\nBlue whale\nThis is the largest animal alive today. It's 29 metres long. Whales were hunted for their oil and almost disappeared. Now they're protected.\n\nGolden toad\nThe male is bright gold in colour. The female is much darker. People are draining water from the places where they live. When the water goes completely, the golden toad will disappear.\n\nPolar bear\nPolar bears live on sea ice in one of the coldest environments on Earth. Their white coat is very thick and covers a lot of fat which keeps them warm. Polar bears were hunted for the fur, but now they're in more danger because the sea ice is melting as a result of climate change.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read about the animals and find two reasons why they are in danger."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "Snow leopard\nThe fur of this beautiful animal is grey with biggish black spots and much smaller spots. Nobody knows exactly how many there are, but there are very few. It's hunted for its fur.\n\nIbex\nThis mountain goat is hunted for its horns. They are 70 to 140 centimetres long. Its coat is reddish brown to greyish brown. If it's not protected, it'll soon disappear.\n\nBlue whale\nThis is the largest animal alive today. It's 29 metres long. Whales were hunted for their oil and almost disappeared. Now they're protected.\n\nGolden toad\nThe male is bright gold in colour. The female is much darker. People are draining water from the places where they live. When the water goes completely, the golden toad will disappear.\n\nPolar bear\nPolar bears live on sea ice in one of the coldest environments on Earth. Their white coat is very thick and covers a lot of fat which keeps them warm. Polar bears were hunted for the fur, but now they're in more danger because the sea ice is melting as a result of climate change."
+              }
+            ]
           },
           {
             "id": 30032,
@@ -7788,7 +9044,39 @@ window.CURRICULUM_DATA = [
             "id": 30041,
             "page": 74,
             "heading": "Lesson 4: Animals in danger (Part B)",
-            "text": "Lesson 4: Animals in danger (Part B)\n\nA. Which animals were killed to make three things in the room? What do you think about this?\n\nAgreeing\nI agree.\nYou're right.\n\nDisagreeing\nI disagree.\nI think you're wrong.\n\nB. Look at the photographs. Where do you think the animals from Lesson 3 live? Why?\n- I think the golden toads live in the wetlands.\n- Toads live near water.\n- Why?\n- I agree. I think you're right.\n\n1 Sea | 2 Mountain forest | 3 Wetlands | 4 Desert | 5 Arctic | 6 High, cold mountains"
+            "text": "Lesson 4: Animals in danger (Part B)\n\nA. Which animals were killed to make three things in the room? What do you think about this?\n\nAgreeing\nI agree.\nYou're right.\n\nDisagreeing\nI disagree.\nI think you're wrong.\n\nB. Look at the photographs. Where do you think the animals from Lesson 3 live?\n- I think the golden toads live in the wetlands.\n- Toads live near water.\n- Why?\n- I agree. I think you're right.\n\n1 Sea | 2 Mountain forest | 3 Wetlands | 4 Desert | 5 Arctic | 6 High, cold mountains",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Which animals were killed to make three things in the room? What do you think about this?"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Agreeing",
+                "text": "Agreeing\nI agree.\nYou're right."
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Disagreeing",
+                "text": "Disagreeing\nI disagree.\nI think you're wrong."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Look at the photographs. Where do you think the animals from Lesson 3 live?"
+              },
+              {
+                "kind": "dialogue",
+                "title": "نموذج الحوار والمناقشة",
+                "text": "- I think the golden toads live in the wetlands.\n- Toads live near water.\n- Why?\n- I agree. I think you're right."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "1 Sea | 2 Mountain forest | 3 Wetlands | 4 Desert | 5 Arctic | 6 High, cold mountains"
+              }
+            ]
           },
           {
             "id": 30042,
@@ -7919,7 +9207,24 @@ window.CURRICULUM_DATA = [
             "id": 30051,
             "page": 75,
             "heading": "Lesson 5: Please keep the rivers clean",
-            "text": "Lesson 5: Please keep the rivers clean\n\nA. Read the text and match the paragraphs to the topics.\na What needs to be done | b Water in Iraq | c The solution | d Water pollution in rivers\n\n1 Iraq, with its two great rivers running the length of the country, is unable to provide drinking water for most of its people. There are a lot fewer fish than there were before.\n\n2 The two rivers are polluted with sewage, rubbish and industrial waste. Millions of tonnes of waste go into the rivers and streams every year. This destroys the natural habitats of the wildlife and damages our beautiful rivers. It also causes huge damage to health.\n\n3 The river water must be safe for drinking, fishing, swimming and boating. We can make our rivers safer and healthier for wildlife and people. In fact, everyone should do something to keep the rivers clean. First, we must stop littering. We can make teams of volunteers to pick up the rubbish along the banks. The river will clean itself if we stop littering. Then, we can also lead river clean-up efforts. People can force the government to do something to stop sewage and waste from factories, hospitals and power stations flowing into the rivers.\n\n4 Remember – you are the solution to river pollution. If we want to have clean rivers, we must have clean minds.\n\nB. Find words in the text that match the definitions.\n• a person who does a job without pay\n• to drop rubbish\n• to add harmful things to water, etc.\n• places where animals live"
+            "text": "Lesson 5: Please keep the rivers clean\n\nA. Read the text and match the paragraphs to the topics.\na What needs to be done | b Water in Iraq | c The solution | d Water pollution in rivers\n\n1 Iraq, with its two great rivers running the length of the country, is unable to provide drinking water for most of its people. There are a lot fewer fish than there were before.\n\n2 The two rivers are polluted with sewage, rubbish and industrial waste. Millions of tonnes of waste go into the rivers and streams every year. This destroys the natural habitats of the wildlife and damages our beautiful rivers. It also causes huge damage to health.\n\n3 The river water must be safe for drinking, fishing, swimming and boating. We can make our rivers safer and healthier for wildlife and people. In fact, everyone should do something to keep the rivers clean. First, we must stop littering. We can make teams of volunteers to pick up the rubbish along the banks. The river will clean itself if we stop littering. Then, we can also lead river clean-up efforts. People can force the government to do something to stop sewage and waste from factories, hospitals and power stations flowing into the rivers.\n\n4 Remember – you are the solution to river pollution. If we want to have clean rivers, we must have clean minds.\n\nB. Find words in the text that match the definitions.\n• a person who does a job without pay\n• to drop rubbish\n• to add harmful things to water, etc.\n• places where animals live",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the text and match the paragraphs to the topics.\na What needs to be done | b Water in Iraq | c The solution | d Water pollution in rivers"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة: الحفاظ على نظافة الأنهار",
+                "text": "1 Iraq, with its two great rivers running the length of the country, is unable to provide drinking water for most of its people. There are a lot fewer fish than there were before.\n\n2 The two rivers are polluted with sewage, rubbish and industrial waste. Millions of tonnes of waste go into the rivers and streams every year. This destroys the natural habitats of the wildlife and damages our beautiful rivers. It also causes huge damage to health.\n\n3 The river water must be safe for drinking, fishing, swimming and boating. We can make our rivers safer and healthier for wildlife and people. In fact, everyone should do something to keep the rivers clean. First, we must stop littering. We can make teams of volunteers to pick up the rubbish along the banks. The river will clean itself if we stop littering. Then, we can also lead river clean-up efforts. People can force the government to do something to stop sewage and waste from factories, hospitals and power stations flowing into the rivers.\n\n4 Remember – you are the solution to river pollution. If we want to have clean rivers, we must have clean minds."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Find words in the text that match the definitions.\n• a person who does a job without pay\n• to drop rubbish\n• to add harmful things to water, etc.\n• places where animals live"
+              }
+            ]
           },
           {
             "id": 30052,
@@ -8040,7 +9345,34 @@ window.CURRICULUM_DATA = [
             "id": 30061,
             "page": 76,
             "heading": "Lesson 6: A warmer world",
-            "text": "Lesson 6: A warmer world\n\nSun -> heat -> Earth / Earth's atmosphere\nWhat does the picture tell you?\n\nA. Read an interview with a scientist. Find some results of a warmer world.\n\nIs the world getting warmer?\nYes, it is.\n\nWhy is this happening?\nThere may be other causes, but it's mainly our fault.\n\nWhy is it our fault?\nWe're burning fuels like coal, gas, oil and wood. And we're driving cars.\n\nI don't understand.\nAll these produce gases that trap heat in the Earth's atmosphere.\n\nIf the world gets warmer, what will happen?\nThe ice caps will melt, so the sea level will rise. This means some land will disappear. Also, it's possible that the weather will change.\n\nIn what way?\nWe might have hotter summers and wetter winters. In some hot countries, there may be less rain, and some farmland might become desert.\n\nWill all this happen soon?\nSome things are already happening, but others may take 30 or 40 years.\n\nCan we stop it happening?\nWe can if we want to.\n\nWhat can be done to stop the world getting warmer? Do you think it should be done? Do you think it will be done?\n\nmay and might\nWe use may and might to say there is a chance that something is true or that it is possible something will happen. Both are used to talk about the present or future.\nMight is less certain than may.\nExamples: I may not be at school tomorrow.\nIt might be too windy to go sailing this afternoon."
+            "text": "Lesson 6: A warmer world\n\nSun -> heat -> Earth / Earth's atmosphere\nWhat does the picture tell you?\n\nA. Read an interview with a scientist. Find some results of a warmer world.\n\nIs the world getting warmer?\nYes, it is.\n\nWhy is this happening?\nThere may be other causes, but it's mainly our fault.\n\nWhy is it our fault?\nWe're burning fuels like coal, gas, oil and wood. And we're driving cars.\n\nI don't understand.\nAll these produce gases that trap heat in the Earth's atmosphere.\n\nIf the world gets warmer, what will happen?\nThe ice caps will melt, so the sea level will rise. This means some land will disappear. Also, it's possible that the weather will change.\n\nIn what way?\nWe might have hotter summers and wetter winters. In some hot countries, there may be less rain, and some farmland might become desert.\n\nWill all this happen soon?\nSome things are already happening, but others may take 30 or 40 years.\n\nCan we stop it happening?\nWe can if we want to.\n\nWhat can be done to stop the world getting warmer? Do you think it should be done? Do you think it will be done?\n\nmay and might\nWe use may and might to say there is a chance that something is true or that it is possible something will happen. Both are used to talk about the present or future.\nMight is less certain than may.\nExamples: I may not be at school tomorrow.\nIt might be too windy to go sailing this afternoon.",
+            "sections": [
+              {
+                "kind": "tips",
+                "title": "توضيح الغلاف الجوي",
+                "text": "Sun -> heat -> Earth / Earth's atmosphere\nWhat does the picture tell you?"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read an interview with a scientist. Find some results of a warmer world."
+              },
+              {
+                "kind": "dialogue",
+                "title": "مقابلة مع عالم حول الاحتباس الحراري",
+                "text": "Is the world getting warmer?\nYes, it is.\n\nWhy is this happening?\nThere may be other causes, but it's mainly our fault.\n\nWhy is it our fault?\nWe're burning fuels like coal, gas, oil and wood. And we're driving cars.\n\nI don't understand.\nAll these produce gases that trap heat in the Earth's atmosphere.\n\nIf the world gets warmer, what will happen?\nThe ice caps will melt, so the sea level will rise. This means some land will disappear. Also, it's possible that the weather will change.\n\nIn what way?\nWe might have hotter summers and wetter winters. In some hot countries, there may be less rain, and some farmland might become desert.\n\nWill all this happen soon?\nSome things are already happening, but others may take 30 or 40 years.\n\nCan we stop it happening?\nWe can if we want to."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "What can be done to stop the world getting warmer? Do you think it should be done? Do you think it will be done?"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: may and might",
+                "text": "may and might\nWe use may and might to say there is a chance that something is true or that it is possible something will happen. Both are used to talk about the present or future.\nMight is less certain than may.\nExamples: I may not be at school tomorrow.\nIt might be too windy to go sailing this afternoon."
+              }
+            ]
           },
           {
             "id": 30062,
@@ -8204,7 +9536,19 @@ window.CURRICULUM_DATA = [
             "id": 30071,
             "page": 77,
             "heading": "Lesson 7: Throwing things away",
-            "text": "Lesson 7: Throwing things away\n\nA. Look at the pictures and answer the questions.\nThe people in the pictures are being wasteful.\nWhat reasons do you think they give?\nWhat do you think a careful person says to each of them?\n(Pictures 1, 2, 3)\n\nB. Now listen and check your ideas.\n\nC. Tell the people what to do.\nDon't drop litter in the street!\n1 throw/out of your car\n2 drop/in the park\n3 leave/on the beach"
+            "text": "Lesson 7: Throwing things away\n\nA. Look at the pictures and answer the questions.\nThe people in the pictures are being wasteful.\nWhat reasons do you think they give?\nWhat do you think a careful person says to each of them?\n(Pictures 1, 2, 3)\n\nB. Now listen and check your ideas.\n\nC. Tell the people what to do.\nDon't drop litter in the street!\n1 throw/out of your car\n2 drop/in the park\n3 leave/on the beach",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at the pictures and answer the questions.\nThe people in the pictures are being wasteful.\nWhat reasons do you think they give?\nWhat do you think a careful person says to each of them?\n(Pictures 1, 2, 3)\n\nB. Now listen and check your ideas.\n\nC. Tell the people what to do."
+              },
+              {
+                "kind": "tips",
+                "title": "أمثلة النهي والتوجيه البيئي",
+                "text": "Don't drop litter in the street!\n1 throw/out of your car\n2 drop/in the park\n3 leave/on the beach"
+              }
+            ]
           },
           {
             "id": 30072,
@@ -8267,7 +9611,29 @@ window.CURRICULUM_DATA = [
             "id": 30081,
             "page": 78,
             "heading": "Lesson 8: The moving desert",
-            "text": "Lesson 8: The moving desert\n\nA. Read the newspaper article and answer the questions.\n1 What are the main causes of the moving desert?\n2 What is the good news?\n\nTHE MOVING DESERT\nThe moving desert is a danger from which many countries around the world suffer. It is caused by social, political, economic or natural factors. It harms both the environment and the people who live there. It damages all aspects of life and is a challenge to many in Iraq.\nThousands of donams* in Iraq are lost every year as a result of the moving desert. This causes many problems to the environment, the economy and society. Moving sand dunes are one of these problems. Sand storms, low rainfall, tree cutting and burning oil wells have all made many parts of Iraq a dry zone. Many fertile areas have disappeared. The desert is moving and expanding. This is happening in Al Anbar, west Karbala, west Muthanna, west Nasiriya and west Basra.\nOne way to stop the moving desert in Iraq is to start 'green belt' projects. There are two projects already, in west Al Anbar and west Karbala.\nThe marshes in the south were drained in the 1990s, and very few plants survived. The wetlands turned into dust, which moves when it is blown by the wind – a moving desert. Today, the marshlands tell a different story, and the picture is improving. Fresh water now flows into some of the dry areas, and as a result, the wildlife is beginning to return. Much of the land is now covered with water, as it was many years ago.\n\n* A donam is a unit of land area equivalent to 2,500 m².\n\nB. Talk about the questions.\n• What do you think will happen if people don't do anything?\n• What happens to the wildlife when the desert moves?\n• Think of more 'green belt' projects. What else would help?"
+            "text": "Lesson 8: The moving desert\n\nA. Read the newspaper article and answer the questions.\n1 What are the main causes of the moving desert?\n2 What is the good news?\n\nTHE MOVING DESERT\nThe moving desert is a danger from which many countries around the world suffer. It is caused by social, political, economic or natural factors. It harms both the environment and the people who live there. It damages all aspects of life and is a challenge to many in Iraq.\nThousands of donams* in Iraq are lost every year as a result of the moving desert. This causes many problems to the environment, the economy and society. Moving sand dunes are one of these problems. Sand storms, low rainfall, tree cutting and burning oil wells have all made many parts of Iraq a dry zone. Many fertile areas have disappeared. The desert is moving and expanding. This is happening in Al Anbar, west Karbala, west Muthanna, west Nasiriya and west Basra.\nOne way to stop the moving desert in Iraq is to start 'green belt' projects. There are two projects already, in west Al Anbar and west Karbala.\nThe marshes in the south were drained in the 1990s, and very few plants survived. The wetlands turned into dust, which moves when it is blown by the wind – a moving desert. Today, the marshlands tell a different story, and the picture is improving. Fresh water now flows into some of the dry areas, and as a result, the wildlife is beginning to return. Much of the land is now covered with water, as it was many years ago.\n\n* A donam is a unit of land area equivalent to 2,500 m².\n\nB. Talk about the questions.\n• What do you think will happen if people don't do anything?\n• What happens to the wildlife when the desert moves?\n• Think of more 'green belt' projects. What else would help?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the newspaper article and answer the questions.\n1 What are the main causes of the moving desert?\n2 What is the good news?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "THE MOVING DESERT\nThe moving desert is a danger from which many countries around the world suffer. It is caused by social, political, economic or natural factors. It harms both the environment and the people who live there. It damages all aspects of life and is a challenge to many in Iraq.\nThousands of donams* in Iraq are lost every year as a result of the moving desert. This causes many problems to the environment, the economy and society. Moving sand dunes are one of these problems. Sand storms, low rainfall, tree cutting and burning oil wells have all made many parts of Iraq a dry zone. Many fertile areas have disappeared. The desert is moving and expanding. This is happening in Al Anbar, west Karbala, west Muthanna, west Nasiriya and west Basra.\nOne way to stop the moving desert in Iraq is to start 'green belt' projects. There are two projects already, in west Al Anbar and west Karbala.\nThe marshes in the south were drained in the 1990s, and very few plants survived. The wetlands turned into dust, which moves when it is blown by the wind – a moving desert. Today, the marshlands tell a different story, and the picture is improving. Fresh water now flows into some of the dry areas, and as a result, the wildlife is beginning to return. Much of the land is now covered with water, as it was many years ago."
+              },
+              {
+                "kind": "tips",
+                "title": "ملاحظة وحدة القياس",
+                "text": "* A donam is a unit of land area equivalent to 2,500 m²."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Talk about the questions.\n• What do you think will happen if people don't do anything?\n• What happens to the wildlife when the desert moves?\n• Think of more 'green belt' projects. What else would help?"
+              }
+            ]
           },
           {
             "id": 30082,
@@ -8408,7 +9774,19 @@ window.CURRICULUM_DATA = [
             "id": 30091,
             "page": 79,
             "heading": "Unit 7 Round up",
-            "text": "Unit 7 Round up\n\nA. In this unit, you have practised:\n1 Reading headlines and understanding their form\nWorld getting warmer, scientists say -> 'The world is getting warmer,' scientists say.\nSixteen elephants found dead -> Sixteen elephants were found dead.\n\n2 Using should and must\nWe should do something to help poor children in Africa.\nNo. We must do something. We have to.\n\n3 Making offers\nI have some CDs. I'll bring these.\nI'll bring some plants.\nI'll bring some clothes.\n\n4 Expressing agreement and disagreement\nI agree. You're right.\nI disagree. I think you're wrong.\n\n5 Describing possible future events\nThere may be less rain.\nFarmland might become a desert.\n\n6 And you have ...\n• listened to conversations and written notes.\n• talked about world problems.\n• made conversations about a bring-and-buy sale.\n• given orders to people who have dropped litter.\n• read quickly to find the topics of paragraphs and to find names, then more carefully to find details."
+            "text": "Unit 7 Round up\n\nA. In this unit, you have practised:\n1 Reading headlines and understanding their form\nWorld getting warmer, scientists say -> 'The world is getting warmer,' scientists say.\nSixteen elephants found dead -> Sixteen elephants were found dead.\n\n2 Using should and must\nWe should do something to help poor children in Africa.\nNo. We must do something. We have to.\n\n3 Making offers\nI have some CDs. I'll bring these.\nI'll bring some plants.\nI'll bring some clothes.\n\n4 Expressing agreement and disagreement\nI agree. You're right.\nI disagree. I think you're wrong.\n\n5 Describing possible future events\nThere may be less rain.\nFarmland might become a desert.\n\n6 And you have ...\n• listened to conversations and written notes.\n• talked about world problems.\n• made conversations about a bring-and-buy sale.\n• given orders to people who have dropped litter.\n• read quickly to find the topics of paragraphs and to find names, then more carefully to find details.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "ملخص الوحدة",
+                "text": "A. In this unit, you have practised:"
+              },
+              {
+                "kind": "tips",
+                "title": "ما تم التدرب عليه في الوحدة",
+                "text": "1 Reading headlines and understanding their form\nWorld getting warmer, scientists say -> 'The world is getting warmer,' scientists say.\nSixteen elephants found dead -> Sixteen elephants were found dead.\n\n2 Using should and must\nWe should do something to help poor children in Africa.\nNo. We must do something. We have to.\n\n3 Making offers\nI have some CDs. I'll bring these.\nI'll bring some plants.\nI'll bring some clothes.\n\n4 Expressing agreement and disagreement\nI agree. You're right.\nI disagree. I think you're wrong.\n\n5 Describing possible future events\nThere may be less rain.\nFarmland might become a desert.\n\n6 And you have ...\n• listened to conversations and written notes.\n• talked about world problems.\n• made conversations about a bring-and-buy sale.\n• given orders to people who have dropped litter.\n• read quickly to find the topics of paragraphs and to find names, then more carefully to find details."
+              }
+            ]
           },
           {
             "id": 30092,
@@ -8586,7 +9964,19 @@ window.CURRICULUM_DATA = [
             "id": 30101,
             "page": 80,
             "heading": "Story time: Jad and Johnny – The Eiffel Tower (Part 1)",
-            "text": "Story time: Jad and Johnny – The Eiffel Tower\n\nA. Listen, read and find out.\n1 What does Jad want to do at the Eiffel Tower?\n2 What happens at the top of the tower?\n3 Why does everyone say 'Use your hands' to Johnny?\n\n'It's nearly time for you all to go back to your own countries, boys,' said Tom. 'But first, you're going to see one of the most famous places in Europe.'\n'It must be the Eiffel Tower!' said Marcus. We were in Paris, France, and it was the last day of our European trip.\n'That's right!' said Tom. 'Make sure you take some photographs for the magazine.'\n'I'll take a great photograph from the top,' said Jad. 'I think it will be on the cover of our magazine!'\nWe were all really excited to go up the Eiffel Tower. But when we got there, we saw a very long queue.\n'Look at all these people!' said Aziz. 'We're going to be here for hours!'\n'It might move quickly,' I said.\n'But it might not,' said Jad. 'I've got an idea.' He walked to the front of the queue. We saw him talking to a man, and then he waved to us. We followed him past the other people in the queue, and we all got into the lift.\n'How did you do that?' I asked Jad. 'I told them I'm a very famous photographer from Iraq. And I said you were journalists for an international magazine.'\n'But that's not true,' said Paolo.\n'It's not true now,' said Jad. 'But it might be true in the future!'\n\nThe doors of the lift opened, and we were at the top of the Eiffel Tower. It was very crowded.\n'There are so many people here!' said Marcus. We tried to get to the front, but we couldn't get past people."
+            "text": "Story time: Jad and Johnny – The Eiffel Tower\n\nA. Listen, read and find out.\n1 What does Jad want to do at the Eiffel Tower?\n2 What happens at the top of the tower?\n3 Why does everyone say 'Use your hands' to Johnny?\n\n'It's nearly time for you all to go back to your own countries, boys,' said Tom. 'But first, you're going to see one of the most famous places in Europe.'\n'It must be the Eiffel Tower!' said Marcus. We were in Paris, France, and it was the last day of our European trip.\n'That's right!' said Tom. 'Make sure you take some photographs for the magazine.'\n'I'll take a great photograph from the top,' said Jad. 'I think it will be on the cover of our magazine!'\nWe were all really excited to go up the Eiffel Tower. But when we got there, we saw a very long queue.\n'Look at all these people!' said Aziz. 'We're going to be here for hours!'\n'It might move quickly,' I said.\n'But it might not,' said Jad. 'I've got an idea.' He walked to the front of the queue. We saw him talking to a man, and then he waved to us. We followed him past the other people in the queue, and we all got into the lift.\n'How did you do that?' I asked Jad. 'I told them I'm a very famous photographer from Iraq. And I said you were journalists for an international magazine.'\n'But that's not true,' said Paolo.\n'It's not true now,' said Jad. 'But it might be true in the future!'\n\nThe doors of the lift opened, and we were at the top of the Eiffel Tower. It was very crowded.\n'There are so many people here!' said Marcus. We tried to get to the front, but we couldn't get past people.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ما قبل القراءة (Find out)",
+                "text": "A. Listen, read and find out.\n1 What does Jad want to do at the Eiffel Tower?\n2 What happens at the top of the tower?\n3 Why does everyone say 'Use your hands' to Johnny?"
+              },
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The Eiffel Tower (Part 1)",
+                "text": "'It's nearly time for you all to go back to your own countries, boys,' said Tom. 'But first, you're going to see one of the most famous places in Europe.'\n'It must be the Eiffel Tower!' said Marcus. We were in Paris, France, and it was the last day of our European trip.\n'That's right!' said Tom. 'Make sure you take some photographs for the magazine.'\n'I'll take a great photograph from the top,' said Jad. 'I think it will be on the cover of our magazine!'\nWe were all really excited to go up the Eiffel Tower. But when we got there, we saw a very long queue.\n'Look at all these people!' said Aziz. 'We're going to be here for hours!'\n'It might move quickly,' I said.\n'But it might not,' said Jad. 'I've got an idea.' He walked to the front of the queue. We saw him talking to a man, and then he waved to us. We followed him past the other people in the queue, and we all got into the lift.\n'How did you do that?' I asked Jad. 'I told them I'm a very famous photographer from Iraq. And I said you were journalists for an international magazine.'\n'But that's not true,' said Paolo.\n'It's not true now,' said Jad. 'But it might be true in the future!'\n\nThe doors of the lift opened, and we were at the top of the Eiffel Tower. It was very crowded.\n'There are so many people here!' said Marcus. We tried to get to the front, but we couldn't get past people."
+              }
+            ]
           },
           {
             "id": 301011,
@@ -8616,6 +10006,13 @@ window.CURRICULUM_DATA = [
                     "a": "Because Johnny drops his phone while laughing during their video call, just like when the football hit him in the face in Munich."
                   }
                 ]
+              }
+            ],
+            "sections": [
+              {
+                "kind": "story",
+                "title": "Story time: Jad and Johnny – The Eiffel Tower (Part 2)",
+                "text": "'Excuse me,' I said. But nobody moved.\n'Can I get past, please?' said Jad. But nobody moved. He held his camera up high to take photographs. Then some people in the crowd turned around and started walking towards us. We turned around, too, and we were back in the lift.\n'Wait!' I said. 'We haven't seen anything yet!' But the doors of the lift closed, and we started to go back down again.\nAt the bottom of the tower, Jad looked at his photographs.\n'These photographs from the top of the Eiffel Tower may not get into our magazine, actually,' he laughed. 'All I can see is the back of your head, Johnny!' I laughed, too.\n'I'm going to miss you, Jad,' I said.\nJad replied, 'I'm going to miss you, too, Johnny. But don't worry. I'll set up an online group, and we can chat to each other every week.'\n'Great idea, Jad!'\n'Good morning, everyone!' I said. I was sitting in my bedroom at home in England. I was looking at my phone, and I could see my friends' faces on the screen.\n'It's not the morning here in Iraq, Johnny. It's the afternoon,' said Jad.\n'It's 7 a.m. here in the USA,' said Marcus. 'You woke me up!'\n'Sorry, but I wanted to check. Did Tom send you the magazine?'\n'Yes!' they all replied.\n'It looks great,' said Aziz. 'I love your story about Stonehenge, Johnny.'\n'There are some brilliant photographs, too,' said Marcus. 'I like the one of Johnny skiing down the mountain. He looks so scared!'\n'The one of Johnny standing in the River Thames is good, too,' laughed Paolo.\n'I think my favourite photograph of Johnny is in Munich,' said Jad. 'When the football hits him in the face.'\nI laughed, but because I was laughing so much, I dropped my phone, and it landed on the floor. I heard Marcus say 'Why didn't you catch it, Johnny?' And then I heard them all laughing and saying the same thing ...\n'Use your hands!'\n'Very funny, guys!' I said, and I laughed, too."
               }
             ]
           },
@@ -8724,13 +10121,37 @@ window.CURRICULUM_DATA = [
             "id": 30111,
             "page": 82,
             "heading": "Project 4: Recycling at home (p. 82)",
-            "text": "Project 4: Recycling at home\n\nA. Read the article.\n\nTURNING TRASH INTO TREASURE!\nOne of the biggest problems in the world today is rubbish. Countries and cities around the world have to deal with mountains of trash every day. As we know, this causes many problems for people, wildlife and our environment.\nRight now, there are many ways you can reduce the amount of rubbish you and your family make. For example, you can use paper carefully and write on both sides. Try to use plastic bottles again. How can you use old newspapers? What about old clothes? Think before you throw things in the bin!\n\nREUSE | REDUCE | RECYCLE"
+            "text": "Project 4: Recycling at home\n\nA. Read the article.\n\nTURNING TRASH INTO TREASURE!\nOne of the biggest problems in the world today is rubbish. Countries and cities around the world have to deal with mountains of trash every day. As we know, this causes many problems for people, wildlife and our environment.\nRight now, there are many ways you can reduce the amount of rubbish you and your family make. For example, you can use paper carefully and write on both sides. Try to use plastic bottles again. How can you use old newspapers? What about old clothes? Think before you throw things in the bin!\n\nREUSE | REDUCE | RECYCLE",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the article."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "TURNING TRASH INTO TREASURE!\nOne of the biggest problems in the world today is rubbish. Countries and cities around the world have to deal with mountains of trash every day. As we know, this causes many problems for people, wildlife and our environment.\nRight now, there are many ways you can reduce the amount of rubbish you and your family make. For example, you can use paper carefully and write on both sides. Try to use plastic bottles again. How can you use old newspapers? What about old clothes? Think before you throw things in the bin!\n\nREUSE | REDUCE | RECYCLE"
+              }
+            ]
           },
           {
             "id": 301111,
             "page": 83,
             "heading": "Project 4: The Rubbish Competition (p. 83)",
-            "text": "Project 4: Recycling at home\n\nB. The items below were made using rubbish. We call this 'recycling'. Which do you think is the best idea? Give each idea a score – from 4, for the best, down to 1.\n\nTHE RUBBISH COMPETITION\na. This is a present tag. It is made from an old piece of paper and some string. It is cut to look like a heart.\nb. This is a toy rocket for a child. It is made from a cardboard tube and some colourful pieces of paper.\nc. This is a lampshade. It is made from plastic cups and paper clips. The paper clips hold the cups together.\nd. This is a small house for people to visit. It is made from 4,000 glass bottles!"
+            "text": "Project 4: Recycling at home\n\nB. The items below were made using rubbish. We call this 'recycling'. Which do you think is the best idea? Give each idea a score – from 4, for the best, down to 1.\n\nTHE RUBBISH COMPETITION\na. This is a present tag. It is made from an old piece of paper and some string. It is cut to look like a heart.\nb. This is a toy rocket for a child. It is made from a cardboard tube and some colourful pieces of paper.\nc. This is a lampshade. It is made from plastic cups and paper clips. The paper clips hold the cups together.\nd. This is a small house for people to visit. It is made from 4,000 glass bottles!",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. The items below were made using rubbish. We call this 'recycling'. Which do you think is the best idea? Give each idea a score – from 4, for the best, down to 1."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "THE RUBBISH COMPETITION\na. This is a present tag. It is made from an old piece of paper and some string. It is cut to look like a heart.\nb. This is a toy rocket for a child. It is made from a cardboard tube and some colourful pieces of paper.\nc. This is a lampshade. It is made from plastic cups and paper clips. The paper clips hold the cups together.\nd. This is a small house for people to visit. It is made from 4,000 glass bottles!"
+              }
+            ]
           },
           {
             "id": 301112,
@@ -8751,13 +10172,42 @@ window.CURRICULUM_DATA = [
                   }
                 ]
               }
+            ],
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. What can you see in each photograph? What is it made of? Is it useful?"
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "What is it?\n1 useful ✓ | This is a greenhouse in a garden. It is made of old plastic bottles!\n2 useful / not useful\n3 useful / not useful\n4 useful / not useful"
+              }
             ]
           },
           {
             "id": 301113,
             "page": 85,
             "heading": "Project 4: Recycling Instructions (p. 85)",
-            "text": "Project 4: Recycling at home\n\nD. Read the instructions for a recycling project.\nYou can reuse plastic bottles to make a new pencil case! Why not make your own?\nYou will need: two plastic bottles, a fastener, scissors, glue.\n1 Use the scissors to cut the top off each bottle so that one stays long and the other is short.\n2 Use glue to stick the fastener inside the edge of one of the bottles.\n3 Glue the other part of the fastener to the inside of the other bottle.\n4 Put your pencils in your new pencil case!\n\nE. Look at the photograph. What has the plastic bottle been used to make? Write your own set of instructions to make one.\n\nF. Get together with your classmates and think of something else you can make. Write about how you would make it and draw pictures. Then make it at home if you can!\n\nNow, add your pieces of writing to the school magazine!"
+            "text": "Project 4: Recycling at home\n\nD. Read the instructions for a recycling project.\nYou can reuse plastic bottles to make a new pencil case! Why not make your own?\nYou will need: two plastic bottles, a fastener, scissors, glue.\n1 Use the scissors to cut the top off each bottle so that one stays long and the other is short.\n2 Use glue to stick the fastener inside the edge of one of the bottles.\n3 Glue the other part of the fastener to the inside of the other bottle.\n4 Put your pencils in your new pencil case!\n\nE. Look at the photograph. What has the plastic bottle been used to make? Write your own set of instructions to make one.\n\nF. Get together with your classmates and think of something else you can make. Write about how you would make it and draw pictures. Then make it at home if you can!\n\nNow, add your pieces of writing to the school magazine!",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "D. Read the instructions for a recycling project."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "You can reuse plastic bottles to make a new pencil case! Why not make your own?\nYou will need: two plastic bottles, a fastener, scissors, glue.\n1 Use the scissors to cut the top off each bottle so that one stays long and the other is short.\n2 Use glue to stick the fastener inside the edge of one of the bottles.\n3 Glue the other part of the fastener to the inside of the other bottle.\n4 Put your pencils in your new pencil case!"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "E. Look at the photograph. What has the plastic bottle been used to make? Write your own set of instructions to make one.\n\nF. Get together with your classmates and think of something else you can make. Write about how you would make it and draw pictures. Then make it at home if you can!\n\nNow, add your pieces of writing to the school magazine!"
+              }
+            ]
           },
           {
             "id": 30112,
@@ -8881,7 +10331,29 @@ window.CURRICULUM_DATA = [
             "id": 30211,
             "page": 86,
             "heading": "Lesson 1: Listening (p. 86)",
-            "text": "Lesson 1: Listening\n\nSometimes we need to listen very carefully for particular information.\nIf we don't hear the information, or if we don't note it down correctly, we may have lots of problems – like the people in the pictures below.\n\nA. Look at the pictures. Try to guess what information each person got wrong. Make notes of your ideas.\n1 Susan: What? She must be there! She gave me her number and told me to phone at six o'clock.\n2 Jalal: There's nobody at home. What can I do?\n3 Jane Smith: My name's Jane Smith. I have an interview at four o'clock. | I don't think so.\n\nB. Now listen and check your ideas.\nWhat have you learnt about listening from this exercise?\n\"Susan wrote down the wrong number. I think she should have ...\""
+            "text": "Lesson 1: Listening\n\nSometimes we need to listen very carefully for particular information.\nIf we don't hear the information, or if we don't note it down correctly, we may have lots of problems – like the people in the pictures below.\n\nA. Look at the pictures. Try to guess what information each person got wrong. Make notes of your ideas.\n1 Susan: What? She must be there! She gave me her number and told me to phone at six o'clock.\n2 Jalal: There's nobody at home. What can I do?\n3 Jane Smith: My name's Jane Smith. I have an interview at four o'clock. | I don't think so.\n\nB. Now listen and check your ideas.\nWhat have you learnt about listening from this exercise?\n\"Susan wrote down the wrong number. I think she should have ...\"",
+            "sections": [
+              {
+                "kind": "tips",
+                "title": "مقدمة مهارة الاستماع",
+                "text": "Sometimes we need to listen very carefully for particular information.\nIf we don't hear the information, or if we don't note it down correctly, we may have lots of problems – like the people in the pictures below."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Look at the pictures. Try to guess what information each person got wrong. Make notes of your ideas."
+              },
+              {
+                "kind": "dialogue",
+                "title": "نصوص المواقف السمعية (1–3)",
+                "text": "1 Susan: What? She must be there! She gave me her number and told me to phone at six o'clock.\n2 Jalal: There's nobody at home. What can I do?\n3 Jane Smith: My name's Jane Smith. I have an interview at four o'clock. | I don't think so."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Now listen and check your ideas.\nWhat have you learnt about listening from this exercise?\n\"Susan wrote down the wrong number. I think she should have ...\""
+              }
+            ]
           },
           {
             "id": 30212,
@@ -9011,7 +10483,34 @@ window.CURRICULUM_DATA = [
             "id": 30221,
             "page": 87,
             "heading": "Lesson 2: Speaking (p. 87)",
-            "text": "Lesson 2: Speaking\n\nReading aloud\nRemember:\n• When you're reading aloud, don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n• Try to show how the speaker feels.\n\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\n- \"I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\"\n- \"I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\"\n\nB. Listen. Then play a game: Going on holiday.\n1 I'm going to take a toothbrush.\n2 I'm going to take a toothbrush and toothpaste.\n3 I'm going to take a toothbrush, toothpaste and sunglasses.\n4 I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\n5 I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\n6 You forgot the guidebook, so we have to start again.\n\nC. Imagine you want one of the jobs. Make phone calls.\nLook back at Making telephone calls on page 54 first.\n\nGarden help wanted.\nSchoolgirl or schoolboy once a week for 2 or 3 hours.\nTel: 327 444\n\nPlay with my children!\nMother wants afternoon help with children aged 5, 7 and 9. Lovely garden and lots of toys.\nTel: 596 369"
+            "text": "Lesson 2: Speaking\n\nReading aloud\nRemember:\n• When you're reading aloud, don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n• Try to show how the speaker feels.\n\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\n- \"I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\"\n- \"I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\"\n\nB. Listen. Then play a game: Going on holiday.\n1 I'm going to take a toothbrush.\n2 I'm going to take a toothbrush and toothpaste.\n3 I'm going to take a toothbrush, toothpaste and sunglasses.\n4 I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\n5 I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\n6 You forgot the guidebook, so we have to start again.\n\nC. Imagine you want one of the jobs. Make phone calls.\nLook back at Making telephone calls on page 54 first.\n\nGarden help wanted.\nSchoolgirl or schoolboy once a week for 2 or 3 hours.\nTel: 327 444\n\nPlay with my children!\nMother wants afternoon help with children aged 5, 7 and 9. Lovely garden and lots of toys.\nTel: 596 369",
+            "sections": [
+              {
+                "kind": "tips",
+                "title": "Reading aloud",
+                "text": "Reading aloud\nRemember:\n• When you're reading aloud, don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n• Try to show how the speaker feels."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?"
+              },
+              {
+                "kind": "reading",
+                "title": "نصوص القراءة الجهرية والإعلانات",
+                "text": "- \"I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\"\n- \"I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\""
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Listen. Then play a game: Going on holiday.\n1 I'm going to take a toothbrush.\n2 I'm going to take a toothbrush and toothpaste.\n3 I'm going to take a toothbrush, toothpaste and sunglasses.\n4 I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\n5 I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\n6 You forgot the guidebook, so we have to start again.\n\nC. Imagine you want one of the jobs. Make phone calls.\nLook back at Making telephone calls on page 54 first."
+              },
+              {
+                "kind": "reading",
+                "title": "نصوص القراءة الجهرية والإعلانات",
+                "text": "Garden help wanted.\nSchoolgirl or schoolboy once a week for 2 or 3 hours.\nTel: 327 444\n\nPlay with my children!\nMother wants afternoon help with children aged 5, 7 and 9. Lovely garden and lots of toys.\nTel: 596 369"
+              }
+            ]
           },
           {
             "id": 30222,
@@ -9173,7 +10672,34 @@ window.CURRICULUM_DATA = [
             "id": 30231,
             "page": 88,
             "heading": "Lesson 3: Reading (p. 88)",
-            "text": "Lesson 3: Reading\n\nA. Read the text quickly and find out what each paragraph is about.\n\nTopic sentences\nRemember to look for topic sentences.\n\nA HIGH-FLYING JOB\nMuhammad has always wanted to be a pilot. When he was a little boy, he played with toy planes when other boys played with their cars and trains. He used to sit in the garden and look up at the sky, waiting for a plane to pass over his head. His father sometimes took him to the airport to see the planes.\nMuhammad did very well at school. He worked hard at everything, but especially at Maths and English because he needed these subjects to be a pilot. He knew that English is the 'language of the air', so he did a lot of extra work on English in his spare time. Muhammad got top marks in his final school exams, and he was able to go to an aviation college in Germany to train to be a pilot.\nMuhammad will never forget his time at the college or the people he met there. On the day when he took off on his first solo flight, he was a little nervous, but he was also excited to be flying a plane by himself. 'It was really exciting,' he told his friends afterwards. Muhammad also had to take written exams, which were very difficult. However, he passed them all. 'The day I got my pilot's certificate was the best day of my life,' he said.\n\nB. Now read more carefully and work out the meaning of the words and phrases:\n• especially\n• language of the air\n• extra\n• aviation college\n• solo\n• pilot's certificate\n\nClues\nRemember to look for clues in the sentence or in other sentences.\n\"I think 'aviation college' must mean ________ because ...\""
+            "text": "Lesson 3: Reading\n\nA. Read the text quickly and find out what each paragraph is about.\n\nTopic sentences\nRemember to look for topic sentences.\n\nA HIGH-FLYING JOB\nMuhammad has always wanted to be a pilot. When he was a little boy, he played with toy planes when other boys played with their cars and trains. He used to sit in the garden and look up at the sky, waiting for a plane to pass over his head. His father sometimes took him to the airport to see the planes.\nMuhammad did very well at school. He worked hard at everything, but especially at Maths and English because he needed these subjects to be a pilot. He knew that English is the 'language of the air', so he did a lot of extra work on English in his spare time. Muhammad got top marks in his final school exams, and he was able to go to an aviation college in Germany to train to be a pilot.\nMuhammad will never forget his time at the college or the people he met there. On the day when he took off on his first solo flight, he was a little nervous, but he was also excited to be flying a plane by himself. 'It was really exciting,' he told his friends afterwards. Muhammad also had to take written exams, which were very difficult. However, he passed them all. 'The day I got my pilot's certificate was the best day of my life,' he said.\n\nB. Now read more carefully and work out the meaning of the words and phrases:\n• especially\n• language of the air\n• extra\n• aviation college\n• solo\n• pilot's certificate\n\nClues\nRemember to look for clues in the sentence or in other sentences.\n\"I think 'aviation college' must mean ________ because ...\"",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "A. Read the text quickly and find out what each paragraph is about."
+              },
+              {
+                "kind": "tips",
+                "title": "Topic sentences",
+                "text": "Topic sentences\nRemember to look for topic sentences."
+              },
+              {
+                "kind": "reading",
+                "title": "نص القراءة (Reading)",
+                "text": "A HIGH-FLYING JOB\nMuhammad has always wanted to be a pilot. When he was a little boy, he played with toy planes when other boys played with their cars and trains. He used to sit in the garden and look up at the sky, waiting for a plane to pass over his head. His father sometimes took him to the airport to see the planes.\nMuhammad did very well at school. He worked hard at everything, but especially at Maths and English because he needed these subjects to be a pilot. He knew that English is the 'language of the air', so he did a lot of extra work on English in his spare time. Muhammad got top marks in his final school exams, and he was able to go to an aviation college in Germany to train to be a pilot.\nMuhammad will never forget his time at the college or the people he met there. On the day when he took off on his first solo flight, he was a little nervous, but he was also excited to be flying a plane by himself. 'It was really exciting,' he told his friends afterwards. Muhammad also had to take written exams, which were very difficult. However, he passed them all. 'The day I got my pilot's certificate was the best day of my life,' he said."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Now read more carefully and work out the meaning of the words and phrases:\n• especially\n• language of the air\n• extra\n• aviation college\n• solo\n• pilot's certificate"
+              },
+              {
+                "kind": "grammar",
+                "title": "القاعدة / الملاحظة اللغوية: Clues",
+                "text": "Clues\nRemember to look for clues in the sentence or in other sentences.\n\"I think 'aviation college' must mean ________ because ...\""
+              }
+            ]
           },
           {
             "id": 30232,
@@ -9264,7 +10790,39 @@ window.CURRICULUM_DATA = [
             "id": 30241,
             "page": 89,
             "heading": "Lesson 4: Writing (p. 89)",
-            "text": "Lesson 4: Writing\n\nAt the end of the year, is your writing better than it was at the beginning? Do you have any problems? What are you doing about them?\n\nA. Read Writing tips 7 and 8.\n\nWriting tip 7 – Spelling\nYou have to learn how to spell words for yourself. Try this:\n• Look at five words in a list every night.\n• Spell them aloud.\n• Ask somebody to test you.\nPractise writing difficult words:\nExample: friend\n\nWriting tip 8 – Punctuation\nCan you answer the questions easily and correctly?\n1 When do you need to use these?\n• capital letters • full stops • question marks • apostrophes • speech marks\n2 You also need to use commas sometimes. When?\n\nB. Write the sentence with the correct punctuation.\nyouve done well in maths english and arabic my mother said but what about history your mark is very bad\n\nWriting tip 9 – Grammar\nWhen you are checking your draft, look at the verbs and ask yourself these questions:\n1 Am I writing about the present, the past or the future?\nUse these words and phrases to check: yesterday, last week, tomorrow, now\n2 Is this the right part of the verb?\n\nC. Complete the text. Use the correct form of the verbs in brackets.\nI (live) live in Ranya, but my best friend (live) ... in Sulaymaniyah. His family (move) ... there last year. We (like) ... to meet at weekends. Last Friday, we (go) ... to the mountains with my friend's parents. When we (climb) ..., a little boy (go) ... to the edge of the cliff and nearly (fall) .... My father (save) ... him. The little boy said, 'I must be more careful.'\n\nWriting tip 10 – Joining words\nUse joining words to show how your thoughts fit together.\n\nWriting tip 11 – Adjectives and adverbs\nUse adjectives and adverbs to paint a picture. This will make your writing more interesting."
+            "text": "Lesson 4: Writing\n\nAt the end of the year, is your writing better than it was at the beginning? Do you have any problems? What are you doing about them?\n\nA. Read Writing tips 7 and 8.\n\nWriting tip 7 – Spelling\nYou have to learn how to spell words for yourself. Try this:\n• Look at five words in a list every night.\n• Spell them aloud.\n• Ask somebody to test you.\nPractise writing difficult words:\nExample: friend\n\nWriting tip 8 – Punctuation\nCan you answer the questions easily and correctly?\n1 When do you need to use these?\n• capital letters • full stops • question marks • apostrophes • speech marks\n2 You also need to use commas sometimes. When?\n\nB. Write the sentence with the correct punctuation.\nyouve done well in maths english and arabic my mother said but what about history your mark is very bad\n\nWriting tip 9 – Grammar\nWhen you are checking your draft, look at the verbs and ask yourself these questions:\n1 Am I writing about the present, the past or the future?\nUse these words and phrases to check: yesterday, last week, tomorrow, now\n2 Is this the right part of the verb?\n\nC. Complete the text. Use the correct form of the verbs in brackets.\nI (live) live in Ranya, but my best friend (live) ... in Sulaymaniyah. His family (move) ... there last year. We (like) ... to meet at weekends. Last Friday, we (go) ... to the mountains with my friend's parents. When we (climb) ..., a little boy (go) ... to the edge of the cliff and nearly (fall) .... My father (save) ... him. The little boy said, 'I must be more careful.'\n\nWriting tip 10 – Joining words\nUse joining words to show how your thoughts fit together.\n\nWriting tip 11 – Adjectives and adverbs\nUse adjectives and adverbs to paint a picture. This will make your writing more interesting.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "At the end of the year, is your writing better than it was at the beginning? Do you have any problems? What are you doing about them?\n\nA. Read Writing tips 7 and 8."
+              },
+              {
+                "kind": "tips",
+                "title": "Writing tip 7 – Spelling",
+                "text": "Writing tip 7 – Spelling\nYou have to learn how to spell words for yourself. Try this:\n• Look at five words in a list every night.\n• Spell them aloud.\n• Ask somebody to test you.\nPractise writing difficult words:\nExample: friend\n\nWriting tip 8 – Punctuation\nCan you answer the questions easily and correctly?\n1 When do you need to use these?\n• capital letters • full stops • question marks • apostrophes • speech marks\n2 You also need to use commas sometimes. When?"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "B. Write the sentence with the correct punctuation.\nyouve done well in maths english and arabic my mother said but what about history your mark is very bad"
+              },
+              {
+                "kind": "tips",
+                "title": "Writing tip 9 – Grammar",
+                "text": "Writing tip 9 – Grammar\nWhen you are checking your draft, look at the verbs and ask yourself these questions:\n1 Am I writing about the present, the past or the future?\nUse these words and phrases to check: yesterday, last week, tomorrow, now\n2 Is this the right part of the verb?"
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب",
+                "text": "C. Complete the text. Use the correct form of the verbs in brackets.\nI (live) live in Ranya, but my best friend (live) ... in Sulaymaniyah. His family (move) ... there last year. We (like) ... to meet at weekends. Last Friday, we (go) ... to the mountains with my friend's parents. When we (climb) ..., a little boy (go) ... to the edge of the cliff and nearly (fall) .... My father (save) ... him. The little boy said, 'I must be more careful.'"
+              },
+              {
+                "kind": "tips",
+                "title": "Writing tip 10 – Joining words",
+                "text": "Writing tip 10 – Joining words\nUse joining words to show how your thoughts fit together.\n\nWriting tip 11 – Adjectives and adverbs\nUse adjectives and adverbs to paint a picture. This will make your writing more interesting."
+              }
+            ]
           },
           {
             "id": 30242,
@@ -9352,7 +10910,6 @@ window.CURRICULUM_DATA = [
         "chunks": [
           {
             "id": 30252,
-            "page": 86,
             "is_activity_book": true,
             "activity_book_page": 127,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 127): الأنشطة الإضافية التراكمية (Unit 8 Extra Activities) ومراجعة قواعد الفصل الثاني الشاملة والحلول النموذجية المعتمدة",
@@ -9474,55 +11031,418 @@ window.CURRICULUM_DATA = [
             "id": 577,
             "page": 90,
             "heading": "Transcripts: Unit 1 (Lessons 2 & 4, p. 90)",
-            "text": "Unit 1 A school magazine\n\nLesson 2 A new project\nB. Listen and answer the questions.\nMazin: Hey, Usama! Look at this.\nUsama: What is it?\nMazin: A magazine. From the girls' school. It's really interesting. Why don't we start a magazine?\nUsama: Mm. I don't know. It'll be a lot of hard work and ...\nMazin: Well, if you're not interested, Layth will be. Layth! Have you seen this magazine from the girls' school?\nLayth: Yes, I have. Good, isn't it? Why don't we start one?\nMazin: You see, Usama. I told you.\nUsama: Oh, but it'll be too much work and ...\nLayth: Oh, come on, Usama. It'll be fun.\nUsama: Oh, all right. Maybe. But who'll decide what goes into the magazine? We'll need an editor.\nLayth: We'll need an editor. Just a minute! Mazin, you're good at English. Why don't you be the editor?\nMazin: You're good at English, too, Layth.\nLayth: But I want to be a reporter. I think you'll be a good editor, Mazin. Don't you, Usama?\nUsama: Yes, great! Fantastic! Mazin is really good at English, and he's good at telling people what to do.\nLayth: Exactly! Come on, Mazin.\nMazin: Oh, all right then. I'll be the editor. And you want to be a reporter, Layth?\nLayth: Yes.\nUsama: Can I be a reporter, too?\nMazin: Of course. You write very well. But I thought you didn't want to ...\nUsama: Well ... you know ...\nMazin: Right. We have an editor and two reporters. That's a good start. Now – what sections shall we have? There's a list in the girls' magazine. We don't want all these, do we?\nLayth: No, no. There are too many.\nUsama: Let's have articles about the school.\nMazin: I agree, but can't we have some articles about things outside the school? Like the interview.\nUsama: Who'll be the photographer and take the photographs? I don't have a camera. Do you?\nTariq: Hi, everybody. What are you talking about?\nMazin: Hi, Tariq. Tariq! You have a camera, don't you?\nTariq: Yes. And I'm a good photographer. Why?\n\nLesson 4 An interview (Part B)\nA. Listen to the interview. Then read it aloud.\nInterviewer: This month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families. How long have you worked at Pizza Cabin, Mr James?\nMr James: I've worked in the café for ten years, but I've lived in Ashby since I was born.\nInterviewer: Do you enjoy your work?\nMr James: I enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\nInterviewer: What do you like doing in your spare time?\nMr James: I love painting.\nInterviewer: What things do you dislike doing?\nMr James: I don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\nInterviewer: What kind of people do you like and dislike?\nMr James: I really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\nInterviewer: What's your favourite food?\nMr James: Italian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\nInterviewer: What's your favourite TV programme?\nMr James: I watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something."
+            "text": "Unit 1 A school magazine\n\nLesson 2 A new project\nB. Listen and answer the questions.\nMazin: Hey, Usama! Look at this.\nUsama: What is it?\nMazin: A magazine. From the girls' school. It's really interesting. Why don't we start a magazine?\nUsama: Mm. I don't know. It'll be a lot of hard work and ...\nMazin: Well, if you're not interested, Layth will be. Layth! Have you seen this magazine from the girls' school?\nLayth: Yes, I have. Good, isn't it? Why don't we start one?\nMazin: You see, Usama. I told you.\nUsama: Oh, but it'll be too much work and ...\nLayth: Oh, come on, Usama. It'll be fun.\nUsama: Oh, all right. Maybe. But who'll decide what goes into the magazine? We'll need an editor.\nLayth: We'll need an editor. Just a minute! Mazin, you're good at English. Why don't you be the editor?\nMazin: You're good at English, too, Layth.\nLayth: But I want to be a reporter. I think you'll be a good editor, Mazin. Don't you, Usama?\nUsama: Yes, great! Fantastic! Mazin is really good at English, and he's good at telling people what to do.\nLayth: Exactly! Come on, Mazin.\nMazin: Oh, all right then. I'll be the editor. And you want to be a reporter, Layth?\nLayth: Yes.\nUsama: Can I be a reporter, too?\nMazin: Of course. You write very well. But I thought you didn't want to ...\nUsama: Well ... you know ...\nMazin: Right. We have an editor and two reporters. That's a good start. Now – what sections shall we have? There's a list in the girls' magazine. We don't want all these, do we?\nLayth: No, no. There are too many.\nUsama: Let's have articles about the school.\nMazin: I agree, but can't we have some articles about things outside the school? Like the interview.\nUsama: Who'll be the photographer and take the photographs? I don't have a camera. Do you?\nTariq: Hi, everybody. What are you talking about?\nMazin: Hi, Tariq. Tariq! You have a camera, don't you?\nTariq: Yes. And I'm a good photographer. Why?\n\nLesson 4 An interview (Part B)\nA. Listen to the interview. Then read it aloud.\nInterviewer: This month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families. How long have you worked at Pizza Cabin, Mr James?\nMr James: I've worked in the café for ten years, but I've lived in Ashby since I was born.\nInterviewer: Do you enjoy your work?\nMr James: I enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\nInterviewer: What do you like doing in your spare time?\nMr James: I love painting.\nInterviewer: What things do you dislike doing?\nMr James: I don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\nInterviewer: What kind of people do you like and dislike?\nMr James: I really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\nInterviewer: What's your favourite food?\nMr James: Italian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\nInterviewer: What's your favourite TV programme?\nMr James: I watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 1 A school magazine / Lesson 2 A new project",
+                "text": "B. Listen and answer the questions."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 1 A school magazine / Lesson 2 A new project",
+                "text": "Mazin: Hey, Usama! Look at this.\nUsama: What is it?\nMazin: A magazine. From the girls' school. It's really interesting. Why don't we start a magazine?\nUsama: Mm. I don't know. It'll be a lot of hard work and ...\nMazin: Well, if you're not interested, Layth will be. Layth! Have you seen this magazine from the girls' school?\nLayth: Yes, I have. Good, isn't it? Why don't we start one?\nMazin: You see, Usama. I told you.\nUsama: Oh, but it'll be too much work and ...\nLayth: Oh, come on, Usama. It'll be fun.\nUsama: Oh, all right. Maybe. But who'll decide what goes into the magazine? We'll need an editor.\nLayth: We'll need an editor. Just a minute! Mazin, you're good at English. Why don't you be the editor?\nMazin: You're good at English, too, Layth.\nLayth: But I want to be a reporter. I think you'll be a good editor, Mazin. Don't you, Usama?\nUsama: Yes, great! Fantastic! Mazin is really good at English, and he's good at telling people what to do.\nLayth: Exactly! Come on, Mazin.\nMazin: Oh, all right then. I'll be the editor. And you want to be a reporter, Layth?\nLayth: Yes.\nUsama: Can I be a reporter, too?\nMazin: Of course. You write very well. But I thought you didn't want to ...\nUsama: Well ... you know ...\nMazin: Right. We have an editor and two reporters. That's a good start. Now – what sections shall we have? There's a list in the girls' magazine. We don't want all these, do we?\nLayth: No, no. There are too many.\nUsama: Let's have articles about the school.\nMazin: I agree, but can't we have some articles about things outside the school? Like the interview.\nUsama: Who'll be the photographer and take the photographs? I don't have a camera. Do you?\nTariq: Hi, everybody. What are you talking about?\nMazin: Hi, Tariq. Tariq! You have a camera, don't you?\nTariq: Yes. And I'm a good photographer. Why?"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 1 A school magazine / Lesson 4 An interview (Part B)",
+                "text": "A. Listen to the interview. Then read it aloud."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 1 A school magazine / Lesson 4 An interview (Part B)",
+                "text": "Interviewer: This month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families. How long have you worked at Pizza Cabin, Mr James?\nMr James: I've worked in the café for ten years, but I've lived in Ashby since I was born.\nInterviewer: Do you enjoy your work?\nMr James: I enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\nInterviewer: What do you like doing in your spare time?\nMr James: I love painting.\nInterviewer: What things do you dislike doing?\nMr James: I don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\nInterviewer: What kind of people do you like and dislike?\nMr James: I really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\nInterviewer: What's your favourite food?\nMr James: Italian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\nInterviewer: What's your favourite TV programme?\nMr James: I watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something."
+              }
+            ]
           },
           {
             "id": 578,
             "page": 91,
             "heading": "Transcripts: Unit 1 (Lesson 7, Story time & Project 1, p. 91)",
-            "text": "Unit 1 Transcripts (continued)\n\nInterviewer: Do you have any suggestions for making the town better?\nMr James: There are too many cars in the town centre. Why don't they build a ring road?\n\nLesson 7 Embarrassing moments\nC. Listen and check your answers.\nStory 1: 1a, 2f, 3e, 4b, 5d, 6c, 7g\nStory 2: 1a, 2g, 3b, 4e, 5c, 6d, 7f, 8h\n\nC. Listen and check your answers.\nLiz: One day last week, my mum and I were out shopping in town. We were looking for a present for my uncle, so we went to a gift shop. Mum saw a really nice mug on the shelf. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.' I picked it up to look at the price and spilt hot coffee all over my dress. It was the shop assistant's own mug! I was so embarrassed that I nearly died!\nWendy: Last week, my dad took my sister and me to the museum. We were looking at an old car, and I wanted to ask Dad something. I turned round, but he wasn't there. 'Dad! Dad!' I shouted. I was worried. Suddenly, I saw him and ran towards him. Bang! I ran into a big mirror. I still have a black eye. I feel embarrassed every time I go out.\n\nStory time Jad and Johnny – A tour of London\nA. Listen, read and find out.\nFor the story text, see pages 13–14.\n\nProject 1 My first day at school\nD. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check.\nAdam: Monday was my first day at school. My first lesson was Maths, and my teacher was Mr Hassan. He wrote some questions on the board. They were difficult, and we couldn't use our calculators! I sat next to my new friend, Ali. He's a friendly boy. After Maths, we had a break, and I ate a snack. Then we had my favourite subject – PE! We played football today, and my team won.\nRawan: My first lesson was Geography, and my teacher was Mrs Noor. She pointed to a map on the wall and told us about the different countries. There are 36 students in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a test to check our English level. I'm good at English, and so it was easy for me. Then she gave us some homework to do at the weekend. We have to write an essay about our first day at school!"
+            "text": "Unit 1 Transcripts (continued)\n\nInterviewer: Do you have any suggestions for making the town better?\nMr James: There are too many cars in the town centre. Why don't they build a ring road?\n\nLesson 7 Embarrassing moments\nC. Listen and check your answers.\nStory 1: 1a, 2f, 3e, 4b, 5d, 6c, 7g\nStory 2: 1a, 2g, 3b, 4e, 5c, 6d, 7f, 8h\n\nC. Listen and check your answers.\nLiz: One day last week, my mum and I were out shopping in town. We were looking for a present for my uncle, so we went to a gift shop. Mum saw a really nice mug on the shelf. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.' I picked it up to look at the price and spilt hot coffee all over my dress. It was the shop assistant's own mug! I was so embarrassed that I nearly died!\nWendy: Last week, my dad took my sister and me to the museum. We were looking at an old car, and I wanted to ask Dad something. I turned round, but he wasn't there. 'Dad! Dad!' I shouted. I was worried. Suddenly, I saw him and ran towards him. Bang! I ran into a big mirror. I still have a black eye. I feel embarrassed every time I go out.\n\nStory time Jad and Johnny – A tour of London\nA. Listen, read and find out.\nFor the story text, see pages 13–14.\n\nProject 1 My first day at school\nD. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check.\nAdam: Monday was my first day at school. My first lesson was Maths, and my teacher was Mr Hassan. He wrote some questions on the board. They were difficult, and we couldn't use our calculators! I sat next to my new friend, Ali. He's a friendly boy. After Maths, we had a break, and I ate a snack. Then we had my favourite subject – PE! We played football today, and my team won.\nRawan: My first lesson was Geography, and my teacher was Mrs Noor. She pointed to a map on the wall and told us about the different countries. There are 36 students in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a test to check our English level. I'm good at English, and so it was easy for me. Then she gave us some homework to do at the weekend. We have to write an essay about our first day at school!",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 1 Transcripts (continued)",
+                "text": "Interviewer: Do you have any suggestions for making the town better?\nMr James: There are too many cars in the town centre. Why don't they build a ring road?"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 1 Transcripts (continued) / Lesson 7 Embarrassing moments",
+                "text": "C. Listen and check your answers."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 1 Transcripts (continued) / Lesson 7 Embarrassing moments",
+                "text": "Story 1: 1a, 2f, 3e, 4b, 5d, 6c, 7g\nStory 2: 1a, 2g, 3b, 4e, 5c, 6d, 7f, 8h"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 1 Transcripts (continued) / Lesson 7 Embarrassing moments",
+                "text": "C. Listen and check your answers."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 1 Transcripts (continued) / Lesson 7 Embarrassing moments",
+                "text": "Liz: One day last week, my mum and I were out shopping in town. We were looking for a present for my uncle, so we went to a gift shop. Mum saw a really nice mug on the shelf. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.' I picked it up to look at the price and spilt hot coffee all over my dress. It was the shop assistant's own mug! I was so embarrassed that I nearly died!\nWendy: Last week, my dad took my sister and me to the museum. We were looking at an old car, and I wanted to ask Dad something. I turned round, but he wasn't there. 'Dad! Dad!' I shouted. I was worried. Suddenly, I saw him and ran towards him. Bang! I ran into a big mirror. I still have a black eye. I feel embarrassed every time I go out."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 1 Transcripts (continued) / Story time Jad and Johnny – A tour of London",
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 13–14.\n\nD. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 1 Transcripts (continued) / Project 1 My first day at school",
+                "text": "Adam: Monday was my first day at school. My first lesson was Maths, and my teacher was Mr Hassan. He wrote some questions on the board. They were difficult, and we couldn't use our calculators! I sat next to my new friend, Ali. He's a friendly boy. After Maths, we had a break, and I ate a snack. Then we had my favourite subject – PE! We played football today, and my team won.\nRawan: My first lesson was Geography, and my teacher was Mrs Noor. She pointed to a map on the wall and told us about the different countries. There are 36 students in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a test to check our English level. I'm good at English, and so it was easy for me. Then she gave us some homework to do at the weekend. We have to write an essay about our first day at school!"
+              }
+            ]
           },
           {
             "id": 579,
             "page": 92,
             "heading": "Transcripts: Unit 2 (Lessons 3 & 4, p. 92)",
-            "text": "Unit 2 Healthy lifestyle\n\nLesson 3 In a restaurant\nB. Now listen and check your ideas.\nWaiter: Good evening.\nFather: Good evening.\nWaiter: Are you ready to order, sir?\nFather: Er, are you ready, Meena? Waleed?\nChildren: Yes, Dad.\nFather: Yes, thank you. Meena, give the waiter your order.\n\n1. Listen. What do the family order? Write M for Meena, W for Waleed and F for father.\nMeena: I'd like a baked potato, please.\nWaiter: A baked potato. And some meat or fish?\nMeena: No, thank you. I'm not very hungry.\nFather: How about a pizza?\nMeena: No, thanks, Daddy. But I'd like a salad, please.\nWaiter: A mixed salad? With tomatoes, lettuce and onions?\nMeena: Oh, yes. That sounds lovely. And can I have a little butter on the baked potato, please?\nWaiter: Yes, of course, miss. And for dessert?\nMeena: I'd like some fruit salad and a little ice cream, please.\nWaiter: Fruit salad and ice cream. And what would you like to drink?\nMeena: Oh, er, I forgot about a drink ... An orange juice, please.\nWaiter: One orange juice. Thank you, miss.\nFather: Now you, Waleed.\nWaleed: Well, I am hungry. I'd like a large burger and fries, please. And ...\nWaiter: One burger and fries.\nFather: You should have some vegetables, Waleed.\nWaiter: The burgers come with a small salad, sir.\nFather: Oh, fine.\nWaleed: And for dessert, I'd like a large piece of chocolate cake and a lot of ice cream.\nFather: Not too much ice cream.\nWaiter: Chocolate cake and ice cream – not too much. And to drink?\nWaleed: Can I have a large cola, please?\nWaiter: One large cola. Thank you. And what would you like, sir?\nFather: I'd like some grilled fish and rice, please, with, let me see, ...\n\nLesson 4 Aches and pains\nA. Listen and look at the pictures.\nAnsam: I've got a toothache.\nAnas: I have a stomach ache.\nJameel: I have an earache.\nNoora: I've got a headache.\n\nC. Listen and read. Then read the conversations aloud.\nWoman: What's the matter, Ansam?\nAnsam: I've got a toothache.\nWoman: Oh, dear! You should go to the dentist.\nAnsam: Yes, I will.\n\nWoman: What's wrong, Anas?\nAnas: I have a stomach ache, and I feel sick.\nWoman: You shouldn't eat so many crisps in the break.\nAnas: Yes, I think you're right.\n\nWoman: Are you all right, Jameel?\nJameel: No, my ear hurts.\nWoman: Oh, I'm sorry. You should go to the doctor.\nJameel: I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\nWoman: You don't look well, Noora.\nNoora: I've got a bad headache.\nWoman: Oh, dear. Here, take these two pills with some water.\nNoora: Thanks very much.\n\n2. Listen and answer the questions. Write notes. These girls are sick. They have gone to see a doctor.\nDoctor: Hello, Noora.\nNoora: Hello, doctor.\nDoctor: Now, what's the matter?\nNoora: I have a pain in my ear. It really hurts.\nDoctor: So you've got an earache. I'd better have a look. Let me see. Mmmm! Yes, I see. I'll put some drops in your ear. It will be better soon.\nNoora: Will it hurt?"
+            "text": "Unit 2 Healthy lifestyle\n\nLesson 3 In a restaurant\nB. Now listen and check your ideas.\nWaiter: Good evening.\nFather: Good evening.\nWaiter: Are you ready to order, sir?\nFather: Er, are you ready, Meena? Waleed?\nChildren: Yes, Dad.\nFather: Yes, thank you. Meena, give the waiter your order.\n\n1. Listen. What do the family order? Write M for Meena, W for Waleed and F for father.\nMeena: I'd like a baked potato, please.\nWaiter: A baked potato. And some meat or fish?\nMeena: No, thank you. I'm not very hungry.\nFather: How about a pizza?\nMeena: No, thanks, Daddy. But I'd like a salad, please.\nWaiter: A mixed salad? With tomatoes, lettuce and onions?\nMeena: Oh, yes. That sounds lovely. And can I have a little butter on the baked potato, please?\nWaiter: Yes, of course, miss. And for dessert?\nMeena: I'd like some fruit salad and a little ice cream, please.\nWaiter: Fruit salad and ice cream. And what would you like to drink?\nMeena: Oh, er, I forgot about a drink ... An orange juice, please.\nWaiter: One orange juice. Thank you, miss.\nFather: Now you, Waleed.\nWaleed: Well, I am hungry. I'd like a large burger and fries, please. And ...\nWaiter: One burger and fries.\nFather: You should have some vegetables, Waleed.\nWaiter: The burgers come with a small salad, sir.\nFather: Oh, fine.\nWaleed: And for dessert, I'd like a large piece of chocolate cake and a lot of ice cream.\nFather: Not too much ice cream.\nWaiter: Chocolate cake and ice cream – not too much. And to drink?\nWaleed: Can I have a large cola, please?\nWaiter: One large cola. Thank you. And what would you like, sir?\nFather: I'd like some grilled fish and rice, please, with, let me see, ...\n\nLesson 4 Aches and pains\nA. Listen and look at the pictures.\nAnsam: I've got a toothache.\nAnas: I have a stomach ache.\nJameel: I have an earache.\nNoora: I've got a headache.\n\nC. Listen and read. Then read the conversations aloud.\nWoman: What's the matter, Ansam?\nAnsam: I've got a toothache.\nWoman: Oh, dear! You should go to the dentist.\nAnsam: Yes, I will.\n\nWoman: What's wrong, Anas?\nAnas: I have a stomach ache, and I feel sick.\nWoman: You shouldn't eat so many crisps in the break.\nAnas: Yes, I think you're right.\n\nWoman: Are you all right, Jameel?\nJameel: No, my ear hurts.\nWoman: Oh, I'm sorry. You should go to the doctor.\nJameel: I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\nWoman: You don't look well, Noora.\nNoora: I've got a bad headache.\nWoman: Oh, dear. Here, take these two pills with some water.\nNoora: Thanks very much.\n\n2. Listen and answer the questions. Write notes. These girls are sick. They have gone to see a doctor.\nDoctor: Hello, Noora.\nNoora: Hello, doctor.\nDoctor: Now, what's the matter?\nNoora: I have a pain in my ear. It really hurts.\nDoctor: So you've got an earache. I'd better have a look. Let me see. Mmmm! Yes, I see. I'll put some drops in your ear. It will be better soon.\nNoora: Will it hurt?",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 2 Healthy lifestyle / Lesson 3 In a restaurant",
+                "text": "B. Now listen and check your ideas."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Healthy lifestyle / Lesson 3 In a restaurant",
+                "text": "Waiter: Good evening.\nFather: Good evening.\nWaiter: Are you ready to order, sir?\nFather: Er, are you ready, Meena? Waleed?\nChildren: Yes, Dad.\nFather: Yes, thank you. Meena, give the waiter your order."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 2 Healthy lifestyle / Lesson 3 In a restaurant",
+                "text": "1. Listen. What do the family order? Write M for Meena, W for Waleed and F for father."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Healthy lifestyle / Lesson 3 In a restaurant",
+                "text": "Meena: I'd like a baked potato, please.\nWaiter: A baked potato. And some meat or fish?\nMeena: No, thank you. I'm not very hungry.\nFather: How about a pizza?\nMeena: No, thanks, Daddy. But I'd like a salad, please.\nWaiter: A mixed salad? With tomatoes, lettuce and onions?\nMeena: Oh, yes. That sounds lovely. And can I have a little butter on the baked potato, please?\nWaiter: Yes, of course, miss. And for dessert?\nMeena: I'd like some fruit salad and a little ice cream, please.\nWaiter: Fruit salad and ice cream. And what would you like to drink?\nMeena: Oh, er, I forgot about a drink ... An orange juice, please.\nWaiter: One orange juice. Thank you, miss.\nFather: Now you, Waleed.\nWaleed: Well, I am hungry. I'd like a large burger and fries, please. And ...\nWaiter: One burger and fries.\nFather: You should have some vegetables, Waleed.\nWaiter: The burgers come with a small salad, sir.\nFather: Oh, fine.\nWaleed: And for dessert, I'd like a large piece of chocolate cake and a lot of ice cream.\nFather: Not too much ice cream.\nWaiter: Chocolate cake and ice cream – not too much. And to drink?\nWaleed: Can I have a large cola, please?\nWaiter: One large cola. Thank you. And what would you like, sir?\nFather: I'd like some grilled fish and rice, please, with, let me see, ..."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 2 Healthy lifestyle / Lesson 4 Aches and pains",
+                "text": "A. Listen and look at the pictures."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Healthy lifestyle / Lesson 4 Aches and pains",
+                "text": "Ansam: I've got a toothache.\nAnas: I have a stomach ache.\nJameel: I have an earache.\nNoora: I've got a headache."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 2 Healthy lifestyle / Lesson 4 Aches and pains",
+                "text": "C. Listen and read. Then read the conversations aloud."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Healthy lifestyle / Lesson 4 Aches and pains",
+                "text": "Woman: What's the matter, Ansam?\nAnsam: I've got a toothache.\nWoman: Oh, dear! You should go to the dentist.\nAnsam: Yes, I will.\n\nWoman: What's wrong, Anas?\nAnas: I have a stomach ache, and I feel sick.\nWoman: You shouldn't eat so many crisps in the break.\nAnas: Yes, I think you're right.\n\nWoman: Are you all right, Jameel?\nJameel: No, my ear hurts.\nWoman: Oh, I'm sorry. You should go to the doctor.\nJameel: I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\nWoman: You don't look well, Noora.\nNoora: I've got a bad headache.\nWoman: Oh, dear. Here, take these two pills with some water.\nNoora: Thanks very much."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 2 Healthy lifestyle / Lesson 4 Aches and pains",
+                "text": "2. Listen and answer the questions. Write notes. These girls are sick. They have gone to see a doctor."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Healthy lifestyle / Lesson 4 Aches and pains",
+                "text": "Doctor: Hello, Noora.\nNoora: Hello, doctor.\nDoctor: Now, what's the matter?\nNoora: I have a pain in my ear. It really hurts.\nDoctor: So you've got an earache. I'd better have a look. Let me see. Mmmm! Yes, I see. I'll put some drops in your ear. It will be better soon.\nNoora: Will it hurt?"
+              }
+            ]
           },
           {
             "id": 580,
             "page": 93,
             "heading": "Transcripts: Unit 2 (Lesson 4 cont. & Lesson 8, p. 93)",
-            "text": "Unit 2 Transcripts (continued)\n\nDoctor: No, of course not. It will feel cold, that's all. Just put your head on one side, please. Thank you. One, two drops. There. That didn't hurt, did it?\nNoora: No, it didn't.\nDoctor: Right. Now take this bottle with you and put two more drops into your ear before you go to bed tonight.\nNoora: Two drops at night.\nDoctor: That's right. Use the drops twice a day until your ear doesn't hurt anymore.\nNoora: How long will it hurt, doctor?\nDoctor: Oh, only a few days. Don't worry. I'm sure your ear will be fine. But don't go swimming until it's better.\nNoora: All right, doctor. Thank you.\nDoctor: Goodbye.\n\n(Pause)\nDoctor: Hello, Rasha. What can I do for you?\nRasha: I've got a very bad headache, doctor. It hurts all the time.\nDoctor: A headache. I see. Your eyes look a bit red, too. Tell me, Rasha, do you wear glasses?\nRasha: Yes, sometimes.\nDoctor: But you're not wearing them now. Why not?\nRasha: I don't like wearing them, doctor. I don't look nice with glasses.\nDoctor: Well, you should wear them all the time, Rasha. If you don't, you'll have headaches all day, every day – and night. And your eyes will get worse. You don't want that to happen, do you?\nRasha: No, I don't, doctor. Do I have to wear them when I'm watching television?\nDoctor: Yes, of course. I said all the time. Except when you're sleeping, of course.\nRasha: All right, doctor.\nDoctor: Good girl. I'll give you some painkillers to stop this headache, but I don't want to hear that you ever have a headache again. Do you understand?\nRasha: Yes, doctor.\nDoctor: There are 12 pills in this box, Rasha. Take two with water, three times a day – today and tomorrow.\nRasha: Two pills, three times a day – today and tomorrow.\nDoctor: That's right. Have you got your glasses with you?\nRasha: Yes, I have.\nDoctor: Good. Put them on now, please, and don't take them off until you go to bed.\nRasha: All right, doctor. And thank you.\nDoctor: Goodbye, Rasha.\nRasha: Goodbye, doctor.\n\nLesson 8 Limericks\nA. Listen and read. Then complete the rules below.\nThere once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset.\n\n2. Listen and check.\nI once met a spider in a corner,\nWho said it was getting cooler and cooler.\nI turned up the heat.\nIt worked like a treat,\nAnd now the spider is warmer.\n\nOne day, I was talking to a chicken.\nIt said it wanted to be a pigeon.\nIt wanted to fly.\nDon't ask me why.\nIt ended up in the kitchen.\n\n4. Now listen and check your answers.\nThere was a young boy from Kuwait\nWho got to school every day late.\nWhen his teacher asked 'Why?',\nHe replied with a cry,\n'My clock always wakes me at eight.'\n\nThere was an old man from Jaipur\nWhose house had a green and blue door.\nI said, 'I like white.'\nHe said, 'That's all right,\nBut I think that white is a bore.'"
+            "text": "Unit 2 Transcripts (continued)\n\nDoctor: No, of course not. It will feel cold, that's all. Just put your head on one side, please. Thank you. One, two drops. There. That didn't hurt, did it?\nNoora: No, it didn't.\nDoctor: Right. Now take this bottle with you and put two more drops into your ear before you go to bed tonight.\nNoora: Two drops at night.\nDoctor: That's right. Use the drops twice a day until your ear doesn't hurt anymore.\nNoora: How long will it hurt, doctor?\nDoctor: Oh, only a few days. Don't worry. I'm sure your ear will be fine. But don't go swimming until it's better.\nNoora: All right, doctor. Thank you.\nDoctor: Goodbye.\n\n(Pause)\nDoctor: Hello, Rasha. What can I do for you?\nRasha: I've got a very bad headache, doctor. It hurts all the time.\nDoctor: A headache. I see. Your eyes look a bit red, too. Tell me, Rasha, do you wear glasses?\nRasha: Yes, sometimes.\nDoctor: But you're not wearing them now. Why not?\nRasha: I don't like wearing them, doctor. I don't look nice with glasses.\nDoctor: Well, you should wear them all the time, Rasha. If you don't, you'll have headaches all day, every day – and night. And your eyes will get worse. You don't want that to happen, do you?\nRasha: No, I don't, doctor. Do I have to wear them when I'm watching television?\nDoctor: Yes, of course. I said all the time. Except when you're sleeping, of course.\nRasha: All right, doctor.\nDoctor: Good girl. I'll give you some painkillers to stop this headache, but I don't want to hear that you ever have a headache again. Do you understand?\nRasha: Yes, doctor.\nDoctor: There are 12 pills in this box, Rasha. Take two with water, three times a day – today and tomorrow.\nRasha: Two pills, three times a day – today and tomorrow.\nDoctor: That's right. Have you got your glasses with you?\nRasha: Yes, I have.\nDoctor: Good. Put them on now, please, and don't take them off until you go to bed.\nRasha: All right, doctor. And thank you.\nDoctor: Goodbye, Rasha.\nRasha: Goodbye, doctor.\n\nLesson 8 Limericks\nA. Listen and read. Then complete the rules below.\nThere once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset.\n\n2. Listen and check.\nI once met a spider in a corner,\nWho said it was getting cooler and cooler.\nI turned up the heat.\nIt worked like a treat,\nAnd now the spider is warmer.\n\nOne day, I was talking to a chicken.\nIt said it wanted to be a pigeon.\nIt wanted to fly.\nDon't ask me why.\nIt ended up in the kitchen.\n\n4. Now listen and check your answers.\nThere was a young boy from Kuwait\nWho got to school every day late.\nWhen his teacher asked 'Why?',\nHe replied with a cry,\n'My clock always wakes me at eight.'\n\nThere was an old man from Jaipur\nWhose house had a green and blue door.\nI said, 'I like white.'\nHe said, 'That's all right,\nBut I think that white is a bore.'",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Transcripts (continued)",
+                "text": "Doctor: No, of course not. It will feel cold, that's all. Just put your head on one side, please. Thank you. One, two drops. There. That didn't hurt, did it?\nNoora: No, it didn't.\nDoctor: Right. Now take this bottle with you and put two more drops into your ear before you go to bed tonight.\nNoora: Two drops at night.\nDoctor: That's right. Use the drops twice a day until your ear doesn't hurt anymore.\nNoora: How long will it hurt, doctor?\nDoctor: Oh, only a few days. Don't worry. I'm sure your ear will be fine. But don't go swimming until it's better.\nNoora: All right, doctor. Thank you.\nDoctor: Goodbye.\n\nDoctor: Hello, Rasha. What can I do for you?\nRasha: I've got a very bad headache, doctor. It hurts all the time.\nDoctor: A headache. I see. Your eyes look a bit red, too. Tell me, Rasha, do you wear glasses?\nRasha: Yes, sometimes.\nDoctor: But you're not wearing them now. Why not?\nRasha: I don't like wearing them, doctor. I don't look nice with glasses.\nDoctor: Well, you should wear them all the time, Rasha. If you don't, you'll have headaches all day, every day – and night. And your eyes will get worse. You don't want that to happen, do you?\nRasha: No, I don't, doctor. Do I have to wear them when I'm watching television?\nDoctor: Yes, of course. I said all the time. Except when you're sleeping, of course.\nRasha: All right, doctor.\nDoctor: Good girl. I'll give you some painkillers to stop this headache, but I don't want to hear that you ever have a headache again. Do you understand?\nRasha: Yes, doctor.\nDoctor: There are 12 pills in this box, Rasha. Take two with water, three times a day – today and tomorrow.\nRasha: Two pills, three times a day – today and tomorrow.\nDoctor: That's right. Have you got your glasses with you?\nRasha: Yes, I have.\nDoctor: Good. Put them on now, please, and don't take them off until you go to bed.\nRasha: All right, doctor. And thank you.\nDoctor: Goodbye, Rasha.\nRasha: Goodbye, doctor."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 2 Transcripts (continued) / Lesson 8 Limericks",
+                "text": "A. Listen and read. Then complete the rules below."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Transcripts (continued) / Lesson 8 Limericks",
+                "text": "There once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 2 Transcripts (continued) / Lesson 8 Limericks",
+                "text": "2. Listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Transcripts (continued) / Lesson 8 Limericks",
+                "text": "I once met a spider in a corner,\nWho said it was getting cooler and cooler.\nI turned up the heat.\nIt worked like a treat,\nAnd now the spider is warmer.\n\nOne day, I was talking to a chicken.\nIt said it wanted to be a pigeon.\nIt wanted to fly.\nDon't ask me why.\nIt ended up in the kitchen."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 2 Transcripts (continued) / Lesson 8 Limericks",
+                "text": "4. Now listen and check your answers."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 2 Transcripts (continued) / Lesson 8 Limericks",
+                "text": "There was a young boy from Kuwait\nWho got to school every day late.\nWhen his teacher asked 'Why?',\nHe replied with a cry,\n'My clock always wakes me at eight.'\n\nThere was an old man from Jaipur\nWhose house had a green and blue door.\nI said, 'I like white.'\nHe said, 'That's all right,\nBut I think that white is a bore.'"
+              }
+            ]
           },
           {
             "id": 581,
             "page": 94,
             "heading": "Transcripts: Unit 2 Story time & Unit 3 (Lessons 1–2, p. 94)",
-            "text": "Story time Jad and Johnny – Camping at Stonehenge\nA. Listen, read and find out.\nFor the story text, see pages 26–27.\n\nUnit 3 Sports\n\nLesson 1 The sports centre\nA. Listen and point. Repeat the names of the sports.\nVoice 1: Ashby Sports Centre. Come to the sports centre and get fit! You can choose from last year's old favourites.\nVoice 2: Volleyball (Pause)\nVoice 1: Swimming (Pause)\nVoice 2: Sailing (Pause)\nVoice 1: Horse riding (Pause)\nVoice 2: Football (Pause)\nVoice 1: Judo (Pause)\nVoice 2: Basketball (Pause)\nVoice 1: And, from the beginning of this year, we can give you lessons in these sports:\nVoice 2: Karate (Pause)\nVoice 1: Tennis (Pause)\nVoice 2: Athletics (Pause)\nVoice 1: Gymnastics (Pause)\nVoice 2: Call us on 952841 for more information.\n\nLesson 2 The timetable\nA. Listen to the message. What does Dave have to leave?\nThis is the Ashby Sports Centre. Thank you for calling. We hold classes in many different sports, from tennis to horse riding. We have separate classes for women and girls and for men and boys. There are three kinds of classes: beginners, advanced and team practice. Please leave your name and address, and we'll send you a leaflet. Thank you for calling.\n\nB. Listen and repeat the words.\nbeginners\nadvanced\nteam practice"
+            "text": "Story time Jad and Johnny – Camping at Stonehenge\nA. Listen, read and find out.\nFor the story text, see pages 26–27.\n\nUnit 3 Sports\n\nLesson 1 The sports centre\nA. Listen and point. Repeat the names of the sports.\nVoice 1: Ashby Sports Centre. Come to the sports centre and get fit! You can choose from last year's old favourites.\nVoice 2: Volleyball (Pause)\nVoice 1: Swimming (Pause)\nVoice 2: Sailing (Pause)\nVoice 1: Horse riding (Pause)\nVoice 2: Football (Pause)\nVoice 1: Judo (Pause)\nVoice 2: Basketball (Pause)\nVoice 1: And, from the beginning of this year, we can give you lessons in these sports:\nVoice 2: Karate (Pause)\nVoice 1: Tennis (Pause)\nVoice 2: Athletics (Pause)\nVoice 1: Gymnastics (Pause)\nVoice 2: Call us on 952841 for more information.\n\nLesson 2 The timetable\nA. Listen to the message. What does Dave have to leave?\nThis is the Ashby Sports Centre. Thank you for calling. We hold classes in many different sports, from tennis to horse riding. We have separate classes for women and girls and for men and boys. There are three kinds of classes: beginners, advanced and team practice. Please leave your name and address, and we'll send you a leaflet. Thank you for calling.\n\nB. Listen and repeat the words.\nbeginners\nadvanced\nteam practice",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Story time Jad and Johnny – Camping at Stonehenge",
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 26–27.\n\nA. Listen and point. Repeat the names of the sports."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Sports / Lesson 1 The sports centre",
+                "text": "Voice 1: Ashby Sports Centre. Come to the sports centre and get fit! You can choose from last year's old favourites.\nVoice 2: Volleyball (Pause)\nVoice 1: Swimming (Pause)\nVoice 2: Sailing (Pause)\nVoice 1: Horse riding (Pause)\nVoice 2: Football (Pause)\nVoice 1: Judo (Pause)\nVoice 2: Basketball (Pause)\nVoice 1: And, from the beginning of this year, we can give you lessons in these sports:\nVoice 2: Karate (Pause)\nVoice 1: Tennis (Pause)\nVoice 2: Athletics (Pause)\nVoice 1: Gymnastics (Pause)\nVoice 2: Call us on 952841 for more information."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Sports / Lesson 2 The timetable",
+                "text": "A. Listen to the message. What does Dave have to leave?"
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Sports / Lesson 2 The timetable",
+                "text": "This is the Ashby Sports Centre. Thank you for calling. We hold classes in many different sports, from tennis to horse riding. We have separate classes for women and girls and for men and boys. There are three kinds of classes: beginners, advanced and team practice. Please leave your name and address, and we'll send you a leaflet. Thank you for calling."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Sports / Lesson 2 The timetable",
+                "text": "B. Listen and repeat the words."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Sports / Lesson 2 The timetable",
+                "text": "beginners\nadvanced\nteam practice"
+              }
+            ]
           },
           {
             "id": 582,
             "page": 95,
             "heading": "Transcripts: Unit 3 (Lessons 3–4, p. 95)",
-            "text": "Unit 3 Transcripts (continued)\n\nLesson 3 Booking lessons\nA. Listen and read. Fill in part of the timetable in your Activity Book.\nPart 1\nLiz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nPart 2\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock.\n\n1. Listen and fill in some more of the timetable.\nPart 1\nSports officer: Sports centre. Can I help you?\nGirl: Yes. I'd like to join a gymnastics lesson. When is it, please?\nSports officer: Are you good at gymnastics, or do you want to learn?\nGirl: Oh, I want to learn. I've never done gymnastics before.\nSports officer: Well, the beginners' lesson for girls is on Wednesday at seven o'clock.\n\nPart 2\nBoy 1: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nBoy 1: Yes. I want to go swimming. Can you tell me when lessons are?\nSports officer: How good are you at swimming?\nBoy 1: I'm quite a good swimmer. I'd like to try to join the team.\nSports officer: Right. Team practice is on Thursday at seven o'clock.\nBoy 1: Thursday at seven o'clock. Thank you.\n\nPart 3\nSports officer: Sports centre. Can I help you?\nBoy 2: Yes. I want to do horse riding lessons. I'm quite good, but I want to improve.\nSports officer: Our advanced lessons are on Saturdays at ten in the morning. Can you come then?\nBoy 2: Yes, I can. That's fine. Thank you.\n\nLesson 4 The basketball game\nC. Listen and check.\n1f, 2c, 3a, 4d, 5b, 6e\n\nD. Listen. Practise the conversation with your partner.\nHilal: Samir. That was awful! How did we lose?\nSamir: It was my fault, Hilal. I was terrible!\nHilal: You? At least you won a few points.\nSamir: What? You won more points than I did. You always do. Let's face it. We're not very fit.\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: What can we do? We have to get fitter.\nHilal: Let's have a competition. Just you against me.\nSamir: Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\nHilal: High jump! But I jumped higher than you last week.\nSamir: That wasn't in a competition. When shall we have it?\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: OK. I'll see you next weekend at the sports centre."
+            "text": "Unit 3 Transcripts (continued)\n\nLesson 3 Booking lessons\nA. Listen and read. Fill in part of the timetable in your Activity Book.\nPart 1\nLiz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nPart 2\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock.\n\n1. Listen and fill in some more of the timetable.\nPart 1\nSports officer: Sports centre. Can I help you?\nGirl: Yes. I'd like to join a gymnastics lesson. When is it, please?\nSports officer: Are you good at gymnastics, or do you want to learn?\nGirl: Oh, I want to learn. I've never done gymnastics before.\nSports officer: Well, the beginners' lesson for girls is on Wednesday at seven o'clock.\n\nPart 2\nBoy 1: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nBoy 1: Yes. I want to go swimming. Can you tell me when lessons are?\nSports officer: How good are you at swimming?\nBoy 1: I'm quite a good swimmer. I'd like to try to join the team.\nSports officer: Right. Team practice is on Thursday at seven o'clock.\nBoy 1: Thursday at seven o'clock. Thank you.\n\nPart 3\nSports officer: Sports centre. Can I help you?\nBoy 2: Yes. I want to do horse riding lessons. I'm quite good, but I want to improve.\nSports officer: Our advanced lessons are on Saturdays at ten in the morning. Can you come then?\nBoy 2: Yes, I can. That's fine. Thank you.\n\nLesson 4 The basketball game\nC. Listen and check.\n1f, 2c, 3a, 4d, 5b, 6e\n\nD. Listen. Practise the conversation with your partner.\nHilal: Samir. That was awful! How did we lose?\nSamir: It was my fault, Hilal. I was terrible!\nHilal: You? At least you won a few points.\nSamir: What? You won more points than I did. You always do. Let's face it. We're not very fit.\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: What can we do? We have to get fitter.\nHilal: Let's have a competition. Just you against me.\nSamir: Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\nHilal: High jump! But I jumped higher than you last week.\nSamir: That wasn't in a competition. When shall we have it?\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: OK. I'll see you next weekend at the sports centre.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Lesson 3 Booking lessons",
+                "text": "A. Listen and read. Fill in part of the timetable in your Activity Book."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Lesson 3 Booking lessons",
+                "text": "Part 1\nLiz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nPart 2\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Lesson 3 Booking lessons",
+                "text": "1. Listen and fill in some more of the timetable."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Lesson 3 Booking lessons",
+                "text": "Part 1\nSports officer: Sports centre. Can I help you?\nGirl: Yes. I'd like to join a gymnastics lesson. When is it, please?\nSports officer: Are you good at gymnastics, or do you want to learn?\nGirl: Oh, I want to learn. I've never done gymnastics before.\nSports officer: Well, the beginners' lesson for girls is on Wednesday at seven o'clock.\n\nPart 2\nBoy 1: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nBoy 1: Yes. I want to go swimming. Can you tell me when lessons are?\nSports officer: How good are you at swimming?\nBoy 1: I'm quite a good swimmer. I'd like to try to join the team.\nSports officer: Right. Team practice is on Thursday at seven o'clock.\nBoy 1: Thursday at seven o'clock. Thank you.\n\nPart 3\nSports officer: Sports centre. Can I help you?\nBoy 2: Yes. I want to do horse riding lessons. I'm quite good, but I want to improve.\nSports officer: Our advanced lessons are on Saturdays at ten in the morning. Can you come then?\nBoy 2: Yes, I can. That's fine. Thank you."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Lesson 4 The basketball game",
+                "text": "C. Listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Lesson 4 The basketball game",
+                "text": "1f, 2c, 3a, 4d, 5b, 6e"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Lesson 4 The basketball game",
+                "text": "D. Listen. Practise the conversation with your partner."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Lesson 4 The basketball game",
+                "text": "Hilal: Samir. That was awful! How did we lose?\nSamir: It was my fault, Hilal. I was terrible!\nHilal: You? At least you won a few points.\nSamir: What? You won more points than I did. You always do. Let's face it. We're not very fit.\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: What can we do? We have to get fitter.\nHilal: Let's have a competition. Just you against me.\nSamir: Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\nHilal: High jump! But I jumped higher than you last week.\nSamir: That wasn't in a competition. When shall we have it?\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: OK. I'll see you next weekend at the sports centre."
+              }
+            ]
           },
           {
             "id": 583,
             "page": 96,
             "heading": "Transcripts: Unit 3 (Lesson 8, Story time & Project 2, p. 96)",
-            "text": "Unit 3 Transcripts (continued)\n\nLesson 8 Have fun with words!\nA. Listen and say.\nShe sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure.\n\nB. Listen and try saying another one.\nPeter Piper pecked a pot of pickled pepper.\n\nStory time Jad and Johnny – The football match\nA. Listen, read and find out.\nFor the story text, see pages 37–38.\n\nProject 2 The sports survey\nA. Umar and Ali are talking about sport. Listen and answer the questions.\nUmar: Do you do much sport, Ali?\nAli: Yeah, I do quite a lot. I play basketball once a week.\nUmar: Um ... that's not very much.\nAli: I think it is. I think most people in our class do sport once a week.\nUmar: No! I think they do some sport every day.\nAli: I have an idea. Let's do a survey and find out.\nUmar: A survey ... What's that?\nAli: We write some questions, and we ask everyone in the class. Then we write down their answers and look at the results.\nUmar: OK, that sounds fun. Let's write some questions ...\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQuestion one. What sports do you do?\nQuestion two. What is your favourite sport?\nQuestion three. How often do you do sport?\nQuestion four. Which new sport would you like to try?\n\nE. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\nUmar: Hello everyone. These are the results of our class survey about sport. First, we asked the question, 'What is your favourite sport?'. As you can see, football is the most popular sport in the class. Then it's volleyball, then swimming, then basketball, then karate. Finally, it's tennis. So, tennis is the least popular sport in the class.\nAli: Our next question was 'Which new sport would you like to try?', and this chart shows the results. Nine people would like to try surfing. Seven people would like to try Ultimate. Thirteen people would like to try skateboarding. Finally, seven people don't want to try any of these new sports."
+            "text": "Unit 3 Transcripts (continued)\n\nLesson 8 Have fun with words!\nA. Listen and say.\nShe sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure.\n\nB. Listen and try saying another one.\nPeter Piper pecked a pot of pickled pepper.\n\nStory time Jad and Johnny – The football match\nA. Listen, read and find out.\nFor the story text, see pages 37–38.\n\nProject 2 The sports survey\nA. Umar and Ali are talking about sport. Listen and answer the questions.\nUmar: Do you do much sport, Ali?\nAli: Yeah, I do quite a lot. I play basketball once a week.\nUmar: Um ... that's not very much.\nAli: I think it is. I think most people in our class do sport once a week.\nUmar: No! I think they do some sport every day.\nAli: I have an idea. Let's do a survey and find out.\nUmar: A survey ... What's that?\nAli: We write some questions, and we ask everyone in the class. Then we write down their answers and look at the results.\nUmar: OK, that sounds fun. Let's write some questions ...\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQuestion one. What sports do you do?\nQuestion two. What is your favourite sport?\nQuestion three. How often do you do sport?\nQuestion four. Which new sport would you like to try?\n\nE. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\nUmar: Hello everyone. These are the results of our class survey about sport. First, we asked the question, 'What is your favourite sport?'. As you can see, football is the most popular sport in the class. Then it's volleyball, then swimming, then basketball, then karate. Finally, it's tennis. So, tennis is the least popular sport in the class.\nAli: Our next question was 'Which new sport would you like to try?', and this chart shows the results. Nine people would like to try surfing. Seven people would like to try Ultimate. Thirteen people would like to try skateboarding. Finally, seven people don't want to try any of these new sports.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Lesson 8 Have fun with words!",
+                "text": "A. Listen and say."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Lesson 8 Have fun with words!",
+                "text": "She sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Lesson 8 Have fun with words!",
+                "text": "B. Listen and try saying another one."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Lesson 8 Have fun with words!",
+                "text": "Peter Piper pecked a pot of pickled pepper."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Story time Jad and Johnny – The football match",
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 37–38.\n\nA. Umar and Ali are talking about sport. Listen and answer the questions."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Project 2 The sports survey",
+                "text": "Umar: Do you do much sport, Ali?\nAli: Yeah, I do quite a lot. I play basketball once a week.\nUmar: Um ... that's not very much.\nAli: I think it is. I think most people in our class do sport once a week.\nUmar: No! I think they do some sport every day.\nAli: I have an idea. Let's do a survey and find out.\nUmar: A survey ... What's that?\nAli: We write some questions, and we ask everyone in the class. Then we write down their answers and look at the results.\nUmar: OK, that sounds fun. Let's write some questions ..."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Project 2 The sports survey",
+                "text": "B. Look at Umar and Ali's notes and complete their survey questions. Listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Project 2 The sports survey",
+                "text": "Question one. What sports do you do?\nQuestion two. What is your favourite sport?\nQuestion three. How often do you do sport?\nQuestion four. Which new sport would you like to try?"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Project 2 The sports survey",
+                "text": "E. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Transcripts (continued) / Project 2 The sports survey",
+                "text": "Umar: Hello everyone. These are the results of our class survey about sport. First, we asked the question, 'What is your favourite sport?'. As you can see, football is the most popular sport in the class. Then it's volleyball, then swimming, then basketball, then karate. Finally, it's tennis. So, tennis is the least popular sport in the class.\nAli: Our next question was 'Which new sport would you like to try?', and this chart shows the results. Nine people would like to try surfing. Seven people would like to try Ultimate. Thirteen people would like to try skateboarding. Finally, seven people don't want to try any of these new sports."
+              }
+            ]
           },
           {
             "id": 584,
             "page": 97,
             "heading": "Transcripts: Unit 4 Review (Lesson 1, p. 97)",
-            "text": "Unit 4 Review\n\nLesson 1 Listening\nB. Listen to two conversations.\nConversation 1\nMan 1: Can you pass me a magazine, please?\nMan 2: This one?\nMan 1: Yeah. Thanks.\nMan 2: How long have you been here?\nMan 1: Half an hour. I came in just five minutes before you.\nMan 2: Why do we always have to wait so long? They should know that we have to work, too. I don't have time to sit here.\nMan 1: No, I don't either. I came in here with an earache. Now I have a headache as well. What about you?\nMan 2: Pain in my back. Sitting on chairs like these doesn't help. What is the doctor doing? Is it worth waiting? He'll give us pills and tell us to rest.\n\nConversation 2\nMan: It's nice here, isn't it?\nWoman: Yes, it's new. It's only been open a week.\nMan: What's yours like?\nWoman: Delicious. What did you order?\nMan: The chicken with orange sauce.\nWoman: It looks interesting.\nMan: It's all right. Nothing fantastic.\nWoman: Do you want some more water?\nMan: Yes, please.\nWoman: Waiter!\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\nAnnouncer: And now, sport. At the end of an exciting game at the new National Stadium, the score was Iraq 3, Bahrain 3.\n\nD. Work out the student notes below. Then listen and check.\nWaiter: Are you ready to order now, sir?\nMr Andrews: Yes, we are. I'd like fried chicken with – er – rice, please.\nWaiter: Salad?\nMr Andrews: Er – salad – do I want salad? Yes, please.\nWaiter: Madam?\nMrs Andrews: Er, grilled fish, please. With fries. And I'll have salad, too.\nWaiter: Grilled fish, fries and salad. And dessert?\nMrs Andrews: Fruit salad, please.\nMr Andrews: And chocolate cake for me.\nWaiter: One chocolate cake and one fruit salad. Anything to drink?\nMr Andrews: Apple juice for me.\nMrs Andrews: And mineral water for me.\nWaiter: Apple juice and mineral water. Thank you, madam, sir.\n\n1. Listen and answer the questions.\nTeacher: Come in, Wendy. Don't be shy. Sit down.\nWendy: Thank you.\nTeacher: Now, what is it?\nWendy: Well – I can't sleep at night, and I get headaches all the time.\nTeacher: Are you worried about something? School? Exams?\nWendy: No, no. Nothing like that. I'm doing very well at school. And I never worry about exams. It's just that I can't sleep, and then in the morning, I have a headache. Always. Every morning.\nTeacher: Mm. Have you been to a doctor?\nWendy: No. My parents won't take me. They don't think I have a problem.\nTeacher: Do you take any pills?\nWendy: No. When I take pills, I get a stomach ache.\nTeacher: I see. You get a stomach ache. Er – what time do you eat in the evening?\nWendy: We have dinner at about 7:30, and then I have a glass of lemonade and a packet of crisps just before I go to bed. At about ten o'clock."
+            "text": "Unit 4 Review\n\nLesson 1 Listening\nB. Listen to two conversations.\nConversation 1\nMan 1: Can you pass me a magazine, please?\nMan 2: This one?\nMan 1: Yeah. Thanks.\nMan 2: How long have you been here?\nMan 1: Half an hour. I came in just five minutes before you.\nMan 2: Why do we always have to wait so long? They should know that we have to work, too. I don't have time to sit here.\nMan 1: No, I don't either. I came in here with an earache. Now I have a headache as well. What about you?\nMan 2: Pain in my back. Sitting on chairs like these doesn't help. What is the doctor doing? Is it worth waiting? He'll give us pills and tell us to rest.\n\nConversation 2\nMan: It's nice here, isn't it?\nWoman: Yes, it's new. It's only been open a week.\nMan: What's yours like?\nWoman: Delicious. What did you order?\nMan: The chicken with orange sauce.\nWoman: It looks interesting.\nMan: It's all right. Nothing fantastic.\nWoman: Do you want some more water?\nMan: Yes, please.\nWoman: Waiter!\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\nAnnouncer: And now, sport. At the end of an exciting game at the new National Stadium, the score was Iraq 3, Bahrain 3.\n\nD. Work out the student notes below. Then listen and check.\nWaiter: Are you ready to order now, sir?\nMr Andrews: Yes, we are. I'd like fried chicken with – er – rice, please.\nWaiter: Salad?\nMr Andrews: Er – salad – do I want salad? Yes, please.\nWaiter: Madam?\nMrs Andrews: Er, grilled fish, please. With fries. And I'll have salad, too.\nWaiter: Grilled fish, fries and salad. And dessert?\nMrs Andrews: Fruit salad, please.\nMr Andrews: And chocolate cake for me.\nWaiter: One chocolate cake and one fruit salad. Anything to drink?\nMr Andrews: Apple juice for me.\nMrs Andrews: And mineral water for me.\nWaiter: Apple juice and mineral water. Thank you, madam, sir.\n\n1. Listen and answer the questions.\nTeacher: Come in, Wendy. Don't be shy. Sit down.\nWendy: Thank you.\nTeacher: Now, what is it?\nWendy: Well – I can't sleep at night, and I get headaches all the time.\nTeacher: Are you worried about something? School? Exams?\nWendy: No, no. Nothing like that. I'm doing very well at school. And I never worry about exams. It's just that I can't sleep, and then in the morning, I have a headache. Always. Every morning.\nTeacher: Mm. Have you been to a doctor?\nWendy: No. My parents won't take me. They don't think I have a problem.\nTeacher: Do you take any pills?\nWendy: No. When I take pills, I get a stomach ache.\nTeacher: I see. You get a stomach ache. Er – what time do you eat in the evening?\nWendy: We have dinner at about 7:30, and then I have a glass of lemonade and a packet of crisps just before I go to bed. At about ten o'clock.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "B. Listen to two conversations."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "Conversation 1\nMan 1: Can you pass me a magazine, please?\nMan 2: This one?\nMan 1: Yeah. Thanks.\nMan 2: How long have you been here?\nMan 1: Half an hour. I came in just five minutes before you.\nMan 2: Why do we always have to wait so long? They should know that we have to work, too. I don't have time to sit here.\nMan 1: No, I don't either. I came in here with an earache. Now I have a headache as well. What about you?\nMan 2: Pain in my back. Sitting on chairs like these doesn't help. What is the doctor doing? Is it worth waiting? He'll give us pills and tell us to rest.\n\nConversation 2\nMan: It's nice here, isn't it?\nWoman: Yes, it's new. It's only been open a week.\nMan: What's yours like?\nWoman: Delicious. What did you order?\nMan: The chicken with orange sauce.\nWoman: It looks interesting.\nMan: It's all right. Nothing fantastic.\nWoman: Do you want some more water?\nMan: Yes, please.\nWoman: Waiter!"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "C. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "Announcer: And now, sport. At the end of an exciting game at the new National Stadium, the score was Iraq 3, Bahrain 3."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "D. Work out the student notes below. Then listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "Waiter: Are you ready to order now, sir?\nMr Andrews: Yes, we are. I'd like fried chicken with – er – rice, please.\nWaiter: Salad?\nMr Andrews: Er – salad – do I want salad? Yes, please.\nWaiter: Madam?\nMrs Andrews: Er, grilled fish, please. With fries. And I'll have salad, too.\nWaiter: Grilled fish, fries and salad. And dessert?\nMrs Andrews: Fruit salad, please.\nMr Andrews: And chocolate cake for me.\nWaiter: One chocolate cake and one fruit salad. Anything to drink?\nMr Andrews: Apple juice for me.\nMrs Andrews: And mineral water for me.\nWaiter: Apple juice and mineral water. Thank you, madam, sir."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "1. Listen and answer the questions."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review / Lesson 1 Listening",
+                "text": "Teacher: Come in, Wendy. Don't be shy. Sit down.\nWendy: Thank you.\nTeacher: Now, what is it?\nWendy: Well – I can't sleep at night, and I get headaches all the time.\nTeacher: Are you worried about something? School? Exams?\nWendy: No, no. Nothing like that. I'm doing very well at school. And I never worry about exams. It's just that I can't sleep, and then in the morning, I have a headache. Always. Every morning.\nTeacher: Mm. Have you been to a doctor?\nWendy: No. My parents won't take me. They don't think I have a problem.\nTeacher: Do you take any pills?\nWendy: No. When I take pills, I get a stomach ache.\nTeacher: I see. You get a stomach ache. Er – what time do you eat in the evening?\nWendy: We have dinner at about 7:30, and then I have a glass of lemonade and a packet of crisps just before I go to bed. At about ten o'clock."
+              }
+            ]
           },
           {
             "id": 585,
             "page": 98,
             "heading": "Transcripts: Unit 4 Review (Lesson 1 cont. & Lesson 3, p. 98)",
-            "text": "Unit 4 Review Transcripts (continued)\n\nTeacher: Ah. That's the problem. You shouldn't have lemonade or anything like that just before you go to bed. Have a glass of milk or some water. But no tea or coffee or lemonade. And no crisps. You'll sleep better.\nWendy: And the headaches?\nTeacher: You say you're good at schoolwork.\nWendy: Yes.\nTeacher: What about sports and games? Do you swim or play tennis?\nWendy: No. I don't like swimming or tennis.\nTeacher: How do you come to school?\nWendy: I live about one kilometre away. My father brings me in his car.\nTeacher: But that's not far! You should walk to school. And walk home. You have to take some exercise. If you do, I think you'll find that your headaches will go away.\nWendy: All right. I'll try. Thank you.\n\nLesson 3 Speaking\nB. Listen and read the sentences aloud.\n1 It's very hot today.\n2 It was very hot and windy yesterday.\n3 It was very hot and windy when we went to the beach last weekend.\n\nC. Listen to the conversations. Then read them aloud.\nConversation 1\nGirl 1: How are you? You look tired.\nGirl 2: I feel awful, and I have a headache.\nGirl 1: Have you been to the doctor?\nGirl 2: No. I'll go this afternoon.\n\nConversation 2\nMan: Can I help you?\nBoy: When do you have swimming lessons?\nMan: Are you good at swimming?\nBoy: No. I'm a beginner.\nMan: The beginners' class is at ten o'clock on Saturday morning.\n\n1. Listen and repeat.\nvolleyball\nplay volleyball\nlike to play volleyball\nI'd like to play volleyball.\n\n3. Listen and check.\na: you | help you | I help you | Can I help you?\nb: tennis | good at tennis | you good at tennis | Are you good at tennis?\nc: tennis | played tennis | never played tennis | I've never played tennis.\nd: headache | got a headache | I've got a headache.\ne: sick | feel sick | I feel sick | stomach ache | got a stomach ache | I've got a stomach ache | I've got a stomach ache, and I feel sick.\nf: like | you like | would you like | What would you like?\ng: please | lemonade please | like a lemonade please | I'd like a lemonade, please."
+            "text": "Unit 4 Review Transcripts (continued)\n\nTeacher: Ah. That's the problem. You shouldn't have lemonade or anything like that just before you go to bed. Have a glass of milk or some water. But no tea or coffee or lemonade. And no crisps. You'll sleep better.\nWendy: And the headaches?\nTeacher: You say you're good at schoolwork.\nWendy: Yes.\nTeacher: What about sports and games? Do you swim or play tennis?\nWendy: No. I don't like swimming or tennis.\nTeacher: How do you come to school?\nWendy: I live about one kilometre away. My father brings me in his car.\nTeacher: But that's not far! You should walk to school. And walk home. You have to take some exercise. If you do, I think you'll find that your headaches will go away.\nWendy: All right. I'll try. Thank you.\n\nLesson 3 Speaking\nB. Listen and read the sentences aloud.\n1 It's very hot today.\n2 It was very hot and windy yesterday.\n3 It was very hot and windy when we went to the beach last weekend.\n\nC. Listen to the conversations. Then read them aloud.\nConversation 1\nGirl 1: How are you? You look tired.\nGirl 2: I feel awful, and I have a headache.\nGirl 1: Have you been to the doctor?\nGirl 2: No. I'll go this afternoon.\n\nConversation 2\nMan: Can I help you?\nBoy: When do you have swimming lessons?\nMan: Are you good at swimming?\nBoy: No. I'm a beginner.\nMan: The beginners' class is at ten o'clock on Saturday morning.\n\n1. Listen and repeat.\nvolleyball\nplay volleyball\nlike to play volleyball\nI'd like to play volleyball.\n\n3. Listen and check.\na: you | help you | I help you | Can I help you?\nb: tennis | good at tennis | you good at tennis | Are you good at tennis?\nc: tennis | played tennis | never played tennis | I've never played tennis.\nd: headache | got a headache | I've got a headache.\ne: sick | feel sick | I feel sick | stomach ache | got a stomach ache | I've got a stomach ache | I've got a stomach ache, and I feel sick.\nf: like | you like | would you like | What would you like?\ng: please | lemonade please | like a lemonade please | I'd like a lemonade, please.",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review Transcripts (continued)",
+                "text": "Teacher: Ah. That's the problem. You shouldn't have lemonade or anything like that just before you go to bed. Have a glass of milk or some water. But no tea or coffee or lemonade. And no crisps. You'll sleep better.\nWendy: And the headaches?\nTeacher: You say you're good at schoolwork.\nWendy: Yes.\nTeacher: What about sports and games? Do you swim or play tennis?\nWendy: No. I don't like swimming or tennis.\nTeacher: How do you come to school?\nWendy: I live about one kilometre away. My father brings me in his car.\nTeacher: But that's not far! You should walk to school. And walk home. You have to take some exercise. If you do, I think you'll find that your headaches will go away.\nWendy: All right. I'll try. Thank you."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "B. Listen and read the sentences aloud."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "1 It's very hot today.\n2 It was very hot and windy yesterday.\n3 It was very hot and windy when we went to the beach last weekend."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "C. Listen to the conversations. Then read them aloud."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "Conversation 1\nGirl 1: How are you? You look tired.\nGirl 2: I feel awful, and I have a headache.\nGirl 1: Have you been to the doctor?\nGirl 2: No. I'll go this afternoon.\n\nConversation 2\nMan: Can I help you?\nBoy: When do you have swimming lessons?\nMan: Are you good at swimming?\nBoy: No. I'm a beginner.\nMan: The beginners' class is at ten o'clock on Saturday morning."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "1. Listen and repeat."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "volleyball\nplay volleyball\nlike to play volleyball\nI'd like to play volleyball."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "3. Listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 4 Review Transcripts (continued) / Lesson 3 Speaking",
+                "text": "a: you | help you | I help you | Can I help you?\nb: tennis | good at tennis | you good at tennis | Are you good at tennis?\nc: tennis | played tennis | never played tennis | I've never played tennis.\nd: headache | got a headache | I've got a headache.\ne: sick | feel sick | I feel sick | stomach ache | got a stomach ache | I've got a stomach ache | I've got a stomach ache, and I feel sick.\nf: like | you like | would you like | What would you like?\ng: please | lemonade please | like a lemonade please | I'd like a lemonade, please."
+              }
+            ]
           }
         ]
       },
@@ -9535,67 +11455,359 @@ window.CURRICULUM_DATA = [
             "id": 586,
             "page": 99,
             "heading": "Transcripts: Unit 1 & Unit 3 Extra activities (p. 99)",
-            "text": "Unit 1 Extra activities\n\n2. Listen. Match the person (a–f) to the section (1–6) they will write for their school magazine.\nNadia: Right. The interview. We need somebody to do the interview. Would you like to interview somebody, Maysam?\nMaysam: Me? No. I can't do that, Nadia. I'm doing the problem page.\nNadia: Oh, yes. Of course you are. Maysam – Problem page. But we still need somebody to do the interview.\nMaysam: How about Tanya? She likes talking to people. And she writes well.\nNadia: OK. Good idea. Tanya – Interview. What's next?\nMaysam: Um – the story. We don't have a story yet.\nNadia: Don't we? Oh, dear. Well, I'll write the story. It'll be quicker if I do it. OK with you?\nMaysam: Fine. But will you have time, Nadia?\nNadia: Sure. I'll do it. Nadia – Story. Now – who wrote about school news last time?\nMaysam: Just a minute. Um, School news – Rasha. But she doesn't want to do it again. She told me. She wants to write a review of a TV programme.\nNadia: Well, if she really wants to, I don't mind. Rasha – TV review. But who'll do the school news then?\nMaysam: I think Mona wants to do the school news this time. She asked me.\nNadia: OK. Mona – School news. That leaves just the sports news. Who's interested in sport?\nMaysam: Abla. She loves sport.\nNadia: Yes. But is she good at English?\nMaysam: Abla? Of course. She's fantastic at English.\nNadia: Well, Abla it is, then. Abla – Sports news. I think that's it.\nMaysam: Right. Let's go and get something to drink.\n\nUnit 3 Extra activities\n\n1. Listen. Which classes are going to be in the Sports Weekend? Write Y for 'yes', and N for 'no'. Then fill in the timetable.\nMale: Right – shall we try and do the timetable for the Sports Weekend?\nFemale: I've done one. Do you want to have a look at it?\nMale: Fantastic! Let me see. Now, on Saturday, we have only beginners' classes and on Sunday, only advanced classes? Is that right?\nFemale: Yes. And we start with karate. Karate beginners – Saturday, from ten o'clock to twelve o'clock.\nMale: And the advanced class is – let me see now – Sunday, from two o'clock to four o'clock. Fine.\nFemale: Next, tennis. Advanced classes only. We have no beginners. Sunday evening, from five o'clock to seven o'clock.\nMale: No beginners at tennis?\nFemale: No. Everybody is advanced. But for athletics, we only have a beginners' class. That's on Saturday, from two o'clock to four o'clock.\nMale: That leaves just two classes.\nFemale: That's right. And they'll be gymnastics.\nMale: No judo or swimming or horse riding or ...?\nFemale: No. There's no time. So, gymnastics – beginners. Saturday, from five o'clock to seven o'clock. And advanced ...\nMale: Let me guess. Sunday morning, from ten o'clock to twelve o'clock.\nFemale: Correct. Sunday. Ten to twelve. Advanced gymnastics.\nMale: So, let's check that. Karate beginners – Saturday, ten to twelve. Karate advanced – Sunday, two to four. Tennis – advanced only – Sunday, from five to seven. Athletics, beginners only – Saturday, two o'clock to four o'clock. And gymnastics, beginners – Saturday evening, five to seven. And advanced – Sunday, from ten o'clock in the morning to twelve. Fine."
+            "text": "Unit 1 Extra activities\n\n2. Listen. Match the person (a–f) to the section (1–6) they will write for their school magazine.\nNadia: Right. The interview. We need somebody to do the interview. Would you like to interview somebody, Maysam?\nMaysam: Me? No. I can't do that, Nadia. I'm doing the problem page.\nNadia: Oh, yes. Of course you are. Maysam – Problem page. But we still need somebody to do the interview.\nMaysam: How about Tanya? She likes talking to people. And she writes well.\nNadia: OK. Good idea. Tanya – Interview. What's next?\nMaysam: Um – the story. We don't have a story yet.\nNadia: Don't we? Oh, dear. Well, I'll write the story. It'll be quicker if I do it. OK with you?\nMaysam: Fine. But will you have time, Nadia?\nNadia: Sure. I'll do it. Nadia – Story. Now – who wrote about school news last time?\nMaysam: Just a minute. Um, School news – Rasha. But she doesn't want to do it again. She told me. She wants to write a review of a TV programme.\nNadia: Well, if she really wants to, I don't mind. Rasha – TV review. But who'll do the school news then?\nMaysam: I think Mona wants to do the school news this time. She asked me.\nNadia: OK. Mona – School news. That leaves just the sports news. Who's interested in sport?\nMaysam: Abla. She loves sport.\nNadia: Yes. But is she good at English?\nMaysam: Abla? Of course. She's fantastic at English.\nNadia: Well, Abla it is, then. Abla – Sports news. I think that's it.\nMaysam: Right. Let's go and get something to drink.\n\nUnit 3 Extra activities\n\n1. Listen. Which classes are going to be in the Sports Weekend? Write Y for 'yes', and N for 'no'. Then fill in the timetable.\nMale: Right – shall we try and do the timetable for the Sports Weekend?\nFemale: I've done one. Do you want to have a look at it?\nMale: Fantastic! Let me see. Now, on Saturday, we have only beginners' classes and on Sunday, only advanced classes? Is that right?\nFemale: Yes. And we start with karate. Karate beginners – Saturday, from ten o'clock to twelve o'clock.\nMale: And the advanced class is – let me see now – Sunday, from two o'clock to four o'clock. Fine.\nFemale: Next, tennis. Advanced classes only. We have no beginners. Sunday evening, from five o'clock to seven o'clock.\nMale: No beginners at tennis?\nFemale: No. Everybody is advanced. But for athletics, we only have a beginners' class. That's on Saturday, from two o'clock to four o'clock.\nMale: That leaves just two classes.\nFemale: That's right. And they'll be gymnastics.\nMale: No judo or swimming or horse riding or ...?\nFemale: No. There's no time. So, gymnastics – beginners. Saturday, from five o'clock to seven o'clock. And advanced ...\nMale: Let me guess. Sunday morning, from ten o'clock to twelve o'clock.\nFemale: Correct. Sunday. Ten to twelve. Advanced gymnastics.\nMale: So, let's check that. Karate beginners – Saturday, ten to twelve. Karate advanced – Sunday, two to four. Tennis – advanced only – Sunday, from five to seven. Athletics, beginners only – Saturday, two o'clock to four o'clock. And gymnastics, beginners – Saturday evening, five to seven. And advanced – Sunday, from ten o'clock in the morning to twelve. Fine.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 1 Extra activities",
+                "text": "2. Listen. Match the person (a–f) to the section (1–6) they will write for their school magazine."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 1 Extra activities",
+                "text": "Nadia: Right. The interview. We need somebody to do the interview. Would you like to interview somebody, Maysam?\nMaysam: Me? No. I can't do that, Nadia. I'm doing the problem page.\nNadia: Oh, yes. Of course you are. Maysam – Problem page. But we still need somebody to do the interview.\nMaysam: How about Tanya? She likes talking to people. And she writes well.\nNadia: OK. Good idea. Tanya – Interview. What's next?\nMaysam: Um – the story. We don't have a story yet.\nNadia: Don't we? Oh, dear. Well, I'll write the story. It'll be quicker if I do it. OK with you?\nMaysam: Fine. But will you have time, Nadia?\nNadia: Sure. I'll do it. Nadia – Story. Now – who wrote about school news last time?\nMaysam: Just a minute. Um, School news – Rasha. But she doesn't want to do it again. She told me. She wants to write a review of a TV programme.\nNadia: Well, if she really wants to, I don't mind. Rasha – TV review. But who'll do the school news then?\nMaysam: I think Mona wants to do the school news this time. She asked me.\nNadia: OK. Mona – School news. That leaves just the sports news. Who's interested in sport?\nMaysam: Abla. She loves sport.\nNadia: Yes. But is she good at English?\nMaysam: Abla? Of course. She's fantastic at English.\nNadia: Well, Abla it is, then. Abla – Sports news. I think that's it.\nMaysam: Right. Let's go and get something to drink."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Extra activities",
+                "text": "1. Listen. Which classes are going to be in the Sports Weekend? Write Y for 'yes', and N for 'no'. Then fill in the timetable."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 3 Extra activities",
+                "text": "Male: Right – shall we try and do the timetable for the Sports Weekend?\nFemale: I've done one. Do you want to have a look at it?\nMale: Fantastic! Let me see. Now, on Saturday, we have only beginners' classes and on Sunday, only advanced classes? Is that right?\nFemale: Yes. And we start with karate. Karate beginners – Saturday, from ten o'clock to twelve o'clock.\nMale: And the advanced class is – let me see now – Sunday, from two o'clock to four o'clock. Fine.\nFemale: Next, tennis. Advanced classes only. We have no beginners. Sunday evening, from five o'clock to seven o'clock.\nMale: No beginners at tennis?\nFemale: No. Everybody is advanced. But for athletics, we only have a beginners' class. That's on Saturday, from two o'clock to four o'clock.\nMale: That leaves just two classes.\nFemale: That's right. And they'll be gymnastics.\nMale: No judo or swimming or horse riding or ...?\nFemale: No. There's no time. So, gymnastics – beginners. Saturday, from five o'clock to seven o'clock. And advanced ...\nMale: Let me guess. Sunday morning, from ten o'clock to twelve o'clock.\nFemale: Correct. Sunday. Ten to twelve. Advanced gymnastics.\nMale: So, let's check that. Karate beginners – Saturday, ten to twelve. Karate advanced – Sunday, two to four. Tennis – advanced only – Sunday, from five to seven. Athletics, beginners only – Saturday, two o'clock to four o'clock. And gymnastics, beginners – Saturday evening, five to seven. And advanced – Sunday, from ten o'clock in the morning to twelve. Fine."
+              }
+            ]
           },
           {
             "id": 587,
             "page": 100,
             "heading": "Transcripts: Unit 5 (Lessons 2 & 8, p. 100)",
-            "text": "Unit 5 Getting and sending information\n\nLesson 2 Accessing information\n2. Three people need information. Listen to their conversations and fill in the table.\n\nPart 1\nIbrahim: Hi, Saad.\nSaad: Hello, Ibrahim. I've got a problem.\nIbrahim: What's the problem?\nSaad: I want to go fishing tomorrow, but I don't know what the weather will be like.\nIbrahim: You should listen to the weather forecast on the radio.\nSaad: Oh, yes. Good idea.\n\nPart 2\nMaysam: Hi, Badria. I've got a problem.\nBadria: What is it? Maybe I can help.\nMaysam: I have to write about a famous Iraqi inventor for the magazine. Where can I find some information?\nBadria: Use the internet.\nMaysam: I've tried, but I can't find anything.\nBadria: Go to the reference section in the library then. You'll probably find some information there.\nMaysam: I'll do that. Thanks.\n\nPart 3\nBilal: Hello, Bilal here.\nKhalid: Hi, Bilal. This is Khalid. Let's go to the cinema tonight.\nBilal: Oh, fine, yes. What's on?\nKhalid: Oh, I don't know what's on. I phoned the cinema, but there's no reply.\nBilal: Have you got a newspaper?\nKhalid: A newspaper? Yes.\nBilal: Well, use it! Look at the 'What's on' section. You'll find the cinema listings there.\nKhalid: Oh, OK. I'll call you back.\n\nLesson 8 Making telephone calls\nB. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Ahhh, my stomach, my stomach!\nReceptionist: Hold on. Hold on. Who's speaking, please?\nAnas: Oh. Yes. Um. Sorry. My name is Anas. And, it really hurts.\nReceptionist: Excuse me, what are you talking about? What hurts?\nAnas: Er, my stomach. I have a bad stomach ache.\nReceptionist: Oh, OK. Are you registered at the medical centre?\nAnas: I don't know. I need to see a doctor.\nReceptionist: What is your family name? I can check to see if you are registered.\nAnas: (Muffled) Abdullah.\nReceptionist: I'm sorry. Could you repeat that, please?\nAnas: Abdullah. Anas Abdullah.\nReceptionist: Can you spell that, please?\nAnas: A-B-D-U-L-L-A-H.\nReceptionist: OK. Yes, you are registered. How long has your stomach been hurting?\nAnas: For days now. I can't remember. Since Tuesday? No, since Monday after my dinner.\nReceptionist: OK. So, for three days? Right, when can you come to see the doctor?\nAnas: I can come any time. Well, actually, I can't come until my mum gets home so she can drive me.\nReceptionist: And what time is that?\nAnas: Four o'clock.\nReceptionist: OK. I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you. That would be great.\nReceptionist: OK. We'll see you at 4:30.\nAnas: Thanks, bye."
+            "text": "Unit 5 Getting and sending information\n\nLesson 2 Accessing information\n2. Three people need information. Listen to their conversations and fill in the table.\n\nPart 1\nIbrahim: Hi, Saad.\nSaad: Hello, Ibrahim. I've got a problem.\nIbrahim: What's the problem?\nSaad: I want to go fishing tomorrow, but I don't know what the weather will be like.\nIbrahim: You should listen to the weather forecast on the radio.\nSaad: Oh, yes. Good idea.\n\nPart 2\nMaysam: Hi, Badria. I've got a problem.\nBadria: What is it? Maybe I can help.\nMaysam: I have to write about a famous Iraqi inventor for the magazine. Where can I find some information?\nBadria: Use the internet.\nMaysam: I've tried, but I can't find anything.\nBadria: Go to the reference section in the library then. You'll probably find some information there.\nMaysam: I'll do that. Thanks.\n\nPart 3\nBilal: Hello, Bilal here.\nKhalid: Hi, Bilal. This is Khalid. Let's go to the cinema tonight.\nBilal: Oh, fine, yes. What's on?\nKhalid: Oh, I don't know what's on. I phoned the cinema, but there's no reply.\nBilal: Have you got a newspaper?\nKhalid: A newspaper? Yes.\nBilal: Well, use it! Look at the 'What's on' section. You'll find the cinema listings there.\nKhalid: Oh, OK. I'll call you back.\n\nLesson 8 Making telephone calls\nB. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Ahhh, my stomach, my stomach!\nReceptionist: Hold on. Hold on. Who's speaking, please?\nAnas: Oh. Yes. Um. Sorry. My name is Anas. And, it really hurts.\nReceptionist: Excuse me, what are you talking about? What hurts?\nAnas: Er, my stomach. I have a bad stomach ache.\nReceptionist: Oh, OK. Are you registered at the medical centre?\nAnas: I don't know. I need to see a doctor.\nReceptionist: What is your family name? I can check to see if you are registered.\nAnas: (Muffled) Abdullah.\nReceptionist: I'm sorry. Could you repeat that, please?\nAnas: Abdullah. Anas Abdullah.\nReceptionist: Can you spell that, please?\nAnas: A-B-D-U-L-L-A-H.\nReceptionist: OK. Yes, you are registered. How long has your stomach been hurting?\nAnas: For days now. I can't remember. Since Tuesday? No, since Monday after my dinner.\nReceptionist: OK. So, for three days? Right, when can you come to see the doctor?\nAnas: I can come any time. Well, actually, I can't come until my mum gets home so she can drive me.\nReceptionist: And what time is that?\nAnas: Four o'clock.\nReceptionist: OK. I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you. That would be great.\nReceptionist: OK. We'll see you at 4:30.\nAnas: Thanks, bye.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 5 Getting and sending information / Lesson 2 Accessing information",
+                "text": "2. Three people need information. Listen to their conversations and fill in the table."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 5 Getting and sending information / Lesson 2 Accessing information",
+                "text": "Part 1\nIbrahim: Hi, Saad.\nSaad: Hello, Ibrahim. I've got a problem.\nIbrahim: What's the problem?\nSaad: I want to go fishing tomorrow, but I don't know what the weather will be like.\nIbrahim: You should listen to the weather forecast on the radio.\nSaad: Oh, yes. Good idea.\n\nPart 2\nMaysam: Hi, Badria. I've got a problem.\nBadria: What is it? Maybe I can help.\nMaysam: I have to write about a famous Iraqi inventor for the magazine. Where can I find some information?\nBadria: Use the internet.\nMaysam: I've tried, but I can't find anything.\nBadria: Go to the reference section in the library then. You'll probably find some information there.\nMaysam: I'll do that. Thanks.\n\nPart 3\nBilal: Hello, Bilal here.\nKhalid: Hi, Bilal. This is Khalid. Let's go to the cinema tonight.\nBilal: Oh, fine, yes. What's on?\nKhalid: Oh, I don't know what's on. I phoned the cinema, but there's no reply.\nBilal: Have you got a newspaper?\nKhalid: A newspaper? Yes.\nBilal: Well, use it! Look at the 'What's on' section. You'll find the cinema listings there.\nKhalid: Oh, OK. I'll call you back."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 5 Getting and sending information / Lesson 8 Making telephone calls",
+                "text": "B. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?"
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 5 Getting and sending information / Lesson 8 Making telephone calls",
+                "text": "Receptionist: Baghdad Medical Centre. How can I help you?\nAnas: Ahhh, my stomach, my stomach!\nReceptionist: Hold on. Hold on. Who's speaking, please?\nAnas: Oh. Yes. Um. Sorry. My name is Anas. And, it really hurts.\nReceptionist: Excuse me, what are you talking about? What hurts?\nAnas: Er, my stomach. I have a bad stomach ache.\nReceptionist: Oh, OK. Are you registered at the medical centre?\nAnas: I don't know. I need to see a doctor.\nReceptionist: What is your family name? I can check to see if you are registered.\nAnas: (Muffled) Abdullah.\nReceptionist: I'm sorry. Could you repeat that, please?\nAnas: Abdullah. Anas Abdullah.\nReceptionist: Can you spell that, please?\nAnas: A-B-D-U-L-L-A-H.\nReceptionist: OK. Yes, you are registered. How long has your stomach been hurting?\nAnas: For days now. I can't remember. Since Tuesday? No, since Monday after my dinner.\nReceptionist: OK. So, for three days? Right, when can you come to see the doctor?\nAnas: I can come any time. Well, actually, I can't come until my mum gets home so she can drive me.\nReceptionist: And what time is that?\nAnas: Four o'clock.\nReceptionist: OK. I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you. That would be great.\nReceptionist: OK. We'll see you at 4:30.\nAnas: Thanks, bye."
+              }
+            ]
           },
           {
             "id": 588,
             "page": 101,
             "heading": "Transcripts: Unit 5 Story time & Unit 6 (Lessons 1–2, p. 101)",
-            "text": "Unit 5 Transcripts (continued)\n\n1. Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes.\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Hi. My name's Anas Abdullah. I need to book an appointment to see a doctor. I have a stomach ache.\nReceptionist: OK. Are you registered with us, Anas?\nAnas: Yes, I've been before. My family name is Abdullah.\nReceptionist: Could you spell that, please?\nAnas: Yes, of course. A-B-D-U-L-L-A-H.\nReceptionist: Thanks. How long have you had your stomach ache?\nAnas: Um, around three days now.\nReceptionist: OK, you'd better come in today. When would you like an appointment?\nAnas: Any time after four, please.\nReceptionist: I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you.\nReceptionist: See you at 4:30.\n\nStory time Jad and Johnny – The gondola trip\nA. Listen, read and find out.\nFor the story text, see pages 56–57.\n\nUnit 6 Jobs\n\nLesson 1 What do they do?\nA. Listen and read the descriptions. Then match them to the photographs.\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\nLesson 2 Two jobs\n4. Now listen and check.\nVoice: Where do you work?\nNurse: I work at the Red Crescent Hospital.\nVoice: Do you have to wear a uniform at work?\nNurse: Yes. I have to wear a uniform at work.\nVoice: Do you like your job?\nNurse: Yes. I like my job very much.\nVoice: How long do you have to work?\nNurse: Oh, I usually have to work ten hours a day.\nVoice: Is it hard work?\nNurse: Yes. It's very hard work, but I like taking care of sick people."
+            "text": "Unit 5 Transcripts (continued)\n\n1. Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes.\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Hi. My name's Anas Abdullah. I need to book an appointment to see a doctor. I have a stomach ache.\nReceptionist: OK. Are you registered with us, Anas?\nAnas: Yes, I've been before. My family name is Abdullah.\nReceptionist: Could you spell that, please?\nAnas: Yes, of course. A-B-D-U-L-L-A-H.\nReceptionist: Thanks. How long have you had your stomach ache?\nAnas: Um, around three days now.\nReceptionist: OK, you'd better come in today. When would you like an appointment?\nAnas: Any time after four, please.\nReceptionist: I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you.\nReceptionist: See you at 4:30.\n\nStory time Jad and Johnny – The gondola trip\nA. Listen, read and find out.\nFor the story text, see pages 56–57.\n\nUnit 6 Jobs\n\nLesson 1 What do they do?\nA. Listen and read the descriptions. Then match them to the photographs.\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\nLesson 2 Two jobs\n4. Now listen and check.\nVoice: Where do you work?\nNurse: I work at the Red Crescent Hospital.\nVoice: Do you have to wear a uniform at work?\nNurse: Yes. I have to wear a uniform at work.\nVoice: Do you like your job?\nNurse: Yes. I like my job very much.\nVoice: How long do you have to work?\nNurse: Oh, I usually have to work ten hours a day.\nVoice: Is it hard work?\nNurse: Yes. It's very hard work, but I like taking care of sick people.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 5 Transcripts (continued)",
+                "text": "1. Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 5 Transcripts (continued)",
+                "text": "Receptionist: Baghdad Medical Centre. How can I help you?\nAnas: Hi. My name's Anas Abdullah. I need to book an appointment to see a doctor. I have a stomach ache.\nReceptionist: OK. Are you registered with us, Anas?\nAnas: Yes, I've been before. My family name is Abdullah.\nReceptionist: Could you spell that, please?\nAnas: Yes, of course. A-B-D-U-L-L-A-H.\nReceptionist: Thanks. How long have you had your stomach ache?\nAnas: Um, around three days now.\nReceptionist: OK, you'd better come in today. When would you like an appointment?\nAnas: Any time after four, please.\nReceptionist: I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you.\nReceptionist: See you at 4:30."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 5 Transcripts (continued) / Story time Jad and Johnny – The gondola trip",
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 56–57.\n\nA. Listen and read the descriptions. Then match them to the photographs."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Jobs / Lesson 1 What do they do?",
+                "text": "a. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Jobs / Lesson 2 Two jobs",
+                "text": "4. Now listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Jobs / Lesson 2 Two jobs",
+                "text": "Voice: Where do you work?\nNurse: I work at the Red Crescent Hospital.\nVoice: Do you have to wear a uniform at work?\nNurse: Yes. I have to wear a uniform at work.\nVoice: Do you like your job?\nNurse: Yes. I like my job very much.\nVoice: How long do you have to work?\nNurse: Oh, I usually have to work ten hours a day.\nVoice: Is it hard work?\nNurse: Yes. It's very hard work, but I like taking care of sick people."
+              }
+            ]
           },
           {
             "id": 589,
             "page": 102,
             "heading": "Transcripts: Unit 6 (Lessons 2–4, p. 102)",
-            "text": "Unit 6 Transcripts (continued)\n\nVoice: How long did you have to study?\nNurse: I had to study for four years.\nVoice: Do you want to be a doctor?\nNurse: No, I don't want to be a doctor. I love my job.\nVoice: How many people do you see every day?\nNurse: Every day? Oh, I usually see about 40 or 50 people every day.\n\nLesson 3 A day in the life of a firefighter\n2. Listen and check your answers.\nFirefighter: When I arrived at the fire station yesterday morning, I checked my equipment as usual. We had our first call at ten o'clock. We were told there was a fire in a supermarket in the middle of town. We drove through the streets as fast as possible. When we got there, the fire was burning strongly. The heat was terrible, and some people were trapped inside. We had to get them out quickly. We got out our hoses and pointed them at the building. Twenty minutes later, the fire was out, and we were able to go into the building. We saved all the people, but some had to go to hospital.\nAt two o'clock, we were called to an accident on the ring road. The police helped us get there very fast. One car was on fire and another was upside down on the road. Fortunately, the driver of the burning car was standing by the side of the road. However, the driver of the other car was trapped. We put the fire out quickly and got the second driver out. He was badly injured.\nAt the end of the day, I was tired and upset about the accident. But it's all in a day's work for a firefighter. We do our best.\n\nLesson 4 What's my job?\nB. Listen and answer the questions.\nPart 1\nTeacher: Good morning, class.\nClass: Good morning, Miss Hadeel.\nTeacher: Today you're going to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. OK?\nClass: Yes, Miss Hadeel.\nTeacher: Student 2 has to try to find out what the job is. Student 2 can ask five questions – only five, no more. If you can find out the job with five questions or fewer, you get a point. If not – nothing. Right. You can begin. I'll listen.\nStudent 2: Have you thought of a job?\nStudent 1: Yes.\nStudent 2: Um – do you work inside?\nStudent 1: Sometimes.\nStudent 2: Do you work in an office?\nStudent 1: No.\nStudent 2: Do you make food for people?\nStudent 1: No.\nStudent 2: Do you help people?\nStudent 1: Yes.\nStudent 2: You're a doctor.\nStudent 1: Wrong. I'm a police officer.\n\nPart 2\nTeacher: Good morning, class.\nClass: Good morning, Mr Kareem.\nTeacher: Right, everybody. Today I want you to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. All right?\nClass: Yes, Mr Kareem.\nTeacher: Student 2 has to guess what the job is. Student 1 says five things about the job, and after each sentence, Student 2 makes a guess. Remember – only five things,"
+            "text": "Unit 6 Transcripts (continued)\n\nVoice: How long did you have to study?\nNurse: I had to study for four years.\nVoice: Do you want to be a doctor?\nNurse: No, I don't want to be a doctor. I love my job.\nVoice: How many people do you see every day?\nNurse: Every day? Oh, I usually see about 40 or 50 people every day.\n\nLesson 3 A day in the life of a firefighter\n2. Listen and check your answers.\nFirefighter: When I arrived at the fire station yesterday morning, I checked my equipment as usual. We had our first call at ten o'clock. We were told there was a fire in a supermarket in the middle of town. We drove through the streets as fast as possible. When we got there, the fire was burning strongly. The heat was terrible, and some people were trapped inside. We had to get them out quickly. We got out our hoses and pointed them at the building. Twenty minutes later, the fire was out, and we were able to go into the building. We saved all the people, but some had to go to hospital.\nAt two o'clock, we were called to an accident on the ring road. The police helped us get there very fast. One car was on fire and another was upside down on the road. Fortunately, the driver of the burning car was standing by the side of the road. However, the driver of the other car was trapped. We put the fire out quickly and got the second driver out. He was badly injured.\nAt the end of the day, I was tired and upset about the accident. But it's all in a day's work for a firefighter. We do our best.\n\nLesson 4 What's my job?\nB. Listen and answer the questions.\nPart 1\nTeacher: Good morning, class.\nClass: Good morning, Miss Hadeel.\nTeacher: Today you're going to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. OK?\nClass: Yes, Miss Hadeel.\nTeacher: Student 2 has to try to find out what the job is. Student 2 can ask five questions – only five, no more. If you can find out the job with five questions or fewer, you get a point. If not – nothing. Right. You can begin. I'll listen.\nStudent 2: Have you thought of a job?\nStudent 1: Yes.\nStudent 2: Um – do you work inside?\nStudent 1: Sometimes.\nStudent 2: Do you work in an office?\nStudent 1: No.\nStudent 2: Do you make food for people?\nStudent 1: No.\nStudent 2: Do you help people?\nStudent 1: Yes.\nStudent 2: You're a doctor.\nStudent 1: Wrong. I'm a police officer.\n\nPart 2\nTeacher: Good morning, class.\nClass: Good morning, Mr Kareem.\nTeacher: Right, everybody. Today I want you to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. All right?\nClass: Yes, Mr Kareem.\nTeacher: Student 2 has to guess what the job is. Student 1 says five things about the job, and after each sentence, Student 2 makes a guess. Remember – only five things,",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued)",
+                "text": "Voice: How long did you have to study?\nNurse: I had to study for four years.\nVoice: Do you want to be a doctor?\nNurse: No, I don't want to be a doctor. I love my job.\nVoice: How many people do you see every day?\nNurse: Every day? Oh, I usually see about 40 or 50 people every day."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Transcripts (continued) / Lesson 3 A day in the life of a firefighter",
+                "text": "2. Listen and check your answers."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued) / Lesson 3 A day in the life of a firefighter",
+                "text": "Firefighter: When I arrived at the fire station yesterday morning, I checked my equipment as usual. We had our first call at ten o'clock. We were told there was a fire in a supermarket in the middle of town. We drove through the streets as fast as possible. When we got there, the fire was burning strongly. The heat was terrible, and some people were trapped inside. We had to get them out quickly. We got out our hoses and pointed them at the building. Twenty minutes later, the fire was out, and we were able to go into the building. We saved all the people, but some had to go to hospital.\nAt two o'clock, we were called to an accident on the ring road. The police helped us get there very fast. One car was on fire and another was upside down on the road. Fortunately, the driver of the burning car was standing by the side of the road. However, the driver of the other car was trapped. We put the fire out quickly and got the second driver out. He was badly injured.\nAt the end of the day, I was tired and upset about the accident. But it's all in a day's work for a firefighter. We do our best."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Transcripts (continued) / Lesson 4 What's my job?",
+                "text": "B. Listen and answer the questions."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued) / Lesson 4 What's my job?",
+                "text": "Part 1\nTeacher: Good morning, class.\nClass: Good morning, Miss Hadeel.\nTeacher: Today you're going to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. OK?\nClass: Yes, Miss Hadeel.\nTeacher: Student 2 has to try to find out what the job is. Student 2 can ask five questions – only five, no more. If you can find out the job with five questions or fewer, you get a point. If not – nothing. Right. You can begin. I'll listen.\nStudent 2: Have you thought of a job?\nStudent 1: Yes.\nStudent 2: Um – do you work inside?\nStudent 1: Sometimes.\nStudent 2: Do you work in an office?\nStudent 1: No.\nStudent 2: Do you make food for people?\nStudent 1: No.\nStudent 2: Do you help people?\nStudent 1: Yes.\nStudent 2: You're a doctor.\nStudent 1: Wrong. I'm a police officer.\n\nPart 2\nTeacher: Good morning, class.\nClass: Good morning, Mr Kareem.\nTeacher: Right, everybody. Today I want you to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. All right?\nClass: Yes, Mr Kareem.\nTeacher: Student 2 has to guess what the job is. Student 1 says five things about the job, and after each sentence, Student 2 makes a guess. Remember – only five things,"
+              }
+            ]
           },
           {
             "id": 590,
             "page": 103,
             "heading": "Transcripts: Unit 6 (Lessons 4–5, p. 103)",
-            "text": "Unit 6 Transcripts (continued)\n\nTeacher: no more. If Student 2 can guess the job after hearing just five sentences or fewer, she gets a point. If not – nothing. Right. You can begin now. I'll listen.\nStudent 1: Right – I've thought of a job.\nStudent 2: Go on.\nStudent 1: I don't work in an office.\nStudent 2: You're a farmer.\nStudent 1: No. Next thing: I wear a uniform.\nStudent 2: You're an ambulance driver.\nStudent 1: No. Third sentence. I take people to other places.\nStudent 2: You're a – er – you're a bus driver.\nStudent 1: No. I have to speak English.\nStudent 2: You're a taxi driver!\nStudent 1: Wrong. Last sentence. I work at the airport.\nStudent 2: You're a pilot! Of course!\nStudent 1: Correct. Well done. Now it's your turn.\n\nLesson 5 A train timetable\nB. Listen to three passengers in London. Write the letter next to the topic.\n\na\nTicket inspector: Good morning, madam. Can I see your ticket, please?\nEmma: Yes, of course. Here you are.\nTicket inspector: Thank you very much. And your passport, please.\nEmma: My passport! Oh, no! I forgot my passport. I think I left it on the kitchen table.\nTicket inspector: I'm sorry, madam. You can't travel on this train without a passport.\nEmma: I don't live very far away. I can get my passport and be back at the station in an hour. Can I use this ticket on any train to Paris?\nTicket inspector: Yes, madam. There's a train at 25 minutes past four.\nEmma: See you in an hour!\n\nb\nHarry: Hello. Can I check something, please?\nTicket inspector: Yes, of course, sir. How can I help?\nHarry: What time is the last train to Paris this evening?\nTicket inspector: Let me check. Erm, five minutes past eight.\nHarry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford?\nTicket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\nHarry: OK, I'll talk to my daughter. Thank you.\n\nc\nTicket inspector: Good morning. How can I help you?\nAisha: Hello. Can I check something, please? I have to be in Paris for a meeting at ten o'clock tomorrow morning. Which train should I catch?\nTicket inspector: Hmm, the first train, which leaves at five to seven, gets to Paris at twenty past ten.\nAisha: Oh dear, that's too late.\nTicket inspector: The best thing would be to go later today and stay overnight.\nAisha: Yes, that sounds a good idea. I can't be late for the meeting. Thank you.\nTicket inspector: You're welcome. Can I help you with anything else?\nAisha: That's all. Thank you very much.\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n1\nCarim: Excuse me, can you help me, please?\nTicket inspector: Yes, of course.\nCarim: What time's the next train to Ashford?\nTicket inspector: It's one o'clock now, so the next train is at 15:30.\n\n2\nBen: Excuse me.\nTicket inspector: How can I help?"
+            "text": "Unit 6 Transcripts (continued)\n\nTeacher: no more. If Student 2 can guess the job after hearing just five sentences or fewer, she gets a point. If not – nothing. Right. You can begin now. I'll listen.\nStudent 1: Right – I've thought of a job.\nStudent 2: Go on.\nStudent 1: I don't work in an office.\nStudent 2: You're a farmer.\nStudent 1: No. Next thing: I wear a uniform.\nStudent 2: You're an ambulance driver.\nStudent 1: No. Third sentence. I take people to other places.\nStudent 2: You're a – er – you're a bus driver.\nStudent 1: No. I have to speak English.\nStudent 2: You're a taxi driver!\nStudent 1: Wrong. Last sentence. I work at the airport.\nStudent 2: You're a pilot! Of course!\nStudent 1: Correct. Well done. Now it's your turn.\n\nLesson 5 A train timetable\nB. Listen to three passengers in London. Write the letter next to the topic.\n\na\nTicket inspector: Good morning, madam. Can I see your ticket, please?\nEmma: Yes, of course. Here you are.\nTicket inspector: Thank you very much. And your passport, please.\nEmma: My passport! Oh, no! I forgot my passport. I think I left it on the kitchen table.\nTicket inspector: I'm sorry, madam. You can't travel on this train without a passport.\nEmma: I don't live very far away. I can get my passport and be back at the station in an hour. Can I use this ticket on any train to Paris?\nTicket inspector: Yes, madam. There's a train at 25 minutes past four.\nEmma: See you in an hour!\n\nb\nHarry: Hello. Can I check something, please?\nTicket inspector: Yes, of course, sir. How can I help?\nHarry: What time is the last train to Paris this evening?\nTicket inspector: Let me check. Erm, five minutes past eight.\nHarry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford?\nTicket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\nHarry: OK, I'll talk to my daughter. Thank you.\n\nc\nTicket inspector: Good morning. How can I help you?\nAisha: Hello. Can I check something, please? I have to be in Paris for a meeting at ten o'clock tomorrow morning. Which train should I catch?\nTicket inspector: Hmm, the first train, which leaves at five to seven, gets to Paris at twenty past ten.\nAisha: Oh dear, that's too late.\nTicket inspector: The best thing would be to go later today and stay overnight.\nAisha: Yes, that sounds a good idea. I can't be late for the meeting. Thank you.\nTicket inspector: You're welcome. Can I help you with anything else?\nAisha: That's all. Thank you very much.\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n1\nCarim: Excuse me, can you help me, please?\nTicket inspector: Yes, of course.\nCarim: What time's the next train to Ashford?\nTicket inspector: It's one o'clock now, so the next train is at 15:30.\n\n2\nBen: Excuse me.\nTicket inspector: How can I help?",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued)",
+                "text": "Teacher: no more. If Student 2 can guess the job after hearing just five sentences or fewer, she gets a point. If not – nothing. Right. You can begin now. I'll listen.\nStudent 1: Right – I've thought of a job.\nStudent 2: Go on.\nStudent 1: I don't work in an office.\nStudent 2: You're a farmer.\nStudent 1: No. Next thing: I wear a uniform.\nStudent 2: You're an ambulance driver.\nStudent 1: No. Third sentence. I take people to other places.\nStudent 2: You're a – er – you're a bus driver.\nStudent 1: No. I have to speak English.\nStudent 2: You're a taxi driver!\nStudent 1: Wrong. Last sentence. I work at the airport.\nStudent 2: You're a pilot! Of course!\nStudent 1: Correct. Well done. Now it's your turn."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Transcripts (continued) / Lesson 5 A train timetable",
+                "text": "B. Listen to three passengers in London. Write the letter next to the topic."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued) / Lesson 5 A train timetable",
+                "text": "Ticket inspector: Good morning, madam. Can I see your ticket, please?\nEmma: Yes, of course. Here you are.\nTicket inspector: Thank you very much. And your passport, please.\nEmma: My passport! Oh, no! I forgot my passport. I think I left it on the kitchen table.\nTicket inspector: I'm sorry, madam. You can't travel on this train without a passport.\nEmma: I don't live very far away. I can get my passport and be back at the station in an hour. Can I use this ticket on any train to Paris?\nTicket inspector: Yes, madam. There's a train at 25 minutes past four.\nEmma: See you in an hour!\n\nHarry: Hello. Can I check something, please?\nTicket inspector: Yes, of course, sir. How can I help?\nHarry: What time is the last train to Paris this evening?\nTicket inspector: Let me check. Erm, five minutes past eight.\nHarry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford?\nTicket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\nHarry: OK, I'll talk to my daughter. Thank you.\n\nTicket inspector: Good morning. How can I help you?\nAisha: Hello. Can I check something, please? I have to be in Paris for a meeting at ten o'clock tomorrow morning. Which train should I catch?\nTicket inspector: Hmm, the first train, which leaves at five to seven, gets to Paris at twenty past ten.\nAisha: Oh dear, that's too late.\nTicket inspector: The best thing would be to go later today and stay overnight.\nAisha: Yes, that sounds a good idea. I can't be late for the meeting. Thank you.\nTicket inspector: You're welcome. Can I help you with anything else?\nAisha: That's all. Thank you very much."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Transcripts (continued) / Lesson 5 A train timetable",
+                "text": "C. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?"
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued) / Lesson 5 A train timetable",
+                "text": "Carim: Excuse me, can you help me, please?\nTicket inspector: Yes, of course.\nCarim: What time's the next train to Ashford?\nTicket inspector: It's one o'clock now, so the next train is at 15:30.\n\nBen: Excuse me.\nTicket inspector: How can I help?"
+              }
+            ]
           },
           {
             "id": 591,
             "page": 104,
             "heading": "Transcripts: Unit 6 (Lesson 5 & Story time) & Unit 7 (Lesson 2, p. 104)",
-            "text": "Unit 6 Transcripts (continued)\n\nBen: What time is the first train to Calais?\nTicket inspector: The first train leaves at nine thirty. It leaves from platform two.\n\n3\nAmelia: Can I check something with you, please?\nTicket inspector: Go ahead.\nAmelia: I want to be in Paris before four o'clock. Should I catch the 12:55 train?\nTicket inspector: Yes, that train arrives at 15:25.\n\n4. Now listen and check.\na: Can I see your ticket, please?\nb: Yes, of course. Here you are.\nc: Can I use this ticket on any train to Paris?\nd: Can I check something, please?\ne: How can I help?\nf: Let me check.\ng: That's too late.\nh: You're welcome.\n\nStory time Jad and Johnny – The Alps\nA. Listen, read and find out.\nFor the story text, see pages 69–70.\n\nUnit 7 The world around us\n\nLesson 2 How can we help?\nB. Listen and read.\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\n1. Underline the strong syllable in the words. Then, listen and check.\na: something\nb: advertise\nc: everyone\nd: playground\ne: headmistress\n\n3. Listen and write notes.\nPart 1\nSuhad: Hello, Sara. I hear there's going to be a bring-and-buy sale.\nSara: Yes. That's right.\nSuhad: Well, I'll bring a camera.\nSara: A camera? Isn't that a bit ...\nSuhad: It's all right. I've just got a new one, but the old one still works.\nSara: That's great! Thank you, Suhad.\nSuhad: When's the sale?\nSara: On Monday at four o'clock.\nSuhad: Fine. See you then."
+            "text": "Unit 6 Transcripts (continued)\n\nBen: What time is the first train to Calais?\nTicket inspector: The first train leaves at nine thirty. It leaves from platform two.\n\n3\nAmelia: Can I check something with you, please?\nTicket inspector: Go ahead.\nAmelia: I want to be in Paris before four o'clock. Should I catch the 12:55 train?\nTicket inspector: Yes, that train arrives at 15:25.\n\n4. Now listen and check.\na: Can I see your ticket, please?\nb: Yes, of course. Here you are.\nc: Can I use this ticket on any train to Paris?\nd: Can I check something, please?\ne: How can I help?\nf: Let me check.\ng: That's too late.\nh: You're welcome.\n\nStory time Jad and Johnny – The Alps\nA. Listen, read and find out.\nFor the story text, see pages 69–70.\n\nUnit 7 The world around us\n\nLesson 2 How can we help?\nB. Listen and read.\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\n1. Underline the strong syllable in the words. Then, listen and check.\na: something\nb: advertise\nc: everyone\nd: playground\ne: headmistress\n\n3. Listen and write notes.\nPart 1\nSuhad: Hello, Sara. I hear there's going to be a bring-and-buy sale.\nSara: Yes. That's right.\nSuhad: Well, I'll bring a camera.\nSara: A camera? Isn't that a bit ...\nSuhad: It's all right. I've just got a new one, but the old one still works.\nSara: That's great! Thank you, Suhad.\nSuhad: When's the sale?\nSara: On Monday at four o'clock.\nSuhad: Fine. See you then.",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued)",
+                "text": "Ben: What time is the first train to Calais?\nTicket inspector: The first train leaves at nine thirty. It leaves from platform two.\n\nAmelia: Can I check something with you, please?\nTicket inspector: Go ahead.\nAmelia: I want to be in Paris before four o'clock. Should I catch the 12:55 train?\nTicket inspector: Yes, that train arrives at 15:25."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Transcripts (continued)",
+                "text": "4. Now listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Transcripts (continued)",
+                "text": "a: Can I see your ticket, please?\nb: Yes, of course. Here you are.\nc: Can I use this ticket on any train to Paris?\nd: Can I check something, please?\ne: How can I help?\nf: Let me check.\ng: That's too late.\nh: You're welcome."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Transcripts (continued) / Story time Jad and Johnny – The Alps",
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 69–70.\n\nB. Listen and read."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 7 The world around us / Lesson 2 How can we help?",
+                "text": "Noora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 7 The world around us / Lesson 2 How can we help?",
+                "text": "1. Underline the strong syllable in the words. Then, listen and check."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 7 The world around us / Lesson 2 How can we help?",
+                "text": "a: something\nb: advertise\nc: everyone\nd: playground\ne: headmistress"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 7 The world around us / Lesson 2 How can we help?",
+                "text": "3. Listen and write notes."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 7 The world around us / Lesson 2 How can we help?",
+                "text": "Part 1\nSuhad: Hello, Sara. I hear there's going to be a bring-and-buy sale.\nSara: Yes. That's right.\nSuhad: Well, I'll bring a camera.\nSara: A camera? Isn't that a bit ...\nSuhad: It's all right. I've just got a new one, but the old one still works.\nSara: That's great! Thank you, Suhad.\nSuhad: When's the sale?\nSara: On Monday at four o'clock.\nSuhad: Fine. See you then."
+              }
+            ]
           },
           {
             "id": 592,
             "page": 105,
             "heading": "Transcripts: Unit 7 (Lessons 2, 7 & Story time, p. 105)",
-            "text": "Unit 7 Transcripts (continued)\n\nPart 2\nWisal: Hi, Sara. I heard about the bring-and-buy sale. I think it's a great idea.\nSara: Thank you, Wisal.\nWisal: I'd like to help. I've got lots of books. I'll bring the ones I've read.\nSara: That's wonderful. People always buy books.\nWisal: When do you want them?\nSara: Oh, just before the sale, please.\nWisal: When is it?\nSara: On Monday at four o'clock.\nWisal: All right. I'll bring them at quarter to four.\nSara: Fine. Thanks very much.\n\nPart 3\nWidad: Hello, Sara. I hear you need some things for the bring-and-buy sale.\nSara: Yes, we do, Widad.\nWidad: Well, I think I can help.\nSara: Oh, good!\nWidad: I have a lovely doll, but I don't play with it anymore.\nSara: A doll will be lovely. There's sure to be a child who'll want it.\nWidad: That's what I thought. Shall I take it to your house?\nSara: No, thanks. Just bring it to the playground, please. At about quarter to four.\nWidad: All right. Bye for now.\nSara: Bye, Widad.\n\nLesson 7 Throwing things away\nB. Now listen and check your ideas.\nPicture 1\nFather: Tamara! You haven't finished!\nTamara: Yes, I have, Dad.\nFather: No, you haven't. Just look at all that food on your plate.\nTamara: I can't eat it. I took too much.\nFather: That's so wasteful, Tamara. People around the world are hungry. Think of them next time.\n\nPicture 2\nMother: James, you're wasting water.\nJames: No, I'm not. I'm brushing my teeth.\nMother: But you don't need to keep the water running all the time. It's very wasteful.\nJames: But we have plenty of water.\nMother: Yes, we have now, but we may not always have plenty. Turn the tap off.\n\nPicture 3\nNasser: Oh, welcome, Kamal. Come in.\nKamal: Nasser, I thought your house was on fire!\nNasser: On fire! Why?\nKamal: There are lights blazing everywhere!\nNasser: Yes, isn't it lovely?\nKamal: No, I don't think it is. I think it's terrible to waste electricity like this. You should switch most of them off. Waste not, want not! Remember?\n\nStory time Jad and Johnny – The Eiffel Tower\nA. Listen, read and find out.\nFor the story text, see pages 80–81."
+            "text": "Unit 7 Transcripts (continued)\n\nPart 2\nWisal: Hi, Sara. I heard about the bring-and-buy sale. I think it's a great idea.\nSara: Thank you, Wisal.\nWisal: I'd like to help. I've got lots of books. I'll bring the ones I've read.\nSara: That's wonderful. People always buy books.\nWisal: When do you want them?\nSara: Oh, just before the sale, please.\nWisal: When is it?\nSara: On Monday at four o'clock.\nWisal: All right. I'll bring them at quarter to four.\nSara: Fine. Thanks very much.\n\nPart 3\nWidad: Hello, Sara. I hear you need some things for the bring-and-buy sale.\nSara: Yes, we do, Widad.\nWidad: Well, I think I can help.\nSara: Oh, good!\nWidad: I have a lovely doll, but I don't play with it anymore.\nSara: A doll will be lovely. There's sure to be a child who'll want it.\nWidad: That's what I thought. Shall I take it to your house?\nSara: No, thanks. Just bring it to the playground, please. At about quarter to four.\nWidad: All right. Bye for now.\nSara: Bye, Widad.\n\nLesson 7 Throwing things away\nB. Now listen and check your ideas.\nPicture 1\nFather: Tamara! You haven't finished!\nTamara: Yes, I have, Dad.\nFather: No, you haven't. Just look at all that food on your plate.\nTamara: I can't eat it. I took too much.\nFather: That's so wasteful, Tamara. People around the world are hungry. Think of them next time.\n\nPicture 2\nMother: James, you're wasting water.\nJames: No, I'm not. I'm brushing my teeth.\nMother: But you don't need to keep the water running all the time. It's very wasteful.\nJames: But we have plenty of water.\nMother: Yes, we have now, but we may not always have plenty. Turn the tap off.\n\nPicture 3\nNasser: Oh, welcome, Kamal. Come in.\nKamal: Nasser, I thought your house was on fire!\nNasser: On fire! Why?\nKamal: There are lights blazing everywhere!\nNasser: Yes, isn't it lovely?\nKamal: No, I don't think it is. I think it's terrible to waste electricity like this. You should switch most of them off. Waste not, want not! Remember?\n\nStory time Jad and Johnny – The Eiffel Tower\nA. Listen, read and find out.\nFor the story text, see pages 80–81.",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 7 Transcripts (continued)",
+                "text": "Part 2\nWisal: Hi, Sara. I heard about the bring-and-buy sale. I think it's a great idea.\nSara: Thank you, Wisal.\nWisal: I'd like to help. I've got lots of books. I'll bring the ones I've read.\nSara: That's wonderful. People always buy books.\nWisal: When do you want them?\nSara: Oh, just before the sale, please.\nWisal: When is it?\nSara: On Monday at four o'clock.\nWisal: All right. I'll bring them at quarter to four.\nSara: Fine. Thanks very much.\n\nPart 3\nWidad: Hello, Sara. I hear you need some things for the bring-and-buy sale.\nSara: Yes, we do, Widad.\nWidad: Well, I think I can help.\nSara: Oh, good!\nWidad: I have a lovely doll, but I don't play with it anymore.\nSara: A doll will be lovely. There's sure to be a child who'll want it.\nWidad: That's what I thought. Shall I take it to your house?\nSara: No, thanks. Just bring it to the playground, please. At about quarter to four.\nWidad: All right. Bye for now.\nSara: Bye, Widad."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 7 Transcripts (continued) / Lesson 7 Throwing things away",
+                "text": "B. Now listen and check your ideas."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 7 Transcripts (continued) / Lesson 7 Throwing things away",
+                "text": "Picture 1\nFather: Tamara! You haven't finished!\nTamara: Yes, I have, Dad.\nFather: No, you haven't. Just look at all that food on your plate.\nTamara: I can't eat it. I took too much.\nFather: That's so wasteful, Tamara. People around the world are hungry. Think of them next time.\n\nPicture 2\nMother: James, you're wasting water.\nJames: No, I'm not. I'm brushing my teeth.\nMother: But you don't need to keep the water running all the time. It's very wasteful.\nJames: But we have plenty of water.\nMother: Yes, we have now, but we may not always have plenty. Turn the tap off.\n\nPicture 3\nNasser: Oh, welcome, Kamal. Come in.\nKamal: Nasser, I thought your house was on fire!\nNasser: On fire! Why?\nKamal: There are lights blazing everywhere!\nNasser: Yes, isn't it lovely?\nKamal: No, I don't think it is. I think it's terrible to waste electricity like this. You should switch most of them off. Waste not, want not! Remember?"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 7 Transcripts (continued) / Story time Jad and Johnny – The Eiffel Tower",
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 80–81."
+              }
+            ]
           },
           {
             "id": 593,
             "page": 106,
             "heading": "Transcripts: Unit 8 Review (Lesson 1, p. 106)",
-            "text": "Unit 8 Review\n\nLesson 1 Listening\nB. Now listen and check your ideas.\nPart 1: What did Susan get wrong?\nSusan: Hello, this is Susan. Can I speak to Liz, please?\nWoman: Liz! There's nobody here called Liz.\nSusan: What? She must be there! She gave me her number and told me to phone at six o'clock. It's very important. I have to ...\nWoman: Hold on, hold on! I've told you, there's nobody ...\nSusan: But she gave me this number – 432147 – and I wrote it down.\nWoman: Well, I'm afraid you wrote down the wrong number. 432147 is my number, and I'm not Liz. I can't help you. Goodbye.\nSusan: But ... Oh, dear! Now what can I do?\n\nPart 2: What did Jalal get wrong?\nJalal: There's nobody at home. What can I do?\nTaxi driver: Ring the bell again.\nJalal: I rang it and rang it. The house is completely dark.\nTaxi driver: There must be somebody there. You've come to stay with them for a holiday, you told me.\nJalal: Yes, I have.\nTaxi driver: Are you sure this is the correct address – 24 West Street?\nJalal: Of course it is. My friend Dave phoned me, and I wrote it down on this piece of paper.\nTaxi driver: Perhaps it's the wrong number. Or perhaps it's West Road – or Drive or ...\nJalal: What can I do? I don't know anyone else in England!\nTaxi driver: Well, let's see. You can ...\n\nPart 3: What did Jane Smith get wrong?\nReceptionist: Can I help you?\nJane: Oh, yes. My name's Jane Smith. I have an interview at four o'clock. With Miss Brown.\nReceptionist: I don't think so, Miss Smith.\nJane: What do you mean?\nReceptionist: I don't think you have an interview with Miss Brown at four o'clock.\nJane: But I have! It's about a job as a secretary.\nReceptionist: Yes, Miss Brown was looking for a new secretary. And she's found one, I'm pleased to say.\nJane: She can't do that! What about my interview? I want that job. I'm a really good secretary. I'm ...\nReceptionist: Miss Smith. Please calm down. It's true, you did have an interview. But it was yesterday. You didn't come for it.\nJane: It wasn't yesterday. It's today.\nReceptionist: I'm afraid you're wrong. Look at my diary. I phoned you and told you the day and the time. You said it was all right.\nJane: Oh, dear! I must have written it down on the wrong day!\n\n1. You are going to hear a news report on the radio. Listen and tick the best answer.\nNewsreader: And now for some local news. A house in Castle Street was ruined by fire last night. Today, firefighters are trying to find out how it started. The fire started late last night. Mrs Sarah Brown and her two children, Ann, five, and Kate, three, were asleep upstairs. Mr Brown works at night, so he was not in the house when the fire broke out. Our reporter spoke to one of the Browns' neighbours, Mr Sam White.\nSam: I was coming home late – about midnight. As soon as I got out of my car, I smelt smoke. Then I saw it was coming from under the door of number 14, the Browns' house. I ran towards the house. Oh, and I used my mobile phone to call the firefighters. I couldn't open the front door, so I started shouting: 'Fire! Fire!' Then Mrs"
+            "text": "Unit 8 Review\n\nLesson 1 Listening\nB. Now listen and check your ideas.\nPart 1: What did Susan get wrong?\nSusan: Hello, this is Susan. Can I speak to Liz, please?\nWoman: Liz! There's nobody here called Liz.\nSusan: What? She must be there! She gave me her number and told me to phone at six o'clock. It's very important. I have to ...\nWoman: Hold on, hold on! I've told you, there's nobody ...\nSusan: But she gave me this number – 432147 – and I wrote it down.\nWoman: Well, I'm afraid you wrote down the wrong number. 432147 is my number, and I'm not Liz. I can't help you. Goodbye.\nSusan: But ... Oh, dear! Now what can I do?\n\nPart 2: What did Jalal get wrong?\nJalal: There's nobody at home. What can I do?\nTaxi driver: Ring the bell again.\nJalal: I rang it and rang it. The house is completely dark.\nTaxi driver: There must be somebody there. You've come to stay with them for a holiday, you told me.\nJalal: Yes, I have.\nTaxi driver: Are you sure this is the correct address – 24 West Street?\nJalal: Of course it is. My friend Dave phoned me, and I wrote it down on this piece of paper.\nTaxi driver: Perhaps it's the wrong number. Or perhaps it's West Road – or Drive or ...\nJalal: What can I do? I don't know anyone else in England!\nTaxi driver: Well, let's see. You can ...\n\nPart 3: What did Jane Smith get wrong?\nReceptionist: Can I help you?\nJane: Oh, yes. My name's Jane Smith. I have an interview at four o'clock. With Miss Brown.\nReceptionist: I don't think so, Miss Smith.\nJane: What do you mean?\nReceptionist: I don't think you have an interview with Miss Brown at four o'clock.\nJane: But I have! It's about a job as a secretary.\nReceptionist: Yes, Miss Brown was looking for a new secretary. And she's found one, I'm pleased to say.\nJane: She can't do that! What about my interview? I want that job. I'm a really good secretary. I'm ...\nReceptionist: Miss Smith. Please calm down. It's true, you did have an interview. But it was yesterday. You didn't come for it.\nJane: It wasn't yesterday. It's today.\nReceptionist: I'm afraid you're wrong. Look at my diary. I phoned you and told you the day and the time. You said it was all right.\nJane: Oh, dear! I must have written it down on the wrong day!\n\n1. You are going to hear a news report on the radio. Listen and tick the best answer.\nNewsreader: And now for some local news. A house in Castle Street was ruined by fire last night. Today, firefighters are trying to find out how it started. The fire started late last night. Mrs Sarah Brown and her two children, Ann, five, and Kate, three, were asleep upstairs. Mr Brown works at night, so he was not in the house when the fire broke out. Our reporter spoke to one of the Browns' neighbours, Mr Sam White.\nSam: I was coming home late – about midnight. As soon as I got out of my car, I smelt smoke. Then I saw it was coming from under the door of number 14, the Browns' house. I ran towards the house. Oh, and I used my mobile phone to call the firefighters. I couldn't open the front door, so I started shouting: 'Fire! Fire!' Then Mrs",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 8 Review / Lesson 1 Listening",
+                "text": "B. Now listen and check your ideas."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 8 Review / Lesson 1 Listening",
+                "text": "Part 1: What did Susan get wrong?\nSusan: Hello, this is Susan. Can I speak to Liz, please?\nWoman: Liz! There's nobody here called Liz.\nSusan: What? She must be there! She gave me her number and told me to phone at six o'clock. It's very important. I have to ...\nWoman: Hold on, hold on! I've told you, there's nobody ...\nSusan: But she gave me this number – 432147 – and I wrote it down.\nWoman: Well, I'm afraid you wrote down the wrong number. 432147 is my number, and I'm not Liz. I can't help you. Goodbye.\nSusan: But ... Oh, dear! Now what can I do?\n\nPart 2: What did Jalal get wrong?\nJalal: There's nobody at home. What can I do?\nTaxi driver: Ring the bell again.\nJalal: I rang it and rang it. The house is completely dark.\nTaxi driver: There must be somebody there. You've come to stay with them for a holiday, you told me.\nJalal: Yes, I have.\nTaxi driver: Are you sure this is the correct address – 24 West Street?\nJalal: Of course it is. My friend Dave phoned me, and I wrote it down on this piece of paper.\nTaxi driver: Perhaps it's the wrong number. Or perhaps it's West Road – or Drive or ...\nJalal: What can I do? I don't know anyone else in England!\nTaxi driver: Well, let's see. You can ...\n\nPart 3: What did Jane Smith get wrong?\nReceptionist: Can I help you?\nJane: Oh, yes. My name's Jane Smith. I have an interview at four o'clock. With Miss Brown.\nReceptionist: I don't think so, Miss Smith.\nJane: What do you mean?\nReceptionist: I don't think you have an interview with Miss Brown at four o'clock.\nJane: But I have! It's about a job as a secretary.\nReceptionist: Yes, Miss Brown was looking for a new secretary. And she's found one, I'm pleased to say.\nJane: She can't do that! What about my interview? I want that job. I'm a really good secretary. I'm ...\nReceptionist: Miss Smith. Please calm down. It's true, you did have an interview. But it was yesterday. You didn't come for it.\nJane: It wasn't yesterday. It's today.\nReceptionist: I'm afraid you're wrong. Look at my diary. I phoned you and told you the day and the time. You said it was all right.\nJane: Oh, dear! I must have written it down on the wrong day!"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 8 Review / Lesson 1 Listening",
+                "text": "1. You are going to hear a news report on the radio. Listen and tick the best answer."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 8 Review / Lesson 1 Listening",
+                "text": "Newsreader: And now for some local news. A house in Castle Street was ruined by fire last night. Today, firefighters are trying to find out how it started. The fire started late last night. Mrs Sarah Brown and her two children, Ann, five, and Kate, three, were asleep upstairs. Mr Brown works at night, so he was not in the house when the fire broke out. Our reporter spoke to one of the Browns' neighbours, Mr Sam White.\nSam: I was coming home late – about midnight. As soon as I got out of my car, I smelt smoke. Then I saw it was coming from under the door of number 14, the Browns' house. I ran towards the house. Oh, and I used my mobile phone to call the firefighters. I couldn't open the front door, so I started shouting: 'Fire! Fire!' Then Mrs"
+              }
+            ]
           },
           {
             "id": 594,
             "page": 107,
             "heading": "Transcripts: Unit 8 Review (Lessons 1–2, p. 107)",
-            "text": "Unit 8 Review Transcripts (continued)\n\nSam: Brown appeared at an upstairs window. She was shouting, 'Help! Help! I can't get to my girls.' I told her to jump, but she shouted: 'No, no! Not without the girls!' The firefighters arrived at that moment – just minutes after my call.\nNewsreader: One of the firefighters spoke to our reporter.\nFirefighter: We got up to Mrs Brown from outside the house, but, of course, she didn't want to leave her children. 'They're in their bedroom at the back of the house,' she said, 'but I can't open my bedroom door to get to them. Break it down, quickly, please, please!' 'If you go through that door,' I shouted, 'you'll die. The heat and smoke will kill you. We have special equipment. You must leave now and let us get on with our job.'\nNewsreader: The firefighters were able to get Mrs Brown out quite quickly. And they found the two girls, not in their bedroom but in the bathroom. That probably saved their lives. They had to be taken to hospital. Their mother is also in hospital, but she will be able to leave later today. The girls will be there for some time.\n\n3. Kamal Mustafa is a teacher at a school in Al Anbar. Listen and answer the questions. Write short answers.\nKamal Mustafa: History and Geography were my best subjects at school, but Maths was my favourite. However, I was quite lazy, so I was surprised when I passed all my final exams. I went to university and studied Maths. All the other students worked hard, so I did, too.\nAfter university, I didn't get the job I wanted to do, so I went to Haditha for a year as a volunteer teacher. I didn't get any money, of course, but I found that I really enjoyed teaching.\nWhen I came back home, I went on a training course and then got a job. My first job was in a big school in Ramadi. I didn't enjoy living in a big city, so after two years, I decided to move to the country. I have been in Al Anbar for five years, and I'm very happy here. I am going to stay as long as possible.\nI teach students how to work with computers. Most of them are very hard-working, so I don't have to tell them to work. They know that computers are important in today's world, and they learn very quickly. Sometimes I find that my students know more than I do, so I still have to study!\n\nLesson 2 Speaking\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\nPart 1\nFemale: I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\nPart 2\nMale: I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\n\nB. Listen. Then play a game: Going on holiday.\nPerson 1: I'm going to take a toothbrush.\nPerson 2: I'm going to take a toothbrush and toothpaste.\nPerson 3: I'm going to take a toothbrush, toothpaste and sunglasses.\nPerson 4: I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\nPerson 5: I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\nPerson 6: You forgot the guidebook, so we have to start again."
+            "text": "Unit 8 Review Transcripts (continued)\n\nSam: Brown appeared at an upstairs window. She was shouting, 'Help! Help! I can't get to my girls.' I told her to jump, but she shouted: 'No, no! Not without the girls!' The firefighters arrived at that moment – just minutes after my call.\nNewsreader: One of the firefighters spoke to our reporter.\nFirefighter: We got up to Mrs Brown from outside the house, but, of course, she didn't want to leave her children. 'They're in their bedroom at the back of the house,' she said, 'but I can't open my bedroom door to get to them. Break it down, quickly, please, please!' 'If you go through that door,' I shouted, 'you'll die. The heat and smoke will kill you. We have special equipment. You must leave now and let us get on with our job.'\nNewsreader: The firefighters were able to get Mrs Brown out quite quickly. And they found the two girls, not in their bedroom but in the bathroom. That probably saved their lives. They had to be taken to hospital. Their mother is also in hospital, but she will be able to leave later today. The girls will be there for some time.\n\n3. Kamal Mustafa is a teacher at a school in Al Anbar. Listen and answer the questions. Write short answers.\nKamal Mustafa: History and Geography were my best subjects at school, but Maths was my favourite. However, I was quite lazy, so I was surprised when I passed all my final exams. I went to university and studied Maths. All the other students worked hard, so I did, too.\nAfter university, I didn't get the job I wanted to do, so I went to Haditha for a year as a volunteer teacher. I didn't get any money, of course, but I found that I really enjoyed teaching.\nWhen I came back home, I went on a training course and then got a job. My first job was in a big school in Ramadi. I didn't enjoy living in a big city, so after two years, I decided to move to the country. I have been in Al Anbar for five years, and I'm very happy here. I am going to stay as long as possible.\nI teach students how to work with computers. Most of them are very hard-working, so I don't have to tell them to work. They know that computers are important in today's world, and they learn very quickly. Sometimes I find that my students know more than I do, so I still have to study!\n\nLesson 2 Speaking\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\nPart 1\nFemale: I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\nPart 2\nMale: I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\n\nB. Listen. Then play a game: Going on holiday.\nPerson 1: I'm going to take a toothbrush.\nPerson 2: I'm going to take a toothbrush and toothpaste.\nPerson 3: I'm going to take a toothbrush, toothpaste and sunglasses.\nPerson 4: I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\nPerson 5: I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\nPerson 6: You forgot the guidebook, so we have to start again.",
+            "sections": [
+              {
+                "kind": "transcript",
+                "title": "Unit 8 Review Transcripts (continued)",
+                "text": "Sam: Brown appeared at an upstairs window. She was shouting, 'Help! Help! I can't get to my girls.' I told her to jump, but she shouted: 'No, no! Not without the girls!' The firefighters arrived at that moment – just minutes after my call.\nNewsreader: One of the firefighters spoke to our reporter.\nFirefighter: We got up to Mrs Brown from outside the house, but, of course, she didn't want to leave her children. 'They're in their bedroom at the back of the house,' she said, 'but I can't open my bedroom door to get to them. Break it down, quickly, please, please!' 'If you go through that door,' I shouted, 'you'll die. The heat and smoke will kill you. We have special equipment. You must leave now and let us get on with our job.'\nNewsreader: The firefighters were able to get Mrs Brown out quite quickly. And they found the two girls, not in their bedroom but in the bathroom. That probably saved their lives. They had to be taken to hospital. Their mother is also in hospital, but she will be able to leave later today. The girls will be there for some time."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 8 Review Transcripts (continued)",
+                "text": "3. Kamal Mustafa is a teacher at a school in Al Anbar. Listen and answer the questions. Write short answers."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 8 Review Transcripts (continued)",
+                "text": "Kamal Mustafa: History and Geography were my best subjects at school, but Maths was my favourite. However, I was quite lazy, so I was surprised when I passed all my final exams. I went to university and studied Maths. All the other students worked hard, so I did, too.\nAfter university, I didn't get the job I wanted to do, so I went to Haditha for a year as a volunteer teacher. I didn't get any money, of course, but I found that I really enjoyed teaching.\nWhen I came back home, I went on a training course and then got a job. My first job was in a big school in Ramadi. I didn't enjoy living in a big city, so after two years, I decided to move to the country. I have been in Al Anbar for five years, and I'm very happy here. I am going to stay as long as possible.\nI teach students how to work with computers. Most of them are very hard-working, so I don't have to tell them to work. They know that computers are important in today's world, and they learn very quickly. Sometimes I find that my students know more than I do, so I still have to study!"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 8 Review Transcripts (continued) / Lesson 2 Speaking",
+                "text": "A. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?"
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 8 Review Transcripts (continued) / Lesson 2 Speaking",
+                "text": "Part 1\nFemale: I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\nPart 2\nMale: I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 8 Review Transcripts (continued) / Lesson 2 Speaking",
+                "text": "B. Listen. Then play a game: Going on holiday."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 8 Review Transcripts (continued) / Lesson 2 Speaking",
+                "text": "Person 1: I'm going to take a toothbrush.\nPerson 2: I'm going to take a toothbrush and toothpaste.\nPerson 3: I'm going to take a toothbrush, toothpaste and sunglasses.\nPerson 4: I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\nPerson 5: I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\nPerson 6: You forgot the guidebook, so we have to start again."
+              }
+            ]
           },
           {
             "id": 595,
             "page": 108,
             "heading": "Transcripts: Units 5 & 6 Extra activities (p. 108)",
-            "text": "Unit 5 Extra activities\n\n1. Read the sentences. Then listen to Noora and Zeena and write T for true and F for false.\nNoora: Hi, Zeena!\nZeena: Oh, hello, Noora. Where are you going?\nNoora: To the internet café.\nZeena: But you have a computer at home, don't you?\nNoora: Yes, but it's broken. And I want to send an email today.\nZeena: Who are you sending an email to?\nNoora: My friend, Helga – she lives in Germany. It's a great way of keeping in touch.\nZeena: Why don't you phone or send a text?\nNoora: That would be quite expensive! It's much cheaper to send an email.\nZeena: Oh, yes, I see.\nNoora: I want to tell Helga that we're going to Europe in the holiday, so I will be able to see her.\nZeena: Have you seen her before?\nNoora: No, but we have been penfriends for a year. So now we'll meet at last. I'm really excited! Zeena, I have to go. See you later.\nZeena: Oh, right. Enjoy the internet café – and your holiday!\n\nUnit 6 Extra activities\n\n1. Some boys and girls are talking about what they are going to be. Listen and tick the job each person is going to do.\na\nGirl 1: At school, my best subjects are English and Arabic. I'm also learning French. I'm going to try to get a job in a newspaper office. They always need help with reports from other countries.\n\nb\nBoy 1: When I leave school, I'm going to work in my father's restaurant for a year. I really like working in the kitchen making delicious food for people. Then I'm going to go to college to train. Perhaps one day I'll have my own restaurant.\n\nc\nBoy 2: My best school subject is Maths, but I also like Geography. I really want to visit other countries. In the evenings, I often go to the airport and watch the planes. As I watch them, I think, 'One day, I'm going to fly one of those!'\n\nd\nGirl 2: After school, I'm going to go to training college. My favourite subject is History – I just love it, and I want to tell other students about it later. I'm very patient, so I won't get angry if my students aren't interested in it at first. I'll just have to make my lessons more interesting.\n\ne\nBoy 3: My favourite subject at school is Science. And I'll need it in the job I'm going to do. I've always liked animals, and I don't like seeing an animal sick or in pain. I want to help make it better. First, I have to go to university, though.\n\nf\nGirl 3: At school, I'm quite good at Arabic and IT – you know, working with computers. After school, I'm going to go to college and then get a job in an office – writing letters, answering the phone, talking to visitors – all those things."
+            "text": "Unit 5 Extra activities\n\n1. Read the sentences. Then listen to Noora and Zeena and write T for true and F for false.\nNoora: Hi, Zeena!\nZeena: Oh, hello, Noora. Where are you going?\nNoora: To the internet café.\nZeena: But you have a computer at home, don't you?\nNoora: Yes, but it's broken. And I want to send an email today.\nZeena: Who are you sending an email to?\nNoora: My friend, Helga – she lives in Germany. It's a great way of keeping in touch.\nZeena: Why don't you phone or send a text?\nNoora: That would be quite expensive! It's much cheaper to send an email.\nZeena: Oh, yes, I see.\nNoora: I want to tell Helga that we're going to Europe in the holiday, so I will be able to see her.\nZeena: Have you seen her before?\nNoora: No, but we have been penfriends for a year. So now we'll meet at last. I'm really excited! Zeena, I have to go. See you later.\nZeena: Oh, right. Enjoy the internet café – and your holiday!\n\nUnit 6 Extra activities\n\n1. Some boys and girls are talking about what they are going to be. Listen and tick the job each person is going to do.\na\nGirl 1: At school, my best subjects are English and Arabic. I'm also learning French. I'm going to try to get a job in a newspaper office. They always need help with reports from other countries.\n\nb\nBoy 1: When I leave school, I'm going to work in my father's restaurant for a year. I really like working in the kitchen making delicious food for people. Then I'm going to go to college to train. Perhaps one day I'll have my own restaurant.\n\nc\nBoy 2: My best school subject is Maths, but I also like Geography. I really want to visit other countries. In the evenings, I often go to the airport and watch the planes. As I watch them, I think, 'One day, I'm going to fly one of those!'\n\nd\nGirl 2: After school, I'm going to go to training college. My favourite subject is History – I just love it, and I want to tell other students about it later. I'm very patient, so I won't get angry if my students aren't interested in it at first. I'll just have to make my lessons more interesting.\n\ne\nBoy 3: My favourite subject at school is Science. And I'll need it in the job I'm going to do. I've always liked animals, and I don't like seeing an animal sick or in pain. I want to help make it better. First, I have to go to university, though.\n\nf\nGirl 3: At school, I'm quite good at Arabic and IT – you know, working with computers. After school, I'm going to go to college and then get a job in an office – writing letters, answering the phone, talking to visitors – all those things.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 5 Extra activities",
+                "text": "1. Read the sentences. Then listen to Noora and Zeena and write T for true and F for false."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 5 Extra activities",
+                "text": "Noora: Hi, Zeena!\nZeena: Oh, hello, Noora. Where are you going?\nNoora: To the internet café.\nZeena: But you have a computer at home, don't you?\nNoora: Yes, but it's broken. And I want to send an email today.\nZeena: Who are you sending an email to?\nNoora: My friend, Helga – she lives in Germany. It's a great way of keeping in touch.\nZeena: Why don't you phone or send a text?\nNoora: That would be quite expensive! It's much cheaper to send an email.\nZeena: Oh, yes, I see.\nNoora: I want to tell Helga that we're going to Europe in the holiday, so I will be able to see her.\nZeena: Have you seen her before?\nNoora: No, but we have been penfriends for a year. So now we'll meet at last. I'm really excited! Zeena, I have to go. See you later.\nZeena: Oh, right. Enjoy the internet café – and your holiday!"
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Extra activities",
+                "text": "1. Some boys and girls are talking about what they are going to be. Listen and tick the job each person is going to do."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 6 Extra activities",
+                "text": "Girl 1: At school, my best subjects are English and Arabic. I'm also learning French. I'm going to try to get a job in a newspaper office. They always need help with reports from other countries.\n\nBoy 1: When I leave school, I'm going to work in my father's restaurant for a year. I really like working in the kitchen making delicious food for people. Then I'm going to go to college to train. Perhaps one day I'll have my own restaurant.\n\nBoy 2: My best school subject is Maths, but I also like Geography. I really want to visit other countries. In the evenings, I often go to the airport and watch the planes. As I watch them, I think, 'One day, I'm going to fly one of those!'\n\nGirl 2: After school, I'm going to go to training college. My favourite subject is History – I just love it, and I want to tell other students about it later. I'm very patient, so I won't get angry if my students aren't interested in it at first. I'll just have to make my lessons more interesting.\n\nBoy 3: My favourite subject at school is Science. And I'll need it in the job I'm going to do. I've always liked animals, and I don't like seeing an animal sick or in pain. I want to help make it better. First, I have to go to university, though.\n\nGirl 3: At school, I'm quite good at Arabic and IT – you know, working with computers. After school, I'm going to go to college and then get a job in an office – writing letters, answering the phone, talking to visitors – all those things."
+              }
+            ]
           },
           {
             "id": 596,
             "page": 109,
             "heading": "Transcripts: Unit 7 Extra activities (p. 109)",
-            "text": "Unit 7 Extra activities\n\n1. Listen to some boys and answer the questions.\nYassir: Phew! I'm hot. That was a long walk. Let's sit down and have something to drink.\nJamal: Good idea! Do you want a bottle of water or a can of cola? (Pause) Yassir! You aren't listening. What's wrong?\nYassir: Just look at that, Jamal!\nJamal: What?\nYassir: All that rubbish lying around on the beach.\nJamal: Hm, yes. Some litter louts must have been on the beach.\nYassir: It's horrible. We must do something.\nJamal: Do something? What can we do?\nYassir: Pick it up.\nJamal: You're joking! Why should we pick it up? We didn't put it there.\nYassir: I know, but if we don't do something, who will? Come on, Jamal. You know we've all been asked to try to keep our country clean. Here's your chance.\nJamal: Oh! Well! All right!\nYassir: Good! You collect bottles and cans. I'll collect paper.\nJamal: What do I collect them in?\nYassir: There are plenty of plastic bags lying around. Use some of them.\nJamal: I thought you were thirsty, Yassir. What about that drink you wanted?\nYassir: I'll have it later. I'll be even thirstier after picking up this lot.\nJamal: Well, I'm having some water now and when I've finished.\nYassir: (Laughing) OK, Jamal! Have some water and cheer up! Don't be so grumpy. You'll feel fantastic when you've finished!\nJamal: Hm, maybe. But I came to the beach to enjoy myself, not to work."
+            "text": "Unit 7 Extra activities\n\n1. Listen to some boys and answer the questions.\nYassir: Phew! I'm hot. That was a long walk. Let's sit down and have something to drink.\nJamal: Good idea! Do you want a bottle of water or a can of cola? (Pause) Yassir! You aren't listening. What's wrong?\nYassir: Just look at that, Jamal!\nJamal: What?\nYassir: All that rubbish lying around on the beach.\nJamal: Hm, yes. Some litter louts must have been on the beach.\nYassir: It's horrible. We must do something.\nJamal: Do something? What can we do?\nYassir: Pick it up.\nJamal: You're joking! Why should we pick it up? We didn't put it there.\nYassir: I know, but if we don't do something, who will? Come on, Jamal. You know we've all been asked to try to keep our country clean. Here's your chance.\nJamal: Oh! Well! All right!\nYassir: Good! You collect bottles and cans. I'll collect paper.\nJamal: What do I collect them in?\nYassir: There are plenty of plastic bags lying around. Use some of them.\nJamal: I thought you were thirsty, Yassir. What about that drink you wanted?\nYassir: I'll have it later. I'll be even thirstier after picking up this lot.\nJamal: Well, I'm having some water now and when I've finished.\nYassir: (Laughing) OK, Jamal! Have some water and cheer up! Don't be so grumpy. You'll feel fantastic when you've finished!\nJamal: Hm, maybe. But I came to the beach to enjoy myself, not to work.",
+            "sections": [
+              {
+                "kind": "questions",
+                "title": "Unit 7 Extra activities",
+                "text": "1. Listen to some boys and answer the questions."
+              },
+              {
+                "kind": "transcript",
+                "title": "Unit 7 Extra activities",
+                "text": "Yassir: Phew! I'm hot. That was a long walk. Let's sit down and have something to drink.\nJamal: Good idea! Do you want a bottle of water or a can of cola? (Pause) Yassir! You aren't listening. What's wrong?\nYassir: Just look at that, Jamal!\nJamal: What?\nYassir: All that rubbish lying around on the beach.\nJamal: Hm, yes. Some litter louts must have been on the beach.\nYassir: It's horrible. We must do something.\nJamal: Do something? What can we do?\nYassir: Pick it up.\nJamal: You're joking! Why should we pick it up? We didn't put it there.\nYassir: I know, but if we don't do something, who will? Come on, Jamal. You know we've all been asked to try to keep our country clean. Here's your chance.\nJamal: Oh! Well! All right!\nYassir: Good! You collect bottles and cans. I'll collect paper.\nJamal: What do I collect them in?\nYassir: There are plenty of plastic bags lying around. Use some of them.\nJamal: I thought you were thirsty, Yassir. What about that drink you wanted?\nYassir: I'll have it later. I'll be even thirstier after picking up this lot.\nJamal: Well, I'm having some water now and when I've finished.\nYassir: (Laughing) OK, Jamal! Have some water and cheer up! Don't be so grumpy. You'll feel fantastic when you've finished!\nJamal: Hm, maybe. But I came to the beach to enjoy myself, not to work."
+              }
+            ]
           }
         ]
       }
@@ -9615,13 +11827,27 @@ window.CURRICULUM_DATA = [
             "id": 597,
             "page": 110,
             "heading": "Unit 1: Possessive 's', for and since (p. 110)",
-            "text": "Grammar and functions reference\n\nUnit 1\nPossessive 's'\nForm\nSingular: My sister's friend. | Regular plural: My sisters' friend.\nSingular: The child's father. | Irregular plural: The children's father.\n\nUse\nWe use the possessive 's' to say when an object belongs to someone or to something.\nIn the singular, the apostrophe comes before the s.\nThe child's father. (one child)\nMy sister's friend. (one sister + one friend)\nIn the plural, the apostrophe comes after the s.\nMy sisters' friend. (more than one sister + one friend)\nWhen using the possessive 's' with irregular plurals, the apostrophe comes before the s.\nThe children's father. (two or more children)\nCommon irregular plural nouns include: child – children; woman – women; man – men; person – people.\n\nfor and since\nForm\nfor + period of time (e.g., two weeks, three years)\nsince + specific time or event (e.g., 2015, school started)\n\nUse\nWe use for to talk about the length of time or duration of an event.\nI have lived in Basra for ten years.\nShe has been asleep for three hours.\nMy parents have been married for 15 years.\nWe use since to say when a period of time or an event started in the past.\nI have lived in Basra since I was born.\nShe has been asleep since she got home from school.\nMy parents have known each other since 2004."
+            "text": "Grammar and functions reference\n\nUnit 1\nPossessive 's'\nForm\nSingular: My sister's friend. | Regular plural: My sisters' friend.\nSingular: The child's father. | Irregular plural: The children's father.\n\nUse\nWe use the possessive 's' to say when an object belongs to someone or to something.\nIn the singular, the apostrophe comes before the s.\nThe child's father. (one child)\nMy sister's friend. (one sister + one friend)\nIn the plural, the apostrophe comes after the s.\nMy sisters' friend. (more than one sister + one friend)\nWhen using the possessive 's' with irregular plurals, the apostrophe comes before the s.\nThe children's father. (two or more children)\nCommon irregular plural nouns include: child – children; woman – women; man – men; person – people.\n\nfor and since\nForm\nfor + period of time (e.g., two weeks, three years)\nsince + specific time or event (e.g., 2015, school started)\n\nUse\nWe use for to talk about the length of time or duration of an event.\nI have lived in Basra for ten years.\nShe has been asleep for three hours.\nMy parents have been married for 15 years.\nWe use since to say when a period of time or an event started in the past.\nI have lived in Basra since I was born.\nShe has been asleep since she got home from school.\nMy parents have known each other since 2004.",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 1: Possessive 's', for and since (p. 110)",
+                "text": "Grammar and functions reference\n\nUnit 1\nPossessive 's'\nForm\nSingular: My sister's friend. | Regular plural: My sisters' friend.\nSingular: The child's father. | Irregular plural: The children's father.\n\nUse\nWe use the possessive 's' to say when an object belongs to someone or to something.\nIn the singular, the apostrophe comes before the s.\nThe child's father. (one child)\nMy sister's friend. (one sister + one friend)\nIn the plural, the apostrophe comes after the s.\nMy sisters' friend. (more than one sister + one friend)\nWhen using the possessive 's' with irregular plurals, the apostrophe comes before the s.\nThe children's father. (two or more children)\nCommon irregular plural nouns include: child – children; woman – women; man – men; person – people.\n\nfor and since\nForm\nfor + period of time (e.g., two weeks, three years)\nsince + specific time or event (e.g., 2015, school started)\n\nUse\nWe use for to talk about the length of time or duration of an event.\nI have lived in Basra for ten years.\nShe has been asleep for three hours.\nMy parents have been married for 15 years.\nWe use since to say when a period of time or an event started in the past.\nI have lived in Basra since I was born.\nShe has been asleep since she got home from school.\nMy parents have known each other since 2004."
+              }
+            ]
           },
           {
             "id": 598,
             "page": 111,
             "heading": "Unit 1: like + noun/-ing & Unit 2: should/shouldn't (p. 111)",
-            "text": "Grammar and functions reference\n\nlike + noun, -ing, or adjective + noun\nForm\nSubject: I / You / We / They | like | Noun: football.\nSubject: He / She / It | likes | Noun: football.\n\nSubject: I / You / We / They | like | Verb + -ing: cooking.\nSubject: He / She / It | likes | Verb + -ing: running.\n\nSubject: I / You / We / They | like | Adjective + noun: exciting sports.\nSubject: He / She / It | likes | Adjective + noun: complicated games.\n\nUse\nSome verbs have a special grammar. For example, like can be followed by a noun, a gerund, or an adjective and noun.\nOther common verbs that follow a similar pattern include: avoid, enjoy, hate, dislike, finish and start.\nHe hates bikes.\nHe enjoys cycling.\nHe dislikes fast games.\n\nUnit 2\nshould/shouldn't\nForm\nSubject: I / You / He / She / It / We / They\nAffirmative: should + infinitive without to\nNegative: shouldn't + infinitive without to\n\nUse\nWe use should and shouldn't when we are giving advice to mean that, in our opinion, something is a good idea or a bad idea.\nShould and shouldn't are always followed by the infinitive without to.\nWe should go home now because it's getting late.\nYou've got an exam tomorrow – you shouldn't stay up late."
+            "text": "Grammar and functions reference\n\nlike + noun, -ing, or adjective + noun\nForm\nSubject: I / You / We / They | like | Noun: football.\nSubject: He / She / It | likes | Noun: football.\n\nSubject: I / You / We / They | like | Verb + -ing: cooking.\nSubject: He / She / It | likes | Verb + -ing: running.\n\nSubject: I / You / We / They | like | Adjective + noun: exciting sports.\nSubject: He / She / It | likes | Adjective + noun: complicated games.\n\nUse\nSome verbs have a special grammar. For example, like can be followed by a noun, a gerund, or an adjective and noun.\nOther common verbs that follow a similar pattern include: avoid, enjoy, hate, dislike, finish and start.\nHe hates bikes.\nHe enjoys cycling.\nHe dislikes fast games.\n\nUnit 2\nshould/shouldn't\nForm\nSubject: I / You / He / She / It / We / They\nAffirmative: should + infinitive without to\nNegative: shouldn't + infinitive without to\n\nUse\nWe use should and shouldn't when we are giving advice to mean that, in our opinion, something is a good idea or a bad idea.\nShould and shouldn't are always followed by the infinitive without to.\nWe should go home now because it's getting late.\nYou've got an exam tomorrow – you shouldn't stay up late.",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 1: like + noun/-ing & Unit 2: should/shouldn't (p. 111)",
+                "text": "Grammar and functions reference\n\nlike + noun, -ing, or adjective + noun\nForm\nSubject: I / You / We / They | like | Noun: football.\nSubject: He / She / It | likes | Noun: football.\n\nSubject: I / You / We / They | like | Verb + -ing: cooking.\nSubject: He / She / It | likes | Verb + -ing: running.\n\nSubject: I / You / We / They | like | Adjective + noun: exciting sports.\nSubject: He / She / It | likes | Adjective + noun: complicated games.\n\nUse\nSome verbs have a special grammar. For example, like can be followed by a noun, a gerund, or an adjective and noun.\nOther common verbs that follow a similar pattern include: avoid, enjoy, hate, dislike, finish and start.\nHe hates bikes.\nHe enjoys cycling.\nHe dislikes fast games.\n\nUnit 2\nshould/shouldn't\nForm\nSubject: I / You / He / She / It / We / They\nAffirmative: should + infinitive without to\nNegative: shouldn't + infinitive without to\n\nUse\nWe use should and shouldn't when we are giving advice to mean that, in our opinion, something is a good idea or a bad idea.\nShould and shouldn't are always followed by the infinitive without to.\nWe should go home now because it's getting late.\nYou've got an exam tomorrow – you shouldn't stay up late."
+              }
+            ]
           }
         ]
       },
@@ -9634,13 +11860,27 @@ window.CURRICULUM_DATA = [
             "id": 599,
             "page": 112,
             "heading": "Unit 2: too much, too many, a little, a few, a lot of & want (p. 112)",
-            "text": "Grammar and functions reference\n\nShe should ask for help if she has a problem.\nHe shouldn't eat so much food because it's not good for him.\n\ntoo much, too many, a little, a few, a lot of\nForm\ntoo much | uncountable noun\ntoo many | countable noun\na little | uncountable noun\na few | countable noun\na lot of | countable and uncountable noun\n\nUse\nWe use too much, too many, a little, a few and a lot of to describe the amount of something.\nThey are usually connected to a personal opinion, saying that the quantity is excessive (e.g., too much) or insufficient (e.g., too little).\nToo much is used for uncountable nouns to describe an excessive amount.\nThere's too much noise. I can't hear what you're saying.\nToo many is used with countable nouns to describe an excessive quantity.\nWe're in a traffic jam because there are too many cars on the road.\nA little is used with uncountable nouns to describe a small amount.\nOnly a little sugar in my coffee, please.\nA few is used with countable nouns to describe a small quantity.\nThere are only a few tigers left in the wild.\nA lot of can be used with both countable and uncountable nouns to describe a large quantity/amount.\nShe has a lot of friends; she's very popular.\nCan I have a lot of ice cream, please? It's my favourite!\n\nwant\nForm\nwant + direct object\nwant + pronoun + infinitive with to\n\nUse\nThe verb want has a special grammar. Because it is a transitive verb, it is always followed by a direct object.\nYou can say:\nI want some help, please.\nI want to ask for help."
+            "text": "Grammar and functions reference\n\nShe should ask for help if she has a problem.\nHe shouldn't eat so much food because it's not good for him.\n\ntoo much, too many, a little, a few, a lot of\nForm\ntoo much | uncountable noun\ntoo many | countable noun\na little | uncountable noun\na few | countable noun\na lot of | countable and uncountable noun\n\nUse\nWe use too much, too many, a little, a few and a lot of to describe the amount of something.\nThey are usually connected to a personal opinion, saying that the quantity is excessive (e.g., too much) or insufficient (e.g., too little).\nToo much is used for uncountable nouns to describe an excessive amount.\nThere's too much noise. I can't hear what you're saying.\nToo many is used with countable nouns to describe an excessive quantity.\nWe're in a traffic jam because there are too many cars on the road.\nA little is used with uncountable nouns to describe a small amount.\nOnly a little sugar in my coffee, please.\nA few is used with countable nouns to describe a small quantity.\nThere are only a few tigers left in the wild.\nA lot of can be used with both countable and uncountable nouns to describe a large quantity/amount.\nShe has a lot of friends; she's very popular.\nCan I have a lot of ice cream, please? It's my favourite!\n\nwant\nForm\nwant + direct object\nwant + pronoun + infinitive with to\n\nUse\nThe verb want has a special grammar. Because it is a transitive verb, it is always followed by a direct object.\nYou can say:\nI want some help, please.\nI want to ask for help.",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 2: too much, too many, a little, a few, a lot of & want (p. 112)",
+                "text": "Grammar and functions reference\n\nShe should ask for help if she has a problem.\nHe shouldn't eat so much food because it's not good for him.\n\ntoo much, too many, a little, a few, a lot of\nForm\ntoo much | uncountable noun\ntoo many | countable noun\na little | uncountable noun\na few | countable noun\na lot of | countable and uncountable noun\n\nUse\nWe use too much, too many, a little, a few and a lot of to describe the amount of something.\nThey are usually connected to a personal opinion, saying that the quantity is excessive (e.g., too much) or insufficient (e.g., too little).\nToo much is used for uncountable nouns to describe an excessive amount.\nThere's too much noise. I can't hear what you're saying.\nToo many is used with countable nouns to describe an excessive quantity.\nWe're in a traffic jam because there are too many cars on the road.\nA little is used with uncountable nouns to describe a small amount.\nOnly a little sugar in my coffee, please.\nA few is used with countable nouns to describe a small quantity.\nThere are only a few tigers left in the wild.\nA lot of can be used with both countable and uncountable nouns to describe a large quantity/amount.\nShe has a lot of friends; she's very popular.\nCan I have a lot of ice cream, please? It's my favourite!\n\nwant\nForm\nwant + direct object\nwant + pronoun + infinitive with to\n\nUse\nThe verb want has a special grammar. Because it is a transitive verb, it is always followed by a direct object.\nYou can say:\nI want some help, please.\nI want to ask for help."
+              }
+            ]
           },
           {
             "id": 600,
             "page": 113,
             "heading": "Unit 2: want (cont.) & Unit 3: do, go, play (p. 113)",
-            "text": "Grammar and functions reference\n\nYou can never just say I want.\nWant + pronoun + infinitive with to is a common construction when a person needs another person to do something.\nI want you to help me win this competition.\n\nUnit 3\ndo, go, play\nForm\nSubject: I / You / We / They | do/does: do | Noun: judo.\nSubject: He / She / It | do/does: does | Noun: yoga.\n\nSubject: I / You / We / They | go: go | Noun + -ing: swimming.\nSubject: He / She / It | go: goes | Noun + -ing: running.\n\nSubject: I / You / We / They | play: play | Noun: football.\nSubject: He / She / It | play: plays | Noun: basketball.\n\nUse\nWe use the verbs do, go and play with sports in different ways.\nWe use do for individual sports or activities where we don't play against a team.\nMy mother does yoga in the morning.\nI want to do karate in the summer holidays.\nWe use go for sports that end with -ing.\nWe go swimming at the leisure centre.\nMy father goes cycling at the weekend.\nWe use play for sports that use a ball where we play against another person or team.\nI play tennis with my brother.\nHe plays basketball after school every day."
+            "text": "Grammar and functions reference\n\nYou can never just say I want.\nWant + pronoun + infinitive with to is a common construction when a person needs another person to do something.\nI want you to help me win this competition.\n\nUnit 3\ndo, go, play\nForm\nSubject: I / You / We / They | do/does: do | Noun: judo.\nSubject: He / She / It | do/does: does | Noun: yoga.\n\nSubject: I / You / We / They | go: go | Noun + -ing: swimming.\nSubject: He / She / It | go: goes | Noun + -ing: running.\n\nSubject: I / You / We / They | play: play | Noun: football.\nSubject: He / She / It | play: plays | Noun: basketball.\n\nUse\nWe use the verbs do, go and play with sports in different ways.\nWe use do for individual sports or activities where we don't play against a team.\nMy mother does yoga in the morning.\nI want to do karate in the summer holidays.\nWe use go for sports that end with -ing.\nWe go swimming at the leisure centre.\nMy father goes cycling at the weekend.\nWe use play for sports that use a ball where we play against another person or team.\nI play tennis with my brother.\nHe plays basketball after school every day.",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 2: want (cont.) & Unit 3: do, go, play (p. 113)",
+                "text": "Grammar and functions reference\n\nYou can never just say I want.\nWant + pronoun + infinitive with to is a common construction when a person needs another person to do something.\nI want you to help me win this competition.\n\nUnit 3\ndo, go, play\nForm\nSubject: I / You / We / They | do/does: do | Noun: judo.\nSubject: He / She / It | do/does: does | Noun: yoga.\n\nSubject: I / You / We / They | go: go | Noun + -ing: swimming.\nSubject: He / She / It | go: goes | Noun + -ing: running.\n\nSubject: I / You / We / They | play: play | Noun: football.\nSubject: He / She / It | play: plays | Noun: basketball.\n\nUse\nWe use the verbs do, go and play with sports in different ways.\nWe use do for individual sports or activities where we don't play against a team.\nMy mother does yoga in the morning.\nI want to do karate in the summer holidays.\nWe use go for sports that end with -ing.\nWe go swimming at the leisure centre.\nMy father goes cycling at the weekend.\nWe use play for sports that use a ball where we play against another person or team.\nI play tennis with my brother.\nHe plays basketball after school every day."
+              }
+            ]
           }
         ]
       },
@@ -9653,7 +11893,14 @@ window.CURRICULUM_DATA = [
             "id": 601,
             "page": 114,
             "heading": "Unit 3: Descriptions & used to (p. 114)",
-            "text": "Grammar and functions reference\n\nDescriptions\nForm\nDescribing a noun/thing: adjective + noun/thing\nDescribing a verb/action: verb + adverb\n\nUse\nAdjectives and adverbs are words we use to describe things. We use them in different ways.\nTo describe a noun or a thing, we use an adjective. We put the adjective before the noun.\nIt was a great film.\nWe can use several adjectives to describe something. If we use two or more adjectives, we use commas to separate the adjectives.\nIt was a big, scary monster.\nWe went inside the large, dark and deep cave.\nTo describe an action, or to say how an action was done, we use an adverb. We usually put the adverb after the verb.\nMost adverbs are formed by adding -ly to the end of an adjective.\nWe walked quickly to the supermarket.\nI spoke loudly because there was a lot of noise outside.\nSome adverbs are irregular, so we don't add -ly to the end of the adjective.\nadjective: good; adverb: well\nWe played really well and we won the match.\n\nused to\nForm\nSubject: I / You / He / She / It / We / They\nAffirmative: used to + infinitive\nNegative: didn't use to + infinitive\n\nQuestions\nDid/Didn't | Subject: I / you / he / she / it / we / they | Affirmative: use to + infinitive\n\nUse\nWe use used to when we describe things or states that happened in the past but do not happen now, such as old habits or routines.\nI used to hate cheese. Now I love it!\nI used to take photos with a camera, but now I use my phone.\nShe used to wake up late every morning, but now she gets up before the sun."
+            "text": "Grammar and functions reference\n\nDescriptions\nForm\nDescribing a noun/thing: adjective + noun/thing\nDescribing a verb/action: verb + adverb\n\nUse\nAdjectives and adverbs are words we use to describe things. We use them in different ways.\nTo describe a noun or a thing, we use an adjective. We put the adjective before the noun.\nIt was a great film.\nWe can use several adjectives to describe something. If we use two or more adjectives, we use commas to separate the adjectives.\nIt was a big, scary monster.\nWe went inside the large, dark and deep cave.\nTo describe an action, or to say how an action was done, we use an adverb. We usually put the adverb after the verb.\nMost adverbs are formed by adding -ly to the end of an adjective.\nWe walked quickly to the supermarket.\nI spoke loudly because there was a lot of noise outside.\nSome adverbs are irregular, so we don't add -ly to the end of the adjective.\nadjective: good; adverb: well\nWe played really well and we won the match.\n\nused to\nForm\nSubject: I / You / He / She / It / We / They\nAffirmative: used to + infinitive\nNegative: didn't use to + infinitive\n\nQuestions\nDid/Didn't | Subject: I / you / he / she / it / we / they | Affirmative: use to + infinitive\n\nUse\nWe use used to when we describe things or states that happened in the past but do not happen now, such as old habits or routines.\nI used to hate cheese. Now I love it!\nI used to take photos with a camera, but now I use my phone.\nShe used to wake up late every morning, but now she gets up before the sun.",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 3: Descriptions & used to (p. 114)",
+                "text": "Grammar and functions reference\n\nDescriptions\nForm\nDescribing a noun/thing: adjective + noun/thing\nDescribing a verb/action: verb + adverb\n\nUse\nAdjectives and adverbs are words we use to describe things. We use them in different ways.\nTo describe a noun or a thing, we use an adjective. We put the adjective before the noun.\nIt was a great film.\nWe can use several adjectives to describe something. If we use two or more adjectives, we use commas to separate the adjectives.\nIt was a big, scary monster.\nWe went inside the large, dark and deep cave.\nTo describe an action, or to say how an action was done, we use an adverb. We usually put the adverb after the verb.\nMost adverbs are formed by adding -ly to the end of an adjective.\nWe walked quickly to the supermarket.\nI spoke loudly because there was a lot of noise outside.\nSome adverbs are irregular, so we don't add -ly to the end of the adjective.\nadjective: good; adverb: well\nWe played really well and we won the match.\n\nused to\nForm\nSubject: I / You / He / She / It / We / They\nAffirmative: used to + infinitive\nNegative: didn't use to + infinitive\n\nQuestions\nDid/Didn't | Subject: I / you / he / she / it / we / they | Affirmative: use to + infinitive\n\nUse\nWe use used to when we describe things or states that happened in the past but do not happen now, such as old habits or routines.\nI used to hate cheese. Now I love it!\nI used to take photos with a camera, but now I use my phone.\nShe used to wake up late every morning, but now she gets up before the sun."
+              }
+            ]
           }
         ]
       },
@@ -9666,19 +11913,40 @@ window.CURRICULUM_DATA = [
             "id": 602,
             "page": 115,
             "heading": "Unit 3: used to (cont.) & Unit 5: Active and Passive forms (p. 115)",
-            "text": "Grammar and functions reference\n\nWhen we use the negative form, or when we ask a question, we take off the d from used.\nThey didn't use to like their English classes. Now they love them!\nDid you use to cry a lot when you were a baby?\n\nUnit 5\nActive forms\nForm\nActive sentences usually follow this order: subject + verb + object.\nSubject: I / You / We / They | Verb: need | Object: water.\nSubject: He / She / It | Verb: needs | Object: water.\n\nUse\nWe use the active form to say who or what does the action. The focus is on the subject of the sentence and the action that the subject does.\nWe tidy the classroom after school.\nHe does his homework before dinner.\nThe shop sells newspapers.\n\nPassive forms\nForm\nTo form the passive, we use be + past participle.\nTo make negatives, we use be + not + past participle.\nTo make questions, we use Wh- words + be + subject + past participle.\n\nUse\nWe use the passive when it's more important to say what action happens to the subject.\nWhen we use the passive, it is not important to say who or what does the action.\nArabic is spoken in Iraq.\nSpanish isn't spoken in Iraq.\nWhat is the language spoken in Iraq?"
+            "text": "Grammar and functions reference\n\nWhen we use the negative form, or when we ask a question, we take off the d from used.\nThey didn't use to like their English classes. Now they love them!\nDid you use to cry a lot when you were a baby?\n\nUnit 5\nActive forms\nForm\nActive sentences usually follow this order: subject + verb + object.\nSubject: I / You / We / They | Verb: need | Object: water.\nSubject: He / She / It | Verb: needs | Object: water.\n\nUse\nWe use the active form to say who or what does the action. The focus is on the subject of the sentence and the action that the subject does.\nWe tidy the classroom after school.\nHe does his homework before dinner.\nThe shop sells newspapers.\n\nPassive forms\nForm\nTo form the passive, we use be + past participle.\nTo make negatives, we use be + not + past participle.\nTo make questions, we use Wh- words + be + subject + past participle.\n\nUse\nWe use the passive when it's more important to say what action happens to the subject.\nWhen we use the passive, it is not important to say who or what does the action.\nArabic is spoken in Iraq.\nSpanish isn't spoken in Iraq.\nWhat is the language spoken in Iraq?",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 3: used to (cont.) & Unit 5: Active and Passive forms (p. 115)",
+                "text": "Grammar and functions reference\n\nWhen we use the negative form, or when we ask a question, we take off the d from used.\nThey didn't use to like their English classes. Now they love them!\nDid you use to cry a lot when you were a baby?\n\nUnit 5\nActive forms\nForm\nActive sentences usually follow this order: subject + verb + object.\nSubject: I / You / We / They | Verb: need | Object: water.\nSubject: He / She / It | Verb: needs | Object: water.\n\nUse\nWe use the active form to say who or what does the action. The focus is on the subject of the sentence and the action that the subject does.\nWe tidy the classroom after school.\nHe does his homework before dinner.\nThe shop sells newspapers.\n\nPassive forms\nForm\nTo form the passive, we use be + past participle.\nTo make negatives, we use be + not + past participle.\nTo make questions, we use Wh- words + be + subject + past participle.\n\nUse\nWe use the passive when it's more important to say what action happens to the subject.\nWhen we use the passive, it is not important to say who or what does the action.\nArabic is spoken in Iraq.\nSpanish isn't spoken in Iraq.\nWhat is the language spoken in Iraq?"
+              }
+            ]
           },
           {
             "id": 603,
             "page": 116,
             "heading": "Unit 5: Past active & Past passive (p. 116)",
-            "text": "Grammar and functions reference\n\nInfinitive | Past simple | Past participle\nbuild | built | built\nclean | cleaned | cleaned\neat | ate | eaten\nfix | fixed | fixed\ninvent | invented | invented\nspeak | spoke | spoken\nsteal | stole | stolen\nthink | thought | thought\nuse | used | used\nwrite | wrote | written\n\nPast active\nForm\nTo form the past active, we use subject + past simple + object.\nTo make negatives, we use subject + did not + present simple + object.\nTo make questions, we use was/were + subject + past simple.\n\nUse\nWe use the past active when it's important to say who or what did an action at a time in the past.\nThe teacher cleaned the classroom.\nThe teacher didn't clean the classroom.\nWas the classroom cleaned?\n\nPast passive\nForm\nTo form the past passive, we use subject + was/were + past participle.\nTo make negatives, we use subject + was/were not + past participle.\nTo make questions, we use Wh- words + was/were + subject + past participle.\n\nUse\nWe use the past passive when it's not important to say who or what did an action at a time in the past.\nThe pyramids in Egypt were built around 4,500 years ago.\nThe pyramids weren't built by aliens.\nWhen were the pyramids in Egypt built?"
+            "text": "Grammar and functions reference\n\nInfinitive | Past simple | Past participle\nbuild | built | built\nclean | cleaned | cleaned\neat | ate | eaten\nfix | fixed | fixed\ninvent | invented | invented\nspeak | spoke | spoken\nsteal | stole | stolen\nthink | thought | thought\nuse | used | used\nwrite | wrote | written\n\nPast active\nForm\nTo form the past active, we use subject + past simple + object.\nTo make negatives, we use subject + did not + present simple + object.\nTo make questions, we use was/were + subject + past simple.\n\nUse\nWe use the past active when it's important to say who or what did an action at a time in the past.\nThe teacher cleaned the classroom.\nThe teacher didn't clean the classroom.\nWas the classroom cleaned?\n\nPast passive\nForm\nTo form the past passive, we use subject + was/were + past participle.\nTo make negatives, we use subject + was/were not + past participle.\nTo make questions, we use Wh- words + was/were + subject + past participle.\n\nUse\nWe use the past passive when it's not important to say who or what did an action at a time in the past.\nThe pyramids in Egypt were built around 4,500 years ago.\nThe pyramids weren't built by aliens.\nWhen were the pyramids in Egypt built?",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 5: Past active & Past passive (p. 116)",
+                "text": "Grammar and functions reference\n\nInfinitive | Past simple | Past participle\nbuild | built | built\nclean | cleaned | cleaned\neat | ate | eaten\nfix | fixed | fixed\ninvent | invented | invented\nspeak | spoke | spoken\nsteal | stole | stolen\nthink | thought | thought\nuse | used | used\nwrite | wrote | written\n\nPast active\nForm\nTo form the past active, we use subject + past simple + object.\nTo make negatives, we use subject + did not + present simple + object.\nTo make questions, we use was/were + subject + past simple.\n\nUse\nWe use the past active when it's important to say who or what did an action at a time in the past.\nThe teacher cleaned the classroom.\nThe teacher didn't clean the classroom.\nWas the classroom cleaned?\n\nPast passive\nForm\nTo form the past passive, we use subject + was/were + past participle.\nTo make negatives, we use subject + was/were not + past participle.\nTo make questions, we use Wh- words + was/were + subject + past participle.\n\nUse\nWe use the past passive when it's not important to say who or what did an action at a time in the past.\nThe pyramids in Egypt were built around 4,500 years ago.\nThe pyramids weren't built by aliens.\nWhen were the pyramids in Egypt built?"
+              }
+            ]
           },
           {
             "id": 604,
             "page": 117,
             "heading": "Unit 5: Passive with can & Unit 6: be going to, be good at (p. 117)",
-            "text": "Grammar and functions reference\n\nThe present passive with can\nForm\nThe passive with can is formed with can + be + past participle.\nTo make negatives, we use cannot + be + past participle.\nTo make questions, we use can + object + be + past participle.\n\nUse\nWe use the passive with can to talk about possibility or permission.\nMobile phones can be used when the plane is on the ground.\nMobile phones cannot be used when the plane is on the ground.\nCan mobile phones be used when the plane is on the ground?\n\nUnit 6\nbe going to + infinitive\nForm\nWe make affirmatives using subject + be going to + infinitive.\nWe make negatives using subject + be + not + going to + infinitive.\nWe make questions using be + subject + going to + infinitive.\n\nUse\nWe use be going to + infinitive to talk about the future. We use it when we feel sure that something will happen or feel sure that something will not happen.\nI'm going to be a doctor.\nI'm not going to be an architect.\nAre you going to be an architect?\n\nbe + good at/not good at + noun or -ing.\nForm\nTo talk about an activity or noun, we use subject + be + good at + noun.\nTo make negatives, we use subject + be + not good at + noun.\nTo make questions, we use be + subject + good at + noun.\nTo talk about an action, we use subject + be + good at + verb + -ing.\nTo talk about an action, we use subject + be + not good at + verb + -ing.\nTo make questions, we use be + subject + good at + verb + -ing."
+            "text": "Grammar and functions reference\n\nThe present passive with can\nForm\nThe passive with can is formed with can + be + past participle.\nTo make negatives, we use cannot + be + past participle.\nTo make questions, we use can + object + be + past participle.\n\nUse\nWe use the passive with can to talk about possibility or permission.\nMobile phones can be used when the plane is on the ground.\nMobile phones cannot be used when the plane is on the ground.\nCan mobile phones be used when the plane is on the ground?\n\nUnit 6\nbe going to + infinitive\nForm\nWe make affirmatives using subject + be going to + infinitive.\nWe make negatives using subject + be + not + going to + infinitive.\nWe make questions using be + subject + going to + infinitive.\n\nUse\nWe use be going to + infinitive to talk about the future. We use it when we feel sure that something will happen or feel sure that something will not happen.\nI'm going to be a doctor.\nI'm not going to be an architect.\nAre you going to be an architect?\n\nbe + good at/not good at + noun or -ing.\nForm\nTo talk about an activity or noun, we use subject + be + good at + noun.\nTo make negatives, we use subject + be + not good at + noun.\nTo make questions, we use be + subject + good at + noun.\nTo talk about an action, we use subject + be + good at + verb + -ing.\nTo talk about an action, we use subject + be + not good at + verb + -ing.\nTo make questions, we use be + subject + good at + verb + -ing.",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 5: Passive with can & Unit 6: be going to, be good at (p. 117)",
+                "text": "Grammar and functions reference\n\nThe present passive with can\nForm\nThe passive with can is formed with can + be + past participle.\nTo make negatives, we use cannot + be + past participle.\nTo make questions, we use can + object + be + past participle.\n\nUse\nWe use the passive with can to talk about possibility or permission.\nMobile phones can be used when the plane is on the ground.\nMobile phones cannot be used when the plane is on the ground.\nCan mobile phones be used when the plane is on the ground?\n\nUnit 6\nbe going to + infinitive\nForm\nWe make affirmatives using subject + be going to + infinitive.\nWe make negatives using subject + be + not + going to + infinitive.\nWe make questions using be + subject + going to + infinitive.\n\nUse\nWe use be going to + infinitive to talk about the future. We use it when we feel sure that something will happen or feel sure that something will not happen.\nI'm going to be a doctor.\nI'm not going to be an architect.\nAre you going to be an architect?\n\nbe + good at/not good at + noun or -ing.\nForm\nTo talk about an activity or noun, we use subject + be + good at + noun.\nTo make negatives, we use subject + be + not good at + noun.\nTo make questions, we use be + subject + good at + noun.\nTo talk about an action, we use subject + be + good at + verb + -ing.\nTo talk about an action, we use subject + be + not good at + verb + -ing.\nTo make questions, we use be + subject + good at + verb + -ing."
+              }
+            ]
           }
         ]
       },
@@ -9691,7 +11959,14 @@ window.CURRICULUM_DATA = [
             "id": 605,
             "page": 118,
             "heading": "Unit 6: be good at (cont.) & Future with be going to and when (p. 118)",
-            "text": "Grammar and functions reference\n\nUse\nWe use be + good at/not good at + noun or -ing to talk about things we can or cannot do well.\nWe can use this to talk about an activity or noun.\nI'm good at English. I got 100% on my spelling test.\nI'm not good at football. I can't run very fast.\nIs she good at art?\nWe can also use this to talk about an activity or action.\nI'm good at running. I am training for a marathon.\nMy little brother is not good at playing computer games.\nAre the art students good at drawing and painting?\n\nFuture with be going to and when\nForm\nTo talk about the future with be going to and when in the same sentence, we use the present simple after when.\nI'm going to write books | when | I finish school.\nShe's going to be a businesswoman | when | she grows up.\n\nI'm not going to write books | when | I finish school.\nShe's not going to be a businesswoman | when | she grows up.\n\nWhat am I going to write | when | I finish school?\nWhat is she going to be | when | she grows up?\n\nUse\nWe use be going to and when to talk about a certain event that will happen at a point in time that is in the future.\nI'm going to study French when I go to university.\nTo make negatives, we use subject + be + not going to, followed by when and the present simple.\nMy brother is not going to study English when he goes to university.\nTo make questions, we use What + be + subject + going to + infinitive.\nWhat are you going to study when you go to university?"
+            "text": "Grammar and functions reference\n\nUse\nWe use be + good at/not good at + noun or -ing to talk about things we can or cannot do well.\nWe can use this to talk about an activity or noun.\nI'm good at English. I got 100% on my spelling test.\nI'm not good at football. I can't run very fast.\nIs she good at art?\nWe can also use this to talk about an activity or action.\nI'm good at running. I am training for a marathon.\nMy little brother is not good at playing computer games.\nAre the art students good at drawing and painting?\n\nFuture with be going to and when\nForm\nTo talk about the future with be going to and when in the same sentence, we use the present simple after when.\nI'm going to write books | when | I finish school.\nShe's going to be a businesswoman | when | she grows up.\n\nI'm not going to write books | when | I finish school.\nShe's not going to be a businesswoman | when | she grows up.\n\nWhat am I going to write | when | I finish school?\nWhat is she going to be | when | she grows up?\n\nUse\nWe use be going to and when to talk about a certain event that will happen at a point in time that is in the future.\nI'm going to study French when I go to university.\nTo make negatives, we use subject + be + not going to, followed by when and the present simple.\nMy brother is not going to study English when he goes to university.\nTo make questions, we use What + be + subject + going to + infinitive.\nWhat are you going to study when you go to university?",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 6: be good at (cont.) & Future with be going to and when (p. 118)",
+                "text": "Grammar and functions reference\n\nUse\nWe use be + good at/not good at + noun or -ing to talk about things we can or cannot do well.\nWe can use this to talk about an activity or noun.\nI'm good at English. I got 100% on my spelling test.\nI'm not good at football. I can't run very fast.\nIs she good at art?\nWe can also use this to talk about an activity or action.\nI'm good at running. I am training for a marathon.\nMy little brother is not good at playing computer games.\nAre the art students good at drawing and painting?\n\nFuture with be going to and when\nForm\nTo talk about the future with be going to and when in the same sentence, we use the present simple after when.\nI'm going to write books | when | I finish school.\nShe's going to be a businesswoman | when | she grows up.\n\nI'm not going to write books | when | I finish school.\nShe's not going to be a businesswoman | when | she grows up.\n\nWhat am I going to write | when | I finish school?\nWhat is she going to be | when | she grows up?\n\nUse\nWe use be going to and when to talk about a certain event that will happen at a point in time that is in the future.\nI'm going to study French when I go to university.\nTo make negatives, we use subject + be + not going to, followed by when and the present simple.\nMy brother is not going to study English when he goes to university.\nTo make questions, we use What + be + subject + going to + infinitive.\nWhat are you going to study when you go to university?"
+              }
+            ]
           }
         ]
       },
@@ -9704,7 +11979,14 @@ window.CURRICULUM_DATA = [
             "id": 606,
             "page": 119,
             "heading": "Unit 7: should and must, may and might (p. 119)",
-            "text": "Grammar and functions reference\n\nUnit 7\nshould and must\nForm\nShould and must are always followed by the infinitive without to.\nWe use subject + should/must + infinitive without to.\nTo make negatives, we use subject + should not/must not + infinitive without to.\nTo make questions, we use should/must + subject + infinitive without to.\nNote: Although we can use must in questions, it is more common to use have to.\n\nUse\nWe use should to give advice to someone.\nYou should write that down before you forget what she said.\nYou shouldn't eat that. It's not good for you.\nWhat should I do to get better marks on my exam?\nWe use must to talk about rules and obligations.\nWe must change our habits to reduce the effects of climate change.\nYou mustn't throw litter. Always put it in the bin.\nMust you do your homework before you can play computer games?\n\nmay and might\nForm\nMay and might are always followed by the infinitive without to.\nWe use subject + may/might + infinitive without to.\nTo make negatives, we use subject + may not/might not + infinitive without to.\nTo make questions, we use might + subject + infinitive without to.\nNote: It is not common to use may in a question.\n\nUse\nMay and might are used to talk about both the present and the future.\nWe use may and might to talk about something that you think is possible, but you are not sure about it.\nThe difference between may and might is very small, but might is less certain than may. The speaker can choose to use one or the other.\nIf we plant thousands of trees, we may/might turn parts of the desert into green areas.\nWe may/might not reduce global temperatures.\nIf we plant thousands of trees, might we turn the desert into a green area?"
+            "text": "Grammar and functions reference\n\nUnit 7\nshould and must\nForm\nShould and must are always followed by the infinitive without to.\nWe use subject + should/must + infinitive without to.\nTo make negatives, we use subject + should not/must not + infinitive without to.\nTo make questions, we use should/must + subject + infinitive without to.\nNote: Although we can use must in questions, it is more common to use have to.\n\nUse\nWe use should to give advice to someone.\nYou should write that down before you forget what she said.\nYou shouldn't eat that. It's not good for you.\nWhat should I do to get better marks on my exam?\nWe use must to talk about rules and obligations.\nWe must change our habits to reduce the effects of climate change.\nYou mustn't throw litter. Always put it in the bin.\nMust you do your homework before you can play computer games?\n\nmay and might\nForm\nMay and might are always followed by the infinitive without to.\nWe use subject + may/might + infinitive without to.\nTo make negatives, we use subject + may not/might not + infinitive without to.\nTo make questions, we use might + subject + infinitive without to.\nNote: It is not common to use may in a question.\n\nUse\nMay and might are used to talk about both the present and the future.\nWe use may and might to talk about something that you think is possible, but you are not sure about it.\nThe difference between may and might is very small, but might is less certain than may. The speaker can choose to use one or the other.\nIf we plant thousands of trees, we may/might turn parts of the desert into green areas.\nWe may/might not reduce global temperatures.\nIf we plant thousands of trees, might we turn the desert into a green area?",
+            "sections": [
+              {
+                "kind": "grammar",
+                "title": "Unit 7: should and must, may and might (p. 119)",
+                "text": "Grammar and functions reference\n\nUnit 7\nshould and must\nForm\nShould and must are always followed by the infinitive without to.\nWe use subject + should/must + infinitive without to.\nTo make negatives, we use subject + should not/must not + infinitive without to.\nTo make questions, we use should/must + subject + infinitive without to.\nNote: Although we can use must in questions, it is more common to use have to.\n\nUse\nWe use should to give advice to someone.\nYou should write that down before you forget what she said.\nYou shouldn't eat that. It's not good for you.\nWhat should I do to get better marks on my exam?\nWe use must to talk about rules and obligations.\nWe must change our habits to reduce the effects of climate change.\nYou mustn't throw litter. Always put it in the bin.\nMust you do your homework before you can play computer games?\n\nmay and might\nForm\nMay and might are always followed by the infinitive without to.\nWe use subject + may/might + infinitive without to.\nTo make negatives, we use subject + may not/might not + infinitive without to.\nTo make questions, we use might + subject + infinitive without to.\nNote: It is not common to use may in a question.\n\nUse\nMay and might are used to talk about both the present and the future.\nWe use may and might to talk about something that you think is possible, but you are not sure about it.\nThe difference between may and might is very small, but might is less certain than may. The speaker can choose to use one or the other.\nIf we plant thousands of trees, we may/might turn parts of the desert into green areas.\nWe may/might not reduce global temperatures.\nIf we plant thousands of trees, might we turn the desert into a green area?"
+              }
+            ]
           }
         ]
       }

@@ -1772,6 +1772,129 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
   border-color: var(--primary);
 }
 
+/* بطاقات أقسام الصفحة الإنجليزية المفصولة (نص القراءة، الأسئلة، القواعد) */
+.chunk-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chunk-section-card {
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--slate-200);
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.chunk-section-card.kind-reading,
+.chunk-section-card.kind-story {
+  border-left: 4px solid #2563eb;
+  background: #ffffff;
+}
+
+.chunk-section-card.kind-notice {
+  border: 1.5px solid #86efac;
+  border-left: 4px solid #16a34a;
+  background: #f0fdf4;
+}
+
+.chunk-section-card.kind-dialogue,
+.chunk-section-card.kind-transcript {
+  border-left: 4px solid #7c3aed;
+  background: #faf5ff;
+}
+
+.chunk-section-card.kind-questions {
+  border: 1px dashed #cbd5e1;
+  border-left: 4px solid #64748b;
+  background: #f8fafc;
+}
+
+.chunk-section-card.kind-grammar {
+  border: 1.5px solid #fcd34d;
+  border-left: 4px solid #d97706;
+  background: #fffbeb;
+}
+
+.chunk-section-card.kind-vocabulary {
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  background: #f0f9ff;
+}
+
+.chunk-section-card.kind-tips {
+  border: 1px solid #a5f3fc;
+  border-left: 4px solid #0891b2;
+  background: #ecfeff;
+}
+
+.chunk-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.chunk-section-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chunk-section-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.chunk-section-badge.kind-notice { background: #dcfce7; color: #166534; }
+.chunk-section-badge.kind-dialogue,
+.chunk-section-badge.kind-transcript { background: #ede9fe; color: #5b21b6; }
+.chunk-section-badge.kind-questions { background: #e2e8f0; color: #334155; }
+.chunk-section-badge.kind-grammar { background: #fef3c7; color: #92400e; }
+.chunk-section-badge.kind-vocabulary { background: #e0f2fe; color: #0369a1; }
+.chunk-section-badge.kind-tips { background: #cffafe; color: #0e7490; }
+
+.chunk-section-subtitle {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--slate-600);
+}
+
+html[data-theme="dark"] .chunk-section-card {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .chunk-section-card.kind-questions {
+  background: #111827;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .chunk-section-card.kind-grammar {
+  background: #1e1b13;
+  border-color: #78350f;
+}
+
+html[data-theme="dark"] .chunk-section-card.kind-notice {
+  background: #0d1f16;
+  border-color: #166534;
+}
+
+html[data-theme="dark"] .chunk-section-subtitle {
+  color: #94a3b8;
+}
+
 /* محادثة المساعد الذكي */
 .chat-messages {
   display: flex;
