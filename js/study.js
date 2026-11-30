@@ -594,11 +594,12 @@ async function renderCurrentLessonContent(currId, chapters) {
     let textContentHtml = '';
     if (hasStructuredSections) {
       textContentHtml = renderEnglishSectionsHTML(ch, isEnCurr);
-    } else if (!hasExercises) {
+    } else if (!hasExercises || (ch.display_text_before_exercises && ch.display_text_before_exercises.trim())) {
+      const displayText = hasExercises ? ch.display_text_before_exercises : text;
       const formattedChunkText = (currId === 7 || currId === 8)
-        ? formatPhysicsMath(formatTextHighlights(text, false))
-        : formatTextHighlights(text, isEnCurr);
-      textContentHtml = `<div class="chunk-content-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${(isEnCurr && /[a-zA-Z]{2,}/.test(text)) ? 'ltr' : 'rtl'}; text-align: ${(isEnCurr && /[a-zA-Z]{2,}/.test(text)) ? 'left' : 'right'}; unicode-bidi: plaintext;">${formattedChunkText}</div>`;
+        ? formatPhysicsMath(formatTextHighlights(displayText, false))
+        : formatTextHighlights(displayText, isEnCurr);
+      textContentHtml = `<div class="chunk-content-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${(isEnCurr && /[a-zA-Z]{2,}/.test(displayText)) ? 'ltr' : 'rtl'}; text-align: ${(isEnCurr && /[a-zA-Z]{2,}/.test(displayText)) ? 'left' : 'right'}; unicode-bidi: plaintext;">${formattedChunkText}</div>`;
     }
 
     let exercisesContentHtml = '';
