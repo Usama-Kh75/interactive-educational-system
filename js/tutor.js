@@ -497,7 +497,11 @@ function formatSafeBotMarkdown(raw) {
 }
 
 function renderBotResponse(botDiv, content, sources = [], speakText = '') {
-  botDiv.innerHTML = formatSafeBotMarkdown(content);
+  let botHtml = formatSafeBotMarkdown(content);
+  if (typeof isScientificFormulaCurriculum === 'function' && isScientificFormulaCurriculum(appData.currentCurriculumId) && typeof formatPhysicsMath === 'function') {
+    botHtml = formatPhysicsMath(botHtml);
+  }
+  botDiv.innerHTML = botHtml;
   
   const audioToSpeak = speakText || content.replace(/<[^>]*>/g, '');
   

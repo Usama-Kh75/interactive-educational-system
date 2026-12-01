@@ -633,7 +633,7 @@ window.ReportManager = (() => {
       subjectName: (currObj && currObj.name) || 'المنهج الدراسي',
       chapterTitle: activeChapter ? activeChapter.title : '',
       lesson: activeLesson,
-      useMath: currId === 7 || currId === 8,
+      useMath: typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(currId) : (currId === 7 || currId === 8 || currId === 10 || currId === 11),
       includeSolutions: Boolean(includeSolutions)
     };
   }
@@ -980,7 +980,7 @@ window.ReportManager = (() => {
           </thead>
           <tbody>
             ${qs.map((q, idx) => {
-              const useQuizMath = (meta.currId === 7 || meta.currId === 8 || meta.currId === 10);
+              const useQuizMath = (typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(meta.currId) : (meta.currId === 7 || meta.currId === 8 || meta.currId === 10 || meta.currId === 11));
               const correctIdx = q.correct !== undefined ? q.correct : q.answer;
               const userIdx = ans[q.id];
               const isOk = userIdx === correctIdx;

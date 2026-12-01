@@ -6,9 +6,9 @@
 const LEGACY_STORAGE_KEY = 'interactive_educational_system_v2';
 const STORAGE_KEY = 'interactive_edu_state_v1';
 const BUILTIN_CURRICULUM_IDS = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11]);
-const CURRENT_VERSION = '5.15.0';
-const CURRENT_VERSION_LABEL = 'v5.15.0';
-const SYSTEM_VERSION = 'v5.15.0';
+const CURRENT_VERSION = '5.15.1';
+const CURRENT_VERSION_LABEL = 'v5.15.1';
+const SYSTEM_VERSION = 'v5.15.1';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -196,6 +196,12 @@ function isEnglishCurriculum(currId) {
   return id === 3;
 }
 
+// التحقق مما إذا كان المنهج من المواد العلمية أو الرياضية التي تتضمن صيغاً كيميائية أو أيونات أو معادلات (فيزياء، رياضيات، كيمياء، أحياء)
+function isScientificFormulaCurriculum(currId) {
+  const id = Number(currId !== undefined ? currId : (window.appData ? appData.currentCurriculumId : 3));
+  return id === 7 || id === 8 || id === 10 || id === 11;
+}
+
 // دالة مساعدة لتنظيف وتطبيع النص العربي للبحث الذكي
 function normalizeArabicSearchText(txt) {
   if (!txt) return '';
@@ -281,7 +287,7 @@ function isolateInlineMathHTML(htmlText) {
 
   function stripTrailingPunct(s) {
     while (s.length > 0) {
-      if (/[ \t.,:!?'"—–،؛؟]$/.test(s)) {
+      if (/[ \t.,:!?'"—–•●▪◆،؛؟]$/.test(s)) {
         if (s.endsWith(';') && /&(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);$/.test(s)) break;
         s = s.slice(0, -1);
       } else {
@@ -324,13 +330,22 @@ function isolateInlineMathHTML(htmlText) {
     return parts;
   }
 
-  function trimMathRun(raw, atLineStart) {
+  function trimMathRun(raw, atLineStart, hasArabicBefore, hasArabicAfter) {
     let s = raw;
-    s = s.replace(/^[ \t.,:;!?'"—–،؛؟]+/, '');
+    s = s.replace(/^[ \t.,:;!?'"—–•●▪◆،؛؟]+/, '');
     s = s.replace(/^\d+[).:]\s+/, '');
     if (atLineStart) s = s.replace(/^-\s+/, '');
-    s = s.replace(/^[ \t.,:;!?'"—–،؛؟]+/, '');
+    s = s.replace(/^[ \t.,:;!?'"—–•●▪◆،؛؟]+/, '');
     s = stripTrailingPunct(s);
+
+    if (hasArabicBefore) {
+      s = s.replace(/^(?:[=×÷·→←➔⇒⇐↔⇌|][ \t]+|[+-][ \t]+)+/, '');
+      s = s.replace(/^[ \t.,:;!?'"—–•●▪◆،؛؟]+/, '');
+    }
+    if (hasArabicAfter) {
+      s = s.replace(/(?:[ \t]+[=+×÷·→←➔⇒⇐↔⇌|-]|[ \t]*[→←➔⇒⇐↔⇌])+$/, '');
+      s = stripTrailingPunct(s);
+    }
 
     let changed = true;
     while (changed && s.length > 0) {
@@ -368,8 +383,16 @@ function isolateInlineMathHTML(htmlText) {
           }
         }
       }
+      if (!changed && hasArabicBefore) {
+        const next = s.replace(/^(?:[=×÷·→←➔⇒⇐↔⇌|][ \t]+|[+-][ \t]+)+/, '');
+        if (next !== s) { s = next; changed = true; }
+      }
+      if (!changed && hasArabicAfter) {
+        const next = stripTrailingPunct(s.replace(/(?:[ \t]+[=+×÷·→←➔⇒⇐↔⇌|-]|[ \t]*[→←➔⇒⇐↔⇌])+$/, ''));
+        if (next !== s) { s = next; changed = true; }
+      }
     }
-    s = s.replace(/^[ \t.,:;!?'"—–،؛؟]+/, '');
+    s = s.replace(/^[ \t.,:;!?'"—–•●▪◆،؛؟]+/, '');
     s = stripTrailingPunct(s);
     return s;
   }
@@ -377,12 +400,17 @@ function isolateInlineMathHTML(htmlText) {
   function isMathSpan(s) {
     const clean = s.replace(/[\uE001\uE002]/g, '');
     if (!clean) return false;
-    if (/[√∛∜⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀₁₂₃₄₅₆₇₈₉¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⁄±×÷·=≠≈≡≤≥<>≪≫^|∈∉⊂⊃⊆⊇∪∩∅∞Δπθλμη∠°′″⇒⇐→➔↔\u0304]/.test(clean)) return true;
+    if (!/[A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉\u1D2C-\u1D6AⁿⁱπθλμηµδΔ∞∅√∛∜¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/.test(clean)) return false;
+    if (/[√∛∜⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀₁₂₃₄₅₆₇₈₉\u1D2C-\u1D6Aⁿⁱ¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⁄±×÷·=≠≈≡≤≥<>≪≫^∈∉⊂⊃⊆⊇∪∩∅∞Δπθλμηµδ∠°′″⇒⇐→➔↔⇌↑↓⊥\u0304]/.test(clean)) return true;
+    if (/\|[^|\s](?:[^|]*[^|\s])?\|/.test(clean)) return true;
     if (/&(?:lt|gt);/.test(clean)) return true;
     if (/(?:^|[\s(\[{,])[+-]\d/.test(clean)) return true;
+    if (/\(\s*\d+[+-]\s*\)/.test(clean)) return true;
     if (/[A-Za-z0-9)]\s*\/\s*[A-Za-z0-9(]/.test(clean)) return true;
     if (/[(\[{]\s*[-+A-Za-z0-9.]+\s*,\s*[-+A-Za-z0-9.]+/.test(clean)) return true;
     if (/(?:\d[A-Za-z]|[A-Za-z]\d|\b[A-Za-z]\b\s*[+-]\s*\b[A-Za-z0-9]\b)/.test(clean)) return true;
+    if (/\b[A-Z][a-z]?(?:[A-Z][a-z]?)*\s*\+\s*[A-Z][a-z]?(?:[A-Z][a-z]?)*\b/.test(clean)) return true;
+    if (/[A-Za-z\u1D2C-\u1D6A]_[A-Za-z0-9]/.test(clean)) return true;
     if (/(?:^|[\s(\[{,])[+-][A-Za-z](?:\b|$)/.test(clean)) return true;
     return false;
   }
@@ -398,15 +426,28 @@ function isolateInlineMathHTML(htmlText) {
     const lines = work.split(/(\r?\n)/);
     const out = lines.map((part, idx) => {
       if (idx % 2 === 1) return part;
+      const lineHasArabic = /[\u0600-\u06FF]/.test(part);
       return part.replace(/[^\u0600-\u06FF\u060C\u061B\u061F]+/g, (match, offset) => {
-        const subParts = splitAtUnmatchedParens(match);
-        return subParts.map((sub, sIdx) => {
-          const trimmed = trimMathRun(sub, offset === 0 && sIdx === 0);
-          if (!isMathSpan(trimmed)) return sub;
-          const pos = sub.indexOf(trimmed);
-          const prefix = sub.slice(0, pos);
-          const suffix = sub.slice(pos + trimmed.length);
-          return `${prefix}<span dir="ltr" class="math-ltr">${trimmed}</span>${suffix}`;
+        const hasArabicBefore = offset > 0 && /[\u0600-\u06FF]/.test(part[offset - 1]);
+        const endIdx = offset + match.length;
+        const hasArabicAfter = endIdx < part.length && /[\u0600-\u06FF]/.test(part[endIdx]);
+
+        const pipeChunks = lineHasArabic ? match.split(/([ \t]+\|[ \t]+)/) : [match];
+        return pipeChunks.map((chunk, pIdx) => {
+          if (lineHasArabic && pIdx % 2 === 1) return chunk;
+          const chunkBeforeArabic = hasArabicBefore && pIdx === 0;
+          const chunkAfterArabic = hasArabicAfter && pIdx === pipeChunks.length - 1;
+          const subParts = splitAtUnmatchedParens(chunk);
+          return subParts.map((sub, sIdx) => {
+            const subBeforeArabic = (chunkBeforeArabic && sIdx === 0) || (chunkBeforeArabic && sIdx > 0 && /\)\s*$/.test(subParts[sIdx - 1]));
+            const subAfterArabic = (chunkAfterArabic && sIdx === subParts.length - 1) || (chunkAfterArabic && sIdx < subParts.length - 1 && /^\s*\(/.test(subParts[sIdx + 1]));
+            const trimmed = trimMathRun(sub, offset === 0 && pIdx === 0 && sIdx === 0, subBeforeArabic, subAfterArabic);
+            if (!isMathSpan(trimmed)) return sub;
+            const pos = sub.indexOf(trimmed);
+            const prefix = sub.slice(0, pos);
+            const suffix = sub.slice(pos + trimmed.length);
+            return `${prefix}<span dir="ltr" class="math-ltr">${trimmed}</span>${suffix}`;
+          }).join('');
         }).join('');
       });
     }).join('');
@@ -417,7 +458,7 @@ function isolateInlineMathHTML(htmlText) {
   }
 
   // تجنب المساس بالكتل المعزولة مسبقاً أو وسوم HTML (باستثناء <mark class="search-hit"> و <code>)
-  const tokenRe = /(<(?:span|div)\b[^>]*\bdir\s*=\s*['"]ltr['"][^>]*>[\s\S]*?<\/(?:span|div)>|<code\b[^>]*>[\s\S]*?<\/code>|<(?!\/?mark\b)[^>]+>)/gi;
+  const tokenRe = /(<(?:span|div)\b[^>]*\bdir\s*=\s*['"]ltr['"][^>]*>[\s\S]*?<\/(?:span|div)>|<code\b[^>]*>[\s\S]*?<\/code>|<(?!\/?mark\b)(?:\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^>]*)?|!--[\s\S]*?--)>)/gi;
   let result = '';
   let lastIndex = 0;
   for (const m of htmlText.matchAll(tokenRe)) {

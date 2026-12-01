@@ -117,6 +117,15 @@ function populateStudyCurriculumSelect() {
   });
 }
 
+function syncStudySubjectContextBar(currId) {
+  const idNum = Number(currId !== undefined ? currId : appData.currentCurriculumId) || 3;
+  const activeCurrObj = (appData.curriculums || []).find(c => Number(c.id) === idNum)
+    || (typeof BUILTIN_CURRICULA_META !== 'undefined' ? BUILTIN_CURRICULA_META.find(c => Number(c.id) === idNum) : null);
+  if (activeCurrObj && typeof updateGlobalSubjectContextBars === 'function') {
+    updateGlobalSubjectContextBars(activeCurrObj);
+  }
+}
+
 function onCurriculumSelectChange(currId, skipRender = false) {
   const idNum = Number(currId);
   appData.currentCurriculumId = idNum;
@@ -132,6 +141,7 @@ function onCurriculumSelectChange(currId, skipRender = false) {
   else if (idNum === 3) currentCurriculumViewTab = 3;
   renderDashboardCurriculaQuickBar();
   renderCurriculaTabsNav();
+  syncStudySubjectContextBar(idNum);
   if (!skipRender) {
     renderStudyView();
   }
@@ -161,7 +171,11 @@ async function renderStudyView() {
   audioPlayer.stop();
   populateStudyCurriculumSelect();
   const currId = Number(appData.currentCurriculumId) || 3;
+  syncStudySubjectContextBar(currId);
   const isEnglish = isEnglishCurriculum(currId);
+  const useSciMathFmt = (typeof isScientificFormulaCurriculum === 'function')
+    ? isScientificFormulaCurriculum(currId)
+    : (currId === 7 || currId === 8 || currId === 10 || currId === 11);
 
   // إظهار أو إخفاء شريط القارئ الصوتي وشاشة التتبع الصوتي المباشر (حصراً لمنهج اللغة الإنجليزية)
   const audioBar = document.getElementById('audioPlayerBar');
@@ -253,12 +267,14 @@ async function renderStudyView() {
       const isCurrentLes = (les.id === appData.currentLessonId);
       item.className = `tree-item ${isCurrentLes ? 'active' : ''}`;
       if (isCurrentLes) item.setAttribute('aria-current', 'page');
+      const lesTitleHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.title)) : escapeHtml(les.title);
+      const lesSummaryHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.summary || '')) : escapeHtml(les.summary || '');
       item.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 0.35rem;">
-          <span>${les.title}</span>
+          <span>${lesTitleHtml}</span>
           ${isReviewLes ? '<span style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-size: 0.62rem; font-weight: 800; padding: 0.1rem 0.35rem; border-radius: 4px; white-space: nowrap; flex-shrink: 0;">🎯 حلول معتمدة</span>' : ''}
         </div>
-        <span style="font-size: 0.68rem; color: var(--slate-400);">${les.summary || ''}</span>
+        <span style="font-size: 0.68rem; color: var(--slate-400);">${lesSummaryHtml}</span>
       `;
       item.onclick = () => {
         appData.currentLessonId = les.id;
@@ -508,6 +524,9 @@ async function renderCurrentLessonContent(currId, chapters) {
     `;
   }
 
+  const useSciMathFmt = (typeof isScientificFormulaCurriculum === 'function')
+    ? isScientificFormulaCurriculum(currId)
+    : (currId === 7 || currId === 8 || currId === 10 || currId === 11);
   if (breadcrumbEl) {
     const actPages = activeLesson.activity_book_pages || [];
     const hasActPages = isEnCurr && actPages.length > 0;
@@ -521,7 +540,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         </div>
       </div>
       <h2 class="breadcrumb-lesson-title" id="breadcrumbLessonTitle">
-        ${escapeHtml(lessonTitle)}
+        ${useSciMathFmt ? formatPhysicsMath(escapeHtml(lessonTitle)) : escapeHtml(lessonTitle)}
       </h2>
       <div class="breadcrumb-coords-row">
         ${bookCoordHtml}
@@ -596,7 +615,7 @@ async function renderCurrentLessonContent(currId, chapters) {
       textContentHtml = renderEnglishSectionsHTML(ch, isEnCurr);
     } else if (!hasExercises || (ch.display_text_before_exercises && ch.display_text_before_exercises.trim())) {
       const displayText = hasExercises ? ch.display_text_before_exercises : text;
-      const formattedChunkText = (currId === 7 || currId === 8)
+      const formattedChunkText = useSciMathFmt
         ? formatPhysicsMath(formatTextHighlights(displayText, false))
         : formatTextHighlights(displayText, isEnCurr);
       textContentHtml = `<div class="chunk-content-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${(isEnCurr && /[a-zA-Z]{2,}/.test(displayText)) ? 'ltr' : 'rtl'}; text-align: ${(isEnCurr && /[a-zA-Z]{2,}/.test(displayText)) ? 'left' : 'right'}; unicode-bidi: plaintext;">${formattedChunkText}</div>`;
@@ -613,7 +632,7 @@ async function renderCurrentLessonContent(currId, chapters) {
       const isSocCurr = (appData.currentCurriculumId === 9);
       const isChemCurr = (appData.currentCurriculumId === 10);
       const isBioCurr = (appData.currentCurriculumId === 11);
-      const useMathFmt = (appData.currentCurriculumId === 7 || isMathCurr);
+      const useMathFmt = useSciMathFmt;
       if (isActivity) {
         bannerHtml = `
           <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: #e6fffa; border: 1px solid #b2f5ea; padding: 0.45rem 0.75rem; border-radius: 8px;">
@@ -749,7 +768,7 @@ async function renderCurrentLessonContent(currId, chapters) {
           wordsBoxHtml = `
             <div style="background: #ffffff; border: 1px dashed ${wbBorder}; border-radius: 8px; padding: 0.45rem 0.75rem; margin: 0.45rem 0; font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
               <strong style="color: ${wbTitleColor};">📦 الكلمات / الخيارات المتاحة:</strong>
-              ${ex.words_box.map(w => `<span style="background: ${wbTagBg}; border: 1px solid ${wbTagBorder}; padding: 0.18rem 0.5rem; border-radius: 5px; font-weight: 700; color: ${wbTagColor};">${w}</span>`).join('')}
+              ${ex.words_box.map(w => `<span style="background: ${wbTagBg}; border: 1px solid ${wbTagBorder}; padding: 0.18rem 0.5rem; border-radius: 5px; font-weight: 700; color: ${wbTagColor};">${useMathFmt ? formatPhysicsMath(w) : w}</span>`).join('')}
             </div>
           `;
         }
@@ -779,7 +798,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                     ${qObj.options.map(opt => `<span style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px; color: var(--slate-700); font-weight: 600;">${useMathFmt ? formatPhysicsMath(opt) : opt}</span>`).join('')}
                   </div>
                 ` : ''}
-                ${qObj.q_ar ? `<div style="font-size: 0.76rem; color: var(--slate-500); margin-top: 0.15rem;">${qObj.q_ar}</div>` : ''}
+                ${qObj.q_ar ? `<div style="font-size: 0.76rem; color: var(--slate-500); margin-top: 0.15rem;">${useMathFmt ? formatPhysicsMath(qObj.q_ar) : qObj.q_ar}</div>` : ''}
                 <div class="exam-model-answer-box hidden" id="sol_${exId}_${qIdx}" style="margin-top: 0.45rem; padding: 0.6rem 0.85rem; font-size: 0.85rem; border-left: 3.5px solid ${solBorderColor}; background: ${solBgColor}; border-radius: 6px;">
                   <div style="font-weight: 800; color: ${solHeaderColor}; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.3rem;">
                     <span>✅</span> الحل النموذجي المعتمد والشرح:
@@ -800,7 +819,7 @@ async function renderCurrentLessonContent(currId, chapters) {
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
               <div>
                 <span class="badge" style="background: ${cardBadgeBg}; color: ${cardBadgeColor}; font-weight: 800; font-size: 0.76rem; padding: 0.2rem 0.55rem; border-radius: 5px;">${ex.num || `التمرين ${exIdx+1}`}</span>
-                <h4 style="display: inline; font-size: 0.94rem; font-weight: 800; margin-right: 0.4rem; color: var(--slate-900);">${ex.title}</h4>
+                <h4 style="display: inline; font-size: 0.94rem; font-weight: 800; margin-right: 0.4rem; color: var(--slate-900);">${useMathFmt ? formatPhysicsMath(ex.title) : ex.title}</h4>
                 ${ex.title_ar ? `<div style="font-size: 0.78rem; color: ${isBioCurr ? '#15803d' : (isChemCurr ? '#065f46' : (isSocCurr ? '#92400e' : (isArCurr ? '#059669' : (isMathCurr ? '#6b21a8' : 'var(--slate-500)'))))}; margin-top: 0.15rem; font-weight: 600;">${ex.title_ar}</div>` : ''}
               </div>
               <div style="display: flex; gap: 0.35rem; align-items: center;">
@@ -852,7 +871,7 @@ async function renderCurrentLessonContent(currId, chapters) {
               <div style="display: flex; align-items: center; gap: 0.45rem;">
                 <span style="font-size: 1.3rem;">${icon}</span>
                 <div>
-                  <strong style="color: #0f172a; font-size: 0.95rem;">${diag.title}</strong>
+                  <strong style="color: #0f172a; font-size: 0.95rem;">${useSciMathFmt ? formatPhysicsMath(diag.title) : diag.title}</strong>
                   <div style="font-size: 0.72rem; color: ${textDark}; font-weight: 700;">${diagTypeLabel} • ${diag.category}</div>
                 </div>
               </div>
@@ -866,7 +885,7 @@ async function renderCurrentLessonContent(currId, chapters) {
               </div>
             </div>
             <div style="margin-top: 0.5rem; background: ${bgLight}; border-right: 4px solid ${borderCol}; padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: ${textDark}; line-height: 1.5;">
-              <strong>${diagExplainLabel}</strong>${(isMathDiag || appData.currentCurriculumId === 7) ? formatPhysicsMath(diag.summary) : diag.summary}
+              <strong>${diagExplainLabel}</strong>${useSciMathFmt ? formatPhysicsMath(diag.summary) : diag.summary}
             </div>
           </div>
         `;
@@ -881,10 +900,13 @@ async function renderCurrentLessonContent(currId, chapters) {
     const chunkReadableText = isEnCurr ? getEnglishChunkReadableText(ch) : '';
     const hasReadableAudio = isEnCurr && !isActivity && /[a-zA-Z]{3,}/.test(chunkReadableText);
 
+    const rawHeading = heading.length > 50 ? heading.substring(0, 48) + '...' : heading;
+    const displayHeading = useSciMathFmt ? formatPhysicsMath(rawHeading) : rawHeading;
+
     box.innerHTML = `
       <div class="chunk-meta" ${isActivity ? 'style="background: #e6fffa; border-color: #b2f5ea;"' : ''}>
         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-          <span>📌 ${heading.length > 50 ? heading.substring(0, 48) + '...' : heading} - ${pageLabel}</span>
+          <span>📌 ${displayHeading} - ${pageLabel}</span>
           ${pageImgBtn}
         </div>
         ${hasReadableAudio ? `
@@ -1658,7 +1680,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             <div style="display: flex; align-items: center; gap: 0.5rem;">
               <span style="font-size: 1.4rem;">🧬</span>
               <div>
-                <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${bioDiagram.title}</h4>
+                <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${formatPhysicsMath(bioDiagram.title)}</h4>
                 <span style="font-size: 0.72rem; color: #15803d; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${bioDiagram.category}</span>
               </div>
             </div>
@@ -1679,13 +1701,13 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
 
           <!-- Summary & Formula -->
           <div style="background: #f0fdf4; border-right: 4px solid #16a34a; padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; color: #14532d; margin-top: 0.5rem; margin-bottom: 0.5rem; line-height: 1.5;">
-            <strong>💡 الشرح العلمي: </strong>${bioDiagram.summary}
+            <strong>💡 الشرح العلمي: </strong>${formatPhysicsMath(bioDiagram.summary)}
           </div>
 
           ${bioDiagram.formula ? `
             <div style="background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 6px; padding: 0.4rem 0.75rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
               <span style="font-size: 1rem;">🔬</span>
-              <span style="font-size: 0.82rem; font-weight: 800; color: #0e7490;">المعادلة / القاعدة الحيوية: ${bioDiagram.formula}</span>
+              <span style="font-size: 0.82rem; font-weight: 800; color: #0e7490;">المعادلة / القاعدة الحيوية: ${formatPhysicsMath(bioDiagram.formula)}</span>
             </div>
           ` : ''}
 
@@ -1693,7 +1715,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
             ${(bioDiagram.keyPoints || []).map(pt => `
               <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.74rem; color: #334155; line-height: 1.4;">
-                <span style="color: #16a34a; font-weight: 800;">✔️</span> ${pt}
+                <span style="color: #16a34a; font-weight: 800;">✔️</span> ${formatPhysicsMath(pt)}
               </div>
             `).join('')}
           </div>
@@ -1713,7 +1735,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
           <div style="display: flex; align-items: center; gap: 0.5rem;">
             <span style="font-size: 1.4rem;">🧪</span>
             <div>
-              <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${chemDiagram.title}</h4>
+              <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${formatPhysicsMath(chemDiagram.title)}</h4>
               <span style="font-size: 0.72rem; color: #059669; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${chemDiagram.category}</span>
             </div>
           </div>
@@ -1736,13 +1758,13 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
 
         <!-- Summary & Formula -->
         <div style="background: #f0fdf4; border-right: 4px solid #10b981; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: #065f46; margin-bottom: 0.5rem; line-height: 1.5;">
-          <strong>💡 الشرح العلمي: </strong>${chemDiagram.summary}
+          <strong>💡 الشرح العلمي: </strong>${formatPhysicsMath(chemDiagram.summary)}
         </div>
 
         ${chemDiagram.formula ? `
           <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.4rem 0.75rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
             <span style="font-size: 0.85rem;">⚗️</span>
-            <span style="font-size: 0.82rem; font-weight: 800; color: #1d4ed8;">الصيغة / المعادلة الكيميائية: ${chemDiagram.formula}</span>
+            <span style="font-size: 0.82rem; font-weight: 800; color: #1d4ed8;">الصيغة / المعادلة الكيميائية: ${formatPhysicsMath(chemDiagram.formula)}</span>
           </div>
         ` : ''}
 
@@ -1750,7 +1772,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
             ${(chemDiagram.keyPoints || []).map(pt => `
               <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.76rem; color: #334155; line-height: 1.4;">
-                <span style="color: #059669; font-weight: 800;">•</span> ${pt}
+                <span style="color: #059669; font-weight: 800;">•</span> ${formatPhysicsMath(pt)}
               </div>
             `).join('')}
           </div>

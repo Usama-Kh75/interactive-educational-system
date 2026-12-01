@@ -247,7 +247,7 @@ function renderQuizQuestions() {
   }
 
   const currId = currentQuizMeta.currId || Number(appData.currentCurriculumId || 3);
-  const useMathFmt = (currId === 7 || currId === 8 || currId === 10) && typeof formatPhysicsMath === 'function';
+  const useMathFmt = (typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(currId) : (currId === 7 || currId === 8 || currId === 10 || currId === 11)) && typeof formatPhysicsMath === 'function';
   const isEnCurr = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(currId) : (currId === 3);
 
   currentQuizQuestions.forEach((q, idx) => {

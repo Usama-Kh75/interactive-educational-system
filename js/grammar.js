@@ -179,12 +179,12 @@ async function renderGrammarRules() {
             <span style="background: #f0fdf4; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #86efac;">${rule.category}</span>
             <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">قاعدة علمية معتمدة</span>
           </div>
-          <h3 style="font-size: 1.05rem; font-weight: 900; color: #14532d; margin-bottom: 0.5rem;">${rule.title}</h3>
+          <h3 style="font-size: 1.05rem; font-weight: 900; color: #14532d; margin-bottom: 0.5rem;">${formatPhysicsMath(rule.title)}</h3>
           <p style="font-size: 0.84rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.75rem; background: #f8fafc; padding: 0.6rem 0.85rem; border-radius: 8px;">
-            ${rule.summary}
+            ${formatPhysicsMath(rule.summary)}
           </p>
           <div style="font-size: 0.8rem; color: var(--slate-600); line-height: 1.6; white-space: pre-line; background: #ffffff; border: 1px dashed #cbd5e1; padding: 0.75rem; border-radius: 8px;">
-            ${rule.details}
+            ${formatPhysicsMath(rule.details)}
           </div>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; font-size: 0.72rem; color: #15803d; font-weight: 700;">
@@ -250,11 +250,11 @@ async function renderGrammarRules() {
             <span class="badge" style="background: #f8fafc; color: #64748b; font-size: 0.7rem; border: 1px solid #e2e8f0;">صفحة ${rule.page || ''}</span>
           </div>
           <h3 style="margin: 0 0 0.4rem 0; font-size: 1.05rem; font-weight: 800; color: #064e3b; display: flex; align-items: center; gap: 0.4rem;">
-            <span>🧪</span> ${rule.title}
+            <span>🧪</span> ${formatPhysicsMath(rule.title)}
           </h3>
-          <p style="margin: 0 0 0.6rem 0; font-size: 0.84rem; color: #047857; font-weight: 600; line-height: 1.5;">${rule.summary}</p>
+          <p style="margin: 0 0 0.6rem 0; font-size: 0.84rem; color: #047857; font-weight: 600; line-height: 1.5;">${formatPhysicsMath(rule.summary)}</p>
           <div style="white-space: pre-wrap; font-size: 0.82rem; color: var(--slate-700); line-height: 1.7; background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-200);">
-            ${rule.details}
+            ${formatPhysicsMath(rule.details)}
           </div>
           ${(() => {
             let diag = null;
@@ -479,7 +479,7 @@ async function renderGrammarRules() {
             <span class="badge" style="background: #faf5ff; color: #7e22ce; font-size: 0.72rem; font-weight: 800;">${rule.category}</span>
             <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">الرياضيات</span>
           </div>
-          <h4 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; font-weight: 900; color: #581c87;">${rule.title}</h4>
+          <h4 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; font-weight: 900; color: #581c87;">${formatPhysicsMath(rule.title)}</h4>
           <div style="background: #faf5ff; border: 1px solid #e9d5ff; padding: 0.6rem 0.8rem; border-radius: 8px; font-size: 0.83rem; color: #6b21a8; line-height: 1.6; margin-bottom: 0.65rem;">
             <strong>💡 نص القانون والنظرية:</strong> ${formatPhysicsMath(rule.summary)}
           </div>
@@ -542,7 +542,7 @@ async function renderGrammarRules() {
             <span class="badge" style="background: #f0f9ff; color: #0369a1; font-size: 0.72rem; font-weight: 800;">${rule.category}</span>
             <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">الفيزياء</span>
           </div>
-          <h4 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; font-weight: 900; color: #075985;">${rule.title}</h4>
+          <h4 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; font-weight: 900; color: #075985;">${formatPhysicsMath(rule.title)}</h4>
           <div style="background: #f0f9ff; border: 1px solid #bae6fd; padding: 0.6rem 0.8rem; border-radius: 8px; font-size: 0.83rem; color: #0369a1; line-height: 1.6; margin-bottom: 0.65rem;">
             <strong>💡 خلاصة القانون والمفهوم:</strong> ${formatPhysicsMath(rule.summary)}
           </div>

@@ -1522,6 +1522,7 @@ function updateGlobalSubjectContextBars(curr) {
   else if (sLower.includes('chem') || sLower.includes('كيمياء')) icon = '🧪';
   else if (sLower.includes('bio') || sLower.includes('أحياء') || sLower.includes('احياء')) icon = '🧬';
 
+  const currIdNum = Number(curr.id);
   const titleText = `${curr.name} (${curr.grade || 'مرحلة دراسية'})`;
 
   // قاعة المذاكرة
@@ -1531,14 +1532,14 @@ function updateGlobalSubjectContextBars(curr) {
   const btnP1 = document.getElementById('btnStudyBranchP1');
   const btnP2 = document.getElementById('btnStudyBranchP2');
 
-  const isArCurr = curr.id === 4 || curr.id === 5;
+  const isArCurr = currIdNum === 4 || currIdNum === 5;
   if (isArCurr) {
-    if (studyTitle) studyTitle.innerHTML = 'مادة اللغة العربية - ' + (curr.id === 4 ? '<span style="color:#059669; font-weight:900;">كتاب الجزء الأول</span>' : '<span style="color:#047857; font-weight:900;">كتاب الجزء الثاني</span>') + ' <span style="font-size:0.75rem; color:var(--slate-500); font-weight:700;">(136 صفحة)</span>';
+    if (studyTitle) studyTitle.innerHTML = 'مادة اللغة العربية - ' + (currIdNum === 4 ? '<span style="color:#059669; font-weight:900;">كتاب الجزء الأول</span>' : '<span style="color:#047857; font-weight:900;">كتاب الجزء الثاني</span>') + ' <span style="font-size:0.75rem; color:var(--slate-500); font-weight:700;">(136 صفحة)</span>';
     if (studyIcon) studyIcon.innerText = '📚';
     if (arabicQuickBar) {
       arabicQuickBar.style.display = 'flex';
-      if (btnP1) btnP1.className = 'branch-pill-btn ' + (curr.id === 4 ? 'active-branch' : '');
-      if (btnP2) btnP2.className = 'branch-pill-btn ' + (curr.id === 5 ? 'active-branch' : '');
+      if (btnP1) btnP1.className = 'branch-pill-btn ' + (currIdNum === 4 ? 'active-branch' : '');
+      if (btnP2) btnP2.className = 'branch-pill-btn ' + (currIdNum === 5 ? 'active-branch' : '');
     }
   } else {
     if (studyTitle) studyTitle.innerText = titleText;
@@ -1554,11 +1555,11 @@ function updateGlobalSubjectContextBars(curr) {
 
   const voiceStudioBtn = document.getElementById('grammarVoiceStudioBtn');
   if (voiceStudioBtn) {
-    voiceStudioBtn.style.display = (curr.id === 3) ? 'inline-flex' : 'none';
+    voiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
   }
   const audioBar = document.getElementById('audioPlayerBar');
   if (audioBar) {
-    audioBar.style.display = (curr.id === 3) ? 'flex' : 'none';
+    audioBar.style.display = (currIdNum === 3) ? 'flex' : 'none';
   }
 
   // الامتحانات
@@ -1569,6 +1570,6 @@ function updateGlobalSubjectContextBars(curr) {
 
   const examsVoiceStudioBtn = document.getElementById('examsVoiceStudioBtn');
   if (examsVoiceStudioBtn) {
-    examsVoiceStudioBtn.style.display = (curr.id === 3) ? 'inline-flex' : 'none';
+    examsVoiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
   }
 }

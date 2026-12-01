@@ -103,7 +103,7 @@ const REVIEW_MODAL_CONFIGS = {
     defaultSolutionsVisible: false,
     bookOpenMode: 'page',
     showChunkBookBtn: true,
-    usePhysicsMath: false,
+    usePhysicsMath: true,
     itemTypeLabel: 'الفصل',
     theme: {
       primary: '#16a34a',
@@ -137,7 +137,7 @@ const REVIEW_MODAL_CONFIGS = {
     defaultSolutionsVisible: false,
     bookOpenMode: 'page',
     showChunkBookBtn: true,
-    usePhysicsMath: false,
+    usePhysicsMath: true,
     itemTypeLabel: 'الفصل',
     theme: {
       primary: '#059669',
@@ -589,7 +589,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
           wordsBoxHtml = `
             <div style="background: ${t.chipBg}; border: 1px dashed ${t.border}; border-radius: 8px; padding: 0.45rem 0.75rem; margin: 0.45rem 0; font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
               <strong style="color: ${t.accentText};">📦 الكلمات / الخيارات المتاحة:</strong>
-              ${ex.words_box.map(w => `<span style="background: ${t.lightBg}; border: 1px solid ${t.border}; padding: 0.18rem 0.5rem; border-radius: 5px; font-weight: 700; color: ${t.darkText};">${w}</span>`).join('')}
+              ${ex.words_box.map(w => `<span style="background: ${t.lightBg}; border: 1px solid ${t.border}; padding: 0.18rem 0.5rem; border-radius: 5px; font-weight: 700; color: ${t.darkText};">${formatReviewText(cfg, w)}</span>`).join('')}
             </div>
           `;
         }
@@ -629,7 +629,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
               <div>
                 <span class="badge" style="background: ${t.softBg}; color: ${t.accentText}; font-weight: 800; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 5px;">${ex.num || ('التمرين ' + (exIdx + 1))}</span>
-                <h4 style="display: inline; font-size: 0.92rem; font-weight: 800; margin-inline-start: 0.4rem; color: var(--slate-900);">${ex.title || ''}</h4>
+                <h4 style="display: inline; font-size: 0.92rem; font-weight: 800; margin-inline-start: 0.4rem; color: var(--slate-900);">${formatReviewText(cfg, ex.title || '')}</h4>
                 ${ex.title_ar ? `<div style="font-size: 0.78rem; color: ${t.accentText}; margin-top: 0.15rem; font-weight: 600;">${ex.title_ar}</div>` : ''}
               </div>
               <button class="unified-sol-toggle-btn exam-toggle-sol-btn" id="btn_sol_${exId}" onclick="toggleActivityCardSolutions('${exId}', ${(ex.questions || []).length})" style="background: ${t.lightBg}; color: ${t.accentText}; border: 1px solid ${t.border};">
@@ -1166,7 +1166,7 @@ async function openDiagramViewerModal(subjectKey, diagId) {
   }
 
   if (infoWrap) {
-    const useMathFmt = (subjectKey === 'math' || subjectKey === 'physics') && typeof formatPhysicsMath === 'function';
+    const useMathFmt = (subjectKey === 'math' || subjectKey === 'physics' || subjectKey === 'chemistry' || subjectKey === 'biology') && typeof formatPhysicsMath === 'function';
     const fmtDiag = (s) => useMathFmt ? formatPhysicsMath(s) : s;
     infoWrap.innerHTML = `
       <div style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
@@ -1293,7 +1293,7 @@ function renderUnifiedDiagramsGrid() {
     return;
   }
 
-  const useGridMathFmt = (cfg.key === 'math' || cfg.key === 'physics') && typeof formatPhysicsMath === 'function';
+  const useGridMathFmt = (cfg.key === 'math' || cfg.key === 'physics' || cfg.key === 'chemistry' || cfg.key === 'biology') && typeof formatPhysicsMath === 'function';
   grid.innerHTML = list.map(diag => `
     <div style="background: white; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
       <div>
