@@ -55,7 +55,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>النظام التعليمي التفاعلي الشامل <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v5.16.0 ✨</span></h1>
+          <h1>النظام التعليمي التفاعلي الشامل <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v5.17.0 ✨</span></h1>
           <p class="brand-author" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -133,160 +133,41 @@
 
     <!-- 1. تبويب الرئيسية -->
     <section id="tab-dashboard" role="tabpanel" aria-labelledby="tabBtn-dashboard">
-      <!-- 1. البانر الرئيسي العام للمنصة: ترحيبي، أنيق، ومباشر بدون تكرار -->
-      <div class="hero-banner platform-hero-banner" style="margin-bottom: 2rem;">
+      <!-- 1. البانر الرئيسي المدمج والأنيق -->
+      <div class="hero-banner platform-hero-banner hero-banner-compact" style="margin-bottom: 1.5rem;">
         <div class="hero-content-grid">
-          <!-- العمود الأيمن: الترحيب وزر البدء الواضح الوحيد -->
           <div class="hero-text-col">
-            <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; padding: 0.3rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.85rem;">
-              <span>🌟</span> المنظومة الرقمية المعتمدة لوزارة التربية العراقية
+            <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; padding: 0.28rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.7rem;">
+              <span>🌟</span> المنظومة الرقمية المعتمدة لوزارة التربية العراقية • 9 كتب • 1,251 صفحة
             </div>
-            <h2 style="font-size: 2.1rem; font-weight: 900; margin-bottom: 0.75rem; color: #ffffff; line-height: 1.3;">
+            <h2 style="font-size: 1.85rem; font-weight: 900; margin-bottom: 0.55rem; color: #ffffff; line-height: 1.3;">
               منظومة التعليم التفاعلي الشاملة
             </h2>
-            <p style="font-size: 0.96rem; line-height: 1.75; color: #e0e7ff; margin-bottom: 1.5rem; max-width: 620px;">
-              بيئة تعليمية رقمية متكاملة تواكب أرقى معايير منصات التعليم العالمية، تتيح لك دراسة المناهج المعتمدة فصلاً فصلاً، الاستماع للشروحات بالصوت البشري الفصيح، والتدريب التفاعلي على نماذج الامتحانات الوزارية الرسمية.
+            <p style="font-size: 0.92rem; line-height: 1.7; color: #e0e7ff; margin-bottom: 1.15rem; max-width: 720px;">
+              ادرس المناهج المعتمدة فصلاً فصلاً، واستمع للشروحات بالصوت البشري مع التتبع، وتدرّب على الامتحانات الوزارية والشهرية والحلول النموذجية في بيئة تعمل دون إنترنت 100%.
             </p>
             <div class="hero-actions" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-              <button type="button" class="btn-hero-primary" onclick="switchTab('curriculums')" style="font-size: 1rem; padding: 0.85rem 1.85rem; border-radius: 12px; font-weight: 900;">
-                <span>📚</span> استعراض المناهج والبدء بالدراسة ⮞
+              <button type="button" class="btn-hero-primary" onclick="openSubjectTab(appData.currentCurriculumId || 3)" style="font-size: 0.96rem; padding: 0.78rem 1.65rem; border-radius: 12px; font-weight: 900;">
+                <span>📖</span> متابعة المذاكرة الآن ⮞
               </button>
-              <button type="button" class="btn-hero-secondary" onclick="openGlobalSearchModal()">
-                <span>🔍</span> البحث الشامل في المناهج
+              <button type="button" class="btn-hero-secondary" onclick="openReportsCenterModal('progress')">
+                <span>📊</span> مركز التقارير والتصدير
               </button>
-            </div>
-          </div>
-
-          <!-- العمود الأيسر: بطاقة الهوية البصرية الأنيقة -->
-          <div class="hero-visual-col">
-            <div class="platform-visual-card">
-              <div class="platform-visual-icon-orb">
-                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-              </div>
-              <div class="platform-visual-title">بيئة تعليمية ذكية</div>
-              <div class="platform-visual-sub">مناهج معتمدة • صوت بشري • امتحانات وزارية</div>
-              
-              <div class="platform-features-grid">
-                <div class="platform-feature-badge">
-                  <span>🎧</span> صوت بشري وتتبع
-                </div>
-                <div class="platform-feature-badge">
-                  <span>📚</span> مناهج معتمدة 100%
-                </div>
-                <div class="platform-feature-badge">
-                  <span>📝</span> امتحانات وحلولها
-                </div>
-                <div class="platform-feature-badge">
-                  <span>⚡</span> يعمل دون إنترنت PWA
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 2. مركز أزرار الانتقال المباشر بين وظائف المنظومة (تصميم واجهة 2) -->
-      <div style="margin-bottom: 2.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.6rem;">
+      <!-- 2. اختيار وتفعيل المناهج الدراسية التسعة مباشرة -->
+      <div style="margin-bottom: 2rem;" id="dashboardCurriculaSection">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
           <div>
-            <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-light); color: var(--primary); padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; margin-bottom: 0.3rem;">
-              <span>🎯</span> الانتقال المباشر بالضغط على الأزرار
+            <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-light); color: var(--primary); padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; margin-bottom: 0.25rem;">
+              <span>⚡</span> اختر المادة الدراسية للبدء
             </div>
-            <h3 style="font-size: 1.25rem; font-weight: 900; color: var(--slate-900); margin: 0;">مركز وظائف وقاعات المنظومة التعليمية</h3>
+            <h3 style="font-size: 1.2rem; font-weight: 900; color: var(--slate-900); margin: 0;">المناهج والمقررات الدراسية المعتمدة (9 كتب)</h3>
           </div>
-          <span style="font-size: 0.8rem; color: var(--slate-500); font-weight: 700;">6 بوابات رئيسية بنقرة واحدة</span>
-        </div>
-
-        <div class="functions-hub-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-          <!-- بوابة 1: بوابة المناهج والمواد -->
-          <button type="button" class="function-nav-btn" onclick="switchTab('curriculums')" title="استعراض المقررات الدراسية المعتمدة">
-            <div class="func-icon-box" style="background: #e0e7ff; color: #4f46e5;">📚</div>
-            <div class="func-info">
-              <div class="func-title">
-                <span>بوابة المناهج والمواد</span>
-                <span class="func-arrow">⮞</span>
-              </div>
-              <div class="func-desc">مقررات الثاني متوسط ووحداتها</div>
-            </div>
-          </button>
-
-          <!-- بوابة 2: بنك القواعد والأحكام -->
-          <button type="button" class="function-nav-btn" onclick="switchTab('grammar')" title="بنك القواعد النحوية والصرفية واللغوية وأحكام التلاوة والمفاهيم العلمية">
-            <div class="func-icon-box" style="background: #fef3c7; color: #d97706;">💡</div>
-            <div class="func-info">
-              <div class="func-title">
-                <span>بنك القواعد والأحكام</span>
-                <span class="func-arrow">⮞</span>
-              </div>
-              <div class="func-desc">181 قاعدة ومفهوماً مدعماً بالشرح</div>
-            </div>
-          </button>
-
-          <!-- بوابة 3: قاعة الامتحانات والتقييم -->
-          <button type="button" class="function-nav-btn" onclick="switchTab('exams')" title="النماذج الامتحانية الوزارية والشهرية وتوليد الاختبارات">
-            <div class="func-icon-box" style="background: #fce7f3; color: #db2777;">📝</div>
-            <div class="func-info">
-              <div class="func-title">
-                <span>قاعة الامتحانات والتقييم</span>
-                <span class="func-arrow">⮞</span>
-              </div>
-              <div class="func-desc">نماذج وزارية معتمدة مع الحلول</div>
-            </div>
-          </button>
-
-          <!-- بوابة 4: المكتبة وقارئ الكتب المدرسية -->
-          <button type="button" class="function-nav-btn" onclick="openDigitalLibraryReader(appData.currentCurriculumId || 3, 1)" title="تصفح صفحات الكتب المدرسية الأصلية">
-            <div class="func-icon-box" style="background: #ccfbf1; color: #0d9488;">🔍</div>
-            <div class="func-info">
-              <div class="func-title">
-                <span>المكتبة وتصفح الكتب</span>
-                <span class="func-arrow">⮞</span>
-              </div>
-              <div class="func-desc">تصفح 1,054 صفحة من الكتب الأصلية</div>
-            </div>
-          </button>
-
-          <!-- بوابة 5: مركز التقارير والتصدير -->
-          <button type="button" class="function-nav-btn" onclick="openReportsCenterModal('progress')" title="تقارير تقدم الطالب، مقارنة المناهج، وطباعة وتصدير PDF/HTML/CSV/JSON">
-            <div class="func-icon-box" style="background: #dcfce7; color: #059669;">📊</div>
-            <div class="func-info">
-              <div class="func-title">
-                <span>مركز التقارير والتصدير</span>
-                <span class="func-arrow">⮞</span>
-              </div>
-              <div class="func-desc">التقدم، تدقيق المناهج، وطباعة A4</div>
-            </div>
-          </button>
-
-          <!-- بوابة 6: إعدادات المنظومة -->
-          <button type="button" class="function-nav-btn" onclick="switchTab('settings')" title="تخصيص النظام وإدارة البيانات والنسخ الاحتياطي">
-            <div class="func-icon-box" style="background: #f1f5f9; color: #475569;">⚙️</div>
-            <div class="func-info">
-              <div class="func-title">
-                <span>إعدادات المنظومة</span>
-                <span class="func-arrow">⮞</span>
-              </div>
-              <div class="func-desc">المظهر الليلي، الوصولية، والحفظ</div>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <!-- 3. مركز أزرار الانتقال بين المناهج والمقررات (تصميم واجهة 2) -->
-      <div style="margin-bottom: 2.25rem;" id="dashboardCurriculaSection">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.6rem;">
-          <div>
-            <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-light); color: var(--primary); padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; margin-bottom: 0.3rem;">
-              <span>⚡</span> أزرار اختيار وتفعيل المناهج
-            </div>
-            <h3 style="font-size: 1.25rem; font-weight: 900; color: var(--slate-900); margin: 0;">الانتقال السريع بين المناهج الدراسية</h3>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('curriculums')" style="font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;">
-            <span>📚</span> استعراض بوابة المناهج الكاملة ⮞
-          </button>
+          <span style="font-size: 0.78rem; color: var(--slate-500); font-weight: 700;">انقر على أي مادة لمعاينة تفاصيلها وأدواتها</span>
         </div>
 
         <!-- شريط أزرار المناهج الدراسية المعتمدة -->
@@ -300,102 +181,58 @@
         </div>
       </div>
 
-      <!-- 4. أقسام العرض المؤسسي لبيئة وطبيعة النظام التعليمية (تصميم مستوحى من كبرى الشركات العالمية) -->
-      <div style="margin-bottom: 2.5rem;">
-        <div style="margin-bottom: 1.5rem;">
-          <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; margin-bottom: 0.4rem;">
-            <span>🎓</span> ركائز وبيئة التعلم الرقمية
+      <!-- 3. البوابات البصرية التفاعلية الثلاث لأركان المنظومة -->
+      <div style="margin-bottom: 2rem;">
+        <div style="margin-bottom: 1rem;">
+          <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.22rem 0.7rem; border-radius: 9999px; font-size: 0.74rem; font-weight: 800; margin-bottom: 0.35rem;">
+            <span>🎓</span> بوابات التعلم التفاعلية
           </div>
-          <h3 style="font-size: 1.45rem; font-weight: 900; color: var(--slate-900); margin: 0 0 0.35rem;">
-            بيئة دراسية متكاملة ترتقي بتجربة الطالب
+          <h3 style="font-size: 1.25rem; font-weight: 900; color: var(--slate-900); margin: 0;">
+            ثلاث بوابات مباشرة لبيئة الدراسة والكتب والامتحانات
           </h3>
-          <p style="font-size: 0.88rem; color: var(--slate-600); line-height: 1.65; margin: 0; max-width: 840px;">
-            لوحات فوتوغرافية توضيحية تعكس طبيعة وأركان النظام التعليمي (قاعة الصف • المكتبة الرقمية • قاعة الامتحانات) لتمكين الطالب والمعلم من الاستفادة القصوى عبر أزرار الانتقال الحصرية.
-          </p>
         </div>
 
-        <div class="enterprise-features-container">
-          
-          <!-- الركيزة 1: قاعة المحاضرات والصف الدراسي الذكي -->
-          <div class="enterprise-feature-block">
-            <!-- اللوحة البصرية التوضيحية لبيئة التعلم (غير تفاعلية ونقية تماماً) -->
-            <div class="feature-showcase-visual">
-              <img src="./book_images/atmosphere_classroom.jpeg" alt="قاعة الصف الدراسي التفاعلي - طلاب العلم نور" loading="lazy">
+        <div class="visual-portals-grid">
+          <button type="button" class="visual-portal-card" onclick="openSubjectTab(appData.currentCurriculumId || 3)" aria-label="فتح قاعة المذاكرة والدروس">
+            <div class="visual-portal-media">
+              <img src="./book_images/atmosphere_classroom.jpeg" alt="قاعة المذاكرة والدروس" loading="lazy">
+              <span class="visual-portal-stat indigo">📖 347 درساً • 4,945 سؤالاً محلولاً</span>
             </div>
-
-            <!-- المحتوى النصي التوضيحي -->
-            <div class="feature-showcase-content">
-              <div class="feature-category-badge indigo">
-                <span>📖</span> ركيزة الشرح والمذاكرة
-              </div>
-              <h4 class="feature-block-title">قاعة الصف والمحاضرات التفاعلية المتطورة</h4>
-              <div class="feature-block-sub">محاكاة ذكية لأجواء الفصل الدراسي مع تفكيك المناهج الوزارية</div>
-              <p class="feature-block-desc">
-                تفكيك المنهج الدراسي إلى وحدات معرفية مركزة ومترابطة، مدعومة بالشروحات المرئية والبطاقات المفاهيمية الذكية التي تعزز الاستيعاب وتعين الطالب على الربط المنطقي بين النظري والتطبيقي.
-              </p>
-              <div class="feature-pills-row">
-                <span class="feature-pill-item">✨ تقسيم منهجي متسلسل</span>
-                <span class="feature-pill-item">👥 تفاعل دراسي حي</span>
-                <span class="feature-pill-item">💡 ربط النظري بالتطبيقي</span>
-              </div>
+            <div class="visual-portal-body">
+              <div class="visual-portal-title">قاعة المذاكرة والدروس</div>
+              <p class="visual-portal-desc">شروحات الكتب المنهجية، المعرض البصري، الحلول النموذجية، والمعلم الذكي الموثق.</p>
+              <span class="visual-portal-cta">دخول قاعة المذاكرة ⮞</span>
             </div>
-          </div>
+          </button>
 
-          <!-- الركيزة 2: المكتبة الرقمية وتصفح الكتب المدرسية الأصلية -->
-          <div class="enterprise-feature-block reverse-layout">
-            <!-- المحتوى النصي التوضيحي -->
-            <div class="feature-showcase-content">
-              <div class="feature-category-badge teal">
-                <span>📚</span> ركيزة المطالعة والأصول المعتمدة
-              </div>
-              <h4 class="feature-block-title">المكتبة الرقمية وتصفح الكتب المدرسية الأصلية</h4>
-              <div class="feature-block-sub">1,054 صفحة أصلية مصورة بدقة عالية مع الصوت البشري الفصيح</div>
-              <p class="feature-block-desc">
-                استعراض صفحات الكتاب المعتمد بجودة عالية كما طبعتها وزارة التربية، مع محرك قراءة صوتي بشري فائق الدقة يظلل الكلمات لحظة بلحظة لترسيخ النطق والمفردات والمطالعة المفتوحة.
-              </p>
-              <div class="feature-pills-row">
-                <span class="feature-pill-item">📘 1,054 صفحة أصلية معتمدة</span>
-                <span class="feature-pill-item">🎧 تتبع الكلمات الصوتي المباشر</span>
-                <span class="feature-pill-item">🔍 تقليب وتكبير وتصفح الصفحات</span>
-              </div>
+          <button type="button" class="visual-portal-card" onclick="openDigitalLibraryReader(appData.currentCurriculumId || 3, 1)" aria-label="فتح المكتبة الرقمية للكتب الأصلية">
+            <div class="visual-portal-media">
+              <img src="./book_images/atmosphere_library.jpeg" alt="المكتبة الرقمية للكتب الأصلية" loading="lazy">
+              <span class="visual-portal-stat teal">📚 1,251 صفحة أصلية • 9 كتب</span>
             </div>
-
-            <!-- اللوحة البصرية التوضيحية لبيئة التعلم (غير تفاعلية ونقية تماماً) -->
-            <div class="feature-showcase-visual">
-              <img src="./book_images/atmosphere_library.jpeg" alt="المكتبة الرقمية والمطالعة المفتوحة" loading="lazy">
+            <div class="visual-portal-body">
+              <div class="visual-portal-title">المكتبة الرقمية للكتب الأصلية</div>
+              <p class="visual-portal-desc">تصفح وتكبير صفحات الكتب الوزارية بدقة عالية مع القراءة الصوتية للإنجليزية.</p>
+              <span class="visual-portal-cta">تصفح الكتب الأصلية ⮞</span>
             </div>
-          </div>
+          </button>
 
-          <!-- الركيزة 3: قاعة الامتحانات الرسمية والتقييم الذاتي -->
-          <div class="enterprise-feature-block">
-            <!-- اللوحة البصرية التوضيحية لبيئة التعلم (غير تفاعلية ونقية تماماً) -->
-            <div class="feature-showcase-visual">
-              <img src="./book_images/atmosphere_exam.jpeg" alt="قاعة الامتحانات والتقييم الذاتي" loading="lazy">
+          <button type="button" class="visual-portal-card" onclick="switchTab('exams')" aria-label="فتح قاعة الامتحانات والتقييم">
+            <div class="visual-portal-media">
+              <img src="./book_images/atmosphere_exam.jpeg" alt="قاعة الامتحانات والتقييم" loading="lazy">
+              <span class="visual-portal-stat emerald">📝 26 نموذجاً • 640 سؤالاً تفاعلياً</span>
             </div>
-
-            <!-- المحتوى النصي التوضيحي -->
-            <div class="feature-showcase-content">
-              <div class="feature-category-badge emerald">
-                <span>📝</span> ركيزة التقييم والجاهزية
-              </div>
-              <h4 class="feature-block-title">قاعة الامتحانات الرسمية والتقييم الذاتي</h4>
-              <div class="feature-block-sub">نماذج وزارية موثقة وتصحيح تفاعلي فوري مع طباعة الورقة</div>
-              <p class="feature-block-desc">
-                تدريب مكثف على الأسئلة الوزارية والشهرية السابقة وحلولها النموذجية، مع إمكانية طباعة الورقة الامتحانية بيضاء خالية من الحلول للاختبار المنزلي الواقعي مع مؤقت تدريبي ذكي.
-              </p>
-              <div class="feature-pills-row">
-                <span class="feature-pill-item">📑 نماذج امتحانية حقيقية</span>
-                <span class="feature-pill-item">⏱️ مؤقت تدريبي للاختبار</span>
-                <span class="feature-pill-item">🖨️ طباعة الورقة بيضاء</span>
-              </div>
+            <div class="visual-portal-body">
+              <div class="visual-portal-title">قاعة الامتحانات والتقييم</div>
+              <p class="visual-portal-desc">نماذج امتحانية وزارية وفصلية مع الطباعة، واختبارات ذكية بمؤقت وتصحيح فوري.</p>
+              <span class="visual-portal-cta">فتح قاعة الامتحانات ⮞</span>
             </div>
-          </div>
-
+          </button>
         </div>
       </div>
 
-      <!-- 3. إحصائيات المنصة الشاملة -->
-      <div style="margin-bottom: 2rem;">
+      <!-- 4. إحصائيات المنصة الشاملة -->
+      <div style="margin-bottom: 1.5rem;">
         <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--slate-900); margin: 0 0 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
           <span>📊</span> إحصائيات المنظومة التعليمية
         </h4>
@@ -417,7 +254,7 @@
           <div class="card stat-item">
             <div>
               <div class="lbl">الدروس التفاعلية</div>
-              <div class="val" id="statLessons">325</div>
+              <div class="val" id="statLessons">347</div>
             </div>
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           </div>
@@ -520,6 +357,21 @@
             <button type="button" class="branch-pill-btn" id="btnStudyBranchP2" onclick="onCurriculumSelectChange(5)" style="flex: 1; justify-content: center; font-size: 0.72rem; padding: 0.25rem 0.4rem;">
               📗 الجزء الثاني
             </button>
+          </div>
+          <!-- شريط البحث السريع بالصفحات والفصول ضمن المنهج -->
+          <div id="studyTreeSearchBar" class="study-tree-search-bar">
+            <div class="study-tree-search-wrap">
+              <span class="study-tree-search-icon" aria-hidden="true">🔎</span>
+              <input type="search" id="studyTreeSearchInput" class="study-tree-search-input" autocomplete="off" aria-label="ابحث بفصل أو درس أو رقم صفحة ضمن المنهج" placeholder="ابحث بفصل، درس، أو صفحة (مثل 45 أو نشاط 24)..." oninput="onStudyTreeSearchInput(this.value)">
+              <button type="button" id="studyTreeSearchClearBtn" class="study-tree-clear-btn hidden" onclick="clearStudyTreeSearch()" aria-label="مسح بحث الفهرس" title="مسح">✕</button>
+            </div>
+            <div id="studyEnglishBookFilter" class="study-en-book-filter" style="display: none;" role="group" aria-label="تصفية كتب اللغة الإنجليزية">
+              <button type="button" class="study-en-filter-btn active" data-book-filter="all" aria-pressed="true" onclick="setStudyEnglishBookFilter('all')">الكل</button>
+              <button type="button" class="study-en-filter-btn" data-book-filter="student" aria-pressed="false" onclick="setStudyEnglishBookFilter('student')">📖 كتاب الطالب SB</button>
+              <button type="button" class="study-en-filter-btn" data-book-filter="activity" aria-pressed="false" onclick="setStudyEnglishBookFilter('activity')">📝 كراس النشاط AB</button>
+            </div>
+            <div id="studyQuickJumpBar" class="study-quick-jump-bar hidden"></div>
+            <div id="studyTreeFilterStatus" class="study-tree-filter-status hidden" aria-live="polite"></div>
           </div>
           <div class="panel-body" id="chaptersTreeContainer">
             <!-- فصول ودروس المنهج -->
@@ -661,12 +513,6 @@
             </div>
           </div>
 
-          <!-- شريط توضيحي لفائدة القسم وكيفية الاستفادة منه -->
-          <div style="padding: 0.5rem 0.75rem; background: #eff6ff; border-bottom: 1px solid #dbeafe; font-size: 0.72rem; color: #1e40af; line-height: 1.45; display: flex; align-items: flex-start; gap: 0.35rem;">
-            <span style="font-size: 0.85rem;">💡</span>
-            <div><strong>فائدة هذا القسم:</strong> اسأل المعلم الذكي عن أي مفردة أو قاعدة أو حوار في الدرس ليجيبك فوراً مع توثيق الصفحة في الكتاب، ويمكنك إخفاء اللوحة في أي وقت بنقر زر <strong>«✖️ إخفاء»</strong> أعلاه لتوسيع شاشة القراءة.</div>
-          </div>
-
           <div style="padding: 0.4rem 0.75rem; background: var(--slate-100); border-bottom: 1px solid var(--slate-200); display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
             <label for="explanationLevelSelect">مستوى الشرح:</label>
             <select id="explanationLevelSelect" aria-label="اختيار مستوى الشرح" style="font-size: 0.75rem; padding: 0.15rem 0.3rem; border-radius: 4px; border: 1px solid var(--slate-300);">
@@ -701,29 +547,15 @@
 
     <!-- 4. تبويب القواعد المهمة (Grammar & Rules) -->
     <section id="tab-grammar" class="hidden" role="tabpanel" aria-labelledby="tabBtn-grammar">
-      
-      <!-- شريط سياق المادة الدراسية الحالية -->
-      <div class="subject-context-bar">
-        <div style="display: flex; align-items: center; gap: 0.65rem;">
-          <span style="font-size: 1.5rem;" id="grammarActiveSubjectIcon">📘</span>
-          <div>
-            <span style="font-size: 0.72rem; color: var(--slate-500); display: block; font-weight: 700;">المادة الدراسية النشطة حالياً:</span>
-            <strong style="color: var(--slate-800); font-size: 0.95rem;" id="grammarActiveSubjectTitle">اللغة الإنجليزية (English for Iraq - الثاني متوسط)</strong>
-          </div>
-        </div>
-        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-          <button type="button" class="btn btn-secondary btn-sm" id="grammarVoiceStudioBtn" onclick="openVoiceStudioModal()" style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.78rem; font-weight: 700;">
-            <span>🎙️</span> استوديو الصوت
-          </button>
-        </div>
-      </div>
-
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
         <div>
           <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--slate-900);" id="grammarSectionTitle">💡 المرجع الشامل للقواعد والوظائف اللغوية</h2>
           <p style="font-size: 0.85rem; color: var(--slate-500);" id="grammarSectionSubtitle">شرح وافٍ لكافة القواعد المقررة بالمنهج مع الصيغ النحوية، الأمثلة، وتدريبات الفهم الفورية.</p>
         </div>
-        <div class="grammar-search-wrap" style="display: flex; gap: 0.5rem; align-items: center;">
+        <div class="grammar-search-wrap" style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="grammarVoiceStudioBtn" onclick="openVoiceStudioModal()" style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.78rem; font-weight: 700;">
+            <span>🎙️</span> استوديو الصوت
+          </button>
           <input type="text" id="grammarSearchInput" class="form-control grammar-search-input" aria-label="ابحث في القواعد والمفاهيم" placeholder="ابحث في القواعد..." oninput="filterGrammarRules()">
         </div>
       </div>
@@ -754,23 +586,6 @@
 
     <!-- 5. تبويب نماذج الامتحانات والتقييم -->
     <section id="tab-exams" class="hidden" role="tabpanel" aria-labelledby="tabBtn-exams">
-      
-      <!-- شريط سياق المادة الدراسية الحالية -->
-      <div class="subject-context-bar">
-        <div style="display: flex; align-items: center; gap: 0.65rem;">
-          <span style="font-size: 1.5rem;" id="examsActiveSubjectIcon">📘</span>
-          <div>
-            <span style="font-size: 0.72rem; color: var(--slate-500); display: block; font-weight: 700;">المادة الدراسية النشطة:</span>
-            <strong style="color: var(--slate-800); font-size: 0.95rem;" id="examsActiveSubjectTitle">اللغة الإنجليزية (English for Iraq - الثاني متوسط)</strong>
-          </div>
-        </div>
-        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-          <button type="button" class="btn btn-secondary btn-sm" id="examsVoiceStudioBtn" onclick="openVoiceStudioModal()" style="display: none; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.78rem; font-weight: 700;">
-            <span>🎙️</span> استوديو الصوت
-          </button>
-        </div>
-      </div>
-
       <!-- رأس مركز الامتحانات -->
       <div style="background: white; border: 1px solid var(--slate-200); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
@@ -785,13 +600,18 @@
           </div>
           
           <!-- أزرار التبديل بين نماذج الامتحانات السابقة والاختبار التفاعلي -->
-          <div class="past-exams-subnav" style="margin-bottom: 0;">
-            <button type="button" class="past-exams-subnav-btn active" id="btnSubtabPastExams" onclick="switchExamSubtab('past-exams')">
-              <span>📑</span> نماذج الامتحانات السابقة وحلولها
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="examsVoiceStudioBtn" onclick="openVoiceStudioModal()" style="display: none; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.78rem; font-weight: 700;">
+              <span>🎙️</span> استوديو الصوت
             </button>
-            <button type="button" class="past-exams-subnav-btn" id="btnSubtabInteractive" onclick="switchExamSubtab('interactive')">
-              <span>⚡</span> الاختبار التدريبي الفوري
-            </button>
+            <div class="past-exams-subnav" style="margin-bottom: 0;">
+              <button type="button" class="past-exams-subnav-btn active" id="btnSubtabPastExams" onclick="switchExamSubtab('past-exams')">
+                <span>📑</span> نماذج الامتحانات السابقة وحلولها
+              </button>
+              <button type="button" class="past-exams-subnav-btn" id="btnSubtabInteractive" onclick="switchExamSubtab('interactive')">
+                <span>⚡</span> الاختبار التدريبي الفوري
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1148,7 +968,7 @@
                 <div style="font-size: 0.75rem; color: var(--slate-500);">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
               </div>
             </div>
-            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v5.16.0</span>
+            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v5.17.0</span>
           </div>
           
           <p style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.6; margin-bottom: 1rem;">
@@ -1173,75 +993,22 @@
         <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem; font-size: 0.8rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
             <span style="font-weight: 700; color: var(--slate-800);">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v5.16.0</span>
+            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v5.17.0</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; color: var(--slate-600);">
             <span>المهندس المعد للنظام:</span>
             <strong style="color: var(--primary);">إعداد المهندس أسامة خليل هاشم</strong>
           </div>
           
-          <div style="font-size: 0.75rem; font-weight: 700; color: var(--slate-500); margin-bottom: 0.4rem;">سجل التحديثات والإضافات:</div>
-          <div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.75rem; color: var(--slate-600);">
-            <div>• <strong style="color: var(--primary);">v5.13.3 (نوفمبر 2026):</strong> تطوير محرك القراءة المتتبعة في منهج اللغة الإنجليزية واستبدال المؤشر الزمني التخميني بالتتبع المتزامن 100% جملةً بجملة عبر أحداث النطق الفعلية (<code>onstart</code>/<code>onend</code>) دون أي تأخير مصطنع، وتثبيت شاشة المتابعة المباشرة والحفاظ على تنسيق نصوص الدرس، وتحديث عامل الخدمة <code>interactive-edu-pwa-v5.13.3</code> - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.13.2 (نوفمبر 2026):</strong> قصر زر «استمع للسؤال» في الاختبارات التفاعلية على أسئلة منهج اللغة الإنجليزية فقط وإخفاؤه في الرياضيات وبقية المناهج غير الإنجليزية، مع تنظيف علامات الفراغات والشروح الجانبية قبل النطق وتحديث عامل الخدمة <code>interactive-edu-pwa-v5.13.2</code> - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.13.1 (نوفمبر 2026):</strong> إصلاح شامل لاتجاه عرض الجذور والمعادلات الرياضية في النصوص العربية عبر عزل التعابير الرياضية والفيزيائية باتجاه LTR معزول (<code>.math-ltr</code> / <code>unicode-bidi: isolate</code>) في قاعة المذاكرة والتمارين والاختبارات التفاعلية وبنك القوانين والرسوم التوضيحية والامتحانات الرسمية والبحث والتقارير، مع تحديث عامل الخدمة <code>interactive-edu-pwa-v5.13.1</code> - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.13.0 (نوفمبر 2026):</strong> استخراج وربط صور صفحات كتاب الرياضيات الموحد (196 صفحة أصلية بدقة 150 DPI في book_images/math/page_1.jpeg .. page_196.jpeg)، وربط كافة صفحات المحتوى (ص 4–194) بمقاطع الدروس الـ 51 ومراجعات الفصول السبعة في curriculum_data_math.js، وتفعيل عارض الصفحات والمكتبة الرقمية والمعرض البصري وغلاف الكتاب، وتحديث تقارير التدقيق الحي وعامل الخدمة interactive-edu-pwa-v5.13.0 - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.12.0 (نوفمبر 2026):</strong> المراجعة الشاملة النهائية وتوحيد بيانات المنظومة: تفعيل وتضمين صفحة 120 من كتاب اللغة الإنجليزية (book_images/page_120.jpeg) وضبط الحد الأقصى لكتاب الطالب إلى 120 صفحة في المكتبة الرقمية والتقارير، وتوحيد وصف منهج الرياضيات المعتمد ككتاب واحد موحد من 7 فصول (51 درساً و 635 سؤالاً و 17 لوحة SVG) في الواجهة والبيانات والمعلم الذكي، ومطابقة عداد دروس الكيمياء في config.js (21 درساً) ودروس الإنجليزية في reports.js (84 درساً) وتحديث الدليل - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.11.0 (نوفمبر 2026):</strong> معالجة الفجوات المتبقية في التربية الإسلامية (ربط صفحات المحتوى 46، 68، 74، 96 بمقاطعها لتغطية 100% من ص 4–118)، واللغة الإنجليزية (ربط صفحات كتاب الطالب الداخلية 40، 42، 81، 83، 84، 85 وتفعيل نافذة المراجعات الموحدة للوحدات الثماني مع شريط فتح صفحات الكتاب والكراس)، وموازنة تمارين اللغة العربية الجزء الأول عبر الوحدات التسع لتصل إلى 70 بطاقة و 255 سؤالاً محلولاً (بمعدل 24–38 سؤالاً لكل وحدة) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.10.0 (نوفمبر 2026):</strong> تحويل مراجعات الدروس الـ 14 (أختبر معلوماتي والتفكير الناقد) في منهج الفيزياء إلى 28 بطاقة تمارين تفاعلية مع 110 سؤالاً محلولاً ليصل إجمالي الفيزياء إلى 20 درساً تفاعلياً (60 بطاقة و 259 سؤالاً محلولاً) مع تحديث نافذة المراجعات إلى وضع unit-exercises، ومعالجة الفجوات المتبقية في اللغة العربية (الجزء الثاني): استبدال تكرار «الميزان الصرفي» بقاعدة «الممنوع من الصرف» في بنك القواعد، وإسناد تمارين مطالعة «وصف الربيع لأبي تمام» (5042) مع حلول نشاط الفهم والاستيعاب والتمرينات الـ 6 لتصل العربية ج2 إلى 70 بطاقة و 142 سؤالاً محلولاً - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.9.0 (نوفمبر 2026):</strong> استكمال التمارين التفاعلية وحلول مراجعات الدروس والفصول وأسئلة التفكير الناقد والأنشطة لمنهج الكيمياء (الفصول 1 إلى 6: 21 درساً تفاعلياً بتغطية 100%، 48 بطاقة تمارين و 203 سؤالاً محلولاً وفق الكتاب الوزاري)، وربط جميع صفحات المحتوى الدراسي المتبقية (5 إلى 96)، وتحديث قاعة المذاكرة ونافذة المراجعات وتقرير التدقيق - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.8.0 (نوفمبر 2026):</strong> استكمال التمارين التفاعلية وحلول الأنشطة الصفية ومراجعات الدروس والفصول لمنهج الاجتماعيات (الفصول 1 إلى 6: 39 درساً تفاعلياً بتغطية 100%، 71 بطاقة تمارين و 164 سؤالاً محلولاً وفق الكتاب الوزاري)، وربط جميع صفحات المحتوى الدراسي المتبقية (4 إلى 139)، وتحديث نافذة المراجعات وتقرير التدقيق - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.7.0 (نوفمبر 2026):</strong> استكمال التمارين التفاعلية وحلول مراجعات الدروس وأسئلة التفكير الناقد ومراجعات الفصول لمنهج علم الأحياء (الفصول 1 إلى 7: 21 درساً تفاعلياً بتغطية 100%، 56 بطاقة تمارين و 260 سؤالاً محلولاً وفق الكتاب الوزاري)، وربط جميع صفحات المحتوى الدراسي (4 إلى 92) بمقاطع الدروس، وتحديث نافذة المراجعات وتقرير التدقيق - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.6.0 (نوفمبر 2026):</strong> استكمال حلول تمارين ومراجعات منهج الرياضيات (الجزء الثاني: الفصول 5 إلى 7) ومطابقته مع الكتاب الوزاري ليصل إجمالي الدروس إلى 51 درساً و 635 سؤالاً محلولاً عبر 218 بطاقة تمارين (تغطية 100%)، مع إدراج بنك الرسوم الهندسية والبيانية SVG (17 لوحة) مدمجة في الدروس والمعرض والبحث الشامل - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.5.0 (نوفمبر 2026):</strong> استكمال حلول تمارين ومراجعات منهج الرياضيات (الجزء الأول: الفصول 1 إلى 4: 28 درساً و 385 سؤالاً محلولاً) وفق فقرات الكتاب الوزاري، مع تطوير عرض التمارين وتحديث مركز المراجعات - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.4.0 (نوفمبر 2026):</strong> تطوير معمارية النظام والأداء (الدفعة الخامسة): الوضع الليلي المحسّن (js/theme.js) مع التبديل التلقائي وتخفيف وهج صفحات الكتب والتباين العالي، جودة الطباعة الفائقة A4 RTL بـ 5 أوضاع نظيفة، ومركز التقارير والتصدير (js/reports.js) لتقارير التقدم والاختبارات والدرس وتدقيق المناهج التسعة بصيغ PDF/HTML/CSV/JSON - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.3.0 (نوفمبر 2026):</strong> تطوير معمارية النظام والأداء (الدفعة الرابعة): شريط تنقل سفلي وأدراج منزلقة متجاوبة للجوال بدون تجاوز أفقي مع دعم السحب باللمس، محرك البحث الشامل أوفلاين (js/search.js) باختصار Ctrl+K وفهرسة كسولة عبر المواد التسع، ووحدة إمكانية الوصول WCAG 2.1 AA (js/a11y.js) مع حصر التركيز وحجم الخط والتباين العالي وتقليل الحركة - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.2.0 (نوفمبر 2026):</strong> تطوير معمارية النظام والأداء (الدفعة الثالثة): تقسيم index.html إلى css/styles.css و 11 وحدة js/ نظيفة، تفعيل التحميل الكسول لملفات المناهج والرسوم والاختبارات عبر CurriculumLoader، وتوحيد نوافذ المراجعات الثماني ومعارض الرسوم الستة مع إصلاح مراجعات الكيمياء والانتقال المباشر للدروس - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.1.2 (نوفمبر 2026):</strong> تحسينات الاستقرار والأمان والأداء: تقليص حجم التخزين المحلي (localStorage) لأقل من 1 ك.ب مع الترحيل التلقائي وتصدير Blob، إصلاح تكرار بطاقات المواد وتفعيل شريط مواد بنك القواعد ومزامنة شريط الامتحانات، إضافة التعقيم escapeHtml وسمات الوصولية aria-* وإغلاق Escape لجميع النوافذ، وتقليص version.json - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.1.1 (نوفمبر 2026):</strong> إصلاحات حرجة واستقرار شامل: خلط خيارات الاختبارات التفاعلية الـ 640، تفعيل نوافذ الرسوم ومراجعات علم الأحياء الـ 11، إصلاح شبكة القفز والشهادة والطباعة والصوت العربي في الاختبارات، إصلاح تحديث PWA وعزل مخازن عامل الخدمة ومفاتيح localStorage وتنسيق المعلم الذكي - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.1.0 (نوفمبر 2026):</strong> تدشين المنظومة الشاملة للاختبارات التفاعلية المنهجية لجميع مواد الصف الثاني المتوسط الـ 9 (64 فصلاً، 640 سؤالاً مع التفسيرات والمؤقت والتصحيح الفوري) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v5.0.0 (نوفمبر 2026):</strong> المراجعة الشاملة وتكامل بنوك الامتحانات الوزارية للكيمياء والأحياء ومحركات المعلم الذكي لجميع المواد - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.9.0 (نوفمبر 2026):</strong> تدشين وإدراج منهج علم الأحياء للصف الثاني المتوسط كاملاً (3 وحدات، 7 فصول، 14 درساً، 17 لوحة SVG، 92 صفحة أصلية، والحلول النموذجية الشاملة) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.8.0 (نوفمبر 2026):</strong> تدشين وإدراج منهج الكيمياء للصف الثاني المتوسط كاملاً (3 وحدات، 6 فصول، 15 درساً، 16 لوحة SVG، 96 صفحة أصلية، وبنك المفاهيم والحلول النموذجية) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.7.0 (نوفمبر 2026):</strong> تدشين وإدراج منهج الاجتماعيات للصف الثاني المتوسط كاملاً (6 فصول، 39 درساً، 140 صفحة أصلية، والحلول النموذجية وبنك المفاهيم) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.6.0 (نوفمبر 2026):</strong> تدشين وإدراج منهج الرياضيات للصف الثاني المتوسط كاملاً (7 فصول معتمدة تغطي الجزأين الأول والثاني، 43 درساً، 22 قانوناً ونظرية، والحلول النموذجية) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.5.0 (نوفمبر 2026):</strong> إدراج وتكامل الحلول النموذجية الشاملة لمناقشات ومراجعات التربية الإسلامية (6 وحدات، 37 مبحثاً و 192 سؤالاً) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.4.0 (نوفمبر 2026):</strong> إدراج وتكامل الحلول النموذجية لمراجعات وتمرينات اللغة العربية (الجزء الثاني) كاملاً (9 وحدات، 69 تمريناً و 135 سؤالاً وإعراباً) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.3.0 (نوفمبر 2026):</strong> إدراج وتكامل الحلول النموذجية لمراجعات الفصول في مادة اللغة العربية (الجزء الأول) للصف الثاني المتوسط كاملاً (9 وحدات شاملة: 67 تمريناً و 147 سؤالاً مع الإعراب والتطبيق والشواهد والتفكير الناقد) - إعداد المهندس أسامة خليل هاشم.</div>
-                      <div>• <strong style="color: var(--primary);">v4.2.0 (نوفمبر 2026):</strong> إدراج وتكامل الحلول النموذجية لمراجعات الفصول في مادة الفيزياء للصف الثاني المتوسط كاملاً (6 فصول شاملة: 32 تمريناً و 149 سؤالاً نموذجياً مع القوانين والمسائل الحسابية خطوة بخطوة وتفسير الأشكال والتفكير الناقد) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.1.0 (نوفمبر 2026):</strong> استكمال إدراج تمارين وحلول كراس النشاط للوحدة الثامنة في منهج اللغة الإنجليزية كاملاً مع الحلول النموذجية التفاعلية وإتمام كراس النشاط بالكامل (127 صفحة) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v4.0.0 (نوفمبر 2026):</strong> استكمال إدراج تمارين وحلول كراس النشاط للوحدتين السادسة والسابعة في منهج اللغة الإنجليزية كاملاً مع الحلول النموذجية التفاعلية وصور الصفحات بدقة عالية - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.9.0 (نوفمبر 2026):</strong> استكمال إدراج تمارين وحلول كراس النشاط للوحدتين الرابعة والخامسة في منهج اللغة الإنجليزية كاملاً مع الحلول النموذجية التفاعلية - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.5.0 (أكتوبر 2026):</strong> تصميم واجهة 2: اعتماد الأزرار الحصرية للانتقال بين الوظائف والمناهج وجعل الصور توضيحية فقط تعكس طبيعة النظام التعليمي - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.4.2 (أكتوبر 2026):</strong> تطوير طريقة عرض واختيار المناهج على الهواتف الذكية بنظام التبويبات الفردية وشريط الوصول السريع بالرئيسية - إعداد المهندس أسامة خليل هاشم.</div>
-              <div>• <strong style="color: var(--primary);">v3.4.1 (أكتوبر 2026):</strong> تخصيص الواجهات وإلغاء أزرار القراءة الصوتية وفلاتر الإنجليزية من مناهج اللغة العربية والتربية الإسلامية وحصر الصوت بمنهج اللغة الإنجليزية - إعداد المهندس أسامة خليل هاشم.</div>
-              <div>• <strong style="color: var(--primary);">v3.4.0 (أكتوبر 2026):</strong> توحيد إحصائيات المنظومة التعليمية الشاملة لكافة المناهج واعتماد 61 قاعدة ومفهوماً موثقاً لغوياً ونحوياً - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.3.3 (أكتوبر 2026):</strong> تخصيص قارئ تفاعلي مستقل للمكتبة الرقمية وتصفح الكتب المدرسية مع القراءة الصوتية الفصيحة، والمزامنة الشاملة لشارات الإصدار في كامل واجهات النظام - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.3.2 (أكتوبر 2026):</strong> تدشين اللوحات الفوتوغرافية الواقعية المعبرة عن بيئة التعلم وشعار «العلم نور»، وإطلاق قارئ المكتبة الرقمية وتصفح الكتب المدرسية مع الاستماع الفوري، وتطهير قائمة المناهج من التكرار - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.3.1 (أكتوبر 2026):</strong> إعادة هيكلة واجهة اختيار منهج اللغة العربية لتكون بمفتاح موحد يتفرع منه الجزء الأول والجزء الثاني بسلاسة وأناقة تامة - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.3.0 (أكتوبر 2026):</strong> تدشين وإدراج مادة اللغة العربية للصف الثاني المتوسط بالكامل بجزأيها الأول والثاني مع 80 درساً شاملاً و 272 صفحة أصلية وبنك القواعد النحوية والصرفية - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v3.2.0 (أكتوبر 2026):</strong> تدشين الوحدة الثامنة المراجعة الشاملة 2 والامتحان الوزاري النهائي الشامل 100 درجة.</div>
-            <div>• <strong style="color: var(--primary);">v3.1.0 (أكتوبر 2026):</strong> تدشين وإنجاز الوحدة السابعة بالكامل: العالم من حولنا والبيئة (11 درساً شاملاً).</div>
-            <div>• <strong style="color: var(--primary);">v3.0.0 (أكتوبر 2026):</strong> تدشين وإنجاز الوحدة السادسة بالكامل: المهن والوظائف (11 درساً شاملاً).</div>
-            <div>• <strong style="color: var(--primary);">v2.9.0 (أكتوبر 2026):</strong> تدشين وإنجاز الوحدة الخامسة بالكامل: تلقي وإرسال المعلومات (11 درساً شاملاً).</div>
-            <div>• <strong style="color: var(--primary);">v2.8.6 (أكتوبر 2026):</strong> تبسيط جذري للواجهة وإزالة تكرار العناوين وتزاحم الأزرار لتوفير بيئة تعليمية هادئة وسهلة الاستخدام.</div>
-            <div>• <strong style="color: var(--primary);">v2.7.0 (أكتوبر 2026):</strong> تدشين بوابة المواد والمناهج الدراسية الشاملة (Subject Hub) وسياق المادة الدراسية النشطة في كافة الشاشات مع ميزة التبديل الفوري، وتدشين مركز نماذج الامتحانات الوزارية والشهرية السابقة (امتحان نصف السنة الشامل 100 درجة، امتحان الشهر الأول، امتحان الشهر الثاني، وامتحان الوحدات 3 و4) مع الحلول النموذجية المفصلة، شروحات القواعد وتوزيع الدرجات، الاستماع الصوتي للقطع، وطباعة ورقة الامتحان نظيفة للتدرب الورقي - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.6.0 (أكتوبر 2026):</strong> تدشين الوحدة الرابعة: المراجعة الشاملة 1 (Unit 4: Review 1) بالكامل (الصفحات 43 إلى 46) وتزويدها بالمعرض البصري وبطاقات المفاهيم واستراتيجيات الاستماع وتدوين الملاحظات وقواعد Question Intonation و Topic Sentences - إعداد المهندس أسامة خليل هاشم.</div>
-                        <div>• <strong style="color: var(--primary);">v2.5.0 (أكتوبر 2026):</strong> تدشين الوحدة الثالثة: الرياضة والألعاب (Unit 3: Sports and Games) بالكامل (الصفحات 28 إلى 42) عبر 11 درساً شاملاً وتزويدها بالمعرض البصري والبطاقات المفاهيمية، وإعادة هيكلة وتوزيع بنك القواعد والأزمنة تسلسلياً حسب الوحدات الدراسية (من الأولى إلى الأخيرة) مع فواصل بصرية وشارات إحصائية، وقواعد أفعال الرياضات (Play, Go, Do) وقاعدة الاعتياد في الماضي (Used to) ومصطلحات الفوز والخسارة والألعاب الأولمبية وقصة جاد وجوني في ميونيخ وبنك اختبارات فوري - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.4.0 (أكتوبر 2026):</strong> تدشين نظام الكشف والاستقبال التلقائي للتحديثات الفورية (Live PWA Update System) مع إشعار التحديث العائم، ونافذة «ما الجديد في هذا التحديث» التفاعلية وسجل الإصدارات الكامل، وخيار الفحص اللحظي في الإعدادات، والنقر المباشر على رقم الإصدار لاستعراض التحديثات - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.9 (أكتوبر 2026):</strong> تدشين بنك قواعد الأزمنة الشامل التفاعلي (Tenses Master Bank) الذي يضم شروحات وصيغ وتمارين فورية لجميع أزمنة اللغة الإنجليزية المقررة (المضارع البسيط، الماضي البسيط، المضارع المستمر، الماضي المستمر، أدوات الربط When/While، المستقبل بـ Will و be going to، والمضارع التام مع For/Since، والاعتياد في الماضي Used to، والمبني للمجهول) مع فلتر مخصص ⏱️ ونطق صوتي مباشر للأمثلة - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.8 (أكتوبر 2026):</strong> حل مشكلة تقدم مؤشر الكلمات المقروءة عبر معادلة بافر تدفق الصوت السحابي بدقة 2.2 ثانية وتعديل أوزان وقفات الجمل والحروف المنفردة، ليتطابق التظليل الذهبي مع خروج الصوت الفعلي من السماعات بنسبة 100%، مع إضافة خيار معايرة البافر في استوديو الصوت - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.7 (أكتوبر 2026):</strong> تطوير محرك التتبع اللحظي للكلمات المقروءة (Word-by-Word Live Tracker v2) بنظام الجدولة الصوتية المتزامنة الموزونة بمقاطع الكلمات ووقفات علامات الترقيم لمنع تقدم الصوت على الكلمات، وتوضيح فائدة قسم المعلم الذكي الموثق باليسار مع إضافة زر إغلاق وطي فوري (✖️ إخفاء) لتوسيع مساحة القراءة والمذاكرة للشاشة الكاملة - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.6 (أكتوبر 2026):</strong> ضبط اتجاه النصوص الإنجليزية من اليسار إلى اليمين (LTR) لمنع انقلاب الكلمات وعلامات الترقيم، وإزالة تكرار النص من شريط المشغل العائم بالأسفل لمنع التشتيت وحصر مؤشر تتبع الكلمات في شاشة القراءة المباشرة فقط - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.5 (أكتوبر 2026):</strong> تدشين مؤشر التتبع اللحظي للكلمات المقروءة (Word-by-Word Live Tracker / Karaoke Highlighter) مع تظليل تفاعلي ذهبي براق للكلمة المنطوقة حالياً في شاشة التتبع المباشر والمقطع الصوتي لتسهيل متابعة النطق السليم، وإعادة هيكلة اللوحة الوسطى لضمان ظهور كامل النصوص والبانرات بسلاسة - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.4 (أكتوبر 2026):</strong> إضافة زر الإيقاف الفوري (⏹️ Stop Button) ومؤشر القراءة المباشر داخل عارض صفحات الكتاب المدرسي (Book Page Viewer)، وتفعيل الإيقاف التلقائي للصوت عند إغلاق النافذة أو الضغط على زر الهروب (Escape) لمنع أي قراءة بالخلفية وضمان تحكم المستخدم التام - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.3 (أكتوبر 2026):</strong> إضافة المشغل الصوتي العائم الماستر الدائم (Fixed Floating Player) مع زر إيقاف فوري بارز، وتدشين شاشة القراءة المباشرة (Live Teleprompter Tracking)، وتوثيق موضع الدرس ورقم الوحدة وصفحات كتاب الطالب والنشاط ببطاقة تفصيلية مخصصة، ودعم وضع التركيز (Focus Mode) - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.2 (أكتوبر 2026):</strong> استوديو ضبط ومعاينة الصوت البشري المتقدم (Voice Studio)، ومحرك المحادثات التبادلية متعددة الشخصيات (Multi-Speaker Dialogue Engine) بتبديل الأصوات والنبرات والوقفات الحوارية الطبيعية تلقائياً دون الحاجة لملفات صوتية خارجية - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.3.0 (أكتوبر 2026):</strong> إنجاز متطلبات الوحدة الثانية بالكامل (نمط الحياة الصحي - Healthy Lifestyle: الصفحات 17 إلى 27)، وتزويد كافة دروسها الـ 11 بالمعرض البصري لصفحات الكتاب المعتمدة وبطاقات المفاهيم المصورة، و7 قواعد نحوية تفصيلية مع اختبارات تفاعلية فورية ومحرك إجابة ذكي معتمد بالصفحات - إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong style="color: var(--primary);">v2.2.0 (أكتوبر 2026):</strong> تقسيم خطة العمل إلى وحدات دراسية وتطويرية مستقلة (Unit-by-Unit)، ودعم الدروس بالصور التوضيحية لصفحات الكتاب المدرسي المعتمد (120 صفحة مدمجة)، وميزة التكبير (Modal Lightbox)، وتصميم بطاقات المفاهيم البصرية الشاملة لجميع دروس الوحدة الأولى (11 درساً) بإشراف إعداد المهندس أسامة خليل هاشم.</div>
-            <div>• <strong>v2.1.0:</strong> النشر السحابي بصيغة PWA تقدمية، والقارئ الصوتي التفاعلي بمخارج إنجليزية طبيعية، وبنك القواعد النحوية (11 قاعدة مع التمارين الفورية).</div>
-            <div>• <strong>v2.0.0:</strong> إعادة هيكلة مناهج وزارة التربية إلى 10 وحدات و 53 درساً نظامياً وربط نصوص كتاب الطالب الأصلية.</div>
-            <div>• <strong>v1.0.0:</strong> الإطلاق الأولي للنظام ودعم التشغيل المحلي المستقل وإدارة المناهج.</div>
+          <div style="background: #ffffff; border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.55rem;">
+            <div style="font-size: 0.78rem; color: var(--slate-700); line-height: 1.6;">
+              <strong style="color: var(--primary);">آخر تحديث (v5.17.0):</strong> تحسين عرض الواجهة وتقليص التكرار، تفعيل النقر على الصور والأغلفة، وإضافة البحث المباشر بالصفحات والفصول ضمن المنهج والبحث الشامل مع دعم كتاب الطالب وكراس النشاط للإنجليزية.
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="showWhatsNewModal()" style="font-size: 0.78rem; font-weight: 800;">
+                📜 عرض السجل الكامل للإصدارات (ما الجديد؟)
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1256,7 +1023,7 @@
       <div style="font-weight: 700; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
         <span style="display: inline-block; width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v5.16.0</span>
+        <span class="version-badge" id="footerVersionBadge">v5.17.0</span>
       </div>
       <div style="font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 0.35rem 1rem; border-radius: 9999px; border: 1px solid rgba(79, 70, 229, 0.2);">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1311,7 +1078,7 @@
       <div class="global-search-controls">
         <div class="global-search-input-wrap">
           <span class="global-search-input-icon" aria-hidden="true">🔎</span>
-          <input type="search" id="globalSearchInput" class="global-search-input" data-autofocus="true" autocomplete="off" aria-label="ابحث في المناهج والدروس والقواعد والرسوم والاختبارات" placeholder="ابحث عن درس، قاعدة، قانون، مصطلح، سؤال اختبار، أو اكتب ص 45..." oninput="GlobalSearch.onInputChange(this.value)">
+          <input type="search" id="globalSearchInput" class="global-search-input" data-autofocus="true" autocomplete="off" aria-label="ابحث في المناهج والفصول والدروس والصفحات والاختبارات" placeholder="ابحث بدرس، فصل (الفصل 3)، قاعدة، أو صفحة (ص 45، نشاط 24، AB 24)..." oninput="GlobalSearch.onInputChange(this.value)">
           <button type="button" id="globalSearchClearBtn" class="global-search-clear-btn hidden" onclick="GlobalSearch.clearInput()" aria-label="مسح نص البحث" title="مسح">✕</button>
         </div>
 
@@ -1551,7 +1318,7 @@
             <label for="modalBookPageSelect">صفحة:</label>
             <select id="modalBookPageSelect" aria-label="الانتقال لرقم الصفحة" onchange="goToModalBookPage(Number(this.value))" style="font-size: 0.82rem; font-weight: 800; padding: 0.25rem 0.5rem; border-radius: 6px; border: 1px solid var(--slate-300); background: white;">
             </select>
-            <span id="modalBookTotalPagesLbl" style="color: var(--slate-500); font-weight: 700;">/ 119</span>
+            <span id="modalBookTotalPagesLbl" style="color: var(--slate-500); font-weight: 700;">/ 120</span>
           </div>
 
           <button type="button" class="btn btn-secondary btn-sm" onclick="navModalBookPage(1)" title="الانتقال للصفحة التالية" style="font-weight: 800; padding: 0.3rem 0.75rem; background: white;">
@@ -1733,7 +1500,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v5.16.0</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v5.17.0</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" onclick="dismissUpdateBanner()" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1761,13 +1528,13 @@
         <button type="button" onclick="closeWhatsNewModal()" aria-label="إغلاق نافذة ما الجديد" style="position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(255,255,255,0.18); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v5.16.0؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v5.17.0؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">نوفمبر 2026</span>
-          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v5.16.0</span>
+          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v5.17.0</span>
         </div>
       </div>
 
@@ -1776,7 +1543,7 @@
         <div class="whatsnew-card" style="background: #eef2ff; border-color: #c7d2fe;">
           <div style="font-weight: 800; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
             <span>🚀</span>
-            <span id="whatsNewReleaseSummaryTitle">تطوير معمارية النظام والأداء: الوضع الليلي المحسّن وجودة الطباعة وتصدير التقارير (v5.4.0)</span>
+            <span id="whatsNewReleaseSummaryTitle">تحسين الواجهة وتفعيل الصور والبحث بالصفحات والفصول عبر المواد التسع (v5.17.0)</span>
           </div>
           <div id="whatsNewFeatureList">
             <!-- تتولد ديناميكياً من version.json أو القائمة الافتراضية -->

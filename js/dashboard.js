@@ -27,7 +27,7 @@ function renderDashboardCurriculaQuickBar() {
           <strong style="font-size: 0.92rem; color: var(--slate-900);">اللغة الإنجليزية</strong>
           ${isEngActive ? '<span style="background: #4f46e5; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #eef2ff; color: #4338ca; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">English</span>'}
         </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">8 وحدات • 76 درساً • 120 ص</div>
+        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">10 وحدات • 84 درساً • 120+127 ص</div>
       </div>
     </button>
 
@@ -311,8 +311,8 @@ function renderCurriculumsList() {
     div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1px solid var(--slate-200); box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease; grid-column: 1 / -1; margin-bottom: 1.5rem;';
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: stretch; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); flex-wrap: wrap;">
-        <div style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #1e1b4b; cursor: default;">
-          <img src="./book_images/page_1.jpeg" alt="${engCurr.name}" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${engCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${engCurr.id}, 1, 'student');}" title="انقر لتصفح صفحات كتاب اللغة الإنجليزية" aria-label="تصفح صفحات ${escapeHtml(engCurr.name)}" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #1e1b4b;">
+          <img src="./book_images/page_1.jpeg" alt="${escapeHtml(engCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
         </div>
         <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
@@ -410,8 +410,8 @@ function renderCurriculumsList() {
           <!-- الفرع الأول: كتاب الجزء الأول -->
           <div class="arabic-branch-card ${appData.currentCurriculumId === 4 ? 'active-card' : ''}">
             <div style="display: flex; gap: 1rem; align-items: stretch;">
-              <div style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(5,150,105,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b; cursor: default;">
-                <img src="./book_images/arabic_p1/page_1.jpeg" alt="غلاف الجزء الأول" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+              <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(4, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(4, 1, 'student');}" title="انقر لتصفح كتاب اللغة العربية - الجزء الأول" aria-label="تصفح كتاب اللغة العربية الجزء الأول" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(5,150,105,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
+                <img src="./book_images/arabic_p1/page_1.jpeg" alt="غلاف الجزء الأول" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
               </div>
               <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
@@ -450,8 +450,8 @@ function renderCurriculumsList() {
           <!-- الفرع الثاني: كتاب الجزء الثاني -->
           <div class="arabic-branch-card ${appData.currentCurriculumId === 5 ? 'active-card' : ''}">
             <div style="display: flex; gap: 1rem; align-items: stretch;">
-              <div style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(4,120,87,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b; cursor: default;">
-                <img src="./book_images/arabic_p2/page_1.jpeg" alt="غلاف الجزء الثاني" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+              <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(5, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(5, 1, 'student');}" title="انقر لتصفح كتاب اللغة العربية - الجزء الثاني" aria-label="تصفح كتاب اللغة العربية الجزء الثاني" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(4,120,87,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
+                <img src="./book_images/arabic_p2/page_1.jpeg" alt="غلاف الجزء الثاني" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
               </div>
               <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
@@ -563,8 +563,8 @@ function renderCurriculumsList() {
 
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
-          <div style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(13,148,136,0.2); background: #134e4a; cursor: default;">
-            <img src="./book_images/islamic/page_1.jpeg" alt="كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(6, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(6, 1, 'student');}" title="انقر لتصفح كتاب التربية الإسلامية" aria-label="تصفح كتاب التربية الإسلامية" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(13,148,136,0.2); background: #134e4a;">
+            <img src="./book_images/islamic/page_1.jpeg" alt="كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #0f766e; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
@@ -630,8 +630,8 @@ function renderCurriculumsList() {
 
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
-          <div style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(2,132,199,0.2); background: #0c4a6e; cursor: default;">
-            <img src="./book_images/physics/page_1.jpeg" alt="كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${phyCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${phyCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الفيزياء" aria-label="تصفح كتاب الفيزياء" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(2,132,199,0.2); background: #0c4a6e;">
+            <img src="./book_images/physics/page_1.jpeg" alt="كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #0369a1; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
@@ -699,8 +699,8 @@ function renderCurriculumsList() {
 
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
-          <div style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(126,34,206,0.2); background: #581c87; cursor: default;">
-            <img src="./book_images/math/page_1.jpeg" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${mathCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${mathCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الرياضيات" aria-label="تصفح كتاب الرياضيات" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(126,34,206,0.2); background: #581c87;">
+            <img src="./book_images/math/page_1.jpeg" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #581c87; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد (كتاب موحد • 196 صفحة • 7 فصول)</div>
@@ -744,8 +744,8 @@ function renderCurriculumsList() {
     div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1.5px solid #fde68a; box-shadow: 0 10px 25px -5px rgba(180, 83, 9, 0.15); grid-column: 1 / -1; margin-bottom: 1.75rem; background: #ffffff;';
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.75rem; align-items: stretch; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); flex-wrap: wrap;">
-        <div style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(180,83,9,0.3); background: #78350f; cursor: default; position: relative;">
-          <img src="./book_images/social/page_1.jpeg" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${socCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${socCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الاجتماعيات" aria-label="تصفح كتاب الاجتماعيات" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(180,83,9,0.3); background: #78350f; position: relative;">
+          <img src="./book_images/social/page_1.jpeg" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(120,53,15,0.95), transparent); padding: 0.5rem; text-align: center;">
             <span style="color: white; font-size: 0.72rem; font-weight: 800;">140 صفحة أصلية</span>
           </div>
@@ -829,8 +829,8 @@ function renderCurriculumsList() {
     div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1.5px solid #a7f3d0; box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.15); grid-column: 1 / -1; margin-bottom: 1.75rem; background: #ffffff;';
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.75rem; align-items: stretch; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); flex-wrap: wrap;">
-        <div style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(5,150,105,0.3); background: #064e3b; cursor: default; position: relative;">
-          <img src="./book_images/chemistry/page_1.jpeg" alt="غلاف كتاب الكيمياء" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${chemCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${chemCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الكيمياء" aria-label="تصفح كتاب الكيمياء" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(5,150,105,0.3); background: #064e3b; position: relative;">
+          <img src="./book_images/chemistry/page_1.jpeg" alt="غلاف كتاب الكيمياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(6,78,59,0.95), transparent); padding: 0.5rem; text-align: center;">
             <span style="color: white; font-size: 0.72rem; font-weight: 800;">96 صفحة أصلية</span>
           </div>
@@ -921,8 +921,8 @@ function renderCurriculumsList() {
       div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1px solid var(--slate-200); box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease; grid-column: 1 / -1; margin-bottom: 1.5rem;';
       div.innerHTML = `
         <div style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: stretch; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); flex-wrap: wrap;">
-          <div style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #14532d; cursor: default;">
-            <img src="./book_images/biology/page_1.jpeg" alt="${bioCurr.name}" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(11, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(11, 1, 'student');}" title="انقر لتصفح كتاب علم الأحياء" aria-label="تصفح كتاب علم الأحياء" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #14532d;">
+            <img src="./book_images/biology/page_1.jpeg" alt="${escapeHtml(bioCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
@@ -955,37 +955,6 @@ function renderCurriculumsList() {
       `;
       container.appendChild(div);
     }
-  }
-
-  // المقررات القادمة ضمن خطة التوسع الأكاديمي
-  if (currentCurriculumViewTab === 'all') {
-  const upcoming = [
-    { title: 'العلوم العامة', icon: '🔬', grade: 'الصف الثاني متوسط', status: 'المقرر القادم • قيد الإعداد والبرمجة' }
-  ];
-
-  const upcomingHeader = document.createElement('div');
-  upcomingHeader.style.cssText = 'grid-column: 1 / -1; margin-top: 1rem; margin-bottom: 0.75rem;';
-  upcomingHeader.innerHTML = `
-    <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
-      <span>🌐</span> المقررات القادمة ضمن خطة التوسع المعتمدة
-    </h3>
-  `;
-  container.appendChild(upcomingHeader);
-
-  upcoming.forEach(up => {
-    const uDiv = document.createElement('div');
-    uDiv.className = 'card';
-    uDiv.style.cssText = 'padding: 1.1rem; border-radius: 14px; border: 1px solid var(--slate-200); opacity: 0.9; background: #ffffff;';
-    uDiv.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-        <span style="font-size: 1.5rem;">${up.icon}</span>
-        <span style="background: #fef3c7; color: #92400e; font-size: 0.68rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px;">${up.status}</span>
-      </div>
-      <div style="font-weight: 900; font-size: 1.05rem; color: var(--slate-900); margin-bottom: 0.2rem;">${up.title}</div>
-      <div style="font-size: 0.78rem; color: var(--slate-500);">${up.grade}</div>
-    `;
-    container.appendChild(uDiv);
-  });
   }
 }
 
@@ -1025,6 +994,8 @@ function renderActiveSubjectShowcase() {
     return;
   }
 
+  updateGlobalSubjectContextBars(curr);
+
   const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isArP1 = curr.id === 4 || (curr.name && curr.name.includes('الجزء الأول'));
@@ -1039,7 +1010,7 @@ function renderActiveSubjectShowcase() {
     container.innerHTML = `
       <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1.5px solid #86efac; border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px -4px rgba(22, 163, 74, 0.15);">
         <div style="display: flex; gap: 1.25rem; align-items: stretch; flex-wrap: wrap;">
-          <div style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 12px rgba(22,163,74,0.25); background: #14532d; position: relative;">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(11, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(11, 1, 'student');}" title="انقر لتصفح كتاب علم الأحياء" aria-label="تصفح كتاب علم الأحياء" style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 12px rgba(22,163,74,0.25); background: #14532d; position: relative;">
             <img src="./book_images/biology/page_1.jpeg" alt="غلاف كتاب علم الأحياء" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none';">
             <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(20,83,45,0.95), transparent); padding: 0.35rem; text-align: center;">
               <span style="color: white; font-size: 0.65rem; font-weight: 800;">92 صفحة أصلية</span>
@@ -1091,7 +1062,7 @@ function renderActiveSubjectShowcase() {
     container.innerHTML = `
       <div style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 1.5px solid #a7f3d0; border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px -4px rgba(5, 150, 105, 0.15);">
         <div style="display: flex; gap: 1.25rem; align-items: stretch; flex-wrap: wrap;">
-          <div style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 12px rgba(5,150,105,0.25); background: #064e3b; position: relative;">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(10, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(10, 1, 'student');}" title="انقر لتصفح كتاب الكيمياء" aria-label="تصفح كتاب الكيمياء" style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 12px rgba(5,150,105,0.25); background: #064e3b; position: relative;">
             <img src="./book_images/chemistry/page_1.jpeg" alt="غلاف كتاب الكيمياء" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none';">
             <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(6,78,59,0.95), transparent); padding: 0.35rem; text-align: center;">
               <span style="color: white; font-size: 0.65rem; font-weight: 800;">96 صفحة أصلية</span>
@@ -1143,8 +1114,8 @@ function renderActiveSubjectShowcase() {
     container.innerHTML = `
       <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #fde68a; border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px -4px rgba(180, 83, 9, 0.15);">
         <div style="display: flex; gap: 1.25rem; align-items: stretch; flex-wrap: wrap;">
-          <div style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(180,83,9,0.25); background: #78350f; cursor: default; position: relative;">
-            <img src="./book_images/social/page_1.jpeg" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(9, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(9, 1, 'student');}" title="انقر لتصفح كتاب الاجتماعيات" aria-label="تصفح كتاب الاجتماعيات" style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(180,83,9,0.25); background: #78350f; position: relative;">
+            <img src="./book_images/social/page_1.jpeg" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 250px;">
             <div>
@@ -1189,8 +1160,8 @@ function renderActiveSubjectShowcase() {
     container.innerHTML = `
       <div style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px -4px rgba(126, 34, 206, 0.15);">
         <div style="display: flex; gap: 1.25rem; align-items: stretch; flex-wrap: wrap;">
-          <div style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(126,34,206,0.25); background: #581c87; cursor: default; position: relative;">
-            <img src="./book_images/math/page_1.jpeg" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(8, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(8, 1, 'student');}" title="انقر لتصفح كتاب الرياضيات" aria-label="تصفح كتاب الرياضيات" style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(126,34,206,0.25); background: #581c87; position: relative;">
+            <img src="./book_images/math/page_1.jpeg" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 250px;">
             <div>
@@ -1240,8 +1211,8 @@ function renderActiveSubjectShowcase() {
     container.innerHTML = `
       <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px -4px rgba(2, 132, 199, 0.15);">
         <div style="display: flex; gap: 1.25rem; align-items: stretch; flex-wrap: wrap;">
-          <div style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(2,132,199,0.25); background: #0c4a6e; cursor: default; position: relative;">
-            <img src="./book_images/physics/page_1.jpeg" alt="غلاف كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(7, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(7, 1, 'student');}" title="انقر لتصفح كتاب الفيزياء" aria-label="تصفح كتاب الفيزياء" style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(2,132,199,0.25); background: #0c4a6e; position: relative;">
+            <img src="./book_images/physics/page_1.jpeg" alt="غلاف كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 250px;">
             <div>
@@ -1283,8 +1254,8 @@ function renderActiveSubjectShowcase() {
     container.innerHTML = `
       <div style="background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%); border: 1.5px solid #99f6e4; border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px -4px rgba(13, 148, 136, 0.15);">
         <div style="display: flex; gap: 1.25rem; align-items: stretch; flex-wrap: wrap;">
-          <div style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(13,148,136,0.25); background: #134e4a; cursor: default; position: relative;">
-            <img src="./book_images/islamic/page_1.jpeg" alt="غلاف كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(6, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(6, 1, 'student');}" title="انقر لتصفح كتاب التربية الإسلامية" aria-label="تصفح كتاب التربية الإسلامية" style="width: 110px; height: 160px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(13,148,136,0.25); background: #134e4a; position: relative;">
+            <img src="./book_images/islamic/page_1.jpeg" alt="غلاف كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
             
           </div>
           <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 250px;">
@@ -1356,8 +1327,8 @@ function renderActiveSubjectShowcase() {
 
       <div style="display: flex; gap: 1.5rem; align-items: stretch; flex-wrap: wrap; margin-bottom: 1.5rem;">
         <!-- صورة غلاف الجزء النشط -->
-        <div style="width: 145px; height: 205px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 12px 24px rgba(5,150,105,0.25), 0 0 0 1px rgba(0,0,0,0.08); background: #064e3b; cursor: default; position: relative;">
-          <img src="${partCover}" alt="${partTitle}" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${curr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${curr.id}, 1, 'student');}" title="انقر لتصفح ${escapeHtml(partTitle)}" aria-label="تصفح ${escapeHtml(partTitle)}" style="width: 145px; height: 205px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 12px 24px rgba(5,150,105,0.25), 0 0 0 1px rgba(0,0,0,0.08); background: #064e3b; position: relative;">
+          <img src="${partCover}" alt="${partTitle}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(6, 78, 59, 0.92)); padding: 0.4rem 0.3rem; color: white; font-size: 0.68rem; font-weight: 800; text-align: center; pointer-events: none;">
             ${activePartNum === 1 ? '📙 كتاب الجزء الأول' : '📗 كتاب الجزء الثاني'}
           </div>
@@ -1403,9 +1374,6 @@ function renderActiveSubjectShowcase() {
             <button class="btn btn-secondary btn-sm" onclick="selectCurriculumForStudy(${curr.id}); switchTab('grammar');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.95rem;">
               💡 بنك القواعد النحوية والصرفية
             </button>
-            <button class="btn btn-secondary btn-sm" onclick="switchTab('curriculums')" style="background: #f8fafc; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.55rem 0.95rem;">
-              📚 استعراض بوابة المناهج
-            </button>
           </div>
         </div>
       </div>
@@ -1438,8 +1406,8 @@ function renderActiveSubjectShowcase() {
 
     container.innerHTML = `
       <div style="display: flex; gap: 1.5rem; align-items: stretch; flex-wrap: wrap; margin-bottom: 1.5rem;">
-        <div style="width: 145px; height: 205px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 12px 24px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.08); background: #1e1b4b; cursor: default; position: relative;">
-          <img src="./book_images/page_1.jpeg" alt="${escapeHtml(curr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${curr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${curr.id}, 1, 'student');}" title="انقر لتصفح كتاب اللغة الإنجليزية" aria-label="تصفح ${escapeHtml(curr.name)}" style="width: 145px; height: 205px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 12px 24px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.08); background: #1e1b4b; position: relative;">
+          <img src="./book_images/page_1.jpeg" alt="${escapeHtml(curr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(30, 27, 75, 0.9); color: white; font-size: 0.65rem; font-weight: 800; text-align: center; padding: 0.25rem 0.2rem; pointer-events: none;">📘 English for Iraq</div>
         </div>
 
@@ -1475,7 +1443,7 @@ function renderActiveSubjectShowcase() {
             <button class="btn btn-secondary btn-sm" onclick="openDigitalLibraryReader(3, 4, 'activity')" style="background: #f0fdfa; color: #0f766e; border-color: #99f6e4; font-weight: 800; padding: 0.55rem 0.95rem;">
               📝 تصفح كراس النشاط (127 صفحة)
             </button>
-            <button class="btn btn-secondary btn-sm" onclick="openPastExamsTab('final_comprehensive')" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.55rem 0.95rem;">
+            <button class="btn btn-secondary btn-sm" onclick="openPastExamsTab('final')" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.55rem 0.95rem;">
               📝 الامتحان النهائي 100 درجة
             </button>
             <button class="btn btn-secondary btn-sm" onclick="switchTab('grammar')" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.95rem;">
@@ -1504,7 +1472,7 @@ function renderActiveSubjectShowcase() {
         </div>
       </div>
     `;
-  }      updateGlobalSubjectContextBars(curr);
+  }
 }
 
 function updateGlobalSubjectContextBars(curr) {

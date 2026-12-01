@@ -3,6 +3,8 @@
 // إعداد المهندس أسامة خليل هاشم
 // =========================================================================
 
+window.LOCAL_BACKEND_AVAILABLE = false;
+
 // مزامنة شارات وأرقام الإصدار عبر شاشات ومخرجات النظام بالكامل
 function syncSystemVersionBadges(verLabel = CURRENT_VERSION_LABEL) {
   const headerBadge = document.getElementById('headerVersionBadge');
@@ -131,6 +133,7 @@ async function checkBackendConnection() {
   try {
     const res = await fetch('http://127.0.0.1:8000/api/health');
     if (res.ok) {
+      window.LOCAL_BACKEND_AVAILABLE = true;
       document.getElementById('systemStatusText').innerText = 'الخادم المحلي متصل نشط (API & AI)';
       document.getElementById('systemStatusBadge').style.borderColor = 'var(--success)';
 
@@ -194,7 +197,7 @@ function switchTab(tabId, options = {}) {
   });
 
   document.querySelectorAll('#mobileBottomNav .mobile-bottom-btn').forEach(btn => {
-    const bTab = btn.getAttribute('data-tab') || '';
+    const bTab = btn.getAttribute('data-mobile-tab') || btn.getAttribute('data-tab') || '';
     const matched = (bTab === targetActiveTab);
     btn.classList.toggle('active', matched);
     if (matched) btn.setAttribute('aria-current', 'page');
@@ -719,11 +722,11 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       versionLabel: CURRENT_VERSION_LABEL,
       date: '2026-12-01',
       author: SYSTEM_AUTHOR,
-      title: 'عزل الصيغ الكيميائية والأيونات (P⁺, e⁻, n⁰) في اتجاه LTR وتحديث شريط اسم المادة تلقائياً في قاعة المذاكرة (v5.15.1)',
+      title: 'تحسين الواجهة وتفعيل الصور والبحث بالصفحات والفصول عبر المواد التسع (v5.17.0)',
       whatsNew: [
-        'عزل الصيغ الكيميائية والأيونات والشحنات ومتراجحات pH باتجاه LTR معزول (.math-ltr) في الكيمياء والأحياء والفيزياء والرياضيات عبر كافة الشاشات والنوافذ.',
-        'تحديث شريط اسم المادة وأيقونته وشريط فروع العربية في قاعة المذاكرة تلقائياً عند التبديل من قائمة فهرس الفصول.',
-        'مزامنة ذاكرة عامل الخدمة المعزول interactive-edu-pwa-v5.15.1.'
+        'إضافة البحث المباشر برقم الصفحة أو الفصل داخل قاعة المذاكرة والبحث الشامل (Ctrl+K) مع دعم كتاب الطالب (SB) وكراس النشاط (AB) للغة الإنجليزية.',
+        'تبسيط الواجهة الرئيسية وإزالة التكرار وتفعيل النقر المباشر على الصور الفوتوغرافية الثلاث وأغلفة الكتب الـ 9 ومصغّرات الصفحات.',
+        'تحسين تجربة المذاكرة بطي لوحة المعلم الذكي افتراضياً على الشاشات المتوسطة وإصلاح شريط الجوال السفلي وتخزين version.json للعمل أوفلاين.'
       ],
       history: [
         {

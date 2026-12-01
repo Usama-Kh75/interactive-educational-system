@@ -126,10 +126,235 @@ function syncStudySubjectContextBar(currId) {
   }
 }
 
+let studyTreeSearchQuery = '';
+let studyEnglishBookFilter = 'all';
+
+function parseCurriculumPageQuery(rawQuery, currId, englishFilter = 'all') {
+  const q = String(rawQuery || '').trim();
+  if (!q) return null;
+  const isEn = Number(currId) === 3;
+  let bookType = (isEn && (englishFilter === 'student' || englishFilter === 'activity')) ? englishFilter : 'all';
+  let pageNum = null;
+
+  const patterns = [
+    { re: /^(?:ab|كراس\s*النشاط|كراس|النشاط|نشاط)\s*(?:ص|صفح[ةه]|p\.?|page)?\s*(\d+)$/i, type: 'activity' },
+    { re: /^(?:sb|كتاب\s*الطالب|الطالب|طالب|المنهجي|منهجي)\s*(?:ص|صفح[ةه]|p\.?|page)?\s*(\d+)$/i, type: 'student' },
+    { re: /^(?:ص|صفح[ةه]|p\.?|page)\s*(\d+)$/i, type: null },
+    { re: /^(\d+)$/, type: null }
+  ];
+
+  for (const pat of patterns) {
+    const m = q.match(pat.re);
+    if (m) {
+      pageNum = parseInt(m[1], 10);
+      if (pat.type) bookType = isEn ? pat.type : 'student';
+      break;
+    }
+  }
+
+  if (!pageNum || Number.isNaN(pageNum) || pageNum < 1) return null;
+  if (!isEn) bookType = 'student';
+  return { pageNum, bookType };
+}
+
+function onStudyTreeSearchInput(val) {
+  studyTreeSearchQuery = String(val || '');
+  const clearBtn = document.getElementById('studyTreeSearchClearBtn');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !studyTreeSearchQuery);
+  applyStudyTreeFilter();
+}
+
+function clearStudyTreeSearch() {
+  studyTreeSearchQuery = '';
+  const input = document.getElementById('studyTreeSearchInput');
+  const clearBtn = document.getElementById('studyTreeSearchClearBtn');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  if (clearBtn) clearBtn.classList.add('hidden');
+  applyStudyTreeFilter();
+}
+
+function setStudyEnglishBookFilter(mode) {
+  studyEnglishBookFilter = (mode === 'student' || mode === 'activity') ? mode : 'all';
+  document.querySelectorAll('#studyEnglishBookFilter .study-en-filter-btn').forEach(btn => {
+    const active = btn.getAttribute('data-book-filter') === studyEnglishBookFilter;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  applyStudyTreeFilter();
+}
+
+function syncStudyTreeSearchControls(currId) {
+  const isEn = Number(currId) === 3;
+  const enBar = document.getElementById('studyEnglishBookFilter');
+  if (enBar) {
+    enBar.style.display = isEn ? 'flex' : 'none';
+    enBar.querySelectorAll('.study-en-filter-btn').forEach(btn => {
+      const active = btn.getAttribute('data-book-filter') === (isEn ? studyEnglishBookFilter : 'all');
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  const input = document.getElementById('studyTreeSearchInput');
+  if (input) {
+    if (input.value !== studyTreeSearchQuery) input.value = studyTreeSearchQuery;
+    input.placeholder = isEn
+      ? 'ابحث بوحدة، درس، أو صفحة (45 / SB 12 / نشاط 24)...'
+      : 'ابحث بفصل، درس، أو رقم صفحة (مثل 45 أو الفصل 3)...';
+  }
+  const clearBtn = document.getElementById('studyTreeSearchClearBtn');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !studyTreeSearchQuery);
+}
+
+function applyStudyTreeFilter() {
+  const treeContainer = document.getElementById('chaptersTreeContainer');
+  if (!treeContainer) return;
+
+  const currId = Number(appData.currentCurriculumId) || 3;
+  const isEn = currId === 3;
+  const rawQ = studyTreeSearchQuery.trim();
+  const pageInfo = parseCurriculumPageQuery(rawQ, currId, studyEnglishBookFilter);
+  const quickBar = document.getElementById('studyQuickJumpBar');
+  const statusEl = document.getElementById('studyTreeFilterStatus');
+
+  if (quickBar) {
+    if (pageInfo) {
+      const p = pageInfo.pageNum;
+      const btns = [];
+      if (isEn) {
+        const sbMax = getCurriculumMaxPages(3, 'student');
+        const abMax = getCurriculumMaxPages(3, 'activity');
+        if ((pageInfo.bookType === 'all' || pageInfo.bookType === 'student') && p <= sbMax) {
+          btns.push(`<button type="button" class="study-quick-jump-btn sb" onclick="openDigitalLibraryReader(3, ${p}, 'student')">📖 فتح كتاب الطالب (SB) ص ${p}</button>`);
+        }
+        if ((pageInfo.bookType === 'all' || pageInfo.bookType === 'activity') && p <= abMax) {
+          btns.push(`<button type="button" class="study-quick-jump-btn ab" onclick="openDigitalLibraryReader(3, ${p}, 'activity')">📝 فتح كراس النشاط (AB) ص ${p}</button>`);
+        }
+      } else {
+        const maxP = getCurriculumMaxPages(currId, 'student');
+        if (p <= maxP) {
+          btns.push(`<button type="button" class="study-quick-jump-btn sb" onclick="openDigitalLibraryReader(${currId}, ${p}, 'student')">📖 فتح صفحة (${p}) في الكتاب الأصلي</button>`);
+        }
+      }
+      if (btns.length > 0) {
+        quickBar.innerHTML = btns.join('');
+        quickBar.classList.remove('hidden');
+      } else {
+        quickBar.innerHTML = '';
+        quickBar.classList.add('hidden');
+      }
+    } else {
+      quickBar.innerHTML = '';
+      quickBar.classList.add('hidden');
+    }
+  }
+
+  const groups = treeContainer.querySelectorAll('.chapter-group');
+  let visibleLessons = 0;
+  let visibleChapters = 0;
+  const hasActiveFilter = Boolean(rawQ) || (isEn && studyEnglishBookFilter !== 'all');
+  const normRawQ = normalizeArabicSearchText(rawQ);
+  const isChapterPhraseQ = /^(?:الفصل|الوحده|الباب|unit|chapter|ch)\s+\S+/i.test(normRawQ);
+  const arabicOrdinals = {
+    '1': 'الاول', '2': 'الثاني', '3': 'الثالث', '4': 'الرابع', '5': 'الخامس',
+    '6': 'السادس', '7': 'السابع', '8': 'الثامن', '9': 'التاسع', '10': 'العاشر'
+  };
+  let altChapPhrase = '';
+  if (isChapterPhraseQ) {
+    const ordM = normRawQ.match(/^((?:الفصل|الوحده|الباب)\s+)(\d+)$/);
+    if (ordM && arabicOrdinals[ordM[2]]) {
+      altChapPhrase = ordM[1] + arabicOrdinals[ordM[2]];
+    }
+  }
+
+  groups.forEach(group => {
+    const chapText = group.getAttribute('data-chap-search') || '';
+    const normChap = normalizeArabicSearchText(chapText);
+    const chapMatchedByText = Boolean(
+      rawQ && !pageInfo && (
+        isChapterPhraseQ
+          ? (normChap.includes(normRawQ) || (altChapPhrase && normChap.includes(altChapPhrase)))
+          : matchesNormalizedQuery(chapText, rawQ)
+      )
+    );
+    const items = group.querySelectorAll('.tree-item');
+    let groupMatches = 0;
+
+    items.forEach(item => {
+      const sbPages = (item.getAttribute('data-sb-pages') || '').split(',').filter(Boolean);
+      const abPages = (item.getAttribute('data-ab-pages') || '').split(',').filter(Boolean);
+      const itemSearch = item.getAttribute('data-search-text') || '';
+
+      let matchesBookType = true;
+      if (isEn && studyEnglishBookFilter === 'student') {
+        matchesBookType = sbPages.length > 0;
+      } else if (isEn && studyEnglishBookFilter === 'activity') {
+        matchesBookType = abPages.length > 0;
+      }
+
+      let matchesQuery = true;
+      if (pageInfo) {
+        const pStr = String(pageInfo.pageNum);
+        if (isEn) {
+          if (pageInfo.bookType === 'student') matchesQuery = sbPages.includes(pStr);
+          else if (pageInfo.bookType === 'activity') matchesQuery = abPages.includes(pStr);
+          else matchesQuery = sbPages.includes(pStr) || abPages.includes(pStr);
+        } else {
+          matchesQuery = sbPages.includes(pStr);
+        }
+      } else if (rawQ) {
+        if (isChapterPhraseQ) {
+          const normItem = normalizeArabicSearchText(itemSearch);
+          matchesQuery = chapMatchedByText || normItem.includes(normRawQ) || (altChapPhrase && normItem.includes(altChapPhrase));
+        } else {
+          matchesQuery = chapMatchedByText || matchesNormalizedQuery(itemSearch, rawQ);
+        }
+      }
+
+      const showItem = matchesBookType && matchesQuery;
+      item.style.display = showItem ? '' : 'none';
+      if (showItem) groupMatches++;
+    });
+
+    const showGroup = groupMatches > 0;
+    group.style.display = showGroup ? '' : 'none';
+    if (showGroup) {
+      visibleChapters++;
+      visibleLessons += groupMatches;
+    }
+  });
+
+  const oldEmpty = treeContainer.querySelector('.study-tree-empty-msg');
+  if (oldEmpty) oldEmpty.remove();
+
+  if (groups.length > 0 && visibleLessons === 0) {
+    const emptyEl = document.createElement('div');
+    emptyEl.className = 'study-tree-empty-msg';
+    emptyEl.innerHTML = pageInfo
+      ? `لا يوجد درس مرتبط مباشرة بصفحة <strong>${pageInfo.pageNum}</strong> في الفهرس؛ يمكنك فتح الصفحة مباشرة من الزر أعلاه أو مسح البحث.`
+      : `لم يُعثر على فصول أو دروس مطابقة لـ «${escapeHtml(rawQ)}».`;
+    treeContainer.appendChild(emptyEl);
+  }
+
+  if (statusEl) {
+    if (hasActiveFilter && groups.length > 0) {
+      statusEl.innerText = `النتائج المطابقة: ${visibleLessons} درساً في ${visibleChapters} فصول/وحدات`;
+      statusEl.classList.remove('hidden');
+    } else {
+      statusEl.innerText = '';
+      statusEl.classList.add('hidden');
+    }
+  }
+}
+
 function onCurriculumSelectChange(currId, skipRender = false) {
   const idNum = Number(currId);
   appData.currentCurriculumId = idNum;
   appData.currentLessonId = null;
+  studyTreeSearchQuery = '';
+  studyEnglishBookFilter = 'all';
   saveData();
   if (idNum === 11) currentCurriculumViewTab = 11;
   else if (idNum === 10) currentCurriculumViewTab = 10;
@@ -192,8 +417,8 @@ async function renderStudyView() {
 
   let chapters = [];
 
-  // 1. محاولة جلب الفصول من الخادم أولاً إذا كان محلياً
-  if (IS_LOCAL_SERVER) {
+  // 1. محاولة جلب الفصول من الخادم أولاً إذا كان محلياً ومتاحاً
+  if (IS_LOCAL_SERVER && window.LOCAL_BACKEND_AVAILABLE) {
     try {
       const chapsRes = await fetch(`http://127.0.0.1:8000/api/curriculums/${currId}/chapters`);
       if (reqToken !== studyRenderToken) return;
@@ -254,7 +479,8 @@ async function renderStudyView() {
   chapters.forEach(chap => {
     const group = document.createElement('div');
     group.className = 'chapter-group';
-    
+    group.setAttribute('data-chap-search', `${chap.title || ''}`);
+
     const header = document.createElement('div');
     header.className = 'chapter-title-header';
     header.innerHTML = `<span>${chap.title}</span> <span style="font-size: 0.7rem; color: var(--slate-500);">${(chap.lessons || []).length} دروس</span>`;
@@ -267,6 +493,28 @@ async function renderStudyView() {
       const isCurrentLes = (les.id === appData.currentLessonId);
       item.className = `tree-item ${isCurrentLes ? 'active' : ''}`;
       if (isCurrentLes) item.setAttribute('aria-current', 'page');
+
+      const sbPageSet = new Set();
+      const abPageSet = new Set();
+      if (isEnglish && Array.isArray(les.activity_book_pages)) {
+        les.activity_book_pages.forEach(p => { if (p) abPageSet.add(String(p)); });
+      }
+      const chunkHeadings = [];
+      (les.chunks || []).forEach(ck => {
+        if (ck.heading) chunkHeadings.push(ck.heading);
+        const isAb = Boolean(ck.is_activity_book || ck.activity_book);
+        const pg = isAb ? (ck.activity_book_page || ck.page || ck.page_number) : (ck.page || ck.page_number);
+        if (pg) {
+          if (isAb && isEnglish) abPageSet.add(String(pg));
+          else sbPageSet.add(String(pg));
+        }
+      });
+      const sbArr = Array.from(sbPageSet);
+      const abArr = Array.from(abPageSet);
+      item.setAttribute('data-sb-pages', sbArr.join(','));
+      item.setAttribute('data-ab-pages', abArr.join(','));
+      item.setAttribute('data-search-text', `${chap.title || ''} ${les.title || ''} ${les.summary || ''} ${chunkHeadings.join(' ')} ${sbArr.map(p => 'ص ' + p).join(' ')} ${abArr.map(p => 'نشاط ' + p + ' ab ' + p).join(' ')}`);
+
       const lesTitleHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.title)) : escapeHtml(les.title);
       const lesSummaryHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.summary || '')) : escapeHtml(les.summary || '');
       item.innerHTML = `
@@ -311,8 +559,11 @@ async function renderStudyView() {
     treeContainer.appendChild(group);
   });
 
+  syncStudyTreeSearchControls(currId);
+  applyStudyTreeFilter();
+
   // جلب وعرض نصوص الدرس المختار
-  renderCurrentLessonContent(currId, chapters);
+  await renderCurrentLessonContent(currId, chapters);
 }
 
 const ENGLISH_PRIMARY_READABLE_KINDS = new Set(['reading', 'notice', 'story', 'dialogue', 'transcript']);
@@ -418,8 +669,8 @@ async function renderCurrentLessonContent(currId, chapters) {
 
   let chunks = [];
 
-  // 1. محاولة جلب المقاطع من الخادم إذا كان محلياً
-  if (IS_LOCAL_SERVER) {
+  // 1. محاولة جلب المقاطع من الخادم إذا كان محلياً ومتاحاً
+  if (IS_LOCAL_SERVER && window.LOCAL_BACKEND_AVAILABLE) {
     try {
       const res = await fetch(`http://127.0.0.1:8000/api/curriculums/${currId}/chunks?lesson_id=${activeLesson.id}`);
       if (res.ok) {
@@ -577,7 +828,7 @@ async function renderCurrentLessonContent(currId, chapters) {
             🧬 الرسم التوضيحي للدرس
           </button>
         ` : ''}
-        ${(chunks || []).some(ch => ch.exercises && ch.exercises.length > 0) ? `
+        ${(chunks || []).filter(ch => ch.exercises && ch.exercises.length > 0).length > 1 ? `
           <button class="btn btn-sm" id="toggleAllChunkReviewSolsBtn" onclick="toggleAllReviewSolutionsInPage()" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #0284c7; color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 3px rgba(2,132,199,0.3); border-radius: 6px;">
             🎯 إظهار كافة الحلول النموذجية
           </button>
@@ -1478,12 +1729,17 @@ function initAiChatPanelState() {
     if (btn) btn.setAttribute('aria-expanded', 'false');
     return;
   }
-  if (saved === 'false') {
-    toggleAiChatPanel(false);
+  if (saved === 'true') {
+    toggleAiChatPanel(true);
   } else {
+    const studyLayout = document.querySelector('.study-layout');
+    const panel = document.getElementById('aiChatPanel');
+    if (studyLayout) studyLayout.classList.add('hide-ai-panel');
+    if (panel) panel.style.display = 'none';
     if (btn) {
-      btn.innerHTML = '<span>💬</span> إخفاء المعلم الذكي';
-      btn.setAttribute('aria-expanded', 'true');
+      btn.innerHTML = '<span>💬</span> المعلم الذكي';
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
     }
   }
 }
@@ -1524,8 +1780,12 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
                    (window.PHYSICS_TOPIC_CARDS && window.PHYSICS_TOPIC_CARDS[lesson.id] ? window.PHYSICS_TOPIC_CARDS[lesson.id] : 
                    (window.SOCIAL_TOPIC_CARDS && window.SOCIAL_TOPIC_CARDS[lesson.id] ? window.SOCIAL_TOPIC_CARDS[lesson.id] : null))));
 
-  // بالنسبة لمنهج علم الأحياء يُعرض المعرض التوضيحي افتراضياً لأهمية الرسوم البصرية
-  container.style.display = isBiology ? 'block' : 'none';
+  // توحيد إخفاء المعرض البصري افتراضياً لجميع المواد مع مزامنة نص زر التبديل (الرسوم المربوطة بالمقاطع تظهر داخل الدرس تلقائياً)
+  container.style.display = 'none';
+  const toggleVisualBtn = document.getElementById('toggleVisualBtn');
+  if (toggleVisualBtn) {
+    toggleVisualBtn.innerHTML = '<span>🎨</span> المعرض البصري والمفاهيم';
+  }
 
   let html = `
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
@@ -1575,8 +1835,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   pages.forEach((p, idx) => {
     html += `
       <div ${idx === 0 ? 'id="bookPagesSec"' : ''} class="book-pages-media-card" style="background: white; border: 1px solid var(--slate-200); border-radius: 10px; padding: 0.6rem; display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-        <div style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; cursor: default; border: 1px solid var(--slate-300);">
-          <img src="book_images/${imgFolder}page_${p}.jpeg" alt="صفحة ${p}" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
+        <div class="lesson-thumb-clickable" role="button" tabindex="0" onclick="openBookPageModal(${p}, \`${escapeForAttribute(lesson.title)}\`, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookPageModal(${p}, \`${escapeForAttribute(lesson.title)}\`, 'student');}" title="انقر لتكبير صفحة ${p}" aria-label="تكبير صفحة ${p}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid var(--slate-300);">
+          <img src="book_images/${imgFolder}page_${p}.jpeg" alt="صفحة ${p}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
         </div>
         <div style="flex: 1;">
           <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
@@ -1597,8 +1857,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
     lesson.activity_book_pages.forEach((abP, abIdx) => {
       html += `
         <div ${abIdx === 0 ? 'id="activityBookPagesSec"' : ''} class="activity-book-media-card" style="background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.6rem; display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 1px 3px rgba(13,148,136,0.06);">
-          <div style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; cursor: default; border: 1px solid #5eead4;">
-            <img src="book_images/english_activity/page_${abP}.jpeg" alt="كراس النشاط ص ${abP}" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
+          <div class="lesson-thumb-clickable" role="button" tabindex="0" onclick="openBookPageModal(${abP}, \`${escapeForAttribute(lesson.title)}\`, 'activity')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookPageModal(${abP}, \`${escapeForAttribute(lesson.title)}\`, 'activity');}" title="انقر لتكبير كراس النشاط ص ${abP}" aria-label="تكبير كراس النشاط صفحة ${abP}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid #5eead4;">
+            <img src="book_images/english_activity/page_${abP}.jpeg" alt="كراس النشاط ص ${abP}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
           </div>
           <div style="flex: 1;">
             <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v5.16.0';
+const CACHE_NAME = 'interactive-edu-pwa-v5.17.0';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
 const ASSETS_TO_CACHE = [
   './',
@@ -125,10 +125,18 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // ملف version.json يُجلب دائماً من الشبكة بدون تخزين مؤقت لضمان كشف التحديثات فوراً
+  // ملف version.json يُجلب من الشبكة بدون تخزين مؤقت ثم يُخزَّن أحدث إصدار محلياً للعمل أوفلاين
   if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('version.json')) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request, { cacheName: CACHE_NAME }))
+      fetch(event.request, { cache: 'no-store' }).then((networkResponse) => {
+        if (networkResponse && networkResponse.ok) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put('./version.json', clone);
+          });
+        }
+        return networkResponse;
+      }).catch(() => caches.match('./version.json', { cacheName: CACHE_NAME }).then((cached) => cached || caches.match(event.request, { cacheName: CACHE_NAME })))
     );
     return;
   }
