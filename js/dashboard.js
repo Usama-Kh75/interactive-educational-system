@@ -3,20 +3,92 @@
 // إعداد المهندس أسامة خليل هاشم
 // =========================================================================
 
+window.dashboardSelectedCurrId = null;
+
+function resetHomeToNeutralState() {
+  if (typeof audioPlayer !== 'undefined' && typeof audioPlayer.stop === 'function') {
+    audioPlayer.stop();
+  }
+  if (typeof closeMobileStudyDrawers === 'function') {
+    closeMobileStudyDrawers(false);
+  }
+  window.dashboardSelectedCurrId = null;
+  if (typeof appData === 'object' && appData) {
+    appData.currentLessonId = null;
+  }
+  if (typeof saveData === 'function') {
+    saveData();
+  }
+  if (window.location.hash && window.location.hash !== '#dashboard') {
+    try {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (_) {}
+  }
+}
+
+function clearDashboardCurriculumSelection() {
+  window.dashboardSelectedCurrId = null;
+  renderDashboardCurriculaQuickBar();
+  renderActiveSubjectShowcase();
+  syncHeroPrimaryAction();
+}
+
+function scrollToCurriculaPicker() {
+  const sec = document.getElementById('dashboardCurriculaSection');
+  if (sec) {
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const bar = document.getElementById('dashboardCurriculaQuickBar');
+  if (bar) {
+    bar.classList.remove('curricula-focus-ring');
+    void bar.offsetWidth;
+    bar.classList.add('curricula-focus-ring');
+    setTimeout(() => bar.classList.remove('curricula-focus-ring'), 1100);
+  }
+}
+
+function syncHeroPrimaryAction() {
+  const btn = document.getElementById('heroContinueStudyBtn');
+  const label = document.getElementById('heroContinueStudyLabel');
+  if (!btn || !label) return;
+  const iconEl = btn.querySelector('.hero-cta-icon');
+  const arrowEl = btn.querySelector('.hero-cta-arrow');
+  const selectedId = window.dashboardSelectedCurrId;
+
+  if (selectedId) {
+    const idNum = Number(selectedId);
+    const cfg = SUBJECT_SHOWCASE_CONFIG[idNum];
+    const curr = (appData.curriculums || []).find(c => c && Number(c.id) === idNum);
+    const shortName = cfg ? cfg.shortName : (curr ? (curr.subject || curr.name) : 'المادة المختارة');
+    label.innerText = `دخول قاعة المذاكرة: ${shortName}`;
+    if (iconEl) iconEl.innerText = '📖';
+    if (arrowEl) arrowEl.innerText = '⮞';
+    btn.onclick = () => openSubjectTab(idNum);
+  } else {
+    label.innerText = 'استكشف المناهج وابدأ الدراسة';
+    if (iconEl) iconEl.innerText = '📚';
+    if (arrowEl) arrowEl.innerText = '⌄';
+    btn.onclick = () => scrollToCurriculaPicker();
+  }
+}
+
 // تصميم واجهة 2: شريط أزرار المناهج والمقررات بالصفحة الرئيسية
 function renderDashboardCurriculaQuickBar() {
   const container = document.getElementById('dashboardCurriculaQuickBar');
   if (!container) return;
 
-  const isEngActive = appData.currentCurriculumId === 3;
-  const isAr1Active = appData.currentCurriculumId === 4;
-  const isAr2Active = appData.currentCurriculumId === 5;
-  const isIsActive = appData.currentCurriculumId === 6;
-  const isPhyActive = appData.currentCurriculumId === 7;
-  const isMathActive = appData.currentCurriculumId === 8;
-  const isSocialActive = appData.currentCurriculumId === 9;
-  const isChemActive = appData.currentCurriculumId === 10;
-  const isBioActive = appData.currentCurriculumId === 11;
+  const selectedId = window.dashboardSelectedCurrId !== null && window.dashboardSelectedCurrId !== undefined
+    ? Number(window.dashboardSelectedCurrId)
+    : null;
+  const isEngActive = selectedId === 3;
+  const isAr1Active = selectedId === 4;
+  const isAr2Active = selectedId === 5;
+  const isIsActive = selectedId === 6;
+  const isPhyActive = selectedId === 7;
+  const isMathActive = selectedId === 8;
+  const isSocialActive = selectedId === 9;
+  const isChemActive = selectedId === 10;
+  const isBioActive = selectedId === 11;
 
   container.innerHTML = `
     <!-- زر 1: مادة اللغة الإنجليزية -->
@@ -960,15 +1032,26 @@ function renderCurriculumsList() {
 
 function selectCurriculumInDashboard(currId) {
   const idNum = Number(currId);
+  if (window.dashboardSelectedCurrId === idNum) {
+    clearDashboardCurriculumSelection();
+    return;
+  }
+  window.dashboardSelectedCurrId = idNum;
   appData.currentCurriculumId = idNum;
+  appData.currentLessonId = null;
   currentActiveGrammarFilter = 'all';
   const searchInput = document.getElementById('grammarSearchInput');
   if (searchInput) searchInput.value = '';
   saveData();
   renderDashboardCurriculaQuickBar();
   renderActiveSubjectShowcase();
+  syncHeroPrimaryAction();
   const activeCurrObj = (appData.curriculums || []).find(c => c.id === idNum) || { id: idNum };
   updateGlobalSubjectContextBars(activeCurrObj);
+  const sc = document.getElementById('activeSubjectShowcase');
+  if (sc && !sc.classList.contains('is-empty')) {
+    sc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
   const grammarTab = document.getElementById('tab-grammar');
   if (grammarTab && !grammarTab.classList.contains('hidden') && typeof renderGrammarRules === 'function') {
     renderGrammarRules();
@@ -1238,18 +1321,35 @@ function renderActiveSubjectShowcase() {
   const container = document.getElementById('activeSubjectShowcase');
   if (!container) return;
 
+  const selectedId = window.dashboardSelectedCurrId;
+  if (!selectedId) {
+    container.innerHTML = '';
+    container.classList.add('is-empty');
+    syncHeroPrimaryAction();
+    return;
+  }
+
   const currs = (appData.curriculums || []).filter(c => 
     c && c.id !== 1 && 
     !(c.name && (c.name.includes('دليل وثيقة') || c.name.includes('وثيقة النظام'))) && 
     !(c.subject && (c.subject.includes('هندسة النظم') || c.subject.includes('وثيقة')))
   );
-  const curr = currs.find(c => c.id === appData.currentCurriculumId) || currs[0];
+  const curr = currs.find(c => Number(c.id) === Number(selectedId));
   if (!curr) {
-    container.innerHTML = '<div style="text-align: center; color: var(--slate-400); padding: 1.5rem;">لا يوجد منهج محدد حالياً.</div>';
+    container.innerHTML = '';
+    container.classList.add('is-empty');
+    syncHeroPrimaryAction();
     return;
   }
 
+  container.classList.remove('is-empty');
   updateGlobalSubjectContextBars(curr);
+
+  const closePreviewBtnHtml = `
+    <button type="button" class="unified-subject-close-btn" onclick="clearDashboardCurriculumSelection()" title="إغلاق معاينة المادة والعودة للوضع المحايد" aria-label="إغلاق معاينة المادة">
+      <span aria-hidden="true">✕</span> إغلاق المعاينة
+    </button>
+  `;
 
   const cfg = SUBJECT_SHOWCASE_CONFIG[Number(curr.id)];
   if (!cfg) {
@@ -1261,6 +1361,9 @@ function renderActiveSubjectShowcase() {
           <div class="unified-subject-badges">
             <span class="unified-badge-official">منهج مضاف • ${escapeHtml(curr.grade || 'الثاني متوسط')}</span>
             <span class="unified-badge-meta">${chaps.length} فصول • ${totalLessons} دروس</span>
+          </div>
+          <div class="unified-subject-header-controls">
+            ${closePreviewBtnHtml}
           </div>
         </div>
         <div class="unified-subject-body">
@@ -1276,6 +1379,7 @@ function renderActiveSubjectShowcase() {
         </div>
       </div>
     `;
+    syncHeroPrimaryAction();
     return;
   }
 
@@ -1312,7 +1416,10 @@ function renderActiveSubjectShowcase() {
           <span class="unified-badge-grade">${escapeHtml(cfg.gradeBadge)}</span>
           <span class="unified-badge-meta">${escapeHtml(cfg.metaBadge)}</span>
         </div>
-        ${arabicSwitcherHtml}
+        <div class="unified-subject-header-controls">
+          ${arabicSwitcherHtml}
+          ${closePreviewBtnHtml}
+        </div>
       </div>
 
       <div class="unified-subject-body">
@@ -1344,6 +1451,7 @@ function renderActiveSubjectShowcase() {
       </div>
     </div>
   `;
+  syncHeroPrimaryAction();
 }
 
 function updateGlobalSubjectContextBars(curr) {
@@ -1364,11 +1472,8 @@ function updateGlobalSubjectContextBars(curr) {
   const currIdNum = Number(curr.id);
   const titleText = `${curr.name} (${curr.grade || 'مرحلة دراسية'})`;
 
-  const heroContinueLabel = document.getElementById('heroContinueStudyLabel');
-  if (heroContinueLabel) {
-    const cfg = SUBJECT_SHOWCASE_CONFIG[currIdNum];
-    const shortName = cfg ? cfg.shortName : (curr.subject || curr.name || 'المادة النشطة');
-    heroContinueLabel.innerText = `متابعة المذاكرة: ${shortName}`;
+  if (typeof syncHeroPrimaryAction === 'function') {
+    syncHeroPrimaryAction();
   }
 
   // قاعة المذاكرة

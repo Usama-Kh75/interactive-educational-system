@@ -234,6 +234,9 @@ function switchTab(tabId, options = {}) {
       tabPromise = renderExamsCenter();
     }
   } else if (resolvedTab === 'dashboard') {
+    if (!options.preserveDashboardSelection && typeof resetHomeToNeutralState === 'function') {
+      resetHomeToNeutralState();
+    }
     renderDashboard();
   }
 
@@ -295,11 +298,11 @@ function initApp() {
 
   ensureDefaultEnglishCurriculum();
 
+  window.dashboardSelectedCurrId = null;
   renderDashboard();
-  renderDashboardCurriculaQuickBar();
   renderCurriculaTabsNav();
   renderCurriculumsList();
-  renderActiveSubjectShowcase();
+  if (typeof syncHeroPrimaryAction === 'function') syncHeroPrimaryAction();
   populateStudyCurriculumSelect();
   initAiChatPanelState();
   if (window.ThemeManager && typeof window.ThemeManager.init === 'function') window.ThemeManager.init();
@@ -720,13 +723,22 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       versionLabel: CURRENT_VERSION_LABEL,
       date: '2026-12-01',
       author: SYSTEM_AUTHOR,
-      title: 'توظيف الهوية البصرية للصور التعليمية وإصلاح نافذة مراجعة الفصول وعرض الهاتف في قاعة المذاكرة (v6.0.1)',
+      title: 'إعادة ضبط زر الرئيسية للوضع المحايد وإصلاح تخطيط الترويسة والبانر الرئيسي بشبكة متوازنة (v6.0.2)',
       whatsNew: [
-        'توظيف الصور التعليمية الثلاث في البانر الرئيسي وبنك القواعد ومركز الامتحانات بأسلوب احترافي دون تكرار مداخل المنهج.',
-        'إصلاح انضغاط شريط الفصول داخل نافذة مراجعة الفصول والوحدات ومعارض الرسوم، ومنع خروج اللوحات المتجهية على شاشات الهواتف.',
-        'إعادة تتبع صور الهوية البصرية وتحديث عامل الخدمة إلى interactive-edu-pwa-v6.0.1 للعمل أوفلاين 100%.'
+        'إصلاح زر الرئيسية وزر «العودة للرئيسية» ليُعيدا النظام فوراً إلى الوضع المحايد النظيف قبل اختيار أي منهج مع زر «إغلاق المعاينة».',
+        'إصلاح التفاف شريط الترويسة العلوية ليظهر بصف واحد متناسق، وإصلاح البانر الرئيسي ليُعرض بشبكة عمودين متجاورين دون فراغ.',
+        'إكمال الهوية اللونية لبطاقات المواد التسع وتحديث عامل الخدمة إلى interactive-edu-pwa-v6.0.2 للعمل أوفلاين 100%.'
       ],
       history: [
+        {
+          version: '6.0.1',
+          versionLabel: 'v6.0.1',
+          date: '2026-12-01',
+          title: 'توظيف الهوية البصرية للصور التعليمية وإصلاح نافذة مراجعة الفصول وعرض الهاتف في قاعة المذاكرة (v6.0.1)',
+          notes: [
+            'توظيف الصور التعليمية الثلاث في البانر الرئيسي وبنك القواعد ومركز الامتحانات وإصلاح شريط الفصول واللوحات على الهاتف.'
+          ]
+        },
         {
           version: '6.0.0',
           versionLabel: 'v6.0.0',
