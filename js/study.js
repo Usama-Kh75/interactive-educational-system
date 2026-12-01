@@ -1117,25 +1117,25 @@ async function renderCurrentLessonContent(currId, chapters) {
         const openModalFn = isMathDiag ? `openMathDiagramModal('${diag.id}')` : (isBioDiag ? `openBiologyDiagramModal('${diag.id}')` : `openChemistryDiagramModal('${diag.id}')`);
 
         chunkDiagramHtml = `
-          <div style="margin: 0.85rem 0; background: #ffffff; border: 2px solid ${borderCol}; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+          <div class="chunk-diagram-card" style="margin: 0.85rem 0; background: #ffffff; border: 2px solid ${borderCol}; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 14px rgba(0,0,0,0.06); max-width: 100%; min-width: 0; overflow: hidden;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
-              <div style="display: flex; align-items: center; gap: 0.45rem;">
-                <span style="font-size: 1.3rem;">${icon}</span>
-                <div>
-                  <strong style="color: #0f172a; font-size: 0.95rem;">${useSciMathFmt ? formatPhysicsMath(diag.title) : diag.title}</strong>
+              <div style="display: flex; align-items: center; gap: 0.45rem; min-width: 0; flex: 1 1 180px;">
+                <span style="font-size: 1.3rem; flex-shrink: 0;">${icon}</span>
+                <div style="min-width: 0; flex: 1;">
+                  <strong style="display: block; color: #0f172a; font-size: 0.95rem; overflow-wrap: anywhere; word-break: break-word;">${useSciMathFmt ? formatPhysicsMath(diag.title) : diag.title}</strong>
                   <div style="font-size: 0.72rem; color: ${textDark}; font-weight: 700;">${diagTypeLabel} • ${diag.category}</div>
                 </div>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="${openModalFn}" style="font-size: 0.74rem; padding: 0.25rem 0.65rem; background: ${bgLight}; border: 1px solid ${borderCol}; color: ${textDark}; font-weight: 800;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="${openModalFn}" style="font-size: 0.74rem; padding: 0.25rem 0.65rem; background: ${bgLight}; border: 1px solid ${borderCol}; color: ${textDark}; font-weight: 800; flex-shrink: 0;">
                 🔍 تكبير وفحص اللوحة التوضيحية
               </button>
             </div>
-            <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openModalFn};}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer;" onclick="${openModalFn}" title="انقر لتكبير وفحص اللوحة التوضيحية">
-              <div style="width: 100%; max-width: 650px;">
+            <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openModalFn};}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer; min-width: 0; max-width: 100%; overflow: hidden;" onclick="${openModalFn}" title="انقر لتكبير وفحص اللوحة التوضيحية">
+              <div style="width: 100%; max-width: 650px; min-width: 0; overflow: hidden;">
                 ${diag.svg}
               </div>
             </div>
-            <div style="margin-top: 0.5rem; background: ${bgLight}; border-right: 4px solid ${borderCol}; padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: ${textDark}; line-height: 1.5;">
+            <div style="margin-top: 0.5rem; background: ${bgLight}; border-right: 4px solid ${borderCol}; padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: ${textDark}; line-height: 1.5; overflow-wrap: anywhere;">
               <strong>${diagExplainLabel}</strong>${useSciMathFmt ? formatPhysicsMath(diag.summary) : diag.summary}
             </div>
           </div>
@@ -1880,16 +1880,16 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   const physDiagram = (isPhysics && window.getPhysicsDiagram) ? window.getPhysicsDiagram(lesson.id) : null;
   if (physDiagram) {
     html += `
-      <div id="physicsDiagramSec" style="background: white; border: 2px solid #0284c7; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(2,132,199,0.08); grid-column: 1 / -1; margin-bottom: 0.5rem;">
+      <div id="physicsDiagramSec" class="physics-diagram-media-card" style="background: white; border: 2px solid #0284c7; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(2,132,199,0.08); grid-column: 1 / -1; margin-bottom: 0.5rem; max-width: 100%; min-width: 0; overflow: hidden;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="font-size: 1.4rem;">🔬</span>
-            <div>
-              <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${physDiagram.title}</h4>
+          <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1 1 180px;">
+            <span style="font-size: 1.4rem; flex-shrink: 0;">🔬</span>
+            <div style="min-width: 0; flex: 1;">
+              <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${physDiagram.title}</h4>
               <span style="font-size: 0.72rem; color: #0284c7; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${physDiagram.category}</span>
             </div>
           </div>
-          <div style="display: flex; gap: 0.4rem; align-items: center;">
+          <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
             <span class="badge" style="background: #e0f2fe; color: #0369a1; font-size: 0.7rem; font-weight: 800;">
               رسم فيزيائي دقيق
             </span>
@@ -1900,8 +1900,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         </div>
 
         <!-- SVG Container -->
-        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(physDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhysicsDiagramModal('${physDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem;" onclick="openPhysicsDiagramModal('${physDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
-          <div style="width: 100%; max-width: 680px;">
+        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(physDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhysicsDiagramModal('${physDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openPhysicsDiagramModal('${physDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+          <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
             ${physDiagram.svg}
           </div>
         </div>
@@ -1936,16 +1936,16 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   if (bioDiagramsList.length > 0) {
     bioDiagramsList.forEach((bioDiagram, bioIdx) => {
       html += `
-        <div ${bioIdx === 0 ? 'id="biologyDiagramSec"' : ''} class="biology-diagram-media-card" style="background: white; border: 2px solid #16a34a; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(22,163,74,0.1); margin-bottom: 1rem; grid-column: 1 / -1;">
+        <div ${bioIdx === 0 ? 'id="biologyDiagramSec"' : ''} class="biology-diagram-media-card" style="background: white; border: 2px solid #16a34a; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(22,163,74,0.1); margin-bottom: 1rem; grid-column: 1 / -1; max-width: 100%; min-width: 0; overflow: hidden;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; border-bottom: 1px solid #dcfce7; padding-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span style="font-size: 1.4rem;">🧬</span>
-              <div>
-                <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${formatPhysicsMath(bioDiagram.title)}</h4>
+            <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1 1 180px;">
+              <span style="font-size: 1.4rem; flex-shrink: 0;">🧬</span>
+              <div style="min-width: 0; flex: 1;">
+                <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${formatPhysicsMath(bioDiagram.title)}</h4>
                 <span style="font-size: 0.72rem; color: #15803d; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${bioDiagram.category}</span>
               </div>
             </div>
-            <div style="display: flex; gap: 0.4rem; align-items: center;">
+            <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
               <span style="font-size: 0.68rem; background: #dcfce7; color: #166534; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">رسم متجهي دقيق</span>
               <button type="button" class="btn btn-secondary btn-sm" onclick="openBiologyDiagramModal('${bioDiagram.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-weight: 700;">
                 🔍 تكبير وفحص الرسم
@@ -1954,8 +1954,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
           </div>
 
           <!-- SVG Container -->
-          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(bioDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBiologyDiagramModal('${bioDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem;" onclick="openBiologyDiagramModal('${bioDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
-            <div style="width: 100%; max-width: 680px;">
+          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(bioDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBiologyDiagramModal('${bioDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openBiologyDiagramModal('${bioDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+            <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
               ${bioDiagram.svg}
             </div>
           </div>
@@ -1991,16 +1991,16 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   if (chemDiagramsList.length > 0) {
     chemDiagramsList.forEach((chemDiagram, chemIdx) => {
       html += `
-      <div ${chemIdx === 0 ? 'id="chemistryDiagramSec"' : ''} class="chemistry-diagram-media-card" style="background: white; border: 2px solid #059669; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(5,150,105,0.08); grid-column: 1 / -1; margin-bottom: 0.5rem;">
+      <div ${chemIdx === 0 ? 'id="chemistryDiagramSec"' : ''} class="chemistry-diagram-media-card" style="background: white; border: 2px solid #059669; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(5,150,105,0.08); grid-column: 1 / -1; margin-bottom: 0.5rem; max-width: 100%; min-width: 0; overflow: hidden;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="font-size: 1.4rem;">🧪</span>
-            <div>
-              <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${formatPhysicsMath(chemDiagram.title)}</h4>
+          <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1 1 180px;">
+            <span style="font-size: 1.4rem; flex-shrink: 0;">🧪</span>
+            <div style="min-width: 0; flex: 1;">
+              <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${formatPhysicsMath(chemDiagram.title)}</h4>
               <span style="font-size: 0.72rem; color: #059669; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${chemDiagram.category}</span>
             </div>
           </div>
-          <div style="display: flex; gap: 0.4rem; align-items: center;">
+          <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
             <span class="badge" style="background: #ecfdf5; color: #065f46; font-size: 0.7rem; font-weight: 800;">
               رسم كيميائي متجهي دقيق
             </span>
@@ -2011,8 +2011,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         </div>
 
         <!-- SVG Container -->
-        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(chemDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChemistryDiagramModal('${chemDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem;" onclick="openChemistryDiagramModal('${chemDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
-          <div style="width: 100%; max-width: 680px;">
+        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(chemDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChemistryDiagramModal('${chemDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openChemistryDiagramModal('${chemDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+          <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
             ${chemDiagram.svg}
           </div>
         </div>
@@ -2046,16 +2046,16 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   if (mathDiagramsList.length > 0) {
     mathDiagramsList.forEach((mathDiagram, mIdx) => {
       html += `
-        <div ${mIdx === 0 ? 'id="mathDiagramSec"' : ''} class="math-diagram-media-card" style="background: white; border: 2px solid #7e22ce; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(126,34,206,0.1); margin-bottom: 1rem; grid-column: 1 / -1;">
+        <div ${mIdx === 0 ? 'id="mathDiagramSec"' : ''} class="math-diagram-media-card" style="background: white; border: 2px solid #7e22ce; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(126,34,206,0.1); margin-bottom: 1rem; grid-column: 1 / -1; max-width: 100%; min-width: 0; overflow: hidden;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; border-bottom: 1px solid #e9d5ff; padding-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span style="font-size: 1.4rem;">📐</span>
-              <div>
-                <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a;">${mathDiagram.title}</h4>
+            <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1 1 180px;">
+              <span style="font-size: 1.4rem; flex-shrink: 0;">📐</span>
+              <div style="min-width: 0; flex: 1;">
+                <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${mathDiagram.title}</h4>
                 <span style="font-size: 0.72rem; color: #6b21a8; font-weight: 700;">لوحة هندسية وبيانية معتمدة • ${mathDiagram.category}</span>
               </div>
             </div>
-            <div style="display: flex; gap: 0.4rem; align-items: center;">
+            <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
               <span style="font-size: 0.68rem; background: #f3e8ff; color: #581c87; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">رسم متجهي دقيق</span>
               <button type="button" class="btn btn-secondary btn-sm" onclick="openMathDiagramModal('${mathDiagram.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #faf5ff; border: 1px solid #d8b4fe; color: #7e22ce; font-weight: 700;">
                 🔍 تكبير وفحص الرسم
@@ -2063,8 +2063,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             </div>
           </div>
 
-          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(mathDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMathDiagramModal('${mathDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem;" onclick="openMathDiagramModal('${mathDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
-            <div style="width: 100%; max-width: 680px;">
+          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(mathDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMathDiagramModal('${mathDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openMathDiagramModal('${mathDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+            <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
               ${mathDiagram.svg}
             </div>
           </div>
