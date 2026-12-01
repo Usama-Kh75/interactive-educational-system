@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v5.15.1';
+const CACHE_NAME = 'interactive-edu-pwa-v5.16.0';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
 const ASSETS_TO_CACHE = [
   './',

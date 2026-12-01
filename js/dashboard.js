@@ -234,7 +234,7 @@ function renderDashboard() {
       officialSubjects.add('islamic');
     } else if (n.includes('عربية') || s.includes('عرب') || c.id === 4 || c.id === 5) {
       officialSubjects.add('arabic');
-    } else if (n.includes('انجليزية') || s.includes('eng') || c.id === 3) {
+    } else if (n.includes('إنجليزية') || n.includes('انجليزية') || s.includes('eng') || c.id === 3) {
       officialSubjects.add('english');
     } else {
       officialSubjects.add(c.id);

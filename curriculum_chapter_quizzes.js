@@ -28,13 +28,13 @@ window.CHAPTER_QUIZZES = {
           "id": 19001,
           "question": "In the school magazine, what section includes jokes, short funny stories, and riddles?",
           "options": [
-            "Jokes and Fun (نكات وألغاز)",
+            "Jokes (نكات وقصص مضحكة)",
             "Sports reports",
             "Interviews",
             "School news"
           ],
           "correct": 0,
-          "explanation": "The 'Jokes' section in the school magazine contains funny stories, humor, and witty riddles (Page 4).",
+          "explanation": "The 'Jokes' section in the school magazine contains short, funny stories and humour (Page 4).",
           "difficulty": "easy"
         },
         {
@@ -47,7 +47,7 @@ window.CHAPTER_QUIZZES = {
             "A hyphen (-)"
           ],
           "correct": 0,
-          "explanation": "We add ('s) to singular nouns to show possession: The teacher's bag, the boy's coat (Page 5).",
+          "explanation": "We add ('s) to singular nouns to show possession: The teacher's bag, the boy's coat (SB Page 4, AB Page 5).",
           "difficulty": "easy"
         },
         {
@@ -60,7 +60,7 @@ window.CHAPTER_QUIZZES = {
             "No apostrophe is needed"
           ],
           "correct": 0,
-          "explanation": "For regular plural nouns ending in -s, we only add an apostrophe after the s: girls' school, boys' bags (Page 5).",
+          "explanation": "For regular plural nouns ending in -s, we only add an apostrophe after the s: girls' school, boys' bags (SB Page 4, AB Page 5).",
           "difficulty": "medium"
         },
         {
@@ -99,7 +99,7 @@ window.CHAPTER_QUIZZES = {
             "shall"
           ],
           "correct": 0,
-          "explanation": "We use 'should' and 'shouldn't' followed by a base verb to give advice: 'You should do your homework' (Page 9).",
+          "explanation": "We use 'should' and 'shouldn't' followed by a base verb to give advice: 'You should do your homework' (Pages 8 & 17).",
           "difficulty": "easy"
         },
         {
@@ -112,7 +112,7 @@ window.CHAPTER_QUIZZES = {
             "Past simple verb"
           ],
           "correct": 0,
-          "explanation": "Verbs like enjoy, like, love, and hate are followed by a verb with -ing: 'I enjoy writing poetry' (Page 8).",
+          "explanation": "Verbs like enjoy, like, love, and hate are followed by a verb with -ing: 'I enjoy writing poetry' (Page 7).",
           "difficulty": "medium"
         },
         {
@@ -125,7 +125,7 @@ window.CHAPTER_QUIZZES = {
             "Excited about a holiday"
           ],
           "correct": 0,
-          "explanation": "'Embarrassed' means feeling self-conscious, shy, or uncomfortable in front of others after an awkward mistake (Page 11).",
+          "explanation": "'Embarrassed' means feeling self-conscious, shy, or uncomfortable in front of others after an awkward mistake (Page 10).",
           "difficulty": "easy"
         },
         {
@@ -171,7 +171,7 @@ window.CHAPTER_QUIZZES = {
             "Sleeping after every meal"
           ],
           "correct": 0,
-          "explanation": "Taking regular exercise keeps the heart strong, helps you stay fit, and prevents becoming breathless easily (Page 18).",
+          "explanation": "Taking regular exercise keeps the heart strong, helps you stay fit, and prevents becoming breathless easily (Page 17).",
           "difficulty": "easy"
         },
         {
@@ -184,7 +184,7 @@ window.CHAPTER_QUIZZES = {
             "burgers and chips"
           ],
           "correct": 0,
-          "explanation": "Fruit and vegetables provide essential vitamins and fiber that keep our body systems healthy (Page 19).",
+          "explanation": "Fruit and vegetables provide essential vitamins and fibre that keep our body systems healthy (Page 18).",
           "difficulty": "easy"
         },
         {
@@ -197,7 +197,7 @@ window.CHAPTER_QUIZZES = {
             "many"
           ],
           "correct": 0,
-          "explanation": "We use 'too much' with uncountable nouns (sugar, fat, salt) and 'too many' with countable plural nouns (crisps, sweets) (Page 19).",
+          "explanation": "We use 'too much' with uncountable nouns (sugar, fat, salt) and 'too many' with countable plural nouns (crisps, sweets) (Page 18).",
           "difficulty": "medium"
         },
         {
@@ -210,7 +210,7 @@ window.CHAPTER_QUIZZES = {
             "too much"
           ],
           "correct": 0,
-          "explanation": "We use 'a few' with countable plural nouns (apples, biscuits) to express a small number (Page 19).",
+          "explanation": "We use 'a few' with countable plural nouns (apples, biscuits) to express a small number (Page 18).",
           "difficulty": "medium"
         },
         {
@@ -223,7 +223,7 @@ window.CHAPTER_QUIZZES = {
             "an earache"
           ],
           "correct": 0,
-          "explanation": "Head + ache = headache, a continuous pain in the head (Page 21).",
+          "explanation": "Head + ache = headache, a continuous pain in the head (Page 20).",
           "difficulty": "easy"
         },
         {
@@ -236,7 +236,7 @@ window.CHAPTER_QUIZZES = {
             "a cough"
           ],
           "correct": 0,
-          "explanation": "A fever is an abnormally high body temperature that usually accompanies an infection or illness (Page 21).",
+          "explanation": "A fever is an abnormally high body temperature that usually accompanies an infection or illness (Page 20).",
           "difficulty": "easy"
         },
         {
@@ -249,7 +249,7 @@ window.CHAPTER_QUIZZES = {
             "Give a present to a friend"
           ],
           "correct": 0,
-          "explanation": "'Give up' is a phrasal verb meaning to quit or stop practicing an unhealthy habit (Page 20).",
+          "explanation": "'Give up' is a phrasal verb meaning to quit or stop practising an unhealthy habit (Unit 2 Vocabulary).",
           "difficulty": "medium"
         },
         {
@@ -262,7 +262,7 @@ window.CHAPTER_QUIZZES = {
             "He had lost his school bag"
           ],
           "correct": 0,
-          "explanation": "Ibrahim had appendicitis; the doctor warned Jalal that the appendix could have burst without immediate surgery (Page 22).",
+          "explanation": "Ibrahim had appendicitis; the doctor warned Jalal that the appendix could have burst without immediate surgery (Page 21).",
           "difficulty": "medium"
         },
         {
@@ -308,7 +308,7 @@ window.CHAPTER_QUIZZES = {
             "make"
           ],
           "correct": 0,
-          "explanation": "We use 'play' for games with rules, a ball, or competitive teams: play football, play chess, play basketball (Page 30).",
+          "explanation": "We use 'play' for games with rules, a ball, or competitive teams: play football, play chess, play basketball (Page 28).",
           "difficulty": "easy"
         },
         {
@@ -321,7 +321,7 @@ window.CHAPTER_QUIZZES = {
             "watch"
           ],
           "correct": 0,
-          "explanation": "We use 'do' for martial arts and non-team recreational exercises: do karate, do judo, do athletics (Page 30).",
+          "explanation": "We use 'do' for martial arts and non-team recreational exercises: do karate, do judo, do athletics (Page 28).",
           "difficulty": "easy"
         },
         {
@@ -334,7 +334,7 @@ window.CHAPTER_QUIZZES = {
             "run"
           ],
           "correct": 0,
-          "explanation": "We use 'go' with activities that end in -ing: go swimming, go fishing, go climbing (Page 30).",
+          "explanation": "We use 'go' with activities that end in -ing: go swimming, go fishing, go climbing (Page 28).",
           "difficulty": "easy"
         },
         {
@@ -373,7 +373,7 @@ window.CHAPTER_QUIZZES = {
             "By doubling the first consonant"
           ],
           "correct": 0,
-          "explanation": "Most adverbs of manner are formed by adding -ly to adjectives: slow -> slowly, quiet -> quietly (Page 36).",
+          "explanation": "Most adverbs of manner are formed by adding -ly to adjectives: slow -> slowly, quiet -> quietly (Page 114).",
           "difficulty": "easy"
         },
         {
@@ -386,7 +386,7 @@ window.CHAPTER_QUIZZES = {
             "good"
           ],
           "correct": 0,
-          "explanation": "The adverb form of 'good' is 'well': 'He speaks English well' (Page 36).",
+          "explanation": "The adverb form of 'good' is 'well': 'He speaks English well' (Page 114).",
           "difficulty": "medium"
         },
         {
@@ -399,7 +399,7 @@ window.CHAPTER_QUIZZES = {
             "Great Britain"
           ],
           "correct": 0,
-          "explanation": "The Olympic Games originated in Olympia, ancient Greece, in 776 BC as athletic religious festivals (Page 32).",
+          "explanation": "The old Olympic Games took place in ancient Greece around 2,000 years ago (historically 776 BC) (Page 32).",
           "difficulty": "easy"
         },
         {
@@ -419,7 +419,7 @@ window.CHAPTER_QUIZZES = {
           "id": 19210,
           "question": "In Jad and Johnny's Story Time in Unit 3, what major sporting event in Munich did they attend?",
           "options": [
-            "A big football match (Bayern Munich vs another team)",
+            "A big football match (Bayern Munich vs Real Madrid)",
             "A basketball final",
             "A horse racing derby",
             "An archery tournament"
@@ -440,12 +440,12 @@ window.CHAPTER_QUIZZES = {
           "question": "When listening to English speakers to take notes, what should a student do?",
           "options": [
             "Write down key content words and numbers, and use clear abbreviations",
-            "Try to write down every single word word-for-word",
+            "Try to write down everything word-for-word",
             "Close your eyes and write nothing",
             "Translate every word into another language first"
           ],
           "correct": 0,
-          "explanation": "Effective note-taking strategy involves capturing key content words, figures, and standard abbreviations (Page 44).",
+          "explanation": "Effective note-taking strategy involves capturing key content words, figures, and standard abbreviations (Page 43).",
           "difficulty": "medium"
         },
         {
@@ -455,10 +455,10 @@ window.CHAPTER_QUIZZES = {
             "Scanning (moving your eyes quickly to spot specific information)",
             "Skimming for general gist",
             "Reading aloud word by word",
-            "Memorizing the whole article"
+            "Memorising the whole article"
           ],
           "correct": 0,
-          "explanation": "Scanning is reading quickly to search for specific items such as names, dates, numbers, or key facts (Page 45).",
+          "explanation": "Scanning is reading quickly to search for specific items such as names, dates, numbers, or key facts (Page 44).",
           "difficulty": "medium"
         },
         {
@@ -471,7 +471,7 @@ window.CHAPTER_QUIZZES = {
             "Reciting line by line"
           ],
           "correct": 0,
-          "explanation": "Skimming involves quickly reading the heading, introductory sentence, and conclusion to identify the main idea (Page 45).",
+          "explanation": "Skimming involves quickly reading the heading, introductory sentence, and conclusion to identify the main idea (Page 44).",
           "difficulty": "medium"
         },
         {
@@ -515,15 +515,15 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 19307,
-          "question": "Choose the correct sentence: 'You _____ drive on the right side of the road in the UK.'",
+          "question": "Which reading tip suggests looking at the title first and asking what you already know about the topic?",
           "options": [
-            "mustn't (you must drive on the left in the UK)",
-            "must",
-            "should",
-            "used to"
+            "Before you read (Reading tip 2)",
+            "Listening tip 1",
+            "Writing tip 8",
+            "Dictionary tip 6"
           ],
           "correct": 0,
-          "explanation": "In the United Kingdom, traffic regulations require driving on the left side of the road (Page 44).",
+          "explanation": "Reading tip 2 advises looking at the title before reading to activate background knowledge (Page 44).",
           "difficulty": "medium"
         },
         {
@@ -549,7 +549,7 @@ window.CHAPTER_QUIZZES = {
             "The boy bicycles are parked."
           ],
           "correct": 0,
-          "explanation": "Plural noun ending in -s takes an apostrophe at the end: boys' bicycles (Page 44).",
+          "explanation": "Plural noun ending in -s takes an apostrophe at the end: boys' bicycles (Pages 4 & 110).",
           "difficulty": "medium"
         },
         {
@@ -582,7 +582,7 @@ window.CHAPTER_QUIZZES = {
             "By satellite television"
           ],
           "correct": 0,
-          "explanation": "Ancient methods included carrier pigeons, smoke beacons, drum codes, and horse messengers (Page 48).",
+          "explanation": "Ancient methods included carrier pigeons, smoke beacons, drum codes, and horse messengers (Page 47).",
           "difficulty": "easy"
         },
         {
@@ -595,7 +595,7 @@ window.CHAPTER_QUIZZES = {
             "John Baird"
           ],
           "correct": 0,
-          "explanation": "Alexander Graham Bell invented and patented the first practical telephone in 1876 (Page 50).",
+          "explanation": "Alexander Bell invented the telephone before Marconi worked on radio waves (Page 52).",
           "difficulty": "easy"
         },
         {
@@ -608,7 +608,7 @@ window.CHAPTER_QUIZZES = {
             "Albert Einstein"
           ],
           "correct": 0,
-          "explanation": "Guglielmo Marconi pioneered long-distance wireless radio transmission (Page 50).",
+          "explanation": "Guglielmo Marconi pioneered long-distance wireless radio transmission (Page 52).",
           "difficulty": "easy"
         },
         {
@@ -621,7 +621,7 @@ window.CHAPTER_QUIZZES = {
             "Object + was / were + ing"
           ],
           "correct": 0,
-          "explanation": "Present simple passive: is / are + past participle: 'Newspapers are printed every morning' (Page 52).",
+          "explanation": "Present simple passive: is / are + past participle: 'Newspapers are printed every morning' (Page 51).",
           "difficulty": "medium"
         },
         {
@@ -634,7 +634,7 @@ window.CHAPTER_QUIZZES = {
             "The reporter is written by the article."
           ],
           "correct": 0,
-          "explanation": "Present simple passive: The article (singular) + is + written (past participle) + in Cairo (Page 52).",
+          "explanation": "Present simple passive: The article (singular) + is + written (past participle) + in Cairo (Pages 50–51).",
           "difficulty": "medium"
         },
         {
@@ -660,21 +660,21 @@ window.CHAPTER_QUIZZES = {
             "were"
           ],
           "correct": 0,
-          "explanation": "'Mobile phones' is plural in the present tense, so we use 'are + used' (Page 52).",
+          "explanation": "'Mobile phones' is plural in the present tense, so we use 'are + used' (Pages 51 & 53).",
           "difficulty": "easy"
         },
         {
           "id": 19408,
-          "question": "In a library, books are arranged systematically according to the Dewey Decimal system by:",
+          "question": "Which reference book should you use if you want to look up the capital of Madagascar?",
           "options": [
-            "Subject category and classification numbers",
-            "The color of their cover only",
-            "The size of their pages",
-            "The price of the book"
+            "An atlas",
+            "A storybook",
+            "A comic magazine",
+            "A telephone directory"
           ],
           "correct": 0,
-          "explanation": "Libraries organize non-fiction books by subject matter using classification call numbers (Page 54).",
-          "difficulty": "medium"
+          "explanation": "Student's Book Page 48 states: 'If you want to know what the capital of Madagascar is, you can look it up in an atlas.' (Page 48).",
+          "difficulty": "easy"
         },
         {
           "id": 19409,
@@ -686,7 +686,7 @@ window.CHAPTER_QUIZZES = {
             "The radio antenna"
           ],
           "correct": 0,
-          "explanation": "The Internet connects millions of digital devices globally to exchange data and websites (Page 56).",
+          "explanation": "The Internet connects millions of digital devices globally to exchange data and websites (Pages 48 & 58).",
           "difficulty": "easy"
         },
         {
@@ -699,7 +699,7 @@ window.CHAPTER_QUIZZES = {
             "cleaned"
           ],
           "correct": 0,
-          "explanation": "'Spoken' is the irregular past participle of speak (speak - spoke - spoken) (Page 52).",
+          "explanation": "'Spoken' is the irregular past participle of speak (speak - spoke - spoken) (Page 116).",
           "difficulty": "easy"
         }
       ]
@@ -719,7 +719,7 @@ window.CHAPTER_QUIZZES = {
             "Someone who flies aeroplanes"
           ],
           "correct": 0,
-          "explanation": "An architect plans, designs, and supervises the construction of buildings and architectural structures (Page 62).",
+          "explanation": "An architect plans, designs, and supervises the construction of buildings and architectural structures (Page 60).",
           "difficulty": "easy"
         },
         {
@@ -732,7 +732,7 @@ window.CHAPTER_QUIZZES = {
             "Teaches students at university"
           ],
           "correct": 0,
-          "explanation": "A vet is an animal doctor who provides medical treatment to sick and hurt animals (Page 62).",
+          "explanation": "A vet is an animal doctor who provides medical treatment to sick and hurt animals (Unit 6 Jobs Vocabulary / AB Page 96).",
           "difficulty": "easy"
         },
         {
@@ -745,7 +745,7 @@ window.CHAPTER_QUIZZES = {
             "when"
           ],
           "correct": 0,
-          "explanation": "We use 'who' for people: 'A pilot is a person who flies planes' (Page 64).",
+          "explanation": "We use 'who' for people: 'A pilot is a person who flies planes' (Page 60).",
           "difficulty": "easy"
         },
         {
@@ -758,7 +758,7 @@ window.CHAPTER_QUIZZES = {
             "where"
           ],
           "correct": 0,
-          "explanation": "We use 'which' or 'that' for things and animals: 'The tools which the carpenter used' (Page 64).",
+          "explanation": "We use 'which' or 'that' for things and animals: 'The tools which the carpenter used' (Unit 6 Grammar).",
           "difficulty": "easy"
         },
         {
@@ -771,7 +771,7 @@ window.CHAPTER_QUIZZES = {
             "when"
           ],
           "correct": 0,
-          "explanation": "We use 'where' for places: 'A laboratory is a place where scientists do experiments' (Page 64).",
+          "explanation": "We use 'where' for places: 'A laboratory is a place where scientists do experiments' (Unit 6 Grammar).",
           "difficulty": "easy"
         },
         {
@@ -784,7 +784,7 @@ window.CHAPTER_QUIZZES = {
             "would have"
           ],
           "correct": 0,
-          "explanation": "'Be going to' expresses prior intentions and planned future actions (Page 66).",
+          "explanation": "'Be going to' expresses prior intentions and planned future actions (Pages 65 & 117).",
           "difficulty": "medium"
         },
         {
@@ -797,7 +797,7 @@ window.CHAPTER_QUIZZES = {
             "For actions happening right now"
           ],
           "correct": 0,
-          "explanation": "'Will' is used for spontaneous decisions ('The phone is ringing, I'll answer it') and promises (Page 66).",
+          "explanation": "'Will' is used for spontaneous decisions ('The phone is ringing, I'll answer it') and promises (Pages 65 & 72).",
           "difficulty": "medium"
         },
         {
@@ -810,7 +810,7 @@ window.CHAPTER_QUIZZES = {
             "Writing newspaper articles"
           ],
           "correct": 0,
-          "explanation": "A mechanic diagnoses and repairs vehicles and mechanical equipment (Page 62).",
+          "explanation": "A mechanic diagnoses and repairs vehicles and mechanical equipment (Page 60).",
           "difficulty": "easy"
         },
         {
@@ -823,7 +823,7 @@ window.CHAPTER_QUIZZES = {
             "Poor physical health"
           ],
           "correct": 0,
-          "explanation": "Firefighting demands physical stamina, courage, teamwork, and quick decision-making (Page 65).",
+          "explanation": "Firefighting demands physical stamina, courage, teamwork, and quick decision-making (Pages 60 & 62).",
           "difficulty": "easy"
         },
         {
@@ -836,7 +836,7 @@ window.CHAPTER_QUIZZES = {
             "whose"
           ],
           "correct": 0,
-          "explanation": "A journalist is a person, so we connect the relative clause with 'who' (Page 64).",
+          "explanation": "A journalist is a person, so we connect the relative clause with 'who' (Page 60).",
           "difficulty": "easy"
         }
       ]
@@ -856,20 +856,20 @@ window.CHAPTER_QUIZZES = {
             "A domestic farm animal"
           ],
           "correct": 0,
-          "explanation": "Endangered species face high threats of dying out completely due to hunting, pollution, and habitat loss (Page 72).",
+          "explanation": "Endangered species face high threats of dying out completely due to hunting, pollution, and habitat loss (Page 73).",
           "difficulty": "easy"
         },
         {
           "id": 19602,
-          "question": "Why are giant pandas endangered in the wild?",
+          "question": "Why is the golden toad in danger of disappearing according to Unit 7 Lesson 3?",
           "options": [
-            "Because of the destruction of their bamboo forest habitats and low birth rates",
-            "Because they have too much food",
-            "Because they live in deep oceans",
-            "Because they eat only meat"
+            "Because people are draining water from the wetlands where it lives",
+            "Because it is hunted for its long horns",
+            "Because it lives on Arctic sea ice",
+            "Because it eats only bamboo"
           ],
           "correct": 0,
-          "explanation": "Pandas depend almost exclusively on bamboo, and forest clearing has destroyed their natural habitats (Page 73).",
+          "explanation": "Student's Book Page 73 states that people are draining water from the places where golden toads live; when the water goes completely, the golden toad will disappear (Page 73).",
           "difficulty": "medium"
         },
         {
@@ -908,7 +908,7 @@ window.CHAPTER_QUIZZES = {
             "Present Continuous and Past"
           ],
           "correct": 0,
-          "explanation": "While I was walking in the park (long action), I found a lost wallet (short interruption) (Page 78).",
+          "explanation": "While I was walking in the park (long action), I found a lost wallet (short interruption) (Pages 10 & 89).",
           "difficulty": "hard"
         },
         {
@@ -921,7 +921,7 @@ window.CHAPTER_QUIZZES = {
             "has cooked"
           ],
           "correct": 0,
-          "explanation": "'While' is followed by the Past Continuous (was cooking) for the background action in progress (Page 78).",
+          "explanation": "'While' is followed by the Past Continuous (was cooking) for the background action in progress (Pages 10 & 89).",
           "difficulty": "medium"
         },
         {
@@ -934,7 +934,7 @@ window.CHAPTER_QUIZZES = {
             "Conserving fresh water"
           ],
           "correct": 0,
-          "explanation": "Deforestation destroys animal habitats and increases atmospheric CO2, causing severe global warming (Page 74).",
+          "explanation": "Deforestation destroys animal habitats and increases atmospheric CO2, causing severe global warming (Page 71).",
           "difficulty": "easy"
         },
         {
@@ -947,7 +947,7 @@ window.CHAPTER_QUIZZES = {
             "Migrating to tropical jungles in winter"
           ],
           "correct": 0,
-          "explanation": "Polar bears have thick insulative fat and fur that keep them warm and camouflage them against white ice (Page 75).",
+          "explanation": "Polar bears have thick insulative fat and fur that keep them warm and camouflage them against white ice (Page 73).",
           "difficulty": "medium"
         },
         {
@@ -960,7 +960,7 @@ window.CHAPTER_QUIZZES = {
             "Buying single-use items"
           ],
           "correct": 0,
-          "explanation": "Recycling reduces waste, saves raw resources, and protects the environment from toxic pollution (Page 79).",
+          "explanation": "Recycling reduces waste, saves raw resources, and protects the environment from toxic pollution (Pages 82–85).",
           "difficulty": "easy"
         },
         {
@@ -993,7 +993,7 @@ window.CHAPTER_QUIZZES = {
             "Focusing only on spelling individual letters"
           ],
           "correct": 0,
-          "explanation": "Good oral reading involves phrasing words in natural thought chunks and looking ahead to maintain flow (Page 86).",
+          "explanation": "Good oral reading involves phrasing words in natural thought chunks and looking ahead to maintain flow (Page 87).",
           "difficulty": "medium"
         },
         {
@@ -1014,7 +1014,7 @@ window.CHAPTER_QUIZZES = {
           "question": "What mistake did Susan make when she attempted to telephone Liz at 6 o'clock (Page 86)?",
           "options": [
             "She wrote down the incorrect phone number (432147 instead of the true digits)",
-            "She dialed before waking up",
+            "She dialled before waking up",
             "She called London instead of Baghdad",
             "She forgot her own name"
           ],
@@ -1039,7 +1039,7 @@ window.CHAPTER_QUIZZES = {
           "id": 19705,
           "question": "Why did Jane Smith miss her important job interview with Miss Brown (Page 86)?",
           "options": [
-            "She wrote the wrong day in her diary, arriving on Tuesday when the interview was scheduled for Monday",
+            "She wrote the wrong day in her diary, arriving a day after the interview had taken place",
             "She arrived four hours late because of traffic",
             "The company had moved to another city",
             "She decided not to work"
@@ -1058,7 +1058,7 @@ window.CHAPTER_QUIZZES = {
             "Teachers are teaches English."
           ],
           "correct": 0,
-          "explanation": "'Arabic and English' is a compound plural subject, requiring 'are + taught (past participle)' (Page 88).",
+          "explanation": "'Arabic and English' is a compound plural subject, requiring 'are + taught (past participle)' (AB Page 127 / Unit 5).",
           "difficulty": "easy"
         },
         {
@@ -1071,7 +1071,7 @@ window.CHAPTER_QUIZZES = {
             "whose"
           ],
           "correct": 0,
-          "explanation": "Dr. Aisha is a human being, so the defining relative pronoun must be 'who' (Page 88).",
+          "explanation": "Dr. Aisha is a human being, so the defining relative pronoun must be 'who' (Unit 6, Page 60).",
           "difficulty": "easy"
         },
         {
@@ -1084,7 +1084,7 @@ window.CHAPTER_QUIZZES = {
             "taking"
           ],
           "correct": 0,
-          "explanation": "The if-clause of the first conditional takes the present simple (take) (Page 88).",
+          "explanation": "The if-clause of the first conditional takes the present simple (take) (Unit 7, Page 76).",
           "difficulty": "easy"
         },
         {
@@ -1097,14 +1097,14 @@ window.CHAPTER_QUIZZES = {
             "The author was wrote novels."
           ],
           "correct": 0,
-          "explanation": "Plural object 'Three novels' takes 'were + written' in the past simple passive (Page 88).",
+          "explanation": "Plural object 'Three novels' takes 'were + written' in the past simple passive (AB Page 127 / Unit 5).",
           "difficulty": "medium"
         },
         {
           "id": 19710,
           "question": "In the cumulative memory speaking game 'Going on holiday', what is the linguistic objective?",
           "options": [
-            "Practicing sequential memory, listing intonation, and expanding active travel vocabulary",
+            "Practising sequential memory, listing intonation, and expanding active travel vocabulary",
             "Translating words into Latin",
             "Shouting as loudly as possible",
             "Writing a 1000-word essay"

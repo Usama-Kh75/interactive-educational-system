@@ -13,7 +13,7 @@ window.CURRICULUM_DATA = [
             "id": 491,
             "page": 4,
             "heading": "Lesson 1: A school magazine",
-            "text": "Al Mustafa Intermediate School for Girls has its own monthly magazine. A team of four students and an English teacher produces it. Students from different classes write for it. They put their contributions in a box, and the team chooses the best.\n\nA. Read the notice and answer the questions below.\n\nWrite for the school magazine. Choose any of these sections:\n• Puzzles\n• Stories\n• School news\n• Town events\n• Sports reports\n• Poetry\n• Cartoons\n• Jokes\n• Letters\n• Problem page\n• Interviews (Talk to somebody famous in the town.)\nPost them here - NOW - and get your name in print!\n\n1. How many sections are there?\n2. Write them in alphabetical order. (1 Cartoons)\n3. Match the sections to the definitions:\na. funny stories with small pictures\nb. short, funny stories\nc. writing with words that rhyme\nd. asking people questions about themselves\ne. things happening in the town\nf. descriptions of events, for example, football matches\ng. reports about school events\n4. Which section do you think you would read first? Why?\n\nPossessive 's'\nGo and get the boy's bags. = one boy\nBUT\nGo and get the boys' bags. = more than one boy\nThe school's magazine is very interesting. = one school, one magazine\nBUT\nThe schools' magazines are very interesting. = more than one school, more than one magazine",
+            "text": "Al Mustafa Intermediate School for Girls has its own monthly magazine. A team of four students and an English teacher produces it. Students from different classes write for it. They put their contributions in a box, and the team chooses the best.\n\nA. Read the notice and answer the questions below.\n\nA.M.I.S.G. MAGAZINE\nWrite for the school magazine. Choose any of these sections:\n• Puzzles\n• Stories\n• School news\n• Town events\n• Sports reports\n• Poetry\n• Cartoons\n• Jokes\n• Letters\n• Problem page\n• Interviews (Talk to somebody famous in the town.)\nPost them here – NOW – and get your name in print!\n\n1. How many sections are there?\n2. Write them in alphabetical order. (1 Cartoons)\n3. Match the sections to the definitions:\na. funny stories with small pictures\nb. short, funny stories\nc. writing with words that rhyme\nd. asking people questions about themselves\ne. things happening in the town\nf. descriptions of events, for example, football matches\ng. reports about school events\n4. Which section do you think you would read first? Why?\n\nPossessive 's'\nGo and get the boy's bags. = one boy\nBUT\nGo and get the boys' bags. = more than one boy\nThe school's magazine is very interesting. = one school, one magazine\nBUT\nThe schools' magazines are very interesting. = more than one school, more than one magazine",
             "sections": [
               {
                 "kind": "reading",
@@ -28,7 +28,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "notice",
                 "title": "A.M.I.S.G. MAGAZINE — إعلان المجلة",
-                "text": "A.M.I.S.G. MAGAZINE\nWrite for the school magazine. Choose any of these sections:\n• Puzzles\n• Stories\n• School news\n• Town events\n• Sports reports\n• Poetry\n• Cartoons\n• Jokes\n• Letters\n• Problem page\n• Interviews (Talk to somebody famous in the town.)\nPost them here - NOW - and get your name in print!"
+                "text": "A.M.I.S.G. MAGAZINE\nWrite for the school magazine. Choose any of these sections:\n• Puzzles\n• Stories\n• School news\n• Town events\n• Sports reports\n• Poetry\n• Cartoons\n• Jokes\n• Letters\n• Problem page\n• Interviews (Talk to somebody famous in the town.)\nPost them here – NOW – and get your name in print!"
               },
               {
                 "kind": "questions",
@@ -47,12 +47,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 4,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 4 و 5): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 1: Activity Book (pp. 4-5)\n\nExercise A (Page 4): Read the notice on SB page 4 and answer the questions:\n1. How many sections are there? -> There are 11 sections.\n2. Write them in alphabetical order: 1. Cartoons, 2. Interviews, 3. Jokes, 4. Letters, 5. Poetry, 6. Problem page, 7. Puzzles, 8. School news, 9. Sports reports, 10. Stories, 11. Town events.\n3. Match definitions: a->Cartoons, b->Jokes, c->Poetry, d->Interviews, e->Town events, f->Sports reports, g->School news.\n4. Which section would you read first? Why? -> Cartoons, because they have funny pictures and make me laugh.\n\nExercise 1 (Page 4): Complete sentences with words from the box [article, cartoon, joke, poetry, report, team, well-known]:\na. Our teacher told us a joke this morning, and we all laughed loudly. (insert adjective: a funny joke)\nb. Noora has written an article for the school magazine. (insert adjective: an interesting article)\nc. Our football team didn't play well in the match yesterday.\nd. We need to interview a well-known person in our town. Can you suggest someone?\ne. I don't like writing stories, but I love writing poetry.\n\nExercise 2 (Pages 4-5): Read and choose a section [joke, letter, poetry, problem page, puzzle, school news, sports report, town event]:\na. 'My friend isn't talking to me. I don't know why.' -> Problem page\nb. 'Rafel scored just before half-time.' -> Sports report\nc. 'Come and join the fun in the main square.' -> Town event\nd. 'Our new English teacher, Mr Smith, starts at the school next month.' -> School news\ne. 'The door and the windows were locked. How did she escape?' -> Puzzle\nf. 'A Knock, knock. B Who's there? A Boo. B Boo who? A Why are you crying?' -> Joke\ng. 'I saw a cat sitting on the mat. Underneath was a mouse that was all flat.' -> Poetry\nh. 'Dear Editor, I'm writing to tell you about ...' -> Letter\n\nGrammar & Exercise 3 (Page 5): Possessive 's' (s التملك):\n- Singular: The boy's bags (one boy)\n- Regular plural: The boys' bags (more than one boy)\n- Irregular plural: The women's glasses, The children's toys\na. My friend's family is visiting us.\nb. This is the school's entrance.\nc. The girls' books are very heavy.\nd. My mum's car is blue.\ne. The women's shoes are on the first floor.\nf. The boys' lunch is on the table.\ng. The children's toys are all over the floor.\nh. The child's teddy bear is new.",
+            "text": "Unit 1 Lesson 1: Activity Book (pp. 4–5)\n\nExercise A (Page 4): Read the notice and answer the questions below.\n1. How many sections are there? -> There are 11 sections. (يوجد 11 قسماً)\n2. Write them in alphabetical order. -> 1. Cartoons, 2. Interviews, 3. Jokes, 4. Letters, 5. Poetry, 6. Problem page, 7. Puzzles, 8. School news, 9. Sports reports, 10. Stories, 11. Town events.\n3. Match the sections to the definitions: -> • a. funny stories with small pictures ➔ Cartoons (رسوم كاريكاتورية)\n• b. short, funny stories ➔ Jokes (نكات وقصص فكاهية قصيرة)\n• c. writing with words that rhyme ➔ Poetry (شعر وقوافٍ)\n• d. asking people questions about themselves ➔ Interviews (مقابلات صحفية)\n• e. things happening in the town ➔ Town events (أحداث المدينة)\n• f. descriptions of events, for example, football matches ➔ Sports reports (تقارير رياضية)\n• g. reports about school events ➔ School news (أخبار المدرسة)\n4. Which section do you think you would read first? Why? -> Cartoons, because they have funny pictures and make me laugh. (الرسوم الهزلية لأنها ممتعة ومضحكة - أو أي إجابة منطقية يختارها الطالب).\n\nExercise 1 (Page 4): Complete the sentences. Use words from the box. Which sentences can you put the adjectives (funny, interesting) into?\n[Box: article | cartoon | joke | poetry | report | team | well-known]\na. Our teacher told us a _______ this morning, and we all laughed loudly. -> joke (نكتة) ➔ مع الصفة: a funny joke (نكتة مضحكة)\nb. Noora has written an _______ for the school magazine. -> article (مقالة) ➔ مع الصفة: an interesting article (مقالة ممتعة ومثيرة للاهتمام)\nc. Our football _______ didn't play well in the match yesterday. -> team (فريق كرة القدم)\nd. We need to interview a _______ person in our town. Can you suggest someone? -> well-known (مشهور / معروف)\ne. I don't like writing stories, but I love writing _______. -> poetry (الشعر)\n\nExercise 2 (Pages 4 - 5): Read and choose a section from the box for each quote.\n[Box: joke | letter | poetry | problem page | puzzle | school news | sports report | town event]\na. 'My friend isn't talking to me. I don't know why.' -> Problem page (صفحة المشاكل وطلب النصيحة)\nb. 'Rafel scored just before half-time.' -> Sports report (تقرير رياضي)\nc. 'Come and join the fun in the main square.' -> Town event (أحداث المدينة)\nd. 'Our new English teacher, Mr Smith, starts at the school next month.' -> School news (أخبار المدرسة)\ne. 'The door and the windows were locked. How did she escape?' -> Puzzle (حزورة / لغز)\nf. 'A Knock, knock. B Who's there? A Boo. B Boo who? A Why are you crying?' -> Joke (طرفة / نكتة)\ng. 'I saw a cat sitting on the mat. Underneath was a mouse that was all flat.' -> Poetry (شعر / كلمات مقفاة)\nh. 'Dear Editor, I'm writing to tell you about ...' -> Letter (رسالة إلى المحرر)\n\nExercise 3 (Page 5): Fill in the gap. Use the word in brackets and add 's or s'.\na. My (friend) _______ family is visiting us. -> friend's (عائلة صديقي - مفرد)\nb. This is the (school) _______ entrance. -> school's (مدخل المدرسة - مفرد)\nc. The (girls) _______ books are very heavy. -> girls' (كتب البنات - جمع ينتهي بـ s نضع الفاصلة بعده)\nd. My (mum) _______ car is blue. -> mum's (سيارة أمي - مفرد)\ne. The (women) _______ shoes are on the first floor. -> women's (أحذية النساء - جمع شاذ يعامل كالمفرد بإضافة 's)\nf. The (boys) _______ lunch is on the table. -> boys' (غداء الأولاد - جمع يوضع بعده ')\ng. The (children) _______ toys are all over the floor. -> children's (ألعاب الأطفال - جمع شاذ يأخذ 's)\nh. The (child) _______ teddy bear is new. -> child's (دب الطفل - مفرد يأخذ 's)",
             "exercises": [
               {
                 "id": "u1_l1_exA",
                 "num": "Exercise A (Page 4)",
-                "title": "Read the notice on Student's Book page 4 and answer the questions below.",
+                "title": "Read the notice and answer the questions below.",
                 "title_ar": "اقرأ الإعلان في صفحة 4 من كتاب الطالب وأجب عن الأسئلة الآتية:",
                 "questions": [
                   {
@@ -66,7 +66,7 @@ window.CURRICULUM_DATA = [
                     "a": "1. Cartoons, 2. Interviews, 3. Jokes, 4. Letters, 5. Poetry, 6. Problem page, 7. Puzzles, 8. School news, 9. Sports reports, 10. Stories, 11. Town events."
                   },
                   {
-                    "q": "3. Match the sections to the definitions (a—g):",
+                    "q": "3. Match the sections to the definitions:",
                     "q_ar": "طابق الأقسام مع التعاريف التالية (a - g):",
                     "a": "• a. funny stories with small pictures ➔ Cartoons (رسوم كاريكاتورية)\n• b. short, funny stories ➔ Jokes (نكات وقصص فكاهية قصيرة)\n• c. writing with words that rhyme ➔ Poetry (شعر وقوافٍ)\n• d. asking people questions about themselves ➔ Interviews (مقابلات صحفية)\n• e. things happening in the town ➔ Town events (أحداث المدينة)\n• f. descriptions of events, for example, football matches ➔ Sports reports (تقارير رياضية)\n• g. reports about school events ➔ School news (أخبار المدرسة)"
                   },
@@ -80,7 +80,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u1_l1_ex1",
                 "num": "Exercise 1 (Page 4)",
-                "title": "Complete the sentences. Use words from the box, then insert the adjectives (funny, interesting).",
+                "title": "Complete the sentences. Use words from the box. Which sentences can you put the adjectives (funny, interesting) into?",
                 "title_ar": "أكمل الجمل بالكلمات المناسبة من الصندوق، ثم ضع الصفتين (funny, interesting) في مكانهما الصحيح:",
                 "words_box": [
                   "article",
@@ -161,7 +161,7 @@ window.CURRICULUM_DATA = [
                     "a": "Puzzle (حزورة / لغز)"
                   },
                   {
-                    "q": "f. 'A: Knock, knock. B: Who's there? A: Boo. B: Boo who? A: Why are you crying?'",
+                    "q": "f. 'A Knock, knock. B Who's there? A Boo. B Boo who? A Why are you crying?'",
                     "q_ar": "نكتة طرطقة الباب الكوميدية الإنجليزية المشهورة.",
                     "a": "Joke (طرفة / نكتة)"
                   },
@@ -181,7 +181,7 @@ window.CURRICULUM_DATA = [
                 "id": "u1_l1_ex3",
                 "num": "Exercise 3 (Page 5)",
                 "title": "Fill in the gap. Use the word in brackets and add 's or s'.",
-                "title_ar": "املأ الفراغ بالكلمة الموجودة بين القوسين مع إضافة فاصلة التملك الصحيحة ('s للمفرد والجمع الشاذ، أو 's للجمع النظامي):",
+                "title_ar": "املأ الفراغ بالكلمة الموجودة بين القوسين مع إضافة فاصلة التملك الصحيحة ('s للمفرد والجمع الشاذ، أو s' للجمع النظامي):",
                 "questions": [
                   {
                     "q": "a. My (friend) _______ family is visiting us.",
@@ -242,7 +242,7 @@ window.CURRICULUM_DATA = [
             "id": 492,
             "page": 5,
             "heading": "Lesson 2: A new project",
-            "text": "A. Study the words and meanings and answer the questions.\n1. What do (n.) and (v.) mean?\n2. How many meanings of 'printer' are there?\n3. What do 'report' and 'reporter' mean?\n\narticle (n.) a piece of writing in a newspaper or magazine\ncover (n.) the outside of a book or magazine\nedit (v.) to check and correct a piece of writing\neditor (n.) somebody who edits\nprint (v.) to put words or pictures on paper with a machine\nprinter (n.) 1. somebody who prints as a job. 2. a machine that prints.\nreport (v.) to describe an event -> report (n.), reporter (n.)\n\nB. Listen and answer the questions.\n1. What are the boys talking about?\n2. What do they decide to do?\n3. Which boy will do each job?\n(Al-Sayyab Intermediate School for Boys: 'Hey, Usama! Look at this.' / 'I'm a good photographer. Why?')\n\nC. Your project this year is to write your own English magazine. Decide on the following things in groups and then as a class:\n1. the sections you will have in your magazine\n2. the best students for the team\n3. a name for your magazine\n\nAsking for and making suggestions:\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.",
+            "text": "A. Study the words and meanings and answer the questions.\n1. What do (n.) and (v.) mean?\n2. How many meanings of 'printer' are there?\n3. What do 'report' and 'reporter' mean?\n\narticle (n.) a piece of writing in a newspaper or magazine\ncover (n.) the outside of a book or magazine\nedit (v.) to check and correct a piece of writing\neditor (n.) somebody who edits\nprint (v.) to put words or pictures on paper with a machine\nprinter (n.) 1. somebody who prints as a job. 2. a machine that prints.\nreport (v.) to describe an event -> report (n.), reporter (n.)\n\nB. Listen and answer the questions.\n1. What are the boys talking about?\n2. What do they decide to do?\n3. Which boy will do each job?\n(Al-Sayyab Intermediate School for Boys: 'Hey, Usama! Look at this.' / 'I'm a good photographer. Why?')\n\nC. Your project this year is to write your own English magazine. Decide on the following things in groups and then as a class:\n1. the sections you will have in your magazine\n2. the best students for the team\n3. a name for your magazine\n\nAsking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.",
             "sections": [
               {
                 "kind": "questions",
@@ -261,8 +261,8 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "grammar",
-                "title": "القاعدة / الملاحظة اللغوية: Asking for and making suggestions:",
-                "text": "Asking for and making suggestions:\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school."
+                "title": "القاعدة / الملاحظة اللغوية: Asking for and making suggestions",
+                "text": "Asking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school."
               }
             ]
           },
@@ -271,8 +271,31 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 6,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 6 و 7): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 2: Activity Book (pp. 6-7)\n\nExercise B & Exercise 1 (Page 6): Listen to the conversation (Track 1) and answer with short answers:\na. Who is not interested in starting a magazine at first? -> Tariq.\nb. Who does Layth suggest as the editor? Why? -> Mazin, because he is good at English and has experience in writing.\nc. What do Layth and Usama want to be? -> Reporters.\nd. What job will Tariq have on the magazine? -> Photographer.\n\nExercise 2 (Page 6): Word stress (underline the strong syllable):\n- maga-ZINE (stress on 3rd syllable)\n- re-POR-ter (stress on 2nd syllable)\n- IN-terview (stress on 1st syllable)\n- pho-TOG-rapher (stress on 2nd syllable)\n- PHO-tograph (stress on 1st syllable)\n\nExercise 3 (Page 6): Can you write a description of the jobs?\n- printer: somebody who makes copies of a document, paper, magazine, etc.\n- a. editor: somebody who decides what goes into a magazine and edits/corrects articles.\n- b. reporter: somebody who writes reports and articles for a newspaper or magazine.\n- c. photographer: somebody who takes photographs for a newspaper or magazine.\n\nExercise 4 (Page 6-7): Jobs ending in -er:\n- Picture a: window cleaner / cleaner\n- Picture b: farmer\n- Picture c: plumber / repairer\n- Picture d: teacher\n- More jobs: writer, driver, builder, painter, baker, player, singer.\n\nExercise 5 (Page 7): Suggestions conversation (Why don't we...? / That's a great idea... / What shall we...? / Let's...):\n- A: Why don't we go to the cinema?\n- B: That's a great idea. I'd love to go.\n- A: What film shall we watch?\n- B: Let's watch an action movie.\n- A: Hmm, yes! That sounds exciting.",
+            "text": "Unit 1 Lesson 2: A New Project (Activity Book pp. 6–7)\n\nExercise B (Page 6): Listen and answer the questions (from Student's Book page 5, Track 1).\n1. What are the boys talking about? -> They are talking about starting a school magazine (after seeing the girls' school magazine). (يتحدثون عن إنشاء مجلة للمدرسة)\n2. What do they decide to do? -> They decide to start their own school magazine. (قرروا إنشاء مجلتهم المدرسية الخاصة)\n3. Which boy will do each job? -> Mazin will be the editor, Layth and Usama will be reporters, and Tariq will be the photographer. (مازن رئيس التحرير، وليث وأسامة مراسلان، وطارق مصور)\n\nExercise 1 (Page 6): Listen again to the audio track (1) and answer the questions. Write short answers.\na. Who is not interested in starting a magazine at first? -> Usama. (أسامة)\nb. Who does Layth suggest as the editor? Why? -> Mazin, because he is good at English (and good at telling people what to do). (مازن، لأنه جيد في اللغة الإنجليزية ويجيد توجيه الآخرين)\nc. What do Layth and Usama want to be? -> Reporters. (مراسلين صحفيين ليكتبوا المقالات والتقارير)\nd. What job will Tariq have on the magazine? -> Photographer. (مصور فوتوغرافي لالتقاط الصور)\n\nExercise 2 (Page 6): Listen again and underline the strong syllable in the words.\n[Box: magazine | reporter | interview | photographer | photograph]\n1. magazine -> maga-ZINE ➔ النبرة القوية على المقطع الأخير (الثالث) -zine\n2. reporter -> re-POR-ter ➔ النبرة القوية على المقطع الأوسط (الثاني) -por-\n3. interview -> IN-terview ➔ النبرة القوية على المقطع الأول In-\n4. photographer -> pho-TOG-rapher ➔ النبرة القوية على المقطع الثاني -tog-\n5. photograph -> PHO-tograph ➔ النبرة القوية على المقطع الأول Pho-\n\nExercise 3 (Page 6): Can you write a description of the jobs? (editor, reporter, photographer)\na. editor: somebody who _______ -> somebody who decides what goes into a magazine and edits/corrects the articles. (الشخص الذي يقرر ما يُنشر في المجلة ويصحح ويدقق المقالات)\nb. reporter: somebody who _______ -> somebody who writes reports and articles for a newspaper or magazine. (الشخص الذي يكتب التقارير الإخبارية والمقالات للصحف والمجلات)\nc. photographer: somebody who _______ -> somebody who takes photographs for a newspaper or magazine. (الشخص الذي يلتقط الصور للمطبوعات والمجلات)\n\nExercise 4 (Pages 6 - 7): How many more jobs can you think of that end in -er?\nPicture a: -> cleaner / window cleaner (عامل تنظيف / منظف نوافذ)\nPicture b: -> farmer (فلاح / مزارع)\nPicture c: -> plumber (سباك)\nPicture d: -> teacher (معلمة / مدرّسة)\nMore jobs ending in -er: -> writer, driver, builder, painter, baker, singer, waiter, footballer, manager, designer. (كاتب، سائق، بنّاء، رسّام/صبّاغ، خباز، مغنٍ، نادل، لاعب كرة قدم، مدير، مصمم)\n\nExercise 5 (Page 7): Read the conversation. Then write your own conversation. Now suggest going to the cinema.\nA: Why don't we _______________________? -> Why don't we go to the cinema? (لمَ لا نذهب إلى السينما؟)\nB: That's _______________________. -> That's a great idea. (إنها فكرة رائعة جداً)\nA: What _______________________? -> What film shall we watch? (ما الفيلم الذي سنشاهده؟)\nB: Let's _______________________. -> Let's watch an adventure film. (دعنا نشاهد فيلم مغامرات)\nA: _______________________ -> Hmm, yes! That sounds exciting. (نعم بالتأكيد! يبدو ذلك مشوقاً)",
             "exercises": [
+              {
+                "id": "u1_l2_exB",
+                "num": "Exercise B (Page 6)",
+                "title": "Listen and answer the questions (from Student's Book page 5, Track 1).",
+                "title_ar": "استمع إلى المحادثة (المقطع الصوتي 1، صفحة 5 من كتاب الطالب) وأجب عن الأسئلة الآتية:",
+                "questions": [
+                  {
+                    "q": "1. What are the boys talking about?",
+                    "q_ar": "عمَّ يتحدث الأولاد؟",
+                    "a": "They are talking about starting a school magazine (after seeing the girls' school magazine). (يتحدثون عن إنشاء مجلة للمدرسة)"
+                  },
+                  {
+                    "q": "2. What do they decide to do?",
+                    "q_ar": "ماذا قرروا أن يفعلوا؟",
+                    "a": "They decide to start their own school magazine. (قرروا إنشاء مجلتهم المدرسية الخاصة)"
+                  },
+                  {
+                    "q": "3. Which boy will do each job?",
+                    "q_ar": "من سيتولى كل وظيفة من الأولاد؟",
+                    "a": "Mazin will be the editor, Layth and Usama will be reporters, and Tariq will be the photographer. (مازن رئيس التحرير، وليث وأسامة مراسلان، وطارق مصور)"
+                  }
+                ]
+              },
               {
                 "id": "u1_l2_ex1",
                 "num": "Exercise 1 (Page 6)",
@@ -282,17 +305,17 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "a. Who is not interested in starting a magazine at first?",
                     "q_ar": "من لم يكن متحمساً أو مهتماً ببدء المجلة في البداية؟",
-                    "a": "Tariq. (طارق)"
+                    "a": "Usama. (أسامة)"
                   },
                   {
                     "q": "b. Who does Layth suggest as the editor? Why?",
                     "q_ar": "من اقترح ليث ليكون رئيساً للتحرير؟ ولماذا؟",
-                    "a": "Mazin, because he is good at English and has experience. (مازن، لأنه شاطر ومتميز باللغة الإنجليزية ولديه خبرة سابقة في الكتابة)"
+                    "a": "Mazin, because he is good at English (and good at telling people what to do). (مازن، لأنه جيد في اللغة الإنجليزية ويجيد توجيه الآخرين)"
                   },
                   {
                     "q": "c. What do Layth and Usama want to be?",
                     "q_ar": "ماذا أراد ليث وأسامة أن يعملا في المجلة؟",
-                    "a": "Reporters. (محررين / مراسلين صحفيين ليكتبوا المقالات والمقابلات)"
+                    "a": "Reporters. (مراسلين صحفيين ليكتبوا المقالات والتقارير)"
                   },
                   {
                     "q": "d. What job will Tariq have on the magazine?",
@@ -304,7 +327,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u1_l2_ex2",
                 "num": "Exercise 2 (Page 6)",
-                "title": "Listen and underline the strong syllable (word stress) in the words.",
+                "title": "Listen again and underline the strong syllable in the words.",
                 "title_ar": "استمع وحدد المقطع الصوتي القوي (النبرة الصوتية Stress) في الكلمات التالية:",
                 "questions": [
                   {
@@ -332,6 +355,13 @@ window.CURRICULUM_DATA = [
                     "q_ar": "كلمة صورة فوتوغرافية:",
                     "a": "PHO-tograph ➔ النبرة القوية على المقطع الأول Pho-"
                   }
+                ],
+                "words_box": [
+                  "magazine",
+                  "reporter",
+                  "interview",
+                  "photographer",
+                  "photograph"
                 ]
               },
               {
@@ -341,26 +371,59 @@ window.CURRICULUM_DATA = [
                 "title_ar": "اكتب تعريفاً مهنياً دقيقاً لكل مهنة من المهن الصحفية التالية:",
                 "questions": [
                   {
-                    "q": "a. editor:",
+                    "q": "a. editor: somebody who _______",
                     "q_ar": "تعريف رئيس التحرير (editor):",
                     "a": "somebody who decides what goes into a magazine and edits/corrects the articles. (الشخص الذي يقرر ما يُنشر في المجلة ويصحح ويدقق المقالات)"
                   },
                   {
-                    "q": "b. reporter:",
+                    "q": "b. reporter: somebody who _______",
                     "q_ar": "تعريف المراسل الصحفي (reporter):",
                     "a": "somebody who writes reports and articles for a newspaper or magazine. (الشخص الذي يكتب التقارير الإخبارية والمقالات للصحف والمجلات)"
                   },
                   {
-                    "q": "c. photographer:",
+                    "q": "c. photographer: somebody who _______",
                     "q_ar": "تعريف المصور (photographer):",
                     "a": "somebody who takes photographs for a newspaper or magazine. (الشخص الذي يلتقط الصور للمطبوعات والمجلات)"
                   }
                 ]
               },
               {
+                "id": "u1_l2_ex4",
+                "num": "Exercise 4 (Pages 6 - 7)",
+                "title": "How many more jobs can you think of that end in -er?",
+                "title_ar": "ما المهن الأخرى التي تنتهي بالمقطع (-er) في الصور التالية وفي اللغة الإنجليزية؟",
+                "questions": [
+                  {
+                    "q": "Picture a:",
+                    "q_ar": "الصورة a (شخص يمسح زجاجاً):",
+                    "a": "cleaner / window cleaner (عامل تنظيف / منظف نوافذ)"
+                  },
+                  {
+                    "q": "Picture b:",
+                    "q_ar": "الصورة b (شخص يعمل في الحقل مع جرار):",
+                    "a": "farmer (فلاح / مزارع)"
+                  },
+                  {
+                    "q": "Picture c:",
+                    "q_ar": "الصورة c (شخص يصلح أنابيب المغسلة):",
+                    "a": "plumber (سباك)"
+                  },
+                  {
+                    "q": "Picture d:",
+                    "q_ar": "الصورة d (معلمة في الصف أمام السبورة):",
+                    "a": "teacher (معلمة / مدرّسة)"
+                  },
+                  {
+                    "q": "More jobs ending in -er:",
+                    "q_ar": "أمثلة إضافية لمهن تنتهي بـ (-er):",
+                    "a": "writer, driver, builder, painter, baker, singer, waiter, footballer, manager, designer. (كاتب، سائق، بنّاء، رسّام/صبّاغ، خباز، مغنٍ، نادل، لاعب كرة قدم، مدير، مصمم)"
+                  }
+                ]
+              },
+              {
                 "id": "u1_l2_ex5",
                 "num": "Exercise 5 (Page 7)",
-                "title": "Make suggestions using (Why don't we...? / That's a great idea. / What shall we...? / Let's...).",
+                "title": "Read the conversation. Then write your own conversation. Now suggest going to the cinema.",
                 "title_ar": "اكتب محادثة تقديم اقتراحات كاملة للذهاب إلى السينما باستخدام صيغ الاقتراح المقررة:",
                 "questions": [
                   {
@@ -384,7 +447,7 @@ window.CURRICULUM_DATA = [
                     "a": "Let's watch an adventure film. (دعنا نشاهد فيلم مغامرات)"
                   },
                   {
-                    "q": "A: _______________________.",
+                    "q": "A: _______________________",
                     "q_ar": "الرد الختامي:",
                     "a": "Hmm, yes! That sounds exciting. (نعم بالتأكيد! يبدو ذلك مشوقاً)"
                   }
@@ -426,7 +489,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 8,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 8 و 9): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 3: Activity Book (pp. 8-9)\n\nExercise A (Page 8): Read the interview on SB page 6 and find words that mean:\n1. famous = well-known\n2. the opposite of 'like' = dislike\n3. polite / pleasant = friendly\n4. a road around a town = a ring road\n\nExercise 1 (Page 8): Answer questions about Mr James's interview (short answers):\na. How long has Mr James worked in the café? -> For ten years.\nb. How long has he lived in Ashby? -> Since he was born.\nc. What does he dislike doing? -> Cleaning up, washing up, and gardening.\nd. Why does he like the programme A Taste of the Sea? -> Because he always learns something from it.\ne. Why does he think a ring road would help the town? -> Because there are too many cars in the town centre.\n\nExercise 2 (Pages 8-9): Read the interview with Yahya Zeki (Headteacher) and answer:\na. Where does Mr Zeki work? -> In a high school in the city (as a headteacher).\nb. What things does he dislike doing? -> Doing paperwork, and students dropping paper and empty cans in classrooms.\nc. What language is Mr Zeki learning in his evening class? -> French.\nd. What is a litter bin? -> 3. a place to put rubbish. [Tick]\ne. What kind of programme is Health for all? -> A programme about health and keeping fit.",
+            "text": "Unit 1 Lesson 3: An Interview - Part A (Activity Book pp. 8–9)\n\nExercise A (Page 8): Find words from the interview on SB page 6 that mean the following.\n1. famous = -> well-known (معروف / ذائع الصيت)\n2. the opposite of 'like' = -> dislike (يكره / لا يحب)\n3. the opposite of 'polite' = -> impolite (غير مهذب / فظ)\n4. a road round a town = -> a ring road (طريق حولي / دائري)\n\nExercise 1 (Page 8): Answer the questions about the interview with Mr James. Write short answers.\na. How long has Mr James worked in the café? -> For ten years. (منذ عشر سنوات - استخدمنا for مع فترة زمنية)\nb. How long has he lived in Ashby? -> Since he was born. (منذ ولادته - استخدمنا since مع نقطة بداية محددة)\nc. What does he dislike doing? -> Cleaning up, washing up, and gardening. (التنظيف، غسل الصحون، وأعمال البستنة)\nd. Why does he like the programme 'A Taste of the Sea'? -> Because he always learns something from it. (لأنه يتعلم منه شيئاً جديداً دائماً)\ne. Why does he think a ring road would help the town? -> Because there are too many cars in the town centre. (لأن هناك سيارات كثيرة تسبب ازدحاماً في مركز المدينة)\n\nExercise 2 (Pages 8 - 9): Read the interview with Yahya Zeki on page 9 and answer the questions.\na. Where does Mr Zeki work? -> In a high school in the city (as a headteacher). (في مدرسة ثانوية بالمدينة كمدير مدرسة)\nb. What things does he dislike doing? -> Doing paperwork, and students dropping paper and empty cans in classrooms. (العمل المكتبي الورقي، والطلاب الذين يرمون النفايات والعلب الفارغة في الصفوف)\nc. What language is Mr Zeki learning in his evening class? -> French. (اللغة الفرنسية)\nd. What is a litter bin? Tick (✓) the correct box. -> 3. a place to put rubbish. [✓] (مكان لوضع ورمي القمامة والنفايات)\ne. What kind of programme is 'Health for all'? -> A programme about health. (برنامج عن الصحة)\n\nExercise 3 (Page 8): Ask your partner about their favourite foods and TV programmes.\n1. What's your favourite food? -> I like Italian food / Iraqi food (e.g., dolma, grilled fish). (أحب الطعام الإيطالي / العراقي - إجابة نموذجية)\n2. What's your favourite TV programme? -> My favourite TV programme is a sports / cooking / science programme. (برنامجي المفضل برنامج رياضي / طبخ / علمي - إجابة نموذجية)",
             "exercises": [
               {
                 "id": "u1_l3_exA",
@@ -445,12 +508,12 @@ window.CURRICULUM_DATA = [
                     "a": "dislike (يكره / لا يحب)"
                   },
                   {
-                    "q": "3. polite / kind =",
-                    "q_ar": "مرادف كلمة مهذب / ودود:",
-                    "a": "friendly / polite (ودود / طيب المعاملة)"
+                    "q": "3. the opposite of 'polite' =",
+                    "q_ar": "معاكس كلمة مهذب (polite):",
+                    "a": "impolite (غير مهذب / فظ)"
                   },
                   {
-                    "q": "4. a road around a town =",
+                    "q": "4. a road round a town =",
                     "q_ar": "طريق دائري يلتف حول المدينة:",
                     "a": "a ring road (طريق حولي / دائري)"
                   }
@@ -469,7 +532,7 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "b. How long has he lived in Ashby?",
-                    "q_ar": "منذ متى يعيش في بلدة أشفيل؟",
+                    "q_ar": "منذ متى يعيش في بلدة أشبي (Ashby)؟",
                     "a": "Since he was born. (منذ ولادته - استخدمنا since مع نقطة بداية محددة)"
                   },
                   {
@@ -518,7 +581,25 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. What kind of programme is 'Health for all'?",
                     "q_ar": "ما نوع البرنامج التلفزيوني 'الصحة للجميع'؟",
-                    "a": "A programme about health and keeping well. (برنامج علمي وتوعوي عن الصحة واللياقة البدنية)"
+                    "a": "A programme about health. (برنامج عن الصحة)"
+                  }
+                ]
+              },
+              {
+                "id": "u1_l3_ex3",
+                "num": "Exercise 3 (Page 8)",
+                "title": "Ask your partner about their favourite foods and TV programmes.",
+                "title_ar": "اسأل زميلك عن أكلاته المفضلة وبرامجه التلفزيونية المفضلة (نشاط محادثة):",
+                "questions": [
+                  {
+                    "q": "1. What's your favourite food?",
+                    "q_ar": "ما هو طعامك المفضل؟",
+                    "a": "I like Italian food / Iraqi food (e.g., dolma, grilled fish). (أحب الطعام الإيطالي / العراقي - إجابة نموذجية)"
+                  },
+                  {
+                    "q": "2. What's your favourite TV programme?",
+                    "q_ar": "ما هو برنامجك التلفزيوني المفضل؟",
+                    "a": "My favourite TV programme is a sports / cooking / science programme. (برنامجي المفضل برنامج رياضي / طبخ / علمي - إجابة نموذجية)"
                   }
                 ]
               }
@@ -573,12 +654,60 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 10,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 10 و 11): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 4: Activity Book (pp. 10-11)\n\nExercise 2 (Page 10): Write three 'How long have you...?' questions with play, study, watch:\na. How long have you played tennis? -> I have played tennis for two years.\nb. How long have you studied English? -> I have studied English since I was seven.\nc. How long have you watched this cartoon? -> I have watched this cartoon since 5 o'clock.\n\nExercise 3 (Page 10): Likes and dislikes:\na. I like reading stories in my free time.\nb. I like playing computer games with my brother.\nc. I don't like getting up early on Saturdays.\nd. I don't like washing dishes after dinner.\n\nExercise 5 (Page 11): Complete the sentences with for or since:\na. I waited for the bus for half an hour. Then I started walking.\nb. We've been in school since eight o'clock this morning.\nc. I'm hungry. I haven't eaten anything since last night.\nd. We stayed in India for two weeks.\n\nExercise 6 (Page 11): Relative clauses with who:\nExample: I like helpful people. -> I like people who are helpful.\na. I like kind people. -> I like people who are kind.\nb. I like happy people. -> I like people who are happy.\nc. I don't like unfriendly people. -> I don't like people who are unfriendly.\nd. I like friendly people. -> I like people who are friendly.\ne. I don't like lazy people. -> I don't like people who are lazy.",
+            "text": "Unit 1 Lesson 4: An Interview - Part B (Activity Book pp. 10–11)\n\nExercise 1 (Page 10): Write answers to the questions.\na. Where do you live? -> I live in Baghdad / Basra (with my family). (أسكن في بغداد / البصرة - يكتب الطالب مدينته)\nb. How long have you lived there? -> I have lived here for ten years / since I was born. (سكنت هنا منذ عشر سنوات / منذ ولادتي)\nc. How long have you been in this school? -> I have been in this school for two years / since last year. (أنا في هذه المدرسة منذ سنتين / منذ العام الماضي)\nd. What do you like doing in your spare time? -> I like reading stories and playing football. (أحب قراءة القصص ولعب كرة القدم)\ne. What things do you dislike doing? -> I dislike washing up and getting up early. (أكره غسل الصحون والاستيقاظ مبكراً)\nf. What kind of people do you like and dislike? -> I like people who are polite and friendly. I don't like people who are lazy or tell lies. (أحب الأشخاص المهذبين والودودين، ولا أحب الكسالى أو الكاذبين)\ng. What is your favourite TV programme? -> My favourite TV programme is a wildlife documentary / sports programme. (برنامجي المفضل برنامج وثائقي عن الحياة البرية / برنامج رياضي)\nh. Do you have any suggestions for making the town better? -> The town needs more parks, clean streets, and libraries. (تحتاج المدينة إلى المزيد من المتنزهات والشوارع النظيفة والمكتبات)\n\nExercise 2 (Page 10): Write three 'How long have you ...?' questions. Use the verbs from the box to help you.\n[Box: play | study | watch]\na. (play) How long have you _______? -> How long have you played football / tennis? (منذ متى وأنت تلعب كرة القدم / التنس؟)\nb. _______ -> How long have you studied English? (منذ متى وأنت تدرس اللغة الإنجليزية؟)\nc. _______ -> How long have you watched television / this programme? (منذ متى وأنت تشاهد هذا البرنامج؟)\n\nExercise 3 (Page 10): Write two things you like doing and two things you don't like doing.\na. I like _______. -> I like reading stories in my free time. (أحب قراءة القصص في وقت فراغي)\nb. I like _______. -> I like playing football with my friends. (أحب لعب كرة القدم مع أصدقائي)\nc. I don't like _______. -> I don't like getting up early on Fridays. (لا أحب الاستيقاظ مبكراً يوم الجمعة)\nd. I don't like _______. -> I don't like washing up after dinner. (لا أحب غسل الصحون بعد العشاء)\n\nExercise 4 (Page 11): Ask your partner about things they like doing. Take turns asking 'How long have you ...?' questions about some of your answers.\nExample dialogue (Speaking): -> A: What do you like doing in your spare time?\nB: I like playing my violin.\nA: How long have you played the violin?\nB: Since I was eight. / For three years.\n\nExercise 5 (Page 11): Read and complete the sentences with for or since.\na. I waited for the bus _______ half an hour. Then I started walking. -> for (لمدة نصف ساعة ➔ فترة زمنية محددة الطول)\nb. We've been in school _______ eight o'clock this morning. -> since (منذ الساعة الثامنة ➔ نقطة زمنية محددة)\nc. I'm hungry. I haven't eaten anything _______ last night. -> since (منذ الليلة الماضية ➔ وقت بداية محدد)\nd. We stayed in India _______ two weeks. -> for (لمدة أسبوعين ➔ إجمالي مدة زمنية)\n\nExercise 6 (Page 11): Complete the sentences using relative clauses with 'who'.\na. I like kind people. ➔ I like people _______. -> who are kind. (أحب الأشخاص الذين يتصفون بالطيبة واللطف)\nb. I _______ ➔ I like people who are happy. -> like happy people. (أحب الأشخاص السعداء)\nc. I don't _______ unfriendly people. ➔ I _______. -> like / don't like people who are unfriendly. (لا أحب الأشخاص غير الودودين)\nd. I _______ ➔ I _______ friendly. -> like friendly people. / like people who are friendly. (أحب الأشخاص الذين يتصفون بالود)\ne. I _______ ➔ I _______ lazy. -> don't like lazy people. / don't like people who are lazy. (لا أحب الأشخاص الكسالى)",
             "exercises": [
+              {
+                "id": "u1_l4_ex1",
+                "num": "Exercise 1 (Page 10)",
+                "title": "Write answers to the questions.",
+                "title_ar": "أجب عن الأسئلة الشخصية الآتية (تمهيد لإجراء مقابلة):",
+                "questions": [
+                  {
+                    "q": "a. Where do you live?",
+                    "q_ar": "أين تسكن؟",
+                    "a": "I live in Baghdad / Basra (with my family). (أسكن في بغداد / البصرة - يكتب الطالب مدينته)"
+                  },
+                  {
+                    "q": "b. How long have you lived there?",
+                    "q_ar": "منذ متى وأنت تسكن هناك؟",
+                    "a": "I have lived here for ten years / since I was born. (سكنت هنا منذ عشر سنوات / منذ ولادتي)"
+                  },
+                  {
+                    "q": "c. How long have you been in this school?",
+                    "q_ar": "منذ متى وأنت في هذه المدرسة؟",
+                    "a": "I have been in this school for two years / since last year. (أنا في هذه المدرسة منذ سنتين / منذ العام الماضي)"
+                  },
+                  {
+                    "q": "d. What do you like doing in your spare time?",
+                    "q_ar": "ماذا تحب أن تفعل في وقت فراغك؟",
+                    "a": "I like reading stories and playing football. (أحب قراءة القصص ولعب كرة القدم)"
+                  },
+                  {
+                    "q": "e. What things do you dislike doing?",
+                    "q_ar": "ما الأشياء التي تكره فعلها؟",
+                    "a": "I dislike washing up and getting up early. (أكره غسل الصحون والاستيقاظ مبكراً)"
+                  },
+                  {
+                    "q": "f. What kind of people do you like and dislike?",
+                    "q_ar": "ما نوع الأشخاص الذين تحبهم والذين لا تحبهم؟",
+                    "a": "I like people who are polite and friendly. I don't like people who are lazy or tell lies. (أحب الأشخاص المهذبين والودودين، ولا أحب الكسالى أو الكاذبين)"
+                  },
+                  {
+                    "q": "g. What is your favourite TV programme?",
+                    "q_ar": "ما هو برنامجك التلفزيوني المفضل؟",
+                    "a": "My favourite TV programme is a wildlife documentary / sports programme. (برنامجي المفضل برنامج وثائقي عن الحياة البرية / برنامج رياضي)"
+                  },
+                  {
+                    "q": "h. Do you have any suggestions for making the town better?",
+                    "q_ar": "هل لديك أي اقتراحات لجعل المدينة أفضل؟",
+                    "a": "The town needs more parks, clean streets, and libraries. (تحتاج المدينة إلى المزيد من المتنزهات والشوارع النظيفة والمكتبات)"
+                  }
+                ]
+              },
               {
                 "id": "u1_l4_ex2",
                 "num": "Exercise 2 (Page 10)",
-                "title": "Write three 'How long have you...?' questions using verbs from the box (play, study, watch).",
+                "title": "Write three 'How long have you ...?' questions. Use the verbs from the box to help you.",
                 "title_ar": "اكتب ثلاثة أسئلة بصيغة المضارع التام (How long have you...?) مستخدماً الأفعال المحددة:",
                 "questions": [
                   {
@@ -587,14 +716,60 @@ window.CURRICULUM_DATA = [
                     "a": "How long have you played football / tennis? (منذ متى وأنت تلعب كرة القدم / التنس؟)"
                   },
                   {
-                    "q": "b. (study) How long have you _______?",
+                    "q": "b. _______",
                     "q_ar": "سؤال باستخدام الفعل study:",
                     "a": "How long have you studied English? (منذ متى وأنت تدرس اللغة الإنجليزية؟)"
                   },
                   {
-                    "q": "c. (watch) How long have you _______?",
+                    "q": "c. _______",
                     "q_ar": "سؤال باستخدام الفعل watch:",
                     "a": "How long have you watched television / this programme? (منذ متى وأنت تشاهد هذا البرنامج؟)"
+                  }
+                ],
+                "words_box": [
+                  "play",
+                  "study",
+                  "watch"
+                ]
+              },
+              {
+                "id": "u1_l4_ex3",
+                "num": "Exercise 3 (Page 10)",
+                "title": "Write two things you like doing and two things you don't like doing.",
+                "title_ar": "اكتب شيئين تحب فعلهما وشيئين لا تحب فعلهما (باستخدام صيغة الفعل + ing):",
+                "questions": [
+                  {
+                    "q": "a. I like _______.",
+                    "q_ar": "أحب (الشيء الأول):",
+                    "a": "I like reading stories in my free time. (أحب قراءة القصص في وقت فراغي)"
+                  },
+                  {
+                    "q": "b. I like _______.",
+                    "q_ar": "أحب (الشيء الثاني):",
+                    "a": "I like playing football with my friends. (أحب لعب كرة القدم مع أصدقائي)"
+                  },
+                  {
+                    "q": "c. I don't like _______.",
+                    "q_ar": "لا أحب (الشيء الأول):",
+                    "a": "I don't like getting up early on Fridays. (لا أحب الاستيقاظ مبكراً يوم الجمعة)"
+                  },
+                  {
+                    "q": "d. I don't like _______.",
+                    "q_ar": "لا أحب (الشيء الثاني):",
+                    "a": "I don't like washing up after dinner. (لا أحب غسل الصحون بعد العشاء)"
+                  }
+                ]
+              },
+              {
+                "id": "u1_l4_ex4",
+                "num": "Exercise 4 (Page 11)",
+                "title": "Ask your partner about things they like doing. Take turns asking 'How long have you ...?' questions about some of your answers.",
+                "title_ar": "اسأل زميلك عن الأشياء التي يحب فعلها، وتبادلا الأدوار في السؤال بصيغة (How long have you ...?) كما في المثال:",
+                "questions": [
+                  {
+                    "q": "Example dialogue (Speaking):",
+                    "q_ar": "حوار تطبيقي نموذجي (محادثة ثنائية):",
+                    "a": "A: What do you like doing in your spare time?\nB: I like playing my violin.\nA: How long have you played the violin?\nB: Since I was eight. / For three years."
                   }
                 ]
               },
@@ -700,7 +875,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 12,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 12 و 13): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 5: Activity Book (pp. 12-13)\n\nExercise 1 (Page 12): Read both letters on SB page 8 and find words that mean:\na. a word meaning 'speak with difficulty' -> stammer (يتلعثم)\nb. a word meaning the opposite of 'shy' -> confident (واثق من نفسه)\nc. a word meaning 'frightened' -> afraid (خائف)\nd. what to say to be friendly -> hello (مرحباً)\n\nExercise 2 (Page 12): Evaluate advice and make it better:\na. Make sure you never make eye contact. -> Bad advice. (Better: Look people in the eye and make friendly eye contact.)\nb. Always look unfriendly. -> Bad advice. (Better: Smile and look welcoming and friendly.)\nc. Wait for the other people to say 'hello' first. -> Bad advice. (Better: Be brave and say hello first.)\n\nExercise 3 (Page 12): Using 'very, very' for emphasis:\na. I am very, very tired after running five kilometres.\nb. The giraffe is very, very tall.\nc. He was very, very happy when he won first prize.\nd. I was very, very afraid of the big barking dog.\n\nExercise 4 (Page 13): Punctuation with Speech Marks (علامات الاقتباس والكلام المباشر):\na. \"Are you coming to the beach?\" my brother asked.\nb. I answered, \"I have to write an article.\"\nc. \"What is the article about?\" he asked.\nd. \"It's about yesterday's football match,\" I said. \"It's for the magazine.\"\ne. He asked, \"Can I read it?\"\nf. \"Maybe when you get back from the beach,\" I said.",
+            "text": "Unit 1 Lesson 5: Problems - Ask Aunt Sally (Activity Book pp. 12–13)\n\nExercise 1 (Page 12): Read both letters on SB page 8 and find the required words.\na. a word meaning 'speak with difficulty' -> stammer (يتلعثم / يتردد في نطق الحروف)\nb. a word meaning the opposite of 'shy' -> confident (واثق من نفسه / جريء)\nc. a word meaning 'frightened' -> afraid (خائف)\nd. what to say to be friendly -> hello (مرحباً)\n\nExercise 2 (Page 12): Read the pieces of advice. Is it good or bad advice? Then make the advice better.\na. Make sure you never make eye contact. -> Bad advice. ➔ Better advice: Look people in the eye and make warm, polite eye contact. (نصيحة سيئة، والأفضل التواصل البصري الودود)\nb. Always look unfriendly. -> Bad advice. ➔ Better advice: Smile and look friendly so people feel comfortable talking to you. (نصيحة سيئة، والأفضل التبسم والترحيب)\nc. Wait for the other people to say 'hello' first. -> Bad advice. ➔ Better advice: Take the initiative and say 'hello' first with a warm smile. (نصيحة سيئة، والأفضل المبادرة بإلقاء التحية)\n\nExercise 3 (Page 12): Look at the grammar box. Write four examples using very, very to describe how you feel or something you can see.\na. _______ -> I am very, very tired after running five kilometres. (أنا متعب جداً جداً بعد الجري لمسافة خمسة كيلومترات)\nb. _______ -> The giraffe is very, very tall. (الزرافة طويلة جداً جداً)\nc. _______ -> He was very, very happy when he won first prize. (كان سعيداً جداً جداً عندما فاز بالجائزة الأولى)\nd. _______ -> I was very, very afraid of the big dog. (كنت خائفاً جداً جداً من الكلب الكبير)\n\nExercise 4 (Page 13): Write the questions and answers with the correct punctuation (speech marks, commas, question marks).\na. are you coming to the beach my brother asked -> \"Are you coming to the beach?\" my brother asked.\nb. I answered I have to write an article -> I answered, \"I have to write an article.\"\nc. what is the article about he asked -> \"What is the article about?\" he asked.\nd. its about yesterdays football match I said its for the magazine -> \"It's about yesterday's football match,\" I said. \"It's for the magazine.\"\ne. he asked can I read it -> He asked, \"Can I read it?\"\nf. maybe when you get back from the beach I said -> \"Maybe when you get back from the beach,\" I said.\n\nExercise 5 (Page 13): Pretend you are friends with Jill. Write a conversation giving her your advice from Exercise 2. Make sure to use the correct punctuation.\n'I'm very, very shy,' Jill said. 'Can you give me some advice?' -> \"I'm very, very shy,\" Jill said. \"Can you give me some advice?\"\n\"First, try to smile and look friendly,\" I said. \"Be brave and say 'hello' to other people first.\"\n\"What about when I talk to them?\" Jill asked.\n\"Look people in the eye and make friendly eye contact,\" I answered.",
             "exercises": [
               {
                 "id": "u1_l5_ex1",
@@ -754,6 +929,34 @@ window.CURRICULUM_DATA = [
                 ]
               },
               {
+                "id": "u1_l5_ex3",
+                "num": "Exercise 3 (Page 12)",
+                "title": "Look at the grammar box. Write four examples using very, very to describe how you feel or something you can see.",
+                "title_ar": "انظر إلى صندوق القواعد واكتب أربعة أمثلة باستخدام (very, very + صفة) للتأكيد على مشاعرك أو شيء تراه:",
+                "questions": [
+                  {
+                    "q": "a. _______",
+                    "q_ar": "المثال الأول:",
+                    "a": "I am very, very tired after running five kilometres. (أنا متعب جداً جداً بعد الجري لمسافة خمسة كيلومترات)"
+                  },
+                  {
+                    "q": "b. _______",
+                    "q_ar": "المثال الثاني:",
+                    "a": "The giraffe is very, very tall. (الزرافة طويلة جداً جداً)"
+                  },
+                  {
+                    "q": "c. _______",
+                    "q_ar": "المثال الثالث:",
+                    "a": "He was very, very happy when he won first prize. (كان سعيداً جداً جداً عندما فاز بالجائزة الأولى)"
+                  },
+                  {
+                    "q": "d. _______",
+                    "q_ar": "المثال الرابع:",
+                    "a": "I was very, very afraid of the big dog. (كنت خائفاً جداً جداً من الكلب الكبير)"
+                  }
+                ]
+              },
+              {
                 "id": "u1_l5_ex4",
                 "num": "Exercise 4 (Page 13)",
                 "title": "Write the questions and answers with the correct punctuation (speech marks, commas, question marks).",
@@ -765,7 +968,7 @@ window.CURRICULUM_DATA = [
                     "a": "\"Are you coming to the beach?\" my brother asked."
                   },
                   {
-                    "q": "b. i answered i have to write an article",
+                    "q": "b. I answered I have to write an article",
                     "q_ar": "الجملة b:",
                     "a": "I answered, \"I have to write an article.\""
                   },
@@ -775,19 +978,32 @@ window.CURRICULUM_DATA = [
                     "a": "\"What is the article about?\" he asked."
                   },
                   {
-                    "q": "d. its about yesterdays football match i said its for the magazine",
+                    "q": "d. its about yesterdays football match I said its for the magazine",
                     "q_ar": "الجملة d:",
                     "a": "\"It's about yesterday's football match,\" I said. \"It's for the magazine.\""
                   },
                   {
-                    "q": "e. he asked can i read it",
+                    "q": "e. he asked can I read it",
                     "q_ar": "الجملة e:",
                     "a": "He asked, \"Can I read it?\""
                   },
                   {
-                    "q": "f. maybe when you get back from the beach i said",
+                    "q": "f. maybe when you get back from the beach I said",
                     "q_ar": "الجملة f:",
                     "a": "\"Maybe when you get back from the beach,\" I said."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l5_ex5",
+                "num": "Exercise 5 (Page 13)",
+                "title": "Pretend you are friends with Jill. Write a conversation giving her your advice from Exercise 2. Make sure to use the correct punctuation.",
+                "title_ar": "تخيّل أنك صديق جيل، واكتب حواراً تقدم لها فيه نصيحتك من التمرين 2 مع مراعاة علامات الترقيم وعلامات التنصيص الصحيحة:",
+                "questions": [
+                  {
+                    "q": "'I'm very, very shy,' Jill said. 'Can you give me some advice?'",
+                    "q_ar": "أكمل الحوار انطلاقاً من جملة البداية المقررة:",
+                    "a": "\"I'm very, very shy,\" Jill said. \"Can you give me some advice?\"\n\"First, try to smile and look friendly,\" I said. \"Be brave and say 'hello' to other people first.\"\n\"What about when I talk to them?\" Jill asked.\n\"Look people in the eye and make friendly eye contact,\" I answered."
                   }
                 ]
               }
@@ -817,7 +1033,7 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "reading",
-                "title": "مشاكل ونصائح (1.)",
+                "title": "المشاكل الطلابية (Problems 1–2)",
                 "text": "1.\nWhen we have exams, I can't sleep at night. Then I am very tired when I get to school, and I do badly in the exams.\n\n2.\nA friend of mine is very lazy and never does her homework. On the school bus, she copies mine. I don't think this is right, but I have to give her my homework because she is a friend."
               },
               {
@@ -827,7 +1043,7 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "reading",
-                "title": "مشاكل ونصائح (Notes 1:)",
+                "title": "ملاحظات العمة سالي (Notes 1–2)",
                 "text": "Notes 1:\nwork hard all semester - don't work too hard before exams - at exam time, try not to worry - before bed, read a story or listen to music, etc. - bed early\n\nNotes 2:\nagree, not right - don't give h.w. - v. unhelpful - not helping your friend - doesn't do own work, won't learn anything - e.g. can't copy in exams - explain"
               }
             ]
@@ -837,7 +1053,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 14,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 14 و 15): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 6: Activity Book (pp. 14-15)\n\nExercise B (Page 14): Aunt Sally's note abbreviations:\na. etc. = et cetera (and other things / and so on - إلى آخره)\nb. h.w. = homework (واجب بيتي)\nc. v. = very (جداً)\nd. e.g. = exempli gratia (for example - على سبيل المثال)\n\nExercise 2 (Page 14): Match abbreviations to their definitions:\na. kilometres per hour -> kph\nb. 10 millimetres -> cm\nc. before 12 noon (in the morning) -> a.m.\nd. after 12 noon (in the afternoon/evening) -> p.m.\ne. second -> sec.\nf. 60 seconds -> min.\ng. millimetre -> mm\nh. 100 centimetres -> m\ni. 1,000 metres -> km\nj. 60 minutes -> hr\n\nExercise 3 (Page 15): Writing Aunt Sally's advice from notes into full paragraphs:\nParagraph a (Exam worry advice):\nYou should work hard all semester and don't work too hard just before exams. At exam time, try not to worry. Before you go to bed, read an enjoyable story or listen to relaxing music, etc. Make sure to go to bed early so you feel fresh.\n\nParagraph b (Copying homework advice):\nI agree that this is not right. Don't give your friend your homework. That is very unhelpful because it does not help your friend at all. If he doesn't do his own work, he won't learn anything. For example, he can't copy in exams! You should explain the lessons to him instead.",
+            "text": "Unit 1 Lesson 6: Ask Aunt Sally - Notes (Activity Book pp. 14–15)\n\nExercise B (Page 14): Aunt Sally has made notes on the problems. What do these abbreviations stand for?\na. etc. = -> et cetera = and so on / and other things (إلى آخره / وغير ذلك)\nb. h.w. = -> homework (الواجب المنزلي)\nc. v. = -> very (جداً / للغاية)\nd. e.g. = -> for example (exempli gratia = على سبيل المثال)\n2. How are notes different from sentences and paragraphs? -> Notes are not complete sentences. They leave out unnecessary words (like articles, pronouns, and some verbs) and use abbreviations and dashes to save space and time. (الملاحظات ليست جملاً كاملة؛ بل تحذف الكلمات غير الضرورية وتستخدم الاختصارات والشرطات)\n\nExercise 1 (Page 14): Look at the common abbreviations. How many do you recognize?\n[Box: a.m. | cm | hr | km | kph | m | min. | mm | p.m. | sec.]\nCommon abbreviations recognition: -> • a.m. = before 12 noon (صباحاً)\n• cm = centimetre (سنتيمتر)\n• hr = hour (ساعة)\n• km = kilometre (كيلومتر)\n• kph = kilometres per hour (كيلومتر في الساعة)\n• m = metre (متر)\n• min. = minute (دقيقة)\n• mm = millimetre (مليمتر)\n• p.m. = after 12 noon (مساءً)\n• sec. = second (ثانية)\n\nExercise 2 (Page 14): Match the abbreviations in the box to their definitions below.\n[Box: a.m. | cm | hr | km | kph | m | min. | mm | p.m. | sec.]\na. kilometres per hour ➔ -> kph\nb. 10 millimetres ➔ -> cm\nc. before 12 noon (or in the morning) ➔ -> a.m.\nd. after 12 noon (or in the afternoon) ➔ -> p.m.\ne. second ➔ -> sec.\nf. 60 seconds ➔ -> min.\ng. millimetre ➔ -> mm\nh. 100 centimetres ➔ -> m\ni. 1,000 metres ➔ -> km\nj. 60 minutes ➔ -> hr\n\nExercise 3 (Page 15): Use Aunt Sally's notes to write her advice. Write one paragraph to each person.\na. Notes: work hard all semester – don't work too hard before exams – at exam time, try not to worry – before bed, read a story or listen to music, etc. – bed early -> You should work hard all semester and don't work too hard just before exams. At exam time, try not to worry. Before you go to bed, read an enjoyable story or listen to relaxing music, etc. Go to bed early.\nb. Notes: agree, not right – don't give h.w. – v. unhelpful – not helping your friend – doesn't do own work, won't learn anything – e.g. can't copy in exams – explain -> I agree that this is not right. Don't give your friend your homework. That is very unhelpful because it is not helping your friend. If she doesn't do her own work, she won't learn anything. For example, she can't copy in exams! You should explain the work to her instead.\n\nExercise 4 (Page 15): Read the problems. Pretend you are Aunt Sally. Make notes about possible advice you can give.\na. Problem: I stammer when the teacher asks me questions. I feel very embarrassed. -> don't worry – speak slowly – count to five before speaking – practise at home, e.g. in front of mirror – talk to teacher, ask for more time. (لا تقلق – تحدث ببطء – عد للخمسة قبل الكلام – تدرب بالبيت – تحدث مع المعلم)\nb. Problem: I cannot remember new words in my French class. -> keep a vocabulary notebook – write new words & meanings – test yourself v. often – read words aloud, etc. – practise every day. (احتفظ بدفتر مفردات – اكتب الكلمات ومعانيها – اختبر نفسك باستمرار – تدرب يومياً)\nc. Problem: I think I'm eating too much junk food. -> bad for health – stop eating crisps, sweets, etc. – eat fruit & vegetables – drink water instead of fizzy drinks – do exercise. (مضر بالصحة – توقف عن المقرمشات والحلويات – تناول الفواكه والخضار – اشرب الماء – مارس الرياضة)",
             "exercises": [
               {
                 "id": "u1_l6_exB",
@@ -864,6 +1080,36 @@ window.CURRICULUM_DATA = [
                     "q": "d. e.g. =",
                     "q_ar": "معنى الاختصار e.g.:",
                     "a": "for example (exempli gratia = على سبيل المثال)"
+                  },
+                  {
+                    "q": "2. How are notes different from sentences and paragraphs?",
+                    "q_ar": "كيف تختلف الملاحظات المختصرة عن الجمل والفقرات الكاملة؟",
+                    "a": "Notes are not complete sentences. They leave out unnecessary words (like articles, pronouns, and some verbs) and use abbreviations and dashes to save space and time. (الملاحظات ليست جملاً كاملة؛ بل تحذف الكلمات غير الضرورية وتستخدم الاختصارات والشرطات)"
+                  }
+                ]
+              },
+              {
+                "id": "u1_l6_ex1",
+                "num": "Exercise 1 (Page 14)",
+                "title": "Look at the common abbreviations. How many do you recognize?",
+                "title_ar": "انظر إلى الاختصارات الشائعة الآتية، كم اختصاراً منها تعرف معناه؟",
+                "words_box": [
+                  "a.m.",
+                  "cm",
+                  "hr",
+                  "km",
+                  "kph",
+                  "m",
+                  "min.",
+                  "mm",
+                  "p.m.",
+                  "sec."
+                ],
+                "questions": [
+                  {
+                    "q": "Common abbreviations recognition:",
+                    "q_ar": "معاني الاختصارات الشائعة (الزمن والمسافة والسرعة):",
+                    "a": "• a.m. = before 12 noon (صباحاً)\n• cm = centimetre (سنتيمتر)\n• hr = hour (ساعة)\n• km = kilometre (كيلومتر)\n• kph = kilometres per hour (كيلومتر في الساعة)\n• m = metre (متر)\n• min. = minute (دقيقة)\n• mm = millimetre (مليمتر)\n• p.m. = after 12 noon (مساءً)\n• sec. = second (ثانية)"
                   }
                 ]
               },
@@ -940,18 +1186,41 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u1_l6_ex3",
                 "num": "Exercise 3 (Page 15)",
-                "title": "Use Aunt Sally's notes to write her advice in full paragraphs.",
+                "title": "Use Aunt Sally's notes to write her advice. Write one paragraph to each person.",
                 "title_ar": "استخدم ملاحظات العمة سالي المختصرة لكتابة فقرتين نصيتين كاملتين تقدمان النصيحة النموذجية:",
                 "questions": [
                   {
-                    "q": "Paragraph a (Advice for exam stress):",
+                    "q": "a. Notes: work hard all semester – don't work too hard before exams – at exam time, try not to worry – before bed, read a story or listen to music, etc. – bed early",
                     "q_ar": "الفقرة الأولى (نصيحة الاستعداد للامتحانات وتجنب القلق):",
                     "a": "You should work hard all semester and don't work too hard just before exams. At exam time, try not to worry. Before you go to bed, read an enjoyable story or listen to relaxing music, etc. Go to bed early."
                   },
                   {
-                    "q": "Paragraph b (Advice on copying homework):",
+                    "q": "b. Notes: agree, not right – don't give h.w. – v. unhelpful – not helping your friend – doesn't do own work, won't learn anything – e.g. can't copy in exams – explain",
                     "q_ar": "الفقرة الثانية (نصيحة عدم السماح بنقل الواجب البيتي):",
-                    "a": "I agree that this is not right. Don't give your friend your homework. That is very unhelpful because it is not helping your friend. If he doesn't do his own work, he won't learn anything. For example, he can't copy in exams! You should explain the work to him instead."
+                    "a": "I agree that this is not right. Don't give your friend your homework. That is very unhelpful because it is not helping your friend. If she doesn't do her own work, she won't learn anything. For example, she can't copy in exams! You should explain the work to her instead."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l6_ex4",
+                "num": "Exercise 4 (Page 15)",
+                "title": "Read the problems. Pretend you are Aunt Sally. Make notes about possible advice you can give.",
+                "title_ar": "اقرأ المشاكل الآتية، وتخيّل أنك العمة سالي، ثم اكتب ملاحظات مختصرة بالنصيحة الممكن تقديمها:",
+                "questions": [
+                  {
+                    "q": "a. Problem: I stammer when the teacher asks me questions. I feel very embarrassed.",
+                    "q_ar": "المشكلة a: أتلعثم عندما يسألني المعلم الأسئلة، وأشعر بإحراج شديد.",
+                    "a": "don't worry – speak slowly – count to five before speaking – practise at home, e.g. in front of mirror – talk to teacher, ask for more time. (لا تقلق – تحدث ببطء – عد للخمسة قبل الكلام – تدرب بالبيت – تحدث مع المعلم)"
+                  },
+                  {
+                    "q": "b. Problem: I cannot remember new words in my French class.",
+                    "q_ar": "المشكلة b: لا أستطيع تذكر الكلمات الجديدة في درس اللغة الفرنسية.",
+                    "a": "keep a vocabulary notebook – write new words & meanings – test yourself v. often – read words aloud, etc. – practise every day. (احتفظ بدفتر مفردات – اكتب الكلمات ومعانيها – اختبر نفسك باستمرار – تدرب يومياً)"
+                  },
+                  {
+                    "q": "c. Problem: I think I'm eating too much junk food.",
+                    "q_ar": "المشكلة c: أعتقد أنني أتناول الكثير من الوجبات السريعة غير الصحية.",
+                    "a": "bad for health – stop eating crisps, sweets, etc. – eat fruit & vegetables – drink water instead of fizzy drinks – do exercise. (مضر بالصحة – توقف عن المقرمشات والحلويات – تناول الفواكه والخضار – اشرب الماء – مارس الرياضة)"
                   }
                 ]
               }
@@ -991,12 +1260,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 16,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 16 و 17): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 7: Activity Book (pp. 16-17)\n\nReading tip 1 (Page 16): Pronouns and 'there' (she, he, it, we, they, them, there):\nPronouns replace nouns so we don't repeat them. Sentences with pronouns come after sentences with the original nouns.\n\nExercise B (Page 16): Put the sentences of the stories in correct order:\n- Story 1 (Liz Ellen - The Gift Shop Mug):\n  1. a (One day last week, my mum and I were out shopping in town.)\n  2. f (We were looking for a present for my uncle, so we went to a gift shop.)\n  3. e (Mum saw a really nice mug on the shelf.)\n  4. b ('That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.')\n  5. d (I picked it up to look at the price and spilt hot coffee all over my dress.)\n  6. c (It was the shop assistant's own mug!)\n  7. g (I was so embarrassed that I nearly died!)\n- Story 2 (Wendy Hill - The Museum Mirror):\n  1. a (Last week, my dad took my sister and me to the museum.)\n  2. g (We were looking at an old car, and I wanted to ask Dad something.)\n  3. b (I turned round, but he wasn't there.)\n  4. f ('Dad! Dad!' I shouted. I was worried.)\n  5. c (Suddenly, I saw him and ran towards him.)\n  6. d (Bang! I ran into a big mirror.)\n  7. f (I still have a black eye.)\n  8. h (I feel embarrassed every time I go out.)\n\nWork it out! Idioms & Phrases (Page 16):\n- 'I nearly died!' = I felt extremely embarrassed and ashamed.\n- 'black eye' = dark, bruised skin around the eye after being hit or knocked.\n\nExercise 1 (Page 16-17): Vocabulary meanings:\na. embarrassed -> to feel shy and silly [✓]\nb. spilt -> made a liquid flow out [✓]\nc. mug -> a big cup [✓]\nd. mirror -> a glass you can see in [✓]\n\nExercise 3 (Page 17): Opinions:\n- Asking: 'What do you think of Ali's story?' / 'Which story is the best?'\n- Giving: 'I think that Liz's story is the funniest and most embarrassing.'",
+            "text": "Unit 1 Lesson 7: Embarrassing Moments (Activity Book pp. 16–17)\n\nExercise B (Page 16): Now read the sentences and put them in the correct order. The Reading tip in your Activity Book will help you.\nStory 1 Order (Liz Ellen - The Gift Shop): -> 1: a ➔ 2: f ➔ 3: e ➔ 4: b ➔ 5: d ➔ 6: c ➔ 7: g\n(بدأت بالتسوق، البحث عن هدية للعم، رؤية القدح على الرف، إعجاب الأم به، رفعه لرؤية السعر وسكب القهوة، اكتشاف أنه قدح البائعة، والشعور بالإحراج الشديد)\nStory 2 Order (Wendy Hill - The Museum): -> 1: a ➔ 2: g ➔ 3: b ➔ 4: e ➔ 5: c ➔ 6: d ➔ 7: f ➔ 8: h\n(الذهاب للمتحف، النظر للسيارة القديمة، الالتفات وعدم رؤية الوالد، القلق والمناداة، رؤية الوالد والركض نحوه، الاصطدام بالمرآة الكبيرة، اسوداد العين، والشعور بالإحراج)\n\nExercise 1 (Pages 16 - 17): Find the words in the text in your Student's Book. Tick (✓) the correct meaning.\na. embarrassed -> to feel shy and silly [✓] (الشعور بالخجل والارتباك)\nb. spilt -> made a liquid flow out [✓] (جعل السائل ينسكب ويتدفق بالخطأ)\nc. mug -> a big cup [✓] (كوب أو قدح كبير للشاي والقهوة)\nd. mirror -> a glass you can see in [✓] (لوح زجاجي مصقول ترى فيه انعكاس صورتك)\n\nExercise 2 (Page 17): Write a story about your most embarrassing moment. (Writing tip: Write one paragraph without starting sentences on new lines, and check your punctuation.)\nWrite one paragraph about your most embarrassing moment: -> Last week, my family and I went to a shopping mall. While we were looking at clothes, I saw my father standing near the door. I ran up to him, tapped his shoulder, and said, 'Dad, can I buy this jacket?' When he turned round, I saw it wasn't my father! It was a stranger who was wearing the same coat. My face went red, and I said, 'I'm very, very sorry!' Then I ran back to my real dad, who was laughing loudly. I was so embarrassed!\n\nExercise 3 (Page 17): Read your stories aloud. Then choose the best story to put in the school magazine. Use the language in the boxes.\nAsking for opinions: -> • What do you think of Ali's/Noora's story?\n• Which story is the best?\nGiving opinions: -> • I think that his/her (or Ali's/Noora's / your / my) story is the best / funniest / most interesting / most embarrassing.",
             "exercises": [
               {
                 "id": "u1_l7_exB",
                 "num": "Exercise B (Page 16)",
-                "title": "Put the sentences of the two stories in the correct logical chronological order.",
+                "title": "Now read the sentences and put them in the correct order. The Reading tip in your Activity Book will help you.",
                 "title_ar": "رتب جمل القصتين بالترتيب المنطقي والزمني الصحيح للأحداث:",
                 "questions": [
                   {
@@ -1036,6 +1305,37 @@ window.CURRICULUM_DATA = [
                     "q": "d. mirror",
                     "q_ar": "معنى كلمة مرآة (mirror):",
                     "a": "a glass you can see in [✓] (لوح زجاجي مصقول ترى فيه انعكاس صورتك)"
+                  }
+                ]
+              },
+              {
+                "id": "u1_l7_ex2",
+                "num": "Exercise 2 (Page 17)",
+                "title": "Write a story about your most embarrassing moment. (Writing tip: Write one paragraph without starting sentences on new lines, and check your punctuation.)",
+                "title_ar": "اكتب قصة قصيرة من فقرة واحدة عن أكثر موقف محرج مررت به (مع مراعاة كتابتها كفقرة متصلة والتحقق من علامات الترقيم):",
+                "questions": [
+                  {
+                    "q": "Write one paragraph about your most embarrassing moment:",
+                    "q_ar": "نموذج إنشائي لموقف محرج (فقرة واحدة متصلة):",
+                    "a": "Last week, my family and I went to a shopping mall. While we were looking at clothes, I saw my father standing near the door. I ran up to him, tapped his shoulder, and said, 'Dad, can I buy this jacket?' When he turned round, I saw it wasn't my father! It was a stranger who was wearing the same coat. My face went red, and I said, 'I'm very, very sorry!' Then I ran back to my real dad, who was laughing loudly. I was so embarrassed!"
+                  }
+                ]
+              },
+              {
+                "id": "u1_l7_ex3",
+                "num": "Exercise 3 (Page 17)",
+                "title": "Read your stories aloud. Then choose the best story to put in the school magazine. Use the language in the boxes.",
+                "title_ar": "اقرأ قصصكم بصوت عالٍ، ثم اختر أفضل قصة لنشرها في مجلة المدرسة مستخدماً عبارات السؤال وإبداء الرأي:",
+                "questions": [
+                  {
+                    "q": "Asking for opinions:",
+                    "q_ar": "صيغ السؤال عن الرأي:",
+                    "a": "• What do you think of Ali's/Noora's story?\n• Which story is the best?"
+                  },
+                  {
+                    "q": "Giving opinions:",
+                    "q_ar": "صيغ إبداء الرأي:",
+                    "a": "• I think that his/her (or Ali's/Noora's / your / my) story is the best / funniest / most interesting / most embarrassing."
                   }
                 ]
               }
@@ -1080,23 +1380,23 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 18,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 18 و 19): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 1 Lesson 8: Activity Book (pp. 18-19)\n\nExercise 1 (Page 18): Read about Johnny Miller and Paolo Guidi. Compare them with Jad:\n- Things Jad, Johnny and Paolo have in common (أوجه التشابه):\n  1. They all have experience working on school magazines and writing/photography.\n  2. They all speak English and French.\n  3. They all want to join the GYM team to learn about the world and make it a better place.\n- Things they don't have in common (أوجه الاختلاف):\n  1. Age: Johnny is 14, Jad is 15, Paolo is 16.\n  2. Home city & country: Johnny is from Ashby, England; Jad is from Basra, Iraq; Paolo is from Comacchio, Italy.\n  3. Travel abroad: Johnny has never left England; Jad has been to Canada; Paolo has been to Spain and Morocco.\n  4. Hobbies: Jad loves canoeing and rowing; Paolo loves keeping a diary of funny events; Johnny loves writing poems and articles.\n\nExercise 2 (Page 19): Do you think the boys will be friends? Why/Why not?\nYes, definitely! Because they share a passion for youth journalism, learning from different cultures, and communicating ideas to build international understanding.\n\nExercise 3 (Page 19): Filling out the GYM application form with personal details.",
+            "text": "Unit 1 Lesson 8: The Global Youth Magazine (Activity Book pp. 18–19)\n\nExercise 1 (Page 18): Read about Johnny and Paolo. What things do they and Jad have in common? What things don't they have in common?\nThings Jad, Johnny and Paolo have in common: -> • 1. They are all boys (aged 14–16) and have all worked on school magazines.\n• 2. They all speak English and (at least a little) French.\n• 3. They all want to join the GYM team to learn about others and make the world better / happier through understanding.\nThings Jad, Johnny and Paolo do NOT have in common: -> • 1. Ages: Johnny is 14, Jad is 15, Paolo is 16.\n• 2. Countries & native languages: Johnny is from England (English), Jad is from Iraq (Arabic), Paolo is from Italy (Italian).\n• 3. Travel: Johnny has never left his country, Jad has been to Canada, Paolo has been to Spain and Morocco.\n• 4. Interests & spare time: Jad loves photography, canoeing and rowing; Paolo keeps a diary; Johnny writes stories, poems and articles.\n\nExercise 2 (Page 19): Do you think the boys will be friends? Why/Why not?\nWill they be friends? -> Yes, I think they will be great friends because they are all enthusiastic about making the world better through writing, learning languages, and sharing diverse cultural experiences.\n\nExercise 3 (Page 19): Fill out the application form.\nName: -> Ahmed Ali Hassan (يكتب الطالب اسمه الكامل)\nAge: -> 14 (العمر بين 14 و 17 سنة حسب شروط المجلة)\nAddress: -> Al-Mansour, Baghdad, Iraq (يكتب الطالب عنوانه ومدينته)\nTell us about your experience of working on magazines: -> I have worked as a reporter for our school magazine for two years and written articles about school news. (عملت مراسلاً في مجلة المدرسة لسنتين)\nWhy do you want to join the GYM team? -> I want to meet young people from different countries, learn about other cultures, and improve my writing skills. (لأتعرف على ثقافات العالم وأطور مهاراتي)\nWhich other countries have you been to? -> I have been to Jordan and Turkey. / I have never left my country. (يكتب الطالب الدول التي زارها أو إن لم يسافر)\nWhich languages do you speak? -> I speak Arabic and English. (أتحدث العربية والإنجليزية)\nWhat do you do in your spare time? -> I enjoy reading stories, taking photographs, and playing football. (أستمتع بقراءة القصص والتصوير وكرة القدم)",
             "exercises": [
               {
                 "id": "u1_l8_ex1",
                 "num": "Exercise 1 (Page 18)",
-                "title": "Read about Johnny and Paolo. Compare them with Jad (Things in common vs Things NOT in common).",
+                "title": "Read about Johnny and Paolo. What things do they and Jad have in common? What things don't they have in common?",
                 "title_ar": "قارن بين شخصيات جاد وجوني وباولو موضحاً أوجه التشابه وأوجه الاختلاف:",
                 "questions": [
                   {
                     "q": "Things Jad, Johnny and Paolo have in common:",
                     "q_ar": "الأمور المشتركة بين الفتيان الثلاثة:",
-                    "a": "• 1. They have all worked on school magazines and enjoy writing, reporting, and media.\n• 2. They all speak English and French.\n• 3. They all want to join the GYM team to promote world understanding and friendship."
+                    "a": "• 1. They are all boys (aged 14–16) and have all worked on school magazines.\n• 2. They all speak English and (at least a little) French.\n• 3. They all want to join the GYM team to learn about others and make the world better / happier through understanding."
                   },
                   {
                     "q": "Things Jad, Johnny and Paolo do NOT have in common:",
                     "q_ar": "أوجه الاختلاف بين الفتيان الثلاثة:",
-                    "a": "• 1. Ages: Johnny is 14, Jad is 15, Paolo is 16.\n• 2. Countries: Johnny is from England, Jad is from Iraq, Paolo is from Italy.\n• 3. Travel: Johnny has never left his country, Jad went to Canada, Paolo visited Spain & Morocco.\n• 4. Spare time: Jad loves rowing/canoeing, Paolo keeps a diary, Johnny writes stories."
+                    "a": "• 1. Ages: Johnny is 14, Jad is 15, Paolo is 16.\n• 2. Countries & native languages: Johnny is from England (English), Jad is from Iraq (Arabic), Paolo is from Italy (Italian).\n• 3. Travel: Johnny has never left his country, Jad has been to Canada, Paolo has been to Spain and Morocco.\n• 4. Interests & spare time: Jad loves photography, canoeing and rowing; Paolo keeps a diary; Johnny writes stories, poems and articles."
                   }
                 ]
               },
@@ -1110,6 +1410,54 @@ window.CURRICULUM_DATA = [
                     "q": "Will they be friends?",
                     "q_ar": "الإجابة والتعليل:",
                     "a": "Yes, I think they will be great friends because they are all enthusiastic about making the world better through writing, learning languages, and sharing diverse cultural experiences."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l8_ex3",
+                "num": "Exercise 3 (Page 19)",
+                "title": "Fill out the application form.",
+                "title_ar": "املأ استمارة التقديم لمجلة الشباب العالمية (GYM) بمعلوماتك الشخصية (نموذج تطبيقي):",
+                "questions": [
+                  {
+                    "q": "Name:",
+                    "q_ar": "الاسم:",
+                    "a": "Ahmed Ali Hassan (يكتب الطالب اسمه الكامل)"
+                  },
+                  {
+                    "q": "Age:",
+                    "q_ar": "العمر:",
+                    "a": "14 (العمر بين 14 و 17 سنة حسب شروط المجلة)"
+                  },
+                  {
+                    "q": "Address:",
+                    "q_ar": "العنوان:",
+                    "a": "Al-Mansour, Baghdad, Iraq (يكتب الطالب عنوانه ومدينته)"
+                  },
+                  {
+                    "q": "Tell us about your experience of working on magazines:",
+                    "q_ar": "أخبرنا عن خبرتك في العمل في المجلات:",
+                    "a": "I have worked as a reporter for our school magazine for two years and written articles about school news. (عملت مراسلاً في مجلة المدرسة لسنتين)"
+                  },
+                  {
+                    "q": "Why do you want to join the GYM team?",
+                    "q_ar": "لماذا تريد الانضمام إلى فريق مجلة الشباب العالمية؟",
+                    "a": "I want to meet young people from different countries, learn about other cultures, and improve my writing skills. (لأتعرف على ثقافات العالم وأطور مهاراتي)"
+                  },
+                  {
+                    "q": "Which other countries have you been to?",
+                    "q_ar": "ما الدول الأخرى التي زرتها؟",
+                    "a": "I have been to Jordan and Turkey. / I have never left my country. (يكتب الطالب الدول التي زارها أو إن لم يسافر)"
+                  },
+                  {
+                    "q": "Which languages do you speak?",
+                    "q_ar": "ما اللغات التي تتحدثها؟",
+                    "a": "I speak Arabic and English. (أتحدث العربية والإنجليزية)"
+                  },
+                  {
+                    "q": "What do you do in your spare time?",
+                    "q_ar": "ماذا تفعل في وقت فراغك؟",
+                    "a": "I enjoy reading stories, taking photographs, and playing football. (أستمتع بقراءة القصص والتصوير وكرة القدم)"
                   }
                 ]
               }
@@ -1130,16 +1478,16 @@ window.CURRICULUM_DATA = [
             "id": 499,
             "page": 12,
             "heading": "Unit 1 Round up",
-            "text": "In this unit, you have practised:\n\n1. Asking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.\n\n2. Talking about things you like or dislike\nI love horse riding.\nI hate gardening.\n\n3. Describing people with adjectives and relative clauses\nI like helpful people. or I like people who help others.\nI hate noisy people. or I hate people who are noisy.\n\n4. Saying how long you have done something\nI have known my friend for three years.\nWe have lived in our new house since September.\n\n5. Asking for and giving opinions\nWhat do you think of Zaid's story?\nWhich story is the best?\nI think that Khalid's story is the funniest. Let's choose his.\n\n6. And you have ...\n• worked out the meanings of new words and idioms while you were reading.\n• decided what to put in your magazine.\n• answered interview questions.\n• learnt how to read notes.\n• written a short story.\n• filled in an application form.",
+            "text": "A. In this unit, you have practised:\n\n1. Asking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.\n\n2. Talking about things you like or dislike\nI love horse riding.\nI hate gardening.\n\n3. Describing people with adjectives and relative clauses\nI like helpful people. or I like people who help others.\nI hate noisy people. or I hate people who are noisy.\n\n4. Saying how long you have done something\nI have known my friend for three years.\nWe have lived in our new house since September.\n\n5. Asking for and giving opinions\nWhat do you think of Zaid's story?\nWhich story is the best?\nI think that Khalid's story is the funniest. Let's choose his.\n\n6. And you have ...\n• worked out the meanings of new words and idioms while you were reading.\n• decided what to put in your magazine.\n• answered interview questions.\n• learnt how to read notes.\n• written a short story.\n• filled in an application form.",
             "sections": [
               {
-                "kind": "questions",
+                "kind": "tips",
                 "title": "ملخص الوحدة",
-                "text": "In this unit, you have practised:"
+                "text": "A. In this unit, you have practised:"
               },
               {
                 "kind": "tips",
-                "title": "1. Asking for and making suggestions",
+                "title": "ملخص ما تدربت عليه في الوحدة (Round up 1–6)",
                 "text": "1. Asking for and making suggestions\nWhy don't we start a magazine?\nWhat sections shall we have?\nLet's have articles about the school.\n\n2. Talking about things you like or dislike\nI love horse riding.\nI hate gardening.\n\n3. Describing people with adjectives and relative clauses\nI like helpful people. or I like people who help others.\nI hate noisy people. or I hate people who are noisy.\n\n4. Saying how long you have done something\nI have known my friend for three years.\nWe have lived in our new house since September.\n\n5. Asking for and giving opinions\nWhat do you think of Zaid's story?\nWhich story is the best?\nI think that Khalid's story is the funniest. Let's choose his.\n\n6. And you have ...\n• worked out the meanings of new words and idioms while you were reading.\n• decided what to put in your magazine.\n• answered interview questions.\n• learnt how to read notes.\n• written a short story.\n• filled in an application form."
               }
             ]
@@ -1149,7 +1497,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 20,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 20): مراجعة الوحدة الشاملة والحلول النموذجية",
-            "text": "Unit 1 Round up: Activity Book (Page 20)\n\nExercise 1 (Page 20): Write the sentences again using I like or I don't like (with 'who'):\nExample: They never do their homework. -> I don't like people who never do their homework.\na. They tell jokes. -> I like people who tell jokes.\nb. They laugh at me. -> I don't like people who laugh at me.\nc. They copy my homework. -> I don't like people who copy my homework.\nd. They tell lies. -> I don't like people who tell lies.\n\nExercise 2 (Page 20): Punctuation of paragraph:\nNoora and Dana wrote stories for the class magazine. Both stories are very good, but the editor says she can only print one. Which of the girls' stories will the team choose? 'I think Noora's is the best,' Sara said. Everyone agreed, so Noora's story will be in the magazine.\n\nExercise 3 (Page 20): Decipher shorthand messages into full sentences:\na. Pls. go to shop. I'm v. hungry. -> Please go to the shop. I am very hungry.\nb. Do your h.w. I'm v. tired. -> Do your homework. I am very tired.",
+            "text": "Unit 1 Round Up (Activity Book p. 20)\n\nExercise 1 (Page 20): Write the sentences again using 'I like' or 'I don't like' with 'who'.\na. They tell jokes. -> I like people who tell jokes. (أحب الأشخاص الذين يلقون النكات)\nb. They laugh at me. -> I don't like people who laugh at me. (لا أحب الأشخاص الذين يسخرون مني)\nc. They copy my homework. -> I don't like people who copy my homework. (لا أحب الأشخاص الذين ينقلون واجبي البيتي)\nd. They tell lies. -> I don't like people who tell lies. (لا أحب الأشخاص الذين يكذبون)\n\nExercise 2 (Page 20): Write the paragraph with the correct punctuation.\nnoora and dana wrote stories for the class magazine both stories are very good but the editor says she can only print one which of the girls stories will the team choose\ni think nooras is the best sara said\neveryone agreed so nooras story will be in the magazine -> Noora and Dana wrote stories for the class magazine. Both stories are very good, but the editor says she can only print one. Which of the girls' stories will the team choose? \"I think Noora's is the best,\" Sara said. Everyone agreed, so Noora's story will be in the magazine.\n\nExercise 3 (Page 20): Work out the shorthand messages and write them as full grammatically correct sentences.\na. Pls. go to shop. I'm v. hungry. -> Please go to the shop. I am very hungry. (رجاءً اذهب إلى المتجر، فأنا جائع جداً)\nb. Do your h.w. I'm v. tired. -> Do your homework. I am very tired. (أنجز واجبك البيتي، فأنا متعب للغاية)",
             "exercises": [
               {
                 "id": "u1_roundup_ex1",
@@ -1182,11 +1530,11 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u1_roundup_ex2",
                 "num": "Exercise 2 (Page 20)",
-                "title": "Write the paragraph with the correct punctuation (capital letters, full stops, question mark, speech marks).",
+                "title": "Write the paragraph with the correct punctuation.",
                 "title_ar": "أعد كتابة الفقرة التالية بوضع علامات الترقيم الصحيحة والحروف الكبيرة:",
                 "questions": [
                   {
-                    "q": "Paragraph punctuation:",
+                    "q": "noora and dana wrote stories for the class magazine both stories are very good but the editor says she can only print one which of the girls stories will the team choose\ni think nooras is the best sara said\neveryone agreed so nooras story will be in the magazine",
                     "q_ar": "النص بعد تصحيح الترقيم بالكامل:",
                     "a": "Noora and Dana wrote stories for the class magazine. Both stories are very good, but the editor says she can only print one. Which of the girls' stories will the team choose? \"I think Noora's is the best,\" Sara said. Everyone agreed, so Noora's story will be in the magazine."
                   }
@@ -1258,12 +1606,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 21,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 21): أسئلة القصة الاستيعابية والحلول النموذجية",
-            "text": "Unit 1 Story Time: Jad and Johnny - A Tour of London (Activity Book Page 21)\n\nExercise 1 (Page 21): Story Card:\n- Title: Jad and Johnny - A Tour of London\n- Characters: Jad, Johnny, Mr Miller, the DUCK tour guide/driver, passengers\n- What it is about: Jad travels from Iraq to London to join the GYM team. He meets Johnny, and they take an exciting amphibious DUCK bus tour around London. Johnny has two funny, embarrassing mishaps, but his great sense of humor keeps everyone laughing.\n- Why I liked the story: It is full of funny moments, London landmarks, and teaches self-confidence.\n- New words: amphibious, DUCK bus, splash, aisle, landmark.\n\nExercise 2 (Page 21): Comprehension Questions & Model Answers:\na. In which city are Jad and Johnny? -> In London.\nb. Why are they there? -> To work on the Global Youth Magazine (GYM).\nc. What do the new friends decide to do? -> To take a tour of London on a DUCK bus.\nd. Why is the DUCK tour special? -> Because the vehicle is amphibious; it travels on roads and floats on the river.\ne. What were the two embarrassing things that happened to Johnny during the tour? -> 1. He fell off his seat into the aisle when the bus splashed into the Thames. 2. He dropped his ice cream onto a passenger's jacket.\nf. Why wasn't Johnny embarrassed? -> Because he has a great sense of humour, laughed at himself, and made the other passengers laugh.",
+            "text": "Unit 1 Story Time: Jad and Johnny – A Tour of London (Activity Book p. 21)\n\nExercise 1 (Page 21): Read the story and complete the information below.\na. Title: -> Jad and Johnny - A Tour of London (جاد وجوني - جولة في لندن)\nb. Characters: -> Jad (from Iraq), Johnny (from England), the DUCK tour driver, and the other passengers. (جاد، جوني، سائق الحافلة البرمائية، والركاب الآخرون)\nc. What it is about: -> It is about Jad and Johnny meeting in London before their European trip. They take a yellow DUCK bus tour through London streets and into the River Thames, where the bus floats like a boat and Johnny has two funny, embarrassing moments.\nd. Why I liked / didn't like the story: -> I liked it very much because it is funny, teaches us to laugh at embarrassing moments, and describes famous London attractions (Big Ben, St Paul's Cathedral, and Tower Bridge).\ne. New words: -> hostel (نُزل شباب), nervous (متوتر), minibus (حافلة صغيرة), float (يطفو), sink (يغرق), tourist attractions (معالم سياحية), passengers (ركاب).\n\nExercise 2 (Page 21): Answer the comprehension questions about the story.\na. In which city are Jad and Johnny? -> In London, England. (في العاصمة البريطانية لندن)\nb. Why are they there? -> To meet the team and work on the Global Youth Magazine (GYM). (للمشاركة في فريق عمل مجلة الشباب العالمية)\nc. What do the new friends decide to do? -> To take a sightseeing tour of London on a DUCK bus. (القيام بجولة سياحية في لندن على متن حافلة البطة البرمائية)\nd. Why is the DUCK tour special? -> Because the vehicle is amphibious: it can drive on roads and float on water like a boat. (لأن المركبة برمائية تسير على الأرض كالحافلة وتعوم في نهر التايمز كالقارب)\ne. What were the two embarrassing things that happened to Johnny during the tour? -> 1. When the minibus drove into the River Thames, Johnny thought it would sink and shouted 'Aaaaaarrrgghhh! STOP!', so the driver and passengers laughed at him.\n2. When the tour finished, Johnny opened the wrong door and stepped out into the river, standing in water up to his knees.\n(1. صرخ ظناً منه أن الحافلة ستغرق فضحك السائق والركاب عليه؛ 2. فتح الباب الخطأ في نهاية الجولة ونزل في النهر حتى وصل الماء إلى ركبتيه)\nf. Why wasn't Johnny embarrassed? -> Because he laughed at himself and realised he had something funny to write about in his article. (لأنه ضحك معهم وأدرك أنه حصل على موقف طريف ليكتب عنه في مقالته)",
             "exercises": [
               {
                 "id": "u1_story_ex1",
                 "num": "Exercise 1 (Page 21)",
-                "title": "Complete the Story Analysis Card for 'Jad and Johnny - A Tour of London'.",
+                "title": "Read the story and complete the information below.",
                 "title_ar": "أكمل بطاقة التحليل الأدبي لقصة (جاد وجوني - جولة في لندن):",
                 "questions": [
                   {
@@ -1274,22 +1622,22 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. Characters:",
                     "q_ar": "الشخصيات الرئيسية:",
-                    "a": "Jad (from Iraq), Johnny (from England), Mr Miller (Johnny's dad), the tour driver, passengers."
+                    "a": "Jad (from Iraq), Johnny (from England), the DUCK tour driver, and the other passengers. (جاد، جوني، سائق الحافلة البرمائية، والركاب الآخرون)"
                   },
                   {
                     "q": "c. What it is about:",
                     "q_ar": "عن ماذا تدور القصة؟",
-                    "a": "It is about Jad meeting Johnny in London for the GYM magazine. They take an amphibious DUCK bus tour along London streets and the River Thames, experiencing humorous adventures."
+                    "a": "It is about Jad and Johnny meeting in London before their European trip. They take a yellow DUCK bus tour through London streets and into the River Thames, where the bus floats like a boat and Johnny has two funny, embarrassing moments."
                   },
                   {
                     "q": "d. Why I liked / didn't like the story:",
                     "q_ar": "لماذا أعجبتك القصة؟",
-                    "a": "I liked it very much because it is funny, teaches us to laugh at embarrassing moments, and shows wonderful London landmarks (Big Ben, London Eye, Tower Bridge)."
+                    "a": "I liked it very much because it is funny, teaches us to laugh at embarrassing moments, and describes famous London attractions (Big Ben, St Paul's Cathedral, and Tower Bridge)."
                   },
                   {
                     "q": "e. New words:",
                     "q_ar": "أهم الكلمات الجديدة المستفادة:",
-                    "a": "amphibious (برمائي), DUCK tour (حافلة سياحية برمائية), splash (يتطاير الماء / يغطس برذاذ), aisle (ممر الحافلة), drop (يسقط)."
+                    "a": "hostel (نُزل شباب), nervous (متوتر), minibus (حافلة صغيرة), float (يطفو), sink (يغرق), tourist attractions (معالم سياحية), passengers (ركاب)."
                   }
                 ]
               },
@@ -1312,7 +1660,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "c. What do the new friends decide to do?",
                     "q_ar": "ماذا قرر الصديقان الجديدان أن يفعلا؟",
-                    "a": "To take a sight-seeing tour of London on a DUCK bus. (القيام بجولة سياحية لرؤية معالم لندن على متن الحافلة البرمائية)"
+                    "a": "To take a sightseeing tour of London on a DUCK bus. (القيام بجولة سياحية في لندن على متن حافلة البطة البرمائية)"
                   },
                   {
                     "q": "d. Why is the DUCK tour special?",
@@ -1322,12 +1670,12 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. What were the two embarrassing things that happened to Johnny during the tour?",
                     "q_ar": "ما هما الموقفان المحرجان اللذان حدثا لجوني أثناء الجولة؟",
-                    "a": "1. When the bus entered the River Thames with a splash, he fell out of his seat into the aisle.\n2. He dropped his ice cream onto a passenger's jacket."
+                    "a": "1. When the minibus drove into the River Thames, Johnny thought it would sink and shouted 'Aaaaaarrrgghhh! STOP!', so the driver and passengers laughed at him.\n2. When the tour finished, Johnny opened the wrong door and stepped out into the river, standing in water up to his knees.\n(1. صرخ ظناً منه أن الحافلة ستغرق فضحك السائق والركاب عليه؛ 2. فتح الباب الخطأ في نهاية الجولة ونزل في النهر حتى وصل الماء إلى ركبتيه)"
                   },
                   {
                     "q": "f. Why wasn't Johnny embarrassed?",
                     "q_ar": "لماذا لم يشعر جوني بالخجل أو الضيق من تلك المواقف؟",
-                    "a": "Because he has a wonderful sense of humour, laughed heartily at himself, and made everyone else laugh with him."
+                    "a": "Because he laughed at himself and realised he had something funny to write about in his article. (لأنه ضحك معهم وأدرك أنه حصل على موقف طريف ليكتب عنه في مقالته)"
                   }
                 ]
               }
@@ -1384,7 +1732,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 62,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 62): الأنشطة الإضافية الموسعة والحلول النموذجية",
-            "text": "Unit 1 Extra Activities: Activity Book (Page 62)\n\nExercise 1 (Page 62): Punctuation with dialogue speech marks:\na. \"Mum!\" I shouted. \"Come here!\"\nb. \"What's the matter?\" she asked.\nc. \"I've broken my brother's computer,\" I answered.\nd. \"He won't be very happy about that,\" she said.\n\nExercise 2 (Page 62): Listening comprehension (Track 37) - Match person to section:\na. Maysam -> 5 School news\nb. Tanya -> 1 Sports news\nc. Nadia -> 3 Problem page\nd. Rasha -> 4 Interview\ne. Mona -> 2 TV review\nf. Abla -> 6 Story\n\nExercise 3 (Page 62): Past Simple and Past Continuous narrative text:\nLast Friday, I was walking in the park when I saw my brother. He was playing on his skateboard.\n'Look at me,' he said and went off down the path very fast.\n'Careful!' I shouted.\nSuddenly, he fell off, and I started to laugh.\nWe walked home very slowly. Now my brother has a black eye.",
+            "text": "Unit 1 Extra Activities (Activity Book p. 62)\n\nExercise 1 (Page 62): Write the sentences with the correct punctuation (Speech marks, exclamation marks, commas).\na. mum i shouted come here -> \"Mum!\" I shouted. \"Come here!\"\nb. whats the matter she asked -> \"What's the matter?\" she asked.\nc. ive broken my brothers computer i answered -> \"I've broken my brother's computer,\" I answered.\nd. he wont be very happy about that she said -> \"He won't be very happy about that,\" she said.\n\nExercise 2 (Page 62): Listen (Track 37). Match the person (a–f) to the section (1–6) they will write for their school magazine.\na. Maysam ➔ -> 3. Problem page (صفحة المشاكل)\nb. Tanya ➔ -> 4. Interview (المقابلة الصحفية)\nc. Nadia ➔ -> 6. Story (القصة)\nd. Rasha ➔ -> 2. TV review (مراجعة برامج التلفاز)\ne. Mona ➔ -> 5. School news (أخبار المدرسة)\nf. Abla ➔ -> 1. Sports news (الأخبار الرياضية)\n\nExercise 3 (Page 62): Read and complete the story. Use the correct form of the verbs in brackets.\nLast Friday, I (walk) _______ in the park when I (see) _______ my brother. -> was walking / saw (حدث مستمر قطعه حدث ماضٍ بسيط)\nHe (play) _______ on his skateboard. -> was playing (ماضٍ مستمر)\n'Look at me,' he (say) _______ and (go) _______ off down the path very fast. -> said / went (أفعال ماضية بسيطة متعاقبة)\n'Careful!' I (shout) _______. -> shouted (ماضٍ بسيط)\nSuddenly, he (fall) _______ off, and I (start) _______ to laugh. -> fell / started (سقط وبدأ)\nWe (walk) _______ home very slowly. Now my brother (have) _______ a black eye. -> walked / has (مشينا في الماضي، ولديه الآن علامة في عينه)",
             "exercises": [
               {
                 "id": "u1_extra_ex1",
@@ -1417,45 +1765,45 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u1_extra_ex2",
                 "num": "Exercise 2 (Page 62)",
-                "title": "Listen to Track 37 and match the student (a—f) to the section (1—6) they write for.",
+                "title": "Listen (Track 37). Match the person (a–f) to the section (1–6) they will write for their school magazine.",
                 "title_ar": "استمع للمقطع الصوتي (37) وطابق كل طالبة مع قسم المجلة الذي ستكتب فيه:",
                 "questions": [
                   {
                     "q": "a. Maysam ➔",
-                    "q_ar": "ميثم:",
-                    "a": "5. School news (أخبار المدرسة)"
+                    "q_ar": "ميسم:",
+                    "a": "3. Problem page (صفحة المشاكل)"
                   },
                   {
                     "q": "b. Tanya ➔",
                     "q_ar": "تانيا:",
-                    "a": "1. Sports news (الأخبار الرياضية)"
+                    "a": "4. Interview (المقابلة الصحفية)"
                   },
                   {
                     "q": "c. Nadia ➔",
                     "q_ar": "نادية:",
-                    "a": "3. Problem page (صفحة حل المشاكل)"
+                    "a": "6. Story (القصة)"
                   },
                   {
                     "q": "d. Rasha ➔",
                     "q_ar": "رشا:",
-                    "a": "4. Interview (المقابلة الصحفية)"
+                    "a": "2. TV review (مراجعة برامج التلفاز)"
                   },
                   {
                     "q": "e. Mona ➔",
                     "q_ar": "منى:",
-                    "a": "2. TV review (مراجعة البرامج التلفزيونية)"
+                    "a": "5. School news (أخبار المدرسة)"
                   },
                   {
                     "q": "f. Abla ➔",
                     "q_ar": "عبلة:",
-                    "a": "6. Story (القصة القصيرة)"
+                    "a": "1. Sports news (الأخبار الرياضية)"
                   }
                 ]
               },
               {
                 "id": "u1_extra_ex3",
                 "num": "Exercise 3 (Page 62)",
-                "title": "Read and complete the story using the correct form of the verbs (Past Simple & Past Continuous).",
+                "title": "Read and complete the story. Use the correct form of the verbs in brackets.",
                 "title_ar": "أكمل القصة بتصريف الأفعال بالصيغة الصحيحة (الماضي البسيط والماضي المستمر):",
                 "questions": [
                   {
@@ -1513,7 +1861,7 @@ window.CURRICULUM_DATA = [
             "id": 504,
             "page": 17,
             "heading": "Lesson 1: Keep fit!",
-            "text": "A. Read the article. What is each paragraph about?\n\nTake my advice ...\nFitness is very important. Unfit people cannot enjoy life. They get tired very quickly, so they cannot play games. They cannot run. In fact, they cannot even walk without getting tired and out of breath. So, if you want to enjoy life, you should get fit and keep fit.\nHow can you get fit? You should take exercise regularly. Games like football, basketball and netball give you plenty of exercise because you have to run all the time. Swimming and cycling are also very good forms of exercise. If you don't like any of these, you can just go walking. You should walk quickly for about 20 minutes every day. Walking slowly will not make you fit and walking to your bedroom will not either! Some people think that taking exercise is boring, but it doesn't have to be. If you take exercise with your friends, you will have fun.\n\nB. Give advice to the people who are unfit.\nYou should ...\n\nGiving advice with should\nYou need to get fit. You should take some exercise.\nYou're always tired. You shouldn't go to bed late.\n\nWhich of the people do you think is fit?\n1. Zaid: \"They won't let me play. I get tired quickly.\"\n2. Sana: \"I watch TV all the time.\"\n3. Hanaa: \"I love running.\"\n4. Younis: \"I love my car. I drive everywhere.\"",
+            "text": "A. Read the article. What is each paragraph about?\n\nTake my advice ...\nFitness is very important. Unfit people cannot enjoy life. They get tired very quickly, so they cannot play games. They cannot run. In fact, they cannot even walk without getting tired and out of breath. So, if you want to enjoy life, you should get fit and keep fit.\nHow can you get fit? You should take exercise regularly. Games like football, basketball and netball give you plenty of exercise because you have to run all the time. Swimming and cycling are also very good forms of exercise. If you don't like any of these, you can just go walking. You should walk quickly for about 20 minutes every day. Walking slowly will not make you fit and walking to your bedroom will not either! Some people think that taking exercise is boring, but it doesn't have to be. If you take exercise with your friends, you will have fun.\n(I'm fit. Are you?)\n\nB. Give advice to the people who are unfit.\nYou should ...\n\nGiving advice with should\nYou need to get fit. You should take some exercise.\nYou're always tired. You shouldn't go to bed late.\n\nWhich of the people do you think is fit?\n1. Zaid: \"They won't let me play. I get tired quickly.\"\n2. Sana: \"I watch TV all the time.\"\n3. Hanaa: \"I love running.\"\n4. Younis: \"I love my car. I drive everywhere.\"",
             "sections": [
               {
                 "kind": "questions",
@@ -1523,7 +1871,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "reading",
                 "title": "نص القراءة (Reading)",
-                "text": "Take my advice ...\nFitness is very important. Unfit people cannot enjoy life. They get tired very quickly, so they cannot play games. They cannot run. In fact, they cannot even walk without getting tired and out of breath. So, if you want to enjoy life, you should get fit and keep fit.\nHow can you get fit? You should take exercise regularly. Games like football, basketball and netball give you plenty of exercise because you have to run all the time. Swimming and cycling are also very good forms of exercise. If you don't like any of these, you can just go walking. You should walk quickly for about 20 minutes every day. Walking slowly will not make you fit and walking to your bedroom will not either! Some people think that taking exercise is boring, but it doesn't have to be. If you take exercise with your friends, you will have fun."
+                "text": "Take my advice ...\nFitness is very important. Unfit people cannot enjoy life. They get tired very quickly, so they cannot play games. They cannot run. In fact, they cannot even walk without getting tired and out of breath. So, if you want to enjoy life, you should get fit and keep fit.\nHow can you get fit? You should take exercise regularly. Games like football, basketball and netball give you plenty of exercise because you have to run all the time. Swimming and cycling are also very good forms of exercise. If you don't like any of these, you can just go walking. You should walk quickly for about 20 minutes every day. Walking slowly will not make you fit and walking to your bedroom will not either! Some people think that taking exercise is boring, but it doesn't have to be. If you take exercise with your friends, you will have fun.\n(I'm fit. Are you?)"
               },
               {
                 "kind": "questions",
@@ -1547,12 +1895,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 22,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 22 و 23): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 1: Keep fit! (Activity Book pp. 22-23)\n\nExercise A (Page 22): Paragraph Main Ideas:\n• Paragraph 1: why fitness is important\n• Paragraph 2: how you can get fit\n\nExercise 1 (Page 22): Comprehension Questions:\na. Why is it important to be fit? -> To enjoy life. Unfit people get tired very quickly and cannot run or play games.\nb. Why can unfit people not run or walk easily? -> Because they get tired very quickly and become out of breath.\nc. Why is exercise good for you? -> Because it makes you fit, keeps you healthy, and helps you enjoy life.\nd. What kinds of exercise can you find in paragraph 2? -> Football, basketball, netball, swimming, cycling and walking.\ne. Synonyms & Definitions: 1. regularly, 2. fit, 3. unfit, 4. forms.\nf. Other forms of exercise: Tennis, running, karate, gymnastics.\n\nExercise 2 (Page 22): Giving Advice (should / shouldn't):\na. Sana: shouldn't watch TV all the time / should play games.\nb. Zaid: should take exercise regularly and get fit.\nc. Younis: shouldn't drive everywhere / should walk.\n\nExercise 3 (Page 23): Re-writing Advice:\na. You shouldn't let children play with matches.\nb. You should use the zebra crossing when you cross the road.\nc. You shouldn't cycle on the wrong side of the road.\nd. You should keep medicine out of the reach of children.\n\nExercise 4 (Page 23): How often questions:\na. How often do you exercise? -> Three times a week / every day.\nb. Games: football and basketball, twice a week, for an hour.\nc. Walking: in the park, every evening, for 20 minutes.\n\nExercise 5 (Page 23): Personal Fitness Advice:\n• I should exercise regularly and walk to school.\n• I shouldn't eat too many crisps and sweets.",
+            "text": "Unit 2 Lesson 1: Keep Fit! (Activity Book pp. 22–23)\n\nExercise A (Page 22): Read the article. What is each paragraph about? Choose the best answers.\n[Box: how to enjoy life | how you can get fit | playing games | why fitness is important]\nParagraph 1: -> why fitness is important (لماذا تعتبر اللياقة البدنية مهمة للاستمتاع بالحياة)\nParagraph 2: -> how you can get fit (كيف يمكنك اكتساب اللياقة البدنية والتمتع بالصحة)\n\nExercise 1 (Page 22): Read the article in your Student's Book again and answer the questions.\na. Why is it important to be fit? -> To enjoy life. Unfit people get tired very quickly and cannot run, play games, or walk without getting out of breath. (لكي يستمتع بالحياة؛ فالأشخاص فاقدو اللياقة يتعبون سريعاً وينقطع تنفسهم ولا يستطيعون ممارسة الألعاب أو الركض).\nb. Why can unfit people not run or walk easily? -> Because they get tired very quickly and become out of breath. (لأنهم يرهقون بسرعة فائقة وينقطع نفسهم عند أي جهد بسيط).\nc. Why is exercise good for you? -> Because it makes you fit, gives you fun with friends, and helps you enjoy life. (لأنها تجعلك لائقاً بدنياً وتمنحك المتعة مع الأصدقاء وتساعدك على الاستمتاع بالحياة).\nd. What kinds of exercise can you find in paragraph 2? -> Football, basketball, netball, swimming, cycling, and walking. (كرة القدم، كرة السلة، كرة الشبكة، السباحة، ركوب الدراجات، والمشي السريع).\ne. Which words in the text mean the following? (1 often, 2 able to do things like running and playing games easily, 3 opposite of 'fit', 4 kinds) -> 1. often ➔ regularly (بانتظام وبصورة دورية)\n2. able to do things like running and playing games easily ➔ fit (لائق بدنياً)\n3. opposite of 'fit' ➔ unfit (غير لائق بدنياً)\n4. kinds ➔ forms (أنواع / أشكال)\nf. What other forms of exercise do you know? -> Running, tennis, gymnastics, karate, skipping, and volleyball. (الجري، التنس، الجمباز، الكاراتيه، القفز بالحبل، والكرة الطائرة).\n\nExercise 2 (Page 22): Complete the sentences to give advice to the people in your Student's Book.\na. Sana, you _______ watch TV _______. You _______ play games. -> shouldn't / all the time / should ➔ Sana, you shouldn't watch TV all the time. You should play games. (لا ينبغي أن تشاهدي التلفاز طوال الوقت، بل يجب أن تمارسي الألعاب).\nb. Zaid, you should _______ exercise regularly and _______ fit. -> take / get (أو keep) ➔ Zaid, you should take exercise regularly and get fit. (ينبغي عليك ممارسة التمارين بانتظام لتكتسب اللياقة البدنية).\nc. Younis, you _______ everywhere. You should _______. -> shouldn't drive / walk ➔ Younis, you shouldn't drive everywhere. You should walk. (لا ينبغي أن تقود سيارتك لكل مكان، بل يجب أن تمشي).\n\nExercise 3 (Page 23): Write the sentences again using should or shouldn't.\na. Don't let children play with matches. -> You shouldn't let children play with matches. (لا ينبغي أن تدع الأطفال يلعبون بأعواد الثقاب).\nb. Use the zebra crossing when you cross the road. -> You should use the zebra crossing when you cross the road. (ينبغي عليك استخدام ممر المشاة عند عبور الشارع حفاظاً على سلامتك).\nc. Never cycle on the wrong side of the road. -> You shouldn't cycle on the wrong side of the road. (لا ينبغي عليك قيادة الدراجة في الجانب الخاطئ المعاكس لحركة المرور).\nd. Keep medicine out of the reach of children. -> You should keep medicine out of the reach of children. (ينبغي أن تحفظ الدواء بعيداً عن متناول أيدي الأطفال).\n\nExercise 4 (Page 23): Ask and answer. Student 1: Ask your partner the questions below and write short answers. Student 2: Answer the questions honestly. (Now change roles.)\n[Box: every day | every Thursday | not very often | often | once a week | twice a week | sometimes]\na. How often do you exercise? -> I exercise three times a week / every day. (أمارس التمارين ثلاث مرات أسبوعياً / كل يوم بانتظام).\nb. 1 Do you play any games? 2 Which games? 3 How often? 4 For how long? -> 1. Yes, I do. 2. Football and basketball. 3. Twice a week. 4. For an hour each time.\nc. 1 Do you go walking? 2 Where? 3 How often? 4 For how long? -> 1. Yes, I do. 2. In the local park. 3. Every evening. 4. For about twenty minutes.\n\nExercise 5 (Page 23): Do you think you're fit? Write sentences using should and shouldn't to give yourself advice on how you can improve your fitness.\nModel Advice to Improve Fitness: -> • I should take regular exercise and walk to school every morning.\n• I should drink plenty of fresh water and eat more fruit and vegetables.\n• I shouldn't sit playing video games or watching TV for hours.\n• I shouldn't eat too many crisps, burgers and sweets.",
             "exercises": [
               {
                 "id": "u2_l1_exA",
                 "num": "Exercise A (Page 22)",
-                "title": "Read the article. What is each paragraph about? Choose the best answers from the box.",
+                "title": "Read the article. What is each paragraph about? Choose the best answers.",
                 "title_ar": "اقرأ المقالة في كتاب الطالب، عن ماذا تتحدث كل فقرة؟ اختر الفكرة الرئيسية المناسبة من الصندوق:",
                 "words_box": [
                   "how to enjoy life",
@@ -1562,12 +1910,12 @@ window.CURRICULUM_DATA = [
                 ],
                 "questions": [
                   {
-                    "q": "Paragraph 1 is about:",
+                    "q": "Paragraph 1:",
                     "q_ar": "الفقرة الأولى تتحدث عن:",
                     "a": "why fitness is important (لماذا تعتبر اللياقة البدنية مهمة للاستمتاع بالحياة)"
                   },
                   {
-                    "q": "Paragraph 2 is about:",
+                    "q": "Paragraph 2:",
                     "q_ar": "الفقرة الثانية تتحدث عن:",
                     "a": "how you can get fit (كيف يمكنك اكتساب اللياقة البدنية والتمتع بالصحة)"
                   }
@@ -1576,7 +1924,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l1_ex1",
                 "num": "Exercise 1 (Page 22)",
-                "title": "Read the article in your Student's Book again and answer the questions. Write accurate answers.",
+                "title": "Read the article in your Student's Book again and answer the questions.",
                 "title_ar": "اقرأ المقالة في صفحة 17 من كتاب الطالب وأجب عن الأسئلة الآتية بإجابات دقيقة ونموذجية:",
                 "questions": [
                   {
@@ -1592,7 +1940,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "c. Why is exercise good for you?",
                     "q_ar": "لماذا تعد التمارين الرياضية مفيدة ونافعة للجسم؟",
-                    "a": "Because it makes you fit, keeps you healthy, and helps you enjoy life. (لأنها تجعلك لائقاً بدنياً وتبقيك متمتعاً بالصحة وتساعدك على الاستمتاع بالحياة)."
+                    "a": "Because it makes you fit, gives you fun with friends, and helps you enjoy life. (لأنها تجعلك لائقاً بدنياً وتمنحك المتعة مع الأصدقاء وتساعدك على الاستمتاع بالحياة)."
                   },
                   {
                     "q": "d. What kinds of exercise can you find in paragraph 2?",
@@ -1614,13 +1962,13 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l1_ex2",
                 "num": "Exercise 2 (Page 22)",
-                "title": "Complete the sentences to give advice to the people in your Student's Book using should or shouldn't.",
+                "title": "Complete the sentences to give advice to the people in your Student's Book.",
                 "title_ar": "أكمل الجمل لتقديم النصيحة للشخصيات الواردة في صفحة 17 باستخدام (should أو shouldn't):",
                 "questions": [
                   {
-                    "q": "a. Sana, you _______ watch TV all the time. You _______ play games.",
+                    "q": "a. Sana, you _______ watch TV _______. You _______ play games.",
                     "q_ar": "سناء، أنتِ تشاهدين التلفاز طوال الوقت:",
-                    "a": "shouldn't / should ➔ Sana, you shouldn't watch TV all the time. You should play games. (لا ينبغي أن تشاهدي التلفاز طوال الوقت، بل يجب أن تمارسي الألعاب الحركية)."
+                    "a": "shouldn't / all the time / should ➔ Sana, you shouldn't watch TV all the time. You should play games. (لا ينبغي أن تشاهدي التلفاز طوال الوقت، بل يجب أن تمارسي الألعاب)."
                   },
                   {
                     "q": "b. Zaid, you should _______ exercise regularly and _______ fit.",
@@ -1628,9 +1976,9 @@ window.CURRICULUM_DATA = [
                     "a": "take / get (أو keep) ➔ Zaid, you should take exercise regularly and get fit. (ينبغي عليك ممارسة التمارين بانتظام لتكتسب اللياقة البدنية)."
                   },
                   {
-                    "q": "c. Younis, you _______ drive everywhere. You should _______.",
+                    "q": "c. Younis, you _______ everywhere. You should _______.",
                     "q_ar": "يونس، يقود سيارته في كل مكان ولا يمشي:",
-                    "a": "shouldn't / walk ➔ Younis, you shouldn't drive everywhere. You should walk. (لا ينبغي أن تقود سيارتك لكل مكان، بل يجب أن تمشي على قدميك)."
+                    "a": "shouldn't drive / walk ➔ Younis, you shouldn't drive everywhere. You should walk. (لا ينبغي أن تقود سيارتك لكل مكان، بل يجب أن تمشي)."
                   }
                 ]
               },
@@ -1665,7 +2013,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l1_ex4",
                 "num": "Exercise 4 (Page 23)",
-                "title": "Ask and answer: Frequency expressions (every day, every Thursday, not very often, often, once a week, twice a week, sometimes).",
+                "title": "Ask and answer. Student 1: Ask your partner the questions below and write short answers. Student 2: Answer the questions honestly. (Now change roles.)",
                 "title_ar": "السؤال والجواب عن معدل وتكرار ممارسة الأنشطة الرياضية (How often):",
                 "words_box": [
                   "every day",
@@ -1748,7 +2096,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 24,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 24 و 25): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 2: Eat the right food (Activity Book pp. 24-25)\n\nExercise 1 (Page 24): The Spider Diagram (Healthy vs Unhealthy):\n• Very good for you: apple, cucumber, lettuce, strawberries, water.\n• Not so good for you: biscuits, burger, coke, crisps, sugar.\n\nExercise 2 (Page 24): Questions on Nurse Janette's Report:\na. Which things are very good for us? -> Fish, fruit, vegetables and water.\nb. What should we not eat too much of? -> Meat and cheese (things with a lot of fat).\nc. Which three things should we be careful about? -> Fat, salt and sugar.\nd. Why was Layla's food unhealthy? -> Crisps (too much fat/salt), Chocolate bars (too much sugar/fat), Cola (too much sugar).\n\nExercise 3 (Page 25): Quantifier Rules:\n• Countable nouns: too many and a few.\n• Uncountable nouns: too much and a little.\n• Both countable and uncountable: a lot of.\n\nExercise 4 (Page 25): Completing Sentences with Quantifiers:\na. a lot of / a few\nb. too many\nc. too much\nd. too many\ne. a little\nf. a few / a lot of",
+            "text": "Unit 2 Lesson 2: Eat the Right Food (Activity Book pp. 24–25)\n\nExercise 1 (Page 24): Complete the spider diagram. Use the words from the box.\n[Box: apple | biscuits | burger | coke | crisps | cucumber | lettuce | strawberries | sugar | water]\nVery good for you (أطعمة ومشروبات صحية ومفيدة جداً): -> • apple (تفاح)\n• cucumber (خيار)\n• lettuce (خس)\n• strawberries (فراولة)\n• water (ماء نقي)\nNot so good for you (أطعمة غير صحية ينبغي عدم الإكثار منها): -> • biscuits (بسكويت)\n• burger (برغر)\n• coke (مشروب كولا غازي)\n• crisps (رقائق بطاطا مقلية)\n• sugar (سكر مضاف)\n\nExercise 2 (Page 24): Answer the questions about the report in your Student's Book. Write sentences.\na. Which things are very good for us? -> Fish, fruit, vegetables and water are very good for us. (السمك، الفواكه، الخضروات، والماء مفيدة جداً لجسم الإنسان).\nb. What should we not eat too much of? -> We should not eat too much meat and cheese because they contain a lot of fat. (لا ينبغي الإكثار من اللحوم والأجبان لاحتوائها على نسب عالية من الدهون).\nc. Which three things should we be careful about? -> We should be very careful about fat, salt and sugar. (يجب أن نتوخى الحذر الشديد من: الدهون، الملح، والسكريات).\nd. Why was the food in Layla's bag not very healthy? (1 Crisps, 2 Chocolate bars, 3 Cola) -> 1. Crisps have too much fat and salt. (رقائق البطاطا تحتوي على الكثير من الدهون والملح)\n2. Chocolate bars have too much sugar and fat. (ألواح الشوكولاتة تحتوي على كميات مفرطة من السكر والدهون)\n3. Cola has too much sugar. (مشروب الكولا يحتوي على نسبة سكر عالية جداً)\n\nExercise 3 (Page 25): Use the examples above to complete the rules.\n[Box: too much | too many | a little | a few | a lot of]\na. _______ and _______ b. can only be used before countable nouns. -> [too many] and [a few] ➔ يُستعملان حصراً قبل الأسماء المعدودة: (a few) للقليل، و(too many) للكثير المفرط.\nc. _______ and _______ d. can only be used before uncountable nouns. -> [too much] and [a little] ➔ يُستعملان حصراً قبل الأسماء غير المعدودة: (a little) للقليل، و(too much) للكثير المفرط.\ne. _______ can be used before both countable and uncountable nouns. -> [a lot of] ➔ تُستعمل قبل كل من الأسماء المعدودة وغير المعدودة للتعبير عن الكثرة.\n\nExercise 4 (Page 25): Complete the sentences.\na. I want _______ vegetables, please. I love them! -> a lot of ➔ الخضروات اسم جمع معدود، وبما أنه يحبها فالمناسب هو (a lot of).\nb. I've got _______ books in my bag, and I can't carry it. -> too many ➔ كتب (books) اسم جمع معدود، ودلالة العجز عن الحمل تفيد الكثرة المفرطة السيئة (too many).\nc. I've got _______ homework. I'll never finish! -> too much ➔ كلمة (homework) اسم غير معدود، ودلالة عدم القدرة على الإنهاء تتطلب (too much).\nd. You can't eat all those chocolate bars! That's _______! -> too many! ➔ إشارة إلى عدد ألواح الشوكولاتة المعدودة (chocolate bars).\ne. If you need help, I speak _______ French. -> a little ➔ اللغات والفرنسية اسم غير معدود، والمقصود القليل المفيد (a little).\nf. I ate _______ crisps today and a lot of fruit and vegetables. I ate healthy food today! -> a few ➔ أكلت القليل من الشيبس (a few crisps) لأن crisps اسم معدود جمع.",
             "exercises": [
               {
                 "id": "u2_l2_ex1",
@@ -1783,7 +2131,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l2_ex2",
                 "num": "Exercise 2 (Page 24)",
-                "title": "Answer the questions about Nurse Janette's report in your Student's Book. Write complete sentences.",
+                "title": "Answer the questions about the report in your Student's Book. Write sentences.",
                 "title_ar": "أجب عن الأسئلة المتعلقة بتقرير الممرضة جانيت (صفحة 18 من كتاب الطالب) بجمل كاملة:",
                 "questions": [
                   {
@@ -1804,43 +2152,50 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. Why was the food in Layla's bag not very healthy? (1 Crisps, 2 Chocolate bars, 3 Cola)",
                     "q_ar": "لماذا لم تكن الأطعمة الموجودة في حقيبة ليلى صحية؟",
-                    "a": "1. Crisps: Because they have too much fat and salt. (لاحتوائها على الكثير من الدهون والملح)\n2. Chocolate bars: Because they have too much sugar and fat. (لاحتوائها على كميات مفرطة من السكر والدهون)\n3. Cola: Because it has too much sugar. (لاحتوائها على نسبة سكر عالية جداً)"
+                    "a": "1. Crisps have too much fat and salt. (رقائق البطاطا تحتوي على الكثير من الدهون والملح)\n2. Chocolate bars have too much sugar and fat. (ألواح الشوكولاتة تحتوي على كميات مفرطة من السكر والدهون)\n3. Cola has too much sugar. (مشروب الكولا يحتوي على نسبة سكر عالية جداً)"
                   }
                 ]
               },
               {
                 "id": "u2_l2_ex3",
                 "num": "Exercise 3 (Page 25)",
-                "title": "Use the examples to complete the grammatical rules for quantifiers (too much, too many, a little, a few, a lot of).",
+                "title": "Use the examples above to complete the rules.",
                 "title_ar": "أكمل القواعد النحوية للمحددات وكلمات التعبير عن المقادير والكميات:",
                 "questions": [
                   {
-                    "q": "Rule 1 (Countable Nouns - الأسماء المعدودة):",
+                    "q": "a. _______ and _______ b. can only be used before countable nouns.",
                     "q_ar": "قاعدة الأسماء المعدودة التي تقبل الجمع:",
-                    "a": "[too many] and [a few] can only be used before countable nouns. (يُستعملان حصراً مع الأسماء المعدودة: a few للقليل، و too many للكثير المفرط)."
+                    "a": "[too many] and [a few] ➔ يُستعملان حصراً قبل الأسماء المعدودة: (a few) للقليل، و(too many) للكثير المفرط."
                   },
                   {
-                    "q": "Rule 2 (Uncountable Nouns - الأسماء غير المعدودة):",
-                    "q_ar": "قاعدة الأسماء غير المعدودة أو الكميات:",
-                    "a": "[too much] and [a little] can only be used before uncountable nouns. (يُستعملان حصراً مع الأسماء غير المعدودة: a little للقليل، و too much للكثير المفرط)."
+                    "q": "c. _______ and _______ d. can only be used before uncountable nouns.",
+                    "q_ar": "قاعدة الأسماء غير المعدودة:",
+                    "a": "[too much] and [a little] ➔ يُستعملان حصراً قبل الأسماء غير المعدودة: (a little) للقليل، و(too much) للكثير المفرط."
                   },
                   {
-                    "q": "Rule 3 (Both Countable and Uncountable):",
-                    "q_ar": "قاعدة الكلمات المشتركة بين المعدود وغير المعدود:",
-                    "a": "[a lot of] can be used before both countable and uncountable nouns. (تُستعمل مع كل من الأسماء المعدودة وغير المعدودة للتعبير عن الكثرة والوفرة)."
+                    "q": "e. _______ can be used before both countable and uncountable nouns.",
+                    "q_ar": "قاعدة الأسماء المعدودة وغير المعدودة معاً:",
+                    "a": "[a lot of] ➔ تُستعمل قبل كل من الأسماء المعدودة وغير المعدودة للتعبير عن الكثرة."
                   }
+                ],
+                "words_box": [
+                  "too much",
+                  "too many",
+                  "a little",
+                  "a few",
+                  "a lot of"
                 ]
               },
               {
                 "id": "u2_l2_ex4",
                 "num": "Exercise 4 (Page 25)",
-                "title": "Complete the sentences using (a little, a few, too much, too many, a lot of).",
+                "title": "Complete the sentences.",
                 "title_ar": "املأ الفراغات بالمحدد والكمية المناسبة سياقياً وقواعدياً:",
                 "questions": [
                   {
                     "q": "a. I want _______ vegetables, please. I love them!",
                     "q_ar": "أريد الخضروات من فضلك، فأنا أحبها:",
-                    "a": "a lot of (أو a few) ➔ الخضروات اسم جمع معدود، وبما أنه يحبها فـ a lot of هي الأنسب."
+                    "a": "a lot of ➔ الخضروات اسم جمع معدود، وبما أنه يحبها فالمناسب هو (a lot of)."
                   },
                   {
                     "q": "b. I've got _______ books in my bag, and I can't carry it.",
@@ -1863,9 +2218,9 @@ window.CURRICULUM_DATA = [
                     "a": "a little ➔ اللغات والفرنسية اسم غير معدود، والمقصود القليل المفيد (a little)."
                   },
                   {
-                    "q": "f. I ate _______ crisps today and _______ fruit and vegetables. I ate healthy food today!",
-                    "q_ar": "أكلت رقائق البطاطا والفواكه والخضار:",
-                    "a": "a few / a lot of ➔ أكلت القليل من الشيبس (a few crisps) والكثير من الفواكه والخضار (a lot of fruit and vegetables)."
+                    "q": "f. I ate _______ crisps today and a lot of fruit and vegetables. I ate healthy food today!",
+                    "q_ar": "أكلت رقائق البطاطا والكثير من الفواكه والخضار:",
+                    "a": "a few ➔ أكلت القليل من الشيبس (a few crisps) لأن crisps اسم معدود جمع."
                   }
                 ]
               }
@@ -1915,18 +2270,18 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 26,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 26 و 27): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 3: In a restaurant (Activity Book pp. 26-27)\n\nExercise 1 (Page 26): Ordering from the Menu (Track 8):\n• Waleed (W): Burgers, Fries, Chocolate cake, Ice cream, Cola.\n• Meena (M): Baked potato, Salad, Fruit salad, Ice cream, Orange juice.\n• Father (F): Grilled fish, Rice, Mineral water.\n\nExercise 2 (Page 26): Unhealthy Meal Evaluation:\n• Waleed's meal wasn't very healthy because it had too much fat and sugar (burger, fries, chocolate cake, ice cream, large cola).\n\nExercise 3 (Page 26): Restaurant Polite Phrases:\na. Are you ready to order, sir?\nb. I'd like a baked potato, please.\nc. What would you like to drink?\nd. Can I have a large cola, please?\n\nExercise 4 (Page 27): Meal Role-Play:\n• Meal: Grilled fish with rice and a fresh mixed salad.\n• Dessert: Fresh fruit salad with a little ice cream.\n• Drink: Mineral water or fresh orange juice.\n\nExercise 5 (Page 27): Cooking Methods & Meats:\na. cooked in hot fat or oil -> fried\nb. cooked in the oven -> baked\nc. cooked under strong heat -> grilled\nd. meat from a cow -> beef\ne. meat from a young sheep -> lamb",
+            "text": "Unit 2 Lesson 3: In a Restaurant (Activity Book pp. 26–27)\n\nExercise 1 (Page 26): Listen. What do the family order? Write M for Meena, W for Waleed and F for father.\nMain Dishes & Vegetables (الأطباق الرئيسية والخضار): -> • Burgers: [W] (وليد)\n• Grilled fish: [F] (الأب طلب سمكاً مشوياً)\n• Baked potato: [M] (مينا طلبت بطاطا مشوية مع قليل من الزبدة)\n• Fries: [W] (وليد طلب بطاطا مقلية)\n• Salad: [M, W] (مينا طلبت سلطة مشكلة، وبرغر وليد يرافقه القليل من السلطة)\n• Rice: [F] (الأب طلب رزاً مع السمك المشوي)\nDesserts (الحلويات): -> • Chocolate cake: [W] (وليد طلب قطعة كبيرة من كعكة الشوكولاتة)\n• Ice cream: [M, W] (مينا طلبت القليل، ووليد طلب كمية وافرة)\n• Fruit salad: [M] (مينا طلبت سلطة فواكه طازجة)\nDrinks (المشروبات): -> • Fruit juices (Orange juice): [M] (مينا طلبت عصير برتقال)\n• Cola: [W] (وليد طلب كولا بحجم كبير)\n• ملاحظة: ينقطع المقطع الصوتي (Track 8) عند طلب الأب للسمك المشوي والأرز دون ذكر المشروب.\n\nExercise 2 (Page 26): Whose meal wasn't very healthy?\nWhose meal wasn't very healthy? -> Waleed's meal wasn't very healthy, because he ordered a burger, fries, a large piece of chocolate cake, ice cream, and a large cola, which all contain too much fat and sugar. (وجبة وليد لم تكن صحية لأنه أفرط في طلب الأطعمة المقلية والسكريات والدهون المشبعة والمشروبات الغازية).\n\nExercise 3 (Page 26): Complete the sentences.\na. _______ to order, sir? -> Are you ready ➔ \"Are you ready to order, sir?\" (هل أنتم جاهزون لتسجيل الطلب يا سيدي؟)\nb. _______ a baked potato, please. -> I'd like / Could I have ➔ \"I'd like a baked potato, please.\" (أرغب في بطاطا مشوية من فضلك).\nc. What _______ to drink? -> would you like ➔ \"What would you like to drink?\" (ماذا ترغبون أن تشربوا؟)\nd. _______ a large cola, please? -> Can I have / Could I have ➔ \"Can I have a large cola, please?\" (هل يمكنني الحصول على كولا بحجم كبير من فضلك؟)\n\nExercise 4 (Page 27): Use the phrases from Exercise 3 to order a meal from the menu. Take turns as the waiter.\nModel Healthy Order (الطلب الصحي المتكامل): -> • Meal: I'd like the grilled fish with a baked potato and a mixed salad, please.\n• Dessert: Could I have a fresh fruit salad with a little ice cream, please?\n• Drink: I would like a glass of mineral water or fresh orange juice, please.\n\nExercise 5 (Page 27): Match the words from the box to their definitions.\n[Box: baked | beef | fried | grilled | lamb]\na. cooked in hot fat or oil ➔ -> fried (مقلي)\nb. cooked in the oven ➔ -> baked (مخبوز / بالفرن)\nc. cooked under strong heat ➔ -> grilled (مشوي)\nd. meat from a cow ➔ -> beef (لحم بقر)\ne. meat from a young sheep ➔ -> lamb (لحم ضأن / خروف)",
             "exercises": [
               {
                 "id": "u2_l3_ex1",
                 "num": "Exercise 1 (Page 26)",
-                "title": "Listen to Track 8. What do the family order? Write M for Meena, W for Waleed, and F for Father.",
+                "title": "Listen. What do the family order? Write M for Meena, W for Waleed and F for father.",
                 "title_ar": "استمع للمقطع الصوتي (8) واكتب رمز الطلب لكل فرد من العائلة (M لمينا، W لوليد، F للأب):",
                 "questions": [
                   {
                     "q": "Main Dishes & Vegetables (الأطباق الرئيسية والخضار):",
                     "q_ar": "طلبات اللحوم والأسماك والخضار:",
-                    "a": "• Burgers: [W] (وليد)\n• Grilled fish: [F] (الأب طلب سمكاً مشوياً)\n• Baked potato: [M] (مينا طلبت بطاطا مشوية مع قليل من الزبدة)\n• Fries: [W] (وليد طلب بطاطا مقلية)\n• Salad: [M, W] (مينا طلبت سلطة مشكلة، وبرغر وليد يرافقه القليل من السلطة)\n• Rice: [F] (الأب طلب رزا مع السمك المشوي)"
+                    "a": "• Burgers: [W] (وليد)\n• Grilled fish: [F] (الأب طلب سمكاً مشوياً)\n• Baked potato: [M] (مينا طلبت بطاطا مشوية مع قليل من الزبدة)\n• Fries: [W] (وليد طلب بطاطا مقلية)\n• Salad: [M, W] (مينا طلبت سلطة مشكلة، وبرغر وليد يرافقه القليل من السلطة)\n• Rice: [F] (الأب طلب رزاً مع السمك المشوي)"
                   },
                   {
                     "q": "Desserts (الحلويات):",
@@ -1936,14 +2291,14 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Drinks (المشروبات):",
                     "q_ar": "طلبات المشروبات:",
-                    "a": "• Fruit juices (Orange juice): [M] (مينا طلبت عصير برتقال)\n• Cola: [W] (وليد طلب كولا بحجم كبير)\n• Mineral water: [F] (الأب طلب ماء معدنياً)"
+                    "a": "• Fruit juices (Orange juice): [M] (مينا طلبت عصير برتقال)\n• Cola: [W] (وليد طلب كولا بحجم كبير)\n• ملاحظة: ينقطع المقطع الصوتي (Track 8) عند طلب الأب للسمك المشوي والأرز دون ذكر المشروب."
                   }
                 ]
               },
               {
                 "id": "u2_l3_ex2",
                 "num": "Exercise 2 (Page 26)",
-                "title": "Whose meal wasn't very healthy? Explain why.",
+                "title": "Whose meal wasn't very healthy?",
                 "title_ar": "أي وجبة من وجبات العائلة لم تكن صحية؟ ولماذا؟",
                 "questions": [
                   {
@@ -1956,7 +2311,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l3_ex3",
                 "num": "Exercise 3 (Page 26)",
-                "title": "Complete the sentences for ordering politely in a restaurant.",
+                "title": "Complete the sentences.",
                 "title_ar": "أكمل جمل الطلب والتعامل الراقي في المطعم بين النادل والزبائن:",
                 "questions": [
                   {
@@ -1984,7 +2339,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l3_ex4",
                 "num": "Exercise 4 (Page 27)",
-                "title": "Use the phrases from Exercise 3 to order a healthy balanced meal from the menu.",
+                "title": "Use the phrases from Exercise 3 to order a meal from the menu. Take turns as the waiter.",
                 "title_ar": "نموذج تقديم طلب متوازن وصحي من قائمة طعام المطعم:",
                 "questions": [
                   {
@@ -2051,7 +2406,7 @@ window.CURRICULUM_DATA = [
             "id": 507,
             "page": 20,
             "heading": "Lesson 4: Aches and pains",
-            "text": "A. Listen and look at the pictures.\n1. Ansam   2. Anas   3. Jameel   4. Noora\n\nB. Now match the sentences to the pictures.\na. I have a stomach ache.\nb. I have an earache.\nc. I've got a toothache.\nd. I've got a headache.\n\nAches\nWe can say I've got a headache. OR My head aches. They mean the same thing.\n\nC. Listen and read. Then read the conversations aloud.\n• What's the matter, Ansam?\n• I've got a toothache.\n• Oh, dear! You should go to the dentist.\n• Yes, I will.\n\n• What's wrong, Anas?\n• I have a stomach ache, and I feel sick.\n• You shouldn't eat so many crisps in the break.\n• Yes, I think you're right.\n\n• Are you all right, Jameel?\n• No, my ear hurts.\n• Oh, I'm sorry. You should go to the doctor.\n• I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\n• You don't look well, Noora.\n• I've got a bad headache.\n• Oh, dear. Here, take these two pills with some water.\n• Thanks very much.\n\nWhat do you think of the advice the woman gives the children?\n\nD. Now make up your own conversations.",
+            "text": "A. Listen and look at the pictures.\n1. Ansam   2. Anas   3. Jameel   4. Noora\n\nB. Now match the sentences to the pictures.\na. I have a stomach ache.\nb. I have an earache.\nc. I've got a toothache.\nd. I've got a headache.\n\nAches\nWe can say I've got a headache. OR My head aches. They mean the same thing.\n\nC. Listen and read. Then read the conversations aloud.\n\nWoman: What's the matter, Ansam?\nAnsam: I've got a toothache.\nWoman: Oh, dear! You should go to the dentist.\nAnsam: Yes, I will.\n\nWoman: What's wrong, Anas?\nAnas: I have a stomach ache, and I feel sick.\nWoman: You shouldn't eat so many crisps in the break.\nAnas: Yes, I think you're right.\n\nWoman: Are you all right, Jameel?\nJameel: No, my ear hurts.\nWoman: Oh, I'm sorry. You should go to the doctor.\nJameel: I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\nWoman: You don't look well, Noora.\nNoora: I've got a bad headache.\nWoman: Oh, dear. Here, take these two pills with some water.\nNoora: Thanks very much.\n\nWhat do you think of the advice the woman gives the children?\n\nD. Now make up your own conversations.",
             "sections": [
               {
                 "kind": "questions",
@@ -2059,7 +2414,7 @@ window.CURRICULUM_DATA = [
                 "text": "A. Listen and look at the pictures.\n1. Ansam   2. Anas   3. Jameel   4. Noora\n\nB. Now match the sentences to the pictures.\na. I have a stomach ache.\nb. I have an earache.\nc. I've got a toothache.\nd. I've got a headache."
               },
               {
-                "kind": "vocabulary",
+                "kind": "tips",
                 "title": "الأوجاع الشائعة (Aches)",
                 "text": "Aches\nWe can say I've got a headache. OR My head aches. They mean the same thing."
               },
@@ -2071,7 +2426,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "dialogue",
                 "title": "محادثات العيادة والأوجاع",
-                "text": "• What's the matter, Ansam?\n• I've got a toothache.\n• Oh, dear! You should go to the dentist.\n• Yes, I will.\n\n• What's wrong, Anas?\n• I have a stomach ache, and I feel sick.\n• You shouldn't eat so many crisps in the break.\n• Yes, I think you're right.\n\n• Are you all right, Jameel?\n• No, my ear hurts.\n• Oh, I'm sorry. You should go to the doctor.\n• I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\n• You don't look well, Noora.\n• I've got a bad headache.\n• Oh, dear. Here, take these two pills with some water.\n• Thanks very much."
+                "text": "Woman: What's the matter, Ansam?\nAnsam: I've got a toothache.\nWoman: Oh, dear! You should go to the dentist.\nAnsam: Yes, I will.\n\nWoman: What's wrong, Anas?\nAnas: I have a stomach ache, and I feel sick.\nWoman: You shouldn't eat so many crisps in the break.\nAnas: Yes, I think you're right.\n\nWoman: Are you all right, Jameel?\nJameel: No, my ear hurts.\nWoman: Oh, I'm sorry. You should go to the doctor.\nJameel: I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\nWoman: You don't look well, Noora.\nNoora: I've got a bad headache.\nWoman: Oh, dear. Here, take these two pills with some water.\nNoora: Thanks very much."
               },
               {
                 "kind": "questions",
@@ -2085,18 +2440,18 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 28,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 28 و 29): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 4: Aches and pains (Activity Book pp. 28-29)\n\nExercise B (Page 28): Matching Sentences to Pictures:\n1. Ansam: I've got a toothache.\n2. Anas: I have a stomach ache.\n3. Jameel: I have an earache (My ear hurts).\n4. Noora: I've got a headache.\n\nExercise 1 (Page 28): Conversations (Ailments & Medicines):\n• Conversation 1: Are you all right, Jalal? / toothache / sorry / dentist.\n• Conversation 2: What's the matter, Mum? / have a headache / aches / pills and water.\n\nExercise 2 (Pages 28-29): Medical Clinic Notes (Track 11):\na. Noora: pain in ear, 2 drops, twice a day, 4 drops total, must not go swimming.\nb. Rasha: bad headache, needs glasses, thinks she looks not nice with glasses, must wear them all the time, painkillers, 2 pills 3 times a day.\n\nExercise 3 (Page 29): Summaries:\n• Noora: earache, put drops, twice, a few days, not go swimming.\n• Rasha: headache, hurts, needs glasses, doesn't like wearing them, should wear them all the time, headaches, painkillers, take two pills three times a day.\n\nExercise 4 (Page 29): Expressing Feelings:\na. 3 hours sleep -> tired / exhausted\nb. bad weather on boat -> frightened / terrified\nc. new baby boy -> happy / delighted\nd. holiday to Australia -> excited / thrilled\ne. friend ill in hospital -> worried / upset\nf. exercise 5 times a week -> fit and healthy",
+            "text": "Unit 2 Lesson 4: Aches and Pains (Activity Book pp. 28–29)\n\nExercise B (Page 28): Now match the sentences to the pictures.\n1 _______    2 _______    3 _______    4 _______ -> • 1 [c] (Ansam): I've got a toothache. (ألم في الأسنان)\n• 2 [a] (Anas): I have a stomach ache. (ألم في المعدة)\n• 3 [b] (Jameel): I have an earache. (ألم في الأذن)\n• 4 [d] (Noora): I've got a headache. (صداع في الرأس)\n\nExercise 1 (Page 28): Complete the conversations. Use the words from the box.\n[Box: aches | all | dentist | have | headache | matter | pills | right | sorry | toothache | water]\nConversation 1 (A & B with Jalal): -> A: Are you [all] [right], Jalal?\nB: I've got a [toothache]. My tooth really hurts.\nA: Oh, I'm [sorry]. You should go to the [dentist].\nConversation 2 (C & D with Mum): -> C: What's the [matter], Mum?\nD: I [have] a [headache]. My head really [aches].\nC: Oh, dear. Shall I get you some [pills] and [water]?\nD: Yes, please.\n\nExercise 2 (Pages 28 - 29): Listen and answer the questions. Write notes. These girls are sick. They have gone to see a doctor.\na. Noora's Earache (حالة نورة والأذن): -> 1. What is wrong with Noora? ➔ She has a pain in her ear (an earache).\n2. What did the doctor put in her ear? ➔ Two drops of medicine.\n3. How many times a day should Noora use the medicine? ➔ Twice a day.\n4. How many drops should Noora use each day? ➔ Four drops (two drops, twice a day).\n5. What should she not do? ➔ She should not go swimming until it's better.\nb. Rasha's Headache (حالة رشا والصداع والنظارات): -> 1. What is wrong with Rasha? ➔ She has a very bad headache that hurts all the time.\n2. What does Rasha need to wear? ➔ Glasses.\n3. Why does she not like wearing them? ➔ Because she thinks she doesn't look nice with glasses.\n4. What should she do to stop her headaches? ➔ She should wear her glasses all the time.\n5. What did the doctor give Rasha? ➔ Painkillers (a box of 12 pills).\n6. How many times a day should she take them? ➔ Three times a day (two pills, three times a day).\n\nExercise 3 (Page 29): Use your answers to complete the paragraphs.\nNoora's Summary (فقرة نورة): -> Noora had [a pain in her ear / an earache], so she went to the doctor. The doctor [put drops] in Noora's ear. Noora should do this [twice] a day. Her ear will be better in [a few days]. Noora should [not go swimming].\nRasha's Summary (فقرة رشا): -> Rasha had a very bad [headache]. It [hurts] all the time. Rasha [needs glasses], but she [doesn't like wearing them]. The doctor said Rasha [should wear them all the time]. If she doesn't, she will have [headaches] all the time, and her eyes will get worse. The doctor gave her [painkillers / pills]. She [should take two pills three times a day].\n\nExercise 4 (Page 29): How would you feel in these situations?\na. Last night, you had only three hours sleep. -> 'I feel tired / exhausted.' (أشعر بالتعب والإرهاق الشديد).\nb. You are out on a boat. The weather gets very bad, and water starts coming into the boat. -> 'I feel frightened / terrified.' (أشعر بالخوف والرعب الشديد).\nc. Your older sister has just had a baby boy. -> 'I feel happy / delighted.' (أشعر بالسعادة والفرحة الغامرة).\nd. Your father has just told you that the family are going to Australia for a holiday. -> 'I feel excited / thrilled.' (أشعر بالحماس والبهجة الكبيرة).\ne. Your friend is very ill in hospital. -> 'I feel worried / upset.' (أشعر بالقلق والحزن الشديد عليه).\nf. You take exercise five times a week. -> 'I feel fit and energetic.' (أشعر باللياقة والنشاط والحيوية).",
             "exercises": [
               {
                 "id": "u2_l4_exB",
                 "num": "Exercise B (Page 28)",
-                "title": "Match the sentences to the pictures (Common Ailments).",
+                "title": "Now match the sentences to the pictures.",
                 "title_ar": "طابق الشكاوى الصحية والآلام مع الصور في كتاب الطالب:",
                 "questions": [
                   {
-                    "q": "Sentences matched to pictures 1—4:",
-                    "q_ar": "مطابقة العبارات مع الصور:",
-                    "a": "• Picture 1 (Ansam): I've got a toothache. (ألم في الأسنان)\n• Picture 2 (Anas): I have a stomach ache. (ألم ومغص في المعدة)\n• Picture 3 (Jameel): I have an earache / My ear hurts. (ألم في الأذن)\n• Picture 4 (Noora): I've got a headache. (صداع في الرأس)"
+                    "q": "1 _______    2 _______    3 _______    4 _______",
+                    "q_ar": "طابق الجمل (a–d) في كتاب الطالب صفحة 20 مع الصور (1–4):",
+                    "a": "• 1 [c] (Ansam): I've got a toothache. (ألم في الأسنان)\n• 2 [a] (Anas): I have a stomach ache. (ألم في المعدة)\n• 3 [b] (Jameel): I have an earache. (ألم في الأذن)\n• 4 [d] (Noora): I've got a headache. (صداع في الرأس)"
                   }
                 ]
               },
@@ -2134,7 +2489,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l4_ex2",
                 "num": "Exercise 2 (Pages 28 - 29)",
-                "title": "Listen to Track 11 and answer the questions about Noora and Rasha. Write notes.",
+                "title": "Listen and answer the questions. Write notes. These girls are sick. They have gone to see a doctor.",
                 "title_ar": "استمع للمقطع الصوتي (11) وسجل ملاحظات طبية دقيقة عن حالة نورة ورشا:",
                 "questions": [
                   {
@@ -2152,7 +2507,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l4_ex3",
                 "num": "Exercise 3 (Page 29)",
-                "title": "Use your answers to complete the summary paragraphs.",
+                "title": "Use your answers to complete the paragraphs.",
                 "title_ar": "استخدم إجاباتك السابقة لإكمال الفقرتين التلخيصيتين عن استشارة الطبيب:",
                 "questions": [
                   {
@@ -2170,7 +2525,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l4_ex4",
                 "num": "Exercise 4 (Page 29)",
-                "title": "How would you feel in these situations? (Expressing feelings and emotions)",
+                "title": "How would you feel in these situations?",
                 "title_ar": "بماذا تشعر في كل من المواقف والظروف الآتية؟ (التعبير عن المشاعر والأحاسيس):",
                 "questions": [
                   {
@@ -2240,8 +2595,8 @@ window.CURRICULUM_DATA = [
                 "text": "B. Which of the lessons do you think Jalal learnt?\n1. You should always believe your brother.\n2. You should always listen to your brother.\n3. You should always play with your brother."
               },
               {
-                "kind": "grammar",
-                "title": "القاعدة / الملاحظة اللغوية: Work it out!",
+                "kind": "tips",
+                "title": "ملاحظة لغوية وفهم المعنى: Work it out!",
                 "text": "Work it out!\nYou know the meaning of pain, but what do you think Jalal means when he says: You are a pain?"
               }
             ]
@@ -2251,18 +2606,18 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 30,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 30 و 31): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 5: Jalal's story (Activity Book pp. 30-31)\n\nExercise 1 (Page 30): Comprehension Questions on Jalal's Story:\na. Does Jalal enjoy playing with Ibrahim? -> No, he doesn't. Words: 'He always wants me to play with him. I want him to play by himself.'\nb. Did Ibrahim say he felt sick a few times or many times? -> Many times. Words: 'again and again'.\nc. Did Jalal believe Ibrahim was sick? -> No, he didn't.\nd. In line 16, what does 'That' refer to? -> That Ibrahim was genuinely in severe pain and needed emergency hospital care.\ne. Where did Ibrahim have to go? -> To hospital.\nf. Did Ibrahim die? -> No, he didn't. The doctor operated and saved his life.\n\nExercise 2 (Page 30): Vocabulary Meaning:\na. an hour or so -> about an hour\nb. unusual -> what someone does not usually do\nc. Jalal was surprised -> Jalal was shocked because something unexpected happened\nd. my fault -> something bad that happened because of me\n\nExercise 3 (Page 31): Sentences with 'want + pronoun + to + infinitive':\na. Our teacher wants us to work harder.\nb. My mother wants me to help her in the garden.\nc. My father wants me to ride my bike more carefully.\nd. My friend wants you to go to the park.\n\nExercise 4 (Page 31): Proofreading Marks & Corrected Paragraph:\n• join (ربط جملتين), gr. (تصحيح قواعدي), P. (علامات ترقيم), sp. (تصحيح إملائي), n.p. (فقرة جديدة).",
+            "text": "Unit 2 Lesson 5: Jalal's Story (Activity Book pp. 30–31)\n\nExercise 1 (Page 30): Answer the questions about Jalal's story.\na. 1 Does Jalal enjoy playing with Ibrahim? 2 Which words tell you this? -> 'He always wants me to play with him, but I want him to play by himself.' (دائماً ما يريدني أن ألعب معه، لكنني أريد منه أن يلعب بمفرده).\nb. 1 Did Ibrahim say he felt sick a few times or many times? 2 Which words tell you this? -> 1. Many times.\n2. The words are: 'he said again and again' and 'You always say that, Ibrahim.'\nc. Did Jalal believe Ibrahim was sick? -> No, he didn't. He thought Ibrahim was just pretending so Jalal would play with him. (كلا، ظن أنه يدعي المرض ليلعب معه).\nd. In line 16, what does 'That' refer to? -> 'That' refers to the fact that Ibrahim didn't stop crying and didn't eat the bag of crisps Jalal gave him. (تشير إلى أن إبراهيم لم يتوقف عن البكاء ولم يأكل رقائق البطاطا التي أعطاه إياها جلال).\ne. Where did Ibrahim have to go? -> He had to go to hospital (for an emergency operation on his appendix). (إلى المستشفى لإجراء عملية جراحية طارئة للزائدة الدودية).\nf. Did Ibrahim die? -> No, Jalal helped, and the doctors at the hospital saved his life. (لا، جلال ساعد في إسعافه، والأطباء في المستشفى أنقذوا حياته).\n\nExercise 2 (Page 30): Choose and tick (✓) the correct meaning of the words and phrases below.\na. an hour or so: -> ✓ about an hour (حوالي ساعة تقريباً)\nb. unusual: -> ✓ what someone does not usually do (أمر غير مألوف أو معتاد)\nc. Jalal was surprised: -> ✓ Jalal was shocked because something unexpected happened (صُدم لأن شيئاً خطيراً وغير متوقع قد حدث)\nd. my fault: -> ✓ something bad that happened because of me (خطأي وذنبي: أمر سيء وقع بسببي)\n\nExercise 3 (Page 31): Use the table to write four sentences like this one: My brother wants me to play with him.\nFour Grammatical Sentences: -> 1. My father wants me to help him in the garden. (أبي يريدني أن أساعده في الحديقة).\n2. My mother wants me to ride my bike more carefully. (أمي تريدني أن أقود دراجتي بحذر أكثر).\n3. Our teacher wants us to work harder. (معلمنا يريدنا أن نعمل بجد أكبر).\n4. My friend wants me to go to the park with him. (صديقي يريدني أن أذهب إلى المتنزه معه).\n\nExercise 4 (Page 31): This was the draft of paragraph 1 of Jalal's story. Look at the marks and work out what they mean. With your partner, correct Jalal's mistakes and discuss ways to make the paragraph better.\nExplanation of Proofreading Marks (دلالة علامات التصحيح): -> • join: اربط الجملتين في جملة واحدة متصلة المعنى بواسطة أداة ربط مناسبة.\n• gr. (grammar): خطأ نحوي؛ تصحيح فعل (played) إلى (was playing) لأنه حدث مستمر قطعه حدث آخر.\n• P. (punctuation): علامات ترقيم منقوصة (تنصيص وفواصل).\n• sp. (spelling): خطأ إملائي في كتابة كلمة (pane) والصحيح (pain).\n• n.p. (new paragraph): ابدأ فقرة جديدة.\n• Margin note (\"How did you feel?\"): prompts adding an adverb describing emotion, e.g. \"I said angrily.\"\nThe Corrected Paragraph (الفقرة كاملة بعد التصحيح): -> \"I sometimes have to look after my little brother for an hour or so when my parents go out. Ibrahim is ten. He always wants me to play with him, but I want him to play by himself. One day, when I was playing a computer game, he said again and again, 'Jalal, I feel sick. I've got a pain in my stomach.'\n'You always say that, Ibrahim. There's nothing wrong with you,' I said. 'You haven't got a pain. You are a pain. Sit down and watch that video.'\"",
             "exercises": [
               {
                 "id": "u2_l5_ex1",
                 "num": "Exercise 1 (Page 30)",
-                "title": "Answer the questions about Jalal's story on Student's Book pages 20-21.",
+                "title": "Answer the questions about Jalal's story.",
                 "title_ar": "أجب عن الأسئلة الاستيعابية والامتحانية حول قصة جلال وأخيه إبراهيم:",
                 "questions": [
                   {
                     "q": "a. 1 Does Jalal enjoy playing with Ibrahim? 2 Which words tell you this?",
                     "q_ar": "هل يستمتع جلال باللعب مع أخيه إبراهيم؟ وما هي العبارة التي تثبت ذلك؟",
-                    "a": "1. No, he doesn't.\n2. The words are: 'He always wants me to play with him. I want him to play by himself.' and 'I sometimes have to look after my little brother...'"
+                    "a": "'He always wants me to play with him, but I want him to play by himself.' (دائماً ما يريدني أن ألعب معه، لكنني أريد منه أن يلعب بمفرده)."
                   },
                   {
                     "q": "b. 1 Did Ibrahim say he felt sick a few times or many times? 2 Which words tell you this?",
@@ -2277,7 +2632,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. In line 16, what does 'That' refer to?",
                     "q_ar": "إلى ماذا تشير كلمة (That) في السطر 16؟",
-                    "a": "'That' refers to the fact that Ibrahim was genuinely ill and needed urgent medical help / his severe stomach pain. (تشير إلى خطورة مرض إبراهيم وحاجته الماسة لنقله للمستشفى)."
+                    "a": "'That' refers to the fact that Ibrahim didn't stop crying and didn't eat the bag of crisps Jalal gave him. (تشير إلى أن إبراهيم لم يتوقف عن البكاء ولم يأكل رقائق البطاطا التي أعطاه إياها جلال)."
                   },
                   {
                     "q": "e. Where did Ibrahim have to go?",
@@ -2287,7 +2642,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "f. Did Ibrahim die?",
                     "q_ar": "هل توفي إبراهيم؟",
-                    "a": "No, he didn't. The doctor operated and saved his life. (كلا، لم يمت، بل أجرى الطبيب العملية وأنقذ حياته)."
+                    "a": "No, Jalal helped, and the doctors at the hospital saved his life. (لا، جلال ساعد في إسعافه، والأطباء في المستشفى أنقذوا حياته)."
                   }
                 ]
               },
@@ -2322,31 +2677,31 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l5_ex3",
                 "num": "Exercise 3 (Page 31)",
-                "title": "Use the table to write four sentences like: 'My brother wants me to play with him' (Pattern: want + pronoun + to + infinitive).",
+                "title": "Use the table to write four sentences like this one: My brother wants me to play with him.",
                 "title_ar": "كون 4 جمل باستخدام قاعدة الطلب والرغبة (want + pronoun + to + infinitive):",
                 "questions": [
                   {
                     "q": "Four Grammatical Sentences:",
                     "q_ar": "الجمل الأربع النموذجية:",
-                    "a": "a. Our teacher wants us to work harder. (يريد منا معلمنا أن نجتهد أكثر).\nb. My mother wants me to help her in the garden. (تريد مني والدتي مساعدتها في الحديقة).\nc. My father wants me to ride my bike more carefully. (يريد مني والدي أن أقود دراجتي بحذر أكبر).\nd. My friend wants you to go to the park. (صديقي يريد منك أن تذهب إلى المتنزه معه)."
+                    "a": "1. My father wants me to help him in the garden. (أبي يريدني أن أساعده في الحديقة).\n2. My mother wants me to ride my bike more carefully. (أمي تريدني أن أقود دراجتي بحذر أكثر).\n3. Our teacher wants us to work harder. (معلمنا يريدنا أن نعمل بجد أكبر).\n4. My friend wants me to go to the park with him. (صديقي يريدني أن أذهب إلى المتنزه معه)."
                   }
                 ]
               },
               {
                 "id": "u2_l5_ex4",
                 "num": "Exercise 4 (Page 31)",
-                "title": "Proofreading marks: Correct Jalal's draft paragraph and explain what the editor marks mean.",
+                "title": "This was the draft of paragraph 1 of Jalal's story. Look at the marks and work out what they mean. With your partner, correct Jalal's mistakes and discuss ways to make the paragraph better.",
                 "title_ar": "تصحيح المسودة وتفسير علامات التدقيق اللغوي (Proofreading Marks):",
                 "questions": [
                   {
                     "q": "Explanation of Proofreading Marks (دلالة علامات التصحيح):",
                     "q_ar": "معاني الرموز:",
-                    "a": "• join: اربط الجملتين في جملة واحدة متصلة المعنى بواسطة أداة ربط مناسبة.\n• gr. (grammar): خطأ نحوي؛ تصحيح فعل (played) إلى (was playing) لأنه حدث مستمر قطعه حدث آخر.\n• P. (punctuation): علامات ترقيم منقوصة (تنصيص وفواصل).\n• sp. (spelling): خطأ إملائي في كتابة كلمة (pane) والصحيح (pain).\n• n.p. (new paragraph): ابدأ فقرة جديدة."
+                    "a": "• join: اربط الجملتين في جملة واحدة متصلة المعنى بواسطة أداة ربط مناسبة.\n• gr. (grammar): خطأ نحوي؛ تصحيح فعل (played) إلى (was playing) لأنه حدث مستمر قطعه حدث آخر.\n• P. (punctuation): علامات ترقيم منقوصة (تنصيص وفواصل).\n• sp. (spelling): خطأ إملائي في كتابة كلمة (pane) والصحيح (pain).\n• n.p. (new paragraph): ابدأ فقرة جديدة.\n• Margin note (\"How did you feel?\"): prompts adding an adverb describing emotion, e.g. \"I said angrily.\""
                   },
                   {
                     "q": "The Corrected Paragraph (الفقرة كاملة بعد التصحيح):",
                     "q_ar": "النص بعد المراجعة:",
-                    "a": "\"I sometimes have to look after my little brother for an hour or so when my parents go out. Ibrahim is ten. He always wants me to play with him, but I want him to play by himself. One day, when I was playing a computer game, he said again and again, 'Jalal, I feel sick. I've got a pain in my stomach.'\n'You always say that, Ibrahim. There's nothing wrong with you,' I said. 'You haven't got a pain. You are a pain! Sit down and watch that video.'\""
+                    "a": "\"I sometimes have to look after my little brother for an hour or so when my parents go out. Ibrahim is ten. He always wants me to play with him, but I want him to play by himself. One day, when I was playing a computer game, he said again and again, 'Jalal, I feel sick. I've got a pain in my stomach.'\n'You always say that, Ibrahim. There's nothing wrong with you,' I said. 'You haven't got a pain. You are a pain. Sit down and watch that video.'\""
                   }
                 ]
               }
@@ -2367,12 +2722,12 @@ window.CURRICULUM_DATA = [
             "id": 509,
             "page": 22,
             "heading": "Lesson 6: 'Get well' cards",
-            "text": "A. Talk about the cards with your partner.\n1. Which words are on all the cards?\n2. Do you think any of the cards are funny?\n3. When do we send 'Get well' cards to friends?\n4. Choose a card for a friend. Why did you choose it?\n(Cards 1–6: Get well soon / Get well soon! / Get Well Soon)\n\nB. Match the cards to the messages inside.\nA. You can play anywhere on our team.\nB. You leave a big hole in our lives. We miss you very much.\nC. Cheer up! You'll be better soon.\nD. Hurry up and get better.\nE. Fly back to us as soon as you can.\nF. There's no colour in the house when you're away.",
+            "text": "A. Talk about the cards with your partner.\n1. Which words are on all the cards?\n2. Do you think any of the cards are funny?\n3. When do we send 'Get well' cards to friends?\n4. Choose a card for a friend. Why did you choose it?\n(Cards 1–6: 1. \"Get well soon\" [birds] / 2. \"Get well soon\" [squirrels] / 3. \"Get well soon\" [roses] / 4. \"Get Well Soon\" [dolphin] / 5. \"Get well soon!\" [frogs in a car] / 6. \"Get Well Soon!\" [injured football goalkeeper])\n\nB. Match the cards to the messages inside.\n\nA. You can play anywhere on our team.\nB. You leave a big hole in our lives. We miss you very much.\nC. Cheer up! You'll be better soon.\nD. Hurry up and get better.\nE. Fly back to us as soon as you can.\nF. There's no colour in the house when you're away.",
             "sections": [
               {
                 "kind": "questions",
                 "title": "أسئلة ونشاطات الكتاب",
-                "text": "A. Talk about the cards with your partner.\n1. Which words are on all the cards?\n2. Do you think any of the cards are funny?\n3. When do we send 'Get well' cards to friends?\n4. Choose a card for a friend. Why did you choose it?\n(Cards 1–6: Get well soon / Get well soon! / Get Well Soon)\n\nB. Match the cards to the messages inside."
+                "text": "A. Talk about the cards with your partner.\n1. Which words are on all the cards?\n2. Do you think any of the cards are funny?\n3. When do we send 'Get well' cards to friends?\n4. Choose a card for a friend. Why did you choose it?\n(Cards 1–6: 1. \"Get well soon\" [birds] / 2. \"Get well soon\" [squirrels] / 3. \"Get well soon\" [roses] / 4. \"Get Well Soon\" [dolphin] / 5. \"Get well soon!\" [frogs in a car] / 6. \"Get Well Soon!\" [injured football goalkeeper])\n\nB. Match the cards to the messages inside."
               },
               {
                 "kind": "reading",
@@ -2386,18 +2741,18 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 32,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 32 و 33): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 6: Get well cards (Activity Book pp. 32-33)\n\nExercise B (Page 32): Matching Cards to Messages:\n• Card 1: Acrostic poem (GET WELL)\n• Card 2: Cheerful flower illustration with funny message\n• Card 3: Bandaged teddy bear with comforting rhyme\n• Card 4: Smiling sun and warm recovery wishes\n• Card 5: Serious respectful get-well note\n• Card 6: Humorous school homework message\n\nExercise 1 (Pages 32-33): Card Design & Messages:\n• Acrostic Poem (G-E-T W-E-L-L)\n• Funny Message: 'Please hurry up and get well! The class is too quiet and teacher is giving double homework!'\n• Serious Message: 'Wishing you a full and speedy recovery.'",
+            "text": "Unit 2 Lesson 6: Get Well Cards (Activity Book pp. 32–33)\n\nExercise B (Page 32): Match the cards to the messages inside.\n1 _______   2 _______   3 _______   4 _______   5 _______   6 _______ -> • 1 ➔ [E] (Card 1 - Singing birds): \"Fly back to us as soon as you can.\" (الطيور المغردة: عد إلينا محلقاً بأسرع ما يمكن)\n• 2 ➔ [C] (Card 2 - Two squirrels): \"Cheer up! You'll be better soon.\" (السنجابان: ابتهج! ستتحسن قريباً)\n• 3 ➔ [F] (Card 3 - Bouquet of roses): \"There's no colour in the house when you're away.\" (باقة الورد: لا لون للبيت في غيابك)\n• 4 ➔ [B] (Card 4 - Jumping dolphin): \"You leave a big hole in our lives. We miss you very much.\" (الدلفين: تركت فراغاً كبيراً في حياتنا، نشتاق إليك كثيراً)\n• 5 ➔ [D] (Card 5 - Frogs in a red car): \"Hurry up and get better.\" (الضفدعان في السيارة الحمراء: أسرع وتحسن حالاً)\n• 6 ➔ [A] (Card 6 - Football goalkeeper): \"You can play anywhere on our team.\" (حارس المرمى المصاب: يمكنك اللعب في أي مركز بفريقنا)\n\nExercise 1 (Pages 32 - 33): Design a 'Get well' card and write three different styles of messages (Acrostic poem, Funny message, Serious message).\na. Acrostic Poem (GET WELL - شعر يبدأ كل سطر بحرف من الكلمة): -> G - Get well very soon,\nE - Every day brings you strength,\nT - Take all the time you need,\nW - We miss you in every class,\nE - Everyone sends you great love,\nL - Lots of warm hugs and smiles,\nL - Looking forward to your return!\nb. Funny Message (رسالة فكاهية مرحة): -> \"Please hurry up and get well soon! The classroom is way too quiet without you, and the teacher is giving us double homework because there's nobody making jokes!\"\nc. Serious Message (رسالة محبة رقيقة وجادة): -> \"Dear friend, I was deeply saddened to hear about your illness. Please get plenty of rest and take good care of yourself. Wishing you a full and speedy recovery!\"\n\nExercise 2 (Page 33): Read your partner's messages. Do they give you any ideas?\nRead your partner's messages. Do they give you any ideas? -> Yes, they do! For example, using a rhyme or an acrostic poem (G-E-T W-E-L-L) and adding a humorous school joke makes the card warmer and more personal. (نعم، مثلاً استخدام الشعر الحرفي أو إضافة نكتة مدرسية لطيفة يجعل البطاقة أكثر دفئاً وتأثيراً).",
             "exercises": [
               {
                 "id": "u2_l6_exB",
                 "num": "Exercise B (Page 32)",
-                "title": "Match the card designs (1—6) to the messages inside (from Student's Book page 22).",
+                "title": "Match the cards to the messages inside.",
                 "title_ar": "طابق تصميم بطاقات الشفاء مع الرسائل المدونة بداخلها:",
                 "questions": [
                   {
-                    "q": "Matching Cards 1 to 6:",
-                    "q_ar": "مطابقة البطاقات الست:",
-                    "a": "• Card 1 ➔ Acrostic poem (G-E-T W-E-L-L)\n• Card 2 ➔ Cheerful flower cartoon with funny message\n• Card 3 ➔ Bandaged teddy bear with comforting rhyme\n• Card 4 ➔ Smiling sun and nature wishes\n• Card 5 ➔ Serious, respectful recovery message\n• Card 6 ➔ Humorous school-related get-well note"
+                    "q": "1 _______   2 _______   3 _______   4 _______   5 _______   6 _______",
+                    "q_ar": "طابق البطاقات الست (1–6) مع الرسائل (A–F):",
+                    "a": "• 1 ➔ [E] (Card 1 - Singing birds): \"Fly back to us as soon as you can.\" (الطيور المغردة: عد إلينا محلقاً بأسرع ما يمكن)\n• 2 ➔ [C] (Card 2 - Two squirrels): \"Cheer up! You'll be better soon.\" (السنجابان: ابتهج! ستتحسن قريباً)\n• 3 ➔ [F] (Card 3 - Bouquet of roses): \"There's no colour in the house when you're away.\" (باقة الورد: لا لون للبيت في غيابك)\n• 4 ➔ [B] (Card 4 - Jumping dolphin): \"You leave a big hole in our lives. We miss you very much.\" (الدلفين: تركت فراغاً كبيراً في حياتنا، نشتاق إليك كثيراً)\n• 5 ➔ [D] (Card 5 - Frogs in a red car): \"Hurry up and get better.\" (الضفدعان في السيارة الحمراء: أسرع وتحسن حالاً)\n• 6 ➔ [A] (Card 6 - Football goalkeeper): \"You can play anywhere on our team.\" (حارس المرمى المصاب: يمكنك اللعب في أي مركز بفريقنا)"
                   }
                 ]
               },
@@ -2423,6 +2778,19 @@ window.CURRICULUM_DATA = [
                     "a": "\"Dear friend, I was deeply saddened to hear about your illness. Please get plenty of rest and take good care of yourself. Wishing you a full and speedy recovery!\""
                   }
                 ]
+              },
+              {
+                "id": "u2_l6_ex2",
+                "num": "Exercise 2 (Page 33)",
+                "title": "Read your partner's messages. Do they give you any ideas?",
+                "title_ar": "اقرأ رسائل زميلك، هل تعطيك أي أفكار جديدة لبطاقتك؟",
+                "questions": [
+                  {
+                    "q": "Read your partner's messages. Do they give you any ideas?",
+                    "q_ar": "مناقشة الأفكار المستلهمة من رسائل الزميل:",
+                    "a": "Yes, they do! For example, using a rhyme or an acrostic poem (G-E-T W-E-L-L) and adding a humorous school joke makes the card warmer and more personal. (نعم، مثلاً استخدام الشعر الحرفي أو إضافة نكتة مدرسية لطيفة يجعل البطاقة أكثر دفئاً وتأثيراً)."
+                  }
+                ]
               }
             ]
           }
@@ -2441,7 +2809,7 @@ window.CURRICULUM_DATA = [
             "id": 510,
             "page": 23,
             "heading": "Lesson 7: A letter",
-            "text": "A. Read the letter.\nSara's friend is in hospital. She wrote her a letter and put it inside the card.\n\n411, 36, 7\nKarrada\nBaghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\nWe have had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good. Then, we had a visit from a netball coach. She was fantastic. We learnt a lot from her. She showed us little things to make our game better. I will show them to you when you are back at school.\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\nLove,\nSara\n\nB. Answer the questions with your partner.\n1. Why did Nurse Janette visit the school?\n2. What advice do you think Nurse Janette gave the students?\n3. Why did the netball coach visit the school?\n4. Why might Friday be a good day for Muna?\n5. Imagine you are Muna. Think of one good thing and one bad thing about being in hospital.",
+            "text": "A. Read the letter.\n\nSara's friend is in hospital. She wrote her a letter and put it inside the card.\n\n411, 36, 7\nKarrada\nBaghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\nWe have had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good. Then, we had a visit from a netball coach. She was fantastic. We learnt a lot from her. She showed us little things to make our game better. I will show them to you when you are back at school.\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\nLove,\nSara\n\nB. Answer the questions with your partner.\n1. Why did Nurse Janette visit the school?\n2. What advice do you think Nurse Janette gave the students?\n3. Why did the netball coach visit the school?\n4. Why might Friday be a good day for Muna?\n5. Imagine you are Muna. Think of one good thing and one bad thing about being in hospital.",
             "sections": [
               {
                 "kind": "questions",
@@ -2465,30 +2833,30 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 34,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 34 و 35): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 7: A letter (Activity Book pp. 34-35)\n\nExercise 1 (Page 34): Correcting the 11 Mistakes in Sara's Letter:\n1. acident -> accident\n2. you're leg -> your leg\n3. will can leave -> will be able to leave (or can leave)\n4. a visits -> a visit\n5. We have -> We had\n6. intresting -> interesting\n7. really enjoy it -> really enjoyed it\n8. We learning -> We learned / were learning\n9. I show them -> I will show them\n10. when your back -> when you're back\n11. wishes we will come -> wishes. We will come\n\nExercise 2 (Page 35): Preparation Notes for Writing to a Sick Friend:\n• Who: friend Ali.\n• Accident: fell off bike and broke arm.\n• 3 school events: science experiment, football victory 2-0, healthy lifestyle project.\n• Get-well wish: miss you and visit this Thursday.\n\nExercise 3 (Page 35): Full Model Letter to a Sick Friend.",
+            "text": "Unit 2 Lesson 7: An Informal Letter (Activity Book pp. 34–35)\n\nExercise 1 (Page 34): Read the draft of Sara's letter and follow the instructions. Sara's teacher is helping her write the letter to Muna. This is the draft. Look at the underlined sections. Do you know how to correct the 11 mistakes?\nThe 11 Corrections (تصحيح الأخطاء الـ 11 بالترتيب): -> 1. acident ➔ accident (خطأ إملائي spelling)\n2. you're leg ➔ your leg (كلمة خاطئة wrong word: صفة التملك your وليس you are)\n3. will can leave ➔ will be able to leave (كلمة خاطئة wrong word: استبدال can بـ be able to لأنه لا يجتمع فعلان ناقصان)\n4. We have ➔ We had (خطأ زمن tense: ماضٍ بسيط)\n5. a visits ➔ a visit (خطأ مفرد/جمع singular: اسم مفرد بعد أداة التنكير a)\n6. intresting ➔ interesting (خطأ إملائي spelling)\n7. really enjoy it ➔ really enjoyed it (خطأ زمن tense: ماضٍ بسيط)\n8. We learning ➔ We learnt / learned (خطأ زمن tense: صيغة الماضي)\n9. I show them ➔ I will show them / I'll show them (خطأ زمن tense: صيغة المستقبل)\n10. when your back ➔ when you're back (كلمة خاطئة wrong word: you are back)\n11. wishes we will come ➔ wishes. We will come (جملة جديدة new sentence: نقطة وحرف كبير)\nFull Corrected Letter (نص الرسالة المصححة بالكامل): -> 411, 36, 7\nKarrada\nBaghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\n\nWe had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good.\n\nThen, we had a visit from a netball coach. She was fantastic. We learned a lot from her. She showed us little things to make our game better. I will show them to you when you're back at school.\n\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\n\nLove,\nSara\n\nExercise 2 (Page 35): You are going to write a letter to a sick friend. Make notes in preparation.\nPreparation Notes: -> • Who are you writing to? ➔ My friend Ali.\n• What happened to them? ➔ He fell off his bicycle and broke his arm.\n• Three interesting things that happened in school: 1. We had a great science experiment in the lab. 2. Our school football team won 2-0. 3. We started a new English project.\n• Say something to make your friend feel better: ➔ We all miss you very much and can't wait to play football together again!\n\nExercise 3 (Page 35): Now use the notes to write a letter to your sick friend.\nFull Model Letter (نموذج الرسالة المعتمد كاملاً): -> 12 Al-Mansour Street,\nBaghdad, Iraq\n15th October 2026\n\nDear Ali,\n\nI was very sorry to hear about your accident. I hope your arm does not hurt too much and that you are resting well at home.\n\nWe have had a very busy and exciting week at school. First, our science teacher showed us a fantastic experiment in the laboratory about chemical reactions. Secondly, our class team played a great football match and we won 2-0! Lastly, we started our new English project about healthy living, and everyone is participating.\n\nAll your classmates miss you deeply and send you their warmest wishes. I will come to visit you this Thursday afternoon to bring you the class notes and homework.\n\nGet well soon!\n\nBest wishes,\nAhmed",
             "exercises": [
               {
                 "id": "u2_l7_ex1",
                 "num": "Exercise 1 (Page 34)",
-                "title": "Read the draft of Sara's letter to Muna. Correct the 11 marked mistakes.",
+                "title": "Read the draft of Sara's letter and follow the instructions. Sara's teacher is helping her write the letter to Muna. This is the draft. Look at the underlined sections. Do you know how to correct the 11 mistakes?",
                 "title_ar": "اقرأ مسودة رسالة سارة وصحح الأخطاء الإملائية والقواعدية الـ 11 المحددة بالأسهم:",
                 "questions": [
                   {
                     "q": "The 11 Corrections (تصحيح الأخطاء الـ 11 بالترتيب):",
                     "q_ar": "جدول تصحيح الأخطاء:",
-                    "a": "1. acident ➔ accident (خطأ إملائي spelling)\n2. you're leg ➔ your leg (كلمة خاطئة: ضمير ملكية your وليس you are)\n3. will can leave ➔ will be able to leave (أو can leave - لا يجتمع فعلان ناقصان معاً)\n4. a visits ➔ a visit (اسم مفرد بعد أداة التنكير a)\n5. We have ➔ We had (زمن ماضٍ past simple)\n6. intresting ➔ interesting (خطأ إملائي spelling)\n7. really enjoy it ➔ really enjoyed it (زمن ماضٍ past simple)\n8. We learning ➔ We learned / were learning (صيغة فعل ماضٍ)\n9. I show them ➔ I will show them (صيغة المستقبل مع will)\n10. when your back ➔ when you're back (كلمة خاطئة: you are back)\n11. wishes we will come ➔ wishes. We will come (جملة جديدة تبدأ بحرف كبير new sentence)"
+                    "a": "1. acident ➔ accident (خطأ إملائي spelling)\n2. you're leg ➔ your leg (كلمة خاطئة wrong word: صفة التملك your وليس you are)\n3. will can leave ➔ will be able to leave (كلمة خاطئة wrong word: استبدال can بـ be able to لأنه لا يجتمع فعلان ناقصان)\n4. We have ➔ We had (خطأ زمن tense: ماضٍ بسيط)\n5. a visits ➔ a visit (خطأ مفرد/جمع singular: اسم مفرد بعد أداة التنكير a)\n6. intresting ➔ interesting (خطأ إملائي spelling)\n7. really enjoy it ➔ really enjoyed it (خطأ زمن tense: ماضٍ بسيط)\n8. We learning ➔ We learnt / learned (خطأ زمن tense: صيغة الماضي)\n9. I show them ➔ I will show them / I'll show them (خطأ زمن tense: صيغة المستقبل)\n10. when your back ➔ when you're back (كلمة خاطئة wrong word: you are back)\n11. wishes we will come ➔ wishes. We will come (جملة جديدة new sentence: نقطة وحرف كبير)"
                   },
                   {
                     "q": "Full Corrected Letter (نص الرسالة المصححة بالكامل):",
                     "q_ar": "الرسالة بعد المعالجة:",
-                    "a": "411, 36, 7\nKarrada, Baghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\n\nWe had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good.\n\nThen, we had a visit from a netball coach. She was fantastic. We learned a lot from her. She showed us little things to make our game better. I will show them to you when you're back at school.\n\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\n\nLove,\nSara"
+                    "a": "411, 36, 7\nKarrada\nBaghdad\n4th March 2021\n\nDear Muna,\nI was very sorry to hear about your accident. I hope your leg does not hurt too much and that you will be able to leave hospital soon.\n\nWe had an unusual week at school. First, we had a visit from a nurse called Janette. She gave us a talk about food. It was very interesting, and I really enjoyed it. Now I can tell you which food is good for you and which is not so good.\n\nThen, we had a visit from a netball coach. She was fantastic. We learned a lot from her. She showed us little things to make our game better. I will show them to you when you're back at school.\n\nAll your friends in class miss you and send you their best wishes. We will come and see you on Friday if you are still in hospital.\n\nLove,\nSara"
                   }
                 ]
               },
               {
                 "id": "u2_l7_ex2",
                 "num": "Exercise 2 (Page 35)",
-                "title": "Make notes in preparation to write a letter to a sick friend.",
+                "title": "You are going to write a letter to a sick friend. Make notes in preparation.",
                 "title_ar": "دوّن ملاحظات تحضيرية لكتابة رسالة لصديق مريض:",
                 "questions": [
                   {
@@ -2501,7 +2869,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_l7_ex3",
                 "num": "Exercise 3 (Page 35)",
-                "title": "Write a complete letter to your sick friend using your notes.",
+                "title": "Now use the notes to write a letter to your sick friend.",
                 "title_ar": "نموذج وزاري متكامل لرسالة إلى صديق مريض (A letter to a sick friend):",
                 "questions": [
                   {
@@ -2562,54 +2930,84 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 36,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 36 و 37): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 2 Lesson 8: Limericks (Activity Book pp. 36-37)\n\nExercise 1 (Page 36): Jumbled Limericks (AABBA Rhyme Scheme):\na. Spider Limerick:\n   1. I once met a spider in a corner,\n   2. Who said it was getting cooler and cooler.\n   3. I turned up the heat.\n   4. It worked like a treat,\n   5. And now the spider is warmer.\nb. Chicken Limerick:\n   1. One day, I was talking to a chicken.\n   2. It said it wanted to be a pigeon.\n   3. It wanted to fly.\n   4. Don't ask me why.\n   5. It ended up in the kitchen.\n\nExercise 3 (Page 37): Complete Limericks:\na. Kuwait Boy: boy, Kuwait, school, late, teacher, Why?, cry, clock, eight.\nb. Jaipur Man: man, Jaipur, house, door, white, right, bore.\n\nExercise C (Page 36): Original Limerick Model.",
+            "text": "Unit 2 Lesson 8: Limericks (Activity Book pp. 36–37)\n\nExercise C (Page 36): Write a limerick for your school magazine.\nOriginal Limerick Model (نموذج قصيدة ليمريك أصيلة): -> There was a young student named Dan, (A)\nWho wanted to cook in a pan. (A)\nHe tripped on a rock, (B)\nAnd damaged his clock, (B)\nThen fell right inside a big can! (A)\n\nExercise 1 (Page 36): Read the jumbled limericks. Can you put them in the correct order? Number the boxes.\na. Jumbled lines:\n[ ] I turned up the heat.\n[ ] Who said it was getting cooler and cooler.\n[ ] It worked like a treat,\n[ ] And now the spider is warmer.\n[ ] I once met a spider in a corner, -> 3 – I turned up the heat.\n2 – Who said it was getting cooler and cooler.\n4 – It worked like a treat,\n5 – And now the spider is warmer.\n1 – I once met a spider in a corner,\nb. Jumbled lines:\n[ ] It ended up in the kitchen.\n[ ] It wanted to fly.\n[ ] It said it wanted to be a pigeon.\n[ ] Don't ask me why.\n[ ] One day, I was talking to a chicken. -> 5 – It ended up in the kitchen.\n3 – It wanted to fly.\n2 – It said it wanted to be a pigeon.\n4 – Don't ask me why.\n1 – One day, I was talking to a chicken.\n\nExercise 2 (Page 37): Listen and check. (Track 13)\nTrack 13 — Listen and check your answers to Exercise 1: -> a. I once met a spider in a corner, / Who said it was getting cooler and cooler. / I turned up the heat. / It worked like a treat, / And now the spider is warmer.\nb. One day, I was talking to a chicken. / It said it wanted to be a pigeon. / It wanted to fly. / Don't ask me why. / It ended up in the kitchen.\n\nExercise 3 (Page 37): Complete the limericks. Use words from the boxes.\n[Box: Box a: boy, clock, cry, day, eight, Kuwait, late, school, teacher, Why? | Box b: bore, door, house, Jaipur, man, right, wall, white, woman]\na. There was a young _______(1) from _______(2)\nWho got to _______(3) every day _______(4).\nWhen his _______(5) asked '_______(6)',\nHe replied with a _______(7),\n'My _______(8) always wakes me at _______(9).' -> There was a young [boy] from [Kuwait]\nWho got to [school] every day [late].\nWhen his [teacher] asked '[Why?]',\nHe replied with a [cry],\n'My [clock] always wakes me at [eight]!'\nb. There was an old _______(1) from _______(2)\nWhose _______(3) had a green and blue _______(4).\nI said, 'I like _______(5).'\nHe said, 'That's all _______(6),\nBut I think that white is a _______(7).' -> There was an old [man] from [Jaipur]\nWhose [house] had a green and blue [door].\nI said, 'I like [white].'\nHe said, 'That's all [right],\nBut I think that white is a [bore]!'\n\nExercise 4 (Page 37): Now listen and check your answers. (Track 14)\nTrack 14 — Listen and check your answers to Exercise 3: -> a. There was a young boy from Kuwait / Who got to school every day late. / When his teacher asked 'Why?', / He replied with a cry, / 'My clock always wakes me at eight.'\nb. There was an old man from Jaipur / Whose house had a green and blue door. / I said, 'I like white.' / He said, 'That's all right, / But I think that white is a bore.'",
             "exercises": [
+              {
+                "id": "u2_l8_exC",
+                "num": "Exercise C (Page 36)",
+                "title": "Write a limerick for your school magazine.",
+                "title_ar": "نموذج تأليف قصيدة ليمريك فكاهية متوافقة مع القافية:",
+                "questions": [
+                  {
+                    "q": "Original Limerick Model (نموذج قصيدة ليمريك أصيلة):",
+                    "q_ar": "القصيدة وقافيتها (AABBA):",
+                    "a": "There was a young student named Dan, (A)\nWho wanted to cook in a pan. (A)\nHe tripped on a rock, (B)\nAnd damaged his clock, (B)\nThen fell right inside a big can! (A)"
+                  }
+                ]
+              },
               {
                 "id": "u2_l8_ex1",
                 "num": "Exercise 1 (Page 36)",
-                "title": "Read the jumbled limericks. Can you put them in the correct order? (AABBA Rhyme Scheme)",
+                "title": "Read the jumbled limericks. Can you put them in the correct order? Number the boxes.",
                 "title_ar": "رتب أبيات القصائد الفكاهية المشوشة بالترتيب الصحيح (قافية AABBA):",
                 "questions": [
                   {
-                    "q": "a. The Spider Limerick (ترتيب قصيدة العنكبوت):",
+                    "q": "a. Jumbled lines:\n[ ] I turned up the heat.\n[ ] Who said it was getting cooler and cooler.\n[ ] It worked like a treat,\n[ ] And now the spider is warmer.\n[ ] I once met a spider in a corner,",
                     "q_ar": "الترتيب الصحيح للأسطر الخمسة:",
-                    "a": "1. I once met a spider in a corner, [1]\n2. Who said it was getting cooler and cooler. [2]\n3. I turned up the heat. [3]\n4. It worked like a treat, [4]\n5. And now the spider is warmer. [5]"
+                    "a": "3 – I turned up the heat.\n2 – Who said it was getting cooler and cooler.\n4 – It worked like a treat,\n5 – And now the spider is warmer.\n1 – I once met a spider in a corner,"
                   },
                   {
-                    "q": "b. The Chicken Limerick (ترتيب قصيدة الدجاجة):",
+                    "q": "b. Jumbled lines:\n[ ] It ended up in the kitchen.\n[ ] It wanted to fly.\n[ ] It said it wanted to be a pigeon.\n[ ] Don't ask me why.\n[ ] One day, I was talking to a chicken.",
                     "q_ar": "الترتيب الصحيح للأسطر الخمسة:",
-                    "a": "1. One day, I was talking to a chicken. [1]\n2. It said it wanted to be a pigeon. [2]\n3. It wanted to fly. [3]\n4. Don't ask me why. [4]\n5. It ended up in the kitchen. [5]"
+                    "a": "5 – It ended up in the kitchen.\n3 – It wanted to fly.\n2 – It said it wanted to be a pigeon.\n4 – Don't ask me why.\n1 – One day, I was talking to a chicken."
+                  }
+                ]
+              },
+              {
+                "id": "u2_l8_ex2",
+                "num": "Exercise 2 (Page 37)",
+                "title": "Listen and check. (Track 13)",
+                "title_ar": "استمع إلى المقطع الصوتي (13) وتحقق من ترتيب القصيدتين في التمرين 1:",
+                "questions": [
+                  {
+                    "q": "Track 13 — Listen and check your answers to Exercise 1:",
+                    "q_ar": "التحقق الصوتي للقصيدتين (a و b):",
+                    "a": "a. I once met a spider in a corner, / Who said it was getting cooler and cooler. / I turned up the heat. / It worked like a treat, / And now the spider is warmer.\nb. One day, I was talking to a chicken. / It said it wanted to be a pigeon. / It wanted to fly. / Don't ask me why. / It ended up in the kitchen."
                   }
                 ]
               },
               {
                 "id": "u2_l8_ex3",
                 "num": "Exercise 3 (Page 37)",
-                "title": "Complete the limericks using the words from the boxes (Tracks 13 & 14).",
+                "title": "Complete the limericks. Use words from the boxes.",
                 "title_ar": "أكمل القصائد الفكاهية بالكلمات الصحيحة من الصناديق لتكتمل القافية والوزن الإيقاعي:",
                 "questions": [
                   {
-                    "q": "a. The Kuwait Boy Limerick (قصيدة فتى الكويت):",
+                    "q": "a. There was a young _______(1) from _______(2)\nWho got to _______(3) every day _______(4).\nWhen his _______(5) asked '_______(6)',\nHe replied with a _______(7),\n'My _______(8) always wakes me at _______(9).'",
                     "q_ar": "الكلمات المناسبة من الصندوق الأول:",
                     "a": "There was a young [boy] from [Kuwait]\nWho got to [school] every day [late].\nWhen his [teacher] asked '[Why?]',\nHe replied with a [cry],\n'My [clock] always wakes me at [eight]!'"
                   },
                   {
-                    "q": "b. The Jaipur Man Limerick (قصيدة رجل جايبور):",
+                    "q": "b. There was an old _______(1) from _______(2)\nWhose _______(3) had a green and blue _______(4).\nI said, 'I like _______(5).'\nHe said, 'That's all _______(6),\nBut I think that white is a _______(7).'",
                     "q_ar": "الكلمات المناسبة من الصندوق الثاني:",
                     "a": "There was an old [man] from [Jaipur]\nWhose [house] had a green and blue [door].\nI said, 'I like [white].'\nHe said, 'That's all [right],\nBut I think that white is a [bore]!'"
                   }
+                ],
+                "words_box": [
+                  "Box a: boy, clock, cry, day, eight, Kuwait, late, school, teacher, Why?",
+                  "Box b: bore, door, house, Jaipur, man, right, wall, white, woman"
                 ]
               },
               {
-                "id": "u2_l8_exC",
-                "num": "Exercise C (Page 36)",
-                "title": "Write your own original 5-line limerick with an AABBA rhyme pattern.",
-                "title_ar": "نموذج تأليف قصيدة ليمريك فكاهية متوافقة مع القافية:",
+                "id": "u2_l8_ex4",
+                "num": "Exercise 4 (Page 37)",
+                "title": "Now listen and check your answers. (Track 14)",
+                "title_ar": "الآن استمع إلى المقطع الصوتي (14) وتحقق من إجاباتك في التمرين 3:",
                 "questions": [
                   {
-                    "q": "Original Limerick Model (نموذج قصيدة ليمريك أصيلة):",
-                    "q_ar": "القصيدة وقافيتها (AABBA):",
-                    "a": "There was a young student named Dan, (A)\nWho ran just as fast as he can. (A)\nHe tripped on a rock, (B)\nAnd damaged his clock, (B)\nThen landed right inside a pan! (A)"
+                    "q": "Track 14 — Listen and check your answers to Exercise 3:",
+                    "q_ar": "النص الصوتي الكامل للتحقق من القصيدتين:",
+                    "a": "a. There was a young boy from Kuwait / Who got to school every day late. / When his teacher asked 'Why?', / He replied with a cry, / 'My clock always wakes me at eight.'\nb. There was an old man from Jaipur / Whose house had a green and blue door. / I said, 'I like white.' / He said, 'That's all right, / But I think that white is a bore.'"
                   }
                 ]
               }
@@ -2639,7 +3037,7 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "tips",
-                "title": "1. Giving advice",
+                "title": "ملخص مهارات وقواعد الوحدة الثانية (Unit 2 Round up)",
                 "text": "1. Giving advice\nYou should get fit and keep fit. You shouldn't watch TV all the time.\nYou should take exercise regularly.\n\n2. Saying how often you do things\nI play chess twice a week. I go walking three times a week. I take exercise regularly.\n\n3. Using words to show amounts\nA little salt on your food is all right.\nToo much sugar is bad for your teeth.\nA few biscuits are OK.\nToo many fries will make you fat.\nI drink a lot of water every day.\n\n4. Saying what is wrong when you are ill\nI don't feel well. I've got a headache.\nI have a pain in my stomach. My arm hurts.\n\n5. Saying how you feel in different situations\nI feel frightened. I feel excited.\n\n6. Using this pattern: want + pronoun + to + infinitive\nYour father wants you to help him in his shop.\nMy mother wants me to eat more vegetables and fruit.\n\n7. And you have ...\n• ordered food from a menu.\n• given advice to friends who feel sick.\n• learnt about food that is good for you and how to stay healthy.\n• read texts quickly to find out what they are about, then more carefully to work out meaning and understand details.\n• used notes to complete a paragraph.\n• learnt how to improve your writing.\n• made a 'Get well' card.\n• written a limerick."
               }
             ]
@@ -2649,12 +3047,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 38,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 38): مراجعة الوحدة الشاملة والحلول النموذجية",
-            "text": "Unit 2 Round Up: Activity Book (Page 38)\n\nExercise 1 (Page 38): Word Order Sentences:\na. The doctor wants you to see him tomorrow.\nb. Nadia has a pain in her ear.\nc. Too many sweets are bad for your teeth.\nd. You shouldn't let small children climb trees.\ne. If you have a toothache, you should see a dentist.\n\nExercise 2 (Page 38): Punctuation:\na. \"Would you like to go to a restaurant this evening?\" she asked.\nb. \"I don't know what to do,\" said Ali. \"I agreed to meet Jamal, but I can't remember where.\"\n\nExercise 3 (Page 38): Emotions & Feelings:\na. frightened\nb. excited\nc. surprised / worried\nd. happy / wonderful\ne. upset",
+            "text": "Unit 2 Round Up (Activity Book p. 38)\n\nExercise 1 (Page 38): Put the words in the correct order to make sentences.\na. you / The / doctor / to / tomorrow / see / wants / him -> The doctor wants you to see him tomorrow. (يريد منك الطبيب أن تراجعه غداً).\nb. pain / her / has / ear / Nadia / a / in -> Nadia has a pain in her ear. (نادية تعاني من ألم في أذنها).\nc. are / many / sweets / teeth / Too / for / your / bad -> Too many sweets are bad for your teeth. (كثرة الحلويات المفرطة ضارة بأسنانك).\nd. small / climb / shouldn't / trees / You / children / let -> You shouldn't let small children climb trees. (لا ينبغي أن تدع الأطفال الصغار يتسلقون الأشجار).\ne. have / should / a / toothache / see / If / dentist / you / a / you -> If you have a toothache, you should see a dentist. (إذا كنت تعاني من ألم في أسنانك، فيجب عليك مراجعة طبيب الأسنان).\n\nExercise 2 (Page 38): Write the sentences with the correct punctuation.\na. would you like to go to a restaurant this evening she asked -> \"Would you like to go to a restaurant this evening?\" she asked.\nb. i dont know what to do said ali i agreed to meet jamal but i cant remember where -> \"I don't know what to do,\" said Ali. \"I agreed to meet Jamal, but I can't remember where.\"\n\nExercise 3 (Page 38): Complete the sentences. Use the words from the box.\n[Box: excited | frightened | happy | surprised | upset | wonderful | worried]\na. I get _______ when I read scary stories at night. -> frightened (أشعر بالخوف والرعب).\nb. Jad and Johnny were very _______ about going on the Global Youth Magazine trip. -> excited (كانا متحمسين جداً).\nc. I was so _______ to pass the exam. I was _______ I had done badly. -> surprised / worried (كنت متفاجئاً بنجاحي؛ حيث كنت قلقاً من الرسوب أو الأداء السيئ).\nd. Dania was really _______ with the _______ present from her best friend. -> happy / wonderful (كانت سعيدة للغاية بالهدية الرائعة).\ne. Arguing with my sister makes me feel _______. -> upset (يجعلني أشعر بالانزعاج والضيق).",
             "exercises": [
               {
                 "id": "u2_roundup_ex1",
                 "num": "Exercise 1 (Page 38)",
-                "title": "Put the words in the correct order to make complete grammatical sentences.",
+                "title": "Put the words in the correct order to make sentences.",
                 "title_ar": "أعد ترتيب الكلمات التالية لتكوين جمل تامة المعنى وقواعدية صحيحة:",
                 "questions": [
                   {
@@ -2687,7 +3085,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_roundup_ex2",
                 "num": "Exercise 2 (Page 38)",
-                "title": "Write the sentences with the correct punctuation (Speech marks, question mark, capitals, commas).",
+                "title": "Write the sentences with the correct punctuation.",
                 "title_ar": "أعد كتابة الجمل بوضع علامات الترقيم والتنصيص وعلامات الاستفهام والفواصل الصحيحة:",
                 "questions": [
                   {
@@ -2705,7 +3103,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_roundup_ex3",
                 "num": "Exercise 3 (Page 38)",
-                "title": "Complete the sentences. Use the feeling and emotion words from the box.",
+                "title": "Complete the sentences. Use the words from the box.",
                 "title_ar": "أكمل الجمل بكلمات المشاعر والأحاسيس المناسبة سياقياً من الصندوق:",
                 "words_box": [
                   "excited",
@@ -2792,12 +3190,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 39,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 39): أسئلة القصة الاستيعابية والحلول النموذجية",
-            "text": "Unit 2 Story Time: Jad and Johnny - Camping at Stonehenge (Activity Book Page 39)\n\nExercise 1 (Page 39): Story Analysis Card:\n• Title: Jad and Johnny - Camping at Stonehenge\n• Characters: Johnny, Jad, Tom, Marcus, Clara, Aziz, Paolo\n• What it is about: The boys visit Stonehenge, camp overnight, get scared by a noise which is just a sheep eating marshmallows, and watch the sunrise.\n• Why I liked/didn't like it: Exciting, mysterious and humorous twist.\n• New words: Stonehenge, ancient, mystery, aliens, canvas, marshmallows, breathtaking.\n\nExercise 2 (Page 39): Comprehension Questions:\na. Why was Stonehenge built? -> Unknown for sure (ancient temple, calendar, or astronomical observatory).\nb. Who do some people think built it? -> Giants, magic, or aliens.\nc. What makes Stonehenge surprising? -> Huge stones built 4,000 years ago without modern machines.\nd. How does it make Johnny feel? -> Nervous and scary.\ne. Why camp at Stonehenge? -> To see the spectacular sunrise at 5:15 AM.\nf. Why afraid of a sheep? -> In the dark they imagined it was an alien or a giant eating their food.",
+            "text": "Unit 2 Story Time: Jad and Johnny – Camping at Stonehenge (Activity Book p. 39)\n\nExercise 1 (Page 39): Read the story and complete the information below.\na. Title (عنوان القصة): -> Jad and Johnny - Camping at Stonehenge (جاد وجوني - التخييم عند آثار ستونهنج)\nb. Characters (شخصيات القصة): -> Johnny, Jad, Tom (the trip leader / driver), Clara (the tour guide at Stonehenge), Marcus, Aziz, and Paolo.\nc. What it is about (موضوع وفكرة القصة): -> The youth group visits the mysterious ancient stone circle of Stonehenge in England. They camp overnight in tents, get spooked by a night noise that turns out to be a hungry sheep eating their marshmallows, and wake up at dawn to witness a breathtaking sunrise.\nd. Why I liked/didn't like the story (رأيي في القصة والسبب): -> I liked the story very much because it combines mystery, history, humour, and a surprising twist when the 'monster' turns out to be a fluffy harmless sheep!\ne. New words (أهم المفردات الجديدة المكتسبة): -> Stonehenge, ancient, mystery, observatory, alien, spaceships, canvas, rustling, marshmallows, breathtaking.\n\nExercise 2 (Page 39): Answer the questions.\na. Why was Stonehenge built? -> Nobody knows for sure because it is over 4,000 years old, though scientists/guides think people built it to study the sky (for astronomy — watching the Sun, the Moon and the stars). (لا أحد يعلم على وجه اليقين لأن عمره أكثر من 4000 عام، ويُعتقد أنه بُني لدراسة السماء وعلم الفلك ومراقبة الشمس والقمر والنجوم).\nb. Some people think Stonehenge wasn't built by humans. Who do they think built it? -> They think it was built by giants, ancient magic, or aliens from spaceships. (يعتقدون أنها بنيت بواسطة العمالقة أو السحر القديم أو كائنات فضائية).\nc. What makes Stonehenge surprising? -> The enormous size and heavy weight of the stones, and how ancient humans moved and erected them 4,000 years ago without modern technology or cranes. (ضخامة وثقل الصخور وكيف استطاع القدماء نقلها وتشييدها قبل 4000 عام دون رافعات حديثة).\nd. How does Stonehenge make Johnny feel? -> It makes him feel nervous, uneasy, and scared ('I think this place is scary'). (يشعره بالتوتر والخوف والقلق).\ne. Why is the group camping at Stonehenge? -> To see the spectacular sunrise early in the morning over the ancient stone circle at 5:15 AM. (لمشاهدة شروق الشمس الساحر فوق الصخور فجراً عند الساعة 5:15 صباحاً).\nf. Why were Johnny and Aziz afraid of a sheep? -> Because in the dark outside the tent, they heard strange rustling noises and let their imagination run wild thinking it was a giant or an alien, before seeing it was just a sheep chewing their marshmallows. (لأنهما سمعا حفيفاً غريباً في الظلام فخيّل لهما أنه عملاق أو كائن فضائي، قبل أن يكتشفوا أنه مجرد خروف يلتهم حلوى المارشميلو).",
             "exercises": [
               {
                 "id": "u2_story_ex1",
                 "num": "Exercise 1 (Page 39)",
-                "title": "Complete the Story Analysis Card for 'Jad and Johnny - Camping at Stonehenge'.",
+                "title": "Read the story and complete the information below.",
                 "title_ar": "أكمل بطاقة التحليل الأدبي والبيانات الأساسية لقصة (جاد وجوني - التخييم في ستونهنج):",
                 "questions": [
                   {
@@ -2808,7 +3206,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. Characters (شخصيات القصة):",
                     "q_ar": "الشخصيات:",
-                    "a": "Johnny, Jad, Tom (the guide), Marcus, Clara, Aziz, and Paolo."
+                    "a": "Johnny, Jad, Tom (the trip leader / driver), Clara (the tour guide at Stonehenge), Marcus, Aziz, and Paolo."
                   },
                   {
                     "q": "c. What it is about (موضوع وفكرة القصة):",
@@ -2818,7 +3216,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. Why I liked/didn't like the story (رأيي في القصة والسبب):",
                     "q_ar": "الرأي والتعليل:",
-                    "a": "I liked the story very much because it combines mystery, history, humor, and a surprising twist when the 'monster' turns out to be a fluffy harmless sheep!"
+                    "a": "I liked the story very much because it combines mystery, history, humour, and a surprising twist when the 'monster' turns out to be a fluffy harmless sheep!"
                   },
                   {
                     "q": "e. New words (أهم المفردات الجديدة المكتسبة):",
@@ -2830,13 +3228,13 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u2_story_ex2",
                 "num": "Exercise 2 (Page 39)",
-                "title": "Answer the comprehension and examination questions about the story.",
+                "title": "Answer the questions.",
                 "title_ar": "أجب عن الأسئلة الاستيعابية والامتحانية المقررة عن القصة:",
                 "questions": [
                   {
                     "q": "a. Why was Stonehenge built?",
                     "q_ar": "لماذا تم بناء صخور ستونهنج الأثرية؟",
-                    "a": "Nobody knows for sure; scientists believe it may have been an ancient sun temple, a calendar, or an astronomical observatory. (لا أحد يعلم على وجه اليقين، ويعتقد العلماء أنه كان معبداً للشمس أو تقويماً فلكياً قديماً)."
+                    "a": "Nobody knows for sure because it is over 4,000 years old, though scientists/guides think people built it to study the sky (for astronomy — watching the Sun, the Moon and the stars). (لا أحد يعلم على وجه اليقين لأن عمره أكثر من 4000 عام، ويُعتقد أنه بُني لدراسة السماء وعلم الفلك ومراقبة الشمس والقمر والنجوم)."
                   },
                   {
                     "q": "b. Some people think Stonehenge wasn't built by humans. Who do they think built it?",
@@ -2882,12 +3280,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 63,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 63): الأنشطة الإضافية الموسعة والحلول النموذجية",
-            "text": "Unit 2 Extra activities: Story of Salam and Kamal (Activity Book Page 63)\n\nExercise 1 (Page 63): Read the story and answer questions:\na. Writer's name: Salam.\nb. Brother's name: Kamal.\nc. Where were the brothers when mother went out? -> In the sitting room.\nd. Why did Salam go out of the room? -> To get himself a cola.\ne. Did Kamal hit a stone when he fell? -> No, he hit the ground (he stayed like a stone).\nf. Was he dead? -> No, he wasn't.\ng. When will he come home? -> In a day or two.\nh. What lesson did Salam learn? -> I should look after my brother better.",
+            "text": "Unit 2 Extra Activities (Activity Book p. 63)\n\nExercise 1 (Page 63): Read the story and answer the questions. Write short answers.\na. What was the writer's name? -> Salam. (سلام)\nb. What is his brother's name? -> Kamal. (كمال)\nc. Where were the brothers when their mother went out? -> In the sitting room. (في غرفة الجلوس / الصالة)\nd. Why did Salam go out of the room? -> To get himself a cola from the kitchen during TV advertisements. (ليحضر لنفسه علبة كولا من المطبخ أثناء فترة الإعلانات)\ne. Did Kamal hit a stone when he fell? -> No, he didn't. He hit the ground, and he just stayed there like a stone (motionless). (كلا، بل ارتطم بالأرض، وبقي هناك بلا حراك كالحجر)\nf. Was he dead? -> No, he wasn't. (كلا، لم يمت ولله الحمد)\ng. When will he come home? -> In a day or two. (في غضون يوم أو يومين بعد الاطمئنان التام عليه)\nh. What lesson do you think Salam learnt? Tick (✓) one: -> ✓ I should look after my brother better. (ينبغي عليّ أن أعتني بأخي الصغير بصورة أفضل وألا أتركه دون مراقبة أبداً).",
             "exercises": [
               {
                 "id": "u2_extra_ex1",
                 "num": "Exercise 1 (Page 63)",
-                "title": "Read the story of Salam and Kamal and answer the questions. Write short answers.",
+                "title": "Read the story and answer the questions. Write short answers.",
                 "title_ar": "اقرأ قصة سلام وأخيه الصغير كمال وأجب عن الأسئلة الآتية بإجابات قصيرة ومحددة:",
                 "questions": [
                   {
@@ -2984,7 +3382,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 40,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 40 و 41): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 1: The sports centre (Activity Book pp. 40-41)\n\nExercise 1 (Page 40): Sports and Clue Words:\na. run / jump / throw -> athletics\nb. ball / basket / two teams -> basketball\nc. sea / boat / wind -> sailing\nd. ball / net / racket -> tennis\ne. swim / pool / race -> swimming\nf. ball / eleven players / goal -> football\n\nExercise 2 (Page 40): Verbs with Sports (do, play, go):\n• do: athletics, boxing, judo, karate, yoga\n• play: basketball, chess, football, golf, tennis\n• go: cycling, jogging, skating, skiing, swimming\n\nExercise 3 (Page 40): Adding More Sports:\n• do: gymnastics, aerobics, martial arts\n• play: volleyball, badminton, table tennis, netball\n• go: horse riding, running, sailing, fishing\n\nExercise 4 (Page 41): Grammar Rules for Sports Verbs:\na. Do is often used where no equipment is needed.\nb. Play is often used for team sports or sports that use a ball.\nc. Go is often used with sports that end in -ing.\n\nExercise 5 (Page 41): Sports Preferences:\na. Which sports do you do? -> I play football and go swimming.\nb. Which sports do you want to do? Why? -> I'd like to do karate because it makes me strong.\nc. Which sports don't interest you? Why? -> I don't like boxing because it is too violent.",
+            "text": "Unit 3 Lesson 1: The Sports Centre (Activity Book pp. 40–41)\n\nExercise 1 (Page 40): Which sports connect the words? Write the names of the sports.\na. run / jump / throw -> athletics (ألعاب القوى)\nb. ball / basket / two teams -> basketball (كرة السلة)\nc. sea / boat / wind -> sailing (الإبحار الشراعي)\nd. ball / net / racket -> tennis (كرة المضرب / التنس)\ne. swim / pool / race -> swimming (السباحة)\nf. ball / eleven players / goal -> football (كرة القدم)\n\nExercise 2 (Page 40): Write the sports in the correct column.\n[Box: athletics | basketball | boxing | chess | cycling | football | golf | jogging | judo | karate | skating | skiing | swimming | tennis | yoga]\n1. Sports with 'do' (الرياضات القتالية والفردية والأنشطة بدون كرة): -> • athletics (ألعاب القوى)\n• boxing (الملاكمة)\n• judo (الجودو)\n• karate (الكاراتيه)\n• yoga (اليوغا)\n2. Sports with 'play' (ألعاب الكرة والتنافس بين فرق أو لاعبين): -> • basketball (كرة السلة)\n• chess (الشطرنج)\n• football (كرة القدم)\n• golf (الغولف)\n• tennis (كرة المضرب)\n3. Sports with 'go' (الأنشطة الحركية المنتهية بـ -ing): -> • cycling (ركوب الدراجات)\n• jogging (الركض الخفيف)\n• skating (التزلج على الألواح / الجليد)\n• skiing (التزلج على الثلج)\n• swimming (السباحة)\n\nExercise 3 (Page 40): Can you add any more sports to the table?\nAdd more sports examples for (do, play, go): -> • do: gymnastics (جمباز), aerobics (تمارين إيروبيك), martial arts (فنون قتالية).\n• play: volleyball (كرة طائرة), badminton (كرة ريشة), table tennis (تنس طاولة), netball (كرة شبكة).\n• go: horse riding (ركوب الخيل), running (الجري), sailing (الإبحار), fishing (صيد الأسماك).\n\nExercise 4 (Page 41): Complete the sentences with Do, Go or Play.\na. ________ is often used where no equipment is needed. -> Do (نستخدم Do مع الألعاب الفردية والقتالية)\nb. ________ is often used for team sports or sports that use a ball. -> Play (نستخدم Play مع ألعاب الكرة والمنافسة)\nc. ________ is often used with sports that end in -ing. -> Go (نستخدم Go مع الرياضات المنتهية بـ -ing)\n\nExercise 5 (Page 41): Answer the questions.\na. Which sport(s) do you do? -> I play football with my classmates and go swimming at the weekend. (ألعب كرة القدم مع زملائي وأمارس السباحة في عطلة نهاية الأسبوع).\nb. Which sport(s) do you want to do? Why? -> I'd like to do karate because it makes me strong, disciplined, and teaches me self-defence. (أرغب في ممارسة الكاراتيه لأنها تجعلني قوياً ومنضبطاً وتعلّمني الدفاع عن النفس).\nc. Are there any sports that don't interest you? Why? -> I am not interested in boxing because I think it is too dangerous and violent. (لا تثير الملاكمة اهتمامي لأنني أراها خطيرة وعنيفة للغاية).",
             "exercises": [
               {
                 "id": "u3_l1_ex1",
@@ -3027,7 +3425,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l1_ex2",
                 "num": "Exercise 2 (Page 40)",
-                "title": "Write the sports in the correct column: do, play, go.",
+                "title": "Write the sports in the correct column.",
                 "title_ar": "صنّف الرياضات التالية في العمود الصحيح وفق الفعل المناسب لها (do, play, go):",
                 "words_box": [
                   "athletics",
@@ -3103,7 +3501,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l1_ex5",
                 "num": "Exercise 5 (Page 41)",
-                "title": "Answer the questions about your sports preferences.",
+                "title": "Answer the questions.",
                 "title_ar": "أجب عن الأسئلة حول تفضيلاتك الرياضية الشخصية:",
                 "questions": [
                   {
@@ -3169,7 +3567,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 42,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 42 و 43): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 2: The timetable (Activity Book pp. 42-43)\n\nExercise 1 (Page 42): Leaflet Questions:\na. Beginners' lessons: 6 lessons (Volleyball, Tennis 2, Gymnastics 2, Basketball) - or 8 including Athletics and Karate.\nb. Advanced lessons: 4 lessons (Tennis: Fri & Sat; Gymnastics: Thur & Fri).\nc. Team practices: 4 practices (Volleyball: Mon; Swimming: Thur & Fri; Basketball: Sat).\n\nExercise 2 (Page 42): Spelling Corrections:\na. sentre -> centre\nb. biginers' -> beginners'\nc. afeletics -> athletics\nd. practice (verb) -> practise\ne. teem -> team\n\nExercise 3 (Pages 42-43): Questions and Answers about Sports Centre Leaflet:\nExample: When is the women's advanced tennis class? -> On Friday from 5 to 7 o'clock.\na. When is the boys' athletics class? -> On Thursday from 5 to 7 o'clock.\nb. When is the women's volleyball team practice? -> On Monday from 7 to 9 o'clock.\nc. When is the women's / girls' karate class? -> On Monday from 5 to 7 o'clock.\nd. When is the men's basketball beginners' class? -> On Tuesday from 5 to 7 o'clock.\ne. When is the boys' swimming team practice? -> On Thursday from 7 to 9 o'clock.\n\nExercise 4 (Page 43): Matching Questions and Answers:\na. Are you good at judo? -> 2. I've never done it before.\nb. How good are you at basketball? -> 3. I've never played it before.\nc. Do you enjoy skiing? -> 1. I've never been before.",
+            "text": "Unit 3 Lesson 2: The Timetable (Activity Book pp. 42–43)\n\nExercise 1 (Page 42): Answer the questions about the leaflet in your Student's Book. Write short answers.\na. How many beginners' lessons are there? -> 6 lessons (Volleyball, Tennis 2, Gymnastics 2, Basketball) - Or 8 including Athletics and Karate new lessons. (المعتمد رسمياً: 6 أو 8 دروس).\nb. How many advanced lessons are there? -> 4 lessons (Tennis: Fri 5-7 & Sat 3-5; Gymnastics: Thur 7-9 & Fri 7-9). (4 دروس للمتقدمين).\nc. How many team practices are there? -> 4 team practices (Volleyball: Mon 7-9; Swimming: Thur 7-9 & Fri 7-9; Basketball: Sat 3-5). (4 تدريبات للفرق).\n\nExercise 2 (Page 42): Correct the words that have the wrong spelling.\na. Come to the sports sentre at five o'clock. -> centre (المركز) ➔ Come to the sports centre at five o'clock.\nb. There's a biginers' lesson in judo. -> beginners' (المبتدئين) ➔ There's a beginners' lesson in judo.\nc. I really want to do afeletics on Wednesday. -> athletics (ألعاب القوى) ➔ I really want to do athletics on Wednesday.\nd. I also have to practice playing basketball. -> practise (يتدرب / يمارس - فعل) ➔ I also have to practise playing basketball.\ne. There's a teem practice on Saturday. -> team (فريق) ➔ There's a team practice on Saturday.\n\nExercise 3 (Pages 42-43): Look at the photographs and write questions and answers about classes at the sports centre. Use the leaflet in your Student's Book to help you.\nExample (Women Tennis): -> Q: When is the women's advanced tennis class?\nA: On Friday from 5 o'clock to 7 o'clock.\na. (Boy running / Athletics - Thursday): -> Q: When is the boys' / men's athletics class?\nA: On Thursday from 5 o'clock to 7 o'clock.\nb. (Women Volleyball team): -> Q: When is the women's volleyball team practice?\nA: On Monday from 7 o'clock to 9 o'clock.\nc. (Girl Karate): -> Q: When is the women's / girls' karate class?\nA: On Monday from 5 o'clock to 7 o'clock.\nd. (Man Basketball): -> Q: When is the men's / boys' basketball beginners' class?\nA: On Tuesday from 5 o'clock to 7 o'clock.\ne. (Boys Swimming team): -> Q: When is the men's / boys' swimming team practice?\nA: On Thursday from 7 o'clock to 9 o'clock.\n\nExercise 4 (Page 43): Match the answers (1-3) to the questions (a-c).\na. Are you good at judo? -> ➔ 2. I've never done it before. (يطابق الفعل do/done مع رياضة الجودو)\nb. How good are you at basketball? -> ➔ 3. I've never played it before. (يطابق الفعل play/played مع كرة السلة)\nc. Do you enjoy skiing? -> ➔ 1. I've never been before. (يطابق الفعل go/been مع التزلج المنتهي بـ ing)",
             "exercises": [
               {
                 "id": "u3_l2_ex1",
@@ -3185,12 +3583,12 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. How many advanced lessons are there?",
                     "q_ar": "كم عدد دروس المتقدمين؟",
-                    "a": "4 lessons (Tennis: Fri 5-7 & Sat 3-5; Gymnastics: Thur 5-7 & Fri 5-7). (4 دروس للمتقدمين)."
+                    "a": "4 lessons (Tennis: Fri 5-7 & Sat 3-5; Gymnastics: Thur 7-9 & Fri 7-9). (4 دروس للمتقدمين)."
                   },
                   {
                     "q": "c. How many team practices are there?",
                     "q_ar": "كم عدد تدريبات الفرق (team practice)؟",
-                    "a": "4 team practices (Volleyball: Mon 7-9; Swimming: Thur 7-9 & Fri 5-7; Basketball: Sat 3-5). (4 تدريبات للفرق)."
+                    "a": "4 team practices (Volleyball: Mon 7-9; Swimming: Thur 7-9 & Fri 7-9; Basketball: Sat 3-5). (4 تدريبات للفرق)."
                   }
                 ]
               },
@@ -3230,13 +3628,13 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l2_ex3",
                 "num": "Exercise 3 (Pages 42-43)",
-                "title": "Look at the photographs and write questions and answers about classes at the sports centre.",
+                "title": "Look at the photographs and write questions and answers about classes at the sports centre. Use the leaflet in your Student's Book to help you.",
                 "title_ar": "انظر إلى الصور واكتب أسئلة وإجابات عن مواعيد الدروس بالاستعانة بجدول كتاب الطالب:",
                 "questions": [
                   {
                     "q": "Example (Women Tennis):",
                     "q_ar": "المثال المعطى في الكتاب (تنس السيدات المتقدم):",
-                    "a": "Q: When is the women's advanced tennis class?\nA: On Friday from 5 o'clock to 7 o'clock. (or on Saturday from 3 o'clock to 5 o'clock)."
+                    "a": "Q: When is the women's advanced tennis class?\nA: On Friday from 5 o'clock to 7 o'clock."
                   },
                   {
                     "q": "a. (Boy running / Athletics - Thursday):",
@@ -3329,12 +3727,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 44,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 44 و 45): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 3: Booking lessons (Activity Book pp. 44-45)\n\nExercise A & 1 & 2 (Page 44): Complete Sports Centre Timetable:\n• Monday W & G: 5-7 Karate (B) / Volleyball (B); 7-9 Volleyball (T) / Tennis (B)\n• Tuesday M & B: 5-7 Basketball (B) / Judo (B); 7-9 Tennis (B) / Gymnastics (B)\n• Wednesday W & G: 5-7 Horse riding (B) / Athletics; 7-9 Gymnastics (B)\n• Thursday M & B: 5-7 Athletics / Karate (B); 7-9 Swimming (T) / Gymnastics (A)\n• Friday W & G: 5-7 Tennis (A) / Swimming (T) / Gymnastics (A)\n• Saturday M & B: 10-12 Horse riding (A); 3-5 Basketball (T) / Tennis (A)\n\nExercise 3 (Page 45): Correct Verb Forms (do, go, play):\na. I have never played volleyball before. I don't know what to do.\nb. I did judo for three hours yesterday, and now my back hurts.\nc. I can't come out this evening. I am doing gymnastics at seven o'clock.\nd. I am going swimming this afternoon. Do you want to come?\ne. The boys were playing football on the beach when it started to rain.\n\nExercise 4 (Page 45): Role-play Booking Conversations.",
+            "text": "Unit 3 Lesson 3: Booking Lessons (Activity Book pp. 44–45)\n\nExercise A & 1 & 2 (Page 44): Listen and read (Tracks 19 & 20), and use Dave's leaflet to fill in the sports centre timetable.\nMonday (Women & Girls): -> • 5:00 - 7:00 ➔ Karate (Beginners) / Volleyball (Beginners)\n• 7:00 - 9:00 ➔ Volleyball (Team practice - Liz's booking) / Tennis (Beginners)\nTuesday (Men & Boys): -> • 5:00 - 7:00 ➔ Basketball (Beginners) / Judo (Beginners - Dave's booking)\n• 7:00 - 9:00 ➔ Tennis (Beginners) / Gymnastics (Beginners)\nWednesday (Women & Girls): -> • 5:00 - 7:00 ➔ Horse riding (Beginners - Liz's booking) / Athletics (Start now)\n• 7:00 - 9:00 ➔ Gymnastics (Beginners - Track 20 Girl's booking)\nThursday (Men & Boys): -> • 5:00 - 7:00 ➔ Athletics (Start now) / Karate (Beginners)\n• 7:00 - 9:00 ➔ Swimming (Team practice - Track 20 Boy's booking) / Gymnastics (Advanced)\nFriday (Women & Girls): -> • 5:00 - 7:00 ➔ Tennis (Advanced)\n• 7:00 - 9:00 ➔ Swimming (Team practice) / Gymnastics (Advanced)\nSaturday (Men & Boys): -> • 10:00 - 12:00 ➔ Horse riding (Advanced - Track 20 Boy's booking)\n• 3:00 - 5:00 ➔ Basketball (Team practice) / Tennis (Advanced)\n\nExercise 3 (Page 45): Complete the sentences. Use the correct form of the verbs from the box.\n[Box: do | go | play]\na. I ________ never ________ volleyball before. I don't know what to do. -> have never played (المضارع التام مع never للتعبير عن انعدام التجربة: have + never + p.p. of play)\nb. I ________ judo for three hours yesterday, and now my back hurts. -> did (الماضي البسيط للفعل do لوجود ظرف الماضي yesterday: did judo)\nc. I can't come out this evening. I ________ gymnastics at seven o'clock. -> am doing / 'm doing (المضارع المستمر للتعبير عن الترتيبات والمواعيد المستقبلية المؤكدة: am doing gymnastics)\nd. I ________ swimming this afternoon. Do you want to come? -> am going (المضارع المستمر للنية والترتيب القريب: am going swimming)\ne. The boys ________ football on the beach when it started to rain. -> were playing (الماضي المستمر لوجود الحدث المستمر المقاطع بـ when + ماضي بسيط: were playing football)\n\nExercise 4 (Page 45): Make conversations (Role-play booking at the sports centre).\nRole-play 1: Beginner level booking (حجز للمبتدئين): -> • Student 1: I'd like to do karate.\n• Student 2 (Sports officer): How good are you at karate?\n• Student 1: I'm a beginner, but I want to learn.\n• Student 2: OK. Come on Monday at five o'clock. There's a beginners' class.\nRole-play 2: Team practice enquiry (الاستفسار عن تدريب الفريق): -> • Student 1: I'd like to play basketball.\n• Student 2 (Sports officer): How good are you at basketball?\n• Student 1: I'd like to join the team.\n• Student 2: OK. Come on Saturday at three o'clock. It's team practice.",
             "exercises": [
               {
                 "id": "u3_l3_exA",
                 "num": "Exercise A & 1 & 2 (Page 44)",
-                "title": "Listen to phone calls and fill in the sports centre timetable (Track 19 & Track 20).",
+                "title": "Listen and read (Tracks 19 & 20), and use Dave's leaflet to fill in the sports centre timetable.",
                 "title_ar": "استمع للمكالمات الهاتفية واستكمل جدول المركز الرياضي كاملاً (Track 19 و 20 وجدول ديف):",
                 "questions": [
                   {
@@ -3360,7 +3758,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Friday (Women & Girls):",
                     "q_ar": "يوم الجمعة (نساء وفتيات):",
-                    "a": "• 5:00 - 7:00 ➔ Tennis (Advanced) / Swimming (Team practice) / Gymnastics (Advanced)\n• 7:00 - 9:00 ➔ (No classes scheduled)"
+                    "a": "• 5:00 - 7:00 ➔ Tennis (Advanced)\n• 7:00 - 9:00 ➔ Swimming (Team practice) / Gymnastics (Advanced)"
                   },
                   {
                     "q": "Saturday (Men & Boys):",
@@ -3372,7 +3770,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l3_ex3",
                 "num": "Exercise 3 (Page 45)",
-                "title": "Complete the sentences. Use the correct form of the verbs from the box [do, go, play].",
+                "title": "Complete the sentences. Use the correct form of the verbs from the box.",
                 "title_ar": "أكمل الجمل بالصيغة والزمن الصحيح للأفعال (do, go, play) بحسب قواعد الأزمنة والسياق:",
                 "words_box": [
                   "do",
@@ -3393,16 +3791,16 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "c. I can't come out this evening. I ________ gymnastics at seven o'clock.",
                     "q_ar": "لا يمكنني الخروج هذا المساء فلدي تدريب جمباز في السابعة:",
-                    "a": "am doing (or have / do) ➔ am doing gymnastics (المضارع المستمر للتعبير عن المواعيد والترتيبات المستقبلية المؤكدة)"
+                    "a": "am doing / 'm doing (المضارع المستمر للتعبير عن الترتيبات والمواعيد المستقبلية المؤكدة: am doing gymnastics)"
                   },
                   {
                     "q": "d. I ________ swimming this afternoon. Do you want to come?",
-                    "q_ar": "أنا ذاهب للسباحة بعد ظهر اليوم. هل تود المجيء معي؟:",
+                    "q_ar": "أنا ذاهب للسباحة بعد ظهر اليوم. هل تود المجيء معي؟",
                     "a": "am going (المضارع المستمر للنية والترتيب القريب: am going swimming)"
                   },
                   {
                     "q": "e. The boys ________ football on the beach when it started to rain.",
-                    "q_ar": "كان الأولاد يلعبون كرة القدم على الشاطئ عندما بدأت تمطر:",
+                    "q_ar": "كان الأولاد يلعبون كرة القدم على الشاطئ عندما بدأ المطر بالهطول:",
                     "a": "were playing (الماضي المستمر لوجود الحدث المستمر المقاطع بـ when + ماضي بسيط: were playing football)"
                   }
                 ]
@@ -3421,7 +3819,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Role-play 2: Team practice enquiry (الاستفسار عن تدريب الفريق):",
                     "q_ar": "نموذج محادثة للانضمام لتدريب الفريق:",
-                    "a": "• Student 1: I'd like to play basketball.\n• Student 2 (Sports officer): How good are you at basketball?\n• Student 1: I'm quite good. I'd like to join the team practice.\n• Student 2: OK. Come on Saturday at three o'clock. It's team practice."
+                    "a": "• Student 1: I'd like to play basketball.\n• Student 2 (Sports officer): How good are you at basketball?\n• Student 1: I'd like to join the team.\n• Student 2: OK. Come on Saturday at three o'clock. It's team practice."
                   }
                 ]
               }
@@ -3442,7 +3840,7 @@ window.CURRICULUM_DATA = [
             "id": 518,
             "page": 31,
             "heading": "Lesson 4: The basketball game",
-            "text": "A. Read and work out the meaning of the words in red.\n\nOpposites\nThis is the result of a basketball game.\nBabil 60   Kirkuk 54\n1. Babil won the game.\n2. Kirkuk lost the game.\n3. Babil beat Kirkuk.\n4. Kirkuk lost to Babil.\n\nB. Read the conversation. What does Samir say? Put each phrase (a–f) in its place (1–6).\nHilal: Samir. That was awful! How did we lose?\nSamir: [1]\nHilal: You? At least you won a few points.\nSamir: [2]\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: [3]\nHilal: Let's have a competition. Just you against me.\nSamir: [4]\nHilal: High jump! But I jumped higher than you last week.\nSamir: [5]\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: [6]\n\nWhat did Samir say?\na. What can we do? We have to get fitter.\nb. That wasn't in a competition. When shall we have it?\nc. What? You won more points than I did. You always do. Let's face it. We're not very fit.\nd. Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\ne. OK. I'll see you next weekend at the sports centre.\nf. It was my fault, Hilal. I was terrible!\n\nC. Listen and check.\nD. Listen. Practise the conversation with your partner.\nHow do the students feel? Friendly? Angry? Happy? Sad?",
+            "text": "A. Read and work out the meaning of the words in red.\n\nOpposites\nThis is the result of a basketball game.\nBabil 60   Kirkuk 54\n1. Babil won the game.\n2. Kirkuk lost the game.\n3. Babil beat Kirkuk.\n4. Kirkuk lost to Babil.\n\nB. Read the conversation. What does Samir say? Put each phrase (a–f) in its place (1–6).\n\nHilal: Samir. That was awful! How did we lose?\nSamir: [1]\nHilal: You? At least you won a few points.\nSamir: [2]\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: [3]\nHilal: Let's have a competition. Just you against me.\nSamir: [4]\nHilal: High jump! But I jumped higher than you last week.\nSamir: [5]\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: [6]\n\nWhat did Samir say?\na. What can we do? We have to get fitter.\nb. That wasn't in a competition. When shall we have it?\nc. What? You won more points than I did. You always do. Let's face it. We're not very fit.\nd. Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\ne. OK. I'll see you next weekend at the sports centre.\nf. It was my fault, Hilal. I was terrible!\n\nC. Listen and check.\nD. Listen. Practise the conversation with your partner.\nHow do the students feel? Friendly? Angry? Happy? Sad?",
             "sections": [
               {
                 "kind": "questions",
@@ -3476,50 +3874,50 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 46,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 46 و 47): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 4: The basketball game (Activity Book pp. 46-47)\n\nExercise B (Page 46): Samir's Responses (1-6 to a-f):\n1 -> f (It was my fault, Hilal. I was terrible!)\n2 -> c (What? You won more points than I did. You always do.)\n3 -> a (Let's face it. We're not very fit.)\n4 -> d (We have to get fitter.)\n5 -> b (Good idea! When shall we have it?)\n6 -> e (Next weekend. Swimming, running and high jump. OK?)\n\nExercise 1 (Page 46): Comparative Sentences:\na. They ran faster than us. We ran more slowly than them.\nb. They are fitter than us. We are more unfit than them.\nc. They played better than us. We played worse than them.\nd. They worked harder than us. We were lazier than them.\n\nExercise 2 (Page 46): Adjectives vs Adverbs:\n• Adjectives describe nouns (good team, fitter, lazier, more unfit).\n• Adverbs describe verbs/actions (played well, faster, more slowly, better, worse, harder).\n\nExercise 3 (Page 46): Saying Measurements:\n• Distances: 1.6 m, 6.43 m, 27.81 m, 12 km, 23.1 km, 41.55 km.\n• Times: 10.27 seconds, 19.32 secs, 3 mins 43.13 secs, 2 hrs 37 mins 28.57 secs.\n• Weights: 52 kg, 68.05 kg, 105 kg, 85 kg, .05 kg, 60.54 kg.\n\nExercise 5 & 6 (Page 47): Story of Competition and Beach Rescue:\nJane and Mary compete in 100m sprint and high jump, then heroically rescue a drowning boy from the sea.",
+            "text": "Unit 3 Lesson 4: The Basketball Game (Activity Book pp. 46–47)\n\nExercise B (Page 46): Read the conversation. What does Samir say? Put each phrase (a–f) in its place (1–6).\n1. Hilal: Samir. That was awful! How did we lose? ➔ Samir (1): -> f. It was my fault, Hilal. I was terrible! (كان خطأي يا هلال، لقد كنت فظيعاً!)\n2. Hilal: You? At least you won a few points. ➔ Samir (2): -> c. What? You won more points than I did. You always do. Let's face it. We're not very fit. (ماذا؟ لقد أحرزت نقاطاً أكثر مني، أنت تفعل ذلك دائماً. دعنا نواجه الحقيقة، نحن لسنا لائقين بدنياً بما يكفي).\n3. Hilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything. ➔ Samir (3): -> a. What can we do? We have to get fitter. (ماذا يمكننا أن نفعل؟ يجب علينا أن نصبح أكثر لياقة).\n4. Hilal: Let's have a competition. Just you against me. ➔ Samir (4): -> d. Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump. (فكرة ممتازة! سنقيم سباق 100 متر، وسباق سباحة، والوثب العالي).\n5. Hilal: High jump! But I jumped higher than you last week. ➔ Samir (5): -> b. That wasn't in a competition. When shall we have it? (لم يكن ذلك في منافسة رسمية. متى سنقيمها؟)\n6. Hilal: Next weekend. Swimming, running and high jump. OK? ➔ Samir (6): -> e. OK. I'll see you next weekend at the sports centre. (حسناً، سأراك في عطلة نهاية الأسبوع القادمة في المركز الرياضي).\n\nExercise 1 (Page 46): Hilal and Samir continue talking about the game. Complete the sentences using the words and phrases from the box.\n[Box: better | faster | fitter | harder | lazier | more slowly | more unfit | worse]\na. They ran ________ than us. We ran ________ than them. -> They ran faster than us. We ran more slowly than them. (هم ركضوا أسرع منا، ونحن ركضنا أبطأ منهم).\nb. They are ________ than us. We are ________ than them. -> They are fitter than us. We are more unfit than them. (هم أكثر لياقة منا، ونحن أقل لياقة منهم).\nc. They played ________ than us. We played ________ than them. -> They played better than us. We played worse than them. (هم لعبوا أفضل منا، ونحن لعبنا أسوأ منهم).\nd. They worked ________ than us. We were ________ than them. -> They worked harder than us. We were lazier than them. (هم بذلوا جهداً أكبر منا، ونحن كنا أكثر كسلاً منهم).\n\nExercise 2 (Page 46): Look at the word box from Exercise 1. Write adj for adjectives or adv for adverbs.\nGrammar rule & Word classification: -> • Rule: Adjectives describe a noun/a thing ('They are a good team' ➔ good = adj). Adverbs describe a verb/an action ('They played well' ➔ well = adv).\n• faster: adv (ظرف يصف الفعل ran في الجملة a، ويمكن استخدامه صفةً مع الأسماء أيضاً)\n• more slowly: adv (ظرف يصف طريقة الجري ran)\n• fitter: adj (صفة بعد فعل الكينونة are)\n• more unfit: adj (صفة بعد فعل الكينونة are)\n• better: adv (ظرف في الجملة c يصف طريقة اللعب played)\n• worse: adv (ظرف في الجملة c يصف طريقة اللعب played)\n• harder: adv (ظرف في الجملة d يصف طريقة العمل والجهد worked)\n• lazier: adj (صفة بعد were)\n\nExercise 3 (Page 46): Speaking Tip 1: Practise saying the measurements (Distances, Times, Weights).\nDistances (المسافات): -> • a. 1.6 m ➔ one point six metres\n• b. 6.43 m ➔ six point four three metres\n• c. 27.81 m ➔ twenty-seven point eight one metres\n• d. 12 km ➔ twelve kilometres\n• e. 23.1 km ➔ twenty-three point one kilometres\n• f. 41.55 km ➔ forty-one point five five kilometres\nTimes (الأزمان والأوقات الرياضية): -> • a. 10.27 seconds ➔ ten point two seven seconds\n• b. 19.32 secs ➔ nineteen point three two seconds\n• c. 3 mins 43.13 secs ➔ three minutes forty-three point one three seconds\n• d. 2 hrs 37 mins 28.57 secs ➔ two hours thirty-seven minutes twenty-eight point five seven seconds\nWeights (الأوزان بالكيلوغرام): -> • a. 52 kg ➔ fifty-two kilograms\n• b. 68.05 kg ➔ sixty-eight point zero five kilograms\n• c. 105 kg ➔ one hundred and five kilograms\n• d. 85 kg ➔ eighty-five kilograms\n• e. .05 kg ➔ zero point zero five kilograms (or point zero five kilograms)\n• f. 60.54 kg ➔ sixty point five four kilograms\n\nExercise 4 (Page 46): Answer the questions aloud to yourself.\na. How tall are you? -> I am 1.62 metres tall. (one point six two metres). (يبلغ طولي 1.62 متر).\nb. How heavy are you? -> I am 54 kilograms. (fifty-four kilograms). (يزن جسمي 54 كيلوغراماً).\nc. How fast can you run 100 metres? -> I can run 100 metres in 14.5 seconds. (fourteen point five seconds). (أستطيع قطع مسافة 100 متر في 14.5 ثانية).\n\nExercise 5 & 6 (Page 47): Look at the pictures and write the story of the competition (Jane and Mary).\nWrite the complete story based on pictures (a—g): -> First, the girls ran 100 metres. Mary lost. She was slower than Jane. Then, they did the high jump. Mary jumped 1.45 metres, which was higher than Jane's 1.4 metres, so Mary won the second event.\n\nAfter the competition, the two girls went down to the beach to relax and pack their bags. Suddenly, they heard someone shouting 'Help!' from the sea. A young boy had got into trouble in deep water and was drowning!\n\nJane and Mary didn't hesitate. They dived into the waves and swam as fast as they could towards the drowning boy. They reached him safely, kept his head above water, and brought him back to the shore.\n\nOn the beach, they wrapped the shivering boy warmly in a blanket. He thanked the girls warmly, saying, 'You were fantastic!' Jane and Mary felt proud and proved that being fit and healthy can save lives.",
             "exercises": [
               {
                 "id": "u3_l4_exB",
                 "num": "Exercise B (Page 46)",
-                "title": "Read the conversation. What does Samir say? Put each phrase (a-f) in its place (1-6).",
-                "title_ar": "اقرأ المحادثة بين هلال وسمير وضع عبارات سمير (a-f) في مكانها الصحيح (1-6):",
+                "title": "Read the conversation. What does Samir say? Put each phrase (a–f) in its place (1–6).",
+                "title_ar": "اقرأ المحادثة بين هلال وسمير وضع عبارات سمير (a–f) في مكانها الصحيح (1–6):",
                 "questions": [
                   {
                     "q": "1. Hilal: Samir. That was awful! How did we lose? ➔ Samir (1):",
                     "q_ar": "سمير (الرد 1):",
-                    "a": "f. It was my fault, Hilal. I was terrible! (كان خطأي يا هلال، لقد كنت فظيعاً في المباراة!)"
+                    "a": "f. It was my fault, Hilal. I was terrible! (كان خطأي يا هلال، لقد كنت فظيعاً!)"
                   },
                   {
                     "q": "2. Hilal: You? At least you won a few points. ➔ Samir (2):",
                     "q_ar": "سمير (الرد 2):",
-                    "a": "c. What? You won more points than I did. You always do. (ماذا؟ لقد أحرزت نقاطاً أكثر مني، أنت تفعل ذلك دائماً)."
+                    "a": "c. What? You won more points than I did. You always do. Let's face it. We're not very fit. (ماذا؟ لقد أحرزت نقاطاً أكثر مني، أنت تفعل ذلك دائماً. دعنا نواجه الحقيقة، نحن لسنا لائقين بدنياً بما يكفي)."
                   },
                   {
-                    "q": "3. Hilal: They can beat us at anything. What can we do? ➔ Samir (3):",
+                    "q": "3. Hilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything. ➔ Samir (3):",
                     "q_ar": "سمير (الرد 3):",
-                    "a": "a. Let's face it. We're not very fit. (دعنا نواجه الحقيقة بصراحة، نحن لسنا لائقين بدنياً بما يكفي)."
+                    "a": "a. What can we do? We have to get fitter. (ماذا يمكننا أن نفعل؟ يجب علينا أن نصبح أكثر لياقة)."
                   },
                   {
-                    "q": "4. Hilal: Other people are fitter than us. And they can run faster. ➔ Samir (4):",
+                    "q": "4. Hilal: Let's have a competition. Just you against me. ➔ Samir (4):",
                     "q_ar": "سمير (الرد 4):",
-                    "a": "d. We have to get fitter. (يجب علينا أن نصبح أكثر لياقة وتدريباً)."
+                    "a": "d. Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump. (فكرة ممتازة! سنقيم سباق 100 متر، وسباق سباحة، والوثب العالي)."
                   },
                   {
-                    "q": "5. Hilal: Let's have a competition. Just you against me. ➔ Samir (5):",
+                    "q": "5. Hilal: High jump! But I jumped higher than you last week. ➔ Samir (5):",
                     "q_ar": "سمير (الرد 5):",
-                    "a": "b. Good idea! When shall we have it? (فكرة ممتازة! متى سنقيم هذه المنافسة؟)"
+                    "a": "b. That wasn't in a competition. When shall we have it? (لم يكن ذلك في منافسة رسمية. متى سنقيمها؟)"
                   },
                   {
-                    "q": "6. Hilal: That wasn't in a competition. ➔ Samir (6):",
+                    "q": "6. Hilal: Next weekend. Swimming, running and high jump. OK? ➔ Samir (6):",
                     "q_ar": "سمير (الرد 6):",
-                    "a": "e. Next weekend. Swimming, running and high jump. OK? (في عطلة نهاية الأسبوع القادمة. سباق سباحة وجري وقفز عالي. متفقون؟)"
+                    "a": "e. OK. I'll see you next weekend at the sports centre. (حسناً، سأراك في عطلة نهاية الأسبوع القادمة في المركز الرياضي)."
                   }
                 ]
               },
               {
                 "id": "u3_l4_ex1",
                 "num": "Exercise 1 (Page 46)",
-                "title": "Hilal and Samir continue talking about the game. Complete sentences using words from the box.",
+                "title": "Hilal and Samir continue talking about the game. Complete the sentences using the words and phrases from the box.",
                 "title_ar": "أكمل الجمل بالمقارنات المناسبة من الصندوق (better, faster, fitter, harder, lazier, more slowly, more unfit, worse):",
                 "words_box": [
                   "better",
@@ -3540,7 +3938,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. They are ________ than us. We are ________ than them.",
                     "q_ar": "هم ... منا، ونحن ... منهم:",
-                    "a": "They are fitter than us. We are more unfit (or lazier) than them. (هم أكثر لياقة منا، ونحن أقل لياقة منهم)."
+                    "a": "They are fitter than us. We are more unfit than them. (هم أكثر لياقة منا، ونحن أقل لياقة منهم)."
                   },
                   {
                     "q": "c. They played ________ than us. We played ________ than them.",
@@ -3557,13 +3955,13 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l4_ex2",
                 "num": "Exercise 2 (Page 46)",
-                "title": "Descriptions: Write adj for adjectives or adv for adverbs from Exercise 1.",
+                "title": "Look at the word box from Exercise 1. Write adj for adjectives or adv for adverbs.",
                 "title_ar": "التمييز بين الصفة (Adjective) والظرف (Adverb) من كلمات التمرين الأول:",
                 "questions": [
                   {
                     "q": "Grammar rule & Word classification:",
                     "q_ar": "القاعدة النحوية وتصنيف الكلمات:",
-                    "a": "• Rule: Adjectives describe nouns ('They are a good team'). Adverbs describe verbs ('They played well').\n• faster: adv / adj\n• more slowly: adv (ظرف يصف طريقة الجري ran)\n• fitter: adj (صفة بعد فعل الكينونة are)\n• more unfit: adj (صفة بعد فعل الكينونة are)\n• better: adv (ظرف في الجملة c لأنه يصف طريقة اللعب played)\n• worse: adv (ظرف في الجملة c يصف طريقة اللعب played)\n• harder: adv (ظرف في الجملة d يصف طريقة العمل والجهد worked)\n• lazier: adj (صفة بعد were)"
+                    "a": "• Rule: Adjectives describe a noun/a thing ('They are a good team' ➔ good = adj). Adverbs describe a verb/an action ('They played well' ➔ well = adv).\n• faster: adv (ظرف يصف الفعل ran في الجملة a، ويمكن استخدامه صفةً مع الأسماء أيضاً)\n• more slowly: adv (ظرف يصف طريقة الجري ran)\n• fitter: adj (صفة بعد فعل الكينونة are)\n• more unfit: adj (صفة بعد فعل الكينونة are)\n• better: adv (ظرف في الجملة c يصف طريقة اللعب played)\n• worse: adv (ظرف في الجملة c يصف طريقة اللعب played)\n• harder: adv (ظرف في الجملة d يصف طريقة العمل والجهد worked)\n• lazier: adj (صفة بعد were)"
                   }
                 ]
               },
@@ -3591,6 +3989,29 @@ window.CURRICULUM_DATA = [
                 ]
               },
               {
+                "id": "u3_l4_ex4",
+                "num": "Exercise 4 (Page 46)",
+                "title": "Answer the questions aloud to yourself.",
+                "title_ar": "أجب عن الأسئلة التالية بصوت مسموع (تطبيق عملي لنطق القياسات):",
+                "questions": [
+                  {
+                    "q": "a. How tall are you?",
+                    "q_ar": "كم يبلغ طولك؟",
+                    "a": "I am 1.62 metres tall. (one point six two metres). (يبلغ طولي 1.62 متر)."
+                  },
+                  {
+                    "q": "b. How heavy are you?",
+                    "q_ar": "كم يبلغ وزنك؟",
+                    "a": "I am 54 kilograms. (fifty-four kilograms). (يزن جسمي 54 كيلوغراماً)."
+                  },
+                  {
+                    "q": "c. How fast can you run 100 metres?",
+                    "q_ar": "ما مدى سرعتك في ركض سباق 100 متر؟",
+                    "a": "I can run 100 metres in 14.5 seconds. (fourteen point five seconds). (أستطيع قطع مسافة 100 متر في 14.5 ثانية)."
+                  }
+                ]
+              },
+              {
                 "id": "u3_l4_ex5_6",
                 "num": "Exercise 5 & 6 (Page 47)",
                 "title": "Look at the pictures and write the story of the competition (Jane and Mary).",
@@ -3599,7 +4020,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Write the complete story based on pictures (a—g):",
                     "q_ar": "القصة النموذجية المتكاملة للسباق والإنقاذ البطولي:",
-                    "a": "First, the girls ran 100 metres. Mary lost. She was slower than Jane (Mary took 13.2 seconds, while Jane took 12.5 seconds). Then, they did the high jump. Mary jumped 1.45 metres, which was higher than Jane's 1.4 metres, so Mary won the second event.\n\nAfter the competition, the two girls went down to the beach to relax and pack their bags. Suddenly, they heard someone shouting 'Help! Help!' from the sea. A little boy had gotten into trouble in deep water and was drowning!\n\nBoth Jane and Mary didn't hesitate. They took off their tracksuits, dived into the waves, and swam as fast as they could towards the drowning boy. They reached him safely, kept his head above water, and brought him back to the shore.\n\nOn the beach, they wrapped the shivering boy warmly in a blanket. The boy's mother arrived and hugged him with tears of joy, saying to the girls, 'Thank you so much! You were fantastic!' Jane and Mary were proud and proved that being fit and healthy can save lives."
+                    "a": "First, the girls ran 100 metres. Mary lost. She was slower than Jane. Then, they did the high jump. Mary jumped 1.45 metres, which was higher than Jane's 1.4 metres, so Mary won the second event.\n\nAfter the competition, the two girls went down to the beach to relax and pack their bags. Suddenly, they heard someone shouting 'Help!' from the sea. A young boy had got into trouble in deep water and was drowning!\n\nJane and Mary didn't hesitate. They dived into the waves and swam as fast as they could towards the drowning boy. They reached him safely, kept his head above water, and brought him back to the shore.\n\nOn the beach, they wrapped the shivering boy warmly in a blanket. He thanked the girls warmly, saying, 'You were fantastic!' Jane and Mary felt proud and proved that being fit and healthy can save lives."
                   }
                 ]
               }
@@ -3644,7 +4065,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 48,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 48 و 49): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 5: The Olympic Games (Activity Book pp. 48-49)\n\nExercise 1 (Page 48): Vocabulary Meanings:\na. what the winners get -> medals\nb. happen -> take place\nc. competed in the Games -> took part\n\nExercise 2 (Page 48): Correcting Olympic Statements:\na. The athlete who comes second wins a silver medal.\nb. The Olympic flag was invented in 1913.\nc. The most important thing in the Olympic Games is not to win, but to take part.\nd. The Olympic Games are held every four years.\ne. More than 200 countries took part in the 2016 Olympic Games.\nf. The rings on the Olympic flag stand for the meeting of athletes from all over the world (the five continents).\n\nExercise 3 (Page 49): Saying Years in English:\n1896, 2000, 1948, 2012, 2022, 2002, 2004, 2010.\n\nExercise 4 & 6 (Page 49): Categorizing Sports by Actions:\n• Hit something (blue): tennis, table tennis, badminton, golf, cricket.\n• Throw something (red): basketball, volleyball, rugby, javelin, shot put.\n• Kick something (green): football, rugby.",
+            "text": "Unit 3 Lesson 5: The Olympic Games (Activity Book pp. 48–49)\n\nExercise 1 (Page 48): Find words or phrases from the article in your Student's Book that mean the following.\na. what the winners get -> medals (الميداليات - ذهبية وفضية وبرونزية)\nb. happen -> take place (تُقام / تحدث)\nc. competed in the Games -> took part (شارك / خاض المنافسات)\n\nExercise 2 (Page 48): Correct the statements about the Olympic Games.\nExample: The first ever Olympic Games were held in 1896. -> The first modern Olympic Games were held in 1896. (The old Olympic Games took place 2,000 years ago in Greece).\na. The athlete who comes second wins a bronze medal. -> The athlete who comes second wins a silver medal. (الرياضي الذي يحل ثانياً يفوز بالميدالية الفضية، بينما الثالث يفوز بالبرونزية).\nb. The Olympic flag was invented for the first modern Olympic Games. -> The Olympic flag was invented in 1913. (ابتُكر العلم الأولمبي ذو الحلقات الخمس عام 1913 وليس لأول دورة حديثة عام 1896).\nc. Winning is the most important thing in the Olympic Games. -> The most important thing in the Olympic Games is not to win, but to take part. (أهم شيء في الأولمبياد ليس الفوز وإنما شرف المشاركة والتنافس النبيل).\nd. The Olympic Games are held every six years. -> The Olympic Games are held every four years. (تُقام الألعاب الأولمبية دورياً كل أربع سنوات).\ne. Less than 200 countries took part in the 2016 Olympic Games. -> More than 200 countries took part in the 2016 Olympic Games. (شاركت أكثر من 200 دولة في دورة ريو دي جانيرو 2016).\nf. The rings on the Olympic flag stand for the five countries who competed in the old Olympic Games. -> The rings on the Olympic flag stand for the meeting of athletes from all over the world (the five continents). (ترمز الحلقات لاجتماع رياضيي قارات العالم الخمس معاً).\n\nExercise 3 (Page 49): Practise saying the years.\nYears: a. 1896  b. 2000  c. 1948  d. 2012  e. 2022  f. 2002  g. 2004  h. 2010 — In which year were you born? -> • a. 1896 ➔ eighteen ninety-six\n• b. 2000 ➔ two thousand\n• c. 1948 ➔ nineteen forty-eight\n• d. 2012 ➔ twenty twelve (or two thousand and twelve)\n• e. 2022 ➔ twenty twenty-two\n• f. 2002 ➔ two thousand and two\n• g. 2004 ➔ two thousand and four\n• h. 2010 ➔ twenty ten (or two thousand and ten)\n• In which year were you born? ➔ I was born in 2012 (twenty twelve).\n\nExercise 4, 5 & 6 (Page 49): Make a list of sports, compare with a partner, and circle them in different colours (hitting, throwing, kicking).\nCategorize sports by action: -> • 🔵 Hit something (blue - ضرب الكرة أو الشيء بمضرب): tennis, table tennis, badminton, golf, cricket, baseball, hockey.\n• 🔴 Throw something (red - رمي الكرة أو الأداة باليد): basketball, volleyball, netball, rugby, American football, javelin, shot put, discus.\n• 🟢 Kick something (green - ركل الكرة بالقدم): football, rugby.\n• ⚪ Other categories (تصنيفات أخرى مثل الرياضات المائية والقتالية والسباقات): swimming, sailing, diving (water sports); running, cycling, horse riding (racing/movement); judo, karate, gymnastics (martial arts & gymnastics).\n• 🔄 Sports that fit into more than one category (رياضات تنتمي لأكثر من تصنيف): Yes — rugby (throw and kick), baseball / cricket (hit and throw), and football (kick, plus throw-ins).",
             "exercises": [
               {
                 "id": "u3_l5_ex1",
@@ -3715,11 +4136,11 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l5_ex3",
                 "num": "Exercise 3 (Page 49)",
-                "title": "Speaking Tip 2: Practise saying the years.",
+                "title": "Practise saying the years.",
                 "title_ar": "التدريب على النطق الصحيح للسنوات والتواريخ باللغة الإنجليزية:",
                 "questions": [
                   {
-                    "q": "Say the years aloud (قراءة السنوات الإنجليزية بصوت واضح):",
+                    "q": "Years: a. 1896  b. 2000  c. 1948  d. 2012  e. 2022  f. 2002  g. 2004  h. 2010 — In which year were you born?",
                     "q_ar": "قراءة السنوات والتواريخ المذكورة بالإنجليزية:",
                     "a": "• a. 1896 ➔ eighteen ninety-six\n• b. 2000 ➔ two thousand\n• c. 1948 ➔ nineteen forty-eight\n• d. 2012 ➔ twenty twelve (or two thousand and twelve)\n• e. 2022 ➔ twenty twenty-two\n• f. 2002 ➔ two thousand and two\n• g. 2004 ➔ two thousand and four\n• h. 2010 ➔ twenty ten (or two thousand and ten)\n• In which year were you born? ➔ I was born in 2012 (twenty twelve)."
                   }
@@ -3727,14 +4148,14 @@ window.CURRICULUM_DATA = [
               },
               {
                 "id": "u3_l5_ex4_6",
-                "num": "Exercise 4 & 6 (Page 49)",
-                "title": "Sports categorization: hitting, throwing, kicking.",
+                "num": "Exercise 4, 5 & 6 (Page 49)",
+                "title": "Make a list of sports, compare with a partner, and circle them in different colours (hitting, throwing, kicking).",
                 "title_ar": "تصنيف الرياضات بحسب الحركة الأساسية (الضرب، الرمي، الركل):",
                 "questions": [
                   {
                     "q": "Categorize sports by action:",
                     "q_ar": "تصنيف الرياضات بالألوان بحسب الحركة المعتمدة:",
-                    "a": "• 🔵 Hit something (blue - ضرب الكرة أو الشيء بمضرب): tennis, table tennis, badminton, golf, cricket, baseball, hockey.\n• 🔴 Throw something (red - رمي أو تمرير الكرة باليد): basketball, volleyball, netball, rugby, American football, javelin, shot put, discus, Ultimate Frisbee.\n• 🟢 Kick something (green - ركل الكرة بالقدم): football (soccer), rugby.\n• ⚪ Other categories (أنشطة بدون ركل أو رمي أو ضرب): running, swimming, sailing, cycling, judo, karate, gymnastics, skateboarding."
+                    "a": "• 🔵 Hit something (blue - ضرب الكرة أو الشيء بمضرب): tennis, table tennis, badminton, golf, cricket, baseball, hockey.\n• 🔴 Throw something (red - رمي الكرة أو الأداة باليد): basketball, volleyball, netball, rugby, American football, javelin, shot put, discus.\n• 🟢 Kick something (green - ركل الكرة بالقدم): football, rugby.\n• ⚪ Other categories (تصنيفات أخرى مثل الرياضات المائية والقتالية والسباقات): swimming, sailing, diving (water sports); running, cycling, horse riding (racing/movement); judo, karate, gymnastics (martial arts & gymnastics).\n• 🔄 Sports that fit into more than one category (رياضات تنتمي لأكثر من تصنيف): Yes — rugby (throw and kick), baseball / cricket (hit and throw), and football (kick, plus throw-ins)."
                   }
                 ]
               }
@@ -3774,7 +4195,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 50,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 50 و 51): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 6: Olympic superstars (Activity Book pp. 50-51)\n\nExercise 1 (Page 50): Olympic Records & Fast Answers:\na. Women's 100m record time: 10.62 seconds (Florence Griffith Joyner, 1988).\nb. Michael Phelps gold medals: 23 gold medals (28 total medals).\nc. Oscar Swahn's country: Sweden (oldest gold medalist at 64 years, 280 days).\nd. South Korea table tennis golds: 3 gold medals.\ne. Inge Sørensen's age: 12 years and 24 days old (youngest individual medalist, 1936).\nf. Serena Williams big competitions: 23 Grand Slam singles titles and 4 Olympic golds.\ng. Bob Beamon's record year: In 1968 (8.90m long jump in Mexico City).\nh. Michael Phelps' first Olympic medal: In 2004 (Athens Olympics).\ni. Sweden Olympic table tennis medals: One medal (Jan-Ove Waldner, 1992).\nj. Age of Florence's record: Well over 30 years old.\n\nExercise 3 & 4 (Pages 50-51): Athlete Profiles:\n• Cathy Freeman: 400m Olympic champion, Sydney 2000, first Australian Aboriginal individual medalist.\n• Abdul Wahid Aziz: Weightlifter, won Iraq's first and only Olympic medal (Bronze, Rome 1960).\n• Younis Mahmoud: Football legend, captained Iraq to win Asian Cup 2007.",
+            "text": "Unit 3 Lesson 6: Olympic Superstars (Activity Book pp. 50–51)\n\nExercise 1 (Page 50): Who can answer the questions fastest? (Olympic Facts and Superstars).\na. What is the time for the women's Olympic 100 metre record? -> 10.62 seconds (حققته العداءة الأمريكية فلورنس غريفيث جوينر عام 1988).\nb. How many gold medals did Michael Phelps win? -> 23 gold medals (23 ميدالية ذهبية من إجمالي 28 ميدالية أولمبية عبر 4 دورات).\nc. Where was Oscar Swahn from? -> He was from Sweden. (من السويد، وكان عمره 64 عاماً و 280 يوماً في منافسات الرماية).\nd. How many table tennis gold medals has South Korea won? -> 3 gold medals (فازت الصين بـ 28 ميدالية ذهبية وكوريا الجنوبية بـ 3 ذهبيات).\ne. Exactly how old was Inge Sørensen when she won her gold medal? -> 12 years old (12 years and 24 days — in 1936, an Olympic bronze medal in the 200m breaststroke).\nf. How many big tennis competitions has Serena Williams won? -> 23 Grand Slam singles titles (بالإضافة إلى 4 ميداليات ذهبية أولمبية).\ng. In what year did Bob Beamon break the Olympic long jump record? -> In 1968 (في دورة ألعاب مكسيكو سيتي بقفزة خارقة بلغت 8.90 أمتار).\nh. In what year did Michael Phelps win his first Olympic medal? -> In 2004 (في دورة ألعاب أثينا الأولمبية 2004).\ni. How many Olympic table tennis medals have Sweden won? -> One medal (حققها البطل السويدي يان أوفه فالدنر عام 1992).\nj. How old is Florence Griffith Joyner's Olympic record? -> Well over 30 years old (سُجل عام 1988 في أولمبياد سيؤول وهو صامد منذ أكثر من 30 عاماً).\n\nExercise 2 (Page 50): Discuss the athletes in the box. What do you know about them?\n[Box: Simone Biles | Usain Bolt | Nadia Comăneci | Michael Johnson | Jesse Owens | Steven Redgrave | Marta Vieira da Silva]\nIdentify each athlete's sport, country, and Olympic achievement: -> • Simone Biles: Gymnast from the USA — one of the greatest gymnasts in history with multiple Olympic gold medals.\n• Usain Bolt: Sprinter from Jamaica — the fastest man in history, holding the 100m and 200m world records and 8 Olympic gold medals.\n• Nadia Comăneci: Gymnast from Romania — the first gymnast to score a perfect 10.0 at the Olympic Games (1976).\n• Michael Johnson: Sprinter from the USA — won 4 Olympic gold medals in the 200m, 400m, and relay.\n• Jesse Owens: Track and field athlete from the USA — won 4 gold medals at the 1936 Berlin Olympics.\n• Steven Redgrave: Rower from Great Britain (UK) — won gold medals at five consecutive Olympic Games (1984–2000).\n• Marta Vieira da Silva: Footballer from Brazil — one of the greatest women's football players of all time and Olympic silver medallist.\n\nExercise 3 & 4 (Pages 50-51): Athlete Profiles: Cathy Freeman & Famous Iraqi Athlete (Abdul Wahid Aziz).\nProfile 1: Cathy Freeman (Australia) -> • Name: Cathy Freeman\n• Sport: 400 metres\n• Why are they famous? She was the first Australian Aboriginal person to win an Olympic medal.\n• When did this happen? In 2000 at the Sydney Olympics.\n• Why did you choose this person? She does a lot of work for her community and the Aboriginal people of Australia.\nModel Profile for Exercise 3 (Page 51): Usain Bolt (Jamaica) -> • Name: Usain Bolt\n• Sport: Athletics (100 metres and 200 metres)\n• Why are they famous? He is the fastest man in history and won eight Olympic gold medals.\n• When did this happen? At the 2008 Beijing, 2012 London, and 2016 Rio Olympic Games.\n• Why did you choose this person? Because his dedication and world records inspire young athletes everywhere.\nProfile 2: Famous Athlete from Iraq (Abdul Wahid Aziz - عبد الواحد عزيز) -> • Name: Abdul Wahid Aziz (عبد الواحد عزيز)\n• Sport: Weightlifting - Lightweight division (رفع الأثقال)\n• Why are they famous? He won Iraq's first and only Olympic medal in history (Bronze medal in Rome 1960).\n• When did this happen? In 1960 at the Rome Olympic Games.\n• Why did you choose this person? Because he made Iraqi sports history and remains the ultimate inspiring Olympic figure for our nation.\nAlternative Profile: Younis Mahmoud (يونس محمود - أسطورة الكرة العراقية) -> • Name: Younis Mahmoud\n• Sport: Football\n• Why are they famous? He captained the Iraqi national team to win the AFC Asian Cup 2007 and scored the historic winning goal in the final against Saudi Arabia.\n• When did this happen? In July 2007.\n• Why did you choose this person? Because he brought unprecedented joy, national pride, and unity to all Iraqi people.",
             "exercises": [
               {
                 "id": "u3_l6_ex1",
@@ -3803,9 +4224,9 @@ window.CURRICULUM_DATA = [
                     "a": "3 gold medals (فازت الصين بـ 28 ميدالية ذهبية وكوريا الجنوبية بـ 3 ذهبيات)."
                   },
                   {
-                    "q": "e. Exactly how old was Inge Sørensen when she won her Olympic medal?",
+                    "q": "e. Exactly how old was Inge Sørensen when she won her gold medal?",
                     "q_ar": "كم كان عمر السباحة الدنماركية إنجي سورنسن بالضبط عند فوزها بالميدالية؟",
-                    "a": "12 years and 24 days old. (12 عاماً و 24 يوماً فقط - أصغر متوجة في سباق فردي عام 1936)."
+                    "a": "12 years old (12 years and 24 days — in 1936, an Olympic bronze medal in the 200m breaststroke)."
                   },
                   {
                     "q": "f. How many big tennis competitions has Serena Williams won?",
@@ -3835,6 +4256,28 @@ window.CURRICULUM_DATA = [
                 ]
               },
               {
+                "id": "u3_l6_ex2",
+                "num": "Exercise 2 (Page 50)",
+                "title": "Discuss the athletes in the box. What do you know about them?",
+                "title_ar": "ناقش أسماء الرياضيين العالميين في الصندوق (ماذا تعرف عنهم وعن رياضاتهم وجنسياتهم؟):",
+                "words_box": [
+                  "Simone Biles",
+                  "Usain Bolt",
+                  "Nadia Comăneci",
+                  "Michael Johnson",
+                  "Jesse Owens",
+                  "Steven Redgrave",
+                  "Marta Vieira da Silva"
+                ],
+                "questions": [
+                  {
+                    "q": "Identify each athlete's sport, country, and Olympic achievement:",
+                    "q_ar": "التعريف بكل رياضي (الرياضة، البلد، والإنجاز الأولمبي):",
+                    "a": "• Simone Biles: Gymnast from the USA — one of the greatest gymnasts in history with multiple Olympic gold medals.\n• Usain Bolt: Sprinter from Jamaica — the fastest man in history, holding the 100m and 200m world records and 8 Olympic gold medals.\n• Nadia Comăneci: Gymnast from Romania — the first gymnast to score a perfect 10.0 at the Olympic Games (1976).\n• Michael Johnson: Sprinter from the USA — won 4 Olympic gold medals in the 200m, 400m, and relay.\n• Jesse Owens: Track and field athlete from the USA — won 4 gold medals at the 1936 Berlin Olympics.\n• Steven Redgrave: Rower from Great Britain (UK) — won gold medals at five consecutive Olympic Games (1984–2000).\n• Marta Vieira da Silva: Footballer from Brazil — one of the greatest women's football players of all time and Olympic silver medallist."
+                  }
+                ]
+              },
+              {
                 "id": "u3_l6_ex3_4",
                 "num": "Exercise 3 & 4 (Pages 50-51)",
                 "title": "Athlete Profiles: Cathy Freeman & Famous Iraqi Athlete (Abdul Wahid Aziz).",
@@ -3843,7 +4286,12 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Profile 1: Cathy Freeman (Australia)",
                     "q_ar": "بطاقة البطلة الأولمبية الأسترالية كاثي فريمان:",
-                    "a": "• Name: Cathy Freeman\n• Sport: 400 metres\n• Why are they famous? She was the first Australian Aboriginal person to win an individual Olympic gold medal.\n• When did this happen? In 2000 at the Sydney Olympic Games.\n• Why did you choose this person? She does a lot of inspirational work for her community and the Aboriginal people of Australia."
+                    "a": "• Name: Cathy Freeman\n• Sport: 400 metres\n• Why are they famous? She was the first Australian Aboriginal person to win an Olympic medal.\n• When did this happen? In 2000 at the Sydney Olympics.\n• Why did you choose this person? She does a lot of work for her community and the Aboriginal people of Australia."
+                  },
+                  {
+                    "q": "Model Profile for Exercise 3 (Page 51): Usain Bolt (Jamaica)",
+                    "q_ar": "نموذج بطاقة التمرين الثالث (صفحة 51): العداء يوسين بولت:",
+                    "a": "• Name: Usain Bolt\n• Sport: Athletics (100 metres and 200 metres)\n• Why are they famous? He is the fastest man in history and won eight Olympic gold medals.\n• When did this happen? At the 2008 Beijing, 2012 London, and 2016 Rio Olympic Games.\n• Why did you choose this person? Because his dedication and world records inspire young athletes everywhere."
                   },
                   {
                     "q": "Profile 2: Famous Athlete from Iraq (Abdul Wahid Aziz - عبد الواحد عزيز)",
@@ -3874,7 +4322,7 @@ window.CURRICULUM_DATA = [
             "id": 521,
             "page": 34,
             "heading": "Lesson 7: Changes",
-            "text": "Saad does judo. The editor of Saad's school magazine asked him to write a paragraph about it.\n\nA. Study how Saad planned his paragraph.\nFirst, he made some notes.\n• one day, do judo for my country\n• no friends, now have lots\n• didn't like competitions, now love them\n• was shy, now confident\n• was weak, unfit, now strong\n• schoolwork was bad, now good at it\n\nThen, he put his notes in order and added some words.\nDoing judo has changed my personality and my life.\nExamples:\n1. personality – was shy, now confident\n2. good for health – was weak + unfit, now strong, fitter\n3. good for schoolwork – was bad, now good at it\n4. no friends, now have lots\n5. like competitions, hate losing\n6. one day, do judo for my country\n\nB. Read Saad's article. What did he write that was not in his notes?\nI used to be shy\nby Saad Salih, Year 8\nI started doing judo two years ago, and it has changed my personality and my life. I used to be very shy, but judo has given me confidence. Judo has also been good for my health. I used to be very unhealthy and unfit. I could not run very fast, and I was often ill. Now I am much stronger and fitter. I also used to be lazy, but now I train every day and I enjoy it. My teachers say that my schoolwork is better now. I used to be bad at it, but now I get good marks all the time. Before I started doing judo, I used to have no friends. I don't know why. Now I have lots. I also used to be afraid of competitions and exams. Now I really enjoy competing against other people, and I hate losing. One day, I hope to do judo for Iraq.\n\nC. Find words that mean the following:\n1. what kind of person you are\n2. the opposite of 'shyness'\n3. practise\n\nTalking about changes\nI used to be shy, but now I'm confident.\nI used to have no friends, but now I have lots.\nTalk about things you used to do but don't do anymore.",
+            "text": "Saad does judo. The editor of Saad's school magazine asked him to write a paragraph about it.\n\nA. Study how Saad planned his paragraph.\nFirst, he made some notes.\n• one day, do judo for my country\n• no friends, now have lots\n• didn't like competitions, now love them\n• was shy, now confident\n• was weak, unfit, now strong\n• schoolwork was bad, now good at it\n\nThen, he put his notes in order and added some words.\nDoing judo has changed my personality and my life.\nExamples:\n1. personality – was shy, now confident\n2. good for health – was weak + unfit, now strong, fitter\n3. good for schoolwork – was bad, now good at it\n4. no friends, now have lots\n5. like competitions, hate losing\n6. one day, do judo for my country\n\nB. Read Saad's article. What did he write that was not in his notes?\n\nI used to be shy\nby Saad Salih, Year 8\nI started doing judo two years ago, and it has changed my personality and my life. I used to be very shy, but judo has given me confidence. Judo has also been good for my health. I used to be very unhealthy and unfit. I could not run very fast, and I was often ill. Now I am much stronger and fitter. I also used to be lazy, but now I train every day and I enjoy it. My teachers say that my schoolwork is better now. I used to be bad at it, but now I get good marks all the time. Before I started doing judo, I used to have no friends. I don't know why. Now I have lots. I also used to be afraid of competitions and exams. Now I really enjoy competing against other people, and I hate losing. One day, I hope to do judo for Iraq.\n\nC. Find words that mean the following:\n1. what kind of person you are\n2. the opposite of 'shyness'\n3. practise\n\nTalking about changes\nI used to be shy, but now I'm confident.\nI used to have no friends, but now I have lots.\nTalk about things you used to do but don't do anymore.",
             "sections": [
               {
                 "kind": "reading",
@@ -3918,7 +4366,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 52,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 52 و 53): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 7: Changes (Activity Book pp. 52-53)\n\nExercise C (Page 52): Vocabulary Definitions:\n1. what kind of person you are -> personality\n2. the opposite of 'shyness' -> confidence\n3. practise a sport -> train\n\nExercise 1 (Page 52): Saad's Changes with (Used to):\n• Example: I used to be shy, but now I'm confident.\na. I used to be very unfit, but now I am strong and much fitter.\nb. I used to be often ill, but now I rarely get sick and feel healthy.\nc. I used to be lazy, but now I train every day and enjoy it.\nd. I used to be afraid of competitions, but now I enjoy competing and hate losing.\n\nExercise 2 (Page 52): Personal Changes with (Used to):\na. I used to dislike green vegetables, but now I eat lots of salad.\nb. I used to go to bed early, but now I stay up reading until ten.\nc. I used to be afraid of the dark, but now I am brave.\nd. I used to watch cartoons all day, but now I play basketball.\n\nWriting Tip 2 & Exercise 3 & 4 (Page 53): Topic Sentences and Model Essays:\n• Topic A: Why people should do sport (Health, fitness, teamwork, stress relief).\n• Topic B: A sport you do and how it has changed you (Swimming journey and confidence).",
+            "text": "Unit 3 Lesson 7: Changes (Activity Book pp. 52–53)\n\nExercise C (Page 52): Find words that mean the following (Vocabulary from Student's Book page 34).\n1. what kind of person you are -> personality (الشخصية)\n2. the opposite of 'shyness' -> confidence (الثقة بالنفس)\n3. practise a sport -> train (يتدرب)\n\nExercise 1 (Page 52): How many sentences can you make about Saad using used to? Use the words and phrases from the box.\n[Box: afraid of competitions | confident | fit | hate losing | lazy | often ill | shy | strong | train every day | unfit]\nExample: I used to be shy, but now I'm confident. -> I used to be shy, but now I'm confident. (كنت خجولاً في الماضي، لكني الآن واثق من نفسي).\na. Fitness and strength (unfit / fit / strong): -> I used to be very unfit and weak, but now I am strong and much fitter. (كنت قليل اللياقة وضعيفاً، لكني الآن قوي وأكثر لياقة بكثير).\nb. Health and illness (often ill / healthy): -> I used to be often ill, but now I rarely get sick and I feel healthy. (كنت أمرض كثيراً، لكني الآن نادراً ما أمرض وأشعر بالصحة).\nc. Activity and training (lazy / train every day): -> I used to be lazy, but now I train every day and I enjoy it. (كنت كسولاً، لكني الآن أتدرب كل يوم وأستمتع بذلك).\nd. Competitions (afraid of competitions / hate losing): -> I used to be afraid of competitions, but now I really enjoy competing and I hate losing. (كنت أخشى المنافسات، لكني الآن أستمتع بالمنافسة وأكره الخسارة).\n\nExercise 2 (Page 52): Make notes about how you have changed. Then write sentences.\nExample: hate cheese -> love cheese -> I used to hate cheese, but now I love it. (كنت أكره الجبن، لكني الآن أحبه).\na. Food habit (vegetables / healthy food): -> I used to dislike green vegetables, but now I eat lots of salad every day.\nb. Sleep routine (bed time): -> I used to go to bed early at eight o'clock, but now I stay up reading until ten.\nc. Fears (fear of dark / heights): -> I used to be afraid of the dark, but now I sleep comfortably with the light off.\nd. Spare time hobbies (cartoons / sport): -> I used to watch cartoons all day, but now I play basketball with my friends.\n\nExercise 3 (Page 53): Write a paragraph about one of these (Why people should do sport / A sport you do or play and how it has changed you).\nTopic A: Why people should do sport (لماذا ينبغي على الناس ممارسة الرياضة): -> I think that everybody should do regular sport to stay healthy and happy.\n\nFirst of all, doing sport is essential for our physical fitness. It strengthens our muscles and heart and prevents many illnesses. Furthermore, regular exercise helps us maintain a healthy weight and sleep much better at night. Secondly, sport is fantastic for our mental well-being and social life. When we play team games like football or volleyball, we make new friends, learn cooperation, and build self-confidence. Finally, exercise relieves school stress and gives us energy to concentrate on our studies. In conclusion, taking up a sport is the best decision anyone can make for a healthy, active life.\nTopic B: A sport you do and how it has changed you (رياضة تمارسها وكيف غيرت حياتك): -> Swimming has completely changed my personality and my health.\n\nI started taking swimming lessons two years ago at the local sports centre. Before that, I used to be very unfit and lazy. I used to spend hours sitting on the sofa playing video games, and I was often tired and got headaches. Now, I go to the pool three times a week, and I am much stronger, fitter, and full of energy. Swimming has also given me great confidence. I used to be very shy when meeting new people, but now I have made many wonderful friends in the swimming team. I really love swimming, and my dream is to compete for Iraq one day.",
             "exercises": [
               {
                 "id": "u3_l7_exC",
@@ -3946,7 +4394,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l7_ex1",
                 "num": "Exercise 1 (Page 52)",
-                "title": "How many sentences can you make about Saad using used to? Use words from the box.",
+                "title": "How many sentences can you make about Saad using used to? Use the words and phrases from the box.",
                 "title_ar": "كوّن جملاً عن التغيرات في حياة سعد باستخدام صيغة (used to ..., but now ...):",
                 "words_box": [
                   "afraid of competitions",
@@ -4023,8 +4471,8 @@ window.CURRICULUM_DATA = [
               },
               {
                 "id": "u3_l7_ex3",
-                "num": "Exercise 3 & 4 (Page 53)",
-                "title": "Writing tip 2: Topic sentences & Paragraph Writing.",
+                "num": "Exercise 3 (Page 53)",
+                "title": "Write a paragraph about one of these (Why people should do sport / A sport you do or play and how it has changed you).",
                 "title_ar": "مهارات الكتابة: صياغة الجملة المفتاحية (Topic Sentence) ومخطط الأفكار وكتابة المقال:",
                 "questions": [
                   {
@@ -4035,7 +4483,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Topic B: A sport you do and how it has changed you (رياضة تمارسها وكيف غيرت حياتك):",
                     "q_ar": "المقال النموذجي للموضوع الثاني:",
-                    "a": "Doing swimming has completely changed my personality and my health.\n\nI started taking swimming lessons two years ago at the local sports centre. Before that, I used to be very unfit and lazy. I used to spend hours sitting on the sofa playing video games, and I was often tired and got headaches. Now, I go to the pool three times a week, and I am much stronger, fitter, and full of energy. Swimming has also given me great confidence. I used to be very shy when meeting new people, but now I have made many wonderful friends in the swimming team. I really love swimming, and my dream is to compete for Iraq one day."
+                    "a": "Swimming has completely changed my personality and my health.\n\nI started taking swimming lessons two years ago at the local sports centre. Before that, I used to be very unfit and lazy. I used to spend hours sitting on the sofa playing video games, and I was often tired and got headaches. Now, I go to the pool three times a week, and I am much stronger, fitter, and full of energy. Swimming has also given me great confidence. I used to be very shy when meeting new people, but now I have made many wonderful friends in the swimming team. I really love swimming, and my dream is to compete for Iraq one day."
                   }
                 ]
               }
@@ -4090,12 +4538,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 54,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 54 و 55): التمارين والحلول النموذجية المعتمدة",
-            "text": "Unit 3 Lesson 8: Have fun with words! (Activity Book pp. 54-55)\n\nExercise 1 (Page 54): /b/ Tongue-twister:\nBashir bought big brown balloons and broke them badly!\n\nExercise 2 (Pages 54-55): Sound Patterns:\na. /f/: Five fresh fried fish fell from Fatima's frying pan.\nb. /g/: The girl gave green grass to the gentle goat.\nc. /h/: Happy Harry has a huge hairy hippo.\nd. /r/: Rashid ran round the red running track.\ne. /s/: Sam saw six striped socks soaking in soap.\n\nExercise 3 (Page 55): Word Tree Crossword Puzzle:\na. ADVANCED (V)\nb. SCORE (O)\nc. FINAL (L)\nd. LOSE (L)\ne. SECOND (E)\nf. OLYMPIC (Y)\ng. BEAT (B)\nh. RACE (A)\ni. MEDAL (L)\nj. GOAL (L)\nHidden word in shaded column: VOLLEYBALL",
+            "text": "Unit 3 Lesson 8: Have Fun with Words! (Activity Book pp. 54–55)\n\nExercise 1 (Page 54): Work with a partner. Write a tongue-twister with the sound 'b'. Follow the steps in your Student's Book.\nCreate a /b/ tongue-twister following Student's Book steps: -> Bashir bought big brown balloons and broke them badly! (اشترى بشير بالونات بنية كبيرة وفجّرها بقوة!)\n\nExercise 2 (Pages 54-55): Make tongue-twisters with the sounds in the groups of words a-e.\na. /f/ sound (fish, fried, fell): -> Five fresh fried fish fell from Fatima's frying pan. (خمس سمكات مقلية طازجة سقطت من مقلاة فاطمة).\nb. /g/ sound (grass, green, gave): -> The girl gave green grass to the gentle goat. (أعطت الفتاة عشباً أخضر للعنزة اللطيفة).\nc. /h/ sound (Harry, happy, has): -> Happy Harry has a huge hairy hippo. (هاري السعيد لديه فرس نهر ضخم كثيف الشعر).\nd. /r/ sound (Rashid, red, ran): -> Rashid ran round the red running track. (ركض رشيد حول مضمار الجري الأحمر).\ne. /s/ sound (socks, six, saw): -> Sam saw six striped socks soaking in soap. (شاهد سام ستة جوارب مخططة منقوعة في رغوة الصابون).\n\nExercise 3 (Page 55): Write the missing words and fill in the word tree.\na. The opposite of 'beginners' (8 letters): -> A D [V] A N C E D (متقدمون)\nb. At the end of the game, the ... was Kirkuk 2, Babil 1 (5 letters): -> S C [O] R E (النتيجة)\nc. The last game in a competition (5 letters): -> F I N A [L] (المباراة النهائية)\nd. The opposite of 'win' (4 letters): -> [L] O S E (يخسر)\ne. It comes after 'first' (6 letters): -> S [E] C O N D (المركز الثاني)\nf. The ... Games take place every four years (7 letters): -> O L [Y] M P I C (الألعاب الأولمبية)\ng. The opposite of 'lose to' (4 letters): -> [B] E A T (يهزم)\nh. You have to run fast in the 100 metres ... (4 letters): -> R [A] C E (سباق)\ni. Athletes win a ... if they come first, second or third (5 letters): -> M E D A [L] (ميدالية)\nj. A point in football (4 letters): -> G O A [L] (هدف)\nWhich game is this? (الرياضة المخفية في العمود المظلل): -> 🏐 V - O - L - L - E - Y - B - A - L - L ➔ VOLLEYBALL (الكرة الطائرة)",
             "exercises": [
               {
                 "id": "u3_l8_ex1",
                 "num": "Exercise 1 (Page 54)",
-                "title": "Write a tongue-twister with the sound 'b'.",
+                "title": "Work with a partner. Write a tongue-twister with the sound 'b'. Follow the steps in your Student's Book.",
                 "title_ar": "اكتب جملة التواء لسان (Tongue-twister) باستخدام صوت الحرف /b/ باتباع الخطوات المنهجية:",
                 "questions": [
                   {
@@ -4141,7 +4589,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l8_ex3",
                 "num": "Exercise 3 (Page 55)",
-                "title": "Write the missing words and fill in the word tree puzzle.",
+                "title": "Write the missing words and fill in the word tree.",
                 "title_ar": "اكتب الكلمات الناقصة في شجرة الكلمات واكتشف اللعبة الرياضية المخفية في العمود المظلل:",
                 "questions": [
                   {
@@ -4227,7 +4675,7 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "tips",
-                "title": "1. Talking about which sports you would like to do or play",
+                "title": "ملخص مهارات وقواعد الوحدة الثالثة (Unit 3 Round up 1–6)",
                 "text": "1. Talking about which sports you would like to do or play\n• What sports would you like to do?\n• I'd like to play tennis.\n• I'd like to do athletics.\n\n2. Asking and answering questions about a timetable\n• When is the advanced horse riding class?\n• On Saturday, from three o'clock to five o'clock in the afternoon.\n\n3. Asking and answering questions about how good people are at sport\n• How good are you at volleyball?\n• I'm quite good, but I'd like to practise.\n• I've never played volleyball. I'd like to learn.\n\n4. Saying numbers and years\n• 28.28 seconds: twenty-eight point two eight seconds\n• 1996: nineteen ninety-six\n• 2015: two thousand and fifteen\n\n5. Describing changes\nI used to have no friends, but now I have lots.\nI used to be lazy, but now I work hard.\n\n6. And you have ...\n• used information from conversations to fill in a timetable.\n• performed a conversation.\n• written sentences to make a story.\n• practised finding information quickly in texts.\n• found new words and worked out their meanings as you read.\n• written a paragraph."
               }
             ]
@@ -4237,7 +4685,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 56,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 56): مراجعة الوحدة الشاملة والحلول النموذجية",
-            "text": "Unit 3 Lesson 9: Unit 3 Round up (Activity Book p. 56)\n\nExercise 1 (Page 56): Verbs with Sports in Correct Tenses:\na. was playing tennis (past continuous)\nb. went horse riding (past simple)\nc. has done / has been doing judo (present perfect)\nd. used to go horse riding (used to)\ne. do gymnastics (infinitive after should)\nf. does judo (present simple routine)\ng. was doing gymnastics (past continuous)\nh. has played / has been playing football (present perfect with since)\n\nExercise 2 (Page 56): Irregular Verb Table:\n• lose -> lost -> lost\n• win -> won -> won\n• beat -> beat -> beaten\n• run -> ran -> run\n• hit -> hit -> hit\n• throw -> threw -> thrown\n\nExercise 3 (Page 56): Complete Sentences from Box:\na. beginners'\nb. at / trains\nc. for\nd. information / leaflet\ne. timetable",
+            "text": "Unit 3 Round Up (Activity Book p. 56)\n\nExercise 1 (Page 56): Complete the sentences. Use the correct form of the verbs from the box [do, go, play].\n[Box: do | go | play]\na. When you phoned the sports centre, I ________ tennis. -> was playing (ماضي مستمر لوجود when مقاطعة لحدث مستمر: was playing tennis)\nb. My brother and I ________ horse riding last weekend. -> went (ماضي بسيط لوجود last weekend: went horse riding)\nc. Saad Salih ________ judo for two years. -> has done (or has been doing) judo (مضارع تام لوجود دلالة المدة for two years)\nd. I ________ horse riding a lot, but now I don't have a horse. -> used to go (صيغة used to go للعادة الماضية التي انقطعت لوجود but now)\ne. I think we should ________ more gymnastics at school. It's good for us. -> do (فعل مجرد بعد أداة النصيحة should: should do gymnastics)\nf. Ahmed ________ judo every Tuesday evening. -> does (مضارع بسيط للروتين المتكرر مع الفاعل المفرد Ahmed: does judo)\ng. Muna ________ gymnastics, but she hurt her back. -> was doing (or did) gymnastics\nh. Bill ________ football since he was five years old. -> has played (or has been playing) football (مضارع تام لوجود since)\n\nExercise 2 (Page 56): Complete the table.\n1. lose (يخسر): -> lose ➔ lost ➔ lost\n2. win (يفوز): -> win ➔ won ➔ won\n3. beat (يهزم): -> beat ➔ beat ➔ beaten\n4. run (يركض): -> run ➔ ran ➔ run\n5. hit (يضرب): -> hit ➔ hit ➔ hit\n6. throw (يرمي): -> throw ➔ threw ➔ thrown\n\nExercise 3 (Page 56): Complete the sentences. Use the words from the box.\n[Box: at | beginners' | for | information | leaflet | timetable | trains]\na. I have never done any sport before, so I'll go to the ________ class. -> beginners' (المبتدئين)\nb. Bill is very good ________ athletics because he ________ every day. -> at / trains (good at athletics / trains every day)\nc. Our teacher says that gymnastics is good ________ us. -> for (good for us - مفيد لصحتنا)\nd. I phoned the sports centre to get more ________, and they sent me a ________ about what they do there. -> information / leaflet (مزيد من المعلومات / نشرة تعريفية)\ne. If you don't know when the class starts, look at the ________. -> timetable (جدول المواعيد)",
             "exercises": [
               {
                 "id": "u3_l9_ex1",
@@ -4295,7 +4743,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l9_ex2",
                 "num": "Exercise 2 (Page 56)",
-                "title": "Complete the table with Irregular Verb forms (Present, Past, Past participle).",
+                "title": "Complete the table.",
                 "title_ar": "أكمل جدول تصريف الأفعال الشاذة غير القياسية (المضارع، الماضي، التصريف الثالث):",
                 "questions": [
                   {
@@ -4333,7 +4781,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l9_ex3",
                 "num": "Exercise 3 (Page 56)",
-                "title": "Complete the sentences. Use words from the box.",
+                "title": "Complete the sentences. Use the words from the box.",
                 "title_ar": "أكمل الجمل بالكلمات المناسبة من الصندوق (at, beginners', for, information, leaflet, timetable, trains):",
                 "words_box": [
                   "at",
@@ -4420,7 +4868,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 57,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 57): أسئلة القصة الاستيعابية والحلول النموذجية",
-            "text": "Unit 3 Lesson 10: Story Time: Jad and Johnny - The football match (Activity Book p. 57)\n\nExercise 1 (Page 57): Story Analysis Card:\n• Title: Jad and Johnny - The football match\n• Characters: Johnny, Jad, Tom, Aziz, Paolo, Marcus, and the Munich Under-12 girls team.\n• What it is about: The boys visit the Allianz Arena in Munich. Overconfident Aziz challenges young German girls to a match, but the girls beat them 9-0! Later, they watch Bayern Munich vs Real Madrid, where a stray ball hits Johnny in the face.\n• Why I liked it: Humorous, teaches not to underestimate opponents and shows that team practice beats boastfulness.\n• New words: stadium, trophy room, goalkeeper, pitch, league, Under-12s, stray ball.\n\nExercise 2 (Page 57): True or False Statements:\na. False (Allianz Arena seen from Austria, not space)\nb. True (Bayern Munich is a great team with nearly 100 trophies)\nc. False (Played against Under-12 girls team, not boys)\nd. True (Aziz played for school team in Algeria)\ne. False (Lost 9-0, not 4-0)\nf. True (Disappointed about losing)\ng. False (Johnny got hit in the face, not Marcus)",
+            "text": "Unit 3 Story Time: Jad and Johnny – The Football Match (Activity Book p. 57)\n\nExercise 1 (Page 57): Read the story and complete the information below (Story Analysis Card).\na. Title -> Jad and Johnny - The football match (جاد وجوني: مباراة كرة القدم)\nb. Characters -> Johnny, Jad, Tom, Aziz, Paolo, Marcus, the Bayern Munich coach, and the girls of the Munich Under-12's team.\nc. What it is about -> The boys visit the famous Allianz Arena in Munich. Overconfident Aziz challenges a team of young Under-12 German girls to a match, but the girls beat them thoroughly 9-0! Later, the boys watch a thrilling Bayern Munich vs Real Madrid match, where Johnny gets hit humorously in the face by a stray ball.\nd. Why I liked / didn't like the story -> I really liked the story because it is very funny, realistic, and teaches an important lesson: never underestimate opponents based on age or gender, and remember that fitness and team practice beat boastful words.\ne. New words -> stadium (ملعب), trophy room (غرفة الكؤوس والجوائز), pitch (أرضية الملعب), tracksuit (بدلة تدريب رياضية), Under-12s (فئة تحت 12 عاماً), goalkeeper (حارس مرمى), gasped (شهق من الدهشة), stray ball (كرة طائشة).\n\nExercise 2 (Page 57): Are the statements true or false? Write T or F.\na. The Allianz Arena can be seen from space. -> F (False - When the lights are turned on, it can be seen from Austria, not from space).\nb. Bayern Munich is a good team. -> T (True - They have nearly a hundred trophies in their trophy room, including league titles and Champions League cups).\nc. The boys play football against the Munich Under-12's boys team. -> F (False - They played against the Munich Under-12's girls team).\nd. Aziz plays football for his school team. -> F (False - He used to play for his school team in Algeria in the past, not anymore — قد تقبل بعض المصادر الإجابة T إشارةً إلى لعبه لفريق مدرسته سابقاً).\ne. The boys lose the football match 4-0. -> F (False - The score was 4-0 after ten minutes, but they lost 9-0 by the end of the match).\nf. The boys are disappointed about losing the match. -> T (True - The text states: 'By the end of the match, they won 9-0! We were all very tired and disappointed').\ng. Marcus gets hit in the face with a ball. -> F (False - Johnny got hit in the face with the stray ball, and Marcus joked: 'Why didn't you catch it, Johnny? Use your hands!').",
             "exercises": [
               {
                 "id": "u3_l10_ex1",
@@ -4479,7 +4927,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. Aziz plays football for his school team.",
                     "q_ar": "عزيز يلعب كرة القدم لفريق مدرسته:",
-                    "a": "T (True - He used to play for his school team in Algeria and said he was the best player)."
+                    "a": "F (False - He used to play for his school team in Algeria in the past, not anymore — قد تقبل بعض المصادر الإجابة T إشارةً إلى لعبه لفريق مدرسته سابقاً)."
                   },
                   {
                     "q": "e. The boys lose the football match 4-0.",
@@ -4537,12 +4985,12 @@ window.CURRICULUM_DATA = [
             "id": 52602,
             "page": 40,
             "heading": "Project 2: Different sports (p. 40)",
-            "text": "D. Read about three people and complete the table.\n\nMason:\nHello. My name is Mason. I'm 12, and I'm from England. I like lots of different sports, but my favourite sport is swimming. I think it's because I love being in the water. I go swimming twice a week, but I'm not very good at it!\n\nDania:\nHi there, I'm Dania. I'm from Iraq, and I'm 12 years old. My favourite sport is athletics. I like it because I love running. I do athletics three times a week, and I'm quite good at it. I usually do athletics with my friends, but I sometimes go with my brother.\n\nOtto:\nHi. My name is Otto. I'm 13, and I'm from Germany. My favourite sport is football because I like playing in a team. I'm very good at football, and I play on the school football team. We practise twice a week, and we play a match at three o'clock every Saturday.\n\nE. Which of the sports from the magazine article do you think Mason, Dania and Otto would like to try? Why?",
+            "text": "D. Read about three people and complete the table.\n\n| Name | Age | Country | Favourite sport | How often? | How good? |\n| --- | --- | --- | --- | --- | --- |\n| Mason | 12 | | | twice a week | |\n| Dania | | Iraq | | | quite good |\n| Otto | | | football | | |\n\nMason:\nHello. My name is Mason. I'm 12, and I'm from England. I like lots of different sports, but my favourite sport is swimming. I think it's because I love being in the water. I go swimming twice a week, but I'm not very good at it!\n\nDania:\nHi there, I'm Dania. I'm from Iraq, and I'm 12 years old. My favourite sport is athletics. I like it because I love running. I do athletics three times a week, and I'm quite good at it. I usually do athletics with my friends, but I sometimes go with my brother.\n\nOtto:\nHi. My name is Otto. I'm 13, and I'm from Germany. My favourite sport is football because I like playing in a team. I'm very good at football, and I play on the school football team. We practise twice a week, and we play a match at three o'clock every Saturday.\n\nE. Which of the sports from the magazine article do you think Mason, Dania and Otto would like to try? Why?",
             "sections": [
               {
                 "kind": "questions",
                 "title": "أسئلة ونشاطات الكتاب",
-                "text": "D. Read about three people and complete the table."
+                "text": "D. Read about three people and complete the table.\n\n| Name | Age | Country | Favourite sport | How often? | How good? |\n| --- | --- | --- | --- | --- | --- |\n| Mason | 12 | | | twice a week | |\n| Dania | | Iraq | | | quite good |\n| Otto | | | football | | |"
               },
               {
                 "kind": "reading",
@@ -4560,7 +5008,7 @@ window.CURRICULUM_DATA = [
             "id": 5261,
             "page": 40,
             "heading": "Project 2: Different Sports - Student Profiles & Table (صفحة 40)",
-            "text": "Read about three people and complete the table (Student Book p. 40):\n\n• Mason (12 years old, England):\n\"Hello. My name is Mason. I'm 12, and I'm from England. I like lots of different sports, but my favourite sport is swimming. I think it's because I love being in the water. I go swimming twice a week, but I'm not very good at it!\"\n\n• Dania (12 years old, Iraq):\n\"Hi there, I'm Dania. I'm from Iraq, and I'm 12 years old. My favourite sport is athletics because I love running. I do athletics three times a week, and I'm quite good at it. I usually do athletics with my friends, but I sometimes go with my brother.\"\n\n• Otto (13 years old, Germany):\n\"Hi. My name is Otto. I'm 13, and I'm from Germany. My favourite sport is football because I like playing in a team. I'm very good at football, and I play on the school football team. We practise twice a week, and we play a match at three o'clock every Saturday.\"",
+            "text": "Read about three people and complete the table (Student Book p. 40):\n\n• Mason (12 years old, England):\n\"Hello. My name is Mason. I'm 12, and I'm from England. I like lots of different sports, but my favourite sport is swimming. I think it's because I love being in the water. I go swimming twice a week, but I'm not very good at it!\"\n\n• Dania (12 years old, Iraq):\n\"Hi there, I'm Dania. I'm from Iraq, and I'm 12 years old. My favourite sport is athletics. I like it because I love running. I do athletics three times a week, and I'm quite good at it. I usually do athletics with my friends, but I sometimes go with my brother.\"\n\n• Otto (13 years old, Germany):\n\"Hi. My name is Otto. I'm 13, and I'm from Germany. My favourite sport is football because I like playing in a team. I'm very good at football, and I play on the school football team. We practise twice a week, and we play a match at three o'clock every Saturday.\"",
             "exercises": [
               {
                 "id": "u3_l11_sb_p40",
@@ -4587,7 +5035,7 @@ window.CURRICULUM_DATA = [
             "id": 527,
             "page": 41,
             "heading": "Project 2: The sports survey (p. 41)",
-            "text": "A. Umar and Ali are talking about sport. Listen and answer the questions.\n1. What do they disagree about?\n2. What is a survey?\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQ1: What sports _______¹ you do?\nQ2: What is your _______² sport?\nQ3: How _______³ do you do sport?\nQ4: Which new sport _______⁴ you _______⁵ to try?\n\nC. Umar and Ali have finished their survey. Here are the results of one of their questions. Which question is it?\n• Every day: 7\n• Three to six times a week: 4\n• Twice a week: 11\n• Once a week: 4\n• Less than once a week: 8\n• Never: 2\n\nD. Look at the results again and answer the questions.\n1. How many people did they ask?\n2. How many people do sport twice a week?\n3. How many people never do sport?",
+            "text": "A. Umar and Ali are talking about sport. Listen and answer the questions.\n1. What do they disagree about?\n2. What is a survey?\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQ1: What sports _______¹ you do?\nQ2: What is your _______² sport?\nQ3: How _______³ do you do sport?\nQ4: Which new sport _______⁴ you _______⁵ to try?\n\nC. Umar and Ali have finished their survey. Here are the results of one of their questions. Which question is it?\n\n• Every day: 7\n• Three to six times a week: 4\n• Twice a week: 11\n• Once a week: 4\n• Less than once a week: 8\n• Never: 2\n\nD. Look at the results again and answer the questions.\n1. How many people did they ask?\n2. How many people do sport twice a week?\n3. How many people never do sport?",
             "sections": [
               {
                 "kind": "questions",
@@ -4610,7 +5058,7 @@ window.CURRICULUM_DATA = [
             "id": 52702,
             "page": 42,
             "heading": "Project 2: The sports survey (p. 42)",
-            "text": "E. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\n1. What is the most popular sport?\n2. What is the least popular sport?\n3. How many people want to try surfing?\n4. How many people want to try skateboarding?\n5. How many people don't want to try any of the new sports?\n\nChart 1 (What is your favourite sport?): football, volleyball, swimming, basketball, karate, tennis\nChart 2 (Which new sport would you like to try?): surfing, Ultimate, skateboarding, none of these\n\nNow do your own class survey with a partner for the school magazine. Follow the instructions.\n1. Decide on three things you want to know about your classmates' interests and habits.\n2. Write your three questions. Check the grammar and punctuation.\n3. Decide who will ask the questions and who will note down the answers.\n4. Ask your three questions to everyone in the class. Note down all the answers.\n5. Use charts to show the results of your survey.\n6. Present your survey results to the class.",
+            "text": "E. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\n1. What is the most popular sport?\n2. What is the least popular sport?\n3. How many people want to try surfing?\n4. How many people want to try skateboarding?\n5. How many people don't want to try any of the new sports?\n\nChart 1 (What is your favourite sport? – pie chart from largest to smallest): football, volleyball, swimming, basketball, karate, tennis\nChart 2 (Which new sport would you like to try? – bar chart): surfing (9), Ultimate (7), skateboarding (13), none of these (7)\n\nNow do your own class survey with a partner for the school magazine. Follow the instructions.\n1. Decide on three things you want to know about your classmates' interests and habits.\n2. Write your three questions. Check the grammar and punctuation.\n3. Decide who will ask the questions and who will note down the answers.\n4. Ask your three questions to everyone in the class. Note down all the answers.\n5. Use charts to show the results of your survey.\n6. Present your survey results to the class.",
             "sections": [
               {
                 "kind": "questions",
@@ -4618,9 +5066,9 @@ window.CURRICULUM_DATA = [
                 "text": "E. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\n1. What is the most popular sport?\n2. What is the least popular sport?\n3. How many people want to try surfing?\n4. How many people want to try skateboarding?\n5. How many people don't want to try any of the new sports?"
               },
               {
-                "kind": "reading",
-                "title": "نص القراءة (Reading)",
-                "text": "Chart 1 (What is your favourite sport?): football, volleyball, swimming, basketball, karate, tennis\nChart 2 (Which new sport would you like to try?): surfing, Ultimate, skateboarding, none of these"
+                "kind": "notice",
+                "title": "الرسوم والبيانات الإحصائية (Charts 1–2)",
+                "text": "Chart 1 (What is your favourite sport? – pie chart from largest to smallest): football, volleyball, swimming, basketball, karate, tennis\nChart 2 (Which new sport would you like to try? – bar chart): surfing (9), Ultimate (7), skateboarding (13), none of these (7)"
               },
               {
                 "kind": "questions",
@@ -4649,7 +5097,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "3. How many people want to try surfing? 4. Skateboarding? 5. None of these?",
                     "q_ar": "كم عدد الطلاب الراغبين في تجربة ركوب الأمواج، والتزلج على الألواح، أو لا شيء منها؟",
-                    "a": "• Surfing: 9 students\n• Skateboarding: 14 students\n• Don't want to try any of the new sports (none of these): 7 students"
+                    "a": "• Surfing: 9 students\n• Skateboarding: 13 students\n• Don't want to try any of the new sports (none of these): 7 students"
                   }
                 ]
               }
@@ -4662,12 +5110,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 64,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 64): الأنشطة الإضافية الموسعة والحلول النموذجية",
-            "text": "Unit 3 Lesson 11: Extra activities (Activity Book p. 64)\n\nExercise 1 (Page 64): Track 38 Sports Weekend Timetable:\n• Classes Y/N: Athletics (Adv N, Beg Y); Gymnastics (Adv Y, Beg Y); Judo (Adv N, Beg N); Karate (Adv Y, Beg Y); Swimming (Adv N, Beg N); Tennis (Adv Y, Beg N).\n• Saturday (Beginners): 10-12 Karate; 2-4 Athletics; 5-7 Gymnastics.\n• Sunday (Advanced): 10-12 Gymnastics; 2-4 Karate; 5-7 Tennis.\n\nExercise 2 (Page 64): Babil vs Kirkuk Cup Final:\na. final, b. score, c. kicked, d. won, e. cup, f. beaten, g. scored, h. goals, i. lost.",
+            "text": "Unit 3 Extra Activities (Activity Book p. 64)\n\nExercise 1 (Page 64): Listen. Which classes are going to be in the Sports Weekend? Write Y for 'yes', and N for 'no'. Then fill in the timetable.\nWrite Y for Yes and N for No: -> • a. Athletics: Advanced ➔ N\n• b. Athletics: Beginners ➔ Y (Saturday 2-4)\n• c. Gymnastics: Advanced ➔ Y (Sunday 10-12)\n• d. Gymnastics: Beginners ➔ Y (Saturday 5-7)\n• e. Judo: Advanced ➔ N\n• f. Judo: Beginners ➔ N\n• g. Karate: Advanced ➔ Y (Sunday 2-4)\n• h. Karate: Beginners ➔ Y (Saturday 10-12)\n• i. Swimming: Advanced ➔ N\n• j. Swimming: Beginners ➔ N\n• k. Tennis: Advanced ➔ Y (Sunday 5-7)\n• l. Tennis: Beginners ➔ N\nSports Weekend Timetable (جدول عطلة نهاية الأسبوع الرياضية): -> 📅 Saturday (Beginners only):\n• 10:00 - 12:00 ➔ Karate (Beginners)\n• 2:00 - 4:00 ➔ Athletics (Beginners)\n• 5:00 - 7:00 ➔ Gymnastics (Beginners)\n\n📅 Sunday (Advanced only):\n• 10:00 - 12:00 ➔ Gymnastics (Advanced)\n• 2:00 - 4:00 ➔ Karate (Advanced)\n• 5:00 - 7:00 ➔ Tennis (Advanced)\n\nExercise 2 (Page 64): Complete the paragraph. Use the words from the box.\n[Box: beaten | cup | final | goals | kicked | lost | score | scored | won]\nBabil played Kirkuk in the ________^a of the Iraqi School's competition. -> final (المباراة النهائية)\nAfter 85 minutes, the ________^b was Babil 0, Kirkuk 0. -> score (النتيجة)\nThen the ball came to Hasan. He ________^c it past the Kirkuk goalkeeper. -> kicked (سدد / ركل الكرة)\n'Babil 1, Kirkuk 0!' shouted Hasan. 'We've ________^d the ________^e! We've ________^f Kirkuk!' -> won^d the cup^e! We've beaten^f Kirkuk! (فزنا بالكأس! هزمنا كركوك!)\nUnfortunately, Kirkuk ________^g two ________^h very quickly after that and Babil ________^i the game 1-2. -> scored^g two goals^h very quickly after that and Babil lost^i the game 1-2. (سجلت كركوك هدفين بسرعة وخسرت بابل المباراة 1-2)",
             "exercises": [
               {
                 "id": "u3_l11_ex1",
                 "num": "Exercise 1 (Page 64)",
-                "title": "Listen to Track 38. Which classes are going to be in the Sports Weekend? Write Y/N and fill the timetable.",
+                "title": "Listen. Which classes are going to be in the Sports Weekend? Write Y for 'yes', and N for 'no'. Then fill in the timetable.",
                 "title_ar": "استمع للتسجيل الصوتي 38 وحدد الدروس المقامة في عطلة نهاية الأسبوع الرياضية (Y أو N) واستكمل الجدول:",
                 "questions": [
                   {
@@ -4685,7 +5133,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u3_l11_ex2",
                 "num": "Exercise 2 (Page 64)",
-                "title": "Complete the paragraph about Babil vs Kirkuk final. Use the words from the box.",
+                "title": "Complete the paragraph. Use the words from the box.",
                 "title_ar": "أكمل النص حول المباراة النهائية بين بابل وكركوك باستخدام الكلمات التسع من الصندوق:",
                 "words_box": [
                   "beaten",
@@ -4716,7 +5164,7 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "'Babil 1, Kirkuk 0!' shouted Hasan. 'We've ________^d the ________^e! We've ________^f Kirkuk!'",
-                    "q_ar": "صاح حسن: لقد ... الـ ...! لقد ... كركوك!:",
+                    "q_ar": "صاح حسن: لقد ... الـ ...! لقد ... كركوك!",
                     "a": "won^d the cup^e! We've beaten^f Kirkuk! (فزنا بالكأس! هزمنا كركوك!)"
                   },
                   {
@@ -4749,7 +5197,7 @@ window.CURRICULUM_DATA = [
             "id": 530,
             "page": 43,
             "heading": "Lesson 1: Listening",
-            "text": "Remember! Listening can be hard work. You have to do it yourself. Nobody else can do it for you.\n\nA. Read the Listening tips.\n\nListening tip 1 – Look and listen for clues.\nThink about what you have to listen for. Are there any clues in the title, in the pictures, in the questions? If not, listen for clues in the text itself.\n\nB. Listen to two conversations.\nWhere are the people in each conversation? What are they doing?\n\nListening tip 2 – Keep listening!\nIf you don't understand a word or miss something, keep listening. Perhaps you can guess the word. Perhaps you don't need to know the meaning.\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\n'And now, sport. At the end of an exciting game at the new National Stadium, the score was ...'\n\nListening tip 3 – Write notes.\nWhen you have to listen and write answers, you don't have time to write sentences. You need to write notes first and write the complete answer later. Make your own abbreviations. Make sure you can understand them later!\n\nD. Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order?   fr. chick. – r. + sal. – choc. c. – app. ju.\n2. What did Mrs Andrews order?  gr. fish – frs. + sal. – fru. sal. – min. wat.",
+            "text": "Remember! Listening can be hard work. You have to do it yourself. Nobody else can do it for you.\n\nA. Read the Listening tips.\n\nListening tip 1 – Look and listen for clues.\nThink about what you have to listen for. Are there any clues in the title, in the pictures, in the questions? If not, listen for clues in the text itself.\n\nB. Listen to two conversations.\nWhere are the people in each conversation? What are they doing?\n\nListening tip 2 – Keep listening!\nIf you don't understand a word or miss something, keep listening. Perhaps you can guess the word. Perhaps you don't need to know the meaning.\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\n\n'And now, sport. At the end of an exciting game at the new National Stadium, the score was ...'\n\nListening tip 3 – Write notes.\nWhen you have to listen and write answers, you don't have time to write sentences. You need to write notes first and write the complete answer later. Make your own abbreviations. Make sure you can understand them later!\n\nD. Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order?   fr. chick. – r. & sal. – choc. c. – app. ju.\n2. What did Mrs Andrews order?  gr. fish – frs. & sal. – fru. sal. – min. wat.",
             "sections": [
               {
                 "kind": "tips",
@@ -4794,7 +5242,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "questions",
                 "title": "أسئلة ونشاطات الكتاب",
-                "text": "D. Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order?   fr. chick. – r. + sal. – choc. c. – app. ju.\n2. What did Mrs Andrews order?  gr. fish – frs. + sal. – fru. sal. – min. wat."
+                "text": "D. Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order?   fr. chick. – r. & sal. – choc. c. – app. ju.\n2. What did Mrs Andrews order?  gr. fish – frs. & sal. – fru. sal. – min. wat."
               }
             ]
           },
@@ -4804,21 +5252,21 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 58,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 58): مهارات الاستماع وتدوين الملاحظات والحلول النموذجية المعتمدة",
-            "text": "Unit 4 Lesson 1: Listening Skills & Strategies (Activity Book p. 58)\n\nExercise 1 (Page 58): Work out the student notes below (Restaurant Orders):\n1. What did Mr Andrews order?\n   Notes: fr. chck. — r. + sal. — choc. c. — app. ju.\n   Full answer: Fried chicken with rice and salad, chocolate cake, and apple juice.\n2. What did Mrs Andrews order?\n   Notes: gr. fish — fr-s. + sal. — fru. sal. — min. wat.\n   Full answer: Grilled fish with French fries and salad, fruit salad, and mineral water.\n\nExercise 2 (Page 58): Wendy's Health Problem & Topics Order:\na. What is Wendy's problem?\n   Answer: She can't sleep at night and she gets bad headaches all the time.\nb. Number the topics in the order you hear them:\n   1. Exams (الامتحانات)\n   2. Food and drink (الطعام والشراب)\n   3. Taking exercise (ممارسة الرياضة والتمارين)\n   4. Taking pills (تناول الحبوب والأدوية)\n\nExercise 3 (Page 58): Multiple Choice Comprehension (Wendy):\na. Does Wendy worry about exams? -> Never.\nb. Who thinks that Wendy does not have a problem? -> her parents.\nc. Why does Wendy not take any pills? -> She gets a stomach ache.\nd. What does Wendy have just before she goes to bed? -> a glass of lemonade and crisps.\ne. What should she have? -> a glass of warm milk or water.\nf. Why doesn't Wendy play tennis? -> She has too much schoolwork.\ng. How should she come to school? -> She should walk.\nh. How will this be good for Wendy? -> Her headaches will go away and she will sleep better.",
+            "text": "Unit 4 Lesson 1: Listening Review (Activity Book p. 58)\n\nExercise D (Page 58): Work out the student notes below. Then listen and check.\n1. What did Mr Andrews order? (fr. chick. – r. & sal. – choc. c. – app. ju.) -> Fried chicken with rice and salad, chocolate cake, and apple juice. (دجاج مقلي مع الأرز والسلطة، وكعكة الشوكولاتة، وعصير التفاح).\n2. What did Mrs Andrews order? (gr. fish – frs. & sal. – fru. sal. – min. wat.) -> Grilled fish with French fries and salad, fruit salad, and mineral water. (سمك مشوي مع البطاطا المقلية والسلطة، وسلطة فواكه، ومياه معدنية).\n\nExercise 1 (Page 58): Listen and answer the questions.\na. What is Wendy's problem? -> She can't sleep at night and she gets bad headaches all the time. (لا تستطيع النوم ليلاً وتعاني من صداع مستمر طوال الوقت).\nb. Number the topics in the order you hear them.\n(Taking pills / Food and drink / Taking exercise / Exams) -> 1. Exams (الامتحانات)\n2. Taking pills (تناول الحبوب والأدوية)\n3. Food and drink (الطعام والشراب)\n4. Taking exercise (ممارسة التمارين والرياضة)\n\n(الترتيب في المربعات: 2 Taking pills / 3 Food and drink / 4 Taking exercise / 1 Exams)\n\nExercise 2 (Page 58): Listen again. Tick (✓) the correct answers.\na. Does Wendy worry about exams? (never / sometimes / usually) -> never (لا تقلق أبداً - لأنها متفوقة في دراستها وتؤدي جيداً).\nb. Who thinks that Wendy does not have a problem? (her doctor / her friend / her parents) -> her parents (والداها).\nc. Why does Wendy not take any pills? (She has not been to the doctor / She gets a stomach ache / Her parents don't like pills) -> She gets a stomach ache (لأن الحبوب تسبب لها مغصاً وألماً في المعدة).\nd. What does Wendy have just before she goes to bed? (a glass of lemonade / dinner / a cup of tea) -> a glass of lemonade (كأس من الليموناضة، كما ذكرت في النص الصوتي أنها تتناول كيساً من رقائق البطاطا المقرمشة معها).\ne. What should she have? (a cup of coffee / some crisps / a glass of milk) -> a glass of milk (كأس من الحليب).\nf. Why doesn't Wendy play tennis? (She can't play tennis / She doesn't like tennis / She has too much schoolwork) -> She doesn't like tennis. (لأنها لا تحب التنس).\ng. How should she come to school? (by car / She should run / She should walk) -> She should walk (ينبغي عليها المشي على الأقدام ذهاباً وإياباً).\nh. How will this be good for Wendy? (She will sleep better / Her headaches will go away / She will get thinner) -> Her headaches will go away. (سيزول عنها الصداع).",
             "exercises": [
               {
                 "id": "u4_l1_ex1",
-                "num": "Exercise 1 (Page 58)",
+                "num": "Exercise D (Page 58)",
                 "title": "Work out the student notes below. Then listen and check.",
                 "title_ar": "حلل ودقق ملاحظات واختصارات الطالب التالية لتحديد طلبات الطعام في المطعم:",
                 "questions": [
                   {
-                    "q": "1. What did Mr Andrews order? (Notes: fr. chck. — r. + sal. — choc. c. — app. ju.)",
+                    "q": "1. What did Mr Andrews order? (fr. chick. – r. & sal. – choc. c. – app. ju.)",
                     "q_ar": "ماذا طلب السيد أندروز بناءً على ملاحظات الطالب المختصرة؟",
                     "a": "Fried chicken with rice and salad, chocolate cake, and apple juice. (دجاج مقلي مع الأرز والسلطة، وكعكة الشوكولاتة، وعصير التفاح)."
                   },
                   {
-                    "q": "2. What did Mrs Andrews order? (Notes: gr. fish — fr-s. + sal. — fru. sal. — min. wat.)",
+                    "q": "2. What did Mrs Andrews order? (gr. fish – frs. & sal. – fru. sal. – min. wat.)",
                     "q_ar": "ماذا طلبت السيدة أندروز بناءً على الملاحظات المختصرة؟",
                     "a": "Grilled fish with French fries and salad, fruit salad, and mineral water. (سمك مشوي مع البطاطا المقلية والسلطة، وسلطة فواكه، ومياه معدنية)."
                   }
@@ -4826,8 +5274,8 @@ window.CURRICULUM_DATA = [
               },
               {
                 "id": "u4_l1_ex2",
-                "num": "Exercise 2 (Page 58)",
-                "title": "Listen and answer the questions about Wendy.",
+                "num": "Exercise 1 (Page 58)",
+                "title": "Listen and answer the questions.",
                 "title_ar": "استمع وأجب عن الأسئلة المتعلقة بمشكلة ويندي الصحية ورتب الموضوعات:",
                 "questions": [
                   {
@@ -4836,15 +5284,15 @@ window.CURRICULUM_DATA = [
                     "a": "She can't sleep at night and she gets bad headaches all the time. (لا تستطيع النوم ليلاً وتعاني من صداع مستمر طوال الوقت)."
                   },
                   {
-                    "q": "b. Number the topics in the order you hear them in the conversation: Taking pills, Taking exercise, Food and drink, Exams.",
+                    "q": "b. Number the topics in the order you hear them.\n(Taking pills / Food and drink / Taking exercise / Exams)",
                     "q_ar": "رتب الموضوعات حسب تسلسل ورودها في المحادثة المسجلة:",
-                    "a": "1. Exams (الامتحانات)\n2. Food and drink (الطعام والشراب)\n3. Taking exercise (ممارسة التمارين والرياضة)\n4. Taking pills (تناول الأدوية والحبوب)"
+                    "a": "1. Exams (الامتحانات)\n2. Taking pills (تناول الحبوب والأدوية)\n3. Food and drink (الطعام والشراب)\n4. Taking exercise (ممارسة التمارين والرياضة)\n\n(الترتيب في المربعات: 2 Taking pills / 3 Food and drink / 4 Taking exercise / 1 Exams)"
                   }
                 ]
               },
               {
                 "id": "u4_l1_ex3",
-                "num": "Exercise 3 (Page 58)",
+                "num": "Exercise 2 (Page 58)",
                 "title": "Listen again. Tick (✓) the correct answers.",
                 "title_ar": "استمع مجدداً واختر الإجابة الصحيحة لكل من الأسئلة التالية:",
                 "questions": [
@@ -4866,17 +5314,17 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. What does Wendy have just before she goes to bed? (a glass of lemonade / dinner / a cup of tea)",
                     "q_ar": "ماذا تتناول ويندي مباشرة قبل ذهابها للنوم؟",
-                    "a": "a glass of lemonade (and crisps) (كأس من الليموناضة ورقائق البطاطا المقرمشة)."
+                    "a": "a glass of lemonade (كأس من الليموناضة، كما ذكرت في النص الصوتي أنها تتناول كيساً من رقائق البطاطا المقرمشة معها)."
                   },
                   {
                     "q": "e. What should she have? (a cup of coffee / some crisps / a glass of milk)",
                     "q_ar": "ما الذي ينبغي عليها تناوله بدلاً من ذلك ليلاً؟",
-                    "a": "a glass of milk (كأس من الحليب الدافئ)."
+                    "a": "a glass of milk (كأس من الحليب)."
                   },
                   {
                     "q": "f. Why doesn't Wendy play tennis? (She can't play tennis / She doesn't like tennis / She has too much schoolwork)",
                     "q_ar": "لماذا لا تلعب ويندي التنس؟",
-                    "a": "She has too much schoolwork (لأن لديها الكثير من الواجبات المدرسية)."
+                    "a": "She doesn't like tennis. (لأنها لا تحب التنس)."
                   },
                   {
                     "q": "g. How should she come to school? (by car / She should run / She should walk)",
@@ -4886,7 +5334,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "h. How will this be good for Wendy? (She will sleep better / Her headaches will go away / She will get thinner)",
                     "q_ar": "كيف ستفيد هذه التمارين المنتظمة ويندي؟",
-                    "a": "Her headaches will go away (سيزول عنها الصداع وستنام نوماً أفضل)."
+                    "a": "Her headaches will go away. (سيزول عنها الصداع)."
                   }
                 ]
               }
@@ -4915,7 +5363,7 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "tips",
-                "title": "Reading tip 2 – Before you read",
+                "title": "Reading tips 2–5",
                 "text": "Reading tip 2 – Before you read\nBefore you start reading, look at the title of the text.\nAsk yourself: What do I know about this topic?\nExample: This is the title of an article. What do you know about it?\nCleaner streets\n\nReading tip 3 – Finding different kinds of information\nRead the question or questions very carefully and ask yourself:\nWhat kind of information do I need from this text?\nIf you are looking for general meaning:\n• read the whole text quickly.\n• don't stop at words you don't know.\n• look for topic sentences.\nIf you have to find facts and figures quickly, ask yourself:\nAm I looking for an adjective, a name, a number, a time?\n\nReading tip 4 – New words\nDon't be afraid of new words. Perhaps you won't need to understand them. Perhaps you can work out the meaning. Look for clues in the same sentence or in other sentences.\nExamples:\nI am very, very shy. I am afraid to speak to the other students.\nWhen the teacher asks me a question, I go red.\nI have to share a computer with my brother. He always wants it when I need it.\n\nReading tip 5 – Collecting words\nCollect words in groups in your notebook:\n• nouns: the names of food, buildings, sports\n• adjectives: to describe feelings, places, people\n• adverbs: to describe how people do things, or how often\nYou will read more easily if you:\n• practise all the words you have learnt in class regularly and\n• if you learn more words by yourself.\nTry to learn five new words a day."
               }
             ]
@@ -4926,12 +5374,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 59,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 59): استراتيجيات القراءة واستيعاب نص الفريق الأخضر والحلول النموذجية",
-            "text": "Unit 4 Lesson 2: Reading Strategies & Cleaner Streets (Activity Book p. 59)\n\nExercise 1 (Page 59): Prediction before reading:\n• Heading: 'Cleaner streets'\n• Prediction: The text will be about cleaning up rubbish and litter from neighbourhood streets, voluntary community work, recycling, and making the district a cleaner, healthier, and nicer place to live.\n\nExercise 2 (Page 59): Comprehension Questions on 'Cleaner streets':\na. Why do you think the brothers and their helpers became known as the Green Team?\n   Answer: Because the colour green is associated with nature, cleanliness, and protecting the environment.\nb. How long did it take the Green Team to remove ten tonnes of rubbish from the streets?\n   Answer: In the first 365 days (in their first year).\nc. How many vans did the Green Team have by their third year?\n   Answer: Four vans.\nd. Name three things which prove the Green Team was a success:\n   1. More than 200 volunteers joined them to clean up the streets by the end of the first year.\n   2. They removed more than ten tonnes of rubbish and made the whole district a nicer and better-smelling place to live in.\n   3. Companies supported them with money and materials, they grew to have four vans, and the brothers appeared on local and national TV and radio talk shows.",
+            "text": "Unit 4 Lesson 2: Reading Review (Activity Book p. 59)\n\nExercise 1 (Page 59): Before you read the text in Exercise 2, look at the heading and note down what you think the text will be about.\nWhat do you think the text will be about from the heading 'Cleaner streets'? -> It will be about cleaning the streets, picking up rubbish and litter, young volunteers helping their community, and making the neighbourhood clean and environmentally friendly. (سيدور النص حول تنظيف الشوارع وجمع النفايات، وعمل تطوعي يقوم به الشباب لتحسين بيئة حيهم وجعله مكاناً صحياً وجميلاً للعيش).\n\nExercise 2 (Page 59): Read the questions and answer them using the text below.\n\nCleaner streets\nWhenever the weather was fine, the three Salih brothers went out and rode around the streets of their district. They tied large boxes onto their bicycles. They picked up all the rubbish they could see in the streets. Friends came and joined them. These friends told other friends, and by the end of the first year, there were more than 200 volunteers helping the Green Team clean up the streets.\nIn the first 365 days, the brothers and their helpers had removed more than ten tonnes of rubbish from the streets. Their work had created cleaner-looking and better-smelling streets. The whole district was a nicer place to live in.\nLater, companies took part and gave money and materials. By the end of the second year, the Green Team had grown and had four vans. The brothers appeared on radio talk shows and on local and national TV. The Green Team was a great success!\na. Why do you think the brothers and their helpers became known as the Green Team? -> Because the colour green represents nature, cleanliness, recycling, and protecting the environment. (لأن اللون الأخضر يرمز للطبيعة والنظافة وحماية البيئة وإعادة التدوير).\nb. How long did it take the Green Team to remove ten tonnes of rubbish from the streets? -> 365 days / one year. (استغرق ذلك 365 يوماً / سنة واحدة).\nc. How many vans did the Green Team have by their third year? -> Four vans. (أربع شاحنات صغيرة مخصصة لجمع ونقل النفايات بعد توسع مبادرتهم).\nd. Name three things which prove the Green Team was a success. -> 1. More than 200 volunteers joined them to help clean up the streets. (انضمام أكثر من 200 متطوع لمساعدتهم في تنظيف الشوارع).\n2. They removed more than ten tonnes of rubbish and made the district cleaner-looking and better-smelling. (إزالة أكثر من 10 أطنان من النفايات وجعل شوارع الحي أنظف وأطيب رائحة).\n3. Companies gave them money and materials, they had four vans, and they appeared on radio talk shows and local and national TV. (دعم الشركات لهم بالمال والمواد، وامتلاك 4 شاحنات صغيرة، وظهورهم في البرامج الحوارية الإذاعية والتلفاز المحلي والوطني).",
             "exercises": [
               {
                 "id": "u4_l2_ex1",
                 "num": "Exercise 1 (Page 59)",
-                "title": "Look at the heading 'Cleaner streets' and predict what the text will be about.",
+                "title": "Before you read the text in Exercise 2, look at the heading and note down what you think the text will be about.",
                 "title_ar": "توقع موضوع النص قبل القراءة بالاعتماد على العنوان الرئيسي (شوارع أكثر نظافة):",
                 "questions": [
                   {
@@ -4944,7 +5392,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u4_l2_ex2",
                 "num": "Exercise 2 (Page 59)",
-                "title": "Read the questions and answer them using the text 'Cleaner streets'.",
+                "title": "Read the questions and answer them using the text below.\n\nCleaner streets\nWhenever the weather was fine, the three Salih brothers went out and rode around the streets of their district. They tied large boxes onto their bicycles. They picked up all the rubbish they could see in the streets. Friends came and joined them. These friends told other friends, and by the end of the first year, there were more than 200 volunteers helping the Green Team clean up the streets.\nIn the first 365 days, the brothers and their helpers had removed more than ten tonnes of rubbish from the streets. Their work had created cleaner-looking and better-smelling streets. The whole district was a nicer place to live in.\nLater, companies took part and gave money and materials. By the end of the second year, the Green Team had grown and had four vans. The brothers appeared on radio talk shows and on local and national TV. The Green Team was a great success!",
                 "title_ar": "اقرأ الأسئلة وأجب عنها استناداً إلى نص (شوارع أكثر نظافة):",
                 "questions": [
                   {
@@ -4955,7 +5403,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. How long did it take the Green Team to remove ten tonnes of rubbish from the streets?",
                     "q_ar": "كم استغرق الفريق الأخضر لإزالة 10 أطنان من القمامة من الشوارع؟",
-                    "a": "In the first 365 days / in their first year. (خلال أول 365 يوماً / في عامهم الأول)."
+                    "a": "365 days / one year. (استغرق ذلك 365 يوماً / سنة واحدة)."
                   },
                   {
                     "q": "c. How many vans did the Green Team have by their third year?",
@@ -4965,7 +5413,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. Name three things which prove the Green Team was a success.",
                     "q_ar": "اذكر ثلاثة أدلة تثبت أن مبادرة الفريق الأخضر حققت نجاحاً باهراً:",
-                    "a": "1. More than 200 volunteers joined them to help clean the streets. (انضمام أكثر من 200 متطوع لمساعدتهم).\n2. They removed more than ten tonnes of rubbish and made the district look and smell better. (إزالة أكثر من 10 أطنان من النفايات وجعل شوارع الحي أنظف وأجمل رائحة بيئية).\n3. Companies gave them money and materials, they had four vans, and they appeared on national TV and radio talk shows. (مساهمة الشركات بالدعم المالي والمعدات وامتلاك 4 شاحنات والظهور في برامج التلفاز والإذاعة الوطنية)."
+                    "a": "1. More than 200 volunteers joined them to help clean up the streets. (انضمام أكثر من 200 متطوع لمساعدتهم في تنظيف الشوارع).\n2. They removed more than ten tonnes of rubbish and made the district cleaner-looking and better-smelling. (إزالة أكثر من 10 أطنان من النفايات وجعل شوارع الحي أنظف وأطيب رائحة).\n3. Companies gave them money and materials, they had four vans, and they appeared on radio talk shows and local and national TV. (دعم الشركات لهم بالمال والمواد، وامتلاك 4 شاحنات صغيرة، وظهورهم في البرامج الحوارية الإذاعية والتلفاز المحلي والوطني)."
                   }
                 ]
               }
@@ -4985,7 +5433,7 @@ window.CURRICULUM_DATA = [
             "id": 532,
             "page": 45,
             "heading": "Lesson 3: Speaking",
-            "text": "Practice makes perfect. You will only improve your speaking if you practise. When you practise, try to remember the following tips.\n\nA. Read the Speaking tips.\n\nSpeaking tip 3 – Reading aloud\nWhen you read aloud, remember the following:\n• You want someone to hear you, so always speak clearly.\n• Try to pronounce words as you have heard them on the audio.\n• Don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n\nB. Listen and read the sentences aloud.\n1. It's very hot today.\n2. It was very hot and windy yesterday.\n3. It was very hot and windy when we went to the beach last weekend.\n\nSpeaking tip 4 – Asking questions\nWhen you ask questions beginning with question words, your voice goes down at the end. Question words are:\nWhat? Why? Who? When? How? Which?\nWhen you ask other questions, your voice goes up at the end.\n\nC. Listen to the conversations. Then read them aloud.\nThe strongest parts of the sentences are underlined. The arrows show where your voice goes up or down.\n\nConversation 1:\n• How are you? You look tired.\n• I feel awful, and I have a headache.\n• Have you been to the doctor?\n• No. I'll go this afternoon.\n\nConversation 2:\n• Can I help you?\n• When do you have swimming lessons?\n• Are you good at swimming?\n• No. I'm a beginner.\n• The beginners' class is at ten o'clock on Saturday morning.",
+            "text": "Practice makes perfect. You will only improve your speaking if you practise. When you practise, try to remember the following tips.\n\nA. Read the Speaking tips.\n\nSpeaking tip 3 – Reading aloud\nWhen you read aloud, remember the following:\n• You want someone to hear you, so always speak clearly.\n• Try to pronounce words as you have heard them on the audio.\n• Don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n\nB. Listen and read the sentences aloud.\n\n1. It's very hot today.\n2. It was very hot and windy yesterday.\n3. It was very hot and windy when we went to the beach last weekend.\n\nSpeaking tip 4 – Asking questions\nWhen you ask questions beginning with question words, your voice goes down at the end. Question words are:\nWhat? Why? Who? When? How? Which?\nWhen you ask other questions, your voice goes up at the end.\n\nC. Listen to the conversations. Then read them aloud.\nThe strongest parts of the sentences are underlined. The arrows show where your voice goes up or down.\n\nConversation 1:\n○ How are you? You look tired. (↘)\n● I feel awful, and I have a headache.\n○ Have you been to the doctor? (↗)\n● No. I'll go this afternoon.\n\nConversation 2:\n○ Can I help you? (↗)\n● When do you have swimming lessons? (↘)\n○ Are you good at swimming? (↗)\n● No. I'm a beginner.\n○ The beginners' class is at ten o'clock on Saturday morning.",
             "sections": [
               {
                 "kind": "tips",
@@ -5025,7 +5473,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "dialogue",
                 "title": "محادثات التدريب الصوتي",
-                "text": "Conversation 1:\n• How are you? You look tired.\n• I feel awful, and I have a headache.\n• Have you been to the doctor?\n• No. I'll go this afternoon.\n\nConversation 2:\n• Can I help you?\n• When do you have swimming lessons?\n• Are you good at swimming?\n• No. I'm a beginner.\n• The beginners' class is at ten o'clock on Saturday morning."
+                "text": "Conversation 1:\n○ How are you? You look tired. (↘)\n● I feel awful, and I have a headache.\n○ Have you been to the doctor? (↗)\n● No. I'll go this afternoon.\n\nConversation 2:\n○ Can I help you? (↗)\n● When do you have swimming lessons? (↘)\n○ Are you good at swimming? (↗)\n● No. I'm a beginner.\n○ The beginners' class is at ten o'clock on Saturday morning."
               }
             ]
           },
@@ -5035,51 +5483,77 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 60,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 60): مهارات التحدث والنبر الصوتي وتكوين الأسئلة والحلول النموذجية",
-            "text": "Unit 4 Lesson 3: Speaking Fluency & Sentence Chunking (Activity Book p. 60)\n\nExercise 1 (Page 60): Backward chaining chunking practice:\n• Build up: volleyball -> play volleyball -> like to play volleyball -> I'd like to play volleyball.\n• Speech rhythm groups:\n  a. Can / I / help you?\n  b. Are you / good at tennis?\n  c. I've never / played tennis.\n  d. I've got / a headache.\n  e. I've got a stomach ache, / and I feel sick.\n  f. What / would you like?\n  g. I'd like / a lemonade, / please.\n\nExercise 2 (Page 60): Writing possible questions for answers:\na. Answer: 'I've never played. I'd like to learn.'\n   Question: Can you play tennis / volleyball? (or: Have you ever played chess?)\nb. Answer: 'I'd like to go to the beach.'\n   Question: Where would you like to go this afternoon / weekend?\nc. Answer: 'I'd like some ice cream, please.'\n   Question: What would you like for dessert / to eat?\nd. Answer: 'At three o'clock. I've got a toothache.'\n   Question: What time is your dentist appointment, and why are you going?",
+            "text": "Unit 4 Lesson 3: Speaking Review (Activity Book p. 60)\n\nExercise 1 (Page 60): Listen and repeat. It's not always easy to say words in groups. Start from the last word. Practise this example:\nvolleyball -> play volleyball -> like to play volleyball -> I'd like to play volleyball. -> volleyball -> play volleyball -> like to play volleyball -> I'd like to play volleyball. (كرة الطائرة -> ألعب كرة الطائرة -> أرغب بلعب كرة الطائرة -> أود أن ألعب كرة الطائرة).\n\nExercise 2 (Page 60): Now separate the sentences into groups and practise.\na. Can / I / help / you?\nb. Are you good at tennis?\nc. I've never played tennis.\nd. I've got a headache.\ne. I've got a stomach ache, and I feel sick.\nf. What would you like?\ng. I'd like a lemonade, please. -> a. Can / I / help / you? (نغمة صاعدة ➚ في سؤال نعم/لا)\nb. Are you / good at tennis? (نغمة صاعدة ➚ في سؤال نعم/لا)\nc. I've never / played tennis. (نغمة هابطة ➘ في الجملة الخبرية)\nd. I've got / a headache. (نغمة هابطة ➘ في الجملة الخبرية)\ne. I've got a stomach ache, / and I feel sick. (وقفة قصيرة عند الفاصلة ثم نغمة هابطة ➘)\nf. What / would you like? (نغمة هابطة ➘ في سؤال أداة الاستفهام Wh)\ng. I'd like / a lemonade, / please. (نغمة هابطة ➘ للطلب المهذب)\n\nExercise 3 (Page 60): Listen and check. (Track 36)\nCheck the speech groups for sentences (a–g) from Track 36: -> a. you | help you | I help you | Can I help you?\nb. tennis | good at tennis | you good at tennis | Are you good at tennis?\nc. tennis | played tennis | never played tennis | I've never played tennis.\nd. headache | got a headache | I've got a headache.\ne. sick | feel sick | I feel sick | stomach ache | got a stomach ache | I've got a stomach ache | I've got a stomach ache, and I feel sick.\nf. like | you like | would you like | What would you like?\ng. please | lemonade please | like a lemonade please | I'd like a lemonade, please.\n\nExercise 4 (Page 60): Look at the answers. Write the possible questions. Then practise your dialogues.\na. _______________\nI've never played. I'd like to learn. -> Can you play tennis / volleyball? (or: Are you good at tennis? / Do you play chess?) — (هل تجيد لعب التنس / الكرة الطائرة؟).\nb. _______________\nI'd like to go to the beach. -> Where would you like to go (this afternoon / at the weekend)? — (أين تود الذهاب بعد الظهر / في عطلة نهاية الأسبوع؟).\nc. _______________\nI'd like some ice cream, please. -> What would you like (to eat / for dessert)? — (ماذا ترغب في تناوله؟).\nd. _______________\nAt three o'clock. -> What time is your appointment? (or: When does the class / match start?) — (متى موعدك؟ / في أي ساعة يبدأ الدرس؟).\ne. _______________\nI've got a toothache. -> What's the matter? (or: What's wrong? / Are you all right?) — (ما الأمر؟ / ممَّ تشكو؟).",
             "exercises": [
               {
                 "id": "u4_l3_ex1",
                 "num": "Exercise 1 (Page 60)",
-                "title": "Practise sentence rhythm and chunking from the last word.",
-                "title_ar": "تدرب على تقسيم الجمل إلى مجموعات نطقية متناسقة للحديث بطلاقة طبيعية:",
+                "title": "Listen and repeat. It's not always easy to say words in groups. Start from the last word. Practise this example:",
+                "title_ar": "استمع وردّد. ليس من السهل دائماً نطق الكلمات في مجموعات؛ ابدأ من الكلمة الأخيرة وتدرّب على هذا المثال:",
                 "questions": [
                   {
-                    "q": "Practise the model example: volleyball -> play volleyball -> like to play volleyball -> I'd like to play volleyball.",
-                    "q_ar": "تدرب على النموذج التراكمي العكسي لبناء الجملة الإنجليزية بسلاسة وبدون تردد:",
+                    "q": "volleyball -> play volleyball -> like to play volleyball -> I'd like to play volleyball.",
+                    "q_ar": "تدرّب على التدرج العكسي لبناء الجملة بسلاسة دون تردد:",
                     "a": "volleyball -> play volleyball -> like to play volleyball -> I'd like to play volleyball. (كرة الطائرة -> ألعب كرة الطائرة -> أرغب بلعب كرة الطائرة -> أود أن ألعب كرة الطائرة)."
-                  },
-                  {
-                    "q": "Now separate these sentences into speech groups and practise reading them with natural rhythm:\na. Can I help you?\nb. Are you good at tennis?\nc. I've never played tennis.\nd. I've got a headache.\ne. I've got a stomach ache, and I feel sick.\nf. What would you like?\ng. I'd like a lemonade, please.",
-                    "q_ar": "قسم الجمل التالية إلى مقاطع نطقية إيقاعية وتدرب على قراءتها بنبرة صوتية صحيحة:",
-                    "a": "a. Can / I / help you? (نغمة صاعدة ➚ في السؤال المباشر)\nb. Are you / good at tennis? (نغمة صاعدة ➚)\nc. I've never / played tennis. (نغمة تقريرية هابطة ➘)\nd. I've got / a headache. (نغمة هابطة ➘)\ne. I've got a stomach ache, / and I feel sick. (وقفة قصيرة بين شطري العبارة)\nf. What / would you like? (نغمة هابطة ➘ في أسئلة أداة الاستفهام Wh)\ng. I'd like / a lemonade, / please. (نغمة طلب مهذب)"
                   }
                 ]
               },
               {
                 "id": "u4_l3_ex2",
                 "num": "Exercise 2 (Page 60)",
-                "title": "Look at the answers. Write the possible questions. Then practise your dialogues.",
-                "title_ar": "طابق الإجابات التالية مع الأسئلة المناسبة وكون حوارات تفاعلية متكاملة:",
+                "title": "Now separate the sentences into groups and practise.",
+                "title_ar": "الآن قسّم الجمل التالية إلى مجموعات نطقية وتدرّب على قراءتها:",
                 "questions": [
                   {
-                    "q": "a. Answer: 'I've never played. I'd like to learn.'",
-                    "q_ar": "الإجابة: لم ألعبها من قبل قط. أود أن أتعلمها.",
-                    "a": "Question: Can you play tennis / volleyball? (or: Have you ever played tennis / chess?) -> [هل تجيد لعب التنس؟ / هل سبق لك أن لعبت التنس؟]."
+                    "q": "a. Can / I / help / you?\nb. Are you good at tennis?\nc. I've never played tennis.\nd. I've got a headache.\ne. I've got a stomach ache, and I feel sick.\nf. What would you like?\ng. I'd like a lemonade, please.",
+                    "q_ar": "قسّم الجمل (b–g) على غرار المثال (a) وتدرّب على الإيقاع والنبرة:",
+                    "a": "a. Can / I / help / you? (نغمة صاعدة ➚ في سؤال نعم/لا)\nb. Are you / good at tennis? (نغمة صاعدة ➚ في سؤال نعم/لا)\nc. I've never / played tennis. (نغمة هابطة ➘ في الجملة الخبرية)\nd. I've got / a headache. (نغمة هابطة ➘ في الجملة الخبرية)\ne. I've got a stomach ache, / and I feel sick. (وقفة قصيرة عند الفاصلة ثم نغمة هابطة ➘)\nf. What / would you like? (نغمة هابطة ➘ في سؤال أداة الاستفهام Wh)\ng. I'd like / a lemonade, / please. (نغمة هابطة ➘ للطلب المهذب)"
+                  }
+                ]
+              },
+              {
+                "id": "u4_l3_ex3",
+                "num": "Exercise 3 (Page 60)",
+                "title": "Listen and check. (Track 36)",
+                "title_ar": "استمع وتحقّق من تقسيم الجمل بالتدرج العكسي (التسجيل الصوتي رقم 36):",
+                "questions": [
+                  {
+                    "q": "Check the speech groups for sentences (a–g) from Track 36:",
+                    "q_ar": "تحقّق من التدرج الصوتي العكسي لكل جملة:",
+                    "a": "a. you | help you | I help you | Can I help you?\nb. tennis | good at tennis | you good at tennis | Are you good at tennis?\nc. tennis | played tennis | never played tennis | I've never played tennis.\nd. headache | got a headache | I've got a headache.\ne. sick | feel sick | I feel sick | stomach ache | got a stomach ache | I've got a stomach ache | I've got a stomach ache, and I feel sick.\nf. like | you like | would you like | What would you like?\ng. please | lemonade please | like a lemonade please | I'd like a lemonade, please."
+                  }
+                ]
+              },
+              {
+                "id": "u4_l3_ex4",
+                "num": "Exercise 4 (Page 60)",
+                "title": "Look at the answers. Write the possible questions. Then practise your dialogues.",
+                "title_ar": "انظر إلى الإجابات واكتب الأسئلة المحتملة لها، ثم تدرّب على الحوارات:",
+                "questions": [
+                  {
+                    "q": "a. _______________\nI've never played. I'd like to learn.",
+                    "q_ar": "الإجابة: لم ألعب من قبل قط. أود أن أتعلم.",
+                    "a": "Can you play tennis / volleyball? (or: Are you good at tennis? / Do you play chess?) — (هل تجيد لعب التنس / الكرة الطائرة؟)."
                   },
                   {
-                    "q": "b. Answer: 'I'd like to go to the beach.'",
-                    "q_ar": "الإجابة: أود الذهاب إلى شاطئ البحر.",
-                    "a": "Question: Where would you like to go this afternoon / at the weekend? -> [أين تود الذهاب بعد ظهر هذا اليوم / في عطلة نهاية الأسبوع؟]."
+                    "q": "b. _______________\nI'd like to go to the beach.",
+                    "q_ar": "الإجابة: أود الذهاب إلى الشاطئ.",
+                    "a": "Where would you like to go (this afternoon / at the weekend)? — (أين تود الذهاب بعد الظهر / في عطلة نهاية الأسبوع؟)."
                   },
                   {
-                    "q": "c. Answer: 'I'd like some ice cream, please.'",
-                    "q_ar": "الإجابة: أود بعض المثلجات (الآيس كريم) من فضلك.",
-                    "a": "Question: What would you like for dessert? (or: What would you like to have?) -> [ماذا ترغب في تناوله للتحلية؟]."
+                    "q": "c. _______________\nI'd like some ice cream, please.",
+                    "q_ar": "الإجابة: أود بعض المثلجات (الآيس كريم)، من فضلك.",
+                    "a": "What would you like (to eat / for dessert)? — (ماذا ترغب في تناوله؟)."
                   },
                   {
-                    "q": "d. Answer: 'At three o'clock. I've got a toothache.'",
-                    "q_ar": "الإجابة: عند الساعة الثالثة تماماً. أعاني من ألم في الأسنان.",
-                    "a": "Question: When is your appointment with the dentist, and why are you going? -> [متى موعدك مع طبيب الأسنان ولماذا تذهب إليه؟]."
+                    "q": "d. _______________\nAt three o'clock.",
+                    "q_ar": "الإجابة: في الساعة الثالثة تماماً.",
+                    "a": "What time is your appointment? (or: When does the class / match start?) — (متى موعدك؟ / في أي ساعة يبدأ الدرس؟)."
+                  },
+                  {
+                    "q": "e. _______________\nI've got a toothache.",
+                    "q_ar": "الإجابة: أعاني من ألم في الأسنان.",
+                    "a": "What's the matter? (or: What's wrong? / Are you all right?) — (ما الأمر؟ / ممَّ تشكو؟)."
                   }
                 ]
               }
@@ -5108,7 +5582,7 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "tips",
-                "title": "Writing tip 3 – Check your writing.",
+                "title": "Writing tips 3–6",
                 "text": "Writing tip 3 – Check your writing.\nAfter you have written a draft, check the following:\n• spelling\n• punctuation\n• wrong words\n• missing words\nThen write a final, correct copy in your best handwriting.\n\nWriting tip 4 – Paint a picture.\nWhen you write a story, try to paint a picture. Use adjectives and adverbs so that the reader can see what happened. Choose your words carefully.\n\nWriting tip 5 – Make your writing interesting.\nWhen you write a story, a postcard or a letter, try to make it interesting for the reader.\nHow can you do this?\n• Try to think of things that will be interesting to the reader.\n• Try to make your reader laugh or smile.\n• Write about your own feelings.\n\nWriting tip 6 – Organize and plan each paragraph.\nTopic sentences\nIt is a good idea to begin a paragraph with a topic sentence – a sentence that says what the paragraph is about.\nExample: My weekend\nTopic sentence: I did lots of nice things at the weekend."
               },
               {
@@ -5124,7 +5598,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 61,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 61): مهارات تدقيق وتصحيح البطاقة البريدية (Postcard) والحلول النموذجية",
-            "text": "Unit 4 Lesson 4: Writing Skills & Editing Postcards (Activity Book p. 61)\n\nExercise 1 (Page 61): Analysis of Errors in Draft Postcard:\nOriginal draft:\n'Dear jalal, The hotel is nise. I lik the beach. A big dog chased me on the beach tomorrow. We afe a burger restaurant. if was good, buf I droppd my drink I got very wet. From, Huhannad'\n\nErrors and Corrections:\n1. Capitalization: 'jalal' -> 'Jalal' (proper nouns begin with a capital letter).\n2. Spelling: 'nise' -> 'nice'.\n3. Spelling: 'lik' -> 'like'.\n4. Tense clash: 'chased ... tomorrow' -> 'chased ... yesterday' (past tense verb requires past time adverb).\n5. Typo: 'afe' -> 'ate' (past tense of eat).\n6. Missing preposition: 'at a burger restaurant'.\n7. Pronoun & Capital: 'if' -> 'It' (subject pronoun with capital I).\n8. Spelling: 'buf' -> 'but'.\n9. Spelling: 'droppd' -> 'dropped' (double p before -ed).\n10. Conjunction: 'and I got very wet' (connecting clauses).\n11. Sender name typo: 'Huhannad' -> 'Muhannad'.\n\nExercise 2 (Page 61): The Improved Final Postcard:\nDear Jalal,\nThe hotel is nice. I like the beach. A big dog chased me on the beach yesterday. We ate at a burger restaurant. It was good, but I dropped my drink and I got very wet!\nFrom,\nMuhannad",
+            "text": "Unit 4 Lesson 4: Writing Review (Activity Book p. 61)\n\nExercise 1 (Page 61): Use the tips in your Student's Book to improve the postcard.\nExamine the uncorrected draft and list all errors:\n'Dear jalal,\nThe hotel is nise. I lik the beach. A big dog chased me on the beach tomorrow. We ate a burger restaurant. it was good, but I droppd my drink I got very wet.\nFrom,\nMuhannad' -> قائمة الأخطاء وتصويبها الدقيق (بحسب نصائح الكتابة 3 و4 و5 في كتاب الطالب ص 46):\n1. 'jalal' -> 'Jalal' (أسماء العلم تبدأ بحرف كبير Capital J).\n2. 'nise' -> 'nice' (خطأ إملائي: تُكتب ce).\n3. 'lik' -> 'like' (خطأ إملائي: نقص حرف e الصامتة).\n4. 'tomorrow' -> 'yesterday' (كلمة خاطئة / تناقض زمني؛ لأن الفعل الماضي chased يتطلب ظرف زمان ماضٍ).\n5. 'We ate a burger restaurant' -> 'We ate at a burger restaurant' (نقص حرف الجر at).\n6. 'it' -> 'It' (علامات الترقيم: بداية جملة جديدة يجب أن تبدأ بحرف كبير Capital I).\n7. 'droppd' -> 'dropped' (خطأ إملائي: نقص حرف e مع مضاعفة p).\n8. 'drink I got very wet' -> 'drink and I got very wet!' (نقص أداة الربط and مع إضافة علامة تعجب).\n9. تحسين الأسلوب (نصيحتا الكتابة 4 و5): يُستحسن إضافة صفات وظروف ومشاعر وتجنّب تكرار كلمة beach (مثل: The hotel is lovely... A huge, scary dog chased me... I was so embarrassed!).\n(ملاحظة: الكلمات ate و but و Muhannad مكتوبة بشكل صحيح أصلاً في المسودة).\n\nExercise 2 (Page 61): Write the improved postcard in your best handwriting below.\nWrite out the final, fully edited postcard: -> Dear Jalal,\n\nThe hotel is nice. I like the beach. A big dog chased me on the beach yesterday. We ate at a burger restaurant. It was good, but I dropped my drink and I got very wet!\n\nFrom,\nMuhannad\n\n(الترجمة المعتمدة:\nعزيزي جلال،\nالفندق جميل، وأنا أحب الشاطئ. طاردني كلب كبير على الشاطئ أمس! تناولنا الطعام في مطعم برغر وكان جيداً، لكني أسقطت شرابي وابتللت كثيراً!\nمن،\nمهند).",
             "exercises": [
               {
                 "id": "u4_l4_ex1",
@@ -5133,9 +5607,9 @@ window.CURRICULUM_DATA = [
                 "title_ar": "حدد الأخطاء الإملائية والقواعدية وعلامات الترقيم في مسودة البطاقة البريدية واشرح تصويبها:",
                 "questions": [
                   {
-                    "q": "Examine the uncorrected draft and list all errors:\n'Dear jalal, The hotel is nise. I lik the beach. A big dog chased me on the beach tomorrow. We afe a burger restaurant. if was good, buf I droppd my drink I got very wet. From, Huhannad'",
+                    "q": "Examine the uncorrected draft and list all errors:\n'Dear jalal,\nThe hotel is nise. I lik the beach. A big dog chased me on the beach tomorrow. We ate a burger restaurant. it was good, but I droppd my drink I got very wet.\nFrom,\nMuhannad'",
                     "q_ar": "استخرج الأخطاء الإملائية والزمنية والترقيمية من المسودة أعلاه:",
-                    "a": "قائمة الأخطاء وتصويبها الدقيق:\n1. 'jalal' -> 'Jalal' (أسماء العلم تبدأ بحرف كبير Capital J).\n2. 'nise' -> 'nice' (خطأ إملائي صوته /s/ ويكتب ce).\n3. 'lik' -> 'like' (خطأ إملائي بنقص e الصامتة).\n4. 'tomorrow' -> 'yesterday' (تناقض زمني صريح؛ لأن الفعل الماضي chased يتطلب ظرف زمان ماضٍ مثل أمس).\n5. 'afe' -> 'ate' (خطأ مطبعي في الماضي من eat).\n6. نقص حرف الجر -> 'at a burger restaurant'.\n7. 'if' -> 'It' (خطأ في الضمير مع وجوب البدء بحرف كبير Capital I).\n8. 'buf' -> 'but' (خطأ إملائي في أداة الربط).\n9. 'droppd' -> 'dropped' (مضاعفة الحرف الساكن p قبل إضافة ed).\n10. ربط الجملة بحرف عطف -> 'and I got very wet'.\n11. 'Huhannad' -> 'Muhannad' (تصحيح اسم الراسل مهند)."
+                    "a": "قائمة الأخطاء وتصويبها الدقيق (بحسب نصائح الكتابة 3 و4 و5 في كتاب الطالب ص 46):\n1. 'jalal' -> 'Jalal' (أسماء العلم تبدأ بحرف كبير Capital J).\n2. 'nise' -> 'nice' (خطأ إملائي: تُكتب ce).\n3. 'lik' -> 'like' (خطأ إملائي: نقص حرف e الصامتة).\n4. 'tomorrow' -> 'yesterday' (كلمة خاطئة / تناقض زمني؛ لأن الفعل الماضي chased يتطلب ظرف زمان ماضٍ).\n5. 'We ate a burger restaurant' -> 'We ate at a burger restaurant' (نقص حرف الجر at).\n6. 'it' -> 'It' (علامات الترقيم: بداية جملة جديدة يجب أن تبدأ بحرف كبير Capital I).\n7. 'droppd' -> 'dropped' (خطأ إملائي: نقص حرف e مع مضاعفة p).\n8. 'drink I got very wet' -> 'drink and I got very wet!' (نقص أداة الربط and مع إضافة علامة تعجب).\n9. تحسين الأسلوب (نصيحتا الكتابة 4 و5): يُستحسن إضافة صفات وظروف ومشاعر وتجنّب تكرار كلمة beach (مثل: The hotel is lovely... A huge, scary dog chased me... I was so embarrassed!).\n(ملاحظة: الكلمات ate و but و Muhannad مكتوبة بشكل صحيح أصلاً في المسودة)."
                   }
                 ]
               },
@@ -5148,7 +5622,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Write out the final, fully edited postcard:",
                     "q_ar": "النص النهائي المعتمد للبطاقة البريدية بخط واضح وأسلوب سليم:",
-                    "a": "Dear Jalal,\n\nThe hotel is nice. I like the beach. A big dog chased me on the beach yesterday. We ate at a burger restaurant. It was good, but I dropped my drink and I got very wet!\n\nFrom,\nMuhannad\n\n(الترجمة المعتمدة:\nعزيزي جلال،\nالفندق جميل، وأنا أحب الشاطئ. طاردني كلب كبير على الشاطئ أمس! تناولنا الطعام في مطعم برغر وكان لذيذاً، لكني أسقطت شرابي وابتللت كثيراً!\nمن،\nمهند)."
+                    "a": "Dear Jalal,\n\nThe hotel is nice. I like the beach. A big dog chased me on the beach yesterday. We ate at a burger restaurant. It was good, but I dropped my drink and I got very wet!\n\nFrom,\nMuhannad\n\n(الترجمة المعتمدة:\nعزيزي جلال،\nالفندق جميل، وأنا أحب الشاطئ. طاردني كلب كبير على الشاطئ أمس! تناولنا الطعام في مطعم برغر وكان جيداً، لكني أسقطت شرابي وابتللت كثيراً!\nمن،\nمهند)."
                   }
                 ]
               }
@@ -5169,16 +5643,16 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 65,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 65): الأنشطة الإضافية ومخطط كتابة الإنشاء وصيغة Used to والحلول النموذجية",
-            "text": "Unit 4 Extra Activities: Writing with 'Used to' & Spidergram (Activity Book p. 65)\n\nExercise 1 (Page 65): Brainstorming and Spidergram for Paragraph Writing:\n• Step 1: Central Topic Sentence.\n• Step 2: Mind map radiating branches (arms) comparing past (used to) with present (now).\n• Step 3: First draft linking sentences with conjunctions.\n• Step 4: Editing spelling, grammar (used to + infinitive), and punctuation.\n• Step 5: Final neat paragraph of about 80 words.\n\nExercise 2 (Page 65): Model Paragraph Topic A (Changes in your town since five years ago):\nMy town has changed a lot over the past five years. It used to be very quiet and small, but now it is bustling and modern. There used to be only narrow dirt roads, but now wide paved streets connect all the districts. In the past, people used to shop at small local markets, but now two huge shopping malls have opened. We didn't use to have a public park, but now there is a beautiful green park where children play football. I really love my town's new look!\n\nExercise 3 (Page 65): Model Paragraph Topic B (Changes in my life since I started a new sport):\nStarting swimming lessons completely transformed my everyday life. Before joining the sports centre, I used to be unfit and lazy. I used to spend hours sitting on the sofa playing video games and eating unhealthy snacks. Because of that, I used to feel tired all the time and got breathless easily. Now, I go swimming three times a week. I have become much stronger, energetic, and confident. Exercise also helps me sleep deeply and concentrate better at school.",
+            "text": "Unit 4 Extra Activities (Activity Book p. 65)\n\nExercise 1 (Page 65): Write a paragraph of about 80 words, following the steps below. Choose one of these topics:\na Changes in your town since five years ago\nb Changes in your life since you started a new sport or hobby\nRemember! You will need to use used to.\nFollow the 5 steps printed on page 65:\n1 Think of your topic sentence and write it in the middle of the diagram.\n2 Make your notes on the arms of the diagram. Add more arms if you need them.\n3 Write your draft paragraph.\n4 Now correct and improve your draft.\n5 Write your final paragraph again, neatly, on a separate piece of paper. -> 1. Topic Sentence (جملة الموضوع الافتتاحية): كتابة فكرة المقطع العامة في الدائرة المركزية للمخطط.\n2. Radiating Arms (أذرع المخطط): رسم 4 إلى 5 فروع تدون عليها أفكار مختصرة تقارن بين الماضي (used to) والحاضر (now).\n3. Draft Paragraph (المسودة الأولى): توسيع الملاحظات إلى جمل كاملة وربطها بأدوات الربط (and, but, because, however).\n4. Editing & Proofreading (التدقيق والتنقيح): التأكد من سلامة تصريف الفعل بعد used to (فعل مجرد)، والتأكد من علامات الترقيم والإملاء.\n5. Final Copy (النسخة النهائية المعتمدة): كتابة المقطع بوضوح وأناقة في حدود 80 كلمة.\n\nExercise 1 — Topic a (Page 65): a Changes in your town since five years ago\nWrite a paragraph of about 80 words about: 'Changes in your town since five years ago' (Remember to use 'used to'): -> Changes in My Town (التغيرات في مدينتي)\n\nMy town has changed a lot over the past five years. It used to be very quiet and small, but now it is bustling and modern. There used to be only narrow dirt roads, but now wide paved streets connect all the districts. In the past, people used to shop at small local markets, but now two huge shopping malls have opened. We didn't use to have a public park, but now there is a beautiful green park where children play football. I really love my town's new look!\n\n(الترجمة المعتمدة:\nلقد تغيرت مدينتي كثيراً خلال السنوات الخمس الماضية. كانت هادئة جداً وصغيرة، لكنها الآن مفعمة بالحيوية وحديثة. كانت هناك طرق ترابية ضيقة فقط، لكن الشوارع المعبدة العريضة تربط الآن جميع الأحياء. في الماضي، اعتاد الناس التسوق في أسواق محلية صغيرة، أما الآن فقد افتُتح مركزان تجاريان ضخمان. لم نكن نمتلك حديقة عامة، أما اليوم فتوجد حديقة خضراء جميلة يلعب فيها الأطفال كرة القدم. أنا حقاً أحب المظهر الجديد لمدينتي!).\n\nExercise 1 — Topic b (Page 65): b Changes in your life since you started a new sport or hobby\nWrite a paragraph of about 80 words about: 'Changes in your life since you started a new sport or hobby' (Remember to use 'used to'): -> How Swimming Changed My Life (كيف غيرت السباحة حياتي)\n\nStarting swimming lessons completely transformed my everyday life. Before joining the sports centre, I used to be unfit and lazy. I used to spend hours sitting on the sofa playing video games and eating unhealthy snacks. Because of that, I used to feel tired all the time and got breathless easily. Now, I go swimming three times a week. I have become much stronger, energetic, and confident. Exercise also helps me sleep deeply and concentrate better at school.\n\n(الترجمة المعتمدة:\nأدى بدء دروس السباحة إلى تغيير حياتي اليومية تماماً. قبل الانضمام للمركز الرياضي، كنت غير لائق بدنياً وكسولاً. اعتدت قضاء ساعات جالساً على الأريكة ألعب ألعاب الفيديو وأتناول وجبات خفيفة غير صحية. بسبب ذلك، كنت أشعر بالتعب طوال الوقت وينقطع نفسي بسهولة. أما الآن، فأنا أمارس السباحة ثلاث مرات أسبوعياً. أصبحت أقوى بكثير، وأكثر نشاطاً وثقة بنفسي. كما تساعدني التمارين على النوم بعمق والتركيز بشكل أفضل في المدرسة).",
             "exercises": [
               {
                 "id": "u4_l5_ex1",
                 "num": "Exercise 1 (Page 65)",
-                "title": "Brainstorming and Spidergram for Paragraph Writing with 'Used to'.",
+                "title": "Write a paragraph of about 80 words, following the steps below. Choose one of these topics:\na Changes in your town since five years ago\nb Changes in your life since you started a new sport or hobby\nRemember! You will need to use used to.",
                 "title_ar": "خطوات التخطيط والعصف الذهني للمخطط العنكبوتي وصياغة جملة الموضوع (Topic Sentence):",
                 "questions": [
                   {
-                    "q": "Explain the 5 essential steps to write an 80-word paragraph using a spidergram and 'used to':",
+                    "q": "Follow the 5 steps printed on page 65:\n1 Think of your topic sentence and write it in the middle of the diagram.\n2 Make your notes on the arms of the diagram. Add more arms if you need them.\n3 Write your draft paragraph.\n4 Now correct and improve your draft.\n5 Write your final paragraph again, neatly, on a separate piece of paper.",
                     "q_ar": "اشرح الخطوات الخمس لكتابة مقطع إنشائي منظم باستخدام المخطط العنكبوتي وقاعدة used to:",
                     "a": "1. Topic Sentence (جملة الموضوع الافتتاحية): كتابة فكرة المقطع العامة في الدائرة المركزية للمخطط.\n2. Radiating Arms (أذرع المخطط): رسم 4 إلى 5 فروع تدون عليها أفكار مختصرة تقارن بين الماضي (used to) والحاضر (now).\n3. Draft Paragraph (المسودة الأولى): توسيع الملاحظات إلى جمل كاملة وربطها بأدوات الربط (and, but, because, however).\n4. Editing & Proofreading (التدقيق والتنقيح): التأكد من سلامة تصريف الفعل بعد used to (فعل مجرد)، والتأكد من علامات الترقيم والإملاء.\n5. Final Copy (النسخة النهائية المعتمدة): كتابة المقطع بوضوح وأناقة في حدود 80 كلمة."
                   }
@@ -5186,27 +5660,27 @@ window.CURRICULUM_DATA = [
               },
               {
                 "id": "u4_l5_ex2",
-                "num": "Exercise 2 (Page 65)",
-                "title": "Model Paragraph Topic A: Changes in your town since five years ago.",
+                "num": "Exercise 1 — Topic a (Page 65)",
+                "title": "a Changes in your town since five years ago",
                 "title_ar": "إنشاء نموذجي (الموضوع أ): التغيرات في مدينتي خلال السنوات الخمس الماضية باستخدام Used to:",
                 "questions": [
                   {
-                    "q": "Write a paragraph of about 80 words about: 'Changes in my town since five years ago' using 'used to':",
+                    "q": "Write a paragraph of about 80 words about: 'Changes in your town since five years ago' (Remember to use 'used to'):",
                     "q_ar": "مقطع إنشائي نموذجي متكامل مع الترجمة المعتمدة:",
-                    "a": "Changes in My Town (التغيرات في مدينتي)\n\nMy town has changed a lot over the past five years. It used to be very quiet and small, but now it is bustling and modern. There used to be only narrow dirt roads, but now wide paved streets connect all the districts. In the past, people used to shop at small local markets, but now two huge shopping malls have opened. We didn't use to have a public park, but now there is a beautiful green park where children play football. I really love my town's new look!\n\n(الترجمة المعتمدة:\nلقد تغيرت مدينتي كثيراً خلال السنوات الخمس الماضية. كانت هادئة وصغيرة، لكنها الآن مفعمة بالحيوية وحديثة. كانت هناك طرق ترابية ضيقة فقط، لكن الشوارع المعبدة العريضة تربط الآن جميع الأحياء. في الماضي، اعتاد الناس التسوق من متاجر محلية صغيرة، أما الآن فقد افتتح مركزان تجاريان ضخمان. لم نكن نمتلك حديقة عامة، أما اليوم فتوجد حديقة خضراء جميلة يلعب فيها الأطفال كرة القدم. أنا حقاً أحب المظهر الجديد لمدينتي!)."
+                    "a": "Changes in My Town (التغيرات في مدينتي)\n\nMy town has changed a lot over the past five years. It used to be very quiet and small, but now it is bustling and modern. There used to be only narrow dirt roads, but now wide paved streets connect all the districts. In the past, people used to shop at small local markets, but now two huge shopping malls have opened. We didn't use to have a public park, but now there is a beautiful green park where children play football. I really love my town's new look!\n\n(الترجمة المعتمدة:\nلقد تغيرت مدينتي كثيراً خلال السنوات الخمس الماضية. كانت هادئة جداً وصغيرة، لكنها الآن مفعمة بالحيوية وحديثة. كانت هناك طرق ترابية ضيقة فقط، لكن الشوارع المعبدة العريضة تربط الآن جميع الأحياء. في الماضي، اعتاد الناس التسوق في أسواق محلية صغيرة، أما الآن فقد افتُتح مركزان تجاريان ضخمان. لم نكن نمتلك حديقة عامة، أما اليوم فتوجد حديقة خضراء جميلة يلعب فيها الأطفال كرة القدم. أنا حقاً أحب المظهر الجديد لمدينتي!)."
                   }
                 ]
               },
               {
                 "id": "u4_l5_ex3",
-                "num": "Exercise 3 (Page 65)",
-                "title": "Model Paragraph Topic B: Changes in my life since I started a new sport.",
+                "num": "Exercise 1 — Topic b (Page 65)",
+                "title": "b Changes in your life since you started a new sport or hobby",
                 "title_ar": "إنشاء نموذجي (الموضوع ب): التغيرات في حياتي منذ بدأت ممارسة رياضة جديدة:",
                 "questions": [
                   {
-                    "q": "Write a paragraph of about 80 words about: 'Changes in my life since I started swimming' using 'used to':",
+                    "q": "Write a paragraph of about 80 words about: 'Changes in your life since you started a new sport or hobby' (Remember to use 'used to'):",
                     "q_ar": "مقطع إنشائي نموذجي متكامل مع الترجمة المعتمدة:",
-                    "a": "How Swimming Changed My Life (كيف غيرت السباحة حياتي)\n\nStarting swimming lessons completely transformed my everyday life. Before joining the sports centre, I used to be unfit and lazy. I used to spend hours sitting on the sofa playing video games and eating unhealthy snacks. Because of that, I used to feel tired all the time and got breathless easily. Now, I go swimming three times a week. I have become much stronger, energetic, and confident. Exercise also helps me sleep deeply and concentrate better at school.\n\n(الترجمة المعتمدة:\nأدى بدء دروس السباحة إلى تغيير حياتي اليومية تماماً. قبل الانضمام للمركز الرياضي، كنت غير لائق بدنياً وكسولاً. اعتدت قضاء ساعات جالساً على الأريكة ألعب ألعاب الفيديو وأتناول وجبات خفيفة غير صحية. بسبب ذلك، كنت أشعر بالتعب طوال الوقت وينقطع نفسي بسرعة. أما الآن، فأنا أمارس السباحة ثلاث مرات أسبوعياً. أصبحت أقوى بكثير، وأكثر نشاطاً وثقة بنفسي. كما تساعدني التمارين على النوم بعمق والتركيز بشكل أفضل في المدرسة)."
+                    "a": "How Swimming Changed My Life (كيف غيرت السباحة حياتي)\n\nStarting swimming lessons completely transformed my everyday life. Before joining the sports centre, I used to be unfit and lazy. I used to spend hours sitting on the sofa playing video games and eating unhealthy snacks. Because of that, I used to feel tired all the time and got breathless easily. Now, I go swimming three times a week. I have become much stronger, energetic, and confident. Exercise also helps me sleep deeply and concentrate better at school.\n\n(الترجمة المعتمدة:\nأدى بدء دروس السباحة إلى تغيير حياتي اليومية تماماً. قبل الانضمام للمركز الرياضي، كنت غير لائق بدنياً وكسولاً. اعتدت قضاء ساعات جالساً على الأريكة ألعب ألعاب الفيديو وأتناول وجبات خفيفة غير صحية. بسبب ذلك، كنت أشعر بالتعب طوال الوقت وينقطع نفسي بسهولة. أما الآن، فأنا أمارس السباحة ثلاث مرات أسبوعياً. أصبحت أقوى بكثير، وأكثر نشاطاً وثقة بنفسي. كما تساعدني التمارين على النوم بعمق والتركيز بشكل أفضل في المدرسة)."
                   }
                 ]
               }
@@ -5258,7 +5732,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 66,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 66 و 67): وسائل الاتصال القديمة وصيغة used to والحلول النموذجية المعتمدة",
-            "text": "Unit 5 Lesson 1: Old Ways of Sending Information (Activity Book pp. 66-67)\n\nExercise 1 (Page 66): Vocabulary Completion:\nWords: [Damascus, drums, lighthouses, pigeons, signals]\na. In Africa, people used drums to send messages.\nb. The capital city of Syria is Damascus.\nc. Lighthouses warn ships of danger.\nd. Smoke signals can send messages.\ne. Pigeons can fly from Cairo to Damascus.\n\nExercise 2 (Page 66): Contrasting Past & Present with 'used to ... but now ...':\na. walk to school - bicycle:\n   I used to walk to school, but now I ride a bicycle.\nb. buy food from a small shop - supermarket:\n   I used to buy food from a small shop, but now I buy food from the supermarket.\nc. use landline phone - mobile phone:\n   I used to use a landline phone, but now I use a mobile phone.\nd. eat too much - want to get fit:\n   I used to eat too much, but now I don't because I want to get fit.\ne. watch TV - a lot of homework:\n   I used to watch TV, but now I don't because I have a lot of homework.\nf. people write letters - send emails:\n   People used to write letters, but now they send emails.\n\nExercise 3 (Page 67): Guided Essay (Getting and Sending Information - Past vs Present):\nIn the past, it was difficult and slow to get and send messages and information. People used to rely on smoke signals, drums, messenger horses, and carrier pigeons. Now, modern technology makes communication instant and effortless.\nToday, it is very easy to find out what is happening in our country and across the world. Through satellite television news channels, online newspapers, and news apps, we receive real-time updates about global events within seconds.\nFurthermore, getting specialized information has never been simpler. If you want to research a historical figure like Saladdin or study a science project, you can instantly search encyclopedias and educational websites online.\nFinally, staying connected with friends and family abroad is easier than ever. Social media platforms, instant messaging apps, and video calls allow people to share pictures and talk face-to-face anytime for free.",
+            "text": "Unit 5 Lesson 1: Old Ways of Sending Information (Activity Book pp. 66–67)\n\nExercise 1 (Page 66): Complete the sentences. Use the words from the box.\n[Box: Damascus | drums | lighthouses | pigeons | signals]\na. In Africa, people used ________ to send messages. -> drums (الطبول)\nb. The capital city of Syria is ________. -> Damascus (دمشق)\nc. ________ warn ships of danger. -> Lighthouses (المنارات)\nd. Smoke ________ can send messages. -> signals (إشارات - smoke signals)\ne. ________ can fly from Cairo to Damascus. -> Pigeons (الحمام الزاجل)\n\nExercise 2 (Pages 66-67): Use the words to write sentences like the example.\nExample: ride a bicycle - accident -> I used to ride a bicycle, but now I don't because I had an accident. (كنت معتاداً على ركوب الدراجة، لكني لا أفعل الآن لأني تعرضت لحادث).\na. walk to school - bicycle -> I used to walk to school, but now I ride a bicycle. (كنت معتاداً على المشي إلى المدرسة، لكني الآن أركب الدراجة الهوائية).\nb. buy food from a small shop - supermarket -> I used to buy food from a small shop, but now I buy food from the supermarket. (كنت معتاداً على شراء الطعام من دكان صغير، لكني الآن أشتريه من السوبرماركت).\nc. use landline phone - mobile phone -> I used to use a landline phone, but now I use a mobile phone. (كنت معتاداً على استخدام الهاتف الأرضي، لكني الآن أستخدم الهاتف المحمول).\nd. eat too much - want to get fit -> I used to eat too much, but now I don't because I want to get fit. (كنت معتاداً على الإفراط في الأكل، لكني توقفت الآن لأني أريد اكتساب اللياقة البدنية).\ne. watch TV - a lot of homework -> I used to watch TV, but now I don't because I have a lot of homework. (كنت معتاداً على مشاهدة التلفاز كثيراً، لكني لا أفعل الآن لأن لدي الكثير من الواجبات).\nf. people write letters - send emails -> People used to write letters, but now they send emails. (اعتاد الناس في الماضي كتابة الرسائل الورقية، أما الآن فهم يرسلون رسائل البريد الإلكتروني).\n\nExercise 3 (Page 67): Write about getting and sending messages and information. Follow the plan.\nWrite about getting and sending messages and information. Follow the plan:\n• Introduction: In the past, it was difficult to get and to send messages and information. Now it is easy.\n• Paragraph 1 Topic sentence: It is easy to find out what is happening in your country and in other countries. (Make notes: How? What information?)\n• Paragraph 2 Topic sentence: It is also easy to get special information, for example, about a famous person. (Make notes: Where?)\n• Paragraph 3 Topic sentence: Most people like to know what their friends are doing, even if they live in another country. (Make notes: How can they do this?) -> Getting and Sending Information: Past and Present\n\nIn the past, it was difficult and slow to get and send messages and information. People used to rely on smoke signals, drums, messenger horses, and carrier pigeons. Now, modern technology makes communication instant and effortless.\n\nToday, it is very easy to find out what is happening in our country and across the world. Through satellite television news channels, online newspapers, and news apps, we receive real-time updates about global events within seconds.\n\nFurthermore, getting specialized information has never been simpler. If you want to research a historical figure like Saladdin or study a science project, you can instantly search encyclopedias and educational websites online.\n\nFinally, staying connected with friends and family abroad is easier than ever. Social media platforms, instant messaging apps, and video calls allow people to share pictures and talk face-to-face anytime for free.\n\n(الترجمة المعتمدة:\nتلقي وإرسال المعلومات بين الماضي والحاضر: في الماضي، كان نقل وتلقي المعلومات صعباً وبطيئاً؛ حيث اعتمد الناس على إشارات الدخان، والطبول، وخيول البريد، والحمام الزاجل. أما الآن، فإن التكنولوجيا الحديثة جعلت التواصل فورياً وبلا عناء. اليوم، من السهل جداً معرفة ما يجري في بلدنا وفي العالم عبر القنوات الفضائية والمواقع والتطبيقات الإخبارية. كما أصبح الحصول على المعلومات التخصصية متاحاً فوراً عبر محركات البحث والموسوعات. وأخيراً، أتاح التواصل مع الأصدقاء بالخارج بالصوت والصورة عبر تطبيقات المراسلة مجاناً وبكل سهولة).",
             "exercises": [
               {
                 "id": "u5_l1_ex1",
@@ -5302,9 +5776,9 @@ window.CURRICULUM_DATA = [
               },
               {
                 "id": "u5_l1_ex2",
-                "num": "Exercise 2 (Page 66)",
-                "title": "Use the words to write sentences like the example (used to ... but now ...).",
-                "title_ar": "كون جملاً توضح التغير بين الماضي والحاضر باستخدام صيغة (used to ... but now ...):",
+                "num": "Exercise 2 (Pages 66-67)",
+                "title": "Use the words to write sentences like the example.",
+                "title_ar": "كوّن جملاً توضح التغير بين الماضي والحاضر باستخدام صيغة (used to ... but now ...):",
                 "questions": [
                   {
                     "q": "Example: ride a bicycle - accident",
@@ -5350,7 +5824,7 @@ window.CURRICULUM_DATA = [
                 "title_ar": "مقال إنشائي منظم من 3 فقرات حول تطور وسائل تلقي وإرسال المعلومات بين الماضي والحاضر:",
                 "questions": [
                   {
-                    "q": "Write a 3-paragraph essay about getting and sending information (Past vs Present):",
+                    "q": "Write about getting and sending messages and information. Follow the plan:\n• Introduction: In the past, it was difficult to get and to send messages and information. Now it is easy.\n• Paragraph 1 Topic sentence: It is easy to find out what is happening in your country and in other countries. (Make notes: How? What information?)\n• Paragraph 2 Topic sentence: It is also easy to get special information, for example, about a famous person. (Make notes: Where?)\n• Paragraph 3 Topic sentence: Most people like to know what their friends are doing, even if they live in another country. (Make notes: How can they do this?)",
                     "q_ar": "مقال نموذجي متكامل بمقدمة و3 فقرات وخاتمة مع الترجمة الشاملة:",
                     "a": "Getting and Sending Information: Past and Present\n\nIn the past, it was difficult and slow to get and send messages and information. People used to rely on smoke signals, drums, messenger horses, and carrier pigeons. Now, modern technology makes communication instant and effortless.\n\nToday, it is very easy to find out what is happening in our country and across the world. Through satellite television news channels, online newspapers, and news apps, we receive real-time updates about global events within seconds.\n\nFurthermore, getting specialized information has never been simpler. If you want to research a historical figure like Saladdin or study a science project, you can instantly search encyclopedias and educational websites online.\n\nFinally, staying connected with friends and family abroad is easier than ever. Social media platforms, instant messaging apps, and video calls allow people to share pictures and talk face-to-face anytime for free.\n\n(الترجمة المعتمدة:\nتلقي وإرسال المعلومات بين الماضي والحاضر: في الماضي، كان نقل وتلقي المعلومات صعباً وبطيئاً؛ حيث اعتمد الناس على إشارات الدخان، والطبول، وخيول البريد، والحمام الزاجل. أما الآن، فإن التكنولوجيا الحديثة جعلت التواصل فورياً وبلا عناء. اليوم، من السهل جداً معرفة ما يجري في بلدنا وفي العالم عبر القنوات الفضائية والمواقع والتطبيقات الإخبارية. كما أصبح الحصول على المعلومات التخصصية متاحاً فوراً عبر محركات البحث والموسوعات. وأخيراً، أتاح التواصل مع الأصدقاء بالخارج بالصوت والصورة عبر تطبيقات المراسلة مجاناً وبكل سهولة)."
                   }
@@ -5398,7 +5872,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 68,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 68 و 69): مصادر الوصول للمعلومات وقصة كمبيوتر نبيل والحلول النموذجية",
-            "text": "Unit 5 Lesson 2: Accessing Information & Nabeel's Computer (Activity Book pp. 68-69)\n\nExercise 1 (Page 68): Complete sentences with words from the box:\nWords: [access, find out, looked it up, references, sources]\na. I didn't know what this word meant, so I looked it up.\nb. I'm interested in Saladdin, so I'm going to find out more about him.\nc. I heard the same information from three different sources.\nd. Check the list of references — it looks like the author only used Wikipedia.\ne. With this password you can access your emails.\n\nExercise 2 (Page 68): Listening table: Three people need information:\n• Saad: Needs info about: How to repair and oil his bicycle chain. / Where to find it: On the internet / a video on YouTube or cycling maintenance guide.\n• Maysam: Needs info about: History of the Abbasid Palace in Baghdad. / Where to find it: In the school library / history books and encyclopedias.\n• Khalid: Needs info about: The weather forecast for the weekend trip. / Where to find it: Weather app on mobile phone / weather forecast website.\n\nExercise 3 (Page 69): Read 'Nabeel's new computer' and answer the questions:\na. What did Nabeel want a computer for?\n   Answer: To send emails and use social networking sites.\nb. How long did Nabeel spend in the shop?\n   Answer: An hour.\nc. What happened when Nabeel took the computer home?\n   Answer: Nothing happened; the computer didn't work.\nd. How did Nabeel feel?\n   Answer: He was not pleased / angry and annoyed.\ne. Was the shopkeeper's assistant helpful?\n   Answer: No, he wasn't. (He wanted to send it away for two weeks).\nf. Finish this sentence: Nabeel said, 'Either give me...'\n   Answer: 'Either give me another new computer, or give me my money back.'\ng. What did Nabeel get in the end?\n   Answer: A new computer that worked properly.",
+            "text": "Unit 5 Lesson 2: Accessing Information (Activity Book pp. 68–69)\n\nExercise 1 (Page 68): Complete the sentences. Use the words and phrases from the box.\n[Box: access | find out | looked it up | references | sources]\na. I didn't know what this word meant, so I ________. -> looked it up (بحثت عنها في المعجم)\nb. I'm interested in Saladdin, so I'm going to ________ more about him. -> find out (أكتشف / أتقصى المزيد)\nc. I heard the same information from three different ________. -> sources (مصادر)\nd. Check the list of ________; it looks like the author only used Wikipedia. -> references (المراجع / المصادر التوثيقية)\ne. With this password you can ________ your emails. -> access (الوصول والدخول)\n\nExercise 2 (Page 68): Three people need information. Listen to their conversations and fill in the table. (Track 39)\nSaad — Needs information about: / Where to find it: -> Needs information about: what the weather will be like tomorrow (he wants to go fishing). / Where to find it: on the radio (listen to the weather forecast on the radio). (يحتاج معلومة عن: حالة الطقس غداً لأنه يريد الذهاب للصيد / أين يجدها: في المذياع عبر النشرة الجوية).\nMaysam — Needs information about: / Where to find it: -> Needs information about: a famous Iraqi inventor (to write about for the magazine). / Where to find it: in the reference section in the library. (تحتاج معلومة عن: مخترع عراقي مشهور للكتابة عنه للمجلة / أين تجدها: في قسم المراجع في المكتبة).\nKhalid — Needs information about: / Where to find it: -> Needs information about: what's on at the cinema tonight. / Where to find it: in the newspaper ('What's on' section). (يحتاج معلومة عن: الأفلام المعروضة في السينما الليلة / أين يجدها: في الجريدة في قسم «ماذا يُعرض؟»).\n\nExercise 3 (Page 69): Read the story and answer the questions. Write short answers.\na. What did Nabeel want a computer for? -> To send emails and use social networking sites. (لإرسال رسائل البريد الإلكتروني واستخدام مواقع التواصل الاجتماعي).\nb. How long did Nabeel spend in the shop? -> An hour. (ساعة واحدة يتفحص مختلف الأجهزة والمعروضات).\nc. What happened when Nabeel took the computer home? -> Nothing happened; the computer didn't work. (لم يعمل الجهاز ولم يحدث شيء إطلاقاً رغم محاولته 5 أو 6 مرات).\nd. How did Nabeel feel? -> He was not pleased / angry and annoyed. (لم يكن مسروراً وكان غاضباً ومحبطاً).\ne. Was the shopkeeper's assistant helpful? -> No, he wasn't. (لا، لم يكن متعاوناً؛ بل أخبره بأن فحص الجهاز سيستغرق أسبوعين كاملين).\nf. Finish this sentence: Nabeel said, 'Either give me...' -> 'Either give me another new computer, or give me my money back.' (إما أن تعطيني حاسوباً جديداً آخر، أو تعيد لي نقودي بالكامل).\ng. What did Nabeel get in the end? -> He got another new computer that worked properly. (حصل على حاسوب جديد آخر تم اختباره في المحل وكان يعمل بشكل ممتاز).",
             "exercises": [
               {
                 "id": "u5_l2_ex1",
@@ -5429,7 +5903,7 @@ window.CURRICULUM_DATA = [
                     "a": "sources (مصادر)"
                   },
                   {
-                    "q": "d. Check the list of ________ — it looks like the author only used Wikipedia.",
+                    "q": "d. Check the list of ________; it looks like the author only used Wikipedia.",
                     "q_ar": "دقق قائمة المراجع والمصادر - يبدو أن الكاتب اعتمد ويكيبيديا فقط.",
                     "a": "references (المراجع / المصادر التوثيقية)"
                   },
@@ -5443,23 +5917,23 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u5_l2_ex2",
                 "num": "Exercise 2 (Page 68)",
-                "title": "Three people need information. Listen to their conversations and fill in the table.",
-                "title_ar": "جدول الاستماع: تحديد احتياج كل شخص ومصدر الحصول على المعلومة:",
+                "title": "Three people need information. Listen to their conversations and fill in the table. (Track 39)",
+                "title_ar": "جدول الاستماع: تحديد احتياج كل شخص ومصدر الحصول على المعلومة (المسار الصوتي 39):",
                 "questions": [
                   {
-                    "q": "Saad: Needs information about? Where to find it?",
-                    "q_ar": "سعد: ما المعلومة التي يحتاجها وأين يجدها؟",
-                    "a": "Needs info about: How to repair and oil his bicycle chain. / Where to find it: On the internet / a video on YouTube or maintenance manual. (يحتاج معلومة حول: كيفية تصليح وتزييت سلسلة دراجته / أين يجدها: على الإنترنت / فيديو تعليمي على يوتيوب)."
+                    "q": "Saad — Needs information about: / Where to find it:",
+                    "q_ar": "سعد: ما المعلومة التي يحتاجها؟ وأين يجدها؟",
+                    "a": "Needs information about: what the weather will be like tomorrow (he wants to go fishing). / Where to find it: on the radio (listen to the weather forecast on the radio). (يحتاج معلومة عن: حالة الطقس غداً لأنه يريد الذهاب للصيد / أين يجدها: في المذياع عبر النشرة الجوية)."
                   },
                   {
-                    "q": "Maysam: Needs information about? Where to find it?",
-                    "q_ar": "ميسم: ما المعلومة التي تحتاجها وأين تجدها؟",
-                    "a": "Needs info about: History of the Abbasid Palace in Baghdad. / Where to find it: In the school library / history books and encyclopedias. (تحتاج معلومة حول: تاريخ القصر العباسي في بغداد / أين تجدها: في مكتبة المدرسة / كتب التاريخ والموسوعات)."
+                    "q": "Maysam — Needs information about: / Where to find it:",
+                    "q_ar": "ميسم: ما المعلومة التي تحتاجها؟ وأين تجدها؟",
+                    "a": "Needs information about: a famous Iraqi inventor (to write about for the magazine). / Where to find it: in the reference section in the library. (تحتاج معلومة عن: مخترع عراقي مشهور للكتابة عنه للمجلة / أين تجدها: في قسم المراجع في المكتبة)."
                   },
                   {
-                    "q": "Khalid: Needs information about? Where to find it?",
-                    "q_ar": "خالد: ما المعلومة التي يحتاجها وأين يجدها؟",
-                    "a": "Needs info about: The weather forecast for the weekend camping trip. / Where to find it: Weather app on mobile phone / weather forecast website. (يحتاج معلومة حول: النشرة الجوية وتوقعات الطقس لعطلة نهاية الأسبوع / أين يجدها: تطبيق الطقس في الهاتف الذكي)."
+                    "q": "Khalid — Needs information about: / Where to find it:",
+                    "q_ar": "خالد: ما المعلومة التي يحتاجها؟ وأين يجدها؟",
+                    "a": "Needs information about: what's on at the cinema tonight. / Where to find it: in the newspaper ('What's on' section). (يحتاج معلومة عن: الأفلام المعروضة في السينما الليلة / أين يجدها: في الجريدة في قسم «ماذا يُعرض؟»)."
                   }
                 ]
               },
@@ -5492,7 +5966,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. Was the shopkeeper's assistant helpful?",
                     "q_ar": "هل كان مساعد البائع متعاوناً في البداية؟",
-                    "a": "No, he wasn't. (لا، لم يكن متعاوناً؛ بل أخبره بأن فحص الجهاز سيستغرق أسبوعين كاملاً)."
+                    "a": "No, he wasn't. (لا، لم يكن متعاوناً؛ بل أخبره بأن فحص الجهاز سيستغرق أسبوعين كاملين)."
                   },
                   {
                     "q": "f. Finish this sentence: Nabeel said, 'Either give me...'",
@@ -5552,7 +6026,7 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "tips",
-                "title": "Reading tip 6 – Dictionaries",
+                "title": "نصيحة ختامية: القاموس التعليمي",
                 "text": "Do you have an English learner's dictionary? If not, see if you can get one, or check out learner's dictionaries on the internet."
               }
             ]
@@ -5563,7 +6037,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 70,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 70 و 71): أقسام الكلام ومعاني الكلمات والسياق والحلول النموذجية",
-            "text": "Unit 5 Lesson 3: Working Out Meanings & Parts of Speech (Activity Book pp. 70-71)\n\nExercise 1 (Page 70): Classifying words into parts of speech:\n• Conjunctions: and, but, or, so, when\n• Prepositions: above, across, at, in, under\n• Pronouns: he/she, them, him, me, you\n\nExercise 2 (Page 70): Sentence parts of speech breakdown:\na. Put (v.) your (pron.) book (n.) on (prep.) my (pron.) desk (n.).\nb. I (pron.) was (v.) tired (adj.), so (conj.) I (pron.) walked (v.) home (adv./n.) slowly (adv.).\nc. Sami's (n.) new (adj.) motorbike (n.) goes (v.) fast (adv.).\n\nExercise 3 (Page 71): Working out meanings from context clues ('chesterfield'):\na. 'We have a chesterfield.' -> All 3 meanings possible (cat, plant, furniture).\nb. 'We have a green chesterfield.' -> Plant or piece of furniture (green cat is unlikely).\nc. 'We have a green chesterfield that is very comfortable to sit on.' -> 3. a piece of furniture (sofa / couch).\n\nExercise 4 (Page 71): Context Synonyms:\na. depressed -> sad\nb. speechless -> not able to talk\nc. cautious -> careful\nd. apologetic -> sorry",
+            "text": "Unit 5 Lesson 3: Working Out Meanings (Activity Book pp. 70–71)\n\nExercise 1 (Page 70): Write the words in the correct column (Conjunction, Preposition, Pronoun).\n[Box: above | she | across | so | and | at | them | but | under | him | in | when | me | or | you]\nConjunction (أدوات الربط): -> and, but, or, so, when (و، لكن، أو، لذلك، عندما).\nPreposition (حروف الجر): -> above, across, at, in, under (فوق/أعلى، عبر، عند/في، في، تحت).\nPronoun (الضمائر): -> she, them, him, me, you (هي، هم/هن، هو/ـه، أنا/ـني، أنت/أنتم).\n\nExercise 2 (Page 70): Read the sentences. What part of speech is each word? Write the abbreviations.\n[Box: adj. | adv. | conj. | n. | prep. | pron. | v.]\na. Put your book on my desk. -> 1. Put = v. (فعل أمر)\n2. your = pron. (ضمير / صفة ملكية)\n3. book = n. (اسم)\n4. on = prep. (حرف جر)\n5. my = pron. (ضمير / صفة ملكية)\n6. desk = n. (اسم)\nb. I was tired, so I walked home slowly. -> 1. I = pron. (ضمير فاعل)\n2. was = v. (فعل ماضٍ)\n3. tired = adj. (adjective - صفة)\n4. so = conj. (conjunction - أداة ربط تفيد النتيجة)\n5. I = pron. (ضمير)\n6. walked = v. (فعل ماضٍ)\n7. home = adv. / n. (ظرف مكان / اسم)\n8. slowly = adv. (adverb - ظرف حال يدل على البطء)\nc. Sami's new motorbike goes fast. -> 1. Sami's = n. (اسم علم مع 's التملك)\n2. new = adj. (adjective - صفة للدراجة)\n3. motorbike = n. (noun - اسم)\n4. goes = v. (verb - فعل مضارع بسيط)\n5. fast = adv. (adverb - ظرف حال بمعنى بسرعة فائقة)\n\nExercise 3 (Page 71): Read the example and learn how to work out meanings. What is a 'chesterfield'? Tick (✓) the possible meanings in each example.\na. 'We have a chesterfield.' (1. a kind of cat, 2. a kind of plant, 3. a piece of furniture) -> All three meanings are possible clues (الخيارات الثلاثة محتملة تماماً لعدم توفر قرينة تحدد ماهية الشيء).\nb. 'We have a green chesterfield.' (1. cat, 2. plant, 3. piece of furniture) -> Plant or piece of furniture are possible; a green cat is unlikely! (النبات أو الأثاث كلاهما محتمل ومألوف باللون الأخضر، بينما القطة الخضراء مستبعدة منطقياً في الواقع).\nc. 'We have a green chesterfield that is very comfortable to sit on.' -> 3. a piece of furniture (نوع من الأثاث - أريكة وكنبة مريحة مبطنة sofa/couch). القرينة الحاسمة التي حسمت المعنى هي: comfortable to sit on.\n\nExercise 4 (Page 71): Read each sentence. Tick (✓) the word or phrase that means the same as the underlined word.\na. Noora was depressed because her best friend was in hospital. (happy / sad / excited) -> sad (حزينة / كئيبة ومهمومة)\nb. Jameel was speechless when he saw what was in the box. (not able to talk / happy / angry) -> not able to talk (عاجز عن الكلام من شدة المفاجأة والذهول)\nc. Nadia is a cautious girl. She always looks left and right before crossing the street. (tidy / careful / lazy) -> careful (حذرة / منتبهة ومحترسة)\nd. Muna was very, very apologetic when she broke my Science project. (careful / sorry / excited) -> sorry (معتذرة / آسفة ونادمة عما بدر منها)",
             "exercises": [
               {
                 "id": "u5_l3_ex1",
@@ -5614,7 +6088,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "a. Put your book on my desk.",
                     "q_ar": "ضع كتابك على مكتبي:",
-                    "a": "1. Put = v. (verb - فعل أمر)\n2. your = pron. / poss. det. (ضمير ملكية)\n3. book = n. (noun - اسم)\n4. on = prep. (preposition - حرف جر)\n5. my = pron. / poss. det. (ضمير ملكية)\n6. desk = n. (noun - اسم)"
+                    "a": "1. Put = v. (فعل أمر)\n2. your = pron. (ضمير / صفة ملكية)\n3. book = n. (اسم)\n4. on = prep. (حرف جر)\n5. my = pron. (ضمير / صفة ملكية)\n6. desk = n. (اسم)"
                   },
                   {
                     "q": "b. I was tired, so I walked home slowly.",
@@ -5626,12 +6100,21 @@ window.CURRICULUM_DATA = [
                     "q_ar": "دراجة سامي النارية الجديدة تسير بسرعة:",
                     "a": "1. Sami's = n. (اسم علم مع 's التملك)\n2. new = adj. (adjective - صفة للدراجة)\n3. motorbike = n. (noun - اسم)\n4. goes = v. (verb - فعل مضارع بسيط)\n5. fast = adv. (adverb - ظرف حال بمعنى بسرعة فائقة)"
                   }
+                ],
+                "words_box": [
+                  "adj.",
+                  "adv.",
+                  "conj.",
+                  "n.",
+                  "prep.",
+                  "pron.",
+                  "v."
                 ]
               },
               {
                 "id": "u5_l3_ex3",
                 "num": "Exercise 3 (Page 71)",
-                "title": "Reading tip: Working out meanings from context. What is a 'chesterfield'?",
+                "title": "Read the example and learn how to work out meanings. What is a 'chesterfield'? Tick (✓) the possible meanings in each example.",
                 "title_ar": "استنتاج معاني الكلمات من السياق التدريجي: ما معنى كلمة (chesterfield)؟",
                 "questions": [
                   {
@@ -5675,7 +6158,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. Muna was very, very apologetic when she broke my Science project. (careful / sorry / excited)",
                     "q_ar": "كانت منى apologetic جداً عندما كسرت مجسم مشروعي للعلوم:",
-                    "a": "sorry (معتذرة / أسفة ونادمة عما بدر منها)"
+                    "a": "sorry (معتذرة / آسفة ونادمة عما بدر منها)"
                   }
                 ]
               }
@@ -5716,12 +6199,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 72,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 72 و 73): رحلة المقال والمبني للمجهول في المضارع والحلول النموذجية",
-            "text": "Unit 5 Lesson 4: From Cairo to Baghdad - Part A (Activity Book pp. 72-73)\n\nExercise 1 (Page 72): Complete with Present Simple Passive:\nWords: [edit, insert, print, read (x2), sell, send (x3), write]\na. On Monday morning, an article is written in Cairo.\nb. Next, it is sent by email to a newspaper office in Baghdad.\nc. When the article arrives, it is read by an editor.\nd. If the editor likes the article, it is edited and inserted into the newspaper.\ne. Then, it is sent to the printing press, and at night, the newspapers are printed.\nf. Early on Tuesday morning, the newspapers are sent to the shops.\ng. When the shops open, the newspapers are sold.\nh. Finally, the article is read.\n\nExercise 2 (Page 73): Rewrite passive sentences in the active form:\na. A lot of football is played. -> People play a lot of football.\nb. A lot of newspapers are bought. -> People buy a lot of newspapers.\nc. A lot of tea is drunk. -> People drink a lot of tea.\nd. Baklava is eaten during Ramadan. -> People eat baklava during Ramadan.\ne. Gold is exported from Iraq. -> Iraq exports gold.\nf. A lot of dates are grown in Iraq. -> Farmers grow a lot of dates in Iraq.\n\nExercise 3 (Page 73): Active & Passive Sentences about life in Iraq:\n• eat: Active: Iraqis eat delicious masgouf by the river. / Passive: Delicious masgouf is eaten by the river.\n• play: Active: Children play football in the parks every Friday. / Passive: Football is played in the parks every Friday.\n• watch: Active: Families watch historical drama series on TV. / Passive: Historical drama series are watched on TV.",
+            "text": "Unit 5 Lesson 4: From Cairo to Baghdad - Part A (Activity Book pp. 72–73)\n\nExercise 1 (Page 72): Complete the sentences using the present passive form of the verbs from the box. Some are used more than once.\n[Box: edit | insert | print | read (x2) | sell | send (x3) | write]\na. On Monday morning, an article ________ in Cairo. -> is written (يُكتَب - مفرد)\nb. Next, it ________ by email to a newspaper office in Baghdad. -> is sent (يُرسَل)\nc. When the article arrives, it ________ by an editor. -> is read (يُقرَأ)\nd. If the editor likes the article, it ________ and ________ into the newspaper. -> is edited and inserted (يُحرَّر ويُدرَج)\ne. Then, it ________ to the printing press, and at night, the newspapers ________. -> is sent ... are printed (يُرسَل ... تُطبَع)\nf. Early on Tuesday morning, the newspapers ________ to the shops. -> are sent (تُرسَل - جمع)\ng. When the shops open, the newspapers ________. -> are sold (تُباع - جمع)\nh. Finally, the article ________! -> is read (يُقرَأ)\n\nExercise 2 (Page 73): Write the sentences again in the active form.\nExample: A lot of fish is eaten. -> People eat a lot of fish. -> People eat a lot of fish.\na. A lot of football is played. -> People play a lot of football. (الناس / الشباب يلعبون الكثير من كرة القدم).\nb. A lot of newspapers are bought. -> People buy a lot of newspapers. (الناس يشترون الكثير من الصحف).\nc. A lot of tea is drunk. -> People drink a lot of tea. (الناس يشربون الكثير من الشاي).\nd. Baklava is eaten during Ramadan. -> People eat baklava during Ramadan. (الناس يتناولون البقلاوة في رمضان).\ne. Gold is exported from Iraq. -> Iraq exports gold. (العراق يصدّر الذهب).\nf. A lot of dates are grown in Iraq. -> Farmers grow a lot of dates in Iraq. (المزارعون يزرعون الكثير من التمور في العراق).\n\nExercise 3 (Page 73): Now write three more active and passive sentences about life in Iraq. Use the verbs below.\n[Box: eat | play | watch]\na. (eat) -> Active: Iraqis eat delicious masgouf by the river. (العراقيون يأكلون السمك المسكوف اللذيذ عند النهر).\nPassive: Delicious masgouf is eaten by the river. (يُؤكل المسكوف اللذيذ عند ضفاف النهر).\nb. (play) -> Active: Children play traditional games in the neighbourhood. (الأطفال يلعبون ألعاباً تقليدية في الحي).\nPassive: Traditional games are played in the neighbourhood. (تُلعب الألعاب التقليدية في الحي).\nc. (watch) -> Active: Families watch historical drama series in the evening. (العائلات تشاهد المسلسلات التاريخية في المساء).\nPassive: Historical drama series are watched in the evening. (تُشاهَد المسلسلات التاريخية في المساء).",
             "exercises": [
               {
                 "id": "u5_l4_ex1",
                 "num": "Exercise 1 (Page 72)",
-                "title": "Complete the article journey using Present Simple Passive.",
+                "title": "Complete the sentences using the present passive form of the verbs from the box. Some are used more than once.",
                 "title_ar": "أكمل مراحل رحلة المقال الصحفي باستخدام المبني للمجهول في زمن المضارع البسيط (is/are + P.P.):",
                 "words_box": [
                   "edit",
@@ -5769,7 +6252,7 @@ window.CURRICULUM_DATA = [
                     "a": "are sold (تُباع - جمع)"
                   },
                   {
-                    "q": "h. Finally, the article ________.",
+                    "q": "h. Finally, the article ________!",
                     "q_ar": "وأخيراً، يُقرأ المقال من قبل القراء.",
                     "a": "is read (يُقرَأ)"
                   }
@@ -5821,22 +6304,27 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u5_l4_ex3",
                 "num": "Exercise 3 (Page 73)",
-                "title": "Now write three more active and passive sentences about life in Iraq (eat, play, watch).",
-                "title_ar": "اكتب ثلاث جمل إضافية في المبني للمعلوم والمبني للمجهول عن الحياة في العراق:",
+                "title": "Now write three more active and passive sentences about life in Iraq. Use the verbs below.",
+                "title_ar": "اكتب ثلاث جمل إضافية في المبني للمعلوم والمبني للمجهول عن الحياة في العراق باستخدام الأفعال التالية:",
+                "words_box": [
+                  "eat",
+                  "play",
+                  "watch"
+                ],
                 "questions": [
                   {
-                    "q": "Verb 1: eat (يأكل)",
-                    "q_ar": "جملة مبني للمعلوم والمجهول مع الفعل eat:",
+                    "q": "a. (eat)",
+                    "q_ar": "جملتان بالمبني للمعلوم والمبني للمجهول مع الفعل (eat):",
                     "a": "Active: Iraqis eat delicious masgouf by the river. (العراقيون يأكلون السمك المسكوف اللذيذ عند النهر).\nPassive: Delicious masgouf is eaten by the river. (يُؤكل المسكوف اللذيذ عند ضفاف النهر)."
                   },
                   {
-                    "q": "Verb 2: play (يلعب)",
-                    "q_ar": "جملة مبني للمعلوم والمجهول مع الفعل play:",
-                    "a": "Active: Children play traditional games in the neighborhood. (الأطفال يلعبون ألعاباً تقليدية في الحي).\nPassive: Traditional games are played in the neighborhood. (تُلعب الألعاب التقليدية في الحي)."
+                    "q": "b. (play)",
+                    "q_ar": "جملتان بالمبني للمعلوم والمبني للمجهول مع الفعل (play):",
+                    "a": "Active: Children play traditional games in the neighbourhood. (الأطفال يلعبون ألعاباً تقليدية في الحي).\nPassive: Traditional games are played in the neighbourhood. (تُلعب الألعاب التقليدية في الحي)."
                   },
                   {
-                    "q": "Verb 3: watch (يشاهد)",
-                    "q_ar": "جملة مبني للمعلوم والمجهول مع الفعل watch:",
+                    "q": "c. (watch)",
+                    "q_ar": "جملتان بالمبني للمعلوم والمبني للمجهول مع الفعل (watch):",
                     "a": "Active: Families watch historical drama series in the evening. (العائلات تشاهد المسلسلات التاريخية في المساء).\nPassive: Historical drama series are watched in the evening. (تُشاهَد المسلسلات التاريخية في المساء)."
                   }
                 ]
@@ -5883,12 +6371,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 74,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 74 و 75): تصاريف الأفعال ومراحل صيد وتوزيع الأسماك بالمجهول والحلول النموذجية",
-            "text": "Unit 5 Lesson 5: From Cairo to Baghdad - Part B & Fish Journey (Activity Book pp. 74-75)\n\nExercise 1 (Page 74): Irregular & Regular Verb Table:\n1. catch -> caught -> caught\n2. bring -> brought -> brought\n3. sell -> sold -> sold\n4. take -> took -> taken\n5. send -> sent -> sent\n6. make -> made -> made\n7. write -> wrote -> written\n8. wash -> washed -> washed\n9. cook -> cooked -> cooked\n10. put -> put -> put\n\nExercise 2 (Pages 74-75): Present Passive Fish Journey:\n1. Catch & Put: First, fish are caught in large nets from the sea and put into cold ice boxes on the boats.\n2. Bring to land: Then, the fish are brought to land by the fishermen.\n3. Take: Next, the fish are taken by refrigerated trucks to the fish factory.\n4. Wash & Clean: At the factory, they are washed, cleaned and sorted.\n5. Send: After that, the fish are packed and sent to supermarkets.\n6. Display & Sell: Finally, the fresh fish are displayed on ice and sold to customers.",
+            "text": "Unit 5 Lesson 5: From Cairo to Baghdad - Part B (Activity Book pp. 74–75)\n\nExercise 1 (Page 74): Complete the table.\nComplete the forms for all 10 verbs in the table: -> 1. catch -> caught -> caught (يمسك / يصيد)\n2. bring -> brought -> brought (يجلب / يحضر)\n3. sell -> sold -> sold (يبيع)\n4. take -> took -> taken (يأخذ / ينقل)\n5. send -> sent -> sent (يرسل)\n6. make -> made -> made (يصنع / يجعل)\n7. write -> wrote -> written (يكتب)\n8. wash -> washed -> washed (يغسل / ينظف)\n9. cook -> cooked -> cooked (يطبخ / يطهو)\n10. put -> put -> put (يضع)\n\nExercise 2 (Pages 74-75): Look at the pictures and describe how the fish get from the sea to the shops. Use the present passive form of the verbs.\na. (catch, put) First, the fish ________. -> First, the fish are caught and put into boxes. (أولاً، تُصاد الأسماك وتوضع في صناديق).\nb. (bring to land) Next, ________. -> Next, they (the fish) are brought to land. (بعد ذلك، تُجلب الأسماك إلى اليابسة).\nc. (take) [FISH FACTORY] -> Then, they are taken to the fish factory. (ثم تُنقل إلى مصنع الأسماك).\nd. (wash) -> At the factory, they are washed. (في المصنع، تُغسل الأسماك).\ne. (cook) -> Next, they are cooked. (بعد ذلك، تُطهى الأسماك).\nf. (put) [cans] -> After that, the fish are put into cans. (عقب ذلك، توضع الأسماك في علب).\ng. (send) [SUPERMARKET] -> Then, the cans are sent to the supermarket. (ثم تُرسل العلب إلى السوبرماركت).\nh. (display) -> Finally, the cans are displayed on the shelves (and sold). (أخيراً، تُعرض العلب على الرفوف وتُباع).",
             "exercises": [
               {
                 "id": "u5_l5_ex1",
                 "num": "Exercise 1 (Page 74)",
-                "title": "Complete the table of irregular and regular verb forms (Infinitive, Past tense, Past participle).",
+                "title": "Complete the table.",
                 "title_ar": "أكمل جدول تصاريف الأفعال الشاذة والقياسية (المجرد، الماضي البسيط، والتصريف الثالث P.P.):",
                 "questions": [
                   {
@@ -5901,23 +6389,48 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u5_l5_ex2",
                 "num": "Exercise 2 (Pages 74-75)",
-                "title": "Look at the pictures and describe how the fish get from the sea to the shops. Use Present Passive.",
-                "title_ar": "صف مراحل رحلة الأسماك من البحر إلى السوبرماركت بصيغة المبني للمجهول (is/are + P.P.):",
+                "title": "Look at the pictures and describe how the fish get from the sea to the shops. Use the present passive form of the verbs.",
+                "title_ar": "انظر إلى الصور وصف كيف تصل الأسماك من البحر إلى المتاجر باستخدام صيغة المبني للمجهول في المضارع البسيط:",
                 "questions": [
                   {
-                    "q": "Stage 1 & 2: Catching and bringing fish to land (catch, put, bring to land)",
-                    "q_ar": "المرحلة 1 و 2: صيد الأسماك ونقلها إلى الشاطئ:",
-                    "a": "First, fish are caught in large nets from the sea and put into cold ice boxes on the boats. Then, they are brought to land by the fishermen. (أولاً، تُصاد الأسماك بالشباك الكبيرة من البحر وتوضع في صناديق ثلج مبردة على متن القوارب، ثم تُجلب إلى اليابسة من قبل الصيادين)."
+                    "q": "a. (catch, put) First, the fish ________.",
+                    "q_ar": "الصورة (a): صيد الأسماك ووضعها في صناديق:",
+                    "a": "First, the fish are caught and put into boxes. (أولاً، تُصاد الأسماك وتوضع في صناديق)."
                   },
                   {
-                    "q": "Stage 3 & 4: Transporting to factory and washing (take, wash)",
-                    "q_ar": "المرحلة 3 و 4: النقل إلى المصنع والغسيل:",
-                    "a": "Next, the fish are taken by refrigerated trucks to the fish factory. At the factory, they are washed, cleaned and sorted according to size. (بعد ذلك، تُنقل الأسماك بشاحنات مبردة إلى مصنع الأسماك، حيث تُغسل وتُنظف وتُفرز بحسب الحجم)."
+                    "q": "b. (bring to land) Next, ________.",
+                    "q_ar": "الصورة (b): جلب الأسماك إلى اليابسة:",
+                    "a": "Next, they (the fish) are brought to land. (بعد ذلك، تُجلب الأسماك إلى اليابسة)."
                   },
                   {
-                    "q": "Stage 5 & 6: Sending and displaying in supermarkets (send, display, sell)",
-                    "q_ar": "المرحلة 5 و 6: الإرسال إلى السوبرماركت والعرض والبيع:",
-                    "a": "After that, the fresh fish are packed in boxes and sent to supermarkets. Finally, they are displayed on ice and sold to customers. (عقب ذلك، تُعبأ الأسماك وتُرسل إلى المتاجر الكبرى، وأخيراً تُعرض على ألواح الثلج وتُباع للمشترين)."
+                    "q": "c. (take) [FISH FACTORY]",
+                    "q_ar": "الصورة (c): نقل الأسماك إلى مصنع الأسماك:",
+                    "a": "Then, they are taken to the fish factory. (ثم تُنقل إلى مصنع الأسماك)."
+                  },
+                  {
+                    "q": "d. (wash)",
+                    "q_ar": "الصورة (d): غسل الأسماك:",
+                    "a": "At the factory, they are washed. (في المصنع، تُغسل الأسماك)."
+                  },
+                  {
+                    "q": "e. (cook)",
+                    "q_ar": "الصورة (e): طهي الأسماك:",
+                    "a": "Next, they are cooked. (بعد ذلك، تُطهى الأسماك)."
+                  },
+                  {
+                    "q": "f. (put) [cans]",
+                    "q_ar": "الصورة (f): وضع الأسماك في علب معدنية:",
+                    "a": "After that, the fish are put into cans. (عقب ذلك، توضع الأسماك في علب)."
+                  },
+                  {
+                    "q": "g. (send) [SUPERMARKET]",
+                    "q_ar": "الصورة (g): إرسال العلب إلى السوبرماركت:",
+                    "a": "Then, the cans are sent to the supermarket. (ثم تُرسل العلب إلى السوبرماركت)."
+                  },
+                  {
+                    "q": "h. (display)",
+                    "q_ar": "الصورة (h): عرض العلب على الرفوف:",
+                    "a": "Finally, the cans are displayed on the shelves (and sold). (أخيراً، تُعرض العلب على الرفوف وتُباع)."
                   }
                 ]
               }
@@ -5963,7 +6476,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 76,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 76 و 77): اختراعات عظيمة والمبني للمجهول في الماضي والحلول النموذجية",
-            "text": "Unit 5 Lesson 6: Great Inventions & Past Passive (Activity Book pp. 76-77)\n\nExercise 1 (Page 76): Vocabulary definitions from the text:\na. the opposite of 'dead' -> alive\nb. verb from the noun 'invention' -> invent\nc. a large boat -> ship\nd. the next year -> the following year\ne. how far one place is from another -> distance\nf. Baird first used telephone wires to send pictures and then radio waves.\n\nExercise 2 (Page 76): True / False Statements:\na. John Baird died in 1888. -> F (He was born in 1888).\nb. Baird sent moving pictures to America in 1928. -> T.\nc. Marconi invented the telephone. -> F (Alexander Graham Bell invented the telephone).\nd. Marconi used radio waves to carry sound. -> T.\ne. In 1902, Marconi sent a radio message to America. -> T.\n\nExercise 3 (Page 76): Active & Past Passive Re-writing:\na. A radio wave was sent 29 kilometres from land to a ship in 1897 (by Marconi).\nb. Marconi sent a radio message from America to England in 1902.\nc. The first sound and moving pictures were sent by Baird in 1927.\nd. Baird showed the first pictures on a television screen in 1926.\n\nExercise 4 & 5 (Page 77): Inventions Timeline & Past Passive:\n1. canned food -> 1810\n2. washing machine -> 1901\n3. sticky notes -> 1980\n4. smartphone -> 2007\nSentences:\na. The first washing machine was used in 1901.\nb. The first food in cans was eaten in 1810.\nc. The first smartphone was sold in 2007.\nd. Sticky notes were invented in 1980.",
+            "text": "Unit 5 Lesson 6: Great Inventions (Activity Book pp. 76–77)\n\nExercise 1 (Page 76): Find the words in the text in your Student's Book.\na. the opposite of 'last' -> first (أول)\nb. verb from the noun: 'invention' -> invent (يخترع)\nc. a large boat -> ship (سفينة)\nd. the next year -> the following year (العام الذي يليه)\ne. how far one place is from another -> distance (المسافة)\nf. Baird first used the telephone ________ to send pictures and then radio ________. -> wires ... waves (أسلاك ... موجات)\n\nExercise 2 (Page 76): Are the sentences true or false? Write T or F.\na. John Baird died in 1888. -> F - False. (خطأ - ولد جون بيرد عام 1888 وتوفي عام 1946).\nb. Baird sent moving pictures to America in 1928. -> T - True. (صح - أرسل صوراً تلفزيونية عبر المحيط الأطلسي عام 1928).\nc. Marconi invented the telephone. -> F - False. (خطأ - مخترع الهاتف هو ألكسندر غراهام بيل، بينما اخترع ماركوني الراديو والموجات اللاسلكية).\nd. Marconi used radio waves to carry sound. -> T - True. (صح).\ne. In 1902, Marconi sent a radio message to America. -> F - False. (خطأ - في عام 1902 أرسل ماركوني رسالة راديو من أمريكا إلى إنجلترا، وليس إلى أمريكا).\n\nExercise 3 (Page 76): Write the sentences again using the active or passive form.\na. Marconi sent a radio wave 29 kilometres from land to a ship in 1897. -> (Passive) -> A radio wave was sent 29 kilometres from land to a ship in 1897 (by Marconi). (أُرسلت موجة راديو لمسافة 29 كم من اليابسة إلى سفينة في عام 1897).\nb. Marconi ________ in 1902. (A radio message was sent from America to England in 1902.) -> Marconi sent a radio message from America to England in 1902. (أرسل ماركوني رسالة راديو من أمريكا إلى إنجلترا عام 1902).\nc. Baird sent the first sound and moving images in 1927. -> (Passive) -> The first sound and moving pictures were sent by Baird in 1927. (أُرسلت أول صور متحركة وصوت من قبل بيرد عام 1927).\nd. Baird ________ in 1926. (The first pictures were shown on a television screen in 1926.) -> Baird showed the first pictures on a television screen in 1926. (عرض بيرد أول صور على شاشة التلفزيون عام 1926).\n\nExercise 4 (Page 77): Which of the things below do you think was invented first? Number the boxes 1–4.\na. washing machine [ ] -> 2 (ثاني أقدم اختراع - 1901)\nb. sticky notes [ ] -> 3 (ثالث اختراع - 1980)\nc. smartphone [ ] -> 4 (الأحدث - 2007)\nd. canned food [ ] -> 1 (الأقدم - 1810)\n\nExercise 5 (Page 77): Match the inventions to the years from the box.\n[Box: 1810 | 1901 | 1980 | 2007]\na. washing machine ________ -> 1901\nb. sticky notes ________ -> 1980\nc. smartphone ________ -> 2007\nd. canned food ________ -> 1810\n\nExercise 6 (Page 77): Now complete the sentences about the inventions. Use the past passive form of the verbs in brackets.\na. The first washing machine (use) ________ in 1901. -> was used\nb. The first food in cans (eat) ________ in ________. -> was eaten ... 1810\nc. The first smartphone (sell) ________ in ________. -> was sold ... 2007\nd. Sticky notes (invent) ________ in ________. -> were invented ... 1980",
             "exercises": [
               {
                 "id": "u5_l6_ex1",
@@ -5972,9 +6485,9 @@ window.CURRICULUM_DATA = [
                 "title_ar": "استخرج الكلمات الدالة على التعاريف من نص كتاب الطالب:",
                 "questions": [
                   {
-                    "q": "a. the opposite of 'dead'",
-                    "q_ar": "عكس كلمة 'ميت':",
-                    "a": "alive (حي / على قيد الحياة)"
+                    "q": "a. the opposite of 'last'",
+                    "q_ar": "عكس كلمة 'أخير' (last):",
+                    "a": "first (أول)"
                   },
                   {
                     "q": "b. verb from the noun: 'invention'",
@@ -5997,9 +6510,9 @@ window.CURRICULUM_DATA = [
                     "a": "distance (المسافة)"
                   },
                   {
-                    "q": "f. Baird first used ________ to send pictures and then ________.",
-                    "q_ar": "استخدم بيرد أولاً أسلاك الهاتف لنقل الصور ثم الموجات اللاسلكية:",
-                    "a": "telephone wires ... radio waves (أسلاك الهاتف ... موجات الراديو اللاسلكية)"
+                    "q": "f. Baird first used the telephone ________ to send pictures and then radio ________.",
+                    "q_ar": "استخدم بيرد أولاً أسلاك الهاتف لنقل الصور ثم موجات الراديو:",
+                    "a": "wires ... waves (أسلاك ... موجات)"
                   }
                 ]
               },
@@ -6032,7 +6545,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. In 1902, Marconi sent a radio message to America.",
                     "q_ar": "في عام 1902، أرسل ماركوني رسالة لاسلكية عبر الراديو إلى أمريكا:",
-                    "a": "T - True. (صح)."
+                    "a": "F - False. (خطأ - في عام 1902 أرسل ماركوني رسالة راديو من أمريكا إلى إنجلترا، وليس إلى أمريكا)."
                   }
                 ]
               },
@@ -6048,7 +6561,7 @@ window.CURRICULUM_DATA = [
                     "a": "A radio wave was sent 29 kilometres from land to a ship in 1897 (by Marconi). (أُرسلت موجة راديو لمسافة 29 كم من اليابسة إلى سفينة في عام 1897)."
                   },
                   {
-                    "q": "b. A radio message was sent from America to England in 1902. -> (Active)",
+                    "q": "b. Marconi ________ in 1902. (A radio message was sent from America to England in 1902.)",
                     "q_ar": "أُرسلت رسالة راديو من أمريكا إلى إنجلترا عام 1902:",
                     "a": "Marconi sent a radio message from America to England in 1902. (أرسل ماركوني رسالة راديو من أمريكا إلى إنجلترا عام 1902)."
                   },
@@ -6058,7 +6571,7 @@ window.CURRICULUM_DATA = [
                     "a": "The first sound and moving pictures were sent by Baird in 1927. (أُرسلت أول صور متحركة وصوت من قبل بيرد عام 1927)."
                   },
                   {
-                    "q": "d. The first pictures were shown on a television screen in 1926. -> (Active)",
+                    "q": "d. Baird ________ in 1926. (The first pictures were shown on a television screen in 1926.)",
                     "q_ar": "عُرضت أول صور على شاشة التلفاز عام 1926:",
                     "a": "Baird showed the first pictures on a television screen in 1926. (عرض بيرد أول صور على شاشة التلفزيون عام 1926)."
                   }
@@ -6066,34 +6579,91 @@ window.CURRICULUM_DATA = [
               },
               {
                 "id": "u5_l6_ex4",
-                "num": "Exercise 4 & 5 (Page 77)",
-                "title": "Historical inventions timeline and Past Passive sentences.",
-                "title_ar": "الترتيب الزمني للاختراعات وتكوين جمل المبني للمجهول في الماضي:",
+                "num": "Exercise 4 (Page 77)",
+                "title": "Which of the things below do you think was invented first? Number the boxes 1–4.",
+                "title_ar": "أي من هذه الاختراعات تعتقد أنه اُبتكر أولاً؟ رقّم المربعات من 1 (الأقدم) إلى 4 (الأحدث):",
                 "questions": [
                   {
-                    "q": "Match the inventions to the years (1810, 1901, 1980, 2007) and order them 1 to 4:",
-                    "q_ar": "طابق كل اختراع مع سنة ابتكاره ورتبها زمنياً من الأقدم للأحدث:",
-                    "a": "1. canned food (الطعام المعلب) -> 1810\n2. washing machine (الغسالة الكهربائية) -> 1901\n3. sticky notes (الملاحظات اللاصقة) -> 1980\n4. smartphone (الهاتف الذكي الحديث) -> 2007"
+                    "q": "a. washing machine [ ]",
+                    "q_ar": "الغسالة الكهربائية:",
+                    "a": "2 (ثاني أقدم اختراع - 1901)"
                   },
                   {
-                    "q": "a. The first washing machine ________ (use) in 1901.",
+                    "q": "b. sticky notes [ ]",
+                    "q_ar": "الملاحظات اللاصقة:",
+                    "a": "3 (ثالث اختراع - 1980)"
+                  },
+                  {
+                    "q": "c. smartphone [ ]",
+                    "q_ar": "الهاتف الذكي:",
+                    "a": "4 (الأحدث - 2007)"
+                  },
+                  {
+                    "q": "d. canned food [ ]",
+                    "q_ar": "الطعام المعلب:",
+                    "a": "1 (الأقدم - 1810)"
+                  }
+                ]
+              },
+              {
+                "id": "u5_l6_ex5",
+                "num": "Exercise 5 (Page 77)",
+                "title": "Match the inventions to the years from the box.",
+                "title_ar": "طابق الاختراعات مع سنوات ابتكارها من الصندوق:",
+                "words_box": [
+                  "1810",
+                  "1901",
+                  "1980",
+                  "2007"
+                ],
+                "questions": [
+                  {
+                    "q": "a. washing machine ________",
+                    "q_ar": "الغسالة الكهربائية:",
+                    "a": "1901"
+                  },
+                  {
+                    "q": "b. sticky notes ________",
+                    "q_ar": "الملاحظات اللاصقة:",
+                    "a": "1980"
+                  },
+                  {
+                    "q": "c. smartphone ________",
+                    "q_ar": "الهاتف الذكي:",
+                    "a": "2007"
+                  },
+                  {
+                    "q": "d. canned food ________",
+                    "q_ar": "الطعام المعلب:",
+                    "a": "1810"
+                  }
+                ]
+              },
+              {
+                "id": "u5_l6_ex6",
+                "num": "Exercise 6 (Page 77)",
+                "title": "Now complete the sentences about the inventions. Use the past passive form of the verbs in brackets.",
+                "title_ar": "أكمل الجمل التالية حول الاختراعات باستخدام صيغة المبني للمجهول في الماضي البسيط (was/were + P.P.) وسنة الاختراع:",
+                "questions": [
+                  {
+                    "q": "a. The first washing machine (use) ________ in 1901.",
                     "q_ar": "استُخدمت أول غسالة كهربائية عام 1901:",
                     "a": "was used"
                   },
                   {
-                    "q": "b. The first food in cans ________ (eat) in 1810.",
-                    "q_ar": "أُكل أول طعام معلب عام 1810:",
-                    "a": "was eaten"
+                    "q": "b. The first food in cans (eat) ________ in ________.",
+                    "q_ar": "أُكل أول طعام معلب في عام...:",
+                    "a": "was eaten ... 1810"
                   },
                   {
-                    "q": "c. The first smartphone ________ (sell) in 2007.",
-                    "q_ar": "بيع أول هاتف ذكي حديث عام 2007:",
-                    "a": "was sold"
+                    "q": "c. The first smartphone (sell) ________ in ________.",
+                    "q_ar": "بيع أول هاتف ذكي في عام...:",
+                    "a": "was sold ... 2007"
                   },
                   {
-                    "q": "d. Sticky notes ________ (invent) in 1980.",
-                    "q_ar": "اُخترعت الملاحظات اللاصقة عام 1980:",
-                    "a": "were invented"
+                    "q": "d. Sticky notes (invent) ________ in ________.",
+                    "q_ar": "اُخترعت الملاحظات اللاصقة في عام...:",
+                    "a": "were invented ... 1980"
                   }
                 ]
               }
@@ -6139,7 +6709,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 78,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 78 و 79): الهواتف وتطبيقاتها والمبني للمجهول مع Can be والحلول النموذجية",
-            "text": "Unit 5 Lesson 7: Telephones & Smart Apps (Activity Book pp. 78-79)\n\nExercise 1 (Page 78): Complete Layla's text message:\nWords: [buy, did, likes, message, one, very, wants, was wearing]\n'I had a text (a) [message] from Tamara yesterday. She asked 'Where (b) [did] you (c) [buy] the red dress you (d) [were wearing] last Tuesday?' She (e) [likes] it (f) [very] much, and she (g) [wants] to buy (h) [one].'\n\nExercise 2 (Page 78): True, False, Doesn't Say (DS):\n1. A landline sends and receives signals through radio waves. -> F (It uses wires).\n2. Smartphones can access the internet. -> T.\n3. Some mobile phones are waterproof. -> DS.\n4. Landline phones are often more reliable than mobile phones. -> T.\n5. Mobile phones can be used to phone people all over the world. -> T.\n6. Landline phones can be used to take photographs. -> F.\n\nExercise 3 (Page 79): Match adverts to passive modal features (can be + P.P.):\n1. Heart rate -> f. Your heart rate can be measured.\n2. Time on phone -> a. The time you spend on your phone can be controlled.\n3. Step counter -> d. Your steps can be counted.\n4. Share food -> c. Food can be shared.\n5. Find phone -> e. Your phone can be found.\n6. Sunrise alarm -> b. You can be woken gently.\n\nExercise 4 (Page 79): Smart home app features:\nThis app can be used to control the lights in your house. The TV can be turned on and off automatically. Visitors at the door can be seen on your phone, and music can be turned up or down from anywhere.",
+            "text": "Unit 5 Lesson 7: Telephones (Activity Book pp. 78–79)\n\nExercise 1 (Page 78): Layla's mobile phone is not working properly. Complete the message. Use the words from the box.\n[Box: buy | did | likes | message | one | very | wants | was wearing]\nI had a text ________ (a) from Tamara yesterday. She asked 'Where ________ (b) Layla ________ (c) the red dress she ________ (d) last Tuesday?' She ________ (e) it ________ (f) much, and she ________ (g) to ________ (h) a blue ________ (i). -> I had a text (a) [message] from Tamara yesterday. She asked 'Where (b) [did] Layla (c) [buy] the red dress she (d) [was wearing] last Tuesday?' She (e) [likes] it (f) [very] much, and she (g) [wants] to (h) [buy] a blue (i) [one].\n\n(تلقيت رسالة نصية من تمارا أمس. سألت: «أين اشترت ليلى الفستان الأحمر الذي كانت ترتديه يوم الثلاثاء الماضي؟» إنها تحبه كثيراً، وتريد أن تشتري واحداً أزرق).\n\nExercise 2 (Page 78): Read the texts in your Student's Book again. Read the statements below and write T for true, F for false or DS if the texts don't say.\na. A landline sends and receives signals through radio waves. -> F - False. (خطأ - يرسل ويستقبل الإشارات عبر سلك أرضي wire).\nb. Smartphones can access the internet. -> T - True. (صح).\nc. Some mobile phones are waterproof. -> DS - Doesn't Say. (لم يرد ذكره في النص).\nd. Landline phones are often more reliable than mobile phones. -> T - True. (صح).\ne. Mobile phones can be used to phone people all over the world. -> DS - Doesn't Say. (لم يرد ذكره في نص الهواتف المحمولة؛ فقد ذكر النص هذه الميزة للهواتف الأرضية فقط).\nf. Landline phones can be used to take photographs. -> F - False. (خطأ - الهواتف الذكية المحمولة هي التي يمكن استخدامها لالتقاط الصور).\n\nExercise 3 (Pages 78-79): Read the adverts. Can you explain what the apps do? Now read what the apps can do. Match the app features (a–f) to the adverts (1–6).\n1. Check your heart rate with this app. -> f. Your heart rate can be measured. (يمكن قياس نبضات قلبك).\n2. Don't spend all day on your phone. -> a. The time you spend on your phone can be controlled. (يمكن التحكم في الوقت الذي تقضيه على هاتفك).\n3. Are you doing enough exercise? Use this app to count your steps. -> d. Your steps can be counted. (يمكن عد وإحصاء خطواتك اليومية).\n4. Too much food? Share it around. -> c. Food can be shared. (يمكن مشاركة الطعام الفائض).\n5. Where's my phone? Let this app help you. -> e. Your phone can be found. (يمكن العثور على هاتفك المفقود).\n6. The light on your phone slowly gets brighter. -> b. You can be woken gently. (يمكن إيقاظك من النوم بلطف وهدوء).\n\nExercise 4 (Page 79): Write about what the following app can do.\nPrompts:\n• You can control the lights in your house.\n• You can turn the TV on and off automatically.\n• You can see who's at the door.\n• You can turn your music up or down.\n\nComplete: This app can be used to ________. -> This app can be used to control the lights in your house. The lights in your house can be controlled. The TV can be turned on and off automatically. Who is at the door can be seen, and your music can be turned up or down.\n(يمكن استخدام هذا التطبيق للتحكم بإضاءة منزلك، وتشغيل وإطفاء التلفاز تلقائياً، ورؤية من على الباب، ورفع أو خفض صوت الموسيقى).",
             "exercises": [
               {
                 "id": "u5_l7_ex1",
@@ -6158,54 +6728,54 @@ window.CURRICULUM_DATA = [
                 ],
                 "questions": [
                   {
-                    "q": "Complete the missing words in Layla's message (a to h):",
-                    "q_ar": "النص الكامل لرسالة ليلى بعد ملء الفراغات:",
-                    "a": "I had a text (a) [message] from Tamara yesterday. She asked 'Where (b) [did] you (c) [buy] the red dress you (d) [were wearing] last Tuesday?' She (e) [likes] it (f) [very] much, and she (g) [wants] to buy (h) [one].\n\n(تلقيت رسالة نصية من تمارا أمس. سألتني: من أين اشتريتِ الفستان الأحمر الذي كنتِ ترتدينه يوم الثلاثاء الماضي؟ لقد أعجبها كثيراً وتريد شراء واحد مثله)."
+                    "q": "I had a text ________ (a) from Tamara yesterday. She asked 'Where ________ (b) Layla ________ (c) the red dress she ________ (d) last Tuesday?' She ________ (e) it ________ (f) much, and she ________ (g) to ________ (h) a blue ________ (i).",
+                    "q_ar": "أكمل النص بالكلمات المناسبة من الصندوق (ملء الفراغات a إلى i):",
+                    "a": "I had a text (a) [message] from Tamara yesterday. She asked 'Where (b) [did] Layla (c) [buy] the red dress she (d) [was wearing] last Tuesday?' She (e) [likes] it (f) [very] much, and she (g) [wants] to (h) [buy] a blue (i) [one].\n\n(تلقيت رسالة نصية من تمارا أمس. سألت: «أين اشترت ليلى الفستان الأحمر الذي كانت ترتديه يوم الثلاثاء الماضي؟» إنها تحبه كثيراً، وتريد أن تشتري واحداً أزرق)."
                   }
                 ]
               },
               {
                 "id": "u5_l7_ex2",
                 "num": "Exercise 2 (Page 78)",
-                "title": "Read the statements below and write T for true, F for false or DS if the texts don't say.",
-                "title_ar": "اقرأ العبارات عن الهواتف وصنفها (صح T، خطأ F، أو لم يُذكر في النص DS):",
+                "title": "Read the texts in your Student's Book again. Read the statements below and write T for true, F for false or DS if the texts don't say.",
+                "title_ar": "أعد قراءة النصين في كتاب الطالب ثم حدد هل العبارات صحيحة (T)، أم خاطئة (F)، أم لم يذكرها النص (DS):",
                 "questions": [
                   {
-                    "q": "1. A landline sends and receives signals through radio waves.",
+                    "q": "a. A landline sends and receives signals through radio waves.",
                     "q_ar": "الهاتف الأرضي يرسل ويستقبل الإشارات عبر موجات الراديو:",
-                    "a": "F - False. (خطأ - يرسل الإشارات عبر سلك أرضي wire)."
+                    "a": "F - False. (خطأ - يرسل ويستقبل الإشارات عبر سلك أرضي wire)."
                   },
                   {
-                    "q": "2. Smartphones can access the internet.",
-                    "q_ar": "الهواتف الذكية تستطيع الاتصال بشبكة الإنترنت وتصفحها:",
+                    "q": "b. Smartphones can access the internet.",
+                    "q_ar": "الهواتف الذكية تستطيع الدخول إلى شبكة الإنترنت:",
                     "a": "T - True. (صح)."
                   },
                   {
-                    "q": "3. Some mobile phones are waterproof.",
+                    "q": "c. Some mobile phones are waterproof.",
                     "q_ar": "بعض الهواتف المحمولة مقاومة للماء:",
-                    "a": "DS - Doesn't Say. (لم يرد ذكره في النص المنهجي)."
+                    "a": "DS - Doesn't Say. (لم يرد ذكره في النص)."
                   },
                   {
-                    "q": "4. Landline phones are often more reliable than mobile phones.",
+                    "q": "d. Landline phones are often more reliable than mobile phones.",
                     "q_ar": "الهواتف الأرضية غالباً ما تكون أكثر اعتمادية وثباتاً من الهواتف المحمولة:",
                     "a": "T - True. (صح)."
                   },
                   {
-                    "q": "5. Mobile phones can be used to phone people all over the world.",
+                    "q": "e. Mobile phones can be used to phone people all over the world.",
                     "q_ar": "الهواتف المحمولة يمكن استخدامها للاتصال بالناس في جميع أنحاء العالم:",
-                    "a": "T - True. (صح)."
+                    "a": "DS - Doesn't Say. (لم يرد ذكره في نص الهواتف المحمولة؛ فقد ذكر النص هذه الميزة للهواتف الأرضية فقط)."
                   },
                   {
-                    "q": "6. Landline phones can be used to take photographs.",
+                    "q": "f. Landline phones can be used to take photographs.",
                     "q_ar": "الهواتف الأرضية يمكن استخدامها لالتقاط الصور الفوتوغرافية:",
-                    "a": "F - False. (خطأ - الهواتف الذكية فقط مزودة بكاميرات تصوير)."
+                    "a": "F - False. (خطأ - الهواتف الذكية المحمولة هي التي يمكن استخدامها لالتقاط الصور)."
                   }
                 ]
               },
               {
                 "id": "u5_l7_ex3",
-                "num": "Exercise 3 (Page 79)",
-                "title": "Now read what the apps can do. Match the app features (a—f) to the adverts (1—6).",
+                "num": "Exercise 3 (Pages 78-79)",
+                "title": "Read the adverts. Can you explain what the apps do? Now read what the apps can do. Match the app features (a–f) to the adverts (1–6).",
                 "title_ar": "طابق إعلانات التطبيقات الذكية مع جمل المبني للمجهول بصيغة (can be + P.P.):",
                 "questions": [
                   {
@@ -6243,13 +6813,13 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u5_l7_ex4",
                 "num": "Exercise 4 (Page 79)",
-                "title": "Write about what the smart home app can do using passive forms.",
-                "title_ar": "اكتب وصفاً لما يستطيع تطبيق المنزل الذكي القيام به باستخدام صيغة المبني للمجهول:",
+                "title": "Write about what the following app can do.",
+                "title_ar": "اكتب وصفاً لما يستطيع التطبيق التالي القيام به باستخدام صيغة المبني للمجهول:",
                 "questions": [
                   {
-                    "q": "Complete the description: 'This app can be used to...'",
-                    "q_ar": "صياغة فقرة متكاملة بالمبني للمجهول عن التطبيق الذكي:",
-                    "a": "This app can be used to control the lights in your house. The TV can be turned on and off automatically. Visitors at the door can be seen on your phone screen, and the music volume can be turned up or down from anywhere. (يمكن استخدام هذا التطبيق للتحكم بإضاءة منزلك، وتشغيل وإطفاء التلفاز تلقائياً، ورؤية من يقف على باب المنزل عبر الشاشة، والتحكم بمستوى صوت الموسيقى من أي مكان)."
+                    "q": "Prompts:\n• You can control the lights in your house.\n• You can turn the TV on and off automatically.\n• You can see who's at the door.\n• You can turn your music up or down.\n\nComplete: This app can be used to ________.",
+                    "q_ar": "صياغة فقرة متكاملة بالمبني للمجهول اعتماداً على الجمل الأربع المعطاة:",
+                    "a": "This app can be used to control the lights in your house. The lights in your house can be controlled. The TV can be turned on and off automatically. Who is at the door can be seen, and your music can be turned up or down.\n(يمكن استخدام هذا التطبيق للتحكم بإضاءة منزلك، وتشغيل وإطفاء التلفاز تلقائياً، ورؤية من على الباب، ورفع أو خفض صوت الموسيقى)."
                   }
                 ]
               }
@@ -6288,7 +6858,7 @@ window.CURRICULUM_DATA = [
                 "text": "B. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?"
               },
               {
-                "kind": "grammar",
+                "kind": "tips",
                 "title": "عبارات المكالمات الهاتفية",
                 "text": "Some things you can say:\nAnas Abdullah here.\nAnas Abdullah speaking.\nI'm calling about ...\nI'd like to make an appointment, please.\n\nSome things you can hear:\nI'm sorry. Could you repeat that, please?\nCan you spell that, please?"
               }
@@ -6300,38 +6870,38 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 80,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 80 و 81): آداب وإجراء المكالمات الهاتفية وتدوين الرسائل والحلول النموذجية",
-            "text": "Unit 5 Lesson 8: Making Telephone Calls (Activity Book pp. 80-81)\n\nExercise 1 (Page 80): Anas making an appointment notes:\na. What is Anas' family name? -> Al-Hassan / Al-Najjar.\nb. What does he want to do? -> Make an appointment to see the doctor.\nc. What is wrong with him? -> He has a severe stomach ache and fever.\nd. How long has he been ill? -> Since yesterday evening.\ne. When will he see the doctor? -> At four o'clock this afternoon.\n\nExercise 2 (Page 80): Polite responses to receptionist:\na. 'Who's speaking, please?' -> 'My name is Anas Al-Hassan.'\nb. 'Could you spell that, please?' -> 'A - N - A - S, and A - L - H - A - S - S - A - N.'\nc. 'Are you registered at the medical centre?' -> 'Yes, I am. My date of birth is 12th March 2011.'\nd. 'What's the problem?' -> 'I have a severe stomach ache and a fever.'\ne. 'How long has your stomach been hurting?' -> 'It has been hurting since yesterday evening.'\nf. 'When can you come to see the doctor?' -> 'I can come at four o'clock this afternoon, please.'\n\nExercise 3 (Page 81): Phone dialogue simulations (Shopping, Homework):\n• Topic A (Calling about a T-shirt in a shop):\n  Customer: Hello, could I speak to the clothing department, please? Do you still have the blue T-shirt in size medium?\n  Assistant: Yes, we have two left. It costs 25,000 Dinars. Would you like me to hold one for you?\n• Topic D (Calling about missed English homework):\n  Ali: Hi Tariq! Could you tell me if there is any English homework for tomorrow?\n  Tariq: Yes, we have to do page 72 exercises 1 and 2 in the Activity Book about the Present Passive!",
+            "text": "Unit 5 Lesson 8: Making Telephone Calls (Activity Book pp. 80–81)\n\nExercise 1 (Page 80): Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes. (Track 41)\na. What is Anas' family name? -> Abdullah (عبد الله).\nb. What does he want to do? -> He wants to book/make an appointment to see a doctor. (يريد حجز موعد لمقابلة الطبيب).\nc. What is wrong with him? -> He has a stomach ache. (يعاني من ألم في المعدة).\nd. How long has he been ill? -> Around three days. (منذ حوالي ثلاثة أيام).\ne. When will he see the doctor? -> At 4:30 (half past four) today. (عند الساعة الرابعة والنصف عصراً اليوم).\n\nExercise 2 (Page 80): Read the receptionist's questions. Write possible answers.\na. Who's speaking, please?\nMy name is ________. -> My name is Anas Abdullah. (اسمي أنس عبد الله).\nb. Could you spell that, please? -> Yes, of course. A-B-D-U-L-L-A-H. (نعم بالطبع: A-B-D-U-L-L-A-H).\nc. Are you registered at the medical centre? -> Yes, I am. / Yes, I've been before. (نعم، أنا مسجل / سبق لي الحضور من قبل).\nd. What's the problem? -> I have a stomach ache. (لدي ألم في المعدة).\ne. How long has your stomach been hurting? -> Around three days now. / Since Monday. (منذ حوالي ثلاثة أيام / منذ يوم الاثنين).\nf. When can you come to see the doctor? -> Any time after four, please. / At 4:30. (في أي وقت بعد الساعة الرابعة من فضلك / عند الساعة الرابعة والنصف).\n\nExercise 3 (Page 81): Have a telephone conversation. Choose one of the topics below, or choose one of your own.\na. You saw a dress or a T-shirt in a shop. Find out if they still have it and how much it is. -> Customer: Hello, Zaid Kareem speaking. Could I speak to someone in the clothing department, please? I saw a blue T-shirt in your shop window yesterday. Do you still have it in size medium, and how much is it?\nAssistant: Yes, we still have two left. It costs 25,000 Iraqi Dinars.\nCustomer: Great, thank you! Could you hold one for me until five o'clock?\nAssistant: Certainly. See you then.\nb. You are interested in learning how to play tennis. Find out if your friend wants to learn, too. -> Tariq: Hello, Tariq speaking. Is that Ali?\nAli: Yes, hi Tariq!\nTariq: I'm calling about tennis lessons at the sports club. I'm really interested in learning how to play tennis. Would you like to join and learn with me?\nAli: That sounds great! When do the lessons start?\nTariq: Every Tuesday and Thursday at four o'clock. Let's sign up together!\nc. You have found a dog. It has a phone number on a ribbon. Describe the dog and say where it can be collected. -> Noor: Hello, my name is Noor. I'm calling because I found a small brown and white dog near Al-Zawraa Park. It has a blue ribbon around its neck with your phone number on it.\nOwner: Oh, thank you so much! That's my dog! Where can I collect him?\nNoor: You can collect him from our house at 14 Al-Mansour Street, opposite the bakery, any time before six o'clock.\nd. You were not in school today. Find out if there is any English homework to do. -> Ali: Hello Tariq, Ali speaking.\nTariq: Hi Ali! Are you feeling better?\nAli: Yes, much better, thanks. I'm calling to find out if there is any English homework for tomorrow.\nTariq: Yes, we have to do Exercises 1 and 2 on page 72 of the Activity Book.\nAli: Thanks a lot for telling me, Tariq. See you tomorrow!",
             "exercises": [
               {
                 "id": "u5_l8_ex1",
                 "num": "Exercise 1 (Page 80)",
-                "title": "Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes.",
-                "title_ar": "استمع لأنس أثناء حجزه موعداً لدى الطبيب ودون الملاحظات بدقة:",
+                "title": "Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes. (Track 41)",
+                "title_ar": "استمع إلى أنس وهو يحجز موعداً لدى الطبيب ودوّن الملاحظات بدقة (المسار الصوتي 41):",
                 "questions": [
                   {
                     "q": "a. What is Anas' family name?",
                     "q_ar": "ما هو اسم عائلة (لقب) أنس؟",
-                    "a": "Al-Hassan / Al-Najjar (الحسن / النجار)."
+                    "a": "Abdullah (عبد الله)."
                   },
                   {
                     "q": "b. What does he want to do?",
-                    "q_ar": "ماذا يريد أن يفعل من خلال اتصاله؟",
-                    "a": "He wants to make an appointment to see the doctor. (يريد حجز موعد لمقابلة الطبيب)."
+                    "q_ar": "ماذا يريد أن يفعل؟",
+                    "a": "He wants to book/make an appointment to see a doctor. (يريد حجز موعد لمقابلة الطبيب)."
                   },
                   {
                     "q": "c. What is wrong with him?",
                     "q_ar": "ما هي الشكوى الصحية التي يعاني منها؟",
-                    "a": "He has a severe stomach ache and feels sick. (يعاني من مغص وألم حاد في المعدة وشعور بالغثيان)."
+                    "a": "He has a stomach ache. (يعاني من ألم في المعدة)."
                   },
                   {
                     "q": "d. How long has he been ill?",
                     "q_ar": "منذ متى وهو مريض؟",
-                    "a": "Since yesterday evening / for two days. (منذ مساء أمس)."
+                    "a": "Around three days. (منذ حوالي ثلاثة أيام)."
                   },
                   {
                     "q": "e. When will he see the doctor?",
                     "q_ar": "متى سيكون موعده مع الطبيب؟",
-                    "a": "At four o'clock this afternoon. (عند الساعة الرابعة بعد ظهر اليوم)."
+                    "a": "At 4:30 (half past four) today. (عند الساعة الرابعة والنصف عصراً اليوم)."
                   }
                 ]
               },
@@ -6339,55 +6909,65 @@ window.CURRICULUM_DATA = [
                 "id": "u5_l8_ex2",
                 "num": "Exercise 2 (Page 80)",
                 "title": "Read the receptionist's questions. Write possible answers.",
-                "title_ar": "اكتب إجابات نموذجية مهذبة لأسئلة موظف الاستقبال في المركز الصحي:",
+                "title_ar": "اقرأ أسئلة موظف الاستقبال واكتب إجابات نموذجية مناسبة:",
                 "questions": [
                   {
-                    "q": "a. Receptionist: 'Who's speaking, please?'",
-                    "q_ar": "موظف الاستقبال: من المتحدث من فضلك؟",
-                    "a": "'My name is Anas Al-Hassan.' (اسمي أنس الحسن)."
+                    "q": "a. Who's speaking, please?\nMy name is ________.",
+                    "q_ar": "من المتحدث من فضلك؟",
+                    "a": "My name is Anas Abdullah. (اسمي أنس عبد الله)."
                   },
                   {
-                    "q": "b. Receptionist: 'Could you spell that, please?'",
-                    "q_ar": "هل يمكنك تهجئة الاسم من فضلك؟",
-                    "a": "'Yes, of course. A - N - A - S, and A - L - H - A - S - S - A - N.' (نعم بالطبع: أ - ن - س ، ا - ل - ح - س - ن)."
+                    "q": "b. Could you spell that, please?",
+                    "q_ar": "هل يمكنك تهجئة ذلك من فضلك؟",
+                    "a": "Yes, of course. A-B-D-U-L-L-A-H. (نعم بالطبع: A-B-D-U-L-L-A-H)."
                   },
                   {
-                    "q": "c. Receptionist: 'Are you registered at the medical centre?'",
-                    "q_ar": "هل أنت مسجل مسبقاً في المركز الطبي؟",
-                    "a": "'Yes, I am. My date of birth is the 12th of March 2011.' (نعم مسجل، وتاريخ ميلادي 12 مارس 2011)."
+                    "q": "c. Are you registered at the medical centre?",
+                    "q_ar": "هل أنت مسجل في المركز الطبي؟",
+                    "a": "Yes, I am. / Yes, I've been before. (نعم، أنا مسجل / سبق لي الحضور من قبل)."
                   },
                   {
-                    "q": "d. Receptionist: 'What's the problem?'",
-                    "q_ar": "ما هي مشكلتك الصحية؟",
-                    "a": "'I have a terrible stomach ache and I can't eat anything.' (أعاني من ألم شديد في بطني ولا أستطيع تناول أي طعام)."
+                    "q": "d. What's the problem?",
+                    "q_ar": "ما هي المشكلة؟",
+                    "a": "I have a stomach ache. (لدي ألم في المعدة)."
                   },
                   {
-                    "q": "e. Receptionist: 'How long has your stomach been hurting?'",
-                    "q_ar": "منذ متى تؤلمك معدتك؟",
-                    "a": "'It has been hurting since yesterday evening.' (تؤلمني منذ مساء يوم أمس)."
+                    "q": "e. How long has your stomach been hurting?",
+                    "q_ar": "منذ متى ومعدتك تؤلمك؟",
+                    "a": "Around three days now. / Since Monday. (منذ حوالي ثلاثة أيام / منذ يوم الاثنين)."
                   },
                   {
-                    "q": "f. Receptionist: 'When can you come to see the doctor?'",
+                    "q": "f. When can you come to see the doctor?",
                     "q_ar": "متى يمكنك الحضور لمقابلة الطبيب؟",
-                    "a": "'I can come at four o'clock this afternoon, please.' (أستطيع الحضور عند الساعة الرابعة عصراً من فضلك)."
+                    "a": "Any time after four, please. / At 4:30. (في أي وقت بعد الساعة الرابعة من فضلك / عند الساعة الرابعة والنصف)."
                   }
                 ]
               },
               {
                 "id": "u5_l8_ex3",
                 "num": "Exercise 3 (Page 81)",
-                "title": "Simulated Telephone Conversations following etiquette tips.",
-                "title_ar": "نماذج حوارات هاتفية متكاملة وفق قواعد وآداب الاتصال المنهجية لمختلف المواقف:",
+                "title": "Have a telephone conversation. Choose one of the topics below, or choose one of your own.",
+                "title_ar": "أجرِ محادثة هاتفية باختيار أحد المواضيع التالية (وفق نصائح سوزان في كتاب الطالب):",
                 "questions": [
                   {
-                    "q": "Topic A: Calling a clothing shop about a dress/T-shirt:",
-                    "q_ar": "محادثة هاتفية للاستفسار عن قميص في متجر ملابس:",
-                    "a": "Customer: Hello. Could I speak to someone in the menswear department, please?\nAssistant: Speaking, how can I help you?\nCustomer: I saw a blue polo T-shirt in your shop window yesterday. Do you still have size medium?\nAssistant: Yes, we still have two in stock. It costs 25,000 Iraqi Dinars.\nCustomer: Wonderful! Could you please hold one for me? I'll come by at five.\nAssistant: Certainly. What is your name, please?\nCustomer: Zaid Kareem. Thank you very much for your help!"
+                    "q": "a. You saw a dress or a T-shirt in a shop. Find out if they still have it and how much it is.",
+                    "q_ar": "رأيت فستاناً أو قميصاً في متجر. استفسر عمّا إذا كان لا يزال متوفراً وكم سعره:",
+                    "a": "Customer: Hello, Zaid Kareem speaking. Could I speak to someone in the clothing department, please? I saw a blue T-shirt in your shop window yesterday. Do you still have it in size medium, and how much is it?\nAssistant: Yes, we still have two left. It costs 25,000 Iraqi Dinars.\nCustomer: Great, thank you! Could you hold one for me until five o'clock?\nAssistant: Certainly. See you then."
                   },
                   {
-                    "q": "Topic D: Calling a classmate to ask about missed English homework:",
-                    "q_ar": "محادثة هاتفية بين زميلين للسؤال عن واجب اللغة الإنجليزية الفائت:",
-                    "a": "Ali: Hello Tariq, it's Ali speaking.\nTariq: Hi Ali! We missed you at school today. Are you feeling better?\nAli: Yes, much better, thanks. Could you tell me if we have any English homework for tomorrow?\nTariq: Yes, we have to do Exercises 1 and 2 on page 72 of the Activity Book about the Present Passive.\nAli: Great! Did the teacher set a date for the test?\nTariq: Yes, the monthly test will be next Monday.\nAli: Thanks a lot for the notes, Tariq. See you tomorrow!"
+                    "q": "b. You are interested in learning how to play tennis. Find out if your friend wants to learn, too.",
+                    "q_ar": "أنت مهتم بتعلم لعبة التنس. اسأل صديقك إذا كان يرغب في التعلم أيضاً:",
+                    "a": "Tariq: Hello, Tariq speaking. Is that Ali?\nAli: Yes, hi Tariq!\nTariq: I'm calling about tennis lessons at the sports club. I'm really interested in learning how to play tennis. Would you like to join and learn with me?\nAli: That sounds great! When do the lessons start?\nTariq: Every Tuesday and Thursday at four o'clock. Let's sign up together!"
+                  },
+                  {
+                    "q": "c. You have found a dog. It has a phone number on a ribbon. Describe the dog and say where it can be collected.",
+                    "q_ar": "عثرت على كلب يحمل رقم هاتف على شريط. صف الكلب وأخبر صاحبه بمكان استلامه:",
+                    "a": "Noor: Hello, my name is Noor. I'm calling because I found a small brown and white dog near Al-Zawraa Park. It has a blue ribbon around its neck with your phone number on it.\nOwner: Oh, thank you so much! That's my dog! Where can I collect him?\nNoor: You can collect him from our house at 14 Al-Mansour Street, opposite the bakery, any time before six o'clock."
+                  },
+                  {
+                    "q": "d. You were not in school today. Find out if there is any English homework to do.",
+                    "q_ar": "لم تحضر إلى المدرسة اليوم. استفسر من زميلك عمّا إذا كان هناك واجب للغة الإنجليزية:",
+                    "a": "Ali: Hello Tariq, Ali speaking.\nTariq: Hi Ali! Are you feeling better?\nAli: Yes, much better, thanks. I'm calling to find out if there is any English homework for tomorrow.\nTariq: Yes, we have to do Exercises 1 and 2 on page 72 of the Activity Book.\nAli: Thanks a lot for telling me, Tariq. See you tomorrow!"
                   }
                 ]
               }
@@ -6411,13 +6991,13 @@ window.CURRICULUM_DATA = [
             "text": "A. In this unit, you have practised:\n\n1. Using the abbreviations in a dictionary entry\nand (conj.) is used (1) to link words and (2) to link clauses.\nMy mother and father are at home.\nI came here in 1990, and I have lived here ever since.\nDo you remember what the grammatical abbreviations below mean?\n(v.)   (n.)   (adj.)   (adv.)   (prep.)   (pron.)   (conj.)\n\n2. Forming and using the passive\n• Present passive: is/are + past participle of a main verb\nThe article is written in Cairo. It is edited in Baghdad. Then it is printed in newspapers the same night. They are sold in the shops the next day.\n• Past passive: was/were + past participle of a main verb\nRadio was invented by Marconi.\nPictures were shown on a television screen by Baird.\n• Present passive with can: can + be + past participle of a main verb\nMobile phones can be used almost anywhere.\nIn remote places, landline and mobile phones cannot be used.\n\n3. Making telephone calls properly\n• Always say who you are. ('Layla Ahmed here.')\n• Say why you are calling. ('I'm calling about tomorrow's flight to Bahrain.')\n• Speak slowly and clearly.\nThe other person can ask:\n'I'm sorry. Could you repeat that, please?' / 'Can you spell that, please?'\n\n4. And you have ...\n• listened to people asking for advice on where to find information.\n• listened for mistakes made by someone making a phone call.\n• practised telephone conversations.\n• practised working out meanings without using a dictionary.\n• read texts quickly to find particular information.",
             "sections": [
               {
-                "kind": "questions",
+                "kind": "tips",
                 "title": "ملخص الوحدة",
                 "text": "A. In this unit, you have practised:"
               },
               {
                 "kind": "tips",
-                "title": "1. Using the abbreviations in a dictionary entry",
+                "title": "ملخص الوحدة الخامسة (Unit 5 Round up)",
                 "text": "1. Using the abbreviations in a dictionary entry\nand (conj.) is used (1) to link words and (2) to link clauses.\nMy mother and father are at home.\nI came here in 1990, and I have lived here ever since.\nDo you remember what the grammatical abbreviations below mean?\n(v.)   (n.)   (adj.)   (adv.)   (prep.)   (pron.)   (conj.)\n\n2. Forming and using the passive\n• Present passive: is/are + past participle of a main verb\nThe article is written in Cairo. It is edited in Baghdad. Then it is printed in newspapers the same night. They are sold in the shops the next day.\n• Past passive: was/were + past participle of a main verb\nRadio was invented by Marconi.\nPictures were shown on a television screen by Baird.\n• Present passive with can: can + be + past participle of a main verb\nMobile phones can be used almost anywhere.\nIn remote places, landline and mobile phones cannot be used.\n\n3. Making telephone calls properly\n• Always say who you are. ('Layla Ahmed here.')\n• Say why you are calling. ('I'm calling about tomorrow's flight to Bahrain.')\n• Speak slowly and clearly.\nThe other person can ask:\n'I'm sorry. Could you repeat that, please?' / 'Can you spell that, please?'\n\n4. And you have ...\n• listened to people asking for advice on where to find information.\n• listened for mistakes made by someone making a phone call.\n• practised telephone conversations.\n• practised working out meanings without using a dictionary.\n• read texts quickly to find particular information."
               }
             ]
@@ -6428,7 +7008,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 82,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 82): المراجعة الشاملة للوحدة الخامسة وقواعد المجهول والإملاء والحلول النموذجية",
-            "text": "Unit 5 Lesson 9: Unit 5 Round Up (Activity Book p. 82)\n\nExercise 1 (Page 82): Fill in missing letters (Spelling):\na. message (ss)\nb. passive (ss)\nc. possible (ss)\nd. satellite (ll)\ne. traveller (ll)\nf. screen (ee)\n\nExercise 2 (Page 82): Definitions:\na. library (مكتبة)\nb. bank (مصرف / بنك)\nc. dictionary (قاموس / معجم)\nd. newspaper (جريدة / صحيفة)\n\nExercise 3 (Page 82): Re-ordering text message lines:\nOrder: (e) -> (c) -> (a) -> (d) -> (b)\n'Jassim says he can't come to team practice on Wednesdays because he works in his father's shop then. If we can practise on Thursdays, he will be able to come.'\n\nExercise 4 (Page 82): Complete passive sentences:\na. Assur was built over 4,000 years ago.\nb. My bike was stolen last week.\nc. Plastic bottles and coffee cups can be recycled to make new football shirts.\nd. Kofta kebabs are made from lamb, chicken or vegetables.\ne. The car was fixed last week, but now it's broken down again.\nf. A lot of time is wasted looking at social media sites.\ng. The lion that escaped from the zoo was caught two days later.\nh. Around 80 million bikes are made in China every year.\ni. Mobile phones can be dropped in water, but it's not a good idea!\nj. Around five million electric cars were sold in 2021.",
+            "text": "Unit 5 Round Up (Activity Book p. 82)\n\nExercise 1 (Page 82): Fill in the missing letters.\na. me _ _ age -> message (الحرفان الناقصان: ss)\nb. pa _ _ ive -> passive (الحرفان الناقصان: ss)\nc. po _ _ ible -> possible (الحرفان الناقصان: ss)\nd. sate _ _ ite -> satellite (الحرفان الناقصان: ll)\ne. trave _ _ er -> traveller (الحرفان الناقصان: ll)\nf. sp _ _ ch -> speech (الحرفان الناقصان: ee)\ng. scr _ _ n -> screen (الحرفان الناقصان: ee)\nh. l _ _ k -> look (الحرفان الناقصان: oo)\n\nExercise 2 (Page 82): Read the definitions and write the words.\na. a building that has many hundreds of books -> library (المكتبة)\nb. a building where you can keep money -> bank (المصرف / البنك)\nc. a book that gives you the meanings of words -> dictionary (القاموس / المعجم)\nd. something to read that you can buy every day -> newspaper (الجريدة / الصحيفة)\n\nExercise 3 (Page 82): Put the lines of the text message in the correct order.\nScrambled lines: (a) works in his father's shop then. If / (b) will be able to come. / (c) practice on Wednesdays because he / (d) we can practise on Thursdays, he / (e) Jassim says he can't come to team -> Correct order: (e) -> (c) -> (a) -> (d) -> (b)\n\nFull Message:\n'Jassim says he can't come to team practice on Wednesdays because he works in his father's shop then. If we can practise on Thursdays, he will be able to come.'\n\n(يقول جاسم إنه لا يستطيع الحضور لتدريب الفريق أيام الأربعاء لأنه يعمل في متجر والده حينها. أما إذا استطعنا التدرب أيام الخميس، فسيكون بمقدوره الحضور).\n\nExercise 4 (Page 82): Complete the sentences using the correct passive form of the verbs in brackets.\na. Assur ________ (build) over 4,000 years ago. -> was built (ماضٍ مفرد)\nb. My bike ________ (steal) last week. -> was stolen (ماضٍ مفرد)\nc. Plastic bottles and coffee cups can ________ (recycle) to make new football shirts. -> be recycled (can + be + P.P.)\nd. Kofta kebabs ________ (make) from lamb, chicken or vegetables. -> are made (مضارع جمع)\ne. The car ________ (fix) last week, but now it's broken down again. -> was fixed (ماضٍ مفرد)\nf. A lot of time ________ (waste) looking at social media sites. -> is wasted (مضارع غير معدود مفرد)\ng. The lion that escaped from the zoo ________ (catch) two days later. -> was caught (ماضٍ مفرد)\nh. Around 80 million bikes ________ (make) in China every year. -> are made (مضارع جمع حقائق متكررة)\ni. Mobile phones can ________ (drop) in water, but it's not a good idea! -> be dropped (can + be + P.P.)\nj. Around five million electric cars ________ (sell) in 2021. -> were sold (ماضٍ جمع)",
             "exercises": [
               {
                 "id": "u5_l9_ex1",
@@ -6462,9 +7042,19 @@ window.CURRICULUM_DATA = [
                     "a": "traveller (الحرفان الناقصان: ll)"
                   },
                   {
-                    "q": "f. scr _ _ n",
+                    "q": "f. sp _ _ ch",
+                    "q_ar": "كلام / حديث:",
+                    "a": "speech (الحرفان الناقصان: ee)"
+                  },
+                  {
+                    "q": "g. scr _ _ n",
                     "q_ar": "شاشة:",
                     "a": "screen (الحرفان الناقصان: ee)"
+                  },
+                  {
+                    "q": "h. l _ _ k",
+                    "q_ar": "ينظر:",
+                    "a": "look (الحرفان الناقصان: oo)"
                   }
                 ]
               },
@@ -6532,7 +7122,7 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "d. Kofta kebabs ________ (make) from lamb, chicken or vegetables.",
-                    "q_ar": "تُصنع كباب الكفتة من لحم الضأن أو الدجاج أو الخضار:",
+                    "q_ar": "يُصنع كباب الكفتة من لحم الضأن أو الدجاج أو الخضار:",
                     "a": "are made (مضارع جمع)"
                   },
                   {
@@ -6616,12 +7206,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 83,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 83): وقت القصة (رحلة الجندول في البندقية) والحلول النموذجية المعتمدة",
-            "text": "Unit 5 Lesson 10: Story Time - The Gondola Trip (Activity Book p. 83)\n\nExercise 1 (Page 83): Story Analysis Card:\na. Title: Jad and Johnny - The gondola trip\nb. Characters: Jad, Johnny, Paolo, Aziz, Marcus, the gondolier\nc. What it is about: The boys visit Venice, where cars are banned. They take a gondola ride along the canal. While Marcus stands up to take a selfie and call his father, the boat bumps and his phone falls into the water! Afterwards, they search for pizza and find Jad and Marcus already enjoying a big pizza in a restaurant.\nd. Why I liked it: It was exciting, humorous, and full of lively dialogue. It also taught us about Venice's canals, vaporetti, and traditional gondolas.\ne. New words: gondola, canal, vaporetti, banned, steer, bump into, selfie, crowd.\n\nExercise 2 (Page 83): Comprehension Questions:\na. What's the first thing Jad wants to do? -> Eat Italian pizza / gelato.\nb. Why is Paolo happy to be back in Venice? -> Because Italy is his home country and he loves Venice.\nc. Why are there so many people in Venice? -> Because they are tourists from all around the world visiting the sights.\nd. Why can't the friends take a bus tour? -> Because cars and buses are banned in Venice; there are only canals and waterways!\ne. Why doesn't Marcus fall in the water? -> Because Jad and Aziz caught him quickly before he fell in.\nf. What happened to Marcus' phone? -> It slipped from his hand and fell into the canal water!\ng. Where do Jad and Marcus go? -> To a phone shop to buy a new phone, and then to a pizza restaurant.\nh. How does Jad feel at the end of the story? -> Relieved, full, and very happy after eating his pizza!",
+            "text": "Unit 5 Story Time: Jad and Johnny – The Gondola Trip (Activity Book p. 83)\n\nExercise 1 (Page 83): Read the story and complete the information below.\na. Title (عنوان القصة): -> Jad and Johnny - The gondola trip (جاد وجوني - رحلة الجندول).\nb. Characters (الشخصيات): -> Jad, Johnny, Paolo, Aziz, Marcus, the gondolier (جاد، جوني، باولو، عزيز، ماركوس، سائق الجندول).\nc. What it is about (موضوع القصة ومحور الأحداث): -> The friends visit Venice, a water city with no buses or cars. They ride on a gondola along the canal. When Marcus stands up to show his father the city on his phone, their boat bumps into another gondola and his phone falls into the water and sinks. Later, Jad and Marcus disappear in the crowd, and the others finally find Jad eating in a pizza restaurant and Marcus with a new phone.\n(تدور القصة حول زيارة الأصدقاء لمدينة البندقية المائية الخالية من السيارات والحافلات، وركوبهم قارب الجندول في القناة، وسقوط هاتف ماركوس وغرقه في الماء عندما وقف ليُري والده المدينة، ثم اختفاء جاد وماركوس في الزحام والعثور عليهما في مطعم بيتزا بعد أن اشترى ماركوس هاتفاً جديداً).\nd. Why I liked / didn't like the story (رأيي الشخصي في القصة): -> I loved the story because it was entertaining and funny, especially when Marcus lost his phone and Jad could only think about eating pizza! It also taught us about Venice and its gondolas.\n(أحببت القصة لأنها مسلية ومرحة جداً، خاصةً انشغال جاد بالبيتزا وسقوط هاتف ماركوس في الماء، كما عرّفتنا على مدينة البندقية وقوارب الجندول).\ne. New words (أهم المفردات الجديدة): -> gondola (قارب جندول)، canal (قناة مائية)، tourists (سياح)، bump into (يصطدم بـ)، sink (يغرق)، crowd (حشد من الناس)، dial (يتصل / يطلب رقماً)، slice (شريحة بيتزا).\n\nExercise 2 (Page 83): Answer the questions.\na. What's the first thing Jad wants to do? -> To go for a pizza (eat proper Italian pizza). (يريد الذهاب لتناول البيتزا الإيطالية).\nb. Why is Paolo happy to be back in Venice? -> Because Italy is his home country and he loves Venice. (لأن إيطاليا هي وطنه الأم وهو يعشق معالم البندقية).\nc. Why are there so many people in Venice? -> Because they are tourists (looking for pizza). (لأنهم سياح يبحثون عن البيتزا).\nd. Why can't the friends take a bus tour? -> Because Venice is a water city and isn't a place for buses and cars. (لأن البندقية مدينة مائية وليست مكاناً للحافلات والسيارات).\ne. Why doesn't Marcus fall in the water? -> Because Jad and Aziz caught him before he fell in the water. (لأن جاد وعزيز أمسكاه قبل أن يسقط في الماء).\nf. What happened to Marcus' phone? -> It slipped from his hand and sank to the bottom of the canal. (انزلق من يده وغرق في قاع القناة المائية).\ng. Where do Jad and Marcus go? -> They went to a phone shop to buy a new phone for Marcus, and then to a pizza restaurant. (ذهبا إلى متجر هواتف لشراء هاتف بديل لماركوس، ثم إلى مطعم بيتزا).\nh. How does Jad feel at the end of the story? -> He feels happy and full because he got his pizza (and then surprised when his friends take his plate and tell him to order more pizza). (يشعر بالسعادة والشبع لأنه حصل على البيتزا، ثم يتفاجأ عندما يأخذ أصدقاؤه طبقه ويطلبون منه أن يطلب المزيد).",
             "exercises": [
               {
                 "id": "u5_l10_ex1",
                 "num": "Exercise 1 (Page 83)",
-                "title": "Story Analysis Card: Jad and Johnny - The gondola trip.",
+                "title": "Read the story and complete the information below.",
                 "title_ar": "بطاقة تحليل القصة الاستيعابية الشاملة:",
                 "questions": [
                   {
@@ -6637,30 +7227,30 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "c. What it is about (موضوع القصة ومحور الأحداث):",
                     "q_ar": "عن ماذا تدور القصة باختصار؟",
-                    "a": "The friends visit Venice, where cars are banned. They take a gondola ride along the canal. While Marcus stands up to take a selfie and call his father, the boat bumps and his phone falls into the water! Afterwards, they search for pizza and find Jad and Marcus already enjoying a big pizza in a restaurant.\n(تدور القصة حول زيارة الأصدقاء لمدينة البندقية المائية، وركوبهم قارب الجندول التقليدي، وسقوط هاتف ماركوس في القناة المائية أثناء تصويره سيلفي لمحادثة والده، ومغامرتهم في البحث عن مطعم بيتزا)."
+                    "a": "The friends visit Venice, a water city with no buses or cars. They ride on a gondola along the canal. When Marcus stands up to show his father the city on his phone, their boat bumps into another gondola and his phone falls into the water and sinks. Later, Jad and Marcus disappear in the crowd, and the others finally find Jad eating in a pizza restaurant and Marcus with a new phone.\n(تدور القصة حول زيارة الأصدقاء لمدينة البندقية المائية الخالية من السيارات والحافلات، وركوبهم قارب الجندول في القناة، وسقوط هاتف ماركوس وغرقه في الماء عندما وقف ليُري والده المدينة، ثم اختفاء جاد وماركوس في الزحام والعثور عليهما في مطعم بيتزا بعد أن اشترى ماركوس هاتفاً جديداً)."
                   },
                   {
                     "q": "d. Why I liked / didn't like the story (رأيي الشخصي في القصة):",
                     "q_ar": "لماذا أعجبتك القصة؟",
-                    "a": "I loved the story because it was entertaining and funny, especially when Marcus lost his phone and Jad cared only about eating pizza! It also taught us about Venice's canals and traditional transport.\n(أحببت القصة لأنها مسلية ومرحة جداً، خاصة انشغال جاد بالطعام وفقدان ماركوس لهاتفه، كما عرفتنا بمعالم مدينة البندقية الإيطالية)."
+                    "a": "I loved the story because it was entertaining and funny, especially when Marcus lost his phone and Jad could only think about eating pizza! It also taught us about Venice and its gondolas.\n(أحببت القصة لأنها مسلية ومرحة جداً، خاصةً انشغال جاد بالبيتزا وسقوط هاتف ماركوس في الماء، كما عرّفتنا على مدينة البندقية وقوارب الجندول)."
                   },
                   {
                     "q": "e. New words (أهم المفردات الجديدة):",
                     "q_ar": "مفردات القصة الجديدة ومعانيها:",
-                    "a": "gondola (قارب جندول)، canal (قناة مائية)، vaporetti (حافلات مائية)، banned (ممنوعة/محظورة)، steer (يوجّه/يقود)، bump into (يصطدم بـ)، selfie (صورة شخصية)، crowd (حشد من الناس)."
+                    "a": "gondola (قارب جندول)، canal (قناة مائية)، tourists (سياح)، bump into (يصطدم بـ)، sink (يغرق)، crowd (حشد من الناس)، dial (يتصل / يطلب رقماً)، slice (شريحة بيتزا)."
                   }
                 ]
               },
               {
                 "id": "u5_l10_ex2",
                 "num": "Exercise 2 (Page 83)",
-                "title": "Comprehension Questions: Read the story and answer.",
+                "title": "Answer the questions.",
                 "title_ar": "أسئلة الاستيعاب الدقيقة حول أحداث قصة رحلة الجندول في البندقية:",
                 "questions": [
                   {
                     "q": "a. What's the first thing Jad wants to do?",
                     "q_ar": "ما هو أول شيء يرغب جاد بفعله عند وصولهم؟",
-                    "a": "He wants to eat Italian pizza / gelato. (يريد تناول البيتزا الإيطالية اللذيذة)."
+                    "a": "To go for a pizza (eat proper Italian pizza). (يريد الذهاب لتناول البيتزا الإيطالية)."
                   },
                   {
                     "q": "b. Why is Paolo happy to be back in Venice?",
@@ -6670,17 +7260,17 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "c. Why are there so many people in Venice?",
                     "q_ar": "لماذا يوجد هذا العدد الهائل من الناس في البندقية؟",
-                    "a": "Because they are tourists from all around the world visiting the famous sights and looking for restaurants. (لأنهم سياح قادمون من جميع أنحاء العالم لزيارة معالمها الشهيرة وتناول أطعمتها)."
+                    "a": "Because they are tourists (looking for pizza). (لأنهم سياح يبحثون عن البيتزا)."
                   },
                   {
                     "q": "d. Why can't the friends take a bus tour?",
                     "q_ar": "لماذا لا يستطيع الأصدقاء القيام بجولة في حافلة سياحية؟",
-                    "a": "Because cars and buses are banned in Venice; there are no roads, only canals and waterways! (لأن السيارات والحافلات ممنوعة ومحظورة في البندقية، فلا توجد شوارع مسفلتة بل قنوات مائية وممرات للمشاة)."
+                    "a": "Because Venice is a water city and isn't a place for buses and cars. (لأن البندقية مدينة مائية وليست مكاناً للحافلات والسيارات)."
                   },
                   {
                     "q": "e. Why doesn't Marcus fall in the water?",
                     "q_ar": "لماذا لم يسقط ماركوس في مياه القناة عندما تعثر؟",
-                    "a": "Because Jad and Aziz caught him quickly by his jacket before he fell in. (لأن جاد وعزيز أمسكاه بسرعة من سترته قبل أن يهوي في الماء)."
+                    "a": "Because Jad and Aziz caught him before he fell in the water. (لأن جاد وعزيز أمسكاه قبل أن يسقط في الماء)."
                   },
                   {
                     "q": "f. What happened to Marcus' phone?",
@@ -6688,14 +7278,14 @@ window.CURRICULUM_DATA = [
                     "a": "It slipped from his hand and sank to the bottom of the canal. (انزلق من يده وغرق في قاع القناة المائية)."
                   },
                   {
-                    "q": "g. Where do Jad and Marcus go after getting off the gondola?",
+                    "q": "g. Where do Jad and Marcus go?",
                     "q_ar": "إلى أين ذهب جاد وماركوس بعد نزولهم من القارب؟",
                     "a": "They went to a phone shop to buy a new phone for Marcus, and then to a pizza restaurant. (ذهبا إلى متجر هواتف لشراء هاتف بديل لماركوس، ثم إلى مطعم بيتزا)."
                   },
                   {
                     "q": "h. How does Jad feel at the end of the story?",
                     "q_ar": "بماذا يشعر جاد في نهاية القصة؟",
-                    "a": "He feels full and happy because he finally got his favourite pizza, and he teases Johnny to order more! (يشعر بالشبع والسعادة لأنه تناول البيتزا المفضلة لديه ومازح جوني لطلب المزيد)."
+                    "a": "He feels happy and full because he got his pizza (and then surprised when his friends take his plate and tell him to order more pizza). (يشعر بالسعادة والشبع لأنه حصل على البيتزا، ثم يتفاجأ عندما يأخذ أصدقاؤه طبقه ويطلبون منه أن يطلب المزيد)."
                   }
                 ]
               }
@@ -6753,7 +7343,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 124,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 124): الأنشطة الإضافية وكتابة البريد الإلكتروني لصديق المراسلة والحلول النموذجية",
-            "text": "Unit 5 Extra Activities: Listening & Penfriend Email to Germany (Activity Book p. 124)\n\nExercise 1 (Page 124): Listening True / False (Noora and Zeena):\na. Noora is going to a restaurant. -> F (She is going to an internet café).\nb. She wants to browse the internet. -> T.\nc. A telephone call is cheaper than an email. -> F (Emails are cheaper and faster).\nd. Noora has a penfriend in Germany. -> T (Her name is Helga).\ne. Noora will meet Helga in the holiday. -> T.\nf. Noora and Helga have met before. -> F (They have only exchanged letters/emails).\n\nExercise 2 (Page 124): Writing an Email to a Penfriend (Noora to Helga):\nSubject: Exciting news! My trip to Germany\n\nDear Helga,\nI hope you are doing well and having a wonderful week! I have fantastic news that I can't wait to share with you. My family and I are finally coming to visit Germany next month during the summer holiday!\nWe will arrive in Munich on the 10th of July, and we are planning to stay for two weeks. We will spend five days in Munich and then travel to Berlin. I would be thrilled if we could meet up in person! I really want us to visit the famous museums together, walk in the beautiful city parks, and try traditional German food.\nI am so excited because we have been penfriends for more than a year, and now we will finally meet face-to-face. Please write back soon and let me know if those dates suit you.\nBest wishes,\nNoora",
+            "text": "Unit 5 Extra Activities (Activity Book p. 124)\n\nExercise 1 (Page 124): Read the sentences. Then listen to Noora and Zeena and write T for true and F for false.\na. Noora is going to a restaurant. -> F - False. (خطأ - هي ذاهبة إلى مقهى إنترنت أو مركز اتصالات لإرسال إيميل).\nb. She wants to browse the internet. -> F - False. (خطأ - تريد إرسال بريد إلكتروني إلى صديقتها هيلغا، لا تصفح الإنترنت).\nc. A telephone call is cheaper than an email. -> F - False. (خطأ - البريد الإلكتروني أسرع وأرخص بكثير من المكالمات الدولية).\nd. Noora has a penfriend in Germany. -> T - True. (صح - واسمها هيلغا Helga).\ne. Noora will meet Helga in the holiday. -> T - True. (صح).\nf. Noora and Helga have met before. -> F - False. (خطأ - لم يسبق لهما اللقاء شخصياً بل كان تواصلهما بالمراسلة فقط).\n\nExercise 2 (Page 124): Write the email that Noora might send Helga.\n1. How are you going to start and end the email? -> Start: Dear Helga, / End: Best wishes, Noora (البداية: عزيزتي هيلغا، / النهاية: مع أطيب التمنيات، نورة).\n2. When are you going to be in Germany? -> In the summer holiday (in July). (في العطلة الصيفية / في شهر تموز).\n3. How long are you going to stay? -> For two weeks. (لمدة أسبوعين).\n4. What do you want to happen? -> I want us to meet in person and visit interesting places together. (أتمنى أن نلتقي شخصياً ونزور معالم جميلة معاً).\n5. Say how you feel. -> I am very excited because we will finally meet! (أنا متحمسة جداً لأننا سنلتقي أخيراً!).\n\nExercise 3 (Page 124): Now write your email to Helga.\nWrite the complete email from Noora to Helga: -> Subject: My trip to Germany!\n\nDear Helga,\n\nI hope you are well. I have some exciting news! My family and I are coming to Europe in the summer holiday, and we are going to visit Germany in July.\n\nWe are going to stay for two weeks. Since we have been penfriends for a year, I really want us to meet in person at last! Maybe we can visit a museum or walk in the park together.\n\nI am so excited about meeting you. Please write back soon and tell me when you are free.\n\nBest wishes,\nNoora\n\n(الترجمة المعتمدة:\nالموضوع: رحلتي إلى ألمانيا!\n\nعزيزتي هيلغا،\nأتمنى أن تكوني بخير. لديّ أخبار رائعة! أنا وعائلتي قادمون إلى أوروبا في العطلة الصيفية، وسنزور ألمانيا في شهر تموز.\nسنبقى لمدة أسبوعين. وبما أننا صديقتا مراسلة منذ عام، أتمنى حقاً أن نلتقي أخيراً وجهاً لوجه! ربما يمكننا زيارة متحف أو التنزه في الحديقة معاً.\nأنا متحمسة للغاية للقائك. أرجو أن تردي عليّ قريباً وتخبريني متى تكونين متفرغة.\nأطيب التمنيات،\nنورة).",
             "exercises": [
               {
                 "id": "u5_l11_ex1",
@@ -6769,7 +7359,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. She wants to browse the internet.",
                     "q_ar": "تريد تصفح الإنترنت واستخدامه:",
-                    "a": "T - True. (صح)."
+                    "a": "F - False. (خطأ - تريد إرسال بريد إلكتروني إلى صديقتها هيلغا، لا تصفح الإنترنت)."
                   },
                   {
                     "q": "c. A telephone call is cheaper than an email.",
@@ -6797,12 +7387,45 @@ window.CURRICULUM_DATA = [
                 "id": "u5_l11_ex2",
                 "num": "Exercise 2 (Page 124)",
                 "title": "Write the email that Noora might send Helga.",
-                "title_ar": "كتابة البريد الإلكتروني النموذجي لصديقة المراسلة في ألمانيا (بين نورة وهيلغا):",
+                "title_ar": "خطّط لرسالة البريد الإلكتروني التي قد ترسلها نورة إلى هيلغا بالإجابة عن الأسئلة التمهيدية:",
                 "questions": [
                   {
-                    "q": "Write a complete, friendly email from Noora to Helga covering: greeting, travel dates to Germany, length of stay, activities planned, and feelings:",
-                    "q_ar": "رسالة بريد إلكتروني نموذجية معتمدة مع الترجمة الشاملة:",
-                    "a": "Subject: Exciting news! My trip to Germany\n\nDear Helga,\n\nI hope you are doing well and having a wonderful week! I have fantastic news that I can't wait to share with you. My family and I are finally coming to visit Germany next month during the summer holiday!\n\nWe will arrive in Munich on the 10th of July, and we are planning to stay for two weeks. We will spend five days in Munich and then travel to Berlin. I would be thrilled if we could meet up in person! I really want us to visit the famous museums together, walk in the beautiful city parks, and try traditional German food.\n\nI am so excited because we have been penfriends for more than a year, and now we will finally meet face-to-face. Please write back soon and let me know if those dates suit you.\n\nBest wishes,\nNoora\n\n(الترجمة المعتمدة:\nالموضوع: أخبار رائعة! رحلتي إلى ألمانيا\n\nعزيزتي هيلغا،\nأتمنى أن تكوني بخير وبأحسن حال! لدي أخبار رائعة لا أطيق الانتظار لمشاركتها معك. أنا وعائلتي قادمون أخيراً لزيارة ألمانيا الشهر القادم خلال العطلة الصيفية!\nسنصل إلى ميونيخ في العاشر من تموز (يوليو)، ونخطط للبقاء لمدة أسبوعين؛ خمسة أيام في ميونيخ ثم ننتقل إلى برلين. سأكون في غاية السعادة إن تمكنا من اللقاء شخصياً! أرغب حقاً بزيارة المتاحف الشهيرة معاً، والتنزه في الحدائق الجميلة، وتذوق الأطعمة الألمانية التقليدية.\nأنا متحمسة للغاية لأننا صديقتا مراسلة منذ أكثر من عام، والآن سنلتقي وجهاً لوجه أخيراً. أرجو أن تردي عليّ قريباً وتخبريني إن كانت هذه المواعيد تناسبك.\nأطيب التمنيات،\nنورة)."
+                    "q": "1. How are you going to start and end the email?",
+                    "q_ar": "كيف ستبدئين الرسالة وتنهينها؟",
+                    "a": "Start: Dear Helga, / End: Best wishes, Noora (البداية: عزيزتي هيلغا، / النهاية: مع أطيب التمنيات، نورة)."
+                  },
+                  {
+                    "q": "2. When are you going to be in Germany?",
+                    "q_ar": "متى ستكونين في ألمانيا؟",
+                    "a": "In the summer holiday (in July). (في العطلة الصيفية / في شهر تموز)."
+                  },
+                  {
+                    "q": "3. How long are you going to stay?",
+                    "q_ar": "كم من الوقت ستبقين؟",
+                    "a": "For two weeks. (لمدة أسبوعين)."
+                  },
+                  {
+                    "q": "4. What do you want to happen?",
+                    "q_ar": "ما الذي تتمنين حدوثه؟",
+                    "a": "I want us to meet in person and visit interesting places together. (أتمنى أن نلتقي شخصياً ونزور معالم جميلة معاً)."
+                  },
+                  {
+                    "q": "5. Say how you feel.",
+                    "q_ar": "عبّري عن شعورك:",
+                    "a": "I am very excited because we will finally meet! (أنا متحمسة جداً لأننا سنلتقي أخيراً!)."
+                  }
+                ]
+              },
+              {
+                "id": "u5_l11_ex3",
+                "num": "Exercise 3 (Page 124)",
+                "title": "Now write your email to Helga.",
+                "title_ar": "اكتب الآن رسالة البريد الإلكتروني الكاملة إلى هيلغا:",
+                "questions": [
+                  {
+                    "q": "Write the complete email from Noora to Helga:",
+                    "q_ar": "النموذج الكامل لرسالة البريد الإلكتروني مع الترجمة:",
+                    "a": "Subject: My trip to Germany!\n\nDear Helga,\n\nI hope you are well. I have some exciting news! My family and I are coming to Europe in the summer holiday, and we are going to visit Germany in July.\n\nWe are going to stay for two weeks. Since we have been penfriends for a year, I really want us to meet in person at last! Maybe we can visit a museum or walk in the park together.\n\nI am so excited about meeting you. Please write back soon and tell me when you are free.\n\nBest wishes,\nNoora\n\n(الترجمة المعتمدة:\nالموضوع: رحلتي إلى ألمانيا!\n\nعزيزتي هيلغا،\nأتمنى أن تكوني بخير. لديّ أخبار رائعة! أنا وعائلتي قادمون إلى أوروبا في العطلة الصيفية، وسنزور ألمانيا في شهر تموز.\nسنبقى لمدة أسبوعين. وبما أننا صديقتا مراسلة منذ عام، أتمنى حقاً أن نلتقي أخيراً وجهاً لوجه! ربما يمكننا زيارة متحف أو التنزه في الحديقة معاً.\nأنا متحمسة للغاية للقائك. أرجو أن تردي عليّ قريباً وتخبريني متى تكونين متفرغة.\nأطيب التمنيات،\nنورة)."
                   }
                 ]
               }
@@ -6829,7 +7452,7 @@ window.CURRICULUM_DATA = [
             "id": 547,
             "page": 60,
             "heading": "Lesson 1: What do they do?",
-            "text": "Lesson 1: What do they do?\n\nA. Listen and read the descriptions. Then match them to the photographs.\n\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\nB. Talk about the photographs.\nNumber 1 is a/an ...",
+            "text": "A. Listen and read the descriptions. Then match them to the photographs.\n\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\nB. Talk about the photographs.\nNumber 1 is a/an ...",
             "sections": [
               {
                 "kind": "questions",
@@ -6854,8 +7477,51 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 84,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 84 و 85): المهن والوظائف ومطابقة الأوصاف وأماكن العمل والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 1: What do they do? (Activity Book pp. 84-85)\n\nExercise A (Page 84): Descriptions and Photograph Matching (Track 43):\n• Photo 1: d (A mechanic works in a workshop or a garage and repairs people's cars).\n• Photo 2: b (A pilot flies a plane and takes people to different countries. They have to wear a uniform).\n• Photo 3: g (A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes).\n• Photo 4: a (A businesswoman works in an office and runs a business. She is very good at working with money).\n• Photo 5: e (An engineer works outside or in an office. They design, build or repair machines, roads and bridges).\n• Photo 6: f (A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop).\n• Photo 7: c (An architect plans and designs buildings. They work in an office).\n\nExercise 1 (Page 84): Compound Job Words:\nMatching beginnings and endings of job titles:\na. business + woman = businesswoman | b. engin + eer = engineer | c. archi + tect = architect\nd. pi + lot = pilot | e. mechan + ic = mechanic | f. den + tist = dentist\ng. fire + fighter = firefighter | h. teach + er = teacher | i. doct + or = doctor.\n\nExercise 2 (Page 85): Job Role Questions:\nWho works in an office? (A businesswoman / An office manager / An architect)\nWho writes articles for a newspaper? (A reporter / journalist)\nWho wears a uniform? (A pilot / A firefighter / A police officer / A nurse)\nWho corrects mistakes in articles? (An editor)\nWho takes care of sick people? (A doctor / A nurse)\nWho takes care of other people's teeth? (A dentist)\nWho repairs cars? (A mechanic)\nWho works in a shop? (A shop assistant)\nWho brings food to your table in a café? (A waiter / waitress).\n\nExercise 3 (Page 85): Situational Clues and Emergency Needs:\nMatching everyday spoken clues to the right professional for immediate help.",
+            "text": "Unit 6 Lesson 1: What do they do? (Activity Book pp. 84–85)\n\nExercise A (Page 84): Listen and read the descriptions. Then match them to the photographs. (Track 43)\na. A businesswoman works in an office and runs a business. She is very good at working with money. -> Photo 4 (الصورة 4)\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform. -> Photo 2 (الصورة 2)\nc. An architect plans and designs buildings. They work in an office. -> Photo 5 (الصورة 5)\nd. A mechanic works in a workshop or a garage and repairs people's cars. -> Photo 1 (الصورة 1)\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges. -> Photo 7 (الصورة 7)\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop. -> Photo 6 (الصورة 6)\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes. -> Photo 3 (الصورة 3)\n\nExercise 1 (Page 84): Match the beginnings and endings to make the names of nine jobs.\n[Box: ic | tist | eer | woman | tect | er | or | lot | fighter]\na. business + ________ -> woman -> businesswoman (سيدة أعمال)\nb. engin + ________ -> eer -> engineer (مهندس)\nc. archi + ________ -> tect -> architect (مهندس معماري)\nd. pi + ________ -> lot -> pilot (طيار مدني)\ne. mechan + ________ -> ic -> mechanic (ميكانيكي)\nf. den + ________ -> tist -> dentist (طبيب أسنان)\ng. fire + ________ -> fighter -> firefighter (رجل إطفاء)\nh. teach + ________ -> er -> teacher (معلم / مدرس)\ni. doct + ________ -> or -> doctor (طبيب بشري)\n\nExercise 2 (Page 85): Ask and answer the questions about jobs.\na. Who works in an office? -> A businesswoman / An office manager / An architect (سيدة أعمال / مدير مكتب / مهندس معماري)\nb. Who writes articles for a newspaper? -> A reporter / journalist (صحفي أو مراسل صحفي)\nc. Who wears a uniform? -> A pilot / A firefighter / A police officer / A nurse (الطيار، رجل الإطفاء، ضابط الشرطة، الممرض)\nd. Who corrects mistakes in articles? -> An editor (المحرر الصحفي)\ne. Who takes care of sick people? -> A doctor / A nurse (الطبيب / الممرض)\nf. Who takes care of other people's teeth? -> A dentist (طبيب الأسنان)\ng. Who repairs cars? -> A mechanic (الميكانيكي)\nh. Who works in a shop? -> A shop assistant (مساعد البائع / عامل المتجر)\ni. Who brings food to your table in a café? -> A waiter / waitress (النادل / النادلة)\n\nExercise 3 (Page 85): Read the texts. Whose help do they need?\na. 'I can smell smoke. Quick! Everybody out!' -> A firefighter (رجل الإطفاء لإخماد الحريق)\nb. 'Is the bridge strong enough to carry that weight?' -> An engineer (المهندس المدني لحساب القوة الهندسية)\nc. 'I looked at the plans. Do you think we need to move the door and add a window to let in more light?' -> An architect (المهندس المعماري لتعديل المخطط الإنشائي)\nd. 'Ow! My tooth hurts.' -> A dentist (طبيب الأسنان لمعالجة الألم)\ne. 'Look, there's smoke coming out of the engine.' -> A mechanic (ميكانيكي السيارات لفحص العطل وإصلاحه)\nf. 'I want 200 of these chairs every month. Can we talk about the price?' -> A businesswoman / businessman (سيدة أو رجل أعمال للتفاوض التجاري)\ng. 'Have you all looked at the menu? Good, let's see if we can find someone to take our order.' -> A waiter / waitress (النادل لتسجيل وجبات الطعام)\nh. 'That's a deep cut. I think you need someone to look at it.' -> A doctor / nurse (طبيب أو ممرض لخياطة الجرح وتضميده)\ni. 'I don't understand the homework. I'm going to fail this class.' -> A teacher (المعلم لشرح المادة وتبسيط الواجب)\n\nExercise 4 (Page 85): What do you want to be? Think about a typical day. Write the things you might have to do. Think of as many as possible.\nPrinted Example: I listen to people's hearts. I give people medicine.\nWrite about the things you might have to do in a typical day: -> Example (Doctor): 'I want to be a doctor. In a typical day, I listen to people's hearts, give people medicine, examine patients, and help sick people get better.'\n(مهندس معماري: 'I want to be an architect. In a typical day, I draw plans on my computer, visit building sites, and talk to clients about new designs.')",
             "exercises": [
+              {
+                "id": "u6_l1_exA",
+                "num": "Exercise A (Page 84)",
+                "title": "Listen and read the descriptions. Then match them to the photographs. (Track 43)",
+                "title_ar": "استمع واقرأ الأوصاف التالية، ثم طابقها مع الصور (1–7):",
+                "questions": [
+                  {
+                    "q": "a. A businesswoman works in an office and runs a business. She is very good at working with money.",
+                    "q_ar": "سيدة الأعمال تعمل في مكتب وتدير عملاً تجارياً، وهي بارعة جداً في التعامل مع المال.",
+                    "a": "Photo 4 (الصورة 4)"
+                  },
+                  {
+                    "q": "b. A pilot flies a plane and takes people to different countries. They have to wear a uniform.",
+                    "q_ar": "الطيار يقود الطائرة وينقل الناس إلى بلدان مختلفة، وعليه ارتداء زي رسمي موحد.",
+                    "a": "Photo 2 (الصورة 2)"
+                  },
+                  {
+                    "q": "c. An architect plans and designs buildings. They work in an office.",
+                    "q_ar": "المهندس المعماري يخطط ويصمم المباني، ويعمل في مكتب.",
+                    "a": "Photo 5 (الصورة 5)"
+                  },
+                  {
+                    "q": "d. A mechanic works in a workshop or a garage and repairs people's cars.",
+                    "q_ar": "الميكانيكي يعمل في ورشة أو مرآب ويصلح سيارات الناس.",
+                    "a": "Photo 1 (الصورة 1)"
+                  },
+                  {
+                    "q": "e. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.",
+                    "q_ar": "المهندس يعمل في الخارج أو في مكتب، ويصمم ويبني أو يصلح الآلات والطرق والجسور.",
+                    "a": "Photo 7 (الصورة 7)"
+                  },
+                  {
+                    "q": "f. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.",
+                    "q_ar": "مساعد البائع يعمل لدى صاحب المتجر ويساعد الزبائن الذين يريدون شراء الأشياء.",
+                    "a": "Photo 6 (الصورة 6)"
+                  },
+                  {
+                    "q": "g. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.",
+                    "q_ar": "عمل رجل الإطفاء خطير جداً؛ فهو يخمد الحرائق وينقذ الناس وعليه ارتداء ملابس خاصة.",
+                    "a": "Photo 3 (الصورة 3)"
+                  }
+                ]
+              },
               {
                 "id": "u6_l1_ex1",
                 "num": "Exercise 1 (Page 84)",
@@ -6907,6 +7573,17 @@ window.CURRICULUM_DATA = [
                     "q_ar": "طبيب بشري",
                     "a": "or -> doctor (طبيب بشري)"
                   }
+                ],
+                "words_box": [
+                  "ic",
+                  "tist",
+                  "eer",
+                  "woman",
+                  "tect",
+                  "er",
+                  "or",
+                  "lot",
+                  "fighter"
                 ]
               },
               {
@@ -7018,13 +7695,13 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l1_ex4",
                 "num": "Exercise 4 (Page 85)",
-                "title": "What do you want to be? Think about a typical day. Write the things you might have to do.",
+                "title": "What do you want to be? Think about a typical day. Write the things you might have to do. Think of as many as possible.",
                 "title_ar": "ماذا تريد أن تصبح في المستقبل؟ اكتب عن يوم عمل نموذجي والمهام التي ستقوم بها:",
                 "questions": [
                   {
-                    "q": "Write a short model describing your future typical day at work:",
-                    "q_ar": "نموذج معتمد لمهنة الطبيب أو المهندس في يوم عمل اعتيادي:",
-                    "a": "Example (Doctor): 'I want to be a doctor. In a typical day, I listen to people's chests, examine patients, prescribe medicines, and perform surgeries in hospital.'\n(مهندس معماري: 'I want to be an architect. In a typical day, I draw plans on my computer, visit building sites, and talk to clients about new designs.')"
+                    "q": "Printed Example: I listen to people's hearts. I give people medicine.\nWrite about the things you might have to do in a typical day:",
+                    "q_ar": "المثال المطبوع: أستمع إلى قلوب الناس. وأعطي الناس الدواء.\nاكتب عن الأعمال التي قد تقوم بها في يوم عمل اعتيادي:",
+                    "a": "Example (Doctor): 'I want to be a doctor. In a typical day, I listen to people's hearts, give people medicine, examine patients, and help sick people get better.'\n(مهندس معماري: 'I want to be an architect. In a typical day, I draw plans on my computer, visit building sites, and talk to clients about new designs.')"
                   }
                 ]
               }
@@ -7045,7 +7722,7 @@ window.CURRICULUM_DATA = [
             "id": 548,
             "page": 61,
             "heading": "Lesson 2: Two jobs",
-            "text": "Lesson 2: Two jobs\n\nA. Read the two paragraphs. Find the words 1–5 and match them to their meanings a–e.\n1 hard-working | 2 university, college | 3 to study | 4 subjects | 5 clever\na things you learn at school\nb places to study\nc the opposite of 'lazy'\nd to spend time learning about something\ne quick to learn and understand\n\nDr Salwa works in a hospital. She takes care of sick people and makes them better. She is very hard-working. She usually works eight hours a day, but she sometimes has to work 12 hours. At school, she was very clever and good in all subjects. After school, she went to university. She had to study for six years. She likes being a doctor because in this job she can help people.\n\nHanan is an office manager. She answers phone calls, and she sends and receives emails on a computer. She usually works every day from 8 a.m. to 2 p.m., but she sometimes has to work in the afternoon. Sometimes she has to go to different countries. Her best subjects at school were Maths and English. After school, she went to college to study Business Administration. She had to study for four years. She enjoys her job because she meets a lot of different people. She also enjoys travelling.",
+            "text": "A. Read the two paragraphs. Find the words 1–5 and match them to their meanings a–e.\n1 hard-working | 2 university, college | 3 to study | 4 subjects | 5 clever\na things you learn at school\nb places to study\nc the opposite of 'lazy'\nd to spend time learning about something\ne quick to learn and understand\n\nDr Salwa works in a hospital. She takes care of sick people and makes them better. She is very hard-working. She usually works eight hours a day, but she sometimes has to work 12 hours. At school, she was very clever and good in all subjects. After school, she went to university. She had to study for six years. She likes being a doctor because in this job she can help people.\n\nHanan is an office manager. She answers phone calls, and she sends and receives emails on a computer. She usually works every day from 8 a.m. to 2 p.m., but she sometimes has to work in the afternoon. Sometimes she has to go to different countries. Her best subjects at school were Maths and English. After school, she went to college to study Business Administration. She had to study for four years. She enjoys her job because she meets a lot of different people. She also enjoys travelling.",
             "sections": [
               {
                 "kind": "questions",
@@ -7065,12 +7742,52 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 86,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 86 و 87): مقارنة مهنتي الطب وإدارة الأعمال وأسئلة المقابلة للممرضة نادية والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 2: Two jobs (Activity Book pp. 86-87)\n\nExercise A (Page 86): Vocabulary and Definition Matching:\n1. hard-working -> the opposite of 'lazy' (مجتهد / مثابر)\n2. university / college -> places to study higher education (جامعة / كلية)\n3. to study -> to spend time learning about something (يدرس / يذاكر)\n4. subjects -> things you learn at school like Maths, English (مواد دراسية)\n5. clever -> quick to learn and understand (ذكي / سريع البديهة)\n\nExercise 1 (Page 86): Comparison Table (Dr Salwa vs Hanan):\nComparing workplace, tasks, daily working hours, educational place, and years of study.\n\nExercise 2 (Page 86): Question Formulation based on headings.\n\nExercise 3 (Page 87): Writing Interview Questions for Nurse Nadia (Track 44):\nDeducing the exact questions asked to Nadia from her spoken responses.",
+            "text": "Unit 6 Lesson 2: Two Jobs (Activity Book pp. 86–87)\n\nExercise A (Page 86): Read the two paragraphs. Find the words 1–5 and match them to their meanings a–e.\n[Box: a. things you learn at school | b. places to study | c. the opposite of 'lazy' | d. to spend time learning about something | e. quick to learn and understand]\n1. hard-working -> -> c (the opposite of 'lazy' - عكس كلمة كسول)\n2. university, college -> -> b (places to study - أماكن للدراسة)\n3. to study -> -> d (to spend time learning about something - قضاء الوقت في تعلم شيء ما)\n4. subjects -> -> a (things you learn at school - أشياء تتعلمها في المدرسة)\n5. clever -> -> e (quick to learn and understand - سريع التعلم والفهم)\n\nExercise 1 (Page 86): Read the two paragraphs in your Student's Book again and make notes.\n1. Where she works (مكان العمل): -> • The doctor (Dr Salwa): In a hospital (في المستشفى).\n• The office manager (Hanan): In an office (في المكتب).\n2. What she does (طبيعة عملها): -> • The doctor: Takes care of sick people and makes them better (تعتني بالمرضى وتساعدهم على الشفاء).\n• The office manager: Answers phone calls, sends and receives emails, and sometimes travels to different countries (تجيب على الاتصالات، ترسل وتستقبل الإيميلات، وتسافر للخارج أحياناً).\n3. How long she usually works (ساعات العمل اليومية): -> • The doctor: Usually 8 hours a day, but sometimes has to work 12 hours (عادة 8 ساعات وأحياناً تصل إلى 12 ساعة).\n• The office manager: Usually every day from 8 a.m. to 2 p.m., but sometimes works in the afternoon (عادة كل يوم من 8 صباحاً إلى 2 بعد الظهر وأحياناً بعد الظهر).\n4. Where she studied (مكان الدراسة التخصصية): -> • The doctor: At university (في الجامعة - كلية الطب).\n• The office manager: At college (Business Administration) (في الكلية - تخصص إدارة أعمال).\n5. How long she had to study (مدة الدراسة): -> • The doctor: Six years (ست سنوات).\n• The office manager: Four years (أربع سنوات).\n\nExercise 2 (Page 86): Check your notes with your partner. Use the headings in the table to make questions like the one below.\nExample: where she works -> -> Where does she work? (أين تعمل؟)\na. what she does -> -> What does she do? (ماذا تفعل / ما طبيعة عملها؟)\nb. how long she usually works -> -> How long does she usually work? (كم ساعة تعمل في العادة؟)\nc. where she studied -> -> Where did she study? (أين درست بعد المدرسة؟)\nd. how long she had to study -> -> How long did she have to study? (كم سنة كان عليها أن تدرس؟)\n\nExercise 3 (Page 87): Write questions. Our teacher's sister is a nurse called Nadia. Last week, she came to our school and we asked her about her job. What questions did we ask? (Track 44)\na. Answer: 'I work at the Red Crescent Hospital.' -> -> Where do you work? (أين تعملين؟)\nb. Answer: 'Yes. I have to wear a uniform at work.' -> -> Do you have to wear a uniform at work? (هل ترتدين زياً رسمياً في عملك؟)\nc. Answer: 'Yes. I like my job very much.' -> -> Do you like your job? (هل تحبين عملكِ؟)\nd. Answer: 'Oh, I usually have to work ten hours a day.' -> -> How long do you have to work? / How many hours do you usually work a day? (كم ساعة عليكِ أن تعملي / كم ساعة تعملين يومياً؟)\ne. Answer: 'Yes. It's very hard work, but I like taking care of sick people.' -> -> Is it hard work? (هل هو عمل شاق؟)\nf. Answer: 'I had to study for four years.' -> -> How long did you have to study? (كم سنة كان عليكِ أن تدرسي؟)\ng. Answer: 'No, I don't want to be a doctor. I love my job.' -> -> Do you want to be a doctor? (هل ترغبين في أن تصبحي طبيبة؟)\nh. Answer: 'Every day? Oh, I usually see about 40 or 50 people every day.' -> -> How many people do you usually see every day? (كم مريضاً ترين كل يوم؟)\n\nExercise 5 (Page 87): Choose a job from Lesson 1. You are going to pretend to have that job. Ask and answer questions and try to work out your partner's job.\nModel dialogue (حوار الكتاب المطبوع): -> • A: Where do you work? -> B: I work in an office.\n• A: Are you a businesswoman? -> B: No, I'm not.\n• A: What do you do? -> B: I draw buildings.\n• A: You must be an architect! (لابد أنك مهندسة معمارية!)",
             "exercises": [
+              {
+                "id": "u6_l2_exA",
+                "num": "Exercise A (Page 86)",
+                "title": "Read the two paragraphs. Find the words 1–5 and match them to their meanings a–e.",
+                "title_ar": "اقرأ الفقرتين في كتاب الطالب (صفحة 61)، وطابق الكلمات (1–5) مع معانيها (a–e):",
+                "words_box": [
+                  "a. things you learn at school",
+                  "b. places to study",
+                  "c. the opposite of 'lazy'",
+                  "d. to spend time learning about something",
+                  "e. quick to learn and understand"
+                ],
+                "questions": [
+                  {
+                    "q": "1. hard-working ->",
+                    "q_ar": "مجتهد / مثابر",
+                    "a": "c (the opposite of 'lazy' - عكس كلمة كسول)"
+                  },
+                  {
+                    "q": "2. university, college ->",
+                    "q_ar": "الجامعة، الكلية",
+                    "a": "b (places to study - أماكن للدراسة)"
+                  },
+                  {
+                    "q": "3. to study ->",
+                    "q_ar": "يدرس",
+                    "a": "d (to spend time learning about something - قضاء الوقت في تعلم شيء ما)"
+                  },
+                  {
+                    "q": "4. subjects ->",
+                    "q_ar": "المواد الدراسية",
+                    "a": "a (things you learn at school - أشياء تتعلمها في المدرسة)"
+                  },
+                  {
+                    "q": "5. clever ->",
+                    "q_ar": "ذكي",
+                    "a": "e (quick to learn and understand - سريع التعلم والفهم)"
+                  }
+                ]
+              },
               {
                 "id": "u6_l2_ex1",
                 "num": "Exercise 1 (Page 86)",
-                "title": "Read the two paragraphs in your Student's Book again and make notes in the table.",
+                "title": "Read the two paragraphs in your Student's Book again and make notes.",
                 "title_ar": "اقرأ قطعتي كتاب الطالب (د. سلوى وحنان) ودون الملاحظات في جدول المقارنة:",
                 "questions": [
                   {
@@ -7086,7 +7803,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "3. How long she usually works (ساعات العمل اليومية):",
                     "q_ar": "كم ساعة تعمل كل منهما عادة في اليوم؟",
-                    "a": "• The doctor: Usually 8 hours a day, but sometimes has to work 12 hours (عادة 8 ساعات وأحياناً تصل إلى 12 ساعة).\n• The office manager: Usually every day from 8 a.m. to 2 p.m., but sometimes works in the afternoon (من 8 صباحاً إلى 2 ظهراً وأحياناً مساءً)."
+                    "a": "• The doctor: Usually 8 hours a day, but sometimes has to work 12 hours (عادة 8 ساعات وأحياناً تصل إلى 12 ساعة).\n• The office manager: Usually every day from 8 a.m. to 2 p.m., but sometimes works in the afternoon (عادة كل يوم من 8 صباحاً إلى 2 بعد الظهر وأحياناً بعد الظهر)."
                   },
                   {
                     "q": "4. Where she studied (مكان الدراسة التخصصية):",
@@ -7103,7 +7820,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l2_ex2",
                 "num": "Exercise 2 (Page 86)",
-                "title": "Check your notes with your partner. Use the headings in the table to make questions.",
+                "title": "Check your notes with your partner. Use the headings in the table to make questions like the one below.",
                 "title_ar": "استخدم عناوين الجدول لصياغة أسئلة صحيحة نحوياً:",
                 "questions": [
                   {
@@ -7136,7 +7853,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l2_ex3",
                 "num": "Exercise 3 (Page 87)",
-                "title": "Write questions for the interview with nurse Nadia (Track 44).",
+                "title": "Write questions. Our teacher's sister is a nurse called Nadia. Last week, she came to our school and we asked her about her job. What questions did we ask? (Track 44)",
                 "title_ar": "اكتب الأسئلة التي طُرحت على الممرضة نادية استناداً إلى إجاباتها:",
                 "questions": [
                   {
@@ -7157,7 +7874,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. Answer: 'Oh, I usually have to work ten hours a day.' ->",
                     "q_ar": "'أعمل عادة عشر ساعات يومياً.'",
-                    "a": "How long / How many hours do you usually work a day? (كم ساعة تعملين يومياً؟)"
+                    "a": "How long do you have to work? / How many hours do you usually work a day? (كم ساعة عليكِ أن تعملي / كم ساعة تعملين يومياً؟)"
                   },
                   {
                     "q": "e. Answer: 'Yes. It's very hard work, but I like taking care of sick people.' ->",
@@ -7180,6 +7897,19 @@ window.CURRICULUM_DATA = [
                     "a": "How many people do you usually see every day? (كم مريضاً ترين كل يوم؟)"
                   }
                 ]
+              },
+              {
+                "id": "u6_l2_ex5",
+                "num": "Exercise 5 (Page 87)",
+                "title": "Choose a job from Lesson 1. You are going to pretend to have that job. Ask and answer questions and try to work out your partner's job.",
+                "title_ar": "اختر مهنة من الدرس الأول وتقمص شخصيتها، واسأل وأجب لاكتشاف مهنة زميلك (حوار نموذجي):",
+                "questions": [
+                  {
+                    "q": "Model dialogue (حوار الكتاب المطبوع):",
+                    "q_ar": "نموذج السؤال والجواب لتخمين المهنة:",
+                    "a": "• A: Where do you work? -> B: I work in an office.\n• A: Are you a businesswoman? -> B: No, I'm not.\n• A: What do you do? -> B: I draw buildings.\n• A: You must be an architect! (لابد أنك مهندسة معمارية!)"
+                  }
+                ]
               }
             ]
           }
@@ -7198,7 +7928,7 @@ window.CURRICULUM_DATA = [
             "id": 549,
             "page": 62,
             "heading": "Lesson 3: A day in the life of a firefighter",
-            "text": "Lesson 3: A day in the life of a firefighter\n\nFirefighter Mazin talked about a day in his life. He began like this:\n\"When I arrived at the fire station yesterday morning, ...\"\n\nA. Use the pictures to tell the rest of the story of his day.\n1. I checked my equipment.\n2. [10:00] The supermarket is on fire! Come quickly!\n3. [10:05] People are trapped inside.\n4. We pointed our hoses at the building. (hoses)\n5. [10:25] We went into the building.\n6. We saved all the people.\n7. [14:00] Accident on the ring road!\n8. (on fire / upside down)\n\nWhat do you think happened next?",
+            "text": "Firefighter Mazin talked about a day in his life. He began like this:\n\"When I arrived at the fire station yesterday morning, ...\"\n\nA. Use the pictures to tell the rest of the story of his day.\n1. I checked my equipment.\n2. [10:00] The supermarket is on fire! Come quickly!\n3. [10:05] People are trapped inside.\n4. We pointed our hoses at the building. (hoses)\n5. [10:25] We went into the building.\n6. We saved all the people.\n7. [14:00] Accident on the ring road!\n8. (on fire / upside down)\n\nWhat do you think happened next?",
             "sections": [
               {
                 "kind": "reading",
@@ -7218,12 +7948,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 88,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 88 و 89): يوميات رجل الإطفاء مازن وترتيب الأحداث ومعاني المفردات والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 3: A day in the life of a firefighter (Activity Book pp. 88-89)\n\nExercise 1 (Page 88): Chronological Ordering of Firefighter Mazin's Day:\nIntro: When I arrived at the fire station yesterday morning, I checked my equipment as usual. We had our first call at ten o'clock.\n1. g: We were told there was a fire in a supermarket in the middle of town.\n2. d: We drove through the streets as fast as possible.\n3. a: When we got there, the fire was burning strongly.\n4. f: The heat was terrible, and some people were trapped inside. We had to get them out quickly.\n5. e: We got out our hoses and pointed them at the building.\n6. b: Twenty minutes later, the fire was out, and we were able to go into the building.\n7. c: We saved all the people, but some had to go to hospital.\n8. j: At two o'clock, we were called to an accident on the ring road.\n9. k: The police helped us get there very fast.\n10. m: One car was on fire and another was upside down on the road.\n11. i: Fortunately, the driver of the burning car was standing by the side of the road.\n12. h: However, the driver of the other car was trapped.\n13. n: We put the fire out quickly and got the second driver out.\n14. l: He was badly injured.\nConclusion: At the end of the day, I was tired and upset about the accident. But it's all in a day's work for a firefighter. We do our best.\n\nExercise 3 (Page 89): Vocabulary Definitions:\nMatching crucial emergency words to their precise definitions.",
+            "text": "Unit 6 Lesson 3: A Day in the Life of a Firefighter (Activity Book pp. 88–89)\n\nExercise 1 (Page 88): This is the story of Mazin's day, but the sentences are in the wrong order. Put them in the correct order. (1 to 14)\nStep 1 (First call at 10:00): -> 1 -> g (We were told there was a fire in a supermarket in the middle of town - أُبلغنا بوجود حريق في سوبرماركت وسط المدينة).\nStep 2 & 3 (Arrival at scene): -> 2 -> d (We drove through the streets as fast as possible)\n3 -> a (When we got there, the fire was burning strongly)\nStep 4, 5 & 6 (Fighting the supermarket fire): -> 4 -> f (The heat was terrible, and some people were trapped inside. We had to get them out quickly)\n5 -> e (We got out our hoses and pointed them at the building)\n6 -> b (Twenty minutes later, the fire was out, and we were able to go into the building)\nStep 7 (Rescue outcome): -> 7 -> c (We saved all the people, but some had to go to hospital - أنقذنا جميع الناس ولكن نُقل بعضهم للمستشفى).\nStep 8 & 9 (Second call at 14:00): -> 8 -> j (At two o'clock, we were called to an accident on the ring road)\n9 -> k (The police helped us get there very fast)\nStep 10 & 11 (Accident scene condition): -> 10 -> m (One car was on fire and another was upside down on the road)\n11 -> i (Fortunately, the driver of the burning car was standing by the side of the road)\nStep 12, 13 & 14 (Rescuing trapped second driver): -> 12 -> h (However, the driver of the other car was trapped)\n13 -> n (We put the fire out quickly and got the second driver out)\n14 -> l (He was badly injured - كان مصاباً بجروح بالغة).\n\nExercise 3 (Page 89): Tick (✓) the correct meaning.\na. equipment [things needed for a job / where firefighters work / clothes] -> things needed for a job (الأشياء والمعدات اللازمة لأداء العمل)\nb. trapped [very hot / very frightened / not able to get out] -> not able to get out (غير قادر على الخروج أو الهروب)\nc. upside down [burning / the wrong way up / old] -> the wrong way up (مقلوب على ظهره / بالاتجاه المعكوس)\nd. terrible [very good / very bad / OK] -> very bad (سيئ أو شديد للغاية)\ne. injured [hurt / not hurt / unconscious] -> hurt (مصاب أو متأذٍ بدنياً)\nf. put the fire out [start the fire / stop the fire / move the fire] -> stop the fire (يطفئ النار ويوقف انتشارها)\n\nExercise 4 (Page 89): Answer the questions.\na. Do you know anyone who is a firefighter? Do they like their job? -> Yes, my uncle/friend is a firefighter. He likes his job because he helps and saves people. / No, I don't know anyone who is a firefighter. (نعم، أعرف شخصاً يعمل رجل إطفاء وهو يحب عمله لأنه يساعد الناس وينقذهم. / لا، لا أعرف أحداً يعمل بهذه المهنة.)\nb. What do you think is the best thing about being a firefighter? -> Saving people's lives and protecting our city from fires (إنقاذ أرواح الناس وحماية المدينة من الحرائق).\nc. What is the worst thing about being a firefighter? -> Facing extreme danger and seeing people injured or trapped (مواجهة المخاطر الشديدة ورؤية الناس مصابين أو محاصرين).\nd. Think of two adjectives that describe the job of a firefighter. -> Dangerous (خطير) and exciting / brave (مثير / شجاع).",
             "exercises": [
               {
                 "id": "u6_l3_ex1",
                 "num": "Exercise 1 (Page 88)",
-                "title": "Put the sentences of Mazin's day in the correct order (1 to 14).",
+                "title": "This is the story of Mazin's day, but the sentences are in the wrong order. Put them in the correct order. (1 to 14)",
                 "title_ar": "رتب أحداث قصة يوم رجل الإطفاء مازن بالترتيب الزمني الصحيح (من 1 إلى 14):",
                 "questions": [
                   {
@@ -7266,36 +7996,36 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l3_ex3",
                 "num": "Exercise 3 (Page 89)",
-                "title": "Tick the correct meaning of each word.",
+                "title": "Tick (✓) the correct meaning.",
                 "title_ar": "اختر المعنى الصحيح والدقيق لكل كلمة من الكلمات التالية:",
                 "questions": [
                   {
-                    "q": "a. equipment",
+                    "q": "a. equipment [things needed for a job / where firefighters work / clothes]",
                     "q_ar": "المعدات والتجهيزات",
                     "a": "things needed for a job (الأشياء والمعدات اللازمة لأداء العمل)"
                   },
                   {
-                    "q": "b. trapped",
+                    "q": "b. trapped [very hot / very frightened / not able to get out]",
                     "q_ar": "محاصر",
                     "a": "not able to get out (غير قادر على الخروج أو الهروب)"
                   },
                   {
-                    "q": "c. upside down",
+                    "q": "c. upside down [burning / the wrong way up / old]",
                     "q_ar": "مقلوب رأساً على عقب",
                     "a": "the wrong way up (مقلوب على ظهره / بالاتجاه المعكوس)"
                   },
                   {
-                    "q": "d. terrible",
+                    "q": "d. terrible [very good / very bad / OK]",
                     "q_ar": "فظيع / شديد جداً",
                     "a": "very bad (سيئ أو شديد للغاية)"
                   },
                   {
-                    "q": "e. injured",
+                    "q": "e. injured [hurt / not hurt / unconscious]",
                     "q_ar": "مصاب / جريح",
                     "a": "hurt (مصاب أو متأذٍ بدنياً)"
                   },
                   {
-                    "q": "f. put the fire out",
+                    "q": "f. put the fire out [start the fire / stop the fire / move the fire]",
                     "q_ar": "يخمد الحريق",
                     "a": "stop the fire (يطفئ النار ويوقف انتشارها)"
                   }
@@ -7304,23 +8034,28 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l3_ex4",
                 "num": "Exercise 4 (Page 89)",
-                "title": "Answer the questions about firefighters.",
+                "title": "Answer the questions.",
                 "title_ar": "أجب عن الأسئلة التالية المتعلقة بمهنة رجل الإطفاء:",
                 "questions": [
                   {
-                    "q": "a. What do you think is the best thing about being a firefighter?",
-                    "q_ar": "ما هو أفضل جانب في مهنة رجل الإطفاء؟",
-                    "a": "Saving people's lives and protecting our city from disasters (إنقاذ أرواح الناس وحماية المدينة من الكوارث)."
+                    "q": "a. Do you know anyone who is a firefighter? Do they like their job?",
+                    "q_ar": "هل تعرف أي شخص يعمل رجل إطفاء؟ وهل يحب عمله؟",
+                    "a": "Yes, my uncle/friend is a firefighter. He likes his job because he helps and saves people. / No, I don't know anyone who is a firefighter. (نعم، أعرف شخصاً يعمل رجل إطفاء وهو يحب عمله لأنه يساعد الناس وينقذهم. / لا، لا أعرف أحداً يعمل بهذه المهنة.)"
                   },
                   {
-                    "q": "b. What is the worst thing about being a firefighter?",
+                    "q": "b. What do you think is the best thing about being a firefighter?",
+                    "q_ar": "ما هو أفضل جانب في مهنة رجل الإطفاء برأيك؟",
+                    "a": "Saving people's lives and protecting our city from fires (إنقاذ أرواح الناس وحماية المدينة من الحرائق)."
+                  },
+                  {
+                    "q": "c. What is the worst thing about being a firefighter?",
                     "q_ar": "ما هو الجانب الأصعب والأسوأ في مهنة رجل الإطفاء؟",
-                    "a": "Facing extreme danger and seeing people injured or trapped (مواجهة المخاطر ورؤية الناس مصابين)."
+                    "a": "Facing extreme danger and seeing people injured or trapped (مواجهة المخاطر الشديدة ورؤية الناس مصابين أو محاصرين)."
                   },
                   {
-                    "q": "c. Think of two adjectives that describe the job of a firefighter:",
-                    "q_ar": "اذكر صفتين تصفان عمل رجل الإطفاء بدقة:",
-                    "a": "Dangerous (خطير) and Heroic / Brave (بطولي / شجاع)."
+                    "q": "d. Think of two adjectives that describe the job of a firefighter.",
+                    "q_ar": "اذكر صفتين تصفان عمل رجل الإطفاء:",
+                    "a": "Dangerous (خطير) and exciting / brave (مثير / شجاع)."
                   }
                 ]
               }
@@ -7334,14 +8069,14 @@ window.CURRICULUM_DATA = [
       },
       {
         "id": 2984,
-        "title": "Lesson 4: What's My Job? (ما هي مهنتي؟ وموسوعة المهن والوظائف الـ 23)",
+        "title": "Lesson 4: What's My Job? (ما هي مهنتي؟ وموسوعة المهن والوظائف الـ 21)",
         "summary": "صفحة 63",
         "chunks": [
           {
             "id": 550,
             "page": 63,
             "heading": "Lesson 4: What's my job?",
-            "text": "Lesson 4: What's my job?\n\nA. Read the instructions for playing games.\n\nGame A\nStudent 1: Think of a job, but don't tell anyone what it is.\nStudent 2: Ask your partner up to five 'yes' or 'no' questions to try to find out what the job is.\n- Do you help people? | Yes.\n- You're a doctor. | No. Wrong.\n\nGame B\nStudent 1: Write the name of a job on a piece of paper and put it on your partner's back.\nStudent 2: Ask questions to try to find out what the job is.\n- Do I work at night? | Sometimes.\n- Is my job dangerous? | Yes.\n- I'm a firefighter. | Yes. Correct.\n\nGame C\nStudent 1: Think of a job and five things you can say about it.\nStudent 2: After each sentence, try to guess what the job is.\n- I work outside.\n- No. I don't wear a uniform. | You're a police officer.\n\nB. Listen and answer the questions.\n1 Which of the three games do you hear?\n2 Which of the jobs in the box do you hear?\n3 Which ones are not in the box?\n\narchitect | artist | bus driver | cook | doctor | editor | engineer | farmer | firefighter | mechanic | nurse | park-keeper | photographer | pilot | police officer | reporter | secretary | shepherd | shop assistant | singer | teacher\n\nC. Now play the games.",
+            "text": "A. Read the instructions for playing games.\n\nGame A\nStudent 1: Think of a job, but don't tell anyone what it is.\nStudent 2: Ask your partner up to five 'yes' or 'no' questions to try to find out what the job is.\n- Do you help people? | Yes.\n- You're a doctor. | No. Wrong.\n\nGame B\nStudent 1: Write the name of a job on a piece of paper and put it on your partner's back.\nStudent 2: Ask questions to try to find out what the job is.\n- Do I work at night? | Sometimes.\n- Is my job dangerous? | Yes.\n- I'm a firefighter. | Yes. Correct.\n\nGame C\nStudent 1: Think of a job and five things you can say about it.\nStudent 2: After each sentence, try to guess what the job is.\n- I work outside. | You're a police officer.\n- No. I don't wear a uniform.\n\nB. Listen and answer the questions.\n1 Which of the three games do you hear?\n2 Which of the jobs in the box do you hear?\n3 Which ones are not in the box?\n\narchitect | artist | bus driver | cook | doctor | editor | engineer | farmer | firefighter | mechanic | nurse | park-keeper | photographer | pilot | police officer | reporter | secretary | shepherd | shop assistant | singer | teacher\n\nC. Now play the games.",
             "sections": [
               {
                 "kind": "questions",
@@ -7351,7 +8086,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "reading",
                 "title": "نص القراءة (Reading)",
-                "text": "Game A\nStudent 1: Think of a job, but don't tell anyone what it is.\nStudent 2: Ask your partner up to five 'yes' or 'no' questions to try to find out what the job is.\n- Do you help people? | Yes.\n- You're a doctor. | No. Wrong.\n\nGame B\nStudent 1: Write the name of a job on a piece of paper and put it on your partner's back.\nStudent 2: Ask questions to try to find out what the job is.\n- Do I work at night? | Sometimes.\n- Is my job dangerous? | Yes.\n- I'm a firefighter. | Yes. Correct.\n\nGame C\nStudent 1: Think of a job and five things you can say about it.\nStudent 2: After each sentence, try to guess what the job is.\n- I work outside.\n- No. I don't wear a uniform. | You're a police officer."
+                "text": "Game A\nStudent 1: Think of a job, but don't tell anyone what it is.\nStudent 2: Ask your partner up to five 'yes' or 'no' questions to try to find out what the job is.\n- Do you help people? | Yes.\n- You're a doctor. | No. Wrong.\n\nGame B\nStudent 1: Write the name of a job on a piece of paper and put it on your partner's back.\nStudent 2: Ask questions to try to find out what the job is.\n- Do I work at night? | Sometimes.\n- Is my job dangerous? | Yes.\n- I'm a firefighter. | Yes. Correct.\n\nGame C\nStudent 1: Think of a job and five things you can say about it.\nStudent 2: After each sentence, try to guess what the job is.\n- I work outside. | You're a police officer.\n- No. I don't wear a uniform."
               },
               {
                 "kind": "questions",
@@ -7376,7 +8111,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 90,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 90 و 91): موسوعة وتخمين المهن وتصنيف الكلمات والكلمة الغريبة والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 4: What's my job? (Activity Book pp. 90-91)\n\nExercise 1 (Page 90): Match job descriptions to titles.\nExercise 2 (Page 90): Connecting word groups to profession names.\nExercise 3 (Page 90): Circle the odd one out with clear justifications.\nExercise 4 (Page 91): Sorting 11 interview questions into three distinct professions (Reporter, Mechanic, Singer/Actor).",
+            "text": "Unit 6 Lesson 4: What's My Job? (Activity Book pp. 90–91)\n\nExercise 1 (Page 90): Match the descriptions to the jobs.\na. 'I help people. I work in a hospital.' -> 2 doctor (الطبيب)\nb. 'My job is dangerous. I wear a uniform.' -> 4 firefighter (رجل الإطفاء)\nc. 'I wear a uniform. I work outside.' -> 3 police officer (ضابط الشرطة)\nd. 'I don't work in an office. I work at the airport.' -> 1 pilot (الطيار)\n\nExercise 2 (Page 90): Which jobs connect the words? Write the names of the jobs.\na. newspaper / story / article -> -> reporter / journalist (صحفي / مراسل)\nb. fire / danger / water -> -> firefighter (رجل إطفاء)\nc. building / plan / draw -> -> architect (مهندس معماري)\nd. letter / telephone / computer -> -> office manager / secretary (مدير مكتب / سكرتير)\ne. lesson / board / class -> -> teacher (معلم / مدرس)\nf. plane / airport / fly -> -> pilot (طيار)\ng. car / repair / workshop -> -> mechanic (ميكانيكي)\nh. teeth / take care / chair -> -> dentist (طبيب أسنان)\n\nExercise 3 (Page 90): Circle the odd one out.\na. burn / put out / teach -> teach (الكلمة الغريبة لأن burn و put out يرتبطان بالنار، بينما teach يرتبط بالتعليم)\nb. pilot / mechanic / bus driver -> mechanic (الكلمة الغريبة لأن pilot و bus driver يقودان وسائل النقل، بينما mechanic يصلحها)\nc. green / patient / kind -> green (الكلمة الغريبة لأن patient و kind صفتان شخصيتان، بينما green لون)\nd. university / college / office -> office (الكلمة الغريبة لأن university و college مؤسستان للتعليم العالي، بينما office مكان عمل)\ne. equipment / uniform / trousers -> equipment (الكلمة الغريبة لأن uniform و trousers من الملابس، بينما equipment تعني أدوات)\n\nExercise 4 (Page 91): Organize the questions into three groups. Which three jobs are being described?\n[Box: Do you talk to famous people? | Do you get nervous? | Do you stand on a stage? | Do you fix cars? | Do you work in a garage? | Do you use a microphone? | Do you have to practise? | Do you need to use a computer? | Do you interview people? | Do you need to write well? | Do you get dirty?]\nJob 1: Reporter / Journalist (الصحفي والمراسل): -> 1. Do you talk to famous people?\n2. Do you interview people?\n3. Do you need to write well?\n4. Do you need to use a computer?\nJob 2: Mechanic (ميكانيكي السيارات): -> 1. Do you fix cars?\n2. Do you work in a garage?\n3. Do you get dirty?\nJob 3: Singer (المغني): -> 1. Do you stand on a stage?\n2. Do you use a microphone?\n3. Do you have to practise?\n4. Do you get nervous?",
             "exercises": [
               {
                 "id": "u6_l4_ex1",
@@ -7504,10 +8239,23 @@ window.CURRICULUM_DATA = [
                     "a": "1. Do you fix cars?\n2. Do you work in a garage?\n3. Do you get dirty?"
                   },
                   {
-                    "q": "Job 3: Singer / Actor (المغني أو الممثل):",
-                    "q_ar": "الأسئلة المتعلقة بمهنة المغني أو الممثل:",
+                    "q": "Job 3: Singer (المغني):",
+                    "q_ar": "الأسئلة المتعلقة بمهنة المغني:",
                     "a": "1. Do you stand on a stage?\n2. Do you use a microphone?\n3. Do you have to practise?\n4. Do you get nervous?"
                   }
+                ],
+                "words_box": [
+                  "Do you talk to famous people?",
+                  "Do you get nervous?",
+                  "Do you stand on a stage?",
+                  "Do you fix cars?",
+                  "Do you work in a garage?",
+                  "Do you use a microphone?",
+                  "Do you have to practise?",
+                  "Do you need to use a computer?",
+                  "Do you interview people?",
+                  "Do you need to write well?",
+                  "Do you get dirty?"
                 ]
               }
             ]
@@ -7527,7 +8275,7 @@ window.CURRICULUM_DATA = [
             "id": 551,
             "page": 64,
             "heading": "Lesson 5: A train timetable",
-            "text": "Lesson 5: A train timetable\n\nA. Look at the timetable and answer the question.\nYou have tickets for a football match in Paris! The match starts at 3 p.m. on Tuesday. You are travelling from London. Which is the best train to catch?\n\nLONDON – PARIS | MONDAY – FRIDAY\nLONDON ST PANCRAS | ASHFORD | CALAIS | PARIS\n06:55 | 07:25 | – | 10:20\n09:30 | – | 11:30 | 12:55\n11:30 | – | – | 14:50\n12:55 | 13:15 | – | 15:25\n15:30 | 15:45 | 17:30 | 18:55\n16:25 | 16:55 | – | 19:50\n18:00 | 18:30 | 20:05 | 21:20\n20:05 | – | 22:00 | 23:25\n\nB. Listen to three passengers in London. Write the letter next to the topic.\n1 A passenger wants to catch the same train as his daughter. ____\n2 A passenger doesn't want to be late. ____\n3 A passenger has forgotten something. ____\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n\nD. Now ask and answer questions.\n- What time is the first train to Paris? -> The first train leaves at 06:55.\n- What time is the next train to Calais? -> The next train is at half past nine.\n- I want to be in Paris before four o'clock. Which train should I catch? -> The 12:55 train.",
+            "text": "A. Look at the timetable and answer the question.\nYou have tickets for a football match in Paris! The match starts at 3 p.m. on Tuesday. You are travelling from London. Which is the best train to catch?\n\nLONDON – PARIS | MONDAY – FRIDAY\nLONDON ST PANCRAS | ASHFORD | CALAIS | PARIS\n06:55 | 07:25 | – | 10:20\n09:30 | – | 11:30 | 12:55\n11:30 | – | – | 14:50\n12:55 | 13:15 | – | 15:25\n15:30 | 15:45 | 17:30 | 18:55\n16:25 | 16:55 | – | 19:50\n18:00 | 18:30 | 20:05 | 21:20\n20:05 | – | 22:00 | 23:25\n\nB. Listen to three passengers in London. Write the letter next to the topic.\n1 A passenger wants to catch the same train as his daughter. ____\n2 A passenger doesn't want to be late. ____\n3 A passenger has forgotten something. ____\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n\nD. Now ask and answer questions.\n- What time is the first train to Paris? -> The first train leaves at 06:55.\n- What time is the next train to Calais? -> The next train is at half past nine.\n- I want to be in Paris before four o'clock. Which train should I catch? -> The 12:55 train.",
             "sections": [
               {
                 "kind": "questions",
@@ -7552,35 +8300,58 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 92,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 92 و 93): جدول مواعيد القطارات ومحادثات المسافرين والعبارات المهذبة والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 5: A train timetable (Activity Book pp. 92-93)\n\nExercise B & 1 (Page 92 - Track 47): Passenger Inquiries at London Station:\n• Conversation a: The passenger forgot her passport. She's going to go home and get her passport.\n• Conversation b: The passenger wants to go to Calais. He is going to catch the train at 16:25.\n• Conversation c: The passenger wants to be in Paris before ten o'clock. She is going to catch the train at 6:55.\n\nExercise 2 & 3 (Page 93): Polite Travel Inquiries (Track 49):\nMastering polite phrases for customer service, ticket desks, and station information.",
+            "text": "Unit 6 Lesson 5: A Train Timetable & Travel Plans (Activity Book pp. 92–93)\n\nExercise B (Page 92): Listen to three passengers in London. Write the letter next to the topic. (Track 47)\n1. A passenger wants to catch the same train as his daughter. ________ -> b (المحادثة b)\n2. A passenger doesn't want to be late. ________ -> c (المحادثة c)\n3. A passenger has forgotten something. ________ -> a (المحادثة a)\n\nExercise 1 (Page 92): Listen again and tick (✓) the correct answers. (Track 47)\nConversation a:\n1. The passenger [lost her passport. / forgot her passport. / threw away her passport.]\n2. She's going to [cancel her trip. / travel without a passport. / go home and get her passport.] -> 1. forgot her passport. (نسيت جواز سفرها)\n2. go home and get her passport. (ستعود إلى المنزل لجلب جواز سفرها)\nConversation b:\n1. The passenger [wants to go to Ashford. / wants the train to stop at Ashford. / wants to go to Calais.]\n2. He is going to catch the train at [18:00. / 8:05. / 16:25.] -> 1. wants the train to stop at Ashford. (يريد أن يتوقف القطار في محطة أشفورد لتركب ابنته)\n2. 18:00. (الساعة 6:00 مساءً)\nConversation c:\n1. The passenger wants to be in Paris [after ten o'clock. / at exactly ten o'clock. / before ten o'clock.]\n2. She is going to [travel the night before. / catch the train at 6:55. / catch the train which arrives at 10:20.] -> 1. before ten o'clock. (قبل الساعة العاشرة صباحاً)\n2. travel the night before. (ستسافر في الليلة السابقة وتبيت هناك)\n\nExercise 2 (Page 93): Do you remember how each conversation in Exercise C started?\nConversation 1 opener: -> Excuse me, can you help me, please? (المعذرة، هل يمكنك مساعدتي رجاءً؟)\nConversation 2: -> Excuse me. (عذراً / لو سمحت.)\nConversation 3: -> Can I check something with you, please? (هل يمكنني التحقق من أمر ما معك، من فضلك؟)\n\nExercise 3 (Page 93): Complete the expressions with polite words.\na. ________ ticket, please? -> Can I see your ticket, please?\nb. Yes, ________. Here ________. -> Yes, of course. Here you are.\nc. ________ this ticket ________ train to Paris? -> Can I use this ticket on any train to Paris?\nd. ________ something, please? -> Can I check something, please?\ne. ________ help? -> How can I help?\nf. ________ check. -> Let me check.\ng. ________ late. -> That's too late.\nh. ________ welcome. -> You're welcome.\n\nExercise 5 (Page 93): Make notes. Then work with a partner. Role-play the dialogues.\na. You want to get to Paris before 8 p.m. -> Take the 16:25 train from London St Pancras (arrives in Paris at 19:50) — or any earlier train (06:55, 09:30, 11:30, 12:55, 15:30).\nb. You want to know what time the last train leaves. -> The last train leaves London St Pancras at 20:05 (and arrives in Paris at 23:25).\nc. You want to know which trains stop in Calais. -> The 09:30, 15:30, 18:00, and 20:05 trains stop in Calais (at 11:30, 17:30, 20:05, and 22:00).\nd. You want to know what time the first train leaves Ashford. -> The first train leaves Ashford at 07:25.",
             "exercises": [
+              {
+                "id": "u6_l5_exB",
+                "num": "Exercise B (Page 92)",
+                "title": "Listen to three passengers in London. Write the letter next to the topic. (Track 47)",
+                "title_ar": "استمع إلى ثلاثة مسافرين في لندن، واكتب حرف المحادثة (a, b, c) بجانب الموضوع المناسب:",
+                "questions": [
+                  {
+                    "q": "1. A passenger wants to catch the same train as his daughter. ________",
+                    "q_ar": "مسافر يريد ركوب القطار نفسه مع ابنته.",
+                    "a": "b (المحادثة b)"
+                  },
+                  {
+                    "q": "2. A passenger doesn't want to be late. ________",
+                    "q_ar": "مسافرة لا تريد أن تتأخر عن موعدها.",
+                    "a": "c (المحادثة c)"
+                  },
+                  {
+                    "q": "3. A passenger has forgotten something. ________",
+                    "q_ar": "مسافرة نسيت شيئاً مهماً.",
+                    "a": "a (المحادثة a)"
+                  }
+                ]
+              },
               {
                 "id": "u6_l5_ex1",
                 "num": "Exercise 1 (Page 92)",
-                "title": "Listen to the passengers (Track 47) and tick the correct answers.",
-                "title_ar": "استمع للمحادثات واختر الإجابة الصحيحة لكل مسافر:",
+                "title": "Listen again and tick (✓) the correct answers. (Track 47)",
+                "title_ar": "استمع مرة أخرى وضع علامة (✓) بجانب الإجابات الصحيحة لكل محادثة:",
                 "questions": [
                   {
-                    "q": "Conversation a: 1. The passenger ... | 2. She's going to ...",
+                    "q": "Conversation a:\n1. The passenger [lost her passport. / forgot her passport. / threw away her passport.]\n2. She's going to [cancel her trip. / travel without a passport. / go home and get her passport.]",
                     "q_ar": "المحادثة (a): نسيان الجواز والتصرف المطلوب",
-                    "a": "1. forgot her passport (نسيت جواز سفرها)\n2. go home and get her passport (ستعود إلى المنزل لجلب الجواز)"
+                    "a": "1. forgot her passport. (نسيت جواز سفرها)\n2. go home and get her passport. (ستعود إلى المنزل لجلب جواز سفرها)"
                   },
                   {
-                    "q": "Conversation b: 1. The passenger ... | 2. He is going to catch the train at ...",
-                    "q_ar": "المحادثة (b): وجهة السفر ووقت القطار",
-                    "a": "1. wants to go to Calais (يريد السفر إلى كاليه بفرنسا)\n2. 16:25 (الساعة 4:25 عصراً)"
+                    "q": "Conversation b:\n1. The passenger [wants to go to Ashford. / wants the train to stop at Ashford. / wants to go to Calais.]\n2. He is going to catch the train at [18:00. / 8:05. / 16:25.]",
+                    "q_ar": "المحادثة (b): المحطة المطلوبة وموعد القطار",
+                    "a": "1. wants the train to stop at Ashford. (يريد أن يتوقف القطار في محطة أشفورد لتركب ابنته)\n2. 18:00. (الساعة 6:00 مساءً)"
                   },
                   {
-                    "q": "Conversation c: 1. The passenger wants to be in Paris ... | 2. She is going to ...",
-                    "q_ar": "المحادثة (c): الوصول إلى باريس والقطار المناسب",
-                    "a": "1. before ten o'clock (قبل الساعة العاشرة)\n2. catch the train at 6:55 (ستلحق بقطار الساعة 6:55 صباحاً)"
+                    "q": "Conversation c:\n1. The passenger wants to be in Paris [after ten o'clock. / at exactly ten o'clock. / before ten o'clock.]\n2. She is going to [travel the night before. / catch the train at 6:55. / catch the train which arrives at 10:20.]",
+                    "q_ar": "المحادثة (c): وقت الوصول إلى باريس والقطار المناسب",
+                    "a": "1. before ten o'clock. (قبل الساعة العاشرة صباحاً)\n2. travel the night before. (ستسافر في الليلة السابقة وتبيت هناك)"
                   }
                 ]
               },
               {
                 "id": "u6_l5_ex2",
                 "num": "Exercise 2 (Page 93)",
-                "title": "How did each conversation in Exercise C start politely?",
+                "title": "Do you remember how each conversation in Exercise C started?",
                 "title_ar": "كيف بدأت كل محادثة بأسلوب مهذب ورسمي؟",
                 "questions": [
                   {
@@ -7589,14 +8360,14 @@ window.CURRICULUM_DATA = [
                     "a": "Excuse me, can you help me, please? (المعذرة، هل يمكنك مساعدتي رجاءً؟)"
                   },
                   {
-                    "q": "Conversation 2 opener:",
-                    "q_ar": "افتتاحية المحادثة الثانية:",
-                    "a": "Hello. Could you give me some information, please? (مرحباً، هل يمكنك تزويدي ببعض المعلومات رجاءً؟)"
+                    "q": "Conversation 2:",
+                    "q_ar": "بداية المحادثة الثانية:",
+                    "a": "Excuse me. (عذراً / لو سمحت.)"
                   },
                   {
-                    "q": "Conversation 3 opener:",
-                    "q_ar": "افتتاحية المحادثة الثالثة:",
-                    "a": "Good morning. Can I ask something, please? (صباح الخير، هل يمكنني الاستفسار عن شيء لو سمحت؟)"
+                    "q": "Conversation 3:",
+                    "q_ar": "بداية المحادثة الثالثة:",
+                    "a": "Can I check something with you, please? (هل يمكنني التحقق من أمر ما معك، من فضلك؟)"
                   }
                 ]
               },
@@ -7618,13 +8389,13 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "c. ________ this ticket ________ train to Paris?",
-                    "q_ar": "هل يمكنني تغيير هذه التذكرة؟",
-                    "a": "Can I change this ticket for the next train to Paris?"
+                    "q_ar": "هل يمكنني استخدام هذه التذكرة في أي قطار إلى باريس؟",
+                    "a": "Can I use this ticket on any train to Paris?"
                   },
                   {
                     "q": "d. ________ something, please?",
-                    "q_ar": "هل يمكنني الاستفسار عن أمر ما؟",
-                    "a": "Can I ask something, please?"
+                    "q_ar": "هل يمكنني التحقق من أمر ما، من فضلك؟",
+                    "a": "Can I check something, please?"
                   },
                   {
                     "q": "e. ________ help?",
@@ -7638,13 +8409,41 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "g. ________ late.",
-                    "q_ar": "لا تتأخر عن موعد القطار.",
-                    "a": "Don't be late."
+                    "q_ar": "هذا متأخر جداً.",
+                    "a": "That's too late."
                   },
                   {
                     "q": "h. ________ welcome.",
                     "q_ar": "على الرحب والسعة.",
                     "a": "You're welcome."
+                  }
+                ]
+              },
+              {
+                "id": "u6_l5_ex5",
+                "num": "Exercise 5 (Page 93)",
+                "title": "Make notes. Then work with a partner. Role-play the dialogues.",
+                "title_ar": "دوّن الملاحظات بالاستعانة بجدول مواعيد القطارات (كتاب الطالب ص 64)، ثم مثّل الحوارات:",
+                "questions": [
+                  {
+                    "q": "a. You want to get to Paris before 8 p.m.",
+                    "q_ar": "تريد الوصول إلى باريس قبل الساعة 8 مساءً (20:00).",
+                    "a": "Take the 16:25 train from London St Pancras (arrives in Paris at 19:50) — or any earlier train (06:55, 09:30, 11:30, 12:55, 15:30)."
+                  },
+                  {
+                    "q": "b. You want to know what time the last train leaves.",
+                    "q_ar": "تريد معرفة موعد انطلاق آخر قطار.",
+                    "a": "The last train leaves London St Pancras at 20:05 (and arrives in Paris at 23:25)."
+                  },
+                  {
+                    "q": "c. You want to know which trains stop in Calais.",
+                    "q_ar": "تريد معرفة أي القطارات تتوقف في محطة كاليه.",
+                    "a": "The 09:30, 15:30, 18:00, and 20:05 trains stop in Calais (at 11:30, 17:30, 20:05, and 22:00)."
+                  },
+                  {
+                    "q": "d. You want to know what time the first train leaves Ashford.",
+                    "q_ar": "تريد معرفة موعد انطلاق أول قطار من محطة أشفورد.",
+                    "a": "The first train leaves Ashford at 07:25."
                   }
                 ]
               }
@@ -7665,7 +8464,7 @@ window.CURRICULUM_DATA = [
             "id": 552,
             "page": 65,
             "heading": "Lesson 6: What are they going to be?",
-            "text": "Lesson 6: What are they going to be?\n\nA. Read about Firas and Halla. Ask and answer the questions.\n1 What do they do in their spare time?\n2 What are they going to be when they finish school?\n\nClues: Remember to look at the photographs first. What do you think the answers will be?\n\nFiras is 17. His favourite school subjects are History, Geography and Art. He loves animals. Every Friday, he goes to the zoo. He takes photographs of birds and animals. Sometimes he has to wait for a long time to take a good photograph, but he is very patient. His favourite animal is the peacock. Next year, he is going to take his last school exam. If he passes, he is going to go to university to study animals. He wants to be a zoologist.\n\nHalla is 18. Her favourite school subjects are Biology and Chemistry. She is also very good at English and Physics. She is interested in helping people. She is very kind and friendly. Sometimes she visits a hospital. Some patients have no visitors. Halla takes flowers to these patients and sits and talks with them. At school, she works hard because she does not want to fail her final school exam. When she finishes school, she is going to be a doctor.\n\nB. Work with words.\n1 Look at the dictionary entry. Which meanings of 'patient' can you find in the texts?\n2 What do you think it means to 'take', 'pass' and 'fail' an exam?\n\npatient (n.) somebody who is taken care of by a doctor.\npatient (adj.) able to wait for a long time and stay calm without getting angry. She is very patient with young children. -> patiently (adv.) He waited patiently for the bus.\n\nbe + going to + infinitive\nHalla is going to work in a hospital.\nWe use be + going to + infinitive to talk about the future when we know for certain what is going to happen.",
+            "text": "A. Read about Firas and Halla. Ask and answer the questions.\n1 What do they do in their spare time?\n2 What are they going to be when they finish school?\n\nClues: Remember to look at the photographs first. What do you think the answers will be?\n\nFiras is 17. His favourite school subjects are History, Geography and Art. He loves animals. Every Friday, he goes to the zoo. He takes photographs of birds and animals. Sometimes he has to wait for a long time to take a good photograph, but he is very patient. His favourite animal is the peacock. Next year, he is going to take his last school exam. If he passes, he is going to go to university to study animals. He wants to be a zoologist.\n\nHalla is 18. Her favourite school subjects are Biology and Chemistry. She is also very good at English and Physics. She is interested in helping people. She is very kind and friendly. Sometimes she visits a hospital. Some patients have no visitors. Halla takes flowers to these patients and sits and talks with them. At school, she works hard because she does not want to fail her final school exam. When she finishes school, she is going to be a doctor.\n\nB. Work with words.\n1 Look at the dictionary entry. Which meanings of 'patient' can you find in the texts?\n2 What do you think it means to 'take', 'pass' and 'fail' an exam?\n\npatient (n.) somebody who is taken care of by a doctor.\npatient (adj.) able to wait for a long time and stay calm without getting angry. She is very patient with young children. -> patiently (adv.) He waited patiently for the bus.\n\nbe + going to + infinitive\nHalla is going to work in a hospital.\nWe use be + going to + infinitive to talk about the future when we know for certain what is going to happen.",
             "sections": [
               {
                 "kind": "questions",
@@ -7673,8 +8472,8 @@ window.CURRICULUM_DATA = [
                 "text": "A. Read about Firas and Halla. Ask and answer the questions.\n1 What do they do in their spare time?\n2 What are they going to be when they finish school?"
               },
               {
-                "kind": "grammar",
-                "title": "القاعدة / الملاحظة اللغوية: Clues: Remember to look at the photographs first. What do you think the answers will be?",
+                "kind": "tips",
+                "title": "تلميح وإرشاد (Clues)",
                 "text": "Clues: Remember to look at the photographs first. What do you think the answers will be?"
               },
               {
@@ -7705,12 +8504,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 94,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 94 و 95): التخطيط المستقبلي لفراس وهالة ومصطلحات الامتحانات والتنبؤ مع going to والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 6: What are they going to be? (Activity Book pp. 94-95)\n\nExercise 1 (Page 94): Reading Comprehension - Firas:\nFavourite subjects: History, Geography, and Art. Hobby: Taking photographs of birds and animals. Personality: Very patient. Future career: Zoologist.\n\nExercise 2 (Page 94): Reading Comprehension - Halla:\nGood at: Biology and Chemistry. Interested in: Helping people. Personality: Kind and friendly. Special action: Takes flowers to patients with no visitors. Future career: Doctor.\n\nExercise 3 (Page 94): Exam Verbs: [take an exam, fail an exam, pass an exam].\n\nExercise 5 (Page 95): Matching Evidence to Future Predictions with 'going to':\n• She's at medical school -> She's going to be a doctor.\n• He's a chef -> The meal is going to be delicious.\n• It's raining -> You're going to get wet.\n• Look at the dark clouds -> It's going to rain.\n• There's a lot of traffic -> I'm going to be late.\n• Watch out! -> She's going to fall.",
+            "text": "Unit 6 Lesson 6: What are they going to be? (Activity Book pp. 94–95)\n\nExercise 1 (Page 94): Read the first text in your Student's Book again and answer the questions. Write short answers.\na. What are Firas' favourite school subjects? -> History, Geography, and Art (التاريخ والجغرافيا والفنية)\nb. What is his hobby? -> Taking photographs of birds and animals (التقاط صور الطيور والحيوانات)\nc. What do you know about his personality? -> He is very patient (إنه صبور جداً ويستطيع الانتظار طويلاً لالتقاط صورة جيدة)\nd. What is he going to be? -> A zoologist (عالم حيوان وباحث في الحياة البرية)\n\nExercise 2 (Page 94): Read the second text in your Student's Book again and answer the questions. Write short answers.\na. What is Halla good at? -> English and Physics (and her favourite subjects: Biology and Chemistry) (اللغة الإنجليزية والفيزياء، ومادتاها المفضلتان الأحياء والكيمياء)\nb. What is she interested in? -> Helping people (مساعدة الناس ورعايتهم)\nc. What do you know about Halla's personality? -> She is very kind and friendly (طيبة وعطوفة وودودة للغاية)\nd. Which patients does she take flowers to? -> Patients who have no visitors (المرضى الذين ليس لديهم زوار وأقارب)\ne. What is she going to be? -> A doctor (طبيبة بشرية)\n\nExercise 3 (Page 94): Complete the sentences about exams. Use the words from the box.\n[Box: fail | pass | take]\na. At the end of each semester, I have to ________ an exam. -> take (take an exam = يؤدي أو يخوض امتحاناً)\nb. If I get bad marks, I will ________ the exam. -> fail (fail the exam = يرسب في الامتحان)\nc. If I get good marks, I will ________ the exam. -> pass (pass the exam = يجتاز أو ينجح في الامتحان)\n\nExercise 4 (Page 95): Answer the questions and then share your answers with a partner.\na. What is your best subject at school? -> Model answer: My best subject at school is English. (إجابة نموذجية: أفضل مادتي المدرسية هي اللغة الإنجليزية.)\nb. What other subjects are you good at? -> Model answer: I am also good at Maths and Science. (أنا جيد أيضاً في الرياضيات والعلوم.)\nc. What subjects are you bad at? -> Model answer: I am bad at Art and Music. (لست جيداً في التربية الفنية والموسيقى.)\n\nExercise 5 (Page 95): Match the sentences.\na. She's at medical school. -> -> 4 She's going to be a doctor. (ستصبح طبيبة)\nb. He's a chef. -> -> 1 The meal is going to be delicious. (ستكون الوجبة شهية ولذيذة)\nc. It's raining. -> -> 6 You're going to get wet. (سوف تتبلل إذا خرجت)\nd. Look at the dark clouds. -> -> 5 It's going to rain. (السماء ستمطر قريباً)\ne. There's a lot of traffic. -> -> 3 I'm going to be late. (سأتأخر عن الموعد)\nf. Watch out! -> -> 2 She's going to fall. (إنها على وشك السقوط)\n\nExercise 6 (Page 95): Think of three things that are going to happen.\nExample: I'm going to play football in the park after school.\na. ________\nb. ________\nc. ________ -> a. I'm going to visit my grandparents this weekend. (سأزور جديّ في عطلة نهاية الأسبوع.)\nb. I'm going to study hard for the English exam tomorrow. (سأدرس بجد لامتحان اللغة الإنجليزية غداً.)\nc. We're going to watch a film tonight. (سنشاهد فيلماً الليلة.)",
             "exercises": [
               {
                 "id": "u6_l6_ex1",
                 "num": "Exercise 1 (Page 94)",
-                "title": "Read the first text (Firas) in your Student's Book again and answer the questions.",
+                "title": "Read the first text in your Student's Book again and answer the questions. Write short answers.",
                 "title_ar": "أجب عن الأسئلة الخاصة بقطعة الطالب فراس واهتماماته:",
                 "questions": [
                   {
@@ -7738,13 +8537,13 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l6_ex2",
                 "num": "Exercise 2 (Page 94)",
-                "title": "Read the second text (Halla) in your Student's Book again and answer the questions.",
+                "title": "Read the second text in your Student's Book again and answer the questions. Write short answers.",
                 "title_ar": "أجب عن الأسئلة الخاصة بقطعة الطالبة هالة واهتماماتها:",
                 "questions": [
                   {
                     "q": "a. What is Halla good at?",
                     "q_ar": "بأي المواد الدراسية تتميز هالة؟",
-                    "a": "Biology and Chemistry (علم الأحياء والكيمياء)"
+                    "a": "English and Physics (and her favourite subjects: Biology and Chemistry) (اللغة الإنجليزية والفيزياء، ومادتاها المفضلتان الأحياء والكيمياء)"
                   },
                   {
                     "q": "b. What is she interested in?",
@@ -7797,9 +8596,32 @@ window.CURRICULUM_DATA = [
                 ]
               },
               {
+                "id": "u6_l6_ex4",
+                "num": "Exercise 4 (Page 95)",
+                "title": "Answer the questions and then share your answers with a partner.",
+                "title_ar": "أجب عن الأسئلة التالية حول موادك الدراسية وشارك إجاباتك مع زميلك:",
+                "questions": [
+                  {
+                    "q": "a. What is your best subject at school?",
+                    "q_ar": "ما هي أفضل مادة دراسية لديك في المدرسة؟",
+                    "a": "Model answer: My best subject at school is English. (إجابة نموذجية: أفضل مادتي المدرسية هي اللغة الإنجليزية.)"
+                  },
+                  {
+                    "q": "b. What other subjects are you good at?",
+                    "q_ar": "ما هي المواد الأخرى التي تجيدها؟",
+                    "a": "Model answer: I am also good at Maths and Science. (أنا جيد أيضاً في الرياضيات والعلوم.)"
+                  },
+                  {
+                    "q": "c. What subjects are you bad at?",
+                    "q_ar": "ما هي المواد التي لست جيداً فيها؟",
+                    "a": "Model answer: I am bad at Art and Music. (لست جيداً في التربية الفنية والموسيقى.)"
+                  }
+                ]
+              },
+              {
                 "id": "u6_l6_ex5",
                 "num": "Exercise 5 (Page 95)",
-                "title": "Match the sentences (Cause & Prediction with 'going to').",
+                "title": "Match the sentences.",
                 "title_ar": "طابق بين السبب والدليل الحاضر وبين التنبؤ المستقبلي باستخدام going to:",
                 "questions": [
                   {
@@ -7833,6 +8655,19 @@ window.CURRICULUM_DATA = [
                     "a": "2 She's going to fall. (إنها على وشك السقوط)"
                   }
                 ]
+              },
+              {
+                "id": "u6_l6_ex6",
+                "num": "Exercise 6 (Page 95)",
+                "title": "Think of three things that are going to happen.",
+                "title_ar": "فكّر في ثلاثة أشياء ستحدث (باستخدام صيغة going to):",
+                "questions": [
+                  {
+                    "q": "Example: I'm going to play football in the park after school.\na. ________\nb. ________\nc. ________",
+                    "q_ar": "مثال الكتاب: سألعب كرة القدم في المتنزه بعد المدرسة. اكتب ثلاث جمل مماثلة:",
+                    "a": "a. I'm going to visit my grandparents this weekend. (سأزور جديّ في عطلة نهاية الأسبوع.)\nb. I'm going to study hard for the English exam tomorrow. (سأدرس بجد لامتحان اللغة الإنجليزية غداً.)\nc. We're going to watch a film tonight. (سنشاهد فيلماً الليلة.)"
+                  }
+                ]
               }
             ]
           }
@@ -7851,7 +8686,7 @@ window.CURRICULUM_DATA = [
             "id": 553,
             "page": 66,
             "heading": "Lesson 7: Career plans (Part A)",
-            "text": "Lesson 7: Career plans (Part A)\n\nA. Read Sara and Adel's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b hard-working?\n  c patient?\n2 Who is good at\n  a Biology?\n  b French?\n  c English?\n3 What job do you think Sara and Adel want to do when they're older?\n\nSara\nI'm 14 years old. I think I'm quite friendly and hard-working. I passed all my exams last year. At school, I'm good at languages. I'm very good at English and French. I'm not very good at Science. When I finish school, ...\n\nAdel\nI'm very hard-working and patient. I have two little brothers, and they never make me angry. At the weekend, I always go and help on a friend's farm because I love working with animals. I enjoy working with horses most. At school, I'm good at Biology. I'm going to take my last school exam next year. If I get good marks, ...",
+            "text": "A. Read Sara and Adel's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b hard-working?\n  c patient?\n2 Who is good at\n  a Biology?\n  b French?\n  c English?\n3 What job do you think Sara and Adel want to do when they're older?\n\nSara\nI'm 14 years old. I think I'm quite friendly and hard-working. I passed all my exams last year. At school, I'm good at languages. I'm very good at English and French. I'm not very good at Science. When I finish school, ...\n\nAdel\nI'm very hard-working and patient. I have two little brothers, and they never make me angry. At the weekend, I always go and help on a friend's farm because I love working with animals. I enjoy working with horses most. At school, I'm good at Biology. I'm going to take my last school exam next year. If I get good marks, ...",
             "sections": [
               {
                 "kind": "questions",
@@ -7871,21 +8706,44 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 96,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 96 و 97): الخطط المهنية لسارة وعادل وقاعدة be good at وتصحيح الجمل والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 7: Career plans (Part A) (Activity Book pp. 96-97)\n\nExercise 1 (Page 96): Guided Text Completion:\n• Sara: friendly, hard-working, passed, good at languages, at English and French, not very good at Science.\n• Adel: hard-working, patient, angry, working with animals, working with horses, at Biology.\n\nGrammar Rule (Page 97): `be + good at / not good at + noun or -ing`.\nRemember that after 'good at', you must use a noun or a verb ending in -ing.\n• I am good at Maths.\n• I am good at speaking English.\n• I am not very good at drawing.",
+            "text": "Unit 6 Lesson 7: Career Plans - Part A (Activity Book pp. 96–97)\n\nExercise A (Page 96): Read Sara and Adel's plans and answer the questions.\n1. Who thinks they are: a. friendly? | b. hard-working? | c. patient? -> a. Sara (سارة)\nb. Sara and Adel (سارة وعادل)\nc. Adel (عادل)\n2. Who is good at: a. Biology? | b. French? | c. English? -> a. Adel (عادل)\nb. Sara (سارة)\nc. Sara (سارة)\n3. What job do you think Sara and Adel want to do when they're older? (Sara / Adel) -> • Sara: a translator / a teacher (مترجمة / معلمة)\n• Adel: a vet (طبيب بيطري)\n\nExercise 1 (Page 96): Complete the texts. Then read the texts in your Student's Book again and check.\nSara: I'm 14 years old. I think I'm quite _____(a)_____ and _____(b)_____-working. I _____(c)_____ all my exams last year. At school, I'm _____(d)_____ at languages. I'm very good _____(e)_____ English and French. I'm _____(f)_____ very _____(g)_____ at Science. When I finish school, ... -> a: friendly | b: hard | c: passed | d: good | e: at | f: not | g: good\n(النص الكامل: 'I'm 14 years old. I think I'm quite friendly and hard-working. I passed all my exams last year. At school, I'm good at languages. I'm very good at English and French. I'm not very good at Science. When I finish school...')\nAdel: I'm very hard-_____(h)_____ and _____(i)_____. I have two little brothers, and they never make me _____(j)_____. At the weekend, I always go and help on a friend's farm because I love _____(k)_____ with animals. I enjoy _____(l)_____ with horses most. At school, I'm good _____(m)_____ Biology. I'm going to take my last school exam next year. If I get good marks, ... -> h: working | i: patient | j: angry | k: working | l: working | m: at\n(النص الكامل: 'I'm very hard-working and patient. I have two little brothers, and they never make me angry. At the weekend, I always go and help on a friend's farm because I love working with animals. I enjoy working with horses most. At school, I'm good at Biology...')\n\nExercise 2 (Page 97): Write two sentences about things you are good at and one sentence about something you are not good at.\na. Something you are good at (noun): -> I am very good at English and Geography. (أنا جيد جداً في مادتي الإنجليزية والجغرافيا)\nb. Something you are good at (verb-ing): -> I am good at playing basketball and swimming. (أنا ماهر في لعب كرة السلة والسباحة)\nc. Something you are not good at: -> I am not very good at drawing or singing. (لست جيداً في الرسم أو الغناء)\n\nExercise 3 (Page 97): Correct the sentences.\na. I'm not very good French. -> Correction: I'm not very good at French. (إضافة حرف الجر at)\nb. My favourite subject is English. I'm good at learn vocabulary. -> Correction: My favourite subject is English. I'm good at learning vocabulary. (تحويل الفعل إلى gerund: learning)\nc. I'm also good Geography. -> Correction: I'm also good at Geography.\nd. I don't like Science. I not very good at it. -> Correction: I don't like Science. I am not very good at it. (إضافة am)",
             "exercises": [
+              {
+                "id": "u6_l7_exA",
+                "num": "Exercise A (Page 96)",
+                "title": "Read Sara and Adel's plans and answer the questions.",
+                "title_ar": "اقرأ خطط سارة وعادل في كتاب الطالب (صفحة 66) وأجب عن الأسئلة:",
+                "questions": [
+                  {
+                    "q": "1. Who thinks they are: a. friendly? | b. hard-working? | c. patient?",
+                    "q_ar": "1. مَن يظن أنه: a. ودود؟ | b. مجتهد؟ | c. صبور؟",
+                    "a": "a. Sara (سارة)\nb. Sara and Adel (سارة وعادل)\nc. Adel (عادل)"
+                  },
+                  {
+                    "q": "2. Who is good at: a. Biology? | b. French? | c. English?",
+                    "q_ar": "2. مَن يجيد: a. الأحياء؟ | b. الفرنسية؟ | c. الإنجليزية؟",
+                    "a": "a. Adel (عادل)\nb. Sara (سارة)\nc. Sara (سارة)"
+                  },
+                  {
+                    "q": "3. What job do you think Sara and Adel want to do when they're older? (Sara / Adel)",
+                    "q_ar": "3. ما المهنة التي تعتقد أن سارة وعادل يريدان العمل بها عندما يكبران؟",
+                    "a": "• Sara: a translator / a teacher (مترجمة / معلمة)\n• Adel: a vet (طبيب بيطري)"
+                  }
+                ]
+              },
               {
                 "id": "u6_l7_ex1",
                 "num": "Exercise 1 (Page 96)",
-                "title": "Complete the texts for Sara and Adel with the missing words.",
+                "title": "Complete the texts. Then read the texts in your Student's Book again and check.",
                 "title_ar": "أكمل نصي سارة وعادل بالكلمات المفقودة بدقة:",
                 "questions": [
                   {
-                    "q": "Sara's Text missing words (a to g):",
+                    "q": "Sara: I'm 14 years old. I think I'm quite _____(a)_____ and _____(b)_____-working. I _____(c)_____ all my exams last year. At school, I'm _____(d)_____ at languages. I'm very good _____(e)_____ English and French. I'm _____(f)_____ very _____(g)_____ at Science. When I finish school, ...",
                     "q_ar": "الكلمات المفقودة في نص سارة:",
                     "a": "a: friendly | b: hard | c: passed | d: good | e: at | f: not | g: good\n(النص الكامل: 'I'm 14 years old. I think I'm quite friendly and hard-working. I passed all my exams last year. At school, I'm good at languages. I'm very good at English and French. I'm not very good at Science. When I finish school...')"
                   },
                   {
-                    "q": "Adel's Text missing words (h to m):",
+                    "q": "Adel: I'm very hard-_____(h)_____ and _____(i)_____. I have two little brothers, and they never make me _____(j)_____. At the weekend, I always go and help on a friend's farm because I love _____(k)_____ with animals. I enjoy _____(l)_____ with horses most. At school, I'm good _____(m)_____ Biology. I'm going to take my last school exam next year. If I get good marks, ...",
                     "q_ar": "الكلمات المفقودة في نص عادل:",
                     "a": "h: working | i: patient | j: angry | k: working | l: working | m: at\n(النص الكامل: 'I'm very hard-working and patient. I have two little brothers, and they never make me angry. At the weekend, I always go and help on a friend's farm because I love working with animals. I enjoy working with horses most. At school, I'm good at Biology...')"
                   }
@@ -7894,7 +8752,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l7_ex2",
                 "num": "Exercise 2 (Page 97)",
-                "title": "Write sentences about things you are good at and not good at.",
+                "title": "Write two sentences about things you are good at and one sentence about something you are not good at.",
                 "title_ar": "اكتب جملاً تعبر فيها عما تجيده وما لا تجيده باستخدام good at:",
                 "questions": [
                   {
@@ -7959,7 +8817,7 @@ window.CURRICULUM_DATA = [
             "id": 554,
             "page": 67,
             "heading": "Lesson 8: Career plans (Part B)",
-            "text": "Lesson 8: Career plans (Part B)\n\nA. Read Khalid and Dania's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b fit and healthy?\n  c good at making things?\n2 What job do you think Khalid and Dania want to do when they're older?\n\nKhalid\nI think I'm quite friendly. At school, I'm good at Maths, but I'm not very good at the other subjects. However, I'm very good at making things. We have a lesson in Woodwork twice a week, and I love it. I make things at home as well – tables, shelves and cupboards.\n\nDania\nI'm very hard-working. I'm also very fit and healthy because I do a lot of sport. My favourite school subjects are Science and IT. I'm also very good at Geography and English. After school, I'm going to study Science at university. When I finish studying, I'm going to fly to the Moon in a spacecraft.\n\nTalking about the future with when\nWhat are you going to do (future) when you finish (present) school?\nThis sentence is about the future, but we always use the present tense in the when part of the sentence.\n\nB. Talk to your partner about your career plans.",
+            "text": "A. Read Khalid and Dania's plans and answer the questions.\n1 Who thinks they are\n  a friendly?\n  b fit and healthy?\n  c good at making things?\n2 What job do you think Khalid and Dania want to do when they're older?\n\nKhalid\nI think I'm quite friendly. At school, I'm good at Maths, but I'm not very good at the other subjects. However, I'm very good at making things. We have a lesson in Woodwork twice a week, and I love it. I make things at home as well – tables, shelves and cupboards.\n\nDania\nI'm very hard-working. I'm also very fit and healthy because I do a lot of sport. My favourite school subjects are Science and IT. I'm also very good at Geography and English. After school, I'm going to study Science at university. When I finish studying, I'm going to fly to the Moon in a spacecraft.\n\nTalking about the future with when\nWhat are you going to do (future) when you finish (present) school?\nThis sentence is about the future, but we always use the present tense in the when part of the sentence.\n\nB. Talk to your partner about your career plans.",
             "sections": [
               {
                 "kind": "questions",
@@ -7989,12 +8847,30 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 98,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 98 و 99): الخطط المهنية لخالد ودانية وبنك صفات الشخصية والإنشاء والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 8: Career plans (Part B) (Activity Book pp. 98-99)\n\nExercise 1 (Page 98): Identifying Career Aspirations:\n• Adel: 'I'm going to go to college to learn how to make sick animals better. I'm going to be a vet.'\n• Khalid: 'I'm going to go to a vocational school to train to be a carpenter.'\n• Sara: 'I'm going to study French at university because I want to be a translator.'\n• Dania: 'I'm going to be an astronaut.'\n\nExercise 2 (Pages 98-99): Personality Adjectives:\nBox: [fit, friendly, hard-working, healthy, impatient, lazy, patient, unfit, unfriendly, unhealthy].\n\nExercise 3 & 4 (Page 99): Guided Career Plan Essay Model.",
+            "text": "Unit 6 Lesson 8: Career Plans - Part B (Activity Book pp. 98–99)\n\nExercise A (Page 98): Read Khalid and Dania's plans and answer the questions.\n1. Who thinks they are: a. friendly? | b. fit and healthy? | c. good at making things? -> a. Khalid (خالد)\nb. Dania (دانية)\nc. Khalid (خالد)\n2. What job do you think Khalid and Dania want to do when they're older? (Khalid / Dania) -> • Khalid: a carpenter (نجار)\n• Dania: an astronaut (رائدة فضاء)\n\nExercise 1 (Page 98): Read the texts from Lesson 7 and Lesson 8 in your Student's Book again. Who do you think says the following?\na. 'I'm going to go to college to learn how to make sick animals better. I'm going to be a vet.' -> Adel (عادل)\nb. 'I'm going to go to a vocational school to train to be a carpenter.' -> Khalid (خالد)\nc. 'I'm going to study French at university because I want to be a translator.' -> Sara (سارة)\nd. 'I'm going to be an astronaut.' -> Dania (دانية)\n\nExercise 2 (Pages 98-99): Read the sentences. Use the words from the box to describe the people.\n[Box: fit | friendly | hard-working | healthy | impatient | lazy | patient | unfit | unfriendly | unhealthy]\na. 'I always try to smile and say hello. I like to make people feel comfortable.' -> friendly (ودود / اجتماعي)\nb. 'It's OK, take your time. There's no hurry.' -> patient (صبور)\nc. 'No, sorry, I can't. I have to finish my homework.' -> hard-working (مجتهد ومثابر)\nd. 'I go swimming on Mondays and Wednesdays, I play football on Saturdays, I ...' This person is ________. -> fit (رشيق / لائق بدنياً)\ne. 'She always looks angry, and she never smiles.' -> unfriendly (غير ودودة / جافة)\nf. 'I need to eat more fresh food. I always wake up tired and with a headache.' -> unhealthy (غير صحي)\ng. 'Come on, hurry up, I don't have time.' -> impatient (غير صبور / نافد الصبر)\nh. 'It's OK. I'll finish my homework on my way to school.' -> lazy (كسول ومماطل)\ni. 'I spend all day playing computer games. I should do more exercise.' -> unfit (غير لائق بدنياً / خامل)\nj. 'I try to eat lots of fruit and vegetables every day.' -> healthy (صحي)\n\nExercise 3 (Page 99): Write your own career plan. Make sure you answer the questions.\nWrite your own career plan. Make sure you answer the questions:\n• What's your personality like?\n• What are you good at?\n• What are your hobbies?\n• What are you going to be when you finish school?\n• Are you going to go to college or university when you finish school? -> Model Essay (إنشاء نموذجي معتمد):\n'I am 14 years old. I think I am hard-working, patient, and friendly. At school, I am very good at English and Information Technology, but I am not very good at Art. In my spare time, I enjoy reading books and learning computer coding.\nWhen I finish school, I am going to study Computer Science at university because I want to become a successful software engineer and design useful mobile applications. To achieve my dream, I am going to study hard for my exams and never give up.'",
             "exercises": [
+              {
+                "id": "u6_l8_exA",
+                "num": "Exercise A (Page 98)",
+                "title": "Read Khalid and Dania's plans and answer the questions.",
+                "title_ar": "اقرأ خطط خالد ودانية في كتاب الطالب (صفحة 67) وأجب عن الأسئلة:",
+                "questions": [
+                  {
+                    "q": "1. Who thinks they are: a. friendly? | b. fit and healthy? | c. good at making things?",
+                    "q_ar": "1. مَن يظن أنه: a. ودود؟ | b. رشيق وصحي؟ | c. ماهر في صنع الأشياء؟",
+                    "a": "a. Khalid (خالد)\nb. Dania (دانية)\nc. Khalid (خالد)"
+                  },
+                  {
+                    "q": "2. What job do you think Khalid and Dania want to do when they're older? (Khalid / Dania)",
+                    "q_ar": "2. ما المهنة التي تعتقد أن خالداً ودانية يريدان العمل بها عندما يكبران؟",
+                    "a": "• Khalid: a carpenter (نجار)\n• Dania: an astronaut (رائدة فضاء)"
+                  }
+                ]
+              },
               {
                 "id": "u6_l8_ex1",
                 "num": "Exercise 1 (Page 98)",
-                "title": "Read the texts from Lesson 7 and Lesson 8 again. Who says the following?",
+                "title": "Read the texts from Lesson 7 and Lesson 8 in your Student's Book again. Who do you think says the following?",
                 "title_ar": "من قائل كل عبارة من العبارات التالية؟",
                 "questions": [
                   {
@@ -8053,7 +8929,7 @@ window.CURRICULUM_DATA = [
                     "a": "hard-working (مجتهد ومثابر)"
                   },
                   {
-                    "q": "d. 'I go swimming on Mondays and Wednesdays, I play football on Saturdays...'",
+                    "q": "d. 'I go swimming on Mondays and Wednesdays, I play football on Saturdays, I ...' This person is ________.",
                     "q_ar": "'أمارس السباحة مرتين في الأسبوع وألعب كرة القدم بانتظام.'",
                     "a": "fit (رشيق / لائق بدنياً)"
                   },
@@ -8096,7 +8972,7 @@ window.CURRICULUM_DATA = [
                 "title_ar": "اكتب خطتك المهنية المستقبلية مستعيناً بالأسئلة التوجيهية:",
                 "questions": [
                   {
-                    "q": "Write a model paragraph for your Career Plan (الإنشاء المعتمد للخطة المهنية):",
+                    "q": "Write your own career plan. Make sure you answer the questions:\n• What's your personality like?\n• What are you good at?\n• What are your hobbies?\n• What are you going to be when you finish school?\n• Are you going to go to college or university when you finish school?",
                     "q_ar": "نموذج الإنشاء الوزاري المعتمد للخطة المهنية المستقبلية:",
                     "a": "Model Essay (إنشاء نموذجي معتمد):\n'I am 14 years old. I think I am hard-working, patient, and friendly. At school, I am very good at English and Information Technology, but I am not very good at Art. In my spare time, I enjoy reading books and learning computer coding.\nWhen I finish school, I am going to study Computer Science at university because I want to become a successful software engineer and design useful mobile applications. To achieve my dream, I am going to study hard for my exams and never give up.'"
                   }
@@ -8119,7 +8995,7 @@ window.CURRICULUM_DATA = [
             "id": 555,
             "page": 68,
             "heading": "Unit 6 Round up",
-            "text": "Unit 6 Round up\n\nA. In this unit, you have practised:\n1 Saying what jobs people do\nHe's a mechanic.\nShe's an architect.\n\n2 Talking about timetables\nExcuse me, can you help me, please? What time is the last train to Paris?\n\n3 Describing future events and plans that are certain\nWhen I finish school, I'm going to be a nurse.\nWhen I finish school, I'm going to go to college.\nYou've done no work. You're going to fail the exam.\nIt's going to rain soon.\n\n4 And you have ...\n• played guessing games.\n• used pictures to tell a story.\n• found information on a train timetable.\n• practised scanning – finding information in texts very quickly.\n• talked and written about your career plans.",
+            "text": "A. In this unit, you have practised:\n\n1 Saying what jobs people do\nHe's a mechanic.\nShe's an architect.\n\n2 Talking about timetables\nExcuse me, can you help me, please? What time is the last train to Paris?\n\n3 Describing future events and plans that are certain\nWhen I finish school, I'm going to be a nurse.\nWhen I finish school, I'm going to go to college.\nYou've done no work. You're going to fail the exam.\nIt's going to rain soon.\n\n4 And you have ...\n• played guessing games.\n• used pictures to tell a story.\n• found information on a train timetable.\n• practised scanning – finding information in texts very quickly.\n• talked and written about your career plans.",
             "sections": [
               {
                 "kind": "questions",
@@ -8139,12 +9015,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 100,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 100): مراجعة الوحدة الشاملة (Round up) وتصنيف المهن والمواد الدراسية والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 9: Unit 6 Round up (Activity Book p. 100)\n\nExercise 1: Missing letters of key professions.\nExercise 2: Identifying who performs each specialized role.\nExercise 3: Categorizing school subjects to core scientific domains.\nExercise 4: Constructing grammatically sound questions for future plan answers.",
+            "text": "Unit 6 Round Up (Activity Book p. 100)\n\nExercise 1 (Page 100): Fill in the missing letters.\na. me _ _ anic -> mechanic (الحرفان المفقودان: ch)\nb. b _ s dr _ _ er -> bus driver (الحروف المفقودة: u, iv)\nc. ar _ _ itect -> architect (الحرفان المفقودان: ch)\nd. astron _ _ t -> astronaut (الحرفان المفقودان: au)\ne. translat _ _ -> translator (الحرفان المفقودان: or)\nf. carp _ nt _ _ -> carpenter (الحروف المفقودة: e, er)\n\nExercise 2 (Page 100): Answer the questions with words from Exercise 1.\na. Who wears a uniform? -> A bus driver / astronaut / mechanic (سائق الحافلة أو رائد الفضاء)\nb. Who knows other languages? -> A translator (المترجم)\nc. Who flies in a spacecraft? -> An astronaut (رائد الفضاء)\nd. Who designs buildings? -> An architect (المهندس المعماري)\ne. Who repairs cars? -> A mechanic (الميكانيكي)\nf. Who makes things with wood? -> A carpenter (النجار)\n\nExercise 3 (Page 100): Each of the words or phrases in the box is connected to a school subject. Write them next to the correct subject.\n[Box: computers | heat and light | living things | numbers and shapes | paint | weather and population]\na. Physics -> -> heat and light (الحرارة والضوء والطاقة)\nb. Geography -> -> weather and population (الطقس وتوزيع السكان وتضاريس الأرض)\nc. Biology -> -> living things (الكائنات الحية والنباتات والحيوانات)\nd. Maths -> -> numbers and shapes (الأرقام والعمليات الحسابية والأشكال الهندسية)\ne. Art -> -> paint (الرسم والتلوين والأعمال الفنية)\nf. Information Technology -> -> computers (الحواسيب والبرمجيات وشبكة الإنترنت)\n\nExercise 4 (Page 100): Read the answers below and write the questions.\na. Answer: 'When I finish school, I'm going to be a newspaper reporter.' -> Question: What are you going to be when you finish school? (ماذا ستصبح عندما تنهي المدرسة؟)\nb. Answer: 'I'm going to study Maths at university.' -> Question: What are you going to study at university? (ماذا ستدرس في الجامعة؟)\nc. Answer: 'I'm going to work at the airport.' -> Question: Where are you going to work? (أين ستعمل؟)",
             "exercises": [
               {
                 "id": "u6_l9_ex1",
                 "num": "Exercise 1 (Page 100)",
-                "title": "Fill in the missing letters to complete the names of professions.",
+                "title": "Fill in the missing letters.",
                 "title_ar": "أكمل الحروف المفقودة لكتابة أسماء المهن بصورة إملائية صحيحة:",
                 "questions": [
                   {
@@ -8257,7 +9133,7 @@ window.CURRICULUM_DATA = [
                     "a": "paint (الرسم والتلوين والأعمال الفنية)"
                   },
                   {
-                    "q": "f. Information Technology (IT) ->",
+                    "q": "f. Information Technology ->",
                     "q_ar": "مادة الحاسوب وتكنولوجيا المعلومات",
                     "a": "computers (الحواسيب والبرمجيات وشبكة الإنترنت)"
                   }
@@ -8302,7 +9178,7 @@ window.CURRICULUM_DATA = [
             "id": 556,
             "page": 69,
             "heading": "Story time: Jad and Johnny – The Alps (Part 1)",
-            "text": "Story time: Jad and Johnny – The Alps\n\nA. Listen, read and find out.\n1 What are the boys talking about in the minibus?\n2 Why doesn't Jad get off the ski lift?\n3 What happens to Johnny?\n\n'Tom! Can you drive slowly, please?' shouted Marcus.\n'Don't worry,' said Tom. 'I know what I'm doing.'\nWe were all in the minibus, and we were driving through the Alps, the biggest mountain range in Europe. We were very high up. There were tall mountains on one side of the road and a huge drop on the other side.\n'This is so cool,' said Aziz. 'Maybe I'm going to be a bus driver when I'm older.'\nJad was holding his camera and taking photographs of the mountains. 'I'm going to be a photographer,' he said.\n'What are we doing here anyway, Tom?' asked Marcus.\n'We're all going to go skiing,' Tom replied.\n'Yes! I'm good at skiing,' said Marcus.\n'Me too!' said Paolo. 'I'm going to be a ski instructor when I'm older.'\n'What are you going to be when you're older, Johnny?' asked Jad.\n'I don't know,' I said.\n'Just remember, Johnny,' said Tom, 'you're going to go down a blue route. That's the one for beginners.'\n'Paolo and I are going to ski down the red route,' said Marcus. 'That's more difficult.'\n'And nobody is going to go down a black route,' said Tom. 'They are the most difficult.'\n'Blue, red, black ...' I said to myself, 'that's confusing.'\nWe got on the lift that takes people up the mountain. I was sitting next to Jad.",
+            "text": "A. Listen, read and find out.\n1 What are the boys talking about in the minibus?\n2 Why doesn't Jad get off the ski lift?\n3 What happens to Johnny?\n\n'Tom! Can you drive slowly, please?' shouted Marcus.\n'Don't worry,' said Tom. 'I know what I'm doing.'\nWe were all in the minibus, and we were driving through the Alps, the biggest mountain range in Europe. We were very high up. There were tall mountains on one side of the road and a huge drop on the other side.\n'This is so cool,' said Aziz. 'Maybe I'm going to be a bus driver when I'm older.'\nJad was holding his camera and taking photographs of the mountains. 'I'm going to be a photographer,' he said.\n'What are we doing here anyway, Tom?' asked Marcus.\n'We're all going to go skiing,' Tom replied.\n'Yes! I'm good at skiing,' said Marcus.\n'Me too!' said Paolo. 'I'm going to be a ski instructor when I'm older.'\n'What are you going to be when you're older, Johnny?' asked Jad.\n'I don't know,' I said.\n'Just remember, Johnny,' said Tom, 'you're going to go down a blue route. That's the one for beginners.'\n'Paolo and I are going to ski down the red route,' said Marcus. 'That's more difficult.'\n'And nobody is going to go down a black route,' said Tom. 'They are the most difficult.'\n'Blue, red, black ...' I said to myself, 'that's confusing.'\nWe got on the lift that takes people up the mountain. I was sitting next to Jad.",
             "sections": [
               {
                 "kind": "questions",
@@ -8322,7 +9198,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 101,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 101): وقت القصة (Story time: جاد وجوني في جبال الألب - الجزء الأول) والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 10: Story time - Jad and Johnny: The Alps (Activity Book p. 101)\n\nExercise 1: Story Information Card:\n• Title: Jad and Johnny - The Alps\n• Characters: Jad, Johnny, Aziz, Paolo, Marcus\n• What it is about: The boys are on a skiing holiday in the European Alps. Johnny accidentally enters a dangerous black ski slope and unintentionally wins the downhill race!\n• Why I liked/didn't like the story: It was very funny and exciting seeing Johnny speed down the mountain terrified while winning the race.\n• New words: piste, route, slope, trophy, cheering, ski lift, competitor.\n\nExercise 2: Ski Route Colour Codes:\n• easy: blue (or green) | • difficult: red | • most difficult: black.\n\nExercise 3: Detailed Comprehension Questions.",
+            "text": "Unit 6 Story Time: Jad and Johnny – The Alps (Activity Book p. 101)\n\nExercise 1 (Page 101): Read the story and complete the information below.\na. Title (عنوان القصة): -> Jad and Johnny - The Alps (جاد وجوني - جبال الألب)\nb. Characters (الشخصيات): -> Jad, Johnny, Tom, Aziz, Paolo, and Marcus (جاد، جوني، توم، عزيز، باولو، وماركوس)\nc. What it is about (فكرة وموضوع القصة): -> The boys go on a skiing trip in the Alps. Johnny gets confused about the route colours, accidentally takes the steep black route instead of the blue route, cannot stop, and wins a gold medal in a ski race! (رحلة تزلج للأولاد في جبال الألب؛ حيث يلتبس على جوني لون المسار فينزلق بالمنحدر الأسود الصعب ولا يستطيع التوقف، ليفوز بالميدالية الذهبية في سباق التزلج!)\nd. Why I liked/didn't like the story (رأيك في القصة): -> I liked it because it was extremely funny, fast-paced, and full of hilarious misunderstandings (أعجبتني لأنها مضحكة ومليئة بالإثارة والمواقف الكوميدية).\ne. New words (المفردات الجديدة): -> mountain range (سلسلة جبال), ski instructor (مدرب تزلج), route (مسار), ski lift (مصعد التزلج), steep (شديد الانحدار), overtaking (يتجاوز), gold medal (ميدالية ذهبية), professional (محترف).\n\nExercise 2 (Page 101): What colour is for each route?\na. easy route -> -> blue (الأزرق)\nb. difficult route -> -> red (الأحمر)\nc. most difficult route -> -> black (الأسود)\n\nExercise 3 (Page 101): Answer the questions.\na. What do the boys say they are going to be when they're older? (Aziz / Jad / Paolo / Johnny) -> • Aziz: a bus driver (سائق حافلة)\n• Jad: a photographer (مصور فوتوغرافي)\n• Paolo: a ski instructor (مدرب تزلج)\n• Johnny: He doesn't know. ('I don't know.' - لا يعرف)\nb. What do the boys say Johnny is going to be when they're older? -> A professional skier! (متزلج محترف!)\nc. What routes do the boys say they are going to go down? (Johnny / Paolo and Marcus) -> • Johnny: the blue route (المسار الأزرق)\n• Paolo and Marcus: the red route (المسار الأحمر)\nd. Why was Johnny very surprised? -> Because everyone congratulated him for winning a race he didn't even know he was in, and a man put a gold medal around his neck! (لأنهم هنؤوه بفوزه في سباق لم يكن يعلم أنه مشارك فيه، ووضع رجلٌ ميدالية ذهبية حول عنقه!)\ne. Why didn't Johnny stop? -> Because he was going very fast down the steep black route and he didn't know how to stop. (لأنه كان ينحدر بسرعة كبيرة في المسار الأسود شديد الانحدار ولم يكن يعرف كيف يتوقف.)\nf. Have you ever been skiing? If yes, what was it like? If no, do you want to go? Why/Why not? -> Model answer: No, I haven't been skiing, but I would like to try it because it looks exciting and fun. (إجابة نموذجية: لا، لم أذهب للتزلج من قبل، لكني أرغب في تجربته لأنه يبدو ممتعاً ومثيراً.)",
             "exercises": [
               {
                 "id": "u6_l10_ex1",
@@ -8338,12 +9214,12 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. Characters (الشخصيات):",
                     "q_ar": "شخصيات القصة الرئيسية:",
-                    "a": "Jad, Johnny, Aziz, Paolo, and Marcus (جاد، جوني، عزيز، باولو، وماركوس)"
+                    "a": "Jad, Johnny, Tom, Aziz, Paolo, and Marcus (جاد، جوني، توم، عزيز، باولو، وماركوس)"
                   },
                   {
                     "q": "c. What it is about (فكرة وموضوع القصة):",
                     "q_ar": "عن ماذا تدور أحداث القصة؟",
-                    "a": "The boys are on a skiing trip in the Alps. Johnny takes the steep black slope by mistake, cannot stop, and accidentally wins the trophy in a ski race! (رحلة التزلج في الألب، ودخول جوني عن غير قصد في المنحدر الأسود وفوزه بكأس السباق)."
+                    "a": "The boys go on a skiing trip in the Alps. Johnny gets confused about the route colours, accidentally takes the steep black route instead of the blue route, cannot stop, and wins a gold medal in a ski race! (رحلة تزلج للأولاد في جبال الألب؛ حيث يلتبس على جوني لون المسار فينزلق بالمنحدر الأسود الصعب ولا يستطيع التوقف، ليفوز بالميدالية الذهبية في سباق التزلج!)"
                   },
                   {
                     "q": "d. Why I liked/didn't like the story (رأيك في القصة):",
@@ -8353,20 +9229,20 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. New words (المفردات الجديدة):",
                     "q_ar": "أبرز الكلمات والمصطلحات الجديدة:",
-                    "a": "slope (منحدر), piste (مسار تزلج), route (طريق), trophy (كأس بطولة), cheering (هتاف وتشجيع), ski lift (مصعد التزلج)."
+                    "a": "mountain range (سلسلة جبال), ski instructor (مدرب تزلج), route (مسار), ski lift (مصعد التزلج), steep (شديد الانحدار), overtaking (يتجاوز), gold medal (ميدالية ذهبية), professional (محترف)."
                   }
                 ]
               },
               {
                 "id": "u6_l10_ex2",
                 "num": "Exercise 2 (Page 101)",
-                "title": "What colour is for each route in the ski resort?",
+                "title": "What colour is for each route?",
                 "title_ar": "ما هي الألوان المعتمدة لكل مستوى من مسارات التزلج الجبلية؟",
                 "questions": [
                   {
                     "q": "a. easy route ->",
                     "q_ar": "المسار السهل للمبتدئين:",
-                    "a": "blue (الأزرق - أو الأخضر)"
+                    "a": "blue (الأزرق)"
                   },
                   {
                     "q": "b. difficult route ->",
@@ -8383,33 +9259,38 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u6_l10_ex3",
                 "num": "Exercise 3 (Page 101)",
-                "title": "Answer the questions about the story events.",
+                "title": "Answer the questions.",
                 "title_ar": "أجب عن الأسئلة الاستيعابية التالية حول أحداث القصة:",
                 "questions": [
                   {
-                    "q": "a. What do the boys say they are going to be when they're older?",
-                    "q_ar": "ماذا قال كل من الأولاد عما سيصبح عليه في المستقبل؟",
-                    "a": "• Aziz: a flight attendant or pilot (مضيف طيران أو طيار)\n• Paolo: a ski instructor (مدرب تزلج على الجليد)\n• Jad: a photographer or journalist (مصور صحفي)\n• Johnny: a famous champion skier (بطل تزلج مشهور)"
+                    "q": "a. What do the boys say they are going to be when they're older? (Aziz / Jad / Paolo / Johnny)",
+                    "q_ar": "ماذا قال الأولاد عما سيصبحون عليه عندما يكبرون؟",
+                    "a": "• Aziz: a bus driver (سائق حافلة)\n• Jad: a photographer (مصور فوتوغرافي)\n• Paolo: a ski instructor (مدرب تزلج)\n• Johnny: He doesn't know. ('I don't know.' - لا يعرف)"
                   },
                   {
-                    "q": "b. What do the boys say Johnny is going to be when he's older?",
-                    "q_ar": "بماذا مازح الأولاد جوني حول مهنته المستقبلية؟",
-                    "a": "They teased him that he would be a comedian or a funny clown because of his clumsiness (مازحوه بأنه سيكون ممثلاً كوميدياً أو مهرجاً لكثرة تعثره)."
+                    "q": "b. What do the boys say Johnny is going to be when they're older?",
+                    "q_ar": "ماذا قال الأولاد عن مهنة جوني المستقبلية في نهاية القصة؟",
+                    "a": "A professional skier! (متزلج محترف!)"
                   },
                   {
-                    "q": "c. What routes do the boys say they are going to go down?",
-                    "q_ar": "ما هي المسارات التي اختارها الأولاد للتزلج؟",
-                    "a": "Johnny chose the blue route (easy), while Paolo and Marcus chose the red route (difficult)."
+                    "q": "c. What routes do the boys say they are going to go down? (Johnny / Paolo and Marcus)",
+                    "q_ar": "ما هي المسارات التي قال الأولاد إنهم سينزلون عبرها؟",
+                    "a": "• Johnny: the blue route (المسار الأزرق)\n• Paolo and Marcus: the red route (المسار الأحمر)"
                   },
                   {
-                    "q": "d. Why was Johnny very surprised at the end?",
-                    "q_ar": "لماذا تفاجأ جوني بشدة عند وصوله إلى نهاية المنحدر؟",
-                    "a": "Because a cheering crowd welcomed him, took photos, and handed him the championship trophy for winning the race! (لأن حشداً من الناس كان يهتف له وقدموا له كأس المركز الأول في سباق التزلج السريع)."
+                    "q": "d. Why was Johnny very surprised?",
+                    "q_ar": "لماذا تفاجأ جوني كثيراً؟",
+                    "a": "Because everyone congratulated him for winning a race he didn't even know he was in, and a man put a gold medal around his neck! (لأنهم هنؤوه بفوزه في سباق لم يكن يعلم أنه مشارك فيه، ووضع رجلٌ ميدالية ذهبية حول عنقه!)"
                   },
                   {
-                    "q": "e. Why didn't Johnny stop during his descent?",
-                    "q_ar": "لماذا لم يتوقف جوني أثناء انحداره السريع؟",
-                    "a": "Because he was on the steep black slope, moving too fast, and had completely lost control of his skis (لأن المنحدر كان شديد الانحدار ولم يستطع السيطرة على زلاجاته لإيقافها)."
+                    "q": "e. Why didn't Johnny stop?",
+                    "q_ar": "لماذا لم يتوقف جوني؟",
+                    "a": "Because he was going very fast down the steep black route and he didn't know how to stop. (لأنه كان ينحدر بسرعة كبيرة في المسار الأسود شديد الانحدار ولم يكن يعرف كيف يتوقف.)"
+                  },
+                  {
+                    "q": "f. Have you ever been skiing? If yes, what was it like? If no, do you want to go? Why/Why not?",
+                    "q_ar": "هل سبق لك أن ذهبت للتزلج؟ إن كانت الإجابة نعم فكيف كان؟ وإن كانت لا فهل ترغب بالذهاب؟ ولماذا؟",
+                    "a": "Model answer: No, I haven't been skiing, but I would like to try it because it looks exciting and fun. (إجابة نموذجية: لا، لم أذهب للتزلج من قبل، لكني أرغب في تجربته لأنه يبدو ممتعاً ومثيراً.)"
                   }
                 ]
               }
@@ -8429,7 +9310,7 @@ window.CURRICULUM_DATA = [
             "id": 557,
             "page": 70,
             "heading": "Story time: Jad and Johnny – The Alps (Part 2)",
-            "text": "Story time: Jad and Johnny – The Alps (continued)\n\n'This is so beautiful,' he said. 'I'm going to take lots of photographs.' He took out his camera and started taking photographs. After a few minutes, I saw the sign telling us to get off the lift.\n'Jad,' I said. 'We're going to get off here.'\n'Yeah, OK,' he replied. 'I just need to take one more photograph'. I got off the lift and it kept on moving. I looked up and Jad was still sitting down.\n'Jad! You need to get off!' Jad took his photograph and tried to slide off the lift. But it was too high, and he landed on his back. He wasn't hurt, but he was covered in snow.\n'This is not a very good start,' he said.\nWe started to ski down the mountain, and we were having lots of fun. We sometimes fell over, but it wasn't steep, and we weren't going very fast.\n'Let's race,' said Jad suddenly, and he skied past me.\n'Wait!' I shouted. I wasn't fast enough, and Jad disappeared down the mountain. After a few minutes, I reached a sign. It showed a blue route to the left and a black route to the right. I tried to remember what Tom had said about the colours.\n'I think Tom said the black routes are easy,' I said to myself, and I started skiing again.\n'Aaaaarrrgghhh!' I screamed. Suddenly, I was skiing down a very steep hill, and there were trees everywhere. I was going so fast, I was overtaking lots of other skiers. I wanted to stop, but I didn't know how. Then I saw a sign that said 'FINISH'. Tom and the other boys were standing next to the sign, and they looked very surprised when I skied past them. Finally, I stopped.\n'Amazing!' said Paolo.\n'You won the race, Johnny!' said Marcus.\n'What race?' I said.\n'Congratulations!' said a man, and he put a gold medal around my neck.\n'I think I know what you're going to be when you're older, Johnny ...,' said Jad. 'A professional skier!'",
+            "text": "'This is so beautiful,' he said. 'I'm going to take lots of photographs.' He took out his camera and started taking photographs. After a few minutes, I saw the sign telling us to get off the lift.\n'Jad,' I said. 'We're going to get off here.'\n'Yeah, OK,' he replied. 'I just need to take one more photograph'. I got off the lift and it kept on moving. I looked up and Jad was still sitting down.\n'Jad! You need to get off!' Jad took his photograph and tried to slide off the lift. But it was too high, and he landed on his back. He wasn't hurt, but he was covered in snow.\n'This is not a very good start,' he said.\nWe started to ski down the mountain, and we were having lots of fun. We sometimes fell over, but it wasn't steep, and we weren't going very fast.\n'Let's race,' said Jad suddenly, and he skied past me.\n'Wait!' I shouted. I wasn't fast enough, and Jad disappeared down the mountain. After a few minutes, I reached a sign. It showed a blue route to the left and a black route to the right. I tried to remember what Tom had said about the colours.\n'I think Tom said the black routes are easy,' I said to myself, and I started skiing again.\n'Aaaaarrrgghhh!' I screamed. Suddenly, I was skiing down a very steep hill, and there were trees everywhere. I was going so fast, I was overtaking lots of other skiers. I wanted to stop, but I didn't know how. Then I saw a sign that said 'FINISH'. Tom and the other boys were standing next to the sign, and they looked very surprised when I skied past them. Finally, I stopped.\n'Amazing!' said Paolo.\n'You won the race, Johnny!' said Marcus.\n'What race?' I said.\n'Congratulations!' said a man, and he put a gold medal around my neck.\n'I think I know what you're going to be when you're older, Johnny ...,' said Jad. 'A professional skier!'",
             "sections": [
               {
                 "kind": "story",
@@ -8444,43 +9325,43 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 125,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 125): الأنشطة الإضافية التراكمية (Extra activities) للوحدة السادسة والحلول النموذجية المعتمدة",
-            "text": "Unit 6 Lesson 11: Extra activities (Activity Book p. 125)\n\nExercise 1 (Page 125 - Track 62): Listening to career choices:\nTicking the exact job each young person talks about:\na: cook | b: teacher | c: pilot | d: doctor | e: vet | f: architect.\n\nExercise 2 (Page 125): Determining Workplaces:\nIdentifying the work environment for each profession.\n\nExercise 3 (Page 125): Sentence Completion with Core Vocabulary:\nBox: [career, fail, for certain, patient, repair, study, take, uniform].",
+            "text": "Unit 6 Extra Activities (Activity Book p. 125)\n\nExercise 1 (Page 125): Some boys and girls are talking about what they are going to be. Listen and tick (✓) the job each person is going to do. (Track 62)\na. [businessman / reporter / cook] -> reporter (مراسلة صحفية)\nb. [cook / teacher / translator] -> cook (طاهٍ / طباخ)\nc. [astronaut / bus driver / pilot] -> pilot (طيار)\nd. [doctor / ski instructor / teacher] -> teacher (معلمة)\ne. [nurse / vet / farmer] -> vet (طبيب بيطري)\nf. [office manager / architect / zoologist] -> office manager (مديرة مكتب)\n\nExercise 2 (Page 125): What kind of workplace do you think each job will be in?\na. (reporter) -> -> In a newspaper office (في مكتب صحيفة)\nb. (cook) -> -> In a restaurant / kitchen (في مطعم / مطبخ)\nc. (pilot) -> -> At an airport / in an aeroplane (في المطار / في الطائرة)\nd. (teacher) -> -> In a school / classroom (في مدرسة / صف دراسي)\ne. (vet) -> -> In an animal hospital / clinic / on a farm (في عيادة بيطرية أو مزرعة)\nf. (office manager) -> -> In an office (في مكتب)\n\nExercise 3 (Page 125): Complete the sentences. Use the words from the box.\n[Box: career | fail | for certain | patient | repair | study | take | uniform]\na. My car isn't working, so I'll ask the mechanic to ________ it. -> repair (يصلح)\nb. When I finish school, I'm going to ________ English at university. -> study (يدرس)\nc. In my last year at school, I have to ________ an important exam. -> take (يؤدي امتحاناً - take an exam)\nd. If I don't work hard, I'll ________ the exam. -> fail (يرسب في الامتحان)\ne. Our teacher never gets angry with us. She's very ________. -> patient (صبورة)\nf. Use 'going to' when you know ________ what will happen. -> for certain (على وجه اليقين والتأكيد)\ng. Before I finish school, I'll make a plan for my future ________. -> career (مسيرة مهنية / مستقبل وظيفي)\nh. I don't want to be a policeman because I don't want to wear a ________. -> uniform (زي رسمي موحد)",
             "exercises": [
               {
                 "id": "u6_l11_ex1",
                 "num": "Exercise 1 (Page 125)",
-                "title": "Listen (Track 62) and tick the job each person is going to do.",
-                "title_ar": "استمع للمتحدثين (التسجيل 62) وضع علامة (✓) بجانب المهنة التي سيختارها كل شخص:",
+                "title": "Some boys and girls are talking about what they are going to be. Listen and tick (✓) the job each person is going to do. (Track 62)",
+                "title_ar": "استمع إلى المتحدثين (التسجيل 62) وضع علامة (✓) بجانب المهنة التي سيختارها كل شخص:",
                 "questions": [
                   {
-                    "q": "a. Person a choice: [businessman / reporter / cook]",
+                    "q": "a. [businessman / reporter / cook]",
                     "q_ar": "مهنة الشخص (a):",
+                    "a": "reporter (مراسلة صحفية)"
+                  },
+                  {
+                    "q": "b. [cook / teacher / translator]",
+                    "q_ar": "مهنة الشخص (b):",
                     "a": "cook (طاهٍ / طباخ)"
                   },
                   {
-                    "q": "b. Person b choice: [cook / teacher / translator]",
-                    "q_ar": "مهنة الشخص (b):",
-                    "a": "teacher (معلم)"
-                  },
-                  {
-                    "q": "c. Person c choice: [astronaut / bus driver / pilot]",
+                    "q": "c. [astronaut / bus driver / pilot]",
                     "q_ar": "مهنة الشخص (c):",
                     "a": "pilot (طيار)"
                   },
                   {
-                    "q": "d. Person d choice: [doctor / ski instructor / teacher]",
+                    "q": "d. [doctor / ski instructor / teacher]",
                     "q_ar": "مهنة الشخص (d):",
-                    "a": "doctor (طبيب)"
+                    "a": "teacher (معلمة)"
                   },
                   {
-                    "q": "e. Person e choice: [nurse / vet / farmer]",
+                    "q": "e. [nurse / vet / farmer]",
                     "q_ar": "مهنة الشخص (e):",
                     "a": "vet (طبيب بيطري)"
                   },
                   {
-                    "q": "f. Person f choice: [office manager / architect / zoologist]",
+                    "q": "f. [office manager / architect / zoologist]",
                     "q_ar": "مهنة الشخص (f):",
-                    "a": "architect (مهندس معماري)"
+                    "a": "office manager (مديرة مكتب)"
                   }
                 ]
               },
@@ -8488,37 +9369,37 @@ window.CURRICULUM_DATA = [
                 "id": "u6_l11_ex2",
                 "num": "Exercise 2 (Page 125)",
                 "title": "What kind of workplace do you think each job will be in?",
-                "title_ar": "حدد مكان وبيئة العمل النموذجية لكل مهنة من المهن المذكورة في التمرين الأول:",
+                "title_ar": "حدد مكان وبيئة العمل المناسبة لكل مهنة من المهن المذكورة في التمرين الأول:",
                 "questions": [
                   {
-                    "q": "a. cook ->",
+                    "q": "a. (reporter) ->",
+                    "q_ar": "مكان عمل المراسل الصحفي:",
+                    "a": "In a newspaper office (في مكتب صحيفة)"
+                  },
+                  {
+                    "q": "b. (cook) ->",
                     "q_ar": "مكان عمل الطاهي:",
-                    "a": "In a restaurant / hotel kitchen (في مطبخ مطعم أو فندق)"
+                    "a": "In a restaurant / kitchen (في مطعم / مطبخ)"
                   },
                   {
-                    "q": "b. teacher ->",
-                    "q_ar": "مكان عمل المعلم:",
-                    "a": "In a school / classroom (في مدرسة أو صف دراسي)"
-                  },
-                  {
-                    "q": "c. pilot ->",
+                    "q": "c. (pilot) ->",
                     "q_ar": "مكان عمل الطيار:",
-                    "a": "In an aeroplane / at the airport (في قمرة قيادة الطائرة / في المطار)"
+                    "a": "At an airport / in an aeroplane (في المطار / في الطائرة)"
                   },
                   {
-                    "q": "d. doctor ->",
-                    "q_ar": "مكان عمل الطبيب:",
-                    "a": "In a hospital / clinic (في مستشفى أو عيادة طبية)"
+                    "q": "d. (teacher) ->",
+                    "q_ar": "مكان عمل المعلم:",
+                    "a": "In a school / classroom (في مدرسة / صف دراسي)"
                   },
                   {
-                    "q": "e. vet ->",
+                    "q": "e. (vet) ->",
                     "q_ar": "مكان عمل الطبيب البيطري:",
-                    "a": "In an animal hospital / surgery / on a farm (في عيادة بيطرية أو مزرعة)"
+                    "a": "In an animal hospital / clinic / on a farm (في عيادة بيطرية أو مزرعة)"
                   },
                   {
-                    "q": "f. architect ->",
-                    "q_ar": "مكان عمل المهندس المعماري:",
-                    "a": "In an office / design studio (في مكتب هندسي / استوديو تصميم)"
+                    "q": "f. (office manager) ->",
+                    "q_ar": "مكان عمل مدير المكتب:",
+                    "a": "In an office (في مكتب)"
                   }
                 ]
               },
@@ -8604,7 +9485,7 @@ window.CURRICULUM_DATA = [
             "id": 30011,
             "page": 71,
             "heading": "Lesson 1: World problems",
-            "text": "Lesson 1: World problems\n\nA. Read the newspaper headlines from around the world and match them to the photographs.\n1 Brazil: More and more of the rainforest being destroyed\n2 Kenya: Sixteen elephants found dead\n3 Japan: Air pollution a danger to young and old, doctor warns\n4 UK: Litter drowns town!\n5 Egypt: Population reaches 100 million\n6 France: Waste from factory pollutes town's water supply\n\nB. Talk about the questions.\n• What do you know about the problems in the newspaper headlines?\n• Do you know the reasons for them? What can we do about them?\n\nHeadlines\nNewspaper headlines are usually not complete sentences.\nWhich words are missing?",
+            "text": "A. Read the newspaper headlines from around the world and match them to the photographs.\n1 Brazil: More and more of the rainforest being destroyed\n2 Kenya: Sixteen elephants found dead\n3 Japan: Air pollution a danger to young and old, doctor warns\n4 UK: Litter drowns town!\n5 Egypt: Population reaches 100 million\n6 France: Waste from factory pollutes town's water supply\n\nB. Talk about the questions.\n• What do you know about the problems in the newspaper headlines?\n• Do you know the reasons for them? What can we do about them?\n\nHeadlines\nNewspaper headlines are usually not complete sentences.\nWhich words are missing?",
             "sections": [
               {
                 "kind": "questions",
@@ -8624,8 +9505,46 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 102,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 102 و 103): مشاكل البيئة وصياغة عناوين الصحف وتقرير حملة النظافة الكبرى والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 1: World problems (Activity Book pp. 102-103)\n\nExercise A & 1 (Page 102): Converting Sentences to Newspaper Headlines:\nHeadlines omit articles (a, an, the) and auxiliary verbs (is, are), using present simple for recent events:\n• The moving desert is swallowing up Iraq -> MOVING DESERT SWALLOWS UP IRAQ\n• A Green Team are cleaning up Iraq's streets -> GREEN TEAM CLEANS IRAQ'S STREETS\n• The number of wild leopards is in sharp decline -> WILD LEOPARD POPULATION IN SHARP DECLINE\n• Water pollution is a huge danger to the local population and wildlife -> WATER POLLUTION THREATENS POPULATION AND WILDLIFE\n\nExercise 2 (Page 103): Reading Comprehension - 'The big clean-up':\nHundreds of volunteers cleaning streets, parks, and picnic sites over three months to protect children and nature.",
+            "text": "Unit 7 Lesson 1: World Problems & Headlines (Activity Book pp. 102–103)\n\nExercise A (Page 102): Read the newspaper headlines from around the world and match them to the photographs.\n1. Brazil: More and more of the rainforest being destroyed -> Photo [a / b / c / d / e / f] -> d (صورة الغابات المطيرة المقطوعة والمُزالة)\n2. Kenya: Sixteen elephants found dead -> Photo [a / b / c / d / e / f] -> b (صورة الفيل النافق)\n3. Japan: Air pollution a danger to young and old, doctor warns -> Photo [a / b / c / d / e / f] -> e (صورة مداخن المصانع والدخان الكثيف)\n4. UK: Litter drowns town! -> Photo [a / b / c / d / e / f] -> a (صورة سلة المهملات الفائضة بالقمامة)\n5. Egypt: Population reaches 100 million -> Photo [a / b / c / d / e / f] -> f (صورة الشارع المزدحم بالسكان)\n6. France: Waste from factory pollutes town's water supply -> Photo [a / b / c / d / e / f] -> c (صورة الأنبوب الذي يصب النفايات السائلة في الماء)\n\nExercise 1 (Page 102): Write the sentences again as newspaper headlines.\na. The moving desert is swallowing up Iraq. -> MOVING DESERT SWALLOWS UP IRAQ (الصحراء المتحركة تبتلع العراق)\nb. A Green Team are cleaning up Iraq's streets. -> Green Team clean up Iraq's streets / GREEN TEAM CLEANS UP IRAQ'S STREETS (فريق أخضر ينظف شوارع العراق)\nc. The number of wild leopards is in sharp decline. -> Number of wild leopards in sharp decline / NUMBER OF WILD LEOPARDS IN SHARP DECLINE (أعداد النمور البرية في تراجع حاد)\nd. Water pollution is a huge danger to the local population and wildlife. -> Water pollution huge danger to local population and wildlife (تلوث المياه خطر جسيم على السكان المحليين والحياة البرية)\n\nExercise 2 (Page 103): Read the newspaper report and tick (✓) the best headline. Now read the report again and answer the questions.\nBest Headline choice: [a. Litter / b. The big clean-up / c. Lots of people go out picking up litter] -> b. The big clean-up (حملة النظافة الكبرى - هو العنوان الأكثر دقة وجاذبية)\na. When did people help to clean up litter? -> For the past three months, in their spare time (خلال الأشهر الثلاثة الماضية في أوقات فراغهم).\nb. In which two places did university students work? -> In different streets in the town, and in a local park (في شوارع مختلفة من المدينة، وفي حديقة عامة).\nc. Where did schoolchildren work? -> In picnic places outside the city (في متنزهات وأماكن النزهات العائلية خارج المدينة).\nd. How did Jameela describe these places? -> Lovely places (when clean), but not lovely and very dangerous when covered with old cans, bottles, plastic bags and food (أماكن جميلة للعب الأطفال، لكنها تصبح غير جميلة وخطيرة جداً عند تغطيتها بالعلب القديمة والقناني والأكياس البلاستيكية وبقايا الطعام).\ne. What makes them dangerous? -> Old cans, bottles, plastic bags and food (left on the ground) (العلب القديمة، والقناني الزجاجية المكسورة، والأكياس البلاستيكية، وبقايا الطعام).\nf. Think of one reason why litter can be dangerous to children. -> Children can cut themselves badly on broken glass or catch diseases from germs and dirty waste (قد يجرح الأطفال أنفسهم بالزجاج الحاد أو يصابون بالأمراض).\ng. Who might be the youngest worker? -> Little Muna, who is only four years old (الطفلة منى، وعمرها أربع سنوات فقط).\nh. What is your opinion of what Saeed Abdullah said? -> I completely agree with him; teaching children civic duty and environmental cleanliness from an early age builds a responsible society (أتفق معه تماماً؛ فتوعية الأطفال منذ الصغر تضمن حماية بيئة الوطن مدى الحياة).",
             "exercises": [
+              {
+                "id": "u7_l1_exA",
+                "num": "Exercise A (Page 102)",
+                "title": "Read the newspaper headlines from around the world and match them to the photographs.",
+                "title_ar": "اقرأ عناوين الصحف من حول العالم (في كتاب الطالب ص 71) وطابقها مع الصور (a–f) في كراس النشاط:",
+                "questions": [
+                  {
+                    "q": "1. Brazil: More and more of the rainforest being destroyed -> Photo [a / b / c / d / e / f]",
+                    "q_ar": "1. البرازيل: تدمير المزيد والمزيد من الغابات المطيرة:",
+                    "a": "d (صورة الغابات المطيرة المقطوعة والمُزالة)"
+                  },
+                  {
+                    "q": "2. Kenya: Sixteen elephants found dead -> Photo [a / b / c / d / e / f]",
+                    "q_ar": "2. كينيا: العثور على ستة عشر فيلاً نافقاً:",
+                    "a": "b (صورة الفيل النافق)"
+                  },
+                  {
+                    "q": "3. Japan: Air pollution a danger to young and old, doctor warns -> Photo [a / b / c / d / e / f]",
+                    "q_ar": "3. اليابان: طبيب يحذر من أن تلوث الهواء يشكل خطراً على الصغار والكبار:",
+                    "a": "e (صورة مداخن المصانع والدخان الكثيف)"
+                  },
+                  {
+                    "q": "4. UK: Litter drowns town! -> Photo [a / b / c / d / e / f]",
+                    "q_ar": "4. المملكة المتحدة: النفايات والقمامة تغرق المدينة!",
+                    "a": "a (صورة سلة المهملات الفائضة بالقمامة)"
+                  },
+                  {
+                    "q": "5. Egypt: Population reaches 100 million -> Photo [a / b / c / d / e / f]",
+                    "q_ar": "5. مصر: عدد السكان يصل إلى 100 مليون نسمة:",
+                    "a": "f (صورة الشارع المزدحم بالسكان)"
+                  },
+                  {
+                    "q": "6. France: Waste from factory pollutes town's water supply -> Photo [a / b / c / d / e / f]",
+                    "q_ar": "6. فرنسا: مخلفات مصنع تلوث إمدادات المياه في المدينة:",
+                    "a": "c (صورة الأنبوب الذي يصب النفايات السائلة في الماء)"
+                  }
+                ]
+              },
               {
                 "id": "u7_l1_ex1",
                 "num": "Exercise 1 (Page 102)",
@@ -8634,30 +9553,30 @@ window.CURRICULUM_DATA = [
                 "questions": [
                   {
                     "q": "a. The moving desert is swallowing up Iraq.",
-                    "q_ar": "الصحراء المتحركة تبتلع الأراضي الزراعية في العراق.",
+                    "q_ar": "الصحراء المتحركة تبتلع العراق.",
                     "a": "MOVING DESERT SWALLOWS UP IRAQ (الصحراء المتحركة تبتلع العراق)"
                   },
                   {
                     "q": "b. A Green Team are cleaning up Iraq's streets.",
-                    "q_ar": "فريق بيئي أخضر ينظف شوارع العراق.",
-                    "a": "GREEN TEAM CLEANS IRAQ'S STREETS (فريق أخضر ينظف شوارع العراق)"
+                    "q_ar": "فريق أخضر ينظف شوارع العراق.",
+                    "a": "Green Team clean up Iraq's streets / GREEN TEAM CLEANS UP IRAQ'S STREETS (فريق أخضر ينظف شوارع العراق)"
                   },
                   {
                     "q": "c. The number of wild leopards is in sharp decline.",
                     "q_ar": "أعداد النمور البرية تشهد انخفاضاً وتراجعاً حاداً.",
-                    "a": "WILD LEOPARD POPULATION IN SHARP DECLINE (أعداد النمور البرية في تراجع حاد)"
+                    "a": "Number of wild leopards in sharp decline / NUMBER OF WILD LEOPARDS IN SHARP DECLINE (أعداد النمور البرية في تراجع حاد)"
                   },
                   {
                     "q": "d. Water pollution is a huge danger to the local population and wildlife.",
                     "q_ar": "تلوث المياه يمثل خطراً جسيماً على السكان والحياة البرية.",
-                    "a": "WATER POLLUTION THREATENS POPULATION AND WILDLIFE (تلوث المياه يهدد السكان والحياة البرية)"
+                    "a": "Water pollution huge danger to local population and wildlife (تلوث المياه خطر جسيم على السكان المحليين والحياة البرية)"
                   }
                 ]
               },
               {
                 "id": "u7_l1_ex2",
                 "num": "Exercise 2 (Page 103)",
-                "title": "Read the newspaper report and tick the best headline. Then answer the questions.",
+                "title": "Read the newspaper report and tick (✓) the best headline. Now read the report again and answer the questions.",
                 "title_ar": "اختر أفضل عنوان لتقرير الصحيفة حول حملة النظافة ثم أجب عن الأسئلة:",
                 "questions": [
                   {
@@ -8683,15 +9602,15 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "d. How did Jameela describe these places?",
                     "q_ar": "كيف وصفت الطالبة جميلة تلك الأماكن؟",
-                    "a": "As lovely places where children can play and run about safely, but ruined by old cans, bottles, and plastic bags (أماكن جميلة وآمنة للعب الأطفال لولا القمامة والعلب البلاستيكية المشوهة لها)."
+                    "a": "Lovely places (when clean), but not lovely and very dangerous when covered with old cans, bottles, plastic bags and food (أماكن جميلة للعب الأطفال، لكنها تصبح غير جميلة وخطيرة جداً عند تغطيتها بالعلب القديمة والقناني والأكياس البلاستيكية وبقايا الطعام)."
                   },
                   {
                     "q": "e. What makes them dangerous?",
                     "q_ar": "ما الذي يجعل القمامة خطرة على الأطفال؟",
-                    "a": "Sharp metal cans, broken glass bottles, and dirty rotting food waste (العلب المعدنية الحادة، والزجاج المكسور، وبقايا الطعام المتعفنة)."
+                    "a": "Old cans, bottles, plastic bags and food (left on the ground) (العلب القديمة، والقناني الزجاجية المكسورة، والأكياس البلاستيكية، وبقايا الطعام)."
                   },
                   {
-                    "q": "f. Think of one reason why litter can be dangerous to children:",
+                    "q": "f. Think of one reason why litter can be dangerous to children.",
                     "q_ar": "اذكر سبباً واضحاً لخطورة القمامة على الأطفال:",
                     "a": "Children can cut themselves badly on broken glass or catch diseases from germs and dirty waste (قد يجرح الأطفال أنفسهم بالزجاج الحاد أو يصابون بالأمراض)."
                   },
@@ -8724,7 +9643,7 @@ window.CURRICULUM_DATA = [
             "id": 30021,
             "page": 72,
             "heading": "Lesson 2: How can we help?",
-            "text": "Lesson 2: How can we help?\n\nA. Sara was very upset when she read the article. Read it and find out why.\n\nSend a child to school for 100 dollars!\nIn many African countries, people have to pay to go to school. Unfortunately, many parents are too poor to do this, so their children must go without education. This is very bad for their future and for the future of their country. In some countries, just 100 dollars can pay for one child to go to school for a year.\n\nB. Listen and read. What did Sara and her friends decide to do?\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\nshould and must\nWe use should to give advice.\nExample: You should work harder. You'll get better marks in your exam.\nMust is stronger than should. It means have to or have got to.\nExample: You must work harder. If you don't, you'll fail your exam.\n\nC. Find examples of 'must' on the page.",
+            "text": "A. Sara was very upset when she read the article. Read it and find out why.\n\nSend a child to school for 100 dollars!\nIn many African countries, people have to pay to go to school. Unfortunately, many parents are too poor to do this, so their children must go without education. This is very bad for their future and for the future of their country. In some countries, just 100 dollars can pay for one child to go to school for a year.\n\nB. Listen and read. What did Sara and her friends decide to do?\n\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\nshould and must\nWe use should to give advice.\nExample: You should work harder. You'll get better marks in your exam.\nMust is stronger than should. It means have to or have got to.\nExample: You must work harder. If you don't, you'll fail your exam.\n\nC. Find examples of 'must' on the page.",
             "sections": [
               {
                 "kind": "questions",
@@ -8764,7 +9683,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 104,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 104 و 105): النبر الصوتي وقاعدة should و must والسوق الخيري المدرسي والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 2: How can we help? (Activity Book pp. 104-105)\n\nExercise 1 (Page 104 - Track 52): Syllable Stress:\nUnderlining the stressed syllable in compound and multisyllabic words:\n• something | • advertise | • everyone | • playground | • headmistress.\n\nExercise 2 (Page 104): Modals of Obligation and Advice (should vs must):\n• must = strong legal, safety, or mandatory obligation (إلزام إجباري وقانوني حتمي).\n• should = good advice or moral recommendation (نصيحة وتوجيه أخلاقي مفيد).\n\nExercise 3 & 5 (Pages 104-105): Bring-and-Buy School Charity Sale and Letter Model.",
+            "text": "Unit 7 Lesson 2: How can we help? (Activity Book pp. 104–105)\n\nExercise 1 (Page 104): Underline the strong syllable in the words (Track 52). Then listen and check.\na. something -> -> 'some-thing (المقطع الأول: some هو المشدد)\nb. advertise -> -> 'ad-ver-tise (المقطع الأول: ad هو المشدد)\nc. everyone -> -> 'eve-ry-one (المقطع الأول: eve هو المشدد)\nd. playground -> -> 'play-ground (المقطع الأول: play هو المشدد)\ne. headmistress -> -> head-'mis-tress (المقطع الثاني: mis هو المشدد)\n\nExercise 2 (Page 104): Complete the sentences using should or must.\na. We ________ do our homework. -> must (إلزام مدرسي واجب: must)\nb. We ________ eat five pieces of fruit or vegetables every day. -> should (نصيحة وإرشاد صحي: should)\nc. People ________ do what they say they are going to do. -> should (نصيحة وتوجيه أخلاقي: should)\nd. You ________ wear a seat belt on a plane when it is taking off and landing. -> must (قانون سلامة إجباري وحتمي: must)\ne. You ________ take a test before you can drive a car. -> must (شرط وقانون رسمي إلزامي: must)\n\nExercise 3 (Page 104): Listen and write notes. (Track 53)\na. What are the three girls going to bring to the bring-and-buy sale? (Suhad / Wisal / Widad) -> • Suhad: a camera (كاميرا - قديمتها التي ما تزال تعمل)\n• Wisal: books (كتبها التي قرأتها سابقاً)\n• Widad: a lovely doll (دمية جميلة لم تعد تلعب بها)\nb. When are they going to hold the sale? -> On Monday at four o'clock (in the school playground) (يوم الاثنين الساعة الرابعة عصراً في ساحة المدرسة).\n\nExercise 4 (Pages 104–105): Imagine that there is going to be a bring-and-buy sale at your school. What will you and your partner bring as gifts? Make conversations.\nModel Conversation (Choose appropriate item, adjective [great / lovely / wonderful], and pronoun [it / them]):\n○ We're having a bring-and-buy sale at school.\n● What for?\n○ To collect money for poor people.\n● That's a good idea.\n○ Can you bring something?\n● Yes, I'll bring ...\n○ Oh, that's [great. / lovely. / wonderful.]\n● When do you want [it? / them?]\n○ Oh, bring [it / them] to school, please.\n● All right. When?\n○ Tomorrow morning. The sale is in the afternoon.\n● Fine. I'll do that. -> • Singular item example (مفرد): \"Yes, I'll bring a board game / a camera.\" -> \"Oh, that's great!\" -> \"When do you want it?\" -> \"Oh, bring it to school, please.\"\n• Plural items example (جمع): \"Yes, I'll bring some books / some cakes.\" -> \"Oh, that's wonderful!\" -> \"When do you want them?\" -> \"Oh, bring them to school, please.\"\n\nExercise 5 (Page 105): You went to a bring-and-buy sale. Write a short letter to a friend telling them all about it.\nDon't forget to say: (1) what the sale was for, (2) how many people were there, (3) what you and your friend brought for the sale, (4) what you bought, (5) how much money the sale brought in. -> Dear Ahmed,\nI hope you are doing well. I want to tell you about our school bring-and-buy sale held last Monday. It was organized to raise money for orphan children and poor families. Hundreds of students, parents, and teachers attended. My friend and I brought homemade cakes and some English stories, and I bought a wonderful science encyclopaedia. The atmosphere was joyful, and the sale brought in over 750,000 Iraqi Dinars! It made us all very proud.\nBest wishes,\nAli",
             "exercises": [
               {
                 "id": "u7_l2_ex1",
@@ -8835,31 +9754,44 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u7_l2_ex3",
                 "num": "Exercise 3 (Page 104)",
-                "title": "Listen (Track 53) and write notes about the bring-and-buy sale.",
-                "title_ar": "استمع للتسجيل 53 ودون ملاحظات عن المساهمات في السوق الخيري:",
+                "title": "Listen and write notes. (Track 53)",
+                "title_ar": "استمع إلى التسجيل (53) واكتب ملاحظات حول السوق الخيري المدرسي:",
                 "questions": [
                   {
-                    "q": "a. What are the three girls going to bring?",
-                    "q_ar": "ماذا ستجلب كل من الطالبات الثلاث للبيع الخيري؟",
-                    "a": "• Suhad: books and puzzles (كتب وقصص وألغاز ذكاء)\n• Wisal: homemade cakes and biscuits (كعك وبسكويت منزلي الصنع)\n• Widad: toys and games (ألعاب ودمى للأطفال)"
+                    "q": "a. What are the three girls going to bring to the bring-and-buy sale? (Suhad / Wisal / Widad)",
+                    "q_ar": "ماذا ستجلب كل من الطالبات الثلاث إلى السوق الخيري المدرسي؟",
+                    "a": "• Suhad: a camera (كاميرا - قديمتها التي ما تزال تعمل)\n• Wisal: books (كتبها التي قرأتها سابقاً)\n• Widad: a lovely doll (دمية جميلة لم تعد تلعب بها)"
                   },
                   {
                     "q": "b. When are they going to hold the sale?",
-                    "q_ar": "متى سيقام السوق الخيري المدرسي؟",
-                    "a": "Next Thursday afternoon in the school playground (بعد ظهر يوم الخميس القادم في ساحة المدرسة)."
+                    "q_ar": "متى سيقام السوق الخيري؟",
+                    "a": "On Monday at four o'clock (in the school playground) (يوم الاثنين الساعة الرابعة عصراً في ساحة المدرسة)."
+                  }
+                ]
+              },
+              {
+                "id": "u7_l2_ex4",
+                "num": "Exercise 4 (Pages 104–105)",
+                "title": "Imagine that there is going to be a bring-and-buy sale at your school. What will you and your partner bring as gifts? Make conversations.",
+                "title_ar": "تخيّل إقامة سوق خيري في مدرستك. ماذا ستجلب أنت وزميلك كهدايا للبيع؟ كوّن محادثات مستخدماً العبارات الصحيحة:",
+                "questions": [
+                  {
+                    "q": "Model Conversation (Choose appropriate item, adjective [great / lovely / wonderful], and pronoun [it / them]):\n○ We're having a bring-and-buy sale at school.\n● What for?\n○ To collect money for poor people.\n● That's a good idea.\n○ Can you bring something?\n● Yes, I'll bring ...\n○ Oh, that's [great. / lovely. / wonderful.]\n● When do you want [it? / them?]\n○ Oh, bring [it / them] to school, please.\n● All right. When?\n○ Tomorrow morning. The sale is in the afternoon.\n● Fine. I'll do that.",
+                    "q_ar": "نموذج المحادثة التفاعلية واستخدام الضمائر (it للمفرد / them للجمع):",
+                    "a": "• Singular item example (مفرد): \"Yes, I'll bring a board game / a camera.\" -> \"Oh, that's great!\" -> \"When do you want it?\" -> \"Oh, bring it to school, please.\"\n• Plural items example (جمع): \"Yes, I'll bring some books / some cakes.\" -> \"Oh, that's wonderful!\" -> \"When do you want them?\" -> \"Oh, bring them to school, please.\""
                   }
                 ]
               },
               {
                 "id": "u7_l2_ex5",
                 "num": "Exercise 5 (Page 105)",
-                "title": "Write a short letter to a friend telling them about the bring-and-buy sale.",
+                "title": "You went to a bring-and-buy sale. Write a short letter to a friend telling them all about it.",
                 "title_ar": "اكتب رسالة قصيرة لصديق تخبره فيها عن فعاليات السوق الخيري المدرسي:",
                 "questions": [
                   {
-                    "q": "Model Letter (رسالة نموذجية معتمدة):",
+                    "q": "Don't forget to say: (1) what the sale was for, (2) how many people were there, (3) what you and your friend brought for the sale, (4) what you bought, (5) how much money the sale brought in.",
                     "q_ar": "نموذج الرسالة المعتمد للسوق الخيري المدرسي:",
-                    "a": "Dear Ahmed,\nI hope you are doing well. I want to tell you about our school bring-and-buy sale held last Thursday. It was organized to raise money for orphan children and poor families. Hundreds of students, parents, and teachers attended. My friend and I brought homemade cakes and some English stories, and I bought a wonderful science encyclopaedia. The atmosphere was joyful, and the sale brought in over 750,000 Iraqi Dinars! It made us all very proud.\nBest wishes,\nAli"
+                    "a": "Dear Ahmed,\nI hope you are doing well. I want to tell you about our school bring-and-buy sale held last Monday. It was organized to raise money for orphan children and poor families. Hundreds of students, parents, and teachers attended. My friend and I brought homemade cakes and some English stories, and I bought a wonderful science encyclopaedia. The atmosphere was joyful, and the sale brought in over 750,000 Iraqi Dinars! It made us all very proud.\nBest wishes,\nAli"
                   }
                 ]
               }
@@ -8880,7 +9812,7 @@ window.CURRICULUM_DATA = [
             "id": 30031,
             "page": 73,
             "heading": "Lesson 3: Animals in danger (Part A)",
-            "text": "Lesson 3: Animals in danger (Part A)\n\nA. Read about the animals and find two reasons why they are in danger.\n\nSnow leopard\nThe fur of this beautiful animal is grey with biggish black spots and much smaller spots. Nobody knows exactly how many there are, but there are very few. It's hunted for its fur.\n\nIbex\nThis mountain goat is hunted for its horns. They are 70 to 140 centimetres long. Its coat is reddish brown to greyish brown. If it's not protected, it'll soon disappear.\n\nBlue whale\nThis is the largest animal alive today. It's 29 metres long. Whales were hunted for their oil and almost disappeared. Now they're protected.\n\nGolden toad\nThe male is bright gold in colour. The female is much darker. People are draining water from the places where they live. When the water goes completely, the golden toad will disappear.\n\nPolar bear\nPolar bears live on sea ice in one of the coldest environments on Earth. Their white coat is very thick and covers a lot of fat which keeps them warm. Polar bears were hunted for the fur, but now they're in more danger because the sea ice is melting as a result of climate change.",
+            "text": "A. Read about the animals and find two reasons why they are in danger.\n\nSnow leopard\nThe fur of this beautiful animal is grey with biggish black spots and much smaller spots. Nobody knows exactly how many there are, but there are very few. It's hunted for its fur.\n\nIbex\nThis mountain goat is hunted for its horns. They are 70 to 140 centimetres long. Its coat is reddish brown to greyish brown. If it's not protected, it'll soon disappear.\n\nBlue whale\nThis is the largest animal alive today. It's 29 metres long. Whales were hunted for their oil and almost disappeared. Now they're protected.\n\nGolden toad\nThe male is bright gold in colour. The female is much darker. People are draining water from the places where they live. When the water goes completely, the golden toad will disappear.\n\nPolar bear\nPolar bears live on sea ice in one of the coldest environments on Earth. Their white coat is very thick and covers a lot of fat which keeps them warm. Polar bears were hunted for the fur, but now they're in more danger because the sea ice is melting as a result of climate change.",
             "sections": [
               {
                 "kind": "questions",
@@ -8900,12 +9832,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 106,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 106 و 107): الحيوانات المهددة بالانقراض والتعبير عن الاتفاق والاختلاف وصح/خطأ والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 3: Animals in danger (Part A) (Activity Book pp. 106-107)\n\nExercise 1 (Page 106): Threats to Endangered Species:\n• Snow leopard is hunted for its fur.\n• Ibex is hunted for its horns (and meat).\n• Blue whale was hunted for its oil.\n• People are draining water from where the golden toad lives.\n• Polar bears live on sea ice which is melting.\n\nExercise 3 (Page 106): Expressing Agreement & Disagreement:\nBox: [agree, disagree, right, sea, wetlands, you're wrong].\n\nExercise 4 (Page 106): True (T) or False (F) Biological Facts.\n\nExercise 5 & 6 (Page 107): Research & Paragraph on Endangered Iraqi Wildlife.",
+            "text": "Unit 7 Lesson 3: Animals in Danger (Activity Book pp. 106–107)\n\nExercise 1 (Page 106): What do you remember about the animals? Try not to look at the texts in your Student's Book.\na. The snow leopard is hunted for its ________. -> fur (الفراء الجميل الناعم)\nb. The ibex is hunted for its ________. -> horns (قرونه)\nc. The blue whale was hunted for its ________. -> oil (زيت الحوت والشحم)\nd. People are draining ________ from where the golden toad lives. -> water (المياه من الغابات الرطبة)\ne. Polar bears live on sea ice which is ________. -> melting (يذوب بفعل ارتفاع درجات الحرارة)\n\nExercise 3 (Page 106): Complete the conversations. Use the words from the box.\n[Box: agree | disagree | right | sea | wetlands | you're wrong]\na. 'Blue whales live in the forest.' -> I ________. Blue whales live in the ________. -> I [disagree]. Blue whales live in the [sea]. (أنا لا أوافق؛ فالحيتان الزرقاء تعيش في البحر والبحار المفتوحة).\nb. 'Golden toads live in the desert.' -> I think ________. Golden toads live in the ________. -> I think [you're wrong]. Golden toads live in the [wetlands]. (أعتقد أنك مخطئ؛ فالضفادع الذهبية تعيش في الأراضي الرطبة والغابات المطرية).\nc. 'Snow leopards live in high, cold places.' -> I ________. You're ________. -> I [agree]. You're [right]. (أنا أوافقك الرأي؛ أنت على حق تماماً).\n\nExercise 4 (Page 106): Are the sentences true or false? Write T or F.\na. The snow leopard is hunted for its meat. -> F (False - يُصاد من أجل فرائه الثمين وليس للحمه)\nb. Scientists know how many leopards there are. -> F (False - يصعب إحصاؤها لعيشها في قمم جبلية نائية ووعرة)\nc. The ibex lives in the mountains. -> T (True - يعيش على المنحدرات الصخرية الجبلية)\nd. The ibex is in danger. -> T (True - بسبب الصيد الجائر وتدمير الموطن)\ne. People are still allowed to hunt blue whales. -> F (False - حُظر صيد الحيتان الزرقاء دولياً منذ عام 1966)\nf. Male and female golden toads are different colours. -> T (True - الذكور لونها برتقالي ذهبي ساطع والإناث داكنة)\ng. People hunted polar bears for their fur. -> T (True)\nh. Polar bears' fur helps them keep warm. -> T (True - ففراء الدب القطبي الأبيض السميك يعزل جسمه ويغطي طبقة الدهون التي تحفظ دفئه)\n\nExercise 5 (Page 107): Make notes about an animal in danger in Iraq.\na. Name: -> The Wild Ibex (الوعل الجبلي البري)\nb. Description: -> A mountain goat with a reddish-brown to greyish-brown coat and long, curved horns (70–140 cm long).\nc. Where it lives: -> In the rugged northern mountains of Iraq (في المناطق الجبلية الوعرة شمالي العراق).\nd. Why is it in danger? -> Because it is hunted illegally for its horns and its habitat is being damaged (بسبب الصيد الجائر من أجل قرونه وتدمير موطنه).\n\nExercise 6 (Page 107): Now write a short paragraph.\nModel Paragraph (The Wild Ibex in Iraq): -> The Wild Ibex is one of the most magnificent wild animals living in the rugged northern mountains of Iraq. It has long, curved horns and is an agile climber on rocky cliffs. Unfortunately, the wild ibex is in grave danger of extinction due to illegal hunting and the destruction of its natural mountain habitat. To protect this beautiful animal, the Iraqi government and wildlife organizations must establish protected national reserves and strictly enforce anti-poaching laws.",
             "exercises": [
               {
                 "id": "u7_l3_ex1",
                 "num": "Exercise 1 (Page 106)",
-                "title": "What do you remember about the animals? Complete the sentences.",
+                "title": "What do you remember about the animals? Try not to look at the texts in your Student's Book.",
                 "title_ar": "أكمل الجمل التالية بما تتذكره من أسباب تهديد الحيوانات بالانقراض:",
                 "questions": [
                   {
@@ -8915,8 +9847,8 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "b. The ibex is hunted for its ________.",
-                    "q_ar": "يُصاد الوعل الجبلي من أجل قرونه ولحمه.",
-                    "a": "horns (قرونه الكبيرة المقوسة ولحمه)"
+                    "q_ar": "يُصاد الوعل الجبلي من أجل قرونه.",
+                    "a": "horns (قرونه)"
                   },
                   {
                     "q": "c. The blue whale was hunted for its ________.",
@@ -8950,17 +9882,17 @@ window.CURRICULUM_DATA = [
                 ],
                 "questions": [
                   {
-                    "q": "a. 'Blue whales live in the forest.' ->",
+                    "q": "a. 'Blue whales live in the forest.' -> I ________. Blue whales live in the ________.",
                     "q_ar": "'تعيش الحيتان الزرقاء في الغابات.'",
                     "a": "I [disagree]. Blue whales live in the [sea]. (أنا لا أوافق؛ فالحيتان الزرقاء تعيش في البحر والبحار المفتوحة)."
                   },
                   {
-                    "q": "b. 'Golden toads live in the desert.' ->",
+                    "q": "b. 'Golden toads live in the desert.' -> I think ________. Golden toads live in the ________.",
                     "q_ar": "'تعيش الضفادع الذهبية في الصحراء.'",
                     "a": "I think [you're wrong]. Golden toads live in the [wetlands]. (أعتقد أنك مخطئ؛ فالضفادع الذهبية تعيش في الأراضي الرطبة والغابات المطرية)."
                   },
                   {
-                    "q": "c. 'Snow leopards live in high, cold places.' ->",
+                    "q": "c. 'Snow leopards live in high, cold places.' -> I ________. You're ________.",
                     "q_ar": "'تعيش نمور الثلوج في المرتفعات الباردة والمناطق الجبلية.'",
                     "a": "I [agree]. You're [right]. (أنا أوافقك الرأي؛ أنت على حق تماماً)."
                   }
@@ -9010,14 +9942,42 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "h. Polar bears' fur helps them keep warm.",
                     "q_ar": "فراء الدب القطبي يساعده على الاحتفاظ بحرارة جسمه.",
-                    "a": "T (True - يعزله عن برودة القطب الشديدة)"
+                    "a": "T (True - ففراء الدب القطبي الأبيض السميك يعزل جسمه ويغطي طبقة الدهون التي تحفظ دفئه)"
+                  }
+                ]
+              },
+              {
+                "id": "u7_l3_ex5",
+                "num": "Exercise 5 (Page 107)",
+                "title": "Make notes about an animal in danger in Iraq.",
+                "title_ar": "دوّن ملاحظات عن حيوان مهدد بالانقراض في العراق (تمهيداً لكتابة الفقرة في التمرين 6):",
+                "questions": [
+                  {
+                    "q": "a. Name:",
+                    "q_ar": "اسم الحيوان:",
+                    "a": "The Wild Ibex (الوعل الجبلي البري)"
+                  },
+                  {
+                    "q": "b. Description:",
+                    "q_ar": "وصف الحيوان:",
+                    "a": "A mountain goat with a reddish-brown to greyish-brown coat and long, curved horns (70–140 cm long)."
+                  },
+                  {
+                    "q": "c. Where it lives:",
+                    "q_ar": "أين يعيش:",
+                    "a": "In the rugged northern mountains of Iraq (في المناطق الجبلية الوعرة شمالي العراق)."
+                  },
+                  {
+                    "q": "d. Why is it in danger?",
+                    "q_ar": "لماذا هو في خطر الانقراض؟",
+                    "a": "Because it is hunted illegally for its horns and its habitat is being damaged (بسبب الصيد الجائر من أجل قرونه وتدمير موطنه)."
                   }
                 ]
               },
               {
                 "id": "u7_l3_ex6",
                 "num": "Exercise 6 (Page 107)",
-                "title": "Write a short paragraph about an animal in danger in Iraq.",
+                "title": "Now write a short paragraph.",
                 "title_ar": "اكتب فقرة إنشائية قصيرة عن حيوان مهدد بالانقراض في العراق:",
                 "questions": [
                   {
@@ -9044,7 +10004,7 @@ window.CURRICULUM_DATA = [
             "id": 30041,
             "page": 74,
             "heading": "Lesson 4: Animals in danger (Part B)",
-            "text": "Lesson 4: Animals in danger (Part B)\n\nA. Which animals were killed to make three things in the room? What do you think about this?\n\nAgreeing\nI agree.\nYou're right.\n\nDisagreeing\nI disagree.\nI think you're wrong.\n\nB. Look at the photographs. Where do you think the animals from Lesson 3 live?\n- I think the golden toads live in the wetlands.\n- Toads live near water.\n- Why?\n- I agree. I think you're right.\n\n1 Sea | 2 Mountain forest | 3 Wetlands | 4 Desert | 5 Arctic | 6 High, cold mountains",
+            "text": "A. Which animals were killed to make three things in the room? What do you think about this?\n\nAgreeing\nI agree.\nYou're right.\n\nDisagreeing\nI disagree.\nI think you're wrong.\n\nB. Look at the photographs. Where do you think the animals from Lesson 3 live?\n\n- I think the golden toads live in the wetlands.\n- Why?\n- Toads live near water.\n- I agree. I think you're right.\n\n1 Sea | 2 Mountain forest | 3 Wetlands | 4 Desert | 5 Arctic | 6 High, cold mountains",
             "sections": [
               {
                 "kind": "questions",
@@ -9069,11 +10029,11 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "dialogue",
                 "title": "نموذج الحوار والمناقشة",
-                "text": "- I think the golden toads live in the wetlands.\n- Toads live near water.\n- Why?\n- I agree. I think you're right."
+                "text": "- I think the golden toads live in the wetlands.\n- Why?\n- Toads live near water.\n- I agree. I think you're right."
               },
               {
-                "kind": "reading",
-                "title": "نص القراءة (Reading)",
+                "kind": "vocabulary",
+                "title": "المفردات والمواطن الطبيعية (Habitats)",
                 "text": "1 Sea | 2 Mountain forest | 3 Wetlands | 4 Desert | 5 Arctic | 6 High, cold mountains"
               }
             ]
@@ -9084,7 +10044,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 108,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 108 و 109): المواطن الطبيعية للحيوانات وتصنيفها والمناقشة البيئية والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 4: Animals in danger (Part B) (Activity Book pp. 108-109)\n\nExercise 1 (Page 108): Habitats Classification:\n• Wetlands: pelican, otter.\n• Desert: camel, fennec fox.\n• Arctic: Arctic fox, orca, seal.\n• Mountains: llama, mountain goat.\n\nExercise 2 (Page 109): Descriptive Animal Clues.\n\nExercise 4 (Page 109): Environmental Perspectives & Critical Thinking:\nDebating littering, nature protection, Iraq's air quality, biodiversity, and climate action.",
+            "text": "Unit 7 Lesson 4: Habitats & Agreement (Activity Book pp. 108–109)\n\nExercise 1 (Page 108): Think. In which habitat do the animals live? Match animals to habitats.\na. Animals living in Wetlands (الأراضي الرطبة والأهوار): -> pelican (طائر البجع) and otter (كلب الماء / القضاعة)\nb. Animals living in the Desert (الصحراء والبيئات الجافة): -> camel (الجمل) and fennec fox (ثعلب الفنك الصحراوي)\nc. Animals living in the Arctic (المناطق القطبية الجليدية): -> Arctic fox (الثعلب القطبي), seal (فقمة البحر), and orca (الحوت القاتل / الأوركا)\nd. Animals living in the Mountains (المناطق الجبلية الشاهقة): -> llama (حيوان اللاما) and goat / mountain goat (الماعز الجبلي)\n\nExercise 2 (Page 109): Read. Which animals in Exercise 1 do the sentences describe?\na. They live in very cold places. They use their fat to keep warm. -> seal / orca (الفقمة والحوت القاتل / الأوركا - من حيوانات التمرين الأول)\nb. Their fur turns white, so they can hide in the snow. -> Arctic fox (الثعلب القطبي)\nc. They eat fish, seals and penguins and can eat more than 200 kilograms a day. -> orca (الحوت القاتل / الأوركا)\nd. Their feet are very strong, so they can climb mountains. -> goat / mountain goat (الماعز الجبلي / اللاما)\ne. They can live in very dry places because they store food and water in their humps. -> camel (الجمل - سفينة الصحراء)\nf. Their beaks are very long to help them catch fish. -> pelican (طائر البجع)\n\nExercise 3 (Page 109): Can you think of more animals that live in these habitats?\nMore animals for each habitat (Wetlands / Desert / Arctic / Mountains): -> • Wetlands: frog, flamingo, water buffalo (الضفدع، طائر الفلامنغو، جاموس الماء)\n• Desert: scorpion, jerboa, Arabian oryx (العقرب، الجربوع، المها العربي)\n• Arctic: polar bear, walrus, reindeer (الدب القطبي، الفظ، الرنة)\n• Mountains: snow leopard, ibex, golden eagle (نمر الثلوج، الوعل، العقاب الذهبي)\n\nExercise 4 (Page 109): Read the statements. Do you agree or disagree? Explain why.\na. 'I can throw litter. Someone else can pick it up.' -> I disagree. Keeping our environment clean is everyone's personal responsibility (أعارض بشدة؛ فالحفاظ على النظافة مسؤولية كل فرد).\nb. 'We're doing all we can to protect nature.' -> I disagree. We must do much more: stop wasting plastic, plant green belts, and reduce fossil fuels (أعارض؛ فما يزال علينا بذل المزيد في التشجير وإعادة التدوير).\nc. 'Air pollution isn't a problem in Iraq.' -> I disagree. Air pollution is a serious health problem in Iraqi cities due to heavy car exhaust and generators (أعارض؛ فعوادم السيارات والمولدات تسبب تلوثاً ملحوظاً في المدن).\nd. 'It doesn't matter if animals like the ibex disappear.' -> I disagree. Every single animal plays a vital role in keeping our ecosystem balanced (أعارض تماماً؛ فكل كائن حي يحافظ على التوازن البيئي والتنوع الحيوي).\ne. 'Pollution is a global problem.' -> I agree. Winds, rivers, and oceans carry pollution across borders, affecting all humanity (أوافق؛ فالتلوث والمناخ يؤثران على كوكب الأرض بأسره دون حدود).\nf. 'We have to do something about climate change.' -> I agree. We must act now with clean energy to protect the planet for future generations (أوافق حتماً؛ لحماية كوكبنا ومستقبل الأجيال القادمة).",
             "exercises": [
               {
                 "id": "u7_l4_ex1",
@@ -9123,7 +10083,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "a. They live in very cold places. They use their fat to keep warm.",
                     "q_ar": "تعيش في أماكن شديدة البرودة وتستخدم طبقة الشحم لتدفئة جسمها.",
-                    "a": "seal (الفقمة - أو الدب القطبي)"
+                    "a": "seal / orca (الفقمة والحوت القاتل / الأوركا - من حيوانات التمرين الأول)"
                   },
                   {
                     "q": "b. Their fur turns white, so they can hide in the snow.",
@@ -9149,6 +10109,19 @@ window.CURRICULUM_DATA = [
                     "q": "f. Their beaks are very long to help them catch fish.",
                     "q_ar": "مناقيرها طويلة ومزودة بجراب لصيد الأسماك من الماء.",
                     "a": "pelican (طائر البجع)"
+                  }
+                ]
+              },
+              {
+                "id": "u7_l4_ex3",
+                "num": "Exercise 3 (Page 109)",
+                "title": "Can you think of more animals that live in these habitats?",
+                "title_ar": "هل يمكنك التفكير في حيوانات أخرى تعيش في هذه المواطن الطبيعية (الأراضي الرطبة، الصحراء، القطب الشمالي، الجبال)؟",
+                "questions": [
+                  {
+                    "q": "More animals for each habitat (Wetlands / Desert / Arctic / Mountains):",
+                    "q_ar": "أمثلة إضافية لحيوانات كل موطن:",
+                    "a": "• Wetlands: frog, flamingo, water buffalo (الضفدع، طائر الفلامنغو، جاموس الماء)\n• Desert: scorpion, jerboa, Arabian oryx (العقرب، الجربوع، المها العربي)\n• Arctic: polar bear, walrus, reindeer (الدب القطبي، الفظ، الرنة)\n• Mountains: snow leopard, ibex, golden eagle (نمر الثلوج، الوعل، العقاب الذهبي)"
                   }
                 ]
               },
@@ -9207,7 +10180,7 @@ window.CURRICULUM_DATA = [
             "id": 30051,
             "page": 75,
             "heading": "Lesson 5: Please keep the rivers clean",
-            "text": "Lesson 5: Please keep the rivers clean\n\nA. Read the text and match the paragraphs to the topics.\na What needs to be done | b Water in Iraq | c The solution | d Water pollution in rivers\n\n1 Iraq, with its two great rivers running the length of the country, is unable to provide drinking water for most of its people. There are a lot fewer fish than there were before.\n\n2 The two rivers are polluted with sewage, rubbish and industrial waste. Millions of tonnes of waste go into the rivers and streams every year. This destroys the natural habitats of the wildlife and damages our beautiful rivers. It also causes huge damage to health.\n\n3 The river water must be safe for drinking, fishing, swimming and boating. We can make our rivers safer and healthier for wildlife and people. In fact, everyone should do something to keep the rivers clean. First, we must stop littering. We can make teams of volunteers to pick up the rubbish along the banks. The river will clean itself if we stop littering. Then, we can also lead river clean-up efforts. People can force the government to do something to stop sewage and waste from factories, hospitals and power stations flowing into the rivers.\n\n4 Remember – you are the solution to river pollution. If we want to have clean rivers, we must have clean minds.\n\nB. Find words in the text that match the definitions.\n• a person who does a job without pay\n• to drop rubbish\n• to add harmful things to water, etc.\n• places where animals live",
+            "text": "A. Read the text and match the paragraphs to the topics.\na What needs to be done | b Water in Iraq | c The solution | d Water pollution in rivers\n\n1 Iraq, with its two great rivers running the length of the country, is unable to provide drinking water for most of its people. There are a lot fewer fish than there were before.\n\n2 The two rivers are polluted with sewage, rubbish and industrial waste. Millions of tonnes of waste go into the rivers and streams every year. This destroys the natural habitats of the wildlife and damages our beautiful rivers. It also causes huge damage to health.\n\n3 The river water must be safe for drinking, fishing, swimming and boating. We can make our rivers safer and healthier for wildlife and people. In fact, everyone should do something to keep the rivers clean. First, we must stop littering. We can make teams of volunteers to pick up the rubbish along the banks. The river will clean itself if we stop littering. Then, we can also lead river clean-up efforts. People can force the government to do something to stop sewage and waste from factories, hospitals and power stations flowing into the rivers.\n\n4 Remember – you are the solution to river pollution. If we want to have clean rivers, we must have clean minds.\n\nB. Find words in the text that match the definitions.\n• a person who does a job without pay\n• to drop rubbish\n• to add harmful things to water, etc.\n• places where animals live",
             "sections": [
               {
                 "kind": "questions",
@@ -9232,8 +10205,36 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 110,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 110 و 111): حماية مياه الأنهار في العراق وتلويث المياه واقتراحات الاجتماع المدرسي والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 5: Please keep the rivers clean! (Activity Book pp. 110-111)\n\nExercise 1 (Page 110): Rivers of Iraq & Pollution Dynamics:\n• Two great rivers: The Tigris and Euphrates (دجلة والفرات).\n• Negative effects: Kills wildlife and fish, contaminates drinking water, destroys scenic beauty.\n• Clean-up actions: Stop dumping toxic wastewater, organize clean-ups, impose fines.\n• Leisure activities: Swimming, boating, fishing, picnicking.\n• Polluting facilities: Factories, hospitals, power stations, sewage outlets.\n\nExercise 2 & 3 (Pages 110-111): 'THE RIVERBANK NEEDS OUR HELP!' School Campaign.\n\nExercise 5 (Page 111): Evaluating Environmental Proposals at Student Meeting.",
+            "text": "Unit 7 Lesson 5: Please Keep the Rivers Clean! (Activity Book pp. 110–111)\n\nExercise A (Page 110): Read the text and match the paragraphs to the topics.\na. What needs to be done -> Paragraph [1 / 2 / 3 / 4] -> Paragraph 3 (الفقرة 3)\nb. Water in Iraq -> Paragraph [1 / 2 / 3 / 4] -> Paragraph 1 (الفقرة 1)\nc. The solution -> Paragraph [1 / 2 / 3 / 4] -> Paragraph 4 (الفقرة 4)\nd. Water pollution in rivers -> Paragraph [1 / 2 / 3 / 4] -> Paragraph 2 (الفقرة 2)\n\nExercise 1 (Page 110): Read the text in your Student's Book and answer the questions. Write short answers.\na. How many great rivers are there in Iraq? -> Two (The Tigris and the Euphrates - نهران هما دجلة والفرات)\nb. Name three negative effects of river pollution. -> 1. It destroys the natural habitats of the wildlife (يدمر المواطن الطبيعية للحياة البرية).\n2. It damages our beautiful rivers (يلحق الضرر بأنهارنا الجميلة).\n3. It causes huge damage to health / unable to provide drinking water (يسبب أضراراً جسيمة للصحة ويمنع توفير مياه الشرب).\nc. Name two things that can be done to clean up Iraq's rivers. -> 1. Stop littering and make teams of volunteers to pick up rubbish along the banks (وقف رمي النفايات وتشكيل فرق تطوعية لتنظيف الضفاف).\n2. Force the government to stop sewage and waste from factories, hospitals and power stations flowing into the rivers (منع تصريف مياه الصرف والمخلفات من المصانع والمستشفيات ومحطات الطاقة إلى الأنهار).\nd. Name two activities people can enjoy in clean rivers. -> Swimming and boating / fishing (السباحة وركوب القوارب وصيد الأسماك)\ne. Which three buildings create sewage and waste in the rivers? -> Factories, hospitals, and power stations (المصانع، المستشفيات، ومحطات توليد الطاقة الكهربائية)\n\nExercise 2 (Page 110): Read the school magazine article. Do you think it's a good idea?\nTHE RIVERBANK NEEDS OUR HELP!\nThe problem: As you know, the river runs past our school. It looks beautiful, but when you get close, you can see lots of rubbish and plastic. We want the birds and the fish to come back, and we want to be able to sit by the river, but everything is too dirty.\nThe plan: We want to organize a group of volunteers to pick up litter.\nThe future: It's not enough to pick up litter on just one day, we need to do it regularly. It's also important to stop people throwing litter. How can we keep the riverbank clean and safe so we and the wildlife can enjoy the beautiful river? Come and share your ideas and bring a friend.\nWhen: Wednesday 7th April, 2:30 p.m. | Where: School Hall\n\nDo you think it's a good idea? -> Yes, it is a great idea because organizing regular volunteer clean-ups and raising awareness will keep the riverbank clean and bring back birds and fish (نعم، إنها فكرة رائعة لأن التنظيف التطوعي المنتظم والتوعية سيعيدان النظافة لضفة النهر والطيور والأسماك).\n\nExercise 3 (Page 111): Answer the questions about the school article 'THE RIVERBANK NEEDS OUR HELP!'.\na. Why does the writer want to pick up litter? -> Because the riverbank is too dirty and ruined by plastic, and they want the birds and fish to return (لأن ضفة النهر مليئة بالبلاستيك ويريدون عودة الطيور والأسماك للبيئة النظيفة).\nb. What is the purpose of the meeting? -> To organize a volunteer group to pick up litter regularly and share ideas on keeping the river clean (لتشكيل فريق تطوعي دوري لجمع القمامة وحماية النهر باستمرار).\nc. Imagine the meeting is in your school. Will you go? Why/Why not? -> Yes, definitely! I want to help protect our city's river and keep the environment clean and safe for our community (نعم بالتأكيد؛ للمساهمة في حماية نهر مدينتنا وبيئتنا).\n\nExercise 4 (Page 111): Work with a partner. Make a list of your ideas to keep the riverbank clean.\nList of ideas to keep the riverbank clean: -> 1. Put more rubbish bins along the riverbank (وضع المزيد من حاويات القمامة على طول ضفة النهر).\n2. Put up clear warning signs: 'Do not drop litter!' (وضع لافتات تحذيرية: ممنوع رمي القمامة!).\n3. Organize weekly school volunteer clean-up groups (تنظيم فرق تطوعية مدرسية أسبوعية للتنظيف).\n4. Ask local authorities to fine polluters and stop factory waste (مطالبة الجهات المختصة بفرض غرامات ومنع مخلفات المصانع).\n\nExercise 5 (Page 111): Below are some of the things your schoolmates said at the meeting. Say if you agree or disagree and why. Make notes.\na. 'We need to get permission.' -> Agree. Official permission ensures student safety and community cooperation (أوافق؛ لضمان سلامة الطلبة والتنسيق الرسمي).\nb. 'Let's take photographs so we can compare before and after.' -> Agree. Before-and-after photos prove the success of the campaign and inspire others (أوافق؛ لإبراز التغيير الإيجابي وتحفيز الآخرين).\nc. 'What's the point? It'll be full of litter again next week!' -> Disagree. Continuous cleaning combined with awareness signs and bins will change public habits (أعارض؛ فالتوعية وتوفير الحاويات يغيران السلوكيات الخاطئة).\nd. 'The problem isn't the litter; the problem is the chemical factory nearby.' -> Partially agree. Both are harmful; individuals must clean litter while authorities stop industrial waste (أتفق جزئياً؛ فكلاهما ملوث، والمصانع تتطلب رقابة حكومية صارمة).\ne. 'We need to wear gloves and a mask.' -> Agree. Essential protective gear to prevent infections and cuts from sharp objects (أوافق تماماً؛ لحماية أيدينا من الجروح والملوثات والجراثيم).\nf. 'We can make some signs that say: \"Do not drop litter!\".' -> Agree. Clear signs remind visitors to keep the public park clean (أوافق؛ لتذكير رواد النهر بالحفاظ على النظافة).",
             "exercises": [
+              {
+                "id": "u7_l5_exA",
+                "num": "Exercise A (Page 110)",
+                "title": "Read the text and match the paragraphs to the topics.",
+                "title_ar": "اقرأ النص في كتاب الطالب (ص 75) وطابق الفقرات (1–4) مع العناوين (a–d):",
+                "questions": [
+                  {
+                    "q": "a. What needs to be done -> Paragraph [1 / 2 / 3 / 4]",
+                    "q_ar": "ما يجب القيام به:",
+                    "a": "Paragraph 3 (الفقرة 3)"
+                  },
+                  {
+                    "q": "b. Water in Iraq -> Paragraph [1 / 2 / 3 / 4]",
+                    "q_ar": "المياه في العراق:",
+                    "a": "Paragraph 1 (الفقرة 1)"
+                  },
+                  {
+                    "q": "c. The solution -> Paragraph [1 / 2 / 3 / 4]",
+                    "q_ar": "الحل:",
+                    "a": "Paragraph 4 (الفقرة 4)"
+                  },
+                  {
+                    "q": "d. Water pollution in rivers -> Paragraph [1 / 2 / 3 / 4]",
+                    "q_ar": "تلوث المياه في الأنهار:",
+                    "a": "Paragraph 2 (الفقرة 2)"
+                  }
+                ]
+              },
               {
                 "id": "u7_l5_ex1",
                 "num": "Exercise 1 (Page 110)",
@@ -9246,17 +10247,17 @@ window.CURRICULUM_DATA = [
                     "a": "Two (The Tigris and the Euphrates - نهران هما دجلة والفرات)"
                   },
                   {
-                    "q": "b. Name three negative effects of river pollution:",
+                    "q": "b. Name three negative effects of river pollution.",
                     "q_ar": "اذكر ثلاثة آثار سلبية لتلوث الأنهار:",
-                    "a": "1. Kills fish and river wildlife (قتل الأسماك والأحياء المائية).\n2. Harms human health and drinking water (الإضرار بصحة الإنسان ومياه الشرب).\n3. Spoils the beauty of nature (تشويه المظهر الجمالي الطبيعي)."
+                    "a": "1. It destroys the natural habitats of the wildlife (يدمر المواطن الطبيعية للحياة البرية).\n2. It damages our beautiful rivers (يلحق الضرر بأنهارنا الجميلة).\n3. It causes huge damage to health / unable to provide drinking water (يسبب أضراراً جسيمة للصحة ويمنع توفير مياه الشرب)."
                   },
                   {
-                    "q": "c. Name two things that can be done to clean up Iraq's rivers:",
+                    "q": "c. Name two things that can be done to clean up Iraq's rivers.",
                     "q_ar": "اذكر أمرين يمكن القيام بهما لتنظيف أنهار العراق:",
-                    "a": "1. Stop discharging untreated sewage and factory chemicals (منع تصريف مياه الصرف والمخلفات الصناعية).\n2. Pass strict laws against littering and organize community clean-up teams (سن قوانين صارمة ضد رمي النفايات وتنظيم حملات تنظيف)."
+                    "a": "1. Stop littering and make teams of volunteers to pick up rubbish along the banks (وقف رمي النفايات وتشكيل فرق تطوعية لتنظيف الضفاف).\n2. Force the government to stop sewage and waste from factories, hospitals and power stations flowing into the rivers (منع تصريف مياه الصرف والمخلفات من المصانع والمستشفيات ومحطات الطاقة إلى الأنهار)."
                   },
                   {
-                    "q": "d. Name two activities people can enjoy in clean rivers:",
+                    "q": "d. Name two activities people can enjoy in clean rivers.",
                     "q_ar": "اذكر نشاطين يستمتع بهما الناس عند نظافة الأنهار:",
                     "a": "Swimming and boating / fishing (السباحة وركوب القوارب وصيد الأسماك)"
                   },
@@ -9264,6 +10265,19 @@ window.CURRICULUM_DATA = [
                     "q": "e. Which three buildings create sewage and waste in the rivers?",
                     "q_ar": "ما هي المنشآت الثلاث التي تصرف المخلفات في الأنهار؟",
                     "a": "Factories, hospitals, and power stations (المصانع، المستشفيات، ومحطات توليد الطاقة الكهربائية)"
+                  }
+                ]
+              },
+              {
+                "id": "u7_l5_ex2",
+                "num": "Exercise 2 (Page 110)",
+                "title": "Read the school magazine article. Do you think it's a good idea?",
+                "title_ar": "اقرأ مقال المجلة المدرسية (ضفة النهر بحاجة إلى مساعدتنا!) وأبدِ رأيك فيه:",
+                "questions": [
+                  {
+                    "q": "THE RIVERBANK NEEDS OUR HELP!\nThe problem: As you know, the river runs past our school. It looks beautiful, but when you get close, you can see lots of rubbish and plastic. We want the birds and the fish to come back, and we want to be able to sit by the river, but everything is too dirty.\nThe plan: We want to organize a group of volunteers to pick up litter.\nThe future: It's not enough to pick up litter on just one day, we need to do it regularly. It's also important to stop people throwing litter. How can we keep the riverbank clean and safe so we and the wildlife can enjoy the beautiful river? Come and share your ideas and bring a friend.\nWhen: Wednesday 7th April, 2:30 p.m. | Where: School Hall\n\nDo you think it's a good idea?",
+                    "q_ar": "هل تعتقد أن هذه الحملة فكرة جيدة؟ ولماذا؟",
+                    "a": "Yes, it is a great idea because organizing regular volunteer clean-ups and raising awareness will keep the riverbank clean and bring back birds and fish (نعم، إنها فكرة رائعة لأن التنظيف التطوعي المنتظم والتوعية سيعيدان النظافة لضفة النهر والطيور والأسماك)."
                   }
                 ]
               },
@@ -9279,7 +10293,7 @@ window.CURRICULUM_DATA = [
                     "a": "Because the riverbank is too dirty and ruined by plastic, and they want the birds and fish to return (لأن ضفة النهر مليئة بالبلاستيك ويريدون عودة الطيور والأسماك للبيئة النظيفة)."
                   },
                   {
-                    "q": "b. What is the purpose of the meeting on Wednesday 7th April?",
+                    "q": "b. What is the purpose of the meeting?",
                     "q_ar": "ما هو الهدف من الاجتماع البيئي في قاعة المدرسة؟",
                     "a": "To organize a volunteer group to pick up litter regularly and share ideas on keeping the river clean (لتشكيل فريق تطوعي دوري لجمع القمامة وحماية النهر باستمرار)."
                   },
@@ -9291,9 +10305,22 @@ window.CURRICULUM_DATA = [
                 ]
               },
               {
+                "id": "u7_l5_ex4",
+                "num": "Exercise 4 (Page 111)",
+                "title": "Work with a partner. Make a list of your ideas to keep the riverbank clean.",
+                "title_ar": "اعمل مع زميل ودوّن قائمة بأفكاركم للحفاظ على نظافة ضفة النهر:",
+                "questions": [
+                  {
+                    "q": "List of ideas to keep the riverbank clean:",
+                    "q_ar": "قائمة الأفكار المقترحة للحفاظ على نظافة ضفة النهر:",
+                    "a": "1. Put more rubbish bins along the riverbank (وضع المزيد من حاويات القمامة على طول ضفة النهر).\n2. Put up clear warning signs: 'Do not drop litter!' (وضع لافتات تحذيرية: ممنوع رمي القمامة!).\n3. Organize weekly school volunteer clean-up groups (تنظيم فرق تطوعية مدرسية أسبوعية للتنظيف).\n4. Ask local authorities to fine polluters and stop factory waste (مطالبة الجهات المختصة بفرض غرامات ومنع مخلفات المصانع)."
+                  }
+                ]
+              },
+              {
                 "id": "u7_l5_ex5",
                 "num": "Exercise 5 (Page 111)",
-                "title": "Below are some things your schoolmates said at the meeting. Say if you agree or disagree and why.",
+                "title": "Below are some of the things your schoolmates said at the meeting. Say if you agree or disagree and why. Make notes.",
                 "title_ar": "بين موافقتك أو معارضتك لآراء الزملاء في الاجتماع البيئي مع توضيح السبب:",
                 "questions": [
                   {
@@ -9345,7 +10372,7 @@ window.CURRICULUM_DATA = [
             "id": 30061,
             "page": 76,
             "heading": "Lesson 6: A warmer world",
-            "text": "Lesson 6: A warmer world\n\nSun -> heat -> Earth / Earth's atmosphere\nWhat does the picture tell you?\n\nA. Read an interview with a scientist. Find some results of a warmer world.\n\nIs the world getting warmer?\nYes, it is.\n\nWhy is this happening?\nThere may be other causes, but it's mainly our fault.\n\nWhy is it our fault?\nWe're burning fuels like coal, gas, oil and wood. And we're driving cars.\n\nI don't understand.\nAll these produce gases that trap heat in the Earth's atmosphere.\n\nIf the world gets warmer, what will happen?\nThe ice caps will melt, so the sea level will rise. This means some land will disappear. Also, it's possible that the weather will change.\n\nIn what way?\nWe might have hotter summers and wetter winters. In some hot countries, there may be less rain, and some farmland might become desert.\n\nWill all this happen soon?\nSome things are already happening, but others may take 30 or 40 years.\n\nCan we stop it happening?\nWe can if we want to.\n\nWhat can be done to stop the world getting warmer? Do you think it should be done? Do you think it will be done?\n\nmay and might\nWe use may and might to say there is a chance that something is true or that it is possible something will happen. Both are used to talk about the present or future.\nMight is less certain than may.\nExamples: I may not be at school tomorrow.\nIt might be too windy to go sailing this afternoon.",
+            "text": "Sun -> heat -> Earth / Earth's atmosphere\nWhat does the picture tell you?\n\nA. Read an interview with a scientist. Find some results of a warmer world.\n\nIs the world getting warmer?\nYes, it is.\n\nWhy is this happening?\nThere may be other causes, but it's mainly our fault.\n\nWhy is it our fault?\nWe're burning fuels like coal, gas, oil and wood. And we're driving cars.\n\nI don't understand.\nAll these produce gases that trap heat in the Earth's atmosphere.\n\nIf the world gets warmer, what will happen?\nThe ice caps will melt, so the sea level will rise. This means some land will disappear. Also, it's possible that the weather will change.\n\nIn what way?\nWe might have hotter summers and wetter winters. In some hot countries, there may be less rain, and some farmland might become desert.\n\nWill all this happen soon?\nSome things are already happening, but others may take 30 or 40 years.\n\nCan we stop it happening?\nWe can if we want to.\n\nWhat can be done to stop the world getting warmer? Do you think it should be done? Do you think it will be done?\n\nmay and might\nWe use may and might to say there is a chance that something is true or that it is possible something will happen. Both are used to talk about the present or future.\nMight is less certain than may.\nExamples: I may not be at school tomorrow.\nIt might be too windy to go sailing this afternoon.",
             "sections": [
               {
                 "kind": "tips",
@@ -9380,7 +10407,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 112,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 112 و 113): الاحتباس الحراري وقاعدة الاحتمالية may و might وخطوات حماية المناخ والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 6: A warmer world (Activity Book pp. 112-113)\n\nExercise 1 (Page 112): Global Warming Questions:\n• Scientific proof: Global temperatures are recorded rising.\n• Burning fossil fuels (petrol, coal, gas) produces greenhouse gases trapping heat.\n• Melting polar ice raises sea levels, threatening coastal areas.\n• Impact on Iraq: More heatwaves, severe droughts, and dust storms.\n\nExercise 2 (Page 112): Word Order with Modals of Possibility (may / might):\nSubject + may/might + base verb (infinitive).\n\nExercise 4 (Page 113): Climate Action Commitments (I will / won't / may / might).",
+            "text": "Unit 7 Lesson 6: A Warmer World (Activity Book pp. 112–113)\n\nExercise 1 (Page 112): Answer the questions about the text 'A warmer world' in your Student's Book.\na. Do we know that the world is getting warmer? -> Yes, we do (نعم، تشير السجلات العلمية إلى ذلك).\nb. Why do cars make the world warmer? -> Because they burn fuel and produce gases that trap heat in the Earth's atmosphere (لأنها تحرق الوقود وتنتج غازات تحبس الحرارة في الغلاف الجوي).\nc. What do we get when ice melts? -> Water (نحصل على الماء الذي يتدفق إلى البحار والمحيطات).\nd. Why will the sea level rise? -> Because the ice caps will melt into the sea (بسبب ذوبان القمم الجليدية).\ne. Which of the fuels do you think factories burn? -> Coal, gas and oil (and wood) (الفحم، والغاز، والنفط، والخشب).\nf. Do you think factories will stop using them? -> No, probably not soon, because factories need energy, unless they switch to clean renewable energy like solar and wind power (على الأرجح لن تتوقف قريباً لحاجتها إلى الطاقة، ما لم تتحول إلى الطاقة النظيفة المتجددة).\ng. If the world carries on getting warmer, what might happen to Iraq? -> We might have hotter summers and less rain, and some farmland might become desert (as well as droughts and dust storms) (قد نشهد صيفاً أشد حرارة وأمطاراً أقل، وقد تتحول بعض الأراضي الزراعية إلى صحراء).\n\nExercise 2 (Page 112): Put the words in the correct order to make sentences.\na. my / be / arm / I / broken / might / think / ! -> I think my arm might be broken!\nb. might / There / life / on / Mars / be -> There might be life on Mars.\nc. with / to / be / homework / your / able / I / help / you / may -> I may be able to help you with your homework.\nd. think / this / bag / might / I / be / your -> I think this might be your bag.\ne. are / may / grey, / it / very / The / clouds / rain -> The clouds are very grey, it may rain.\nf. pass / might / study, / If / you / not / don't / you -> If you don't study, you might not pass.\ng. may / job / offer / think / me / I / they / the -> I think they may offer me the job.\n\nExercise 3 (Page 113): Complete the sentences. Use may or might.\na. If my friend visits me today, we ________. -> may play football / might study together / may watch a film (قد نلعب كرة القدم أو ندرس معاً).\nb. If the weather is good at the weekend, ________. -> we may go for a picnic / we might go to the park (قد نذهب في نزهة أو إلى المتنزه).\n\nExercise 4 (Page 113): What can you do to reduce the effects of climate change? Look at the list below. Write sentences using the phrases from the box.\n[Box: I may | I may not | I might | I might not | I will | I won't]\na. Eat less meat -> -> I might eat less meat to help reduce agricultural greenhouse emissions.\nb. Use less water -> -> I will use less water by turning off the tap while brushing my teeth.\nc. Recycle more -> -> I will recycle more plastic containers, paper, and aluminium cans at home.\nd. Turn off the lights when I leave the room -> -> I will always turn off the lights and air conditioner when I leave a room.\ne. Use public transport more often -> -> I may use public transport instead of asking for a car ride.\nf. Walk more often -> -> I will walk to school and nearby shops every day.\ng. Use fewer plastic bottles -> -> I won't buy single-use plastic water bottles; I will carry a refillable flask.\nh. Eat more food grown locally -> -> I will eat more delicious fruits and vegetables grown locally in Iraq.",
             "exercises": [
               {
                 "id": "u7_l6_ex1",
@@ -9390,33 +10417,38 @@ window.CURRICULUM_DATA = [
                 "questions": [
                   {
                     "q": "a. Do we know that the world is getting warmer?",
-                    "q_ar": "هل نعلم على وجه اليقين أن كوكب الأرض يزداد دفئاً؟",
-                    "a": "Yes, scientists have recorded rising global temperatures over the last century (نعم، تؤكد السجلات العلمية ارتفاع درجات الحرارة العالمية باطراد)."
+                    "q_ar": "هل نعلم أن كوكب الأرض يزداد دفئاً؟",
+                    "a": "Yes, we do (نعم، تشير السجلات العلمية إلى ذلك)."
                   },
                   {
                     "q": "b. Why do cars make the world warmer?",
-                    "q_ar": "لماذا تساهم عوادم السيارات في تسخين الغلاف الجوي؟",
-                    "a": "Because burning petrol releases carbon dioxide and greenhouse gases that trap heat in the atmosphere (لأن احتراق الوقود يطلق غازات الدفيئة التي تحبس الحرارة)."
+                    "q_ar": "لماذا تجعل السيارات العالم أكثر دفئاً؟",
+                    "a": "Because they burn fuel and produce gases that trap heat in the Earth's atmosphere (لأنها تحرق الوقود وتنتج غازات تحبس الحرارة في الغلاف الجوي)."
                   },
                   {
                     "q": "c. What do we get when ice melts?",
-                    "q_ar": "ماذا ينتج عن ذوبان الجليد في القطبين؟",
-                    "a": "Water that flows into the oceans (مياه تتدفق إلى المحيطات والبحار)."
+                    "q_ar": "ماذا نحصل عندما يذوب الجليد؟",
+                    "a": "Water (نحصل على الماء الذي يتدفق إلى البحار والمحيطات)."
                   },
                   {
                     "q": "d. Why will the sea level rise?",
-                    "q_ar": "لماذا سيرتفع منسوب مياه البحار والمحيطات؟",
-                    "a": "Because massive glaciers and polar ice caps are melting into the oceans (بسبب ذوبان كميات هائلة من الجليد القطبي وصبها في المحيطات)."
+                    "q_ar": "لماذا سيرتفع منسوب مياه البحر؟",
+                    "a": "Because the ice caps will melt into the sea (بسبب ذوبان القمم الجليدية)."
                   },
                   {
                     "q": "e. Which of the fuels do you think factories burn?",
-                    "q_ar": "ما هي أنواع الوقود الأحفوري التي تحرقها المصانع ومحطات الطاقة؟",
-                    "a": "Coal, oil, and natural gas (الفحم، والنفط، والغاز الطبيعي)."
+                    "q_ar": "أيّاً من أنواع الوقود تعتقد أن المصانع تحرقه؟",
+                    "a": "Coal, gas and oil (and wood) (الفحم، والغاز، والنفط، والخشب)."
                   },
                   {
-                    "q": "f. If the world carries on getting warmer, what might happen to Iraq?",
-                    "q_ar": "إذا استمر كوكب الأرض في الاحترار، ماذا قد يحدث للعراق؟",
-                    "a": "Iraq might face severe droughts, extreme summer heatwaves, water shortages, and frequent dust storms (قد يواجه العراق موجات جفاف حادة، وعواصف ترابية، ونقصاً في المياه)."
+                    "q": "f. Do you think factories will stop using them?",
+                    "q_ar": "هل تعتقد أن المصانع ستتوقف عن استخدامها؟",
+                    "a": "No, probably not soon, because factories need energy, unless they switch to clean renewable energy like solar and wind power (على الأرجح لن تتوقف قريباً لحاجتها إلى الطاقة، ما لم تتحول إلى الطاقة النظيفة المتجددة)."
+                  },
+                  {
+                    "q": "g. If the world carries on getting warmer, what might happen to Iraq?",
+                    "q_ar": "إذا استمر العالم في الاحترار، ماذا قد يحدث للعراق؟",
+                    "a": "We might have hotter summers and less rain, and some farmland might become desert (as well as droughts and dust storms) (قد نشهد صيفاً أشد حرارة وأمطاراً أقل، وقد تتحول بعض الأراضي الزراعية إلى صحراء)."
                   }
                 ]
               },
@@ -9464,9 +10496,27 @@ window.CURRICULUM_DATA = [
                 ]
               },
               {
+                "id": "u7_l6_ex3",
+                "num": "Exercise 3 (Page 113)",
+                "title": "Complete the sentences. Use may or might.",
+                "title_ar": "أكمل الجمل التالية باستخدام may أو might:",
+                "questions": [
+                  {
+                    "q": "a. If my friend visits me today, we ________.",
+                    "q_ar": "إذا زارني صديقي اليوم، فقد ________.",
+                    "a": "may play football / might study together / may watch a film (قد نلعب كرة القدم أو ندرس معاً)."
+                  },
+                  {
+                    "q": "b. If the weather is good at the weekend, ________.",
+                    "q_ar": "إذا كان الطقس جميلاً في عطلة نهاية الأسبوع، ________.",
+                    "a": "we may go for a picnic / we might go to the park (قد نذهب في نزهة أو إلى المتنزه)."
+                  }
+                ]
+              },
+              {
                 "id": "u7_l6_ex4",
                 "num": "Exercise 4 (Page 113)",
-                "title": "What can you do to reduce the effects of climate change? Write sentences using the phrases from the box.",
+                "title": "What can you do to reduce the effects of climate change? Look at the list below. Write sentences using the phrases from the box.",
                 "title_ar": "ماذا يمكنك فعله للحد من التغير المناخي؟ اكتب جملاً باستخدام will, won't, may, might:",
                 "words_box": [
                   "I may",
@@ -9536,7 +10586,7 @@ window.CURRICULUM_DATA = [
             "id": 30071,
             "page": 77,
             "heading": "Lesson 7: Throwing things away",
-            "text": "Lesson 7: Throwing things away\n\nA. Look at the pictures and answer the questions.\nThe people in the pictures are being wasteful.\nWhat reasons do you think they give?\nWhat do you think a careful person says to each of them?\n(Pictures 1, 2, 3)\n\nB. Now listen and check your ideas.\n\nC. Tell the people what to do.\nDon't drop litter in the street!\n1 throw/out of your car\n2 drop/in the park\n3 leave/on the beach",
+            "text": "A. Look at the pictures and answer the questions.\nThe people in the pictures are being wasteful.\nWhat reasons do you think they give?\nWhat do you think a careful person says to each of them?\n(Pictures 1, 2, 3)\n\nB. Now listen and check your ideas.\n\nC. Tell the people what to do.\n\nDon't drop litter in the street!\n1 throw/out of your car\n2 drop/in the park\n3 leave/on the beach",
             "sections": [
               {
                 "kind": "questions",
@@ -9556,28 +10606,76 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 114,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 114 و 115): الحد من النفايات (Waste not, want not) ومقال تنظيف ضفاف النهر والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 7: Throwing things away (Activity Book pp. 114-115)\n\nExercise 1 (Page 114 - Track 54): Responsible Reusing & Recycling Advice:\n• Tamara: Bought a new phone; father advises donating old one or recycling electronics.\n• James: Outgrown clothes; mother advises giving them to a local charity shop.\n• Nasser: Old textbooks and notebooks; Kamal advises passing them to younger students.\n\nProverb: 'Waste not, want not' (لا تسرف ولا تهدر كي لا تحتاج).\n\nExercise 3 (Page 115): Writing an Article on the Riverbank Clean-up Campaign for the school magazine.",
+            "text": "Unit 7 Lesson 7: Throwing Things Away (Activity Book pp. 114–115)\n\nExercise 1 (Page 114): Listen again and write notes. (Track 54)\na. What is Tamara's reason? -> She took too much food and can't eat it (أخذت طعاماً أكثر مما تستطيع أكله).\nb. What is her father's advice? -> To think of hungry people around the world next time and not waste food (أن تفكر بالجياع حول العالم في المرة القادمة ولا تسرف في الطعام).\nc. What is James' reason? -> He says they have plenty of water (يقول إن لديهم الكثير من الماء).\nd. What is his mother's advice? -> To turn the tap off because they may not always have plenty of water (أن يغلق الصنبور لأن الماء قد لا يبقى متوفراً بكثرة دائماً).\ne. What is Nasser's reason? -> He thinks having all the lights blazing looks lovely (يعتقد أن إضاءة جميع المصابيح تبدو جميلة).\nf. What is Kamal's advice? -> To switch most of the lights off and not waste electricity ('Waste not, want not!') (أن يطفئ معظم الأضواء ولا يهدر الكهرباء: من لا يسرف لا يفتقر).\n\nExercise 2 (Page 114): Read and answer the questions. Then ask a partner. (Waste not, want not!)\nWaste not, want not! This is an English saying. Is there an Arabic saying like this one? -> نعم، مثل: «لا تسرف ولو كنت على نهر جارٍ» أو «من لا يُبذّر لا يفتقر» / «القرش الأبيض ينفع في اليوم الأسود».\na. Do you leave the water running when you brush your teeth? [Sometimes / Always / Never] -> Never (أبداً - أغلق الصنبور أثناء تفريش الأسنان للحفاظ على الماء).\nb. Do you switch off the light when you leave a room? [Sometimes / Always / Never] -> Always (دائماً - أطفئ الأضواء عند مغادرة أي غرفة لتوفير الكهرباء).\nc. Do you leave food on your plate? [Sometimes / Always / Never] -> Never (أبداً - آخذ حاجتي فقط من الطعام ولا أترك بقايا).\nd. Do you throw away things when there is nothing wrong with them? [Sometimes / Always / Never] -> Never (أبداً - أعيد استخدامها أو أتبرع بها لمن يحتاجها).\n\nExercise 3 (Page 115): Write an article for the school magazine about your experience in the riverbank clean-up campaign.\nModel Article for School Magazine (مقال صحفي نموذجي معتمد): -> Our Riverbank Clean-Up Day\nBy Ali Hassan\n\nLast Wednesday afternoon, over fifty eager students and teachers from our school gathered by the Tigris riverbank for a special clean-up campaign. The area was previously littered with plastic bags, drink cans, and discarded food containers, which spoiled the natural beauty and harmed local wildlife.\n\nWearing old comfortable clothes, sturdy trainers, and protective gloves, and carrying heavy-duty sacks, we spent two hours collecting rubbish along the water's edge. Despite the hot weather, everyone worked with great enthusiasm and team spirit. In total, we collected over 60 large bags of litter, which were safely transported to the recycling centre.\n\nBy 4:30 p.m., the riverbank looked immaculate, green, and inviting once more. In my opinion, this campaign taught us that keeping Iraq clean is our collective duty. We plan to organize monthly clean-ups and put up educational signs to encourage visitors to protect our beloved river.",
             "exercises": [
               {
                 "id": "u7_l7_ex1",
                 "num": "Exercise 1 (Page 114)",
-                "title": "Listen again (Track 54) and write notes about what Tamara, James, and Nasser should do.",
-                "title_ar": "استمع للتسجيل ودون ملاحظات عن نصائح ترشيد الاستهلاك وإعادة التدوير:",
+                "title": "Listen again and write notes. (Track 54)",
+                "title_ar": "استمع مرة أخرى إلى التسجيل (54) ودوّن ملاحظات:",
                 "questions": [
                   {
-                    "q": "a. What is Tamara's reason? | b. What is her father's advice?",
-                    "q_ar": "سبب تمارا ونصيحة والدها:",
-                    "a": "• Reason: She bought a new mobile phone and wants to throw the old one away.\n• Father's advice: She shouldn't throw it in the rubbish; she can give it to her younger cousin or take it to an electronic recycling point."
+                    "q": "a. What is Tamara's reason?",
+                    "q_ar": "ما سبب تمارا (لترك الطعام في صحنها)؟",
+                    "a": "She took too much food and can't eat it (أخذت طعاماً أكثر مما تستطيع أكله)."
                   },
                   {
-                    "q": "c. What is James' reason? | d. What is his mother's advice?",
-                    "q_ar": "سبب جيمس ونصيحة والدته:",
-                    "a": "• Reason: He has lots of good clothes that are now too small for him.\n• Mother's advice: Take them neatly to a charity shop so other families can benefit from them."
+                    "q": "b. What is her father's advice?",
+                    "q_ar": "ما نصيحة والدها؟",
+                    "a": "To think of hungry people around the world next time and not waste food (أن تفكر بالجياع حول العالم في المرة القادمة ولا تسرف في الطعام)."
                   },
                   {
-                    "q": "e. What is Nasser's reason? | f. What is Kamal's advice?",
-                    "q_ar": "سبب ناصر ونصيحة كمال:",
-                    "a": "• Reason: He has finished his school exams and has piles of old textbooks and paper notebooks.\n• Kamal's advice: Pass the textbooks on to younger students who need them, and put paper notes in the recycling bin."
+                    "q": "c. What is James' reason?",
+                    "q_ar": "ما سبب جيمس (لترك صنبور الماء مفتوحاً)؟",
+                    "a": "He says they have plenty of water (يقول إن لديهم الكثير من الماء)."
+                  },
+                  {
+                    "q": "d. What is his mother's advice?",
+                    "q_ar": "ما نصيحة والدته؟",
+                    "a": "To turn the tap off because they may not always have plenty of water (أن يغلق الصنبور لأن الماء قد لا يبقى متوفراً بكثرة دائماً)."
+                  },
+                  {
+                    "q": "e. What is Nasser's reason?",
+                    "q_ar": "ما سبب ناصر (لإبقاء جميع الأضواء مشتعلة)؟",
+                    "a": "He thinks having all the lights blazing looks lovely (يعتقد أن إضاءة جميع المصابيح تبدو جميلة)."
+                  },
+                  {
+                    "q": "f. What is Kamal's advice?",
+                    "q_ar": "ما نصيحة كمال؟",
+                    "a": "To switch most of the lights off and not waste electricity ('Waste not, want not!') (أن يطفئ معظم الأضواء ولا يهدر الكهرباء: من لا يسرف لا يفتقر)."
+                  }
+                ]
+              },
+              {
+                "id": "u7_l7_ex2",
+                "num": "Exercise 2 (Page 114)",
+                "title": "Read and answer the questions. Then ask a partner. (Waste not, want not!)",
+                "title_ar": "اقرأ المثل الإنجليزي وأجب عن أسئلة الاستبيان بصدق ثم اسأل زميلك (لا تسرف كي لا تفتقر):",
+                "questions": [
+                  {
+                    "q": "Waste not, want not! This is an English saying. Is there an Arabic saying like this one?",
+                    "q_ar": "هل يوجد مثل أو حكمة عربية مشابهة للمثل الإنجليزي (Waste not, want not!)؟",
+                    "a": "نعم، مثل: «لا تسرف ولو كنت على نهر جارٍ» أو «من لا يُبذّر لا يفتقر» / «القرش الأبيض ينفع في اليوم الأسود»."
+                  },
+                  {
+                    "q": "a. Do you leave the water running when you brush your teeth? [Sometimes / Always / Never]",
+                    "q_ar": "هل تترك الماء جارياً عند تنظيف أسنانك؟",
+                    "a": "Never (أبداً - أغلق الصنبور أثناء تفريش الأسنان للحفاظ على الماء)."
+                  },
+                  {
+                    "q": "b. Do you switch off the light when you leave a room? [Sometimes / Always / Never]",
+                    "q_ar": "هل تطفئ المصباح عند مغادرة الغرفة؟",
+                    "a": "Always (دائماً - أطفئ الأضواء عند مغادرة أي غرفة لتوفير الكهرباء)."
+                  },
+                  {
+                    "q": "c. Do you leave food on your plate? [Sometimes / Always / Never]",
+                    "q_ar": "هل تترك طعاماً في صحنك؟",
+                    "a": "Never (أبداً - آخذ حاجتي فقط من الطعام ولا أترك بقايا)."
+                  },
+                  {
+                    "q": "d. Do you throw away things when there is nothing wrong with them? [Sometimes / Always / Never]",
+                    "q_ar": "هل ترمي أشياء صالحة للاستعمال لا عيب فيها؟",
+                    "a": "Never (أبداً - أعيد استخدامها أو أتبرع بها لمن يحتاجها)."
                   }
                 ]
               },
@@ -9590,7 +10688,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "Model Article for School Magazine (مقال صحفي نموذجي معتمد):",
                     "q_ar": "المقال الصحفي النموذجي المعتمد لحملة النظافة النهرية:",
-                    "a": "Our Riverbank Clean-Up Day\nBy Ali Hassan\n\nLast Wednesday afternoon, over fifty eager students and teachers from our school gathered by the Tigris riverbank for a special clean-up campaign. The area was previously littered with plastic bags, drink cans, and discarded food containers, which spoiled the natural beauty and harmed local wildlife.\n\nWearing protective gloves and carrying heavy-duty sacks, we spent two hours collecting rubbish along the water's edge. Despite the hot weather, everyone worked with great enthusiasm and team spirit. In total, we collected over 60 large bags of litter, which were safely transported to the recycling centre.\n\nBy 4:30 p.m., the riverbank looked immaculate, green, and inviting once more. In my opinion, this campaign taught us that keeping Iraq clean is our collective duty. We plan to organize monthly clean-ups and put up educational signs to encourage visitors to protect our beloved river."
+                    "a": "Our Riverbank Clean-Up Day\nBy Ali Hassan\n\nLast Wednesday afternoon, over fifty eager students and teachers from our school gathered by the Tigris riverbank for a special clean-up campaign. The area was previously littered with plastic bags, drink cans, and discarded food containers, which spoiled the natural beauty and harmed local wildlife.\n\nWearing old comfortable clothes, sturdy trainers, and protective gloves, and carrying heavy-duty sacks, we spent two hours collecting rubbish along the water's edge. Despite the hot weather, everyone worked with great enthusiasm and team spirit. In total, we collected over 60 large bags of litter, which were safely transported to the recycling centre.\n\nBy 4:30 p.m., the riverbank looked immaculate, green, and inviting once more. In my opinion, this campaign taught us that keeping Iraq clean is our collective duty. We plan to organize monthly clean-ups and put up educational signs to encourage visitors to protect our beloved river."
                   }
                 ]
               }
@@ -9611,7 +10709,7 @@ window.CURRICULUM_DATA = [
             "id": 30081,
             "page": 78,
             "heading": "Lesson 8: The moving desert",
-            "text": "Lesson 8: The moving desert\n\nA. Read the newspaper article and answer the questions.\n1 What are the main causes of the moving desert?\n2 What is the good news?\n\nTHE MOVING DESERT\nThe moving desert is a danger from which many countries around the world suffer. It is caused by social, political, economic or natural factors. It harms both the environment and the people who live there. It damages all aspects of life and is a challenge to many in Iraq.\nThousands of donams* in Iraq are lost every year as a result of the moving desert. This causes many problems to the environment, the economy and society. Moving sand dunes are one of these problems. Sand storms, low rainfall, tree cutting and burning oil wells have all made many parts of Iraq a dry zone. Many fertile areas have disappeared. The desert is moving and expanding. This is happening in Al Anbar, west Karbala, west Muthanna, west Nasiriya and west Basra.\nOne way to stop the moving desert in Iraq is to start 'green belt' projects. There are two projects already, in west Al Anbar and west Karbala.\nThe marshes in the south were drained in the 1990s, and very few plants survived. The wetlands turned into dust, which moves when it is blown by the wind – a moving desert. Today, the marshlands tell a different story, and the picture is improving. Fresh water now flows into some of the dry areas, and as a result, the wildlife is beginning to return. Much of the land is now covered with water, as it was many years ago.\n\n* A donam is a unit of land area equivalent to 2,500 m².\n\nB. Talk about the questions.\n• What do you think will happen if people don't do anything?\n• What happens to the wildlife when the desert moves?\n• Think of more 'green belt' projects. What else would help?",
+            "text": "A. Read the newspaper article and answer the questions.\n1 What are the main causes of the moving desert?\n2 What is the good news?\n\nTHE MOVING DESERT\nThe moving desert is a danger from which many countries around the world suffer. It is caused by social, political, economic or natural factors. It harms both the environment and the people who live there. It damages all aspects of life and is a challenge to many in Iraq.\nThousands of donams* in Iraq are lost every year as a result of the moving desert. This causes many problems to the environment, the economy and society. Moving sand dunes are one of these problems.\nSand storms, low rainfall, tree cutting and burning oil wells have all made many parts of Iraq a dry zone. Many fertile areas have disappeared. The desert is moving and expanding. This is happening in Al Anbar, west Karbala, west Muthanna, west Nasiriya and west Basra.\nOne way to stop the moving desert in Iraq is to start 'green belt' projects. There are two projects already, in west Al Anbar and west Karbala.\nThe marshes in the south were drained in the 1990s, and very few plants survived. The wetlands turned into dust, which moves when it is blown by the wind – a moving desert.\nToday, the marshlands tell a different story, and the picture is improving. Fresh water now flows into some of the dry areas, and as a result, the wildlife is beginning to return. Much of the land is now covered with water, as it was many years ago.\n\n* A donam is a unit of land area equivalent to 2,500 m².\n\nB. Talk about the questions.\n• What do you think will happen if people don't do anything?\n• What happens to the wildlife when the desert moves?\n• Think of more 'green belt' projects. What else would help?",
             "sections": [
               {
                 "kind": "questions",
@@ -9621,7 +10719,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "reading",
                 "title": "نص القراءة (Reading)",
-                "text": "THE MOVING DESERT\nThe moving desert is a danger from which many countries around the world suffer. It is caused by social, political, economic or natural factors. It harms both the environment and the people who live there. It damages all aspects of life and is a challenge to many in Iraq.\nThousands of donams* in Iraq are lost every year as a result of the moving desert. This causes many problems to the environment, the economy and society. Moving sand dunes are one of these problems. Sand storms, low rainfall, tree cutting and burning oil wells have all made many parts of Iraq a dry zone. Many fertile areas have disappeared. The desert is moving and expanding. This is happening in Al Anbar, west Karbala, west Muthanna, west Nasiriya and west Basra.\nOne way to stop the moving desert in Iraq is to start 'green belt' projects. There are two projects already, in west Al Anbar and west Karbala.\nThe marshes in the south were drained in the 1990s, and very few plants survived. The wetlands turned into dust, which moves when it is blown by the wind – a moving desert. Today, the marshlands tell a different story, and the picture is improving. Fresh water now flows into some of the dry areas, and as a result, the wildlife is beginning to return. Much of the land is now covered with water, as it was many years ago."
+                "text": "THE MOVING DESERT\nThe moving desert is a danger from which many countries around the world suffer. It is caused by social, political, economic or natural factors. It harms both the environment and the people who live there. It damages all aspects of life and is a challenge to many in Iraq.\nThousands of donams* in Iraq are lost every year as a result of the moving desert. This causes many problems to the environment, the economy and society. Moving sand dunes are one of these problems.\nSand storms, low rainfall, tree cutting and burning oil wells have all made many parts of Iraq a dry zone. Many fertile areas have disappeared. The desert is moving and expanding. This is happening in Al Anbar, west Karbala, west Muthanna, west Nasiriya and west Basra.\nOne way to stop the moving desert in Iraq is to start 'green belt' projects. There are two projects already, in west Al Anbar and west Karbala.\nThe marshes in the south were drained in the 1990s, and very few plants survived. The wetlands turned into dust, which moves when it is blown by the wind – a moving desert.\nToday, the marshlands tell a different story, and the picture is improving. Fresh water now flows into some of the dry areas, and as a result, the wildlife is beginning to return. Much of the land is now covered with water, as it was many years ago."
               },
               {
                 "kind": "tips",
@@ -9641,8 +10739,26 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 116,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 116 و 117): الصحراء المتحركة ومكافحة التصحر في العراق وتجارب زراعة الأشجار العالمية والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 8: The moving desert (Activity Book pp. 116-117)\n\nExercise 1 (Page 116): Contextual Definitions from Student's Book:\n• desert: an area of land where nothing grows.\n• wildlife: animals and plants.\n• habitat: the place where plants and animals live.\n• drained: to have water removed.\n• problem: a difficult situation.\n• fertile: able to support plants and crops.\n• team: an organized group of people.\n• tract: an area of land.\n\nExercise 2 (Page 116): Desertification in Iraq & The Marshes.\n\nExercise 3 (Page 117): Tree-Planting Initiatives (Ethiopia Campaign & Jadev Payeng's 40-year forest).",
+            "text": "Unit 7 Lesson 8: The Moving Desert (Activity Book pp. 116–117)\n\nExercise A (Page 116): Read the newspaper article and answer the questions.\n1. What are the main causes of the moving desert? -> Social, political, economic or natural factors: sand storms, low rainfall, tree cutting, burning oil wells, and draining the marshes in the south (عوامل اجتماعية وسياسية واقتصادية وطبيعية: العواصف الرملية، قلة الأمطار، قطع الأشجار، حرق آبار النفط، وتجفيف الأهوار في الجنوب).\n2. What is the good news? -> Two 'green belt' projects have already started (in west Al Anbar and west Karbala), and fresh water now flows back into some dry marsh areas so wildlife is beginning to return (بدء مشروعي الحزام الأخضر في غرب الأنبار وغرب كربلاء، وعودة المياه العذبة إلى بعض مناطق الأهوار الجافة وعودة الحياة البرية إليها).\n\nExercise 1 (Page 116): Find words in the article in your Student's Book that mean the same as the definitions.\na. an area of land where nothing grows -> -> desert (صحراء)\nb. animals and plants -> -> wildlife (الحياة البرية / الكائنات الحية)\nc. the place where plants and animals live -> -> environment (البيئة / الموطن الطبيعي - وردت في نص ص 78)\nd. to have water removed -> -> drained (مُجفَّف / مصرَّف المياه)\ne. a difficult situation -> -> challenge (تحدٍ / موقف صعب - أو problems)\nf. able to support plants and crops -> -> fertile (أرض خصبة ومنتجة)\ng. an organized group of people -> -> society (المجتمع - وردت في نص ص 78)\nh. an area of land -> -> zone / area (منطقة أو مساحة من الأرض - وردت في نص ص 78)\n\nExercise 2 (Page 116): Now write short answers to the questions about the moving desert in Iraq.\na. List three places in Iraq which are affected by the moving desert. -> Al Anbar, west Karbala, west Muthanna (also west Nasiriya and west Basra) (الأنبار، غرب كربلاء، غرب المثنى، غرب الناصرية، وغرب البصرة).\nb. What happens to the land when the desert moves? -> Fertile agricultural topsoil is buried under sand and becomes barren desert (تُطمر التربة الخصبة وتتحول إلى أراضٍ بور غير صالحة للزراعة).\nc. What is the best way to stop the desert moving? -> Planting green belts of trees and vegetation (إنشاء الأحزمة الخضراء وزراعة مصدات الأشجار والنباتات).\nd. When were the marshes drained? -> In the 1990s (في حقبة التسعينيات من القرن الماضي).\ne. Are the marshes still dry today? -> No, fresh water now flows into some of the dry areas, and much of the land is covered with water again (لا، فالمياه العذبة تتدفق الآن إلى بعض المناطق الجافة، وأصبحت مساحة كبيرة من الأرض مغطاة بالمياه كما كانت قبل سنوات).\n\nExercise 3 (Page 117): Read three newspaper articles and answer the questions.\na. Why do you think Ethiopia needed a tree-planting campaign? Could Iraq do something similar? -> Ethiopia suffered from massive forest loss and soil erosion. Yes, Iraq can definitely plant millions of date palms and desert trees to create protective green belts against dust storms.\nb. What do you think 'crazy' means? Tick (✓) the correct meaning. [very clever / not normal / incredible] -> not normal (غير عادي)\nc. Why did the villagers say Jadev was crazy? -> Because he started planting trees alone on a dry, barren sandbar in the river until it turned into a huge thriving forest full of wildlife!\nd. Why are trees like babies? -> Because they are delicate and need constant watering, care, and protection until they grow deep roots and survive on their own (لأنها رقيقة وتحتاج للرعاية والسقي حتى تشتد جذورها).\ne. Do you have a favourite tree? -> The Date Palm (نخلة التمر العراقية) - because it withstands harsh desert climates, provides delicious nutritious fruit, and represents Iraq's heritage.",
             "exercises": [
+              {
+                "id": "u7_l8_exA",
+                "num": "Exercise A (Page 116)",
+                "title": "Read the newspaper article and answer the questions.",
+                "title_ar": "اقرأ المقال الصحفي (الصحراء المتحركة - كتاب الطالب ص 78) وأجب عن السؤالين:",
+                "questions": [
+                  {
+                    "q": "1. What are the main causes of the moving desert?",
+                    "q_ar": "ما هي الأسباب الرئيسية للصحراء المتحركة (التصحر)؟",
+                    "a": "Social, political, economic or natural factors: sand storms, low rainfall, tree cutting, burning oil wells, and draining the marshes in the south (عوامل اجتماعية وسياسية واقتصادية وطبيعية: العواصف الرملية، قلة الأمطار، قطع الأشجار، حرق آبار النفط، وتجفيف الأهوار في الجنوب)."
+                  },
+                  {
+                    "q": "2. What is the good news?",
+                    "q_ar": "ما هي الأخبار السارة في المقال؟",
+                    "a": "Two 'green belt' projects have already started (in west Al Anbar and west Karbala), and fresh water now flows back into some dry marsh areas so wildlife is beginning to return (بدء مشروعي الحزام الأخضر في غرب الأنبار وغرب كربلاء، وعودة المياه العذبة إلى بعض مناطق الأهوار الجافة وعودة الحياة البرية إليها)."
+                  }
+                ]
+              },
               {
                 "id": "u7_l8_ex1",
                 "num": "Exercise 1 (Page 116)",
@@ -9662,7 +10778,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "c. the place where plants and animals live ->",
                     "q_ar": "المكان الطبيعي الذي تعيش فيه النباتات والحيوانات:",
-                    "a": "habitat (الموطن الطبيعي / البيئة الحيوية)"
+                    "a": "environment (البيئة / الموطن الطبيعي - وردت في نص ص 78)"
                   },
                   {
                     "q": "d. to have water removed ->",
@@ -9672,7 +10788,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. a difficult situation ->",
                     "q_ar": "موقف معقد وصعب:",
-                    "a": "problem / crisis (مشكلة أو أزمة بيئية)"
+                    "a": "challenge (تحدٍ / موقف صعب - أو problems)"
                   },
                   {
                     "q": "f. able to support plants and crops ->",
@@ -9682,12 +10798,12 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "g. an organized group of people ->",
                     "q_ar": "مجموعة منظمة من الناس تعمل معاً:",
-                    "a": "team / organisation (فريق عمل أو منظمة)"
+                    "a": "society (المجتمع - وردت في نص ص 78)"
                   },
                   {
                     "q": "h. an area of land ->",
                     "q_ar": "رقعة أو مساحة واسعة من الأرض:",
-                    "a": "tract / region (مساحة ممتدة من الأرض)"
+                    "a": "zone / area (منطقة أو مساحة من الأرض - وردت في نص ص 78)"
                   }
                 ]
               },
@@ -9698,9 +10814,9 @@ window.CURRICULUM_DATA = [
                 "title_ar": "اكتب إجابات دقيقة وموجزة عن أسئلة التصحر والأهوار في العراق:",
                 "questions": [
                   {
-                    "q": "a. List three places in Iraq which are affected by the moving desert:",
+                    "q": "a. List three places in Iraq which are affected by the moving desert.",
                     "q_ar": "اذكر ثلاث مناطق في العراق تتأثر بزحف الرمال والتصحر:",
-                    "a": "Al-Anbar, Muthanna, and Karbala (محافظات الأنبار والمثنى وكربلاء وأطراف الفرات الأوسط)."
+                    "a": "Al Anbar, west Karbala, west Muthanna (also west Nasiriya and west Basra) (الأنبار، غرب كربلاء، غرب المثنى، غرب الناصرية، وغرب البصرة)."
                   },
                   {
                     "q": "b. What happens to the land when the desert moves?",
@@ -9720,7 +10836,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. Are the marshes still dry today?",
                     "q_ar": "هل ما تزال الأهوار جافة حتى اليوم؟",
-                    "a": "No, they were reflooded, but they still face water shortages and climate threats (لا، تمت إعادة غمرها بالمياه، لكنها تواجه شح المياه وتغير المناخ)."
+                    "a": "No, fresh water now flows into some of the dry areas, and much of the land is covered with water again (لا، فالمياه العذبة تتدفق الآن إلى بعض المناطق الجافة، وأصبحت مساحة كبيرة من الأرض مغطاة بالمياه كما كانت قبل سنوات)."
                   }
                 ]
               },
@@ -9736,9 +10852,9 @@ window.CURRICULUM_DATA = [
                     "a": "Ethiopia suffered from massive forest loss and soil erosion. Yes, Iraq can definitely plant millions of date palms and desert trees to create protective green belts against dust storms."
                   },
                   {
-                    "q": "b. What do you think 'crazy' means in the article? [very clever / not normal / incredible]",
+                    "q": "b. What do you think 'crazy' means? Tick (✓) the correct meaning. [very clever / not normal / incredible]",
                     "q_ar": "ماذا يقصد القرويون بوصف جاديف بأنه 'مجنون'؟",
-                    "a": "not normal / incredible (غير عادي واستثنائي في صبره؛ لأنه قضى 40 عاماً يزرع الأشجار بمفرده)."
+                    "a": "not normal (غير عادي)"
                   },
                   {
                     "q": "c. Why did the villagers say Jadev was crazy?",
@@ -9746,7 +10862,7 @@ window.CURRICULUM_DATA = [
                     "a": "Because he started planting trees alone on a dry, barren sandbar in the river until it turned into a huge thriving forest full of wildlife!"
                   },
                   {
-                    "q": "d. Why are young trees like human babies?",
+                    "q": "d. Why are trees like babies?",
                     "q_ar": "لماذا تشبه الأشجار الفتية الأطفال الصغار؟",
                     "a": "Because they are delicate and need constant watering, care, and protection until they grow deep roots and survive on their own (لأنها رقيقة وتحتاج للرعاية والسقي حتى تشتد جذورها)."
                   },
@@ -9774,7 +10890,7 @@ window.CURRICULUM_DATA = [
             "id": 30091,
             "page": 79,
             "heading": "Unit 7 Round up",
-            "text": "Unit 7 Round up\n\nA. In this unit, you have practised:\n1 Reading headlines and understanding their form\nWorld getting warmer, scientists say -> 'The world is getting warmer,' scientists say.\nSixteen elephants found dead -> Sixteen elephants were found dead.\n\n2 Using should and must\nWe should do something to help poor children in Africa.\nNo. We must do something. We have to.\n\n3 Making offers\nI have some CDs. I'll bring these.\nI'll bring some plants.\nI'll bring some clothes.\n\n4 Expressing agreement and disagreement\nI agree. You're right.\nI disagree. I think you're wrong.\n\n5 Describing possible future events\nThere may be less rain.\nFarmland might become a desert.\n\n6 And you have ...\n• listened to conversations and written notes.\n• talked about world problems.\n• made conversations about a bring-and-buy sale.\n• given orders to people who have dropped litter.\n• read quickly to find the topics of paragraphs and to find names, then more carefully to find details.",
+            "text": "A. In this unit, you have practised:\n\n1 Reading headlines and understanding their form\nWorld getting warmer, scientists say -> 'The world is getting warmer,' scientists say.\nSixteen elephants found dead -> Sixteen elephants were found dead.\n\n2 Using should and must\nWe should do something to help poor children in Africa.\nNo. We must do something. We have to.\n\n3 Making offers\nI have some CDs. I'll bring these.\nI'll bring some plants.\nI'll bring some clothes.\n\n4 Expressing agreement and disagreement\nI agree. You're right.\nI disagree. I think you're wrong.\n\n5 Describing possible future events\nThere may be less rain.\nFarmland might become a desert.\n\n6 And you have ...\n• listened to conversations and written notes.\n• talked about world problems.\n• made conversations about a bring-and-buy sale.\n• given orders to people who have dropped litter.\n• read quickly to find the topics of paragraphs and to find names, then more carefully to find details.",
             "sections": [
               {
                 "kind": "questions",
@@ -9794,7 +10910,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 118,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 118): مراجعة الوحدة الشاملة (Round up) والتهجئة والمفردات والعناوين والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 9: Unit 7 Round up (Activity Book p. 118)\n\nExercise 1: Missing letters in key environmental vocabulary.\nExercise 2: Sentence completion from word box.\nExercise 3: Expanding newspaper headlines into grammatically complete sentences.\nExercise 4: Application of 'should' (advice) vs 'must' (obligation).\nExercise 5: Environmental opinion statements and debates.",
+            "text": "Unit 7 Round Up (Activity Book p. 118)\n\nExercise 1 (Page 118): Fill in the missing letters to spell the words correctly.\na. pol _ u _ _ on -> -> pollution (الحروف المفقودة: l, ti)\nb. edu _ a _ _ _ n -> -> education (الحروف المفقودة: c, tio)\nc. dis _ pp _ _ r -> -> disappear (الحروف المفقودة: a, ea)\nd. c _ at -> -> coat (الحرف المفقود: o)\ne. c _ _ st -> -> coast (الحرفان المفقودان: oa)\nf. c _ _ l -> -> coal / cool (الحرفان المفقودان: oa في coal بمعنى الفحم، أو oo في cool)\ng. tr _ _ k -> -> track / truck (الحرفان المفقودان: ac أو uc)\nh. E _ _ th -> -> Earth (الحرفان المفقودان: ar)\n\nExercise 2 (Page 118): Complete the sentences. Use the words from the box.\n[Box: desert | education | hunted | litter | melt | nets | rise | wasteful]\na. Children in some countries are too poor to get any ________. -> education (التعليم)\nb. If the ice caps ________, the sea level will ________. -> melt / rise (melt = يذوب، rise = يرتفع)\nc. Polar bears are ________ for their fur. -> hunted (تُصاد - hunted)\nd. ________ on the streets looks terrible. -> Litter (القمامة والفضلات)\ne. Leaving all the lights on is very ________. -> wasteful (مسرف / مبدد للموارد)\nf. ________ are used to catch fish. -> Nets (شباك الصيد)\ng. The moving ________ is harmful for the environment and people of Iraq. -> desert (الصحراء - the moving desert)\n\nExercise 3 (Page 118): Write the headlines as full sentences.\na. 'Not my fault,' driver said -> -> 'Not my fault,' the driver said. / The driver said that it was not his fault.\nb. Race stopped by bad weather -> -> The race was stopped because of bad weather.\nc. Two killed in hotel fire -> -> Two people were killed in a hotel fire.\n\nExercise 4 (Page 118): Complete the sentences using should or must.\na. People who need glasses ________ have an eye test. -> must (إلزام طبي لا غنى عنه: must)\nb. We ________ all eat plenty of fruit and vegetables. It's good for us. -> should (نصيحة غذائية صحية: should)\nc. People ________ stop and think before they drop litter. -> should (توعية ونصح سلوكي: should)\nd. A mechanic ________ know how to repair a car. -> must (شرط وواجب مهني حتمي: must)\n\nExercise 5 (Page 118): Either agree or disagree with the statements.\na. We don't need wild animals. Let them disappear. -> I disagree. Wild animals are essential for keeping the balance of nature (أعارض؛ فالحيوانات البرية ضرورية لحفظ التوازن البيئي).\nb. We should help poor people. -> I agree. Helping poor people builds a caring and stronger society (أوافق؛ فمساعدة الفقراء تبني مجتمعاً متراحماً).\nc. Football is the best game in the world. -> I agree. / I disagree. (Example: I agree, it is exciting and brings people together. / I disagree, I think basketball is more exciting.)\nd. Fish is better for you than meat. -> I agree. Fish is very healthy and rich in vitamins and omega-3 (أوافق؛ فالسمك غني بالفيتامينات ومفيد للصحة).\ne. We don't need to use plastic bags. -> I agree. We can use reusable cloth or paper bags to protect the environment (أوافق؛ يمكننا استخدام أكياس القماش أو الورق القابلة لإعادة الاستخدام لحماية البيئة).",
             "exercises": [
               {
                 "id": "u7_l9_ex1",
@@ -9808,7 +10924,7 @@ window.CURRICULUM_DATA = [
                     "a": "pollution (الحروف المفقودة: l, ti)"
                   },
                   {
-                    "q": "b. edu _ a _ _ n ->",
+                    "q": "b. edu _ a _ _ _ n ->",
                     "q_ar": "التعليم والدراسة",
                     "a": "education (الحروف المفقودة: c, tio)"
                   },
@@ -9829,13 +10945,13 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "f. c _ _ l ->",
-                    "q_ar": "معتدل البرودة أو منعش",
-                    "a": "cool (الحرفان المفقودان: oo)"
+                    "q_ar": "الفحم (أو معتدل البرودة):",
+                    "a": "coal / cool (الحرفان المفقودان: oa في coal بمعنى الفحم، أو oo في cool)"
                   },
                   {
                     "q": "g. tr _ _ k ->",
                     "q_ar": "مسار أو أثر",
-                    "a": "track (الحرفان المفقودان: ac)"
+                    "a": "track / truck (الحرفان المفقودان: ac أو uc)"
                   },
                   {
                     "q": "h. E _ _ th ->",
@@ -9906,7 +11022,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "a. 'Not my fault,' driver said ->",
                     "q_ar": "'ليس خطأي'، هكذا قال السائق.",
-                    "a": "The driver said that it was not his fault."
+                    "a": "'Not my fault,' the driver said. / The driver said that it was not his fault."
                   },
                   {
                     "q": "b. Race stopped by bad weather ->",
@@ -9947,6 +11063,39 @@ window.CURRICULUM_DATA = [
                     "a": "must (شرط وواجب مهني حتمي: must)"
                   }
                 ]
+              },
+              {
+                "id": "u7_l9_ex5",
+                "num": "Exercise 5 (Page 118)",
+                "title": "Either agree or disagree with the statements.",
+                "title_ar": "أبدِ موافقتك أو معارضتك للعبارات التالية:",
+                "questions": [
+                  {
+                    "q": "a. We don't need wild animals. Let them disappear.",
+                    "q_ar": "نحن لا نحتاج إلى الحيوانات البرية. دعوها تنقرض.",
+                    "a": "I disagree. Wild animals are essential for keeping the balance of nature (أعارض؛ فالحيوانات البرية ضرورية لحفظ التوازن البيئي)."
+                  },
+                  {
+                    "q": "b. We should help poor people.",
+                    "q_ar": "ينبغي لنا مساعدة الفقراء.",
+                    "a": "I agree. Helping poor people builds a caring and stronger society (أوافق؛ فمساعدة الفقراء تبني مجتمعاً متراحماً)."
+                  },
+                  {
+                    "q": "c. Football is the best game in the world.",
+                    "q_ar": "كرة القدم هي أفضل لعبة في العالم.",
+                    "a": "I agree. / I disagree. (Example: I agree, it is exciting and brings people together. / I disagree, I think basketball is more exciting.)"
+                  },
+                  {
+                    "q": "d. Fish is better for you than meat.",
+                    "q_ar": "السمك أفضل لصحتك من اللحم.",
+                    "a": "I agree. Fish is very healthy and rich in vitamins and omega-3 (أوافق؛ فالسمك غني بالفيتامينات ومفيد للصحة)."
+                  },
+                  {
+                    "q": "e. We don't need to use plastic bags.",
+                    "q_ar": "نحن لا نحتاج إلى استخدام الأكياس البلاستيكية.",
+                    "a": "I agree. We can use reusable cloth or paper bags to protect the environment (أوافق؛ يمكننا استخدام أكياس القماش أو الورق القابلة لإعادة الاستخدام لحماية البيئة)."
+                  }
+                ]
               }
             ]
           }
@@ -9964,7 +11113,7 @@ window.CURRICULUM_DATA = [
             "id": 30101,
             "page": 80,
             "heading": "Story time: Jad and Johnny – The Eiffel Tower (Part 1)",
-            "text": "Story time: Jad and Johnny – The Eiffel Tower\n\nA. Listen, read and find out.\n1 What does Jad want to do at the Eiffel Tower?\n2 What happens at the top of the tower?\n3 Why does everyone say 'Use your hands' to Johnny?\n\n'It's nearly time for you all to go back to your own countries, boys,' said Tom. 'But first, you're going to see one of the most famous places in Europe.'\n'It must be the Eiffel Tower!' said Marcus. We were in Paris, France, and it was the last day of our European trip.\n'That's right!' said Tom. 'Make sure you take some photographs for the magazine.'\n'I'll take a great photograph from the top,' said Jad. 'I think it will be on the cover of our magazine!'\nWe were all really excited to go up the Eiffel Tower. But when we got there, we saw a very long queue.\n'Look at all these people!' said Aziz. 'We're going to be here for hours!'\n'It might move quickly,' I said.\n'But it might not,' said Jad. 'I've got an idea.' He walked to the front of the queue. We saw him talking to a man, and then he waved to us. We followed him past the other people in the queue, and we all got into the lift.\n'How did you do that?' I asked Jad. 'I told them I'm a very famous photographer from Iraq. And I said you were journalists for an international magazine.'\n'But that's not true,' said Paolo.\n'It's not true now,' said Jad. 'But it might be true in the future!'\n\nThe doors of the lift opened, and we were at the top of the Eiffel Tower. It was very crowded.\n'There are so many people here!' said Marcus. We tried to get to the front, but we couldn't get past people.",
+            "text": "A. Listen, read and find out.\n1 What does Jad want to do at the Eiffel Tower?\n2 What happens at the top of the tower?\n3 Why does everyone say 'Use your hands' to Johnny?\n\n'It's nearly time for you all to go back to your own countries, boys,' said Tom. 'But first, you're going to see one of the most famous places in Europe.'\n'It must be the Eiffel Tower!' said Marcus. We were in Paris, France, and it was the last day of our European trip.\n'That's right!' said Tom. 'Make sure you take some photographs for the magazine.'\n'I'll take a great photograph from the top,' said Jad. 'I think it will be on the cover of our magazine!'\nWe were all really excited to go up the Eiffel Tower. But when we got there, we saw a very long queue.\n'Look at all these people!' said Aziz. 'We're going to be here for hours!'\n'It might move quickly,' I said.\n'But it might not,' said Jad. 'I've got an idea.' He walked to the front of the queue. We saw him talking to a man, and then he waved to us. We followed him past the other people in the queue, and we all got into the lift.\n'How did you do that?' I asked Jad. 'I told them I'm a very famous photographer from Iraq. And I said you were journalists for an international magazine.'\n'But that's not true,' said Paolo.\n'It's not true now,' said Jad. 'But it might be true in the future!'\n\nThe doors of the lift opened, and we were at the top of the Eiffel Tower. It was very crowded.\n'There are so many people here!' said Marcus. We tried to get to the front, but we couldn't get past people.",
             "sections": [
               {
                 "kind": "questions",
@@ -9982,7 +11131,7 @@ window.CURRICULUM_DATA = [
             "id": 301011,
             "page": 81,
             "heading": "Story time: Jad and Johnny – The Eiffel Tower (Part 2)",
-            "text": "Story time: Jad and Johnny – The Eiffel Tower (continued)\n\n'Excuse me,' I said. But nobody moved.\n'Can I get past, please?' said Jad. But nobody moved. He held his camera up high to take photographs. Then some people in the crowd turned around and started walking towards us. We turned around, too, and we were back in the lift.\n'Wait!' I said. 'We haven't seen anything yet!' But the doors of the lift closed, and we started to go back down again.\nAt the bottom of the tower, Jad looked at his photographs.\n'These photographs from the top of the Eiffel Tower may not get into our magazine, actually,' he laughed. 'All I can see is the back of your head, Johnny!' I laughed, too.\n'I'm going to miss you, Jad,' I said.\nJad replied, 'I'm going to miss you, too, Johnny. But don't worry. I'll set up an online group, and we can chat to each other every week.'\n'Great idea, Jad!'\n'Good morning, everyone!' I said. I was sitting in my bedroom at home in England. I was looking at my phone, and I could see my friends' faces on the screen.\n'It's not the morning here in Iraq, Johnny. It's the afternoon,' said Jad.\n'It's 7 a.m. here in the USA,' said Marcus. 'You woke me up!'\n'Sorry, but I wanted to check. Did Tom send you the magazine?'\n'Yes!' they all replied.\n'It looks great,' said Aziz. 'I love your story about Stonehenge, Johnny.'\n'There are some brilliant photographs, too,' said Marcus. 'I like the one of Johnny skiing down the mountain. He looks so scared!'\n'The one of Johnny standing in the River Thames is good, too,' laughed Paolo.\n'I think my favourite photograph of Johnny is in Munich,' said Jad. 'When the football hits him in the face.'\nI laughed, but because I was laughing so much, I dropped my phone, and it landed on the floor. I heard Marcus say 'Why didn't you catch it, Johnny?' And then I heard them all laughing and saying the same thing ...\n'Use your hands!'\n'Very funny, guys!' I said, and I laughed, too.",
+            "text": "'Excuse me,' I said. But nobody moved.\n'Can I get past, please?' said Jad. But nobody moved. He held his camera up high to take photographs. Then some people in the crowd turned around and started walking towards us. We turned around, too, and we were back in the lift.\n'Wait!' I said. 'We haven't seen anything yet!' But the doors of the lift closed, and we started to go back down again.\nAt the bottom of the tower, Jad looked at his photographs.\n'These photographs from the top of the Eiffel Tower may not get into our magazine, actually,' he laughed. 'All I can see is the back of your head, Johnny!' I laughed, too.\n'I'm going to miss you, Jad,' I said.\nJad replied, 'I'm going to miss you, too, Johnny. But don't worry. I'll set up an online group, and we can chat to each other every week.'\n'Great idea, Jad!'\n'Good morning, everyone!' I said. I was sitting in my bedroom at home in England. I was looking at my phone, and I could see my friends' faces on the screen.\n'It's not the morning here in Iraq, Johnny. It's the afternoon,' said Jad.\n'It's 7 a.m. here in the USA,' said Marcus. 'You woke me up!'\n'Sorry, but I wanted to check. Did Tom send you the magazine?'\n'Yes!' they all replied.\n'It looks great,' said Aziz. 'I love your story about Stonehenge, Johnny.'\n'There are some brilliant photographs, too,' said Marcus. 'I like the one of Johnny skiing down the mountain. He looks so scared!'\n'The one of Johnny standing in the River Thames is good, too,' laughed Paolo.\n'I think my favourite photograph of Johnny is in Munich,' said Jad. 'When the football hits him in the face.'\nI laughed, but because I was laughing so much, I dropped my phone, and it landed on the floor. I heard Marcus say 'Why didn't you catch it, Johnny?' And then I heard them all laughing and saying the same thing ...\n'Use your hands!'\n'Very funny, guys!' I said, and I laughed, too.",
             "exercises": [
               {
                 "id": "u7_l10_sb_p80_81",
@@ -10022,7 +11171,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 119,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 119): وقت القصة (Story time: جاد وجوني في برج إيفل بباريس) والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 10: Story time - Jad and Johnny: The Eiffel Tower (Activity Book p. 119)\n\nExercise 1: Story Information File Card:\n• Title: Jad and Johnny - The Eiffel Tower\n• Characters: Jad, Johnny, Aziz, Paolo, Marcus\n• What it is about: The boys are visiting Paris and climb the Eiffel Tower. Jad takes a magnificent photograph for the school magazine cover, and the friends agree to stay connected forever.\n• Why I liked/didn't like the story: A touching and funny adventure about international friendship and world wonders.\n• New words: queue, guard, breathtaking, view, lift, drop, video call.\n\nExercise 2: True (T) or False (F) Reading Comprehension Statements.",
+            "text": "Unit 7 Story Time: Jad and Johnny – The Eiffel Tower (Activity Book p. 119)\n\nExercise 1 (Page 119): Read the story and complete the information below.\na. Title (عنوان القصة): -> Jad and Johnny - The Eiffel Tower (جاد وجوني - برج إيفل)\nb. Characters (شخصيات القصة): -> Jad, Johnny, Aziz, Paolo, Marcus, and Tom (جاد، جوني، عزيز، باولو، ماركوس، وتوم)\nc. What it is about (موضوع القصة): -> On the last day of their trip in Paris, the boys visit the Eiffel Tower so Jad can take a cover photo, but the top is so crowded they get pushed back into the lift and Jad only photographs the back of Johnny's head. Back home, they stay in touch through weekly video calls where Johnny drops his phone from laughing (يزور الأولاد برج إيفل في باريس ليلتقط جاد صورة للغلاف، لكن الازدحام يمنعهم من رؤية شيء فتظهر رأس جوني فقط في الصور، ثم يتواصلون أسبوعياً بمكالمات الفيديو).\nd. Why I liked/didn't like the story (انطباعك عن القصة): -> I loved it because it was full of warmth, friendship, breathtaking Paris views, and amusing moments with Johnny (أحببتها لروعة الصداقة والمشاهد الخلابة لباريس والمواقف الطريفة).\ne. New words (المفردات الجديدة): -> queue (طابور), lift (مصعد), crowded (مزدحم), guard (حارس), journalists (صحفيون), video call (مكالمة فيديو).\n\nExercise 2 (Page 119): Are the statements true or false? Write T or F.\na. The boys are visiting the Eiffel Tower. -> T (True - يزورون معلم فرنسا الشهير برج إيفل)\nb. Jad lies to a guard so they can jump the queue. -> T (True - نعم، ادّعى جاد أنه مصور مشهور من العراق وأن أصدقاءه صحفيون ليتجاوزوا الطابور)\nc. The boys think the view from the top of the tower is beautiful. -> F (False - لم يتمكنوا من رؤية المنظر إطلاقاً بسبب الازدحام الشديد في قمة البرج)\nd. Jad takes a photograph from the top to use for the magazine's cover. -> F (False - حاول جاد التقاط صورة للغلاف لكنه لم يلتقط سوى مؤخرة رأس جوني بسبب الزحام)\ne. The boys decided to have a video call every week. -> T (True)\nf. Johnny is woken up by the video call. -> F (False - ماركوس في الولايات المتحدة هو من استيقظ على مكالمة الفيديو الساعة السابعة صباحاً، وليس جوني)\ng. The boys are happy with the finished magazine. -> T (True)\nh. Johnny drops his phone from laughing too much. -> T (True)",
             "exercises": [
               {
                 "id": "u7_l10_ex1",
@@ -10038,12 +11187,12 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. Characters (شخصيات القصة):",
                     "q_ar": "الشخصيات الرئيسية:",
-                    "a": "Jad, Johnny, Aziz, Paolo, and Marcus (جاد، جوني، عزيز، باولو، وماركوس)"
+                    "a": "Jad, Johnny, Aziz, Paolo, Marcus, and Tom (جاد، جوني، عزيز، باولو، ماركوس، وتوم)"
                   },
                   {
                     "q": "c. What it is about (موضوع القصة):",
                     "q_ar": "عن ماذا تدور أحداث القصة؟",
-                    "a": "The boys visit the Eiffel Tower in Paris, take photos for their school magazine cover, and conclude their European adventure by promising to stay in touch through weekly video calls (زيارة برج إيفل بباريس والتقاط صورة الغلاف للمجلة المدرسية والاتفاق على التواصل الأسبوعي بالفيديو)."
+                    "a": "On the last day of their trip in Paris, the boys visit the Eiffel Tower so Jad can take a cover photo, but the top is so crowded they get pushed back into the lift and Jad only photographs the back of Johnny's head. Back home, they stay in touch through weekly video calls where Johnny drops his phone from laughing (يزور الأولاد برج إيفل في باريس ليلتقط جاد صورة للغلاف، لكن الازدحام يمنعهم من رؤية شيء فتظهر رأس جوني فقط في الصور، ثم يتواصلون أسبوعياً بمكالمات الفيديو)."
                   },
                   {
                     "q": "d. Why I liked/didn't like the story (انطباعك عن القصة):",
@@ -10053,7 +11202,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "e. New words (المفردات الجديدة):",
                     "q_ar": "أهم الكلمات الجديدة في القصة:",
-                    "a": "queue (طابور انتظار), guard (حارس أمن), breathtaking (خلاب ويخطف الأنفاس), lift (مصعد كهربائي), video call (مكالمة فيديو مرئية)."
+                    "a": "queue (طابور), lift (مصعد), crowded (مزدحم), guard (حارس), journalists (صحفيون), video call (مكالمة فيديو)."
                   }
                 ]
               },
@@ -10071,17 +11220,17 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. Jad lies to a guard so they can jump the queue.",
                     "q_ar": "كذب جاد على الحارس ليتجاوزوا طابور الانتظار.",
-                    "a": "F (False - جاد صادق ومهذب ولم يكذب على الحارس إطلاقاً)"
+                    "a": "T (True - نعم، ادّعى جاد أنه مصور مشهور من العراق وأن أصدقاءه صحفيون ليتجاوزوا الطابور)"
                   },
                   {
                     "q": "c. The boys think the view from the top of the tower is beautiful.",
                     "q_ar": "يرى الأولاد أن المنظر من قمة البرج ساحر وجميل للغاية.",
-                    "a": "T (True - المنظر البانورامي لمدينة باريس كان خلاباً)"
+                    "a": "F (False - لم يتمكنوا من رؤية المنظر إطلاقاً بسبب الازدحام الشديد في قمة البرج)"
                   },
                   {
                     "q": "d. Jad takes a photograph from the top to use for the magazine's cover.",
                     "q_ar": "التقط جاد صورة فوتوغرافية رائعة لتكون غلافاً للمجلة المدرسية.",
-                    "a": "T (True)"
+                    "a": "F (False - حاول جاد التقاط صورة للغلاف لكنه لم يلتقط سوى مؤخرة رأس جوني بسبب الزحام)"
                   },
                   {
                     "q": "e. The boys decided to have a video call every week.",
@@ -10091,7 +11240,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "f. Johnny is woken up by the video call.",
                     "q_ar": "استيقظ جوني من نومه على رنين مكالمة الفيديو.",
-                    "a": "T (True - بسبب فرق التوقيت بين البلدان)"
+                    "a": "F (False - ماركوس في الولايات المتحدة هو من استيقظ على مكالمة الفيديو الساعة السابعة صباحاً، وليس جوني)"
                   },
                   {
                     "q": "g. The boys are happy with the finished magazine.",
@@ -10121,7 +11270,7 @@ window.CURRICULUM_DATA = [
             "id": 30111,
             "page": 82,
             "heading": "Project 4: Recycling at home (p. 82)",
-            "text": "Project 4: Recycling at home\n\nA. Read the article.\n\nTURNING TRASH INTO TREASURE!\nOne of the biggest problems in the world today is rubbish. Countries and cities around the world have to deal with mountains of trash every day. As we know, this causes many problems for people, wildlife and our environment.\nRight now, there are many ways you can reduce the amount of rubbish you and your family make. For example, you can use paper carefully and write on both sides. Try to use plastic bottles again. How can you use old newspapers? What about old clothes? Think before you throw things in the bin!\n\nREUSE | REDUCE | RECYCLE",
+            "text": "A. Read the article.\n\nTURNING TRASH INTO TREASURE!\nOne of the biggest problems in the world today is rubbish. Countries and cities around the world have to deal with mountains of trash every day. As we know, this causes many problems for people, wildlife and our environment.\nRight now, there are many ways you can reduce the amount of rubbish you and your family make. For example, you can use paper carefully and write on both sides. Try to use plastic bottles again. How can you use old newspapers? What about old clothes? Think before you throw things in the bin!\n\nREUSE | REDUCE | RECYCLE",
             "sections": [
               {
                 "kind": "questions",
@@ -10139,7 +11288,7 @@ window.CURRICULUM_DATA = [
             "id": 301111,
             "page": 83,
             "heading": "Project 4: The Rubbish Competition (p. 83)",
-            "text": "Project 4: Recycling at home\n\nB. The items below were made using rubbish. We call this 'recycling'. Which do you think is the best idea? Give each idea a score – from 4, for the best, down to 1.\n\nTHE RUBBISH COMPETITION\na. This is a present tag. It is made from an old piece of paper and some string. It is cut to look like a heart.\nb. This is a toy rocket for a child. It is made from a cardboard tube and some colourful pieces of paper.\nc. This is a lampshade. It is made from plastic cups and paper clips. The paper clips hold the cups together.\nd. This is a small house for people to visit. It is made from 4,000 glass bottles!",
+            "text": "B. The items below were made using rubbish. We call this 'recycling'. Which do you think is the best idea? Give each idea a score – from 4, for the best, down to 1.\n\nTHE RUBBISH COMPETITION\na. This is a present tag. It is made from an old piece of paper and some string. It is cut to look like a heart.\nb. This is a toy rocket for a child. It is made from a cardboard tube and some colourful pieces of paper.\nc. This is a lampshade. It is made from plastic cups and paper clips. The paper clips hold the cups together.\nd. This is a small house for people to visit. It is made from 4,000 glass bottles!",
             "sections": [
               {
                 "kind": "questions",
@@ -10157,7 +11306,7 @@ window.CURRICULUM_DATA = [
             "id": 301112,
             "page": 84,
             "heading": "Project 4: What is it? (p. 84)",
-            "text": "Project 4: Recycling at home\n\nC. What can you see in each photograph? What is it made of? Is it useful?\n\nWhat is it?\n1 useful ✓ | This is a greenhouse in a garden. It is made of old plastic bottles!\n2 useful / not useful\n3 useful / not useful\n4 useful / not useful",
+            "text": "C. What can you see in each photograph? What is it made of? Is it useful?\n\nWhat is it?\n1 useful ✓ | This is a greenhouse in a garden. It is made of old plastic bottles!\n2 useful / not useful\n3 useful / not useful\n4 useful / not useful",
             "exercises": [
               {
                 "id": "u7_l11_sb_p84",
@@ -10166,9 +11315,19 @@ window.CURRICULUM_DATA = [
                 "title_ar": "صف ما في كل صورة وممّ صُنع وهل هو مفيد أم لا (صفحة 84):",
                 "questions": [
                   {
-                    "q": "Photo 2 (Paper bag) & Photo 4 (Puppet): What is it and what is it made of?",
-                    "q_ar": "صف الصورتين 2 و 4 وممّ صُنع كل منهما:",
-                    "a": "• Photo 2: This is a shopping bag. It is made of old newspapers. (Useful ✓)\n• Photo 4: This is a hand puppet. It is made of an old sock, buttons and wool. (Useful as a toy ✓)"
+                    "q": "Photo 2: What is it, what is it made of, and is it useful?",
+                    "q_ar": "الصورة 2: ما هذا الشيء، وممّ صُنع، وهل هو مفيد؟",
+                    "a": "This is a shopping bag. It is made of old newspapers. (useful ✓)"
+                  },
+                  {
+                    "q": "Photo 3: What is it, what is it made of, and is it useful?",
+                    "q_ar": "الصورة 3: ما هذا الشيء، وممّ صُنع، وهل هو مفيد؟",
+                    "a": "These are plastic decorations / flowers made from old plastic bottles (or bottle bottoms) and spray paint. (not useful / for decoration only)"
+                  },
+                  {
+                    "q": "Photo 4: What is it, what is it made of, and is it useful?",
+                    "q_ar": "الصورة 4: ما هذا الشيء، وممّ صُنع، وهل هو مفيد؟",
+                    "a": "This is a hand puppet. It is made of an old sock, buttons and wool. (useful ✓ – as a toy)"
                   }
                 ]
               }
@@ -10180,7 +11339,7 @@ window.CURRICULUM_DATA = [
                 "text": "C. What can you see in each photograph? What is it made of? Is it useful?"
               },
               {
-                "kind": "reading",
+                "kind": "questions",
                 "title": "نص القراءة (Reading)",
                 "text": "What is it?\n1 useful ✓ | This is a greenhouse in a garden. It is made of old plastic bottles!\n2 useful / not useful\n3 useful / not useful\n4 useful / not useful"
               }
@@ -10190,7 +11349,7 @@ window.CURRICULUM_DATA = [
             "id": 301113,
             "page": 85,
             "heading": "Project 4: Recycling Instructions (p. 85)",
-            "text": "Project 4: Recycling at home\n\nD. Read the instructions for a recycling project.\nYou can reuse plastic bottles to make a new pencil case! Why not make your own?\nYou will need: two plastic bottles, a fastener, scissors, glue.\n1 Use the scissors to cut the top off each bottle so that one stays long and the other is short.\n2 Use glue to stick the fastener inside the edge of one of the bottles.\n3 Glue the other part of the fastener to the inside of the other bottle.\n4 Put your pencils in your new pencil case!\n\nE. Look at the photograph. What has the plastic bottle been used to make? Write your own set of instructions to make one.\n\nF. Get together with your classmates and think of something else you can make. Write about how you would make it and draw pictures. Then make it at home if you can!\n\nNow, add your pieces of writing to the school magazine!",
+            "text": "D. Read the instructions for a recycling project.\n\nYou can reuse plastic bottles to make a new pencil case! Why not make your own?\nYou will need: two plastic bottles, a fastener, scissors, glue.\n1 Use the scissors to cut the top off each bottle so that one stays long and the other is short.\n2 Use glue to stick the fastener inside the edge of one of the bottles.\n3 Glue the other part of the fastener to the inside of the other bottle.\n4 Put your pencils in your new pencil case!\n\nE. Look at the photograph. What has the plastic bottle been used to make? Write your own set of instructions to make one.\n\nF. Get together with your classmates and think of something else you can make. Write about how you would make it and draw pictures. Then make it at home if you can!\n\nNow, add your pieces of writing to the school magazine!",
             "sections": [
               {
                 "kind": "questions",
@@ -10215,43 +11374,43 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 126,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 126): الأنشطة الإضافية التراكمية (Extra activities) للوحدة السابعة والحلول النموذجية المعتمدة",
-            "text": "Unit 7 Lesson 11: Extra activities (Activity Book p. 126)\n\nExercise 1 (Page 126 - Track 63): Listening to Riverbank Cleanup (Yassir and Jamal):\n• Boys are in the park by the river.\n• They see piles of cans and rubbish left behind.\n• Yassir insists on picking it up to protect nature.\n• They use heavy-duty plastic bags and protective gloves.\n\nExercise 2 (Page 126): Vocabulary Definitions Matching:\ndesert, habitat, factory, playground, headmistress, forest, solution, headline, population.",
+            "text": "Unit 7 Extra Activities: Beach Cleanup (Activity Book p. 126)\n\nExercise 1 (Page 126): Listen to some boys and answer the questions. (Track 63)\na. Where are the boys? -> On the beach (على الشاطئ)\nb. What do they see? -> Lots of rubbish (bottles, cans, paper and plastic bags) lying around on the beach (كميات من القمامة كالقناني والعلب والأوراق والأكياس البلاستيكية مبعثرة على الشاطئ)\nc. What does Yassir say they must do? -> They must do something / pick it up (يجب عليهم فعل شيء وجمع القمامة)\nd. What do they collect it in? -> In plastic bags (that are lying around on the beach) (في أكياس بلاستيكية مبعثرة على الشاطئ)\ne. Is Jamal happy to do it? -> No, he isn't. He is grumpy because they didn't put the rubbish there and he came to the beach to enjoy himself, not to work (لا، هو متذمر لأنه لم يرمِ القمامة ولأنه جاء إلى الشاطئ للاستمتاع لا للعمل)\nf. What does Yassir tell Jamal to do? -> To collect bottles and cans in plastic bags, and to have some water and cheer up (أن يجمع القناني والعلب في الأكياس البلاستيكية، وأن يشرب بعض الماء ويبتسم ولا يتذمر)\n\nExercise 2 (Page 126): Read the definitions and write the words.\na. an infertile area of land covered in sand and dust -> -> desert (صحراء)\nb. the natural environment of animals and plants -> -> habitat (الموطن الطبيعي)\nc. a place where things like cars are made -> -> factory (مصنع)\nd. a place outside school where you can go between lessons -> -> playground (ساحة أو باحة المدرسة)\ne. a woman who is head of a school -> -> headmistress (مديرة المدرسة)\nf. a place with lots of trees -> -> forest (غابة)\ng. a way to fix a problem -> -> solution (حل)\nh. the title of a news article -> -> headline (عنوان رئيسي / مانشيت)\ni. the number of people living in a certain area -> -> population (عدد السكان / التعداد السكاني)",
             "exercises": [
               {
                 "id": "u7_l11_ex1",
                 "num": "Exercise 1 (Page 126)",
-                "title": "Listen to some boys (Track 63) and answer the questions.",
-                "title_ar": "استمع للتسجيل 63 واجب عن الأسئلة الخاصة بحملة النظافة النهرية:",
+                "title": "Listen to some boys and answer the questions. (Track 63)",
+                "title_ar": "استمع إلى التسجيل (63) وأجب عن الأسئلة الخاصة بتنظيف الشاطئ:",
                 "questions": [
                   {
                     "q": "a. Where are the boys?",
                     "q_ar": "أين يتواجد الأولاد؟",
-                    "a": "In the public park by the river (في المتنزه العام على ضفة النهر)"
+                    "a": "On the beach (على الشاطئ)"
                   },
                   {
                     "q": "b. What do they see?",
-                    "q_ar": "ماذا رأوا على الأرض؟",
-                    "a": "Lots of litter, plastic bags, and cans left by picnickers (كميات كبيرة من القمامة والأكياس والعلب المتروكة)"
+                    "q_ar": "ماذا رأوا؟",
+                    "a": "Lots of rubbish (bottles, cans, paper and plastic bags) lying around on the beach (كميات من القمامة كالقناني والعلب والأوراق والأكياس البلاستيكية مبعثرة على الشاطئ)"
                   },
                   {
                     "q": "c. What does Yassir say they must do?",
-                    "q_ar": "ماذا قال ياسر إنه يتعين عليهم فعله؟",
-                    "a": "They must pick up the litter and clean the area (يجب عليهم جمع القمامة وتنظيف المكان)"
+                    "q_ar": "ماذا قال ياسر إنه يجب عليهم فعله؟",
+                    "a": "They must do something / pick it up (يجب عليهم فعل شيء وجمع القمامة)"
                   },
                   {
                     "q": "d. What do they collect it in?",
                     "q_ar": "في ماذا يجمعون القمامة؟",
-                    "a": "In large plastic bags / sacks (في أكياس قمامة بلاستيكية كبيرة)"
+                    "a": "In plastic bags (that are lying around on the beach) (في أكياس بلاستيكية مبعثرة على الشاطئ)"
                   },
                   {
                     "q": "e. Is Jamal happy to do it?",
-                    "q_ar": "هل كان جمال سعيداً ومتحمساً في البداية؟",
-                    "a": "Not at first, but then he agrees it's important and helps (ليس في البداية، ولكنه اقتنع بأهميتها وساعد بحماس)"
+                    "q_ar": "هل جمال سعيد بالقيام بذلك؟",
+                    "a": "No, he isn't. He is grumpy because they didn't put the rubbish there and he came to the beach to enjoy himself, not to work (لا، هو متذمر لأنه لم يرمِ القمامة ولأنه جاء إلى الشاطئ للاستمتاع لا للعمل)"
                   },
                   {
                     "q": "f. What does Yassir tell Jamal to do?",
-                    "q_ar": "بماذا نصح ياسر جمال قبل لمس النفايات؟",
-                    "a": "To put on protective gloves before picking up dirty rubbish (ارتداء القفازات الواقية لحماية يديه)"
+                    "q_ar": "ماذا طلب ياسر من جمال أن يفعل؟",
+                    "a": "To collect bottles and cans in plastic bags, and to have some water and cheer up (أن يجمع القناني والعلب في الأكياس البلاستيكية، وأن يشرب بعض الماء ويبتسم ولا يتذمر)"
                   }
                 ]
               },
@@ -10331,7 +11490,7 @@ window.CURRICULUM_DATA = [
             "id": 30211,
             "page": 86,
             "heading": "Lesson 1: Listening (p. 86)",
-            "text": "Lesson 1: Listening\n\nSometimes we need to listen very carefully for particular information.\nIf we don't hear the information, or if we don't note it down correctly, we may have lots of problems – like the people in the pictures below.\n\nA. Look at the pictures. Try to guess what information each person got wrong. Make notes of your ideas.\n1 Susan: What? She must be there! She gave me her number and told me to phone at six o'clock.\n2 Jalal: There's nobody at home. What can I do?\n3 Jane Smith: My name's Jane Smith. I have an interview at four o'clock. | I don't think so.\n\nB. Now listen and check your ideas.\nWhat have you learnt about listening from this exercise?\n\"Susan wrote down the wrong number. I think she should have ...\"",
+            "text": "Sometimes we need to listen very carefully for particular information.\nIf we don't hear the information, or if we don't note it down correctly, we may have lots of problems – like the people in the pictures below.\n\nA. Look at the pictures. Try to guess what information each person got wrong. Make notes of your ideas.\n\n1 Susan: What? She must be there! She gave me her number and told me to phone at six o'clock.\n2 Jalal: There's nobody at home. What can I do?\n3 Jane Smith: My name's Jane Smith. I have an interview at four o'clock.\n  Receptionist: I don't think so.\n\nB. Now listen and check your ideas.\nWhat have you learnt about listening from this exercise?\n\"Susan wrote down the wrong number. I think she should have ...\"",
             "sections": [
               {
                 "kind": "tips",
@@ -10346,7 +11505,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "dialogue",
                 "title": "نصوص المواقف السمعية (1–3)",
-                "text": "1 Susan: What? She must be there! She gave me her number and told me to phone at six o'clock.\n2 Jalal: There's nobody at home. What can I do?\n3 Jane Smith: My name's Jane Smith. I have an interview at four o'clock. | I don't think so."
+                "text": "1 Susan: What? She must be there! She gave me her number and told me to phone at six o'clock.\n2 Jalal: There's nobody at home. What can I do?\n3 Jane Smith: My name's Jane Smith. I have an interview at four o'clock.\n  Receptionist: I don't think so."
               },
               {
                 "kind": "questions",
@@ -10361,7 +11520,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 120,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 120): مهارات الاستماع وتدوين الملاحظات ونصوص الاستماع الإذاعي والمقابلة والحلول النموذجية المعتمدة",
-            "text": "Unit 8 Review - Lesson 1: Listening Skills & Strategy Practice (كراس النشاط صفحة 120):\n\n★ Key Learning Focus: Listening for Particular Information (الاستماع الدقيق لالتقاط تفاصيل محددة):\nIn this lesson, students listen to two distinct authentic audio recordings (Track 57 & Track 58) and train on recording accurate notes under real-time listening conditions:\n1. Radio News Report (Track 57): A breaking news report covering a residential house fire in Castle Street, midnight rescue operations by courageous neighbours and firefighters, and crucial safety rules.\n2. Interview with Kamal Mustafa (Track 58): A career story of an inspirational IT teacher working in Al Anbar, explaining his educational background, volunteer teaching in Haditha, and teaching computers.\n\n★ Exercise 1 (Page 120) — Choosing the Best Headline:\nWhen selecting a news headline, choose the summary that encapsulates the whole story (the disaster and the human survival/rescue), rather than just a single secondary detail.\n\n★ Exercise 2 (Page 120) — Answering Questions on the News Report (Track 57):\nKey facts extracted from the news report:\n• People in the house: Three (Mrs Sarah Brown and her two daughters, Ann, 5, and Kate, 3).\n• Their action: They were asleep upstairs.\n• The father's situation: Mr Brown was working (he works night shifts, so he was not in the house).\n• The caller: Mr Sam White, a neighbour returning home at midnight, smelled smoke, saw fire under the door, and dialed emergency on his mobile phone.\n• Neighbour's advice: He shouted at Mrs Brown to jump from the upstairs window.\n• Mother's reaction: She refused to leave without her daughters (\"Not without the girls!\").\n• Firefighter's command: He warned her that going through the bedroom door would be fatal due to heat and toxic smoke; she must evacuate immediately and let professionals handle the rescue.\n• Children's location: Found safe in the bathroom, which insulated them and saved their lives.\n\n★ Exercise 3 (Page 120) — Teacher Kamal Mustafa Interview (Track 58):\nKey points from Kamal's educational and professional life:\n• School exams surprise: He passed his final exams despite being quite lazy in school.\n• University study: He graduated in Mathematics (Maths).\n• Hard work motive: He was motivated because all university peers were studying diligently.\n• Volunteering in Haditha: He worked for one year as an unpaid volunteer teacher, discovering his true passion for teaching.\n• Career in Al Anbar: Has been teaching for 5 years in Al Anbar after moving away from the big city of Ramadi.\n• Subject taught: Computers and Information Technology.",
+            "text": "Unit 8 Lesson 1: Listening Review (Activity Book p. 120)\n\nExercise 1 (Page 120): You are going to hear a news report on the radio. Listen and tick (✓) the best answer.\nWhich is the best headline for the news report?\n[ ] Fire ruins home - family saved\n[ ] Firefighter put out fire\n[ ] Mother of two in hospital after fire -> ✓ Fire ruins home - family saved (حريق يدمر منزلاً - وإنقاذ العائلة بالكامل)\n\nالتعليل: هذا العنوان يلخص ركني الخبر الرئيسيين: تدمير المنزل بسبب الحريق ونجاة وإنقاذ العائلة بالكامل.\n\nExercise 2 (Page 120): Listen again and answer the questions. Write short answers.\na. How many people were in the house? -> Three (Mrs Sarah Brown and her two daughters, Ann and Kate) (ثلاثة أشخاص: الأم وطفلتاها)\nb. What were they doing? -> They were asleep upstairs. (كانوا نائمين في الطابق العلوي)\nc. What was the father doing? -> He was at work / working (he works at night). (كان في عمله الليلي خارج المنزل)\nd. Who called the firefighters? -> Mr Sam White (a neighbour) on his mobile phone. (الجار سام وايت بهاتفه النقال)\ne. What did he tell Mrs Brown to do? -> To jump out of the window. (أن تقفز من نافذة الطابق العلوي)\nf. What did she want to do? -> She wanted to get to her children / not to leave without them. (أرادت الوصول إلى طفلتيها ورفضت المغادرة دونهما)\ng. What did the firefighter say she must do? -> She must leave now and let them do their job. (أن تغادر فوراً وتترك رجال الإطفاء يؤدون عملهم لأن الدخان قاتل)\nh. Where did the firefighters find the children? -> In the bathroom (not in their bedroom). (في الحمام، مما أسهم في إنقاذ حياتهما)\n\nExercise 3 (Page 120): Kamal Mustafa is a teacher at a school in Al Anbar. Listen and answer the questions. Write short answers.\na. Why was Kamal surprised when he passed his school exams? -> Because he was quite lazy. (لأنه كان كسولاً نوعاً ما أثناء المدرسة)\nb. What did he study at university? -> Maths / Mathematics. (علم الرياضيات)\nc. Why did he work hard at university? -> Because all the other students worked hard, so he did, too. (لأن جميع الطلاب الآخرين كانوا مجتهدين فتشجع مثلهم)\nd. What did he do in Haditha? -> He worked as a volunteer teacher for a year (without pay). (عمل معلماً متطوعاً لسنة واحدة دون مقابل واكتشف حبه للتدريس)\ne. How long has he worked as a teacher in Al Anbar? -> For five years (5 years). (لمدة خمس سنوات)\nf. Why did he leave Ramadi? -> Because he didn't enjoy living in a big city. (لأنه لم يستمتع بالحياة في المدينة الكبيرة وفضل الريف)\ng. What subject does he teach? -> Computers / Computing / IT (how to work with computers). (مادة الحاسوب وتكنولوجيا المعلومات)",
             "exercises": [
               {
                 "id": "u8_l1_ex1",
@@ -10390,7 +11549,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "b. What were they doing?",
                     "q_ar": "ماذا كانوا يفعلون؟",
-                    "a": "They were asleep upstairs. (كانوا نائمين في غرف النوم بالطابق العلوي)"
+                    "a": "They were asleep upstairs. (كانوا نائمين في الطابق العلوي)"
                   },
                   {
                     "q": "c. What was the father doing?",
@@ -10483,7 +11642,7 @@ window.CURRICULUM_DATA = [
             "id": 30221,
             "page": 87,
             "heading": "Lesson 2: Speaking (p. 87)",
-            "text": "Lesson 2: Speaking\n\nReading aloud\nRemember:\n• When you're reading aloud, don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n• Try to show how the speaker feels.\n\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\n- \"I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\"\n- \"I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\"\n\nB. Listen. Then play a game: Going on holiday.\n1 I'm going to take a toothbrush.\n2 I'm going to take a toothbrush and toothpaste.\n3 I'm going to take a toothbrush, toothpaste and sunglasses.\n4 I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\n5 I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\n6 You forgot the guidebook, so we have to start again.\n\nC. Imagine you want one of the jobs. Make phone calls.\nLook back at Making telephone calls on page 54 first.\n\nGarden help wanted.\nSchoolgirl or schoolboy once a week for 2 or 3 hours.\nTel: 327 444\n\nPlay with my children!\nMother wants afternoon help with children aged 5, 7 and 9. Lovely garden and lots of toys.\nTel: 596 369",
+            "text": "Reading aloud\nRemember:\n• When you're reading aloud, don't stop after each word. We say words in groups, so when you are saying a word, your eyes need to be on the words that come after it.\n• Try to show how the speaker feels.\n\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\n\n- \"I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\"\n- \"I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\"\n\nB. Listen. Then play a game: Going on holiday.\n\n1 I'm going to take a toothbrush.\n2 I'm going to take a toothbrush and toothpaste.\n3 I'm going to take a toothbrush, toothpaste and sunglasses.\n4 I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\n5 I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\n6 You forgot the guidebook, so we have to start again.\n\nC. Imagine you want one of the jobs. Make phone calls.\nLook back at Making telephone calls on page 54 first.\n\nGarden help wanted.\nSchoolgirl or schoolboy once a week for 2 or 3 hours.\nTel: 327 444\n\nPlay with my children!\nMother wants afternoon help with children aged 5, 7 and 9. Lovely garden and lots of toys.\nTel: 596 369",
             "sections": [
               {
                 "kind": "tips",
@@ -10497,17 +11656,27 @@ window.CURRICULUM_DATA = [
               },
               {
                 "kind": "reading",
-                "title": "نصوص القراءة الجهرية والإعلانات",
+                "title": "نصوص القراءة الجهرية (Activity A)",
                 "text": "- \"I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\"\n- \"I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\""
               },
               {
                 "kind": "questions",
-                "title": "أسئلة ونشاطات الكتاب",
-                "text": "B. Listen. Then play a game: Going on holiday.\n1 I'm going to take a toothbrush.\n2 I'm going to take a toothbrush and toothpaste.\n3 I'm going to take a toothbrush, toothpaste and sunglasses.\n4 I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\n5 I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\n6 You forgot the guidebook, so we have to start again.\n\nC. Imagine you want one of the jobs. Make phone calls.\nLook back at Making telephone calls on page 54 first."
+                "title": "أسئلة ونشاطات الكتاب (B)",
+                "text": "B. Listen. Then play a game: Going on holiday."
               },
               {
-                "kind": "reading",
-                "title": "نصوص القراءة الجهرية والإعلانات",
+                "kind": "dialogue",
+                "title": "لعبة الذاكرة (Going on holiday)",
+                "text": "1 I'm going to take a toothbrush.\n2 I'm going to take a toothbrush and toothpaste.\n3 I'm going to take a toothbrush, toothpaste and sunglasses.\n4 I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\n5 I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\n6 You forgot the guidebook, so we have to start again."
+              },
+              {
+                "kind": "questions",
+                "title": "أسئلة ونشاطات الكتاب (C)",
+                "text": "C. Imagine you want one of the jobs. Make phone calls.\nLook back at Making telephone calls on page 54 first."
+              },
+              {
+                "kind": "notice",
+                "title": "إعلانات الوظائف (Job Adverts)",
                 "text": "Garden help wanted.\nSchoolgirl or schoolboy once a week for 2 or 3 hours.\nTel: 327 444\n\nPlay with my children!\nMother wants afternoon help with children aged 5, 7 and 9. Lovely garden and lots of toys.\nTel: 596 369"
               }
             ]
@@ -10518,12 +11687,12 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 121,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 121): طلاقة التحدث وسلاسل الكلمات ولعبة التخمين وشجرة الكلمات (Word Tree) والحلول النموذجية المعتمدة",
-            "text": "Unit 8 Review - Lesson 2: Speaking Fluency & Word Associations (كراس النشاط صفحة 121):\n\n★ Key Learning Focus: Vocabulary Recall, Spoken Fluency & Problem Solving (تطوير الطلاقة وحل الألغاز):\nThis lesson develops speaking speed, thematic word connections, inductive deductive questioning, and vocabulary spelling:\n\n1. Word Chains Game (لعبة سلاسل الكلمات - تمرين 1):\nA rapid cognitive game where each student links a word with the preceding one based on semantic relationships (synonyms, collocations, categories, or thematic contexts).\n\n2. 20-Questions Deductive Animal Game (لعبة الأسئلة المغلقة لتخمين الحيوانات - تمرين 2):\nFormulating precise Yes/No questions (Can it...? Does it have...? Is it...?) to narrow down options systematically.\n\n3. The Word Tree Puzzle (شجرة الكلمات المتقاطعة والمهنة الرأسية السرية - تمرين 3):\nA multi-skill lexical puzzle reviewing key definitions from Units 5 to 7:\n• Row a: Spots on fur -> LEOPARD (L-E-O-P-[A]-R-D) -> 5th letter = A\n• Row b: Infertile dry land -> DESERT (D-E-S-E-[R]-T) -> 5th letter = R\n• Row c: Frozen water -> ICE (I-[C]-E) -> 2nd letter = C\n• Row d: Car repairer -> MECHANIC (M-E-C-[H]-A-N-I-C) -> 4th letter = H\n• Row e: Uniform attire -> UNIFORM (U-N-[I]-F-O-R-M) -> 3rd letter = I\n• Row f: Wood craftsman -> CARPENTER (C-A-R-P-E-N-[T]-E-R) -> 7th letter = T\n• Row g: Rubbish synonym -> LITTER (L-I-T-T-[E]-R) -> 5th letter = E\n• Row h: Sports instructor -> COACH (C-O-A-[C]-H) -> 4th letter = C\n• Row i: Tooth doctor -> DENTIST (D-E-N-[T]-I-S-T) -> 4th letter = T\n★ Vertical Hidden Job: ARCHITECT (مهندس معماري).",
+            "text": "Unit 8 Lesson 2: Speaking Review (Activity Book p. 121)\n\nExercise 1 (Page 121): Play Word chains. One student says a word, for example, magazine. Each student has to think of a word that goes with the one before. Try to play the game quickly.\nExample: a magazine -> b article -> c editor -> d ?\nYou can use the words from the box to start the game. Think of your own words, too.\n[Box: chair | father | Geography | job | monkey | nurse | win]\na. Chain starting with 'chair': -> chair -> table -> desk -> room -> house -> school\nb. Chain starting with 'father': -> father -> mother -> parents -> family -> children -> home\nc. Chain starting with 'Geography': -> Geography -> map -> world -> rivers -> mountains -> desert\nd. Chain starting with 'job': -> job -> career -> office -> work -> salary -> company\ne. Chain starting with 'monkey': -> monkey -> jungle -> wild -> trees -> bananas -> zoo\nf. Chain starting with 'nurse': -> nurse -> doctor -> hospital -> patient -> medicine -> health\ng. Chain starting with 'win': -> win -> match -> game -> sports -> trophy -> celebration\n\nExercise 2 (Page 121): Play a game.\nStudent 1: Think of an animal. Don't tell your partner.\nStudent 2: Try to work out what animal it is. You can ask eight questions like the ones in the box.\nStudent 1: You must only answer Yes or No.\n[Box: Can it fly? | Does it have legs? | Does it live in the wild? | Does it live in water? | Is it brown? | Is it more than one colour?]\nExample 1 — Guessing 'Falcon' (الصقر): -> Q1: Can it fly? -> Yes.\nQ2: Does it live in the wild? -> Yes.\nQ3: Does it live in water? -> No.\nQ4: Is it brown? -> Yes.\n-> Guess: Is it a falcon? -> Yes, that's right!\nExample 2 — Guessing 'Dolphin' (الدلفين): -> Q1: Can it fly? -> No.\nQ2: Does it live in water? -> Yes.\nQ3: Does it have legs? -> No.\nQ4: Is it friendly to humans? -> Yes.\n-> Guess: Is it a dolphin? -> Yes, correct!\n\nExercise 3 (Page 121): Fill in the word tree.\na. An animal with spots on its fur. -> LEOPARD (L - E - O - P - [A] - R - D) -> الحرف في العمود: A\nb. A dry, infertile area of land. -> DESERT (D - E - S - E - [R] - T) -> الحرف في العمود: R\nc. Frozen water. -> ICE (I - [C] - E) -> الحرف في العمود: C\nd. Someone who repairs cars. -> MECHANIC (M - E - C - [H] - A - N - I - C) -> الحرف في العمود: H\ne. Policemen and nurses have to wear this. -> UNIFORM (U - N - [I] - F - O - R - M) -> الحرف في العمود: I\nf. This person makes things with wood. -> CARPENTER (C - A - R - P - E - N - [T] - E - R) -> الحرف في العمود: T\ng. Another word for 'rubbish'. -> LITTER (L - I - T - T - [E] - R) -> الحرف في العمود: E\nh. This person teaches people to play football, netball, etc. -> COACH (C - O - A - [C] - H) -> الحرف في العمود: C\ni. This person takes care of your teeth. -> DENTIST (D - E - N - [T] - I - S - T) -> الحرف في العمود: T\n★ What job is this? (اسم المهنة العمودية بالترتيب من a إلى i): -> ARCHITECT (A-R-C-H-I-T-E-C-T) = مهندس معماري (الشخص الذي يصمم المباني)",
             "exercises": [
               {
                 "id": "u8_l2_ex1",
                 "num": "Exercise 1 (Page 121)",
-                "title": "Play Word chains. Think of words that go with the ones before.",
+                "title": "Play Word chains. One student says a word, for example, magazine. Each student has to think of a word that goes with the one before. Try to play the game quickly.\nExample: a magazine -> b article -> c editor -> d ?\nYou can use the words from the box to start the game. Think of your own words, too.",
                 "title_ar": "لعبة سلاسل الكلمات المترابطة (Word chains) لتنمية سرعة التداعي اللفظي والربط الدلالي:",
                 "words_box": [
                   "chair",
@@ -10575,7 +11744,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u8_l2_ex2",
                 "num": "Exercise 2 (Page 121)",
-                "title": "Play a game: Student 1 thinks of an animal. Student 2 asks up to 8 Yes/No questions.",
+                "title": "Play a game.\nStudent 1: Think of an animal. Don't tell your partner.\nStudent 2: Try to work out what animal it is. You can ask eight questions like the ones in the box.\nStudent 1: You must only answer Yes or No.",
                 "title_ar": "لعبة تخمين الحيوان بالأسئلة المغلقة (Yes/No Questions) وفق النمط المعتمد:",
                 "words_box": [
                   "Can it fly?",
@@ -10601,7 +11770,7 @@ window.CURRICULUM_DATA = [
               {
                 "id": "u8_l2_ex3",
                 "num": "Exercise 3 (Page 121)",
-                "title": "Fill in the word tree and identify the mystery vertical job.",
+                "title": "Fill in the word tree.",
                 "title_ar": "أكمل شجرة الكلمات واكتشف اسم المهنة العمودية السرية (Word Tree):",
                 "questions": [
                   {
@@ -10621,7 +11790,7 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "d. Someone who repairs cars.",
-                    "q_ar": "الشخص الميكانيكي الذي يصلح السيارات:",
+                    "q_ar": "شخص يصلح السيارات:",
                     "a": "MECHANIC (M - E - C - [H] - A - N - I - C) -> الحرف في العمود: H"
                   },
                   {
@@ -10631,7 +11800,7 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "f. This person makes things with wood.",
-                    "q_ar": "الشخص الذي يصنع الأثاث والأشياء من الخشب (النجار):",
+                    "q_ar": "هذا الشخص يصنع أشياء من الخشب:",
                     "a": "CARPENTER (C - A - R - P - E - N - [T] - E - R) -> الحرف في العمود: T"
                   },
                   {
@@ -10641,12 +11810,12 @@ window.CURRICULUM_DATA = [
                   },
                   {
                     "q": "h. This person teaches people to play football, netball, etc.",
-                    "q_ar": "المدرب الرياضي الذي يعلم مهارات اللعب:",
+                    "q_ar": "هذا الشخص يعلّم الناس لعب كرة القدم وكرة الشبكة، إلخ.:",
                     "a": "COACH (C - O - A - [C] - H) -> الحرف في العمود: C"
                   },
                   {
                     "q": "i. This person takes care of your teeth.",
-                    "q_ar": "طبيب الأسنان الذي يعتني بصحة الأسنان:",
+                    "q_ar": "هذا الشخص يعتني بأسنانك:",
                     "a": "DENTIST (D - E - N - [T] - I - S - T) -> الحرف في العمود: T"
                   },
                   {
@@ -10672,7 +11841,7 @@ window.CURRICULUM_DATA = [
             "id": 30231,
             "page": 88,
             "heading": "Lesson 3: Reading (p. 88)",
-            "text": "Lesson 3: Reading\n\nA. Read the text quickly and find out what each paragraph is about.\n\nTopic sentences\nRemember to look for topic sentences.\n\nA HIGH-FLYING JOB\nMuhammad has always wanted to be a pilot. When he was a little boy, he played with toy planes when other boys played with their cars and trains. He used to sit in the garden and look up at the sky, waiting for a plane to pass over his head. His father sometimes took him to the airport to see the planes.\nMuhammad did very well at school. He worked hard at everything, but especially at Maths and English because he needed these subjects to be a pilot. He knew that English is the 'language of the air', so he did a lot of extra work on English in his spare time. Muhammad got top marks in his final school exams, and he was able to go to an aviation college in Germany to train to be a pilot.\nMuhammad will never forget his time at the college or the people he met there. On the day when he took off on his first solo flight, he was a little nervous, but he was also excited to be flying a plane by himself. 'It was really exciting,' he told his friends afterwards. Muhammad also had to take written exams, which were very difficult. However, he passed them all. 'The day I got my pilot's certificate was the best day of my life,' he said.\n\nB. Now read more carefully and work out the meaning of the words and phrases:\n• especially\n• language of the air\n• extra\n• aviation college\n• solo\n• pilot's certificate\n\nClues\nRemember to look for clues in the sentence or in other sentences.\n\"I think 'aviation college' must mean ________ because ...\"",
+            "text": "A. Read the text quickly and find out what each paragraph is about.\n\nTopic sentences\nRemember to look for topic sentences.\n\nA HIGH-FLYING JOB\nMuhammad has always wanted to be a pilot. When he was a little boy, he played with toy planes when other boys played with their cars and trains. He used to sit in the garden and look up at the sky, waiting for a plane to pass over his head. His father sometimes took him to the airport to see the planes.\nMuhammad did very well at school. He worked hard at everything, but especially at Maths and English because he needed these subjects to be a pilot. He knew that English is the 'language of the air', so he did a lot of extra work on English in his spare time. Muhammad got top marks in his final school exams, and he was able to go to an aviation college in Germany to train to be a pilot.\nMuhammad will never forget his time at the college or the people he met there. On the day when he took off on his first solo flight, he was a little nervous, but he was also excited to be flying a plane by himself. 'It was really exciting,' he told his friends afterwards. Muhammad also had to take written exams, which were very difficult. However, he passed them all. 'The day I got my pilot's certificate was the best day of my life,' he said.\n\nB. Now read more carefully and work out the meaning of the words and phrases:\n• especially\n• language of the air\n• extra\n• aviation college\n• solo\n• pilot's certificate\n\nClues\nRemember to look for clues in the sentence or in other sentences.\n\"I think 'aviation college' must mean ________ because ...\"",
             "sections": [
               {
                 "kind": "questions",
@@ -10695,8 +11864,8 @@ window.CURRICULUM_DATA = [
                 "text": "B. Now read more carefully and work out the meaning of the words and phrases:\n• especially\n• language of the air\n• extra\n• aviation college\n• solo\n• pilot's certificate"
               },
               {
-                "kind": "grammar",
-                "title": "القاعدة / الملاحظة اللغوية: Clues",
+                "kind": "tips",
+                "title": "Clues",
                 "text": "Clues\nRemember to look for clues in the sentence or in other sentences.\n\"I think 'aviation college' must mean ________ because ...\""
               }
             ]
@@ -10707,7 +11876,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 122,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 122): استيعاب المقروء (نص هوايتي My hobby) وأسئلة الفهم والمفردات والحلول النموذجية المعتمدة",
-            "text": "Unit 8 Review - Lesson 3: Reading Comprehension & Text Structure (كراس النشاط صفحة 122):\n\n★ Reading Text Analysis: 'My hobby' (تحليل نص هوايتي):\nThe passage illustrates topic sentences, descriptive development, and personal narrative:\n• Paragraph 1: How the writer's hobby began as a 10-year-old boy when his mother gave him a large glass bowl that became his first aquarium; his initial surprise that baby goldfish hatch black and only turn golden as they mature.\n• Paragraph 2: The transition from home aquariums to observing marine apex predators in the wild; the writer's deep admiration for the great white shark (despite 333 documented attacks since 1580); his journey to Australia to see a 5-meter shark alongside their boat.\n\n★ Topic Sentence Identification:\n• Paragraph 1 Topic Sentence: \"My hobby began when I was a boy.\" (Sets up the chronological background of collecting and studying fish).\n• Paragraph 2 Topic Sentence: \"My favourite fish is the great white shark.\" (Establishes his passion for this majestic sea creature).\n\n★ Vocabulary & Definitions:\n• Aquarium: A glass home for keeping and observing fish and aquatic life.\n• Expensive: Not cheap; costing a substantial amount of money.",
+            "text": "Unit 8 Lesson 3: Reading Review (Activity Book p. 122)\n\nExercise 1 (Page 122): Read the article below quickly and answer the questions.\n📖 Reading Passage — My hobby:\nMy hobby began when I was a boy. I have enjoyed collecting fish and learning about them since then. When I was ten, I made my own aquarium. My mother gave me a big glass bowl. I put some stones and plants in it, filled it with water and put my fish in. They were goldfish. When the first baby goldfish arrived, I was surprised to see that they were black. Then a friend told me that baby goldfish are always black. They change colour as they get older.\nMy favourite fish is the great white shark. Most people think it's a killer. There have been 333 known attacks since records began, in 1580. But for me, it's a beautiful animal. A few years ago, I went all the way to Australia just to see it in the wild. After about an hour, one appeared next to our boat. It was about five metres long, almost as long as the boat. That was one of the best days of my life.\n\n---\na. What is each paragraph about?\n• Paragraph 1:\n• Paragraph 2: -> • Paragraph 1: The writer's hobby of keeping fish, his first aquarium, and discovering that baby goldfish are born black.\n• Paragraph 2: The writer's favourite fish (the great white shark) and his trip to Australia to see one in the wild.\nb. Find in the article:\n1. two kinds of fish:\n2. two homes for fish: -> 1. Two kinds of fish: goldfish (سمك الزينة الذهبي) and (great white) shark (سمك القرش الأبيض الكبير).\n2. Two homes for fish: aquarium / a big glass bowl (حوض زجاجي / وعاء زجاجي كبير) and (in) the wild (البيئة الطبيعية البرية / البحرية).\n\nExercise 2 (Page 122): Read the article again and write short answers to the questions.\n[Box: not cheap | a glass home for fish]\na. Is the writer a fisherman? -> No, he isn't. (He collects fish, learns about them, and observes them in aquariums). (كلا، هو هاوٍ لتربية ودراسة الأسماك)\nb. What was his first aquarium? -> A big glass bowl (given by his mother). (وعاء زجاجي كبير أعطته له أمه)\nc. What did he put in it? -> Some stones and plants, water, and goldfish. (بعض الأحجار والنباتات وملأه بالماء ووضع فيه أسماك الزينة)\nd. What surprised him about the baby goldfish? -> They were black. (They change colour to gold as they get older). (أنها ولدت سوداء اللون، ثم يتغير لونها للذهبي مع تقدم العمر)\ne. What is his favourite fish? -> The great white shark. (سمك القرش الأبيض الكبير)\nf. Where can you see the great white shark in the wild? -> In Australia (in the ocean off Australia). (في أستراليا بالمحيط)\ng. Match the phrases from the box to their meanings:\n1. aquarium:\n2. expensive: -> 1. aquarium: a glass home for fish (حوض زجاجي لتربية الأسماك)\n2. expensive: not cheap (غالٍ / ثمين - ليس رخيصاً)",
             "exercises": [
               {
                 "id": "u8_l3_ex1",
@@ -10716,14 +11885,14 @@ window.CURRICULUM_DATA = [
                 "title_ar": "اقرأ مقال (هوايتي - My hobby) قراءة استطلاعية سريعة وأجب عن الأسئلة:",
                 "questions": [
                   {
-                    "q": "a. What is each paragraph about?\n• Paragraph 1:\n• Paragraph 2:",
+                    "q": "📖 Reading Passage — My hobby:\nMy hobby began when I was a boy. I have enjoyed collecting fish and learning about them since then. When I was ten, I made my own aquarium. My mother gave me a big glass bowl. I put some stones and plants in it, filled it with water and put my fish in. They were goldfish. When the first baby goldfish arrived, I was surprised to see that they were black. Then a friend told me that baby goldfish are always black. They change colour as they get older.\nMy favourite fish is the great white shark. Most people think it's a killer. There have been 333 known attacks since records began, in 1580. But for me, it's a beautiful animal. A few years ago, I went all the way to Australia just to see it in the wild. After about an hour, one appeared next to our boat. It was about five metres long, almost as long as the boat. That was one of the best days of my life.\n\n---\na. What is each paragraph about?\n• Paragraph 1:\n• Paragraph 2:",
                     "q_ar": "ما الفكرة الرئيسية لكل فقرة من فقرتي المقال؟",
                     "a": "• Paragraph 1: The writer's hobby of keeping fish, his first aquarium, and discovering that baby goldfish are born black.\n• Paragraph 2: The writer's favourite fish (the great white shark) and his trip to Australia to see one in the wild."
                   },
                   {
                     "q": "b. Find in the article:\n1. two kinds of fish:\n2. two homes for fish:",
                     "q_ar": "استخرج من النص نوعين من الأسماك وموطنين لعيش الأسماك:",
-                    "a": "1. Two kinds of fish: Goldfish (سمك الزينة الذهبي) and (Great white) shark (سمك القرش الأبيض).\n2. Two homes for fish: Aquarium / glass bowl (حوض زجاجي) and In the wild / the sea / ocean (البيئة الطبيعية / البحر والمحيط)."
+                    "a": "1. Two kinds of fish: goldfish (سمك الزينة الذهبي) and (great white) shark (سمك القرش الأبيض الكبير).\n2. Two homes for fish: aquarium / a big glass bowl (حوض زجاجي / وعاء زجاجي كبير) and (in) the wild (البيئة الطبيعية البرية / البحرية)."
                   }
                 ]
               },
@@ -10790,7 +11959,7 @@ window.CURRICULUM_DATA = [
             "id": 30241,
             "page": 89,
             "heading": "Lesson 4: Writing (p. 89)",
-            "text": "Lesson 4: Writing\n\nAt the end of the year, is your writing better than it was at the beginning? Do you have any problems? What are you doing about them?\n\nA. Read Writing tips 7 and 8.\n\nWriting tip 7 – Spelling\nYou have to learn how to spell words for yourself. Try this:\n• Look at five words in a list every night.\n• Spell them aloud.\n• Ask somebody to test you.\nPractise writing difficult words:\nExample: friend\n\nWriting tip 8 – Punctuation\nCan you answer the questions easily and correctly?\n1 When do you need to use these?\n• capital letters • full stops • question marks • apostrophes • speech marks\n2 You also need to use commas sometimes. When?\n\nB. Write the sentence with the correct punctuation.\nyouve done well in maths english and arabic my mother said but what about history your mark is very bad\n\nWriting tip 9 – Grammar\nWhen you are checking your draft, look at the verbs and ask yourself these questions:\n1 Am I writing about the present, the past or the future?\nUse these words and phrases to check: yesterday, last week, tomorrow, now\n2 Is this the right part of the verb?\n\nC. Complete the text. Use the correct form of the verbs in brackets.\nI (live) live in Ranya, but my best friend (live) ... in Sulaymaniyah. His family (move) ... there last year. We (like) ... to meet at weekends. Last Friday, we (go) ... to the mountains with my friend's parents. When we (climb) ..., a little boy (go) ... to the edge of the cliff and nearly (fall) .... My father (save) ... him. The little boy said, 'I must be more careful.'\n\nWriting tip 10 – Joining words\nUse joining words to show how your thoughts fit together.\n\nWriting tip 11 – Adjectives and adverbs\nUse adjectives and adverbs to paint a picture. This will make your writing more interesting.",
+            "text": "At the end of the year, is your writing better than it was at the beginning? Do you have any problems? What are you doing about them?\n\nA. Read Writing tips 7 and 8.\n\nWriting tip 7 – Spelling\nYou have to learn how to spell words for yourself. Try this:\n• Look at five words in a list every night.\n• Spell them aloud.\n• Ask somebody to test you.\nPractise writing difficult words:\nExample: friend\n\nWriting tip 8 – Punctuation\nCan you answer the questions easily and correctly?\n1 When do you need to use these?\n• capital letters • full stops • question marks • apostrophes • speech marks\n2 You also need to use commas sometimes. When?\n\nB. Write the sentence with the correct punctuation.\nyouve done well in maths english and arabic my mother said but what about history your mark is very bad\n\nWriting tip 9 – Grammar\nWhen you are checking your draft, look at the verbs and ask yourself these questions:\n1 Am I writing about the present, the past or the future?\nUse these words and phrases to check: yesterday, last week, tomorrow, now\n2 Is this the right part of the verb?\n\nC. Complete the text. Use the correct form of the verbs in brackets.\nI (live) live in Ranya, but my best friend (live) ... in Sulaymaniyah. His family (move) ... there last year. We (like) ... to meet at weekends. Last Friday, we (go) ... to the mountains with my friend's parents. When we (climb) ..., a little boy (go) ... to the edge of the cliff and nearly (fall) .... My father (save) ... him. The little boy said, 'I must be more careful.'\n\nWriting tip 10 – Joining words\nUse joining words to show how your thoughts fit together.\n\nWriting tip 11 – Adjectives and adverbs\nUse adjectives and adverbs to paint a picture. This will make your writing more interesting.",
             "sections": [
               {
                 "kind": "questions",
@@ -10800,7 +11969,12 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "tips",
                 "title": "Writing tip 7 – Spelling",
-                "text": "Writing tip 7 – Spelling\nYou have to learn how to spell words for yourself. Try this:\n• Look at five words in a list every night.\n• Spell them aloud.\n• Ask somebody to test you.\nPractise writing difficult words:\nExample: friend\n\nWriting tip 8 – Punctuation\nCan you answer the questions easily and correctly?\n1 When do you need to use these?\n• capital letters • full stops • question marks • apostrophes • speech marks\n2 You also need to use commas sometimes. When?"
+                "text": "Writing tip 7 – Spelling\nYou have to learn how to spell words for yourself. Try this:\n• Look at five words in a list every night.\n• Spell them aloud.\n• Ask somebody to test you.\nPractise writing difficult words:\nExample: friend"
+              },
+              {
+                "kind": "tips",
+                "title": "Writing tip 8 – Punctuation",
+                "text": "Writing tip 8 – Punctuation\nCan you answer the questions easily and correctly?\n1 When do you need to use these?\n• capital letters • full stops • question marks • apostrophes • speech marks\n2 You also need to use commas sometimes. When?"
               },
               {
                 "kind": "questions",
@@ -10820,7 +11994,12 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "tips",
                 "title": "Writing tip 10 – Joining words",
-                "text": "Writing tip 10 – Joining words\nUse joining words to show how your thoughts fit together.\n\nWriting tip 11 – Adjectives and adverbs\nUse adjectives and adverbs to paint a picture. This will make your writing more interesting."
+                "text": "Writing tip 10 – Joining words\nUse joining words to show how your thoughts fit together."
+              },
+              {
+                "kind": "tips",
+                "title": "Writing tip 11 – Adjectives and adverbs",
+                "text": "Writing tip 11 – Adjectives and adverbs\nUse adjectives and adverbs to paint a picture. This will make your writing more interesting."
               }
             ]
           },
@@ -10830,7 +12009,7 @@ window.CURRICULUM_DATA = [
             "is_activity_book": true,
             "activity_book_page": 123,
             "heading": "📝 كراس النشاط (Activity Book - صفحة 123): مهارات علامات الترقيم وتصريف وتدقيق أزمنة الأفعال وكتابة الإنشاء النموذجي والحلول المعتمدة",
-            "text": "Unit 8 Review - Lesson 4: Writing Skills & Paragraph Editing (كراس النشاط صفحة 123):\n\n★ Key Learning Focus: Punctuation, Tense Coherence & Narrative Writing (مهارات التحرير والترقيم والإنشاء):\nThis lesson consolidates the three pillars of proficient English writing:\n1. Punctuation Rules (علامات الترقيم - تمرين B):\nDirect speech quotation conventions:\n• Open speech marks before the spoken words: \"You've...\n• Capitalize proper nouns: Maths, English, Arabic, History.\n• Use commas to separate list items and before attribution clauses.\n• Question mark placed inside quotes when direct speech asks a question: ...History?\"\n• End sentence with full stop: ...very bad.\"\n\n2. Verb Tenses in Context (تصريف الأفعال وتناغم الأزمنة - تمرين C):\n• Habitual present: \"I live in Ranya, but my best friend lives in Sulaymaniyah.\"\n• Completed past action: \"His family moved there last year.\"\n• General preference: \"We like to meet at weekends.\"\n• Specific past occasion: \"Last Friday, we went to the mountains...\"\n• Interrupted past actions: \"When we were climbing (longer action), a little boy went to the edge... and nearly fell (sudden quick actions).\"\n• Past completed action: \"My father saved him.\"\n\n3. Model Composition: The Best Day of My Life (الإنشاء المعتمد - تمرين 1):\nA model narrative paragraph of ~80 words describing an unforgettable family trip to the scenic waterfalls of Bekhal in northern Iraq, featuring proper paragraph structure, connecting words, vivid sensory adjectives, and correct punctuation.",
+            "text": "Unit 8 Lesson 4: Writing Review (Activity Book p. 123)\n\nExercise B (Page 123): Write the sentence with the correct punctuation.\nyouve done well in maths english and arabic my mother said but what about history your mark is very bad -> \"You've done well in Maths, English and Arabic,\" my mother said, \"but what about History? Your mark is very bad.\"\n\n📌 خطوات التصحيح النموذجية:\n1. وضع علامة تنصيص وحرف كبير Y في You've مع فاصلة عليا للاختصار.\n2. تكبير الحرف الأول للمواد الدراسية: Maths و English و Arabic و History.\n3. وضع فاصلة بين Maths و English وفاصلة قبل إغلاق علامة التنصيص الأولى: Arabic,\".\n4. استئناف الاقتباس مع علامة تنصيص قبل but.\n5. وضع علامة استفهام ? بعد History? لأنها صيغة سؤال.\n6. بدء جملة جديدة بحرف كبير Your mark is very bad ونقطة في النهاية.\n\nExercise C (Page 123): Complete the text. Use the correct form of the verbs in brackets.\n1. I (live) [live] in Ranya, but my best friend (live) [2] in Sulaymaniyah. -> lives (مضارع بسيط مع الفاعل المفرد الغائب he/she)\n2. His family (move) [3] there last year. -> moved (ماضي بسيط منتظم)\n3. We (like) [4] to meet at weekends. -> like (مضارع بسيط للتعبير عن عادة)\n4. Last Friday, we (go) [5] to the mountains with my friend's parents. -> went (ماضي بسيط شاذ لفعل go)\n5. When we (climb) [6], a little boy (go) [7] to the edge of the cliff and nearly (fall) [8]. -> were climbing / went / fell (الحدث المستمر: were climbing ماضي مستمر؛ والأحداث القاطعة: went و fell ماضي بسيط)\n6. My father (save) [9] him. The little boy said, 'I must be more careful.' -> saved (ماضي بسيط منتظم)\n\nExercise 1 (Page 123): Write a paragraph of about 80 words about 'The best day of my life'.\nModel Composition: The Best Day of My Life (~80 words): -> \"The best day of my life was the day my family and I travelled to northern Iraq during the spring holiday. We woke up very early in the morning and drove to the breathtaking waterfalls in Bekhal. The weather was cool and refreshing, and the surrounding mountains looked magnificent under the morning sun. We had a wonderful picnic by the river, took lots of memorable photographs, and laughed together all afternoon. It was an extraordinary day that I will cherish forever.\"\n\n📌 الترجمة العربية المعتمدة:\n\"كان أفضل يوم في حياتي هو اليوم الذي سافرت فيه مع عائلتي إلى شمال العراق خلال عطلة الربيع. استيقظنا باكراً جداً في الصباح وتوجهنا بالسيارة إلى شلالات بيخال الأخاذة. كان الطقس عليلاً ومنعشاً، وبدت الجبال المحيطة رائعة الجمال تحت شمس الصباح. تناولنا وجبة نزهة شهية قرب النهر، والتقطنا العديد من الصور التذكارية الجميلة، وقضينا بعد الظهر في فرح وسرور. لقد كان يوماً استثنائياً سيبقى محفوراً في ذاكرتي إلى الأبد.\"",
             "exercises": [
               {
                 "id": "u8_l4_exB",
@@ -10854,7 +12033,7 @@ window.CURRICULUM_DATA = [
                   {
                     "q": "1. I (live) [live] in Ranya, but my best friend (live) [2] in Sulaymaniyah.",
                     "q_ar": "تصريف الفعل live مع الفاعل المفرد الغائب (my best friend):",
-                    "a": "lives (مضارع بسيط مع المفرد الغائب he)"
+                    "a": "lives (مضارع بسيط مع الفاعل المفرد الغائب he/she)"
                   },
                   {
                     "q": "2. His family (move) [3] there last year.",
@@ -11020,7 +12199,7 @@ window.CURRICULUM_DATA = [
   {
     "id": 198,
     "title": "نصوص الاستماع والمحادثة (Listening Transcripts)",
-    "description": "صفحات 89 - 109",
+    "description": "صفحات 90 - 109",
     "lessons": [
       {
         "id": 311,
@@ -11031,7 +12210,7 @@ window.CURRICULUM_DATA = [
             "id": 577,
             "page": 90,
             "heading": "Transcripts: Unit 1 (Lessons 2 & 4, p. 90)",
-            "text": "Unit 1 A school magazine\n\nLesson 2 A new project\nB. Listen and answer the questions.\nMazin: Hey, Usama! Look at this.\nUsama: What is it?\nMazin: A magazine. From the girls' school. It's really interesting. Why don't we start a magazine?\nUsama: Mm. I don't know. It'll be a lot of hard work and ...\nMazin: Well, if you're not interested, Layth will be. Layth! Have you seen this magazine from the girls' school?\nLayth: Yes, I have. Good, isn't it? Why don't we start one?\nMazin: You see, Usama. I told you.\nUsama: Oh, but it'll be too much work and ...\nLayth: Oh, come on, Usama. It'll be fun.\nUsama: Oh, all right. Maybe. But who'll decide what goes into the magazine? We'll need an editor.\nLayth: We'll need an editor. Just a minute! Mazin, you're good at English. Why don't you be the editor?\nMazin: You're good at English, too, Layth.\nLayth: But I want to be a reporter. I think you'll be a good editor, Mazin. Don't you, Usama?\nUsama: Yes, great! Fantastic! Mazin is really good at English, and he's good at telling people what to do.\nLayth: Exactly! Come on, Mazin.\nMazin: Oh, all right then. I'll be the editor. And you want to be a reporter, Layth?\nLayth: Yes.\nUsama: Can I be a reporter, too?\nMazin: Of course. You write very well. But I thought you didn't want to ...\nUsama: Well ... you know ...\nMazin: Right. We have an editor and two reporters. That's a good start. Now – what sections shall we have? There's a list in the girls' magazine. We don't want all these, do we?\nLayth: No, no. There are too many.\nUsama: Let's have articles about the school.\nMazin: I agree, but can't we have some articles about things outside the school? Like the interview.\nUsama: Who'll be the photographer and take the photographs? I don't have a camera. Do you?\nTariq: Hi, everybody. What are you talking about?\nMazin: Hi, Tariq. Tariq! You have a camera, don't you?\nTariq: Yes. And I'm a good photographer. Why?\n\nLesson 4 An interview (Part B)\nA. Listen to the interview. Then read it aloud.\nInterviewer: This month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families. How long have you worked at Pizza Cabin, Mr James?\nMr James: I've worked in the café for ten years, but I've lived in Ashby since I was born.\nInterviewer: Do you enjoy your work?\nMr James: I enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\nInterviewer: What do you like doing in your spare time?\nMr James: I love painting.\nInterviewer: What things do you dislike doing?\nMr James: I don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\nInterviewer: What kind of people do you like and dislike?\nMr James: I really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\nInterviewer: What's your favourite food?\nMr James: Italian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\nInterviewer: What's your favourite TV programme?\nMr James: I watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something.",
+            "text": "B. Listen and answer the questions.\n\nMazin: Hey, Usama! Look at this.\nUsama: What is it?\nMazin: A magazine. From the girls' school. It's really interesting. Why don't we start a magazine?\nUsama: Mm. I don't know. It'll be a lot of hard work and ...\nMazin: Well, if you're not interested, Layth will be. Layth! Have you seen this magazine from the girls' school?\nLayth: Yes, I have. Good, isn't it? Why don't we start one?\nMazin: You see, Usama. I told you.\nUsama: Oh, but it'll be too much work and ...\nLayth: Oh, come on, Usama. It'll be fun.\nUsama: Oh, all right. Maybe. But who'll decide what goes into the magazine?\nLayth: We'll need an editor. Just a minute! Mazin, you're good at English. Why don't you be the editor?\nMazin: You're good at English, too, Layth.\nLayth: But I want to be a reporter. I think you'll be a good editor, Mazin. Don't you, Usama?\nUsama: Yes, great! Fantastic! Mazin is really good at English, and he's good at telling people what to do.\nLayth: Exactly! Come on, Mazin.\nMazin: Oh, all right then. I'll be the editor. And you want to be a reporter, Layth?\nLayth: Yes.\nUsama: Can I be a reporter, too?\nMazin: Of course. You write very well. But I thought you didn't want to ...\nUsama: Well ... you know ...\nMazin: Right. We have an editor and two reporters. That's a good start. Now – what sections shall we have? There's a list in the girls' magazine. We don't want all these, do we?\nLayth: No, no. There are too many.\nUsama: Let's have articles about the school.\nMazin: I agree, but can't we have some articles about things outside the school? Like the interview.\nUsama: Who'll be the photographer and take the photographs? I don't have a camera. Do you?\nTariq: Hi, everybody. What are you talking about?\nMazin: Hi, Tariq. Tariq! You have a camera, don't you?\nTariq: Yes. And I'm a good photographer. Why?\n\nA. Listen to the interview. Then read it aloud.\n\nInterviewer: This month, we talked to Jack James. He runs Pizza Cabin, the well-known Italian takeaway and café in the High Street. I'm sure we've all been there many times with our families. How long have you worked at Pizza Cabin, Mr James?\nMr James: I've worked in the café for ten years, but I've lived in Ashby since I was born.\nInterviewer: Do you enjoy your work?\nMr James: I enjoy some parts of my work. I don't enjoy cleaning up when the café closes.\nInterviewer: What do you like doing in your spare time?\nMr James: I love painting.\nInterviewer: What things do you dislike doing?\nMr James: I don't like washing-up. I have to do that at work. And I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\nInterviewer: What kind of people do you like and dislike?\nMr James: I really like people who are polite and ask for things nicely. I don't like people who are impolite and shout.\nInterviewer: What's your favourite food?\nMr James: Italian food, of course – pizzas and pasta. But I also like some English food, like fish and chips.\nInterviewer: What's your favourite TV programme?\nMr James: I watch all the programmes about cooking. My favourite one is A taste of the sea. I always learn something.",
             "sections": [
               {
                 "kind": "questions",
@@ -11041,7 +12220,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "transcript",
                 "title": "Unit 1 A school magazine / Lesson 2 A new project",
-                "text": "Mazin: Hey, Usama! Look at this.\nUsama: What is it?\nMazin: A magazine. From the girls' school. It's really interesting. Why don't we start a magazine?\nUsama: Mm. I don't know. It'll be a lot of hard work and ...\nMazin: Well, if you're not interested, Layth will be. Layth! Have you seen this magazine from the girls' school?\nLayth: Yes, I have. Good, isn't it? Why don't we start one?\nMazin: You see, Usama. I told you.\nUsama: Oh, but it'll be too much work and ...\nLayth: Oh, come on, Usama. It'll be fun.\nUsama: Oh, all right. Maybe. But who'll decide what goes into the magazine? We'll need an editor.\nLayth: We'll need an editor. Just a minute! Mazin, you're good at English. Why don't you be the editor?\nMazin: You're good at English, too, Layth.\nLayth: But I want to be a reporter. I think you'll be a good editor, Mazin. Don't you, Usama?\nUsama: Yes, great! Fantastic! Mazin is really good at English, and he's good at telling people what to do.\nLayth: Exactly! Come on, Mazin.\nMazin: Oh, all right then. I'll be the editor. And you want to be a reporter, Layth?\nLayth: Yes.\nUsama: Can I be a reporter, too?\nMazin: Of course. You write very well. But I thought you didn't want to ...\nUsama: Well ... you know ...\nMazin: Right. We have an editor and two reporters. That's a good start. Now – what sections shall we have? There's a list in the girls' magazine. We don't want all these, do we?\nLayth: No, no. There are too many.\nUsama: Let's have articles about the school.\nMazin: I agree, but can't we have some articles about things outside the school? Like the interview.\nUsama: Who'll be the photographer and take the photographs? I don't have a camera. Do you?\nTariq: Hi, everybody. What are you talking about?\nMazin: Hi, Tariq. Tariq! You have a camera, don't you?\nTariq: Yes. And I'm a good photographer. Why?"
+                "text": "Mazin: Hey, Usama! Look at this.\nUsama: What is it?\nMazin: A magazine. From the girls' school. It's really interesting. Why don't we start a magazine?\nUsama: Mm. I don't know. It'll be a lot of hard work and ...\nMazin: Well, if you're not interested, Layth will be. Layth! Have you seen this magazine from the girls' school?\nLayth: Yes, I have. Good, isn't it? Why don't we start one?\nMazin: You see, Usama. I told you.\nUsama: Oh, but it'll be too much work and ...\nLayth: Oh, come on, Usama. It'll be fun.\nUsama: Oh, all right. Maybe. But who'll decide what goes into the magazine?\nLayth: We'll need an editor. Just a minute! Mazin, you're good at English. Why don't you be the editor?\nMazin: You're good at English, too, Layth.\nLayth: But I want to be a reporter. I think you'll be a good editor, Mazin. Don't you, Usama?\nUsama: Yes, great! Fantastic! Mazin is really good at English, and he's good at telling people what to do.\nLayth: Exactly! Come on, Mazin.\nMazin: Oh, all right then. I'll be the editor. And you want to be a reporter, Layth?\nLayth: Yes.\nUsama: Can I be a reporter, too?\nMazin: Of course. You write very well. But I thought you didn't want to ...\nUsama: Well ... you know ...\nMazin: Right. We have an editor and two reporters. That's a good start. Now – what sections shall we have? There's a list in the girls' magazine. We don't want all these, do we?\nLayth: No, no. There are too many.\nUsama: Let's have articles about the school.\nMazin: I agree, but can't we have some articles about things outside the school? Like the interview.\nUsama: Who'll be the photographer and take the photographs? I don't have a camera. Do you?\nTariq: Hi, everybody. What are you talking about?\nMazin: Hi, Tariq. Tariq! You have a camera, don't you?\nTariq: Yes. And I'm a good photographer. Why?"
               },
               {
                 "kind": "questions",
@@ -11059,7 +12238,7 @@ window.CURRICULUM_DATA = [
             "id": 578,
             "page": 91,
             "heading": "Transcripts: Unit 1 (Lesson 7, Story time & Project 1, p. 91)",
-            "text": "Unit 1 Transcripts (continued)\n\nInterviewer: Do you have any suggestions for making the town better?\nMr James: There are too many cars in the town centre. Why don't they build a ring road?\n\nLesson 7 Embarrassing moments\nC. Listen and check your answers.\nStory 1: 1a, 2f, 3e, 4b, 5d, 6c, 7g\nStory 2: 1a, 2g, 3b, 4e, 5c, 6d, 7f, 8h\n\nC. Listen and check your answers.\nLiz: One day last week, my mum and I were out shopping in town. We were looking for a present for my uncle, so we went to a gift shop. Mum saw a really nice mug on the shelf. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.' I picked it up to look at the price and spilt hot coffee all over my dress. It was the shop assistant's own mug! I was so embarrassed that I nearly died!\nWendy: Last week, my dad took my sister and me to the museum. We were looking at an old car, and I wanted to ask Dad something. I turned round, but he wasn't there. 'Dad! Dad!' I shouted. I was worried. Suddenly, I saw him and ran towards him. Bang! I ran into a big mirror. I still have a black eye. I feel embarrassed every time I go out.\n\nStory time Jad and Johnny – A tour of London\nA. Listen, read and find out.\nFor the story text, see pages 13–14.\n\nProject 1 My first day at school\nD. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check.\nAdam: Monday was my first day at school. My first lesson was Maths, and my teacher was Mr Hassan. He wrote some questions on the board. They were difficult, and we couldn't use our calculators! I sat next to my new friend, Ali. He's a friendly boy. After Maths, we had a break, and I ate a snack. Then we had my favourite subject – PE! We played football today, and my team won.\nRawan: My first lesson was Geography, and my teacher was Mrs Noor. She pointed to a map on the wall and told us about the different countries. There are 36 students in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a test to check our English level. I'm good at English, and so it was easy for me. Then she gave us some homework to do at the weekend. We have to write an essay about our first day at school!",
+            "text": "Interviewer: Do you have any suggestions for making the town better?\nMr James: There are too many cars in the town centre. Why don't they build a ring road?\n\nC. Listen and check your answers.\n\nStory 1: 1a, 2f, 3e, 4b, 5d, 6c, 7g\nStory 2: 1a, 2g, 3b, 4e, 5c, 6d, 7f, 8h\n\nC. Listen and check your answers.\n\nLiz: One day last week, my mum and I were out shopping in town. We were looking for a present for my uncle, so we went to a gift shop. Mum saw a really nice mug on the shelf. 'That's nice,' she said. 'Your uncle will like that. He drinks lots of tea.' I picked it up to look at the price and spilt hot coffee all over my dress. It was the shop assistant's own mug! I was so embarrassed that I nearly died!\nWendy: Last week, my dad took my sister and me to the museum. We were looking at an old car, and I wanted to ask Dad something. I turned round, but he wasn't there. 'Dad! Dad!' I shouted. I was worried. Suddenly, I saw him and ran towards him. Bang! I ran into a big mirror. I still have a black eye. I feel embarrassed every time I go out.\n\nA. Listen, read and find out.\nFor the story text, see pages 13–14.\n\nD. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check.\n\nAdam: Monday was my first day at school. My first lesson was Maths, and my teacher was Mr Hassan. He wrote some questions on the board. They were difficult, and we couldn't use our calculators! I sat next to my new friend, Ali. He's a friendly boy. After Maths, we had a break, and I ate a snack. Then we had my favourite subject – PE! We played football today, and my team won.\nRawan: My first lesson was Geography, and my teacher was Mrs Noor. She pointed to a map on the wall and told us about the different countries. There are 36 students in my class, but I don't know all their names yet. After lunch, we had English. The teacher gave us a test to check our English level. I'm good at English, and so it was easy for me. Then she gave us some homework to do at the weekend. We have to write an essay about our first day at school!",
             "sections": [
               {
                 "kind": "transcript",
@@ -11089,7 +12268,12 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "questions",
                 "title": "Unit 1 Transcripts (continued) / Story time Jad and Johnny – A tour of London",
-                "text": "A. Listen, read and find out.\nFor the story text, see pages 13–14.\n\nD. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check."
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 13–14."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 1 Transcripts (continued) / Project 1 My first day at school",
+                "text": "D. Read about Adam and Rawan's first day at school. Complete the texts using words from Exercises B and C. Listen and check."
               },
               {
                 "kind": "transcript",
@@ -11102,7 +12286,7 @@ window.CURRICULUM_DATA = [
             "id": 579,
             "page": 92,
             "heading": "Transcripts: Unit 2 (Lessons 3 & 4, p. 92)",
-            "text": "Unit 2 Healthy lifestyle\n\nLesson 3 In a restaurant\nB. Now listen and check your ideas.\nWaiter: Good evening.\nFather: Good evening.\nWaiter: Are you ready to order, sir?\nFather: Er, are you ready, Meena? Waleed?\nChildren: Yes, Dad.\nFather: Yes, thank you. Meena, give the waiter your order.\n\n1. Listen. What do the family order? Write M for Meena, W for Waleed and F for father.\nMeena: I'd like a baked potato, please.\nWaiter: A baked potato. And some meat or fish?\nMeena: No, thank you. I'm not very hungry.\nFather: How about a pizza?\nMeena: No, thanks, Daddy. But I'd like a salad, please.\nWaiter: A mixed salad? With tomatoes, lettuce and onions?\nMeena: Oh, yes. That sounds lovely. And can I have a little butter on the baked potato, please?\nWaiter: Yes, of course, miss. And for dessert?\nMeena: I'd like some fruit salad and a little ice cream, please.\nWaiter: Fruit salad and ice cream. And what would you like to drink?\nMeena: Oh, er, I forgot about a drink ... An orange juice, please.\nWaiter: One orange juice. Thank you, miss.\nFather: Now you, Waleed.\nWaleed: Well, I am hungry. I'd like a large burger and fries, please. And ...\nWaiter: One burger and fries.\nFather: You should have some vegetables, Waleed.\nWaiter: The burgers come with a small salad, sir.\nFather: Oh, fine.\nWaleed: And for dessert, I'd like a large piece of chocolate cake and a lot of ice cream.\nFather: Not too much ice cream.\nWaiter: Chocolate cake and ice cream – not too much. And to drink?\nWaleed: Can I have a large cola, please?\nWaiter: One large cola. Thank you. And what would you like, sir?\nFather: I'd like some grilled fish and rice, please, with, let me see, ...\n\nLesson 4 Aches and pains\nA. Listen and look at the pictures.\nAnsam: I've got a toothache.\nAnas: I have a stomach ache.\nJameel: I have an earache.\nNoora: I've got a headache.\n\nC. Listen and read. Then read the conversations aloud.\nWoman: What's the matter, Ansam?\nAnsam: I've got a toothache.\nWoman: Oh, dear! You should go to the dentist.\nAnsam: Yes, I will.\n\nWoman: What's wrong, Anas?\nAnas: I have a stomach ache, and I feel sick.\nWoman: You shouldn't eat so many crisps in the break.\nAnas: Yes, I think you're right.\n\nWoman: Are you all right, Jameel?\nJameel: No, my ear hurts.\nWoman: Oh, I'm sorry. You should go to the doctor.\nJameel: I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\nWoman: You don't look well, Noora.\nNoora: I've got a bad headache.\nWoman: Oh, dear. Here, take these two pills with some water.\nNoora: Thanks very much.\n\n2. Listen and answer the questions. Write notes. These girls are sick. They have gone to see a doctor.\nDoctor: Hello, Noora.\nNoora: Hello, doctor.\nDoctor: Now, what's the matter?\nNoora: I have a pain in my ear. It really hurts.\nDoctor: So you've got an earache. I'd better have a look. Let me see. Mmmm! Yes, I see. I'll put some drops in your ear. It will be better soon.\nNoora: Will it hurt?",
+            "text": "B. Now listen and check your ideas.\n\nWaiter: Good evening.\nFather: Good evening.\nWaiter: Are you ready to order, sir?\nFather: Er, are you ready, Meena? Waleed?\nChildren: Yes, Dad.\nFather: Yes, thank you. Meena, give the waiter your order.\n\n1. Listen. What do the family order? Write M for Meena, W for Waleed and F for father.\n\nMeena: I'd like a baked potato, please.\nWaiter: A baked potato. And some meat or fish?\nMeena: No, thank you. I'm not very hungry.\nFather: How about a pizza?\nMeena: No, thanks, Daddy. But I'd like a salad, please.\nWaiter: A mixed salad? With tomatoes, lettuce and onions?\nMeena: Oh, yes. That sounds lovely. And can I have a little butter on the baked potato, please?\nWaiter: Yes, of course, miss. And for dessert?\nMeena: I'd like some fruit salad and a little ice cream, please.\nWaiter: Fruit salad and ice cream. And what would you like to drink?\nMeena: Oh, er, I forgot about a drink ... An orange juice, please.\nWaiter: One orange juice. Thank you, miss.\nFather: Now you, Waleed.\nWaleed: Well, I am hungry. I'd like a large burger and fries, please. And ...\nWaiter: One burger and fries.\nFather: You should have some vegetables, Waleed.\nWaiter: The burgers come with a small salad, sir.\nFather: Oh, fine.\nWaleed: And for dessert, I'd like a large piece of chocolate cake and a lot of ice cream.\nFather: Not too much ice cream.\nWaiter: Chocolate cake and ice cream – not too much. And to drink?\nWaleed: Can I have a large cola, please?\nWaiter: One large cola. Thank you. And what would you like, sir?\nFather: I'd like some grilled fish and rice, please, with, let me see, ...\n\nA. Listen and look at the pictures.\n\nAnsam: I've got a toothache.\nAnas: I have a stomach ache.\nJameel: I have an earache.\nNoora: I've got a headache.\n\nC. Listen and read. Then read the conversations aloud.\n\nWoman: What's the matter, Ansam?\nAnsam: I've got a toothache.\nWoman: Oh, dear! You should go to the dentist.\nAnsam: Yes, I will.\n\nWoman: What's wrong, Anas?\nAnas: I have a stomach ache, and I feel sick.\nWoman: You shouldn't eat so many crisps in the break.\nAnas: Yes, I think you're right.\n\nWoman: Are you all right, Jameel?\nJameel: No, my ear hurts.\nWoman: Oh, I'm sorry. You should go to the doctor.\nJameel: I've been to the doctor. He gave me some drops. I have to put them in twice a day.\n\nWoman: You don't look well, Noora.\nNoora: I've got a bad headache.\nWoman: Oh, dear. Here, take these two pills with some water.\nNoora: Thanks very much.\n\n2. Listen and answer the questions. Write notes. These girls are sick. They have gone to see a doctor.\n\nDoctor: Hello, Noora.\nNoora: Hello, doctor.\nDoctor: Now, what's the matter?\nNoora: I have a pain in my ear. It really hurts.\nDoctor: So you've got an earache. I'd better have a look. Let me see. Mmmm! Yes, I see. I'll put some drops in your ear. It will be better soon.\nNoora: Will it hurt?",
             "sections": [
               {
                 "kind": "questions",
@@ -11160,12 +12344,12 @@ window.CURRICULUM_DATA = [
             "id": 580,
             "page": 93,
             "heading": "Transcripts: Unit 2 (Lesson 4 cont. & Lesson 8, p. 93)",
-            "text": "Unit 2 Transcripts (continued)\n\nDoctor: No, of course not. It will feel cold, that's all. Just put your head on one side, please. Thank you. One, two drops. There. That didn't hurt, did it?\nNoora: No, it didn't.\nDoctor: Right. Now take this bottle with you and put two more drops into your ear before you go to bed tonight.\nNoora: Two drops at night.\nDoctor: That's right. Use the drops twice a day until your ear doesn't hurt anymore.\nNoora: How long will it hurt, doctor?\nDoctor: Oh, only a few days. Don't worry. I'm sure your ear will be fine. But don't go swimming until it's better.\nNoora: All right, doctor. Thank you.\nDoctor: Goodbye.\n\n(Pause)\nDoctor: Hello, Rasha. What can I do for you?\nRasha: I've got a very bad headache, doctor. It hurts all the time.\nDoctor: A headache. I see. Your eyes look a bit red, too. Tell me, Rasha, do you wear glasses?\nRasha: Yes, sometimes.\nDoctor: But you're not wearing them now. Why not?\nRasha: I don't like wearing them, doctor. I don't look nice with glasses.\nDoctor: Well, you should wear them all the time, Rasha. If you don't, you'll have headaches all day, every day – and night. And your eyes will get worse. You don't want that to happen, do you?\nRasha: No, I don't, doctor. Do I have to wear them when I'm watching television?\nDoctor: Yes, of course. I said all the time. Except when you're sleeping, of course.\nRasha: All right, doctor.\nDoctor: Good girl. I'll give you some painkillers to stop this headache, but I don't want to hear that you ever have a headache again. Do you understand?\nRasha: Yes, doctor.\nDoctor: There are 12 pills in this box, Rasha. Take two with water, three times a day – today and tomorrow.\nRasha: Two pills, three times a day – today and tomorrow.\nDoctor: That's right. Have you got your glasses with you?\nRasha: Yes, I have.\nDoctor: Good. Put them on now, please, and don't take them off until you go to bed.\nRasha: All right, doctor. And thank you.\nDoctor: Goodbye, Rasha.\nRasha: Goodbye, doctor.\n\nLesson 8 Limericks\nA. Listen and read. Then complete the rules below.\nThere once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset.\n\n2. Listen and check.\nI once met a spider in a corner,\nWho said it was getting cooler and cooler.\nI turned up the heat.\nIt worked like a treat,\nAnd now the spider is warmer.\n\nOne day, I was talking to a chicken.\nIt said it wanted to be a pigeon.\nIt wanted to fly.\nDon't ask me why.\nIt ended up in the kitchen.\n\n4. Now listen and check your answers.\nThere was a young boy from Kuwait\nWho got to school every day late.\nWhen his teacher asked 'Why?',\nHe replied with a cry,\n'My clock always wakes me at eight.'\n\nThere was an old man from Jaipur\nWhose house had a green and blue door.\nI said, 'I like white.'\nHe said, 'That's all right,\nBut I think that white is a bore.'",
+            "text": "Doctor: No, of course not. It will feel cold, that's all. Just put your head on one side, please. Thank you. One, two drops. There. That didn't hurt, did it?\nNoora: No, it didn't.\nDoctor: Right. Now take this bottle with you and put two more drops into your ear before you go to bed tonight.\nNoora: Two drops at night.\nDoctor: That's right. Use the drops twice a day until your ear doesn't hurt anymore.\nNoora: How long will it hurt, doctor?\nDoctor: Oh, only a few days. Don't worry. I'm sure your ear will be fine. But don't go swimming until it's better.\nNoora: All right, doctor. Thank you.\nDoctor: Goodbye.\n\n(Pause)\nDoctor: Hello, Rasha. What can I do for you?\nRasha: I've got a very bad headache, doctor. It hurts all the time.\nDoctor: A headache. I see. Your eyes look a bit red, too. Tell me, Rasha, do you wear glasses?\nRasha: Yes, sometimes.\nDoctor: But you're not wearing them now. Why not?\nRasha: I don't like wearing them, doctor. I don't look nice with glasses.\nDoctor: Well, you should wear them all the time, Rasha. If you don't, you'll have headaches all day, every day – and night. And your eyes will get worse. You don't want that to happen, do you?\nRasha: No, I don't, doctor. Do I have to wear them when I'm watching television?\nDoctor: Yes, of course. I said all the time. Except when you're sleeping, of course.\nRasha: All right, doctor.\nDoctor: Good girl. I'll give you some painkillers to stop this headache, but I don't want to hear that you ever have a headache again. Do you understand?\nRasha: Yes, doctor.\nDoctor: There are 12 pills in this box, Rasha. Take two with water, three times a day – today and tomorrow.\nRasha: Two pills, three times a day – today and tomorrow.\nDoctor: That's right. Have you got your glasses with you?\nRasha: Yes, I have.\nDoctor: Good. Put them on now, please, and don't take them off until you go to bed.\nRasha: All right, doctor. And thank you.\nDoctor: Goodbye, Rasha.\nRasha: Goodbye, doctor.\n\nA. Listen and read. Then complete the rules below.\n\nThere once was a girl from Peru\nWho was trying to paint her roof blue.\nShe felt a bit faint\nAnd spilt all the paint,\nSo now she'll be needing shampoo!\n\nThere was a young man from Tibet\nWho had an incredible pet.\nHe found out its wings\nWere held on with strings,\nAnd now he is very upset.\n\n2. Listen and check.\n\nI once met a spider in a corner,\nWho said it was getting cooler and cooler.\nI turned up the heat.\nIt worked like a treat,\nAnd now the spider is warmer.\n\nOne day, I was talking to a chicken.\nIt said it wanted to be a pigeon.\nIt wanted to fly.\nDon't ask me why.\nIt ended up in the kitchen.\n\n4. Now listen and check your answers.\n\nThere was a young boy from Kuwait\nWho got to school every day late.\nWhen his teacher asked 'Why?',\nHe replied with a cry,\n'My clock always wakes me at eight.'\n\nThere was an old man from Jaipur\nWhose house had a green and blue door.\nI said, 'I like white.'\nHe said, 'That's all right,\nBut I think that white is a bore.'",
             "sections": [
               {
                 "kind": "transcript",
                 "title": "Unit 2 Transcripts (continued)",
-                "text": "Doctor: No, of course not. It will feel cold, that's all. Just put your head on one side, please. Thank you. One, two drops. There. That didn't hurt, did it?\nNoora: No, it didn't.\nDoctor: Right. Now take this bottle with you and put two more drops into your ear before you go to bed tonight.\nNoora: Two drops at night.\nDoctor: That's right. Use the drops twice a day until your ear doesn't hurt anymore.\nNoora: How long will it hurt, doctor?\nDoctor: Oh, only a few days. Don't worry. I'm sure your ear will be fine. But don't go swimming until it's better.\nNoora: All right, doctor. Thank you.\nDoctor: Goodbye.\n\nDoctor: Hello, Rasha. What can I do for you?\nRasha: I've got a very bad headache, doctor. It hurts all the time.\nDoctor: A headache. I see. Your eyes look a bit red, too. Tell me, Rasha, do you wear glasses?\nRasha: Yes, sometimes.\nDoctor: But you're not wearing them now. Why not?\nRasha: I don't like wearing them, doctor. I don't look nice with glasses.\nDoctor: Well, you should wear them all the time, Rasha. If you don't, you'll have headaches all day, every day – and night. And your eyes will get worse. You don't want that to happen, do you?\nRasha: No, I don't, doctor. Do I have to wear them when I'm watching television?\nDoctor: Yes, of course. I said all the time. Except when you're sleeping, of course.\nRasha: All right, doctor.\nDoctor: Good girl. I'll give you some painkillers to stop this headache, but I don't want to hear that you ever have a headache again. Do you understand?\nRasha: Yes, doctor.\nDoctor: There are 12 pills in this box, Rasha. Take two with water, three times a day – today and tomorrow.\nRasha: Two pills, three times a day – today and tomorrow.\nDoctor: That's right. Have you got your glasses with you?\nRasha: Yes, I have.\nDoctor: Good. Put them on now, please, and don't take them off until you go to bed.\nRasha: All right, doctor. And thank you.\nDoctor: Goodbye, Rasha.\nRasha: Goodbye, doctor."
+                "text": "Doctor: No, of course not. It will feel cold, that's all. Just put your head on one side, please. Thank you. One, two drops. There. That didn't hurt, did it?\nNoora: No, it didn't.\nDoctor: Right. Now take this bottle with you and put two more drops into your ear before you go to bed tonight.\nNoora: Two drops at night.\nDoctor: That's right. Use the drops twice a day until your ear doesn't hurt anymore.\nNoora: How long will it hurt, doctor?\nDoctor: Oh, only a few days. Don't worry. I'm sure your ear will be fine. But don't go swimming until it's better.\nNoora: All right, doctor. Thank you.\nDoctor: Goodbye.\n\n(Pause)\nDoctor: Hello, Rasha. What can I do for you?\nRasha: I've got a very bad headache, doctor. It hurts all the time.\nDoctor: A headache. I see. Your eyes look a bit red, too. Tell me, Rasha, do you wear glasses?\nRasha: Yes, sometimes.\nDoctor: But you're not wearing them now. Why not?\nRasha: I don't like wearing them, doctor. I don't look nice with glasses.\nDoctor: Well, you should wear them all the time, Rasha. If you don't, you'll have headaches all day, every day – and night. And your eyes will get worse. You don't want that to happen, do you?\nRasha: No, I don't, doctor. Do I have to wear them when I'm watching television?\nDoctor: Yes, of course. I said all the time. Except when you're sleeping, of course.\nRasha: All right, doctor.\nDoctor: Good girl. I'll give you some painkillers to stop this headache, but I don't want to hear that you ever have a headache again. Do you understand?\nRasha: Yes, doctor.\nDoctor: There are 12 pills in this box, Rasha. Take two with water, three times a day – today and tomorrow.\nRasha: Two pills, three times a day – today and tomorrow.\nDoctor: That's right. Have you got your glasses with you?\nRasha: Yes, I have.\nDoctor: Good. Put them on now, please, and don't take them off until you go to bed.\nRasha: All right, doctor. And thank you.\nDoctor: Goodbye, Rasha.\nRasha: Goodbye, doctor."
               },
               {
                 "kind": "questions",
@@ -11203,12 +12387,17 @@ window.CURRICULUM_DATA = [
             "id": 581,
             "page": 94,
             "heading": "Transcripts: Unit 2 Story time & Unit 3 (Lessons 1–2, p. 94)",
-            "text": "Story time Jad and Johnny – Camping at Stonehenge\nA. Listen, read and find out.\nFor the story text, see pages 26–27.\n\nUnit 3 Sports\n\nLesson 1 The sports centre\nA. Listen and point. Repeat the names of the sports.\nVoice 1: Ashby Sports Centre. Come to the sports centre and get fit! You can choose from last year's old favourites.\nVoice 2: Volleyball (Pause)\nVoice 1: Swimming (Pause)\nVoice 2: Sailing (Pause)\nVoice 1: Horse riding (Pause)\nVoice 2: Football (Pause)\nVoice 1: Judo (Pause)\nVoice 2: Basketball (Pause)\nVoice 1: And, from the beginning of this year, we can give you lessons in these sports:\nVoice 2: Karate (Pause)\nVoice 1: Tennis (Pause)\nVoice 2: Athletics (Pause)\nVoice 1: Gymnastics (Pause)\nVoice 2: Call us on 952841 for more information.\n\nLesson 2 The timetable\nA. Listen to the message. What does Dave have to leave?\nThis is the Ashby Sports Centre. Thank you for calling. We hold classes in many different sports, from tennis to horse riding. We have separate classes for women and girls and for men and boys. There are three kinds of classes: beginners, advanced and team practice. Please leave your name and address, and we'll send you a leaflet. Thank you for calling.\n\nB. Listen and repeat the words.\nbeginners\nadvanced\nteam practice",
+            "text": "A. Listen, read and find out.\nFor the story text, see pages 26–27.\n\nA. Listen and point. Repeat the names of the sports.\n\nVoice 1: Ashby Sports Centre. Come to the sports centre and get fit! You can choose from last year's old favourites.\nVoice 2: Volleyball (Pause)\nVoice 1: Swimming (Pause)\nVoice 2: Sailing (Pause)\nVoice 1: Horse riding (Pause)\nVoice 2: Football (Pause)\nVoice 1: Judo (Pause)\nVoice 2: Basketball (Pause)\nVoice 1: And, from the beginning of this year, we can give you lessons in these sports:\nVoice 2: Karate (Pause)\nVoice 1: Tennis (Pause)\nVoice 2: Athletics (Pause)\nVoice 1: Gymnastics (Pause)\nVoice 2: Call us on 952841 for more information.\n\nA. Listen to the message. What does Dave have to leave?\n\nThis is the Ashby Sports Centre. Thank you for calling. We hold classes in many different sports, from tennis to horse riding. We have separate classes for women and girls and for men and boys. There are three kinds of classes: beginners, advanced and team practice. Please leave your name and address, and we'll send you a leaflet. Thank you for calling.\n\nB. Listen and repeat the words.\n\nbeginners\nadvanced\nteam practice",
             "sections": [
               {
                 "kind": "questions",
                 "title": "Story time Jad and Johnny – Camping at Stonehenge",
-                "text": "A. Listen, read and find out.\nFor the story text, see pages 26–27.\n\nA. Listen and point. Repeat the names of the sports."
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 26–27."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Sports / Lesson 1 The sports centre",
+                "text": "A. Listen and point. Repeat the names of the sports."
               },
               {
                 "kind": "transcript",
@@ -11241,7 +12430,7 @@ window.CURRICULUM_DATA = [
             "id": 582,
             "page": 95,
             "heading": "Transcripts: Unit 3 (Lessons 3–4, p. 95)",
-            "text": "Unit 3 Transcripts (continued)\n\nLesson 3 Booking lessons\nA. Listen and read. Fill in part of the timetable in your Activity Book.\nPart 1\nLiz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nPart 2\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock.\n\n1. Listen and fill in some more of the timetable.\nPart 1\nSports officer: Sports centre. Can I help you?\nGirl: Yes. I'd like to join a gymnastics lesson. When is it, please?\nSports officer: Are you good at gymnastics, or do you want to learn?\nGirl: Oh, I want to learn. I've never done gymnastics before.\nSports officer: Well, the beginners' lesson for girls is on Wednesday at seven o'clock.\n\nPart 2\nBoy 1: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nBoy 1: Yes. I want to go swimming. Can you tell me when lessons are?\nSports officer: How good are you at swimming?\nBoy 1: I'm quite a good swimmer. I'd like to try to join the team.\nSports officer: Right. Team practice is on Thursday at seven o'clock.\nBoy 1: Thursday at seven o'clock. Thank you.\n\nPart 3\nSports officer: Sports centre. Can I help you?\nBoy 2: Yes. I want to do horse riding lessons. I'm quite good, but I want to improve.\nSports officer: Our advanced lessons are on Saturdays at ten in the morning. Can you come then?\nBoy 2: Yes, I can. That's fine. Thank you.\n\nLesson 4 The basketball game\nC. Listen and check.\n1f, 2c, 3a, 4d, 5b, 6e\n\nD. Listen. Practise the conversation with your partner.\nHilal: Samir. That was awful! How did we lose?\nSamir: It was my fault, Hilal. I was terrible!\nHilal: You? At least you won a few points.\nSamir: What? You won more points than I did. You always do. Let's face it. We're not very fit.\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: What can we do? We have to get fitter.\nHilal: Let's have a competition. Just you against me.\nSamir: Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\nHilal: High jump! But I jumped higher than you last week.\nSamir: That wasn't in a competition. When shall we have it?\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: OK. I'll see you next weekend at the sports centre.",
+            "text": "A. Listen and read. Fill in part of the timetable in your Activity Book.\n\nPart 1\nLiz: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nLiz: Well, I'd like to play volleyball.\nSports officer: How good are you at volleyball?\nLiz: Oh, I'm quite good. I'm in the school team.\nSports officer: All right. Come on Monday at seven o'clock. It's team practice.\nLiz: Thanks very much. Oh, and I'd like to learn horse riding.\nSports officer: We have beginners' lessons on Wednesdays at five o'clock.\nLiz: Thank you very much. Goodbye.\n\nPart 2\nSports officer: Hello. Sports centre.\nDave: Hello. I'd like to do judo.\nSports officer: Are you good at judo, or do you want to learn?\nDave: I'm a beginner. I want to learn.\nSports officer: That's fine. Beginners' lessons are on Tuesdays at five o'clock.\n\n1. Listen and fill in some more of the timetable.\n\nPart 1\nSports officer: Sports centre. Can I help you?\nGirl: Yes. I'd like to join a gymnastics lesson. When is it, please?\nSports officer: Are you good at gymnastics, or do you want to learn?\nGirl: Oh, I want to learn. I've never done gymnastics before.\nSports officer: Well, the beginners' lesson for girls is on Wednesday at seven o'clock.\n\nPart 2\nBoy 1: Hello. Is that the sports centre?\nSports officer: Yes. Can I help you?\nBoy 1: Yes. I want to go swimming. Can you tell me when lessons are?\nSports officer: How good are you at swimming?\nBoy 1: I'm quite a good swimmer. I'd like to try to join the team.\nSports officer: Right. Team practice is on Thursday at seven o'clock.\nBoy 1: Thursday at seven o'clock. Thank you.\n\nPart 3\nSports officer: Sports centre. Can I help you?\nBoy 2: Yes. I want to do horse riding lessons. I'm quite good, but I want to improve.\nSports officer: Our advanced lessons are on Saturdays at ten in the morning. Can you come then?\nBoy 2: Yes, I can. That's fine. Thank you.\n\nC. Listen and check.\n\n1f, 2c, 3a, 4d, 5b, 6e\n\nD. Listen. Practise the conversation with your partner.\n\nHilal: Samir. That was awful! How did we lose?\nSamir: It was my fault, Hilal. I was terrible!\nHilal: You? At least you won a few points.\nSamir: What? You won more points than I did. You always do. Let's face it. We're not very fit.\nHilal: I know. Other people are fitter than us. And they can run faster. They can beat us at anything.\nSamir: What can we do? We have to get fitter.\nHilal: Let's have a competition. Just you against me.\nSamir: Good idea! We'll have a 100-metre race, a swimming race, and we'll do the high jump.\nHilal: High jump! But I jumped higher than you last week.\nSamir: That wasn't in a competition. When shall we have it?\nHilal: Next weekend. Swimming, running and high jump. OK?\nSamir: OK. I'll see you next weekend at the sports centre.",
             "sections": [
               {
                 "kind": "questions",
@@ -11289,7 +12478,7 @@ window.CURRICULUM_DATA = [
             "id": 583,
             "page": 96,
             "heading": "Transcripts: Unit 3 (Lesson 8, Story time & Project 2, p. 96)",
-            "text": "Unit 3 Transcripts (continued)\n\nLesson 8 Have fun with words!\nA. Listen and say.\nShe sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure.\n\nB. Listen and try saying another one.\nPeter Piper pecked a pot of pickled pepper.\n\nStory time Jad and Johnny – The football match\nA. Listen, read and find out.\nFor the story text, see pages 37–38.\n\nProject 2 The sports survey\nA. Umar and Ali are talking about sport. Listen and answer the questions.\nUmar: Do you do much sport, Ali?\nAli: Yeah, I do quite a lot. I play basketball once a week.\nUmar: Um ... that's not very much.\nAli: I think it is. I think most people in our class do sport once a week.\nUmar: No! I think they do some sport every day.\nAli: I have an idea. Let's do a survey and find out.\nUmar: A survey ... What's that?\nAli: We write some questions, and we ask everyone in the class. Then we write down their answers and look at the results.\nUmar: OK, that sounds fun. Let's write some questions ...\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\nQuestion one. What sports do you do?\nQuestion two. What is your favourite sport?\nQuestion three. How often do you do sport?\nQuestion four. Which new sport would you like to try?\n\nE. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\nUmar: Hello everyone. These are the results of our class survey about sport. First, we asked the question, 'What is your favourite sport?'. As you can see, football is the most popular sport in the class. Then it's volleyball, then swimming, then basketball, then karate. Finally, it's tennis. So, tennis is the least popular sport in the class.\nAli: Our next question was 'Which new sport would you like to try?', and this chart shows the results. Nine people would like to try surfing. Seven people would like to try Ultimate. Thirteen people would like to try skateboarding. Finally, seven people don't want to try any of these new sports.",
+            "text": "A. Listen and say.\n\nShe sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure.\n\nB. Listen and try saying another one.\n\nPeter Piper pecked a pot of pickled pepper.\n\nA. Listen, read and find out.\nFor the story text, see pages 37–38.\n\nA. Umar and Ali are talking about sport. Listen and answer the questions.\n\nUmar: Do you do much sport, Ali?\nAli: Yeah, I do quite a lot. I play basketball once a week.\nUmar: Um ... that's not very much.\nAli: I think it is. I think most people in our class do sport once a week.\nUmar: No! I think they do some sport every day.\nAli: I have an idea. Let's do a survey and find out.\nUmar: A survey ... What's that?\nAli: We write some questions, and we ask everyone in the class. Then we write down their answers and look at the results.\nUmar: OK, that sounds fun. Let's write some questions ...\n\nB. Look at Umar and Ali's notes and complete their survey questions. Listen and check.\n\nQuestion one. What sports do you do?\nQuestion two. What is your favourite sport?\nQuestion three. How often do you do sport?\nQuestion four. Which new sport would you like to try?\n\nE. Umar and Ali are presenting the results of their survey to the class. Look at the two charts and answer the questions. Listen and check your answers.\n\nUmar: Hello everyone. These are the results of our class survey about sport. First, we asked the question, 'What is your favourite sport?'. As you can see, football is the most popular sport in the class. Then it's volleyball, then swimming, then basketball, then karate. Finally, it's tennis. So, tennis is the least popular sport in the class.\nAli: Our next question was 'Which new sport would you like to try?', and this chart shows the results. Nine people would like to try surfing. Seven people would like to try Ultimate. Thirteen people would like to try skateboarding. Finally, seven people don't want to try any of these new sports.",
             "sections": [
               {
                 "kind": "questions",
@@ -11314,7 +12503,12 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "questions",
                 "title": "Unit 3 Transcripts (continued) / Story time Jad and Johnny – The football match",
-                "text": "A. Listen, read and find out.\nFor the story text, see pages 37–38.\n\nA. Umar and Ali are talking about sport. Listen and answer the questions."
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 37–38."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 3 Transcripts (continued) / Project 2 The sports survey",
+                "text": "A. Umar and Ali are talking about sport. Listen and answer the questions."
               },
               {
                 "kind": "transcript",
@@ -11347,7 +12541,7 @@ window.CURRICULUM_DATA = [
             "id": 584,
             "page": 97,
             "heading": "Transcripts: Unit 4 Review (Lesson 1, p. 97)",
-            "text": "Unit 4 Review\n\nLesson 1 Listening\nB. Listen to two conversations.\nConversation 1\nMan 1: Can you pass me a magazine, please?\nMan 2: This one?\nMan 1: Yeah. Thanks.\nMan 2: How long have you been here?\nMan 1: Half an hour. I came in just five minutes before you.\nMan 2: Why do we always have to wait so long? They should know that we have to work, too. I don't have time to sit here.\nMan 1: No, I don't either. I came in here with an earache. Now I have a headache as well. What about you?\nMan 2: Pain in my back. Sitting on chairs like these doesn't help. What is the doctor doing? Is it worth waiting? He'll give us pills and tell us to rest.\n\nConversation 2\nMan: It's nice here, isn't it?\nWoman: Yes, it's new. It's only been open a week.\nMan: What's yours like?\nWoman: Delicious. What did you order?\nMan: The chicken with orange sauce.\nWoman: It looks interesting.\nMan: It's all right. Nothing fantastic.\nWoman: Do you want some more water?\nMan: Yes, please.\nWoman: Waiter!\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\nAnnouncer: And now, sport. At the end of an exciting game at the new National Stadium, the score was Iraq 3, Bahrain 3.\n\nD. Work out the student notes below. Then listen and check.\nWaiter: Are you ready to order now, sir?\nMr Andrews: Yes, we are. I'd like fried chicken with – er – rice, please.\nWaiter: Salad?\nMr Andrews: Er – salad – do I want salad? Yes, please.\nWaiter: Madam?\nMrs Andrews: Er, grilled fish, please. With fries. And I'll have salad, too.\nWaiter: Grilled fish, fries and salad. And dessert?\nMrs Andrews: Fruit salad, please.\nMr Andrews: And chocolate cake for me.\nWaiter: One chocolate cake and one fruit salad. Anything to drink?\nMr Andrews: Apple juice for me.\nMrs Andrews: And mineral water for me.\nWaiter: Apple juice and mineral water. Thank you, madam, sir.\n\n1. Listen and answer the questions.\nTeacher: Come in, Wendy. Don't be shy. Sit down.\nWendy: Thank you.\nTeacher: Now, what is it?\nWendy: Well – I can't sleep at night, and I get headaches all the time.\nTeacher: Are you worried about something? School? Exams?\nWendy: No, no. Nothing like that. I'm doing very well at school. And I never worry about exams. It's just that I can't sleep, and then in the morning, I have a headache. Always. Every morning.\nTeacher: Mm. Have you been to a doctor?\nWendy: No. My parents won't take me. They don't think I have a problem.\nTeacher: Do you take any pills?\nWendy: No. When I take pills, I get a stomach ache.\nTeacher: I see. You get a stomach ache. Er – what time do you eat in the evening?\nWendy: We have dinner at about 7:30, and then I have a glass of lemonade and a packet of crisps just before I go to bed. At about ten o'clock.",
+            "text": "B. Listen to two conversations.\n\nConversation 1\nMan 1: Can you pass me a magazine, please?\nMan 2: This one?\nMan 1: Yeah. Thanks.\nMan 2: How long have you been here?\nMan 1: Half an hour. I came in just five minutes before you.\nMan 2: Why do we always have to wait so long? They should know that we have to work, too. I don't have time to sit here.\nMan 1: No, I don't either. I came in here with an earache. Now I have a headache as well. What about you?\nMan 2: Pain in my back. Sitting on chairs like these doesn't help. What is the doctor doing? Is it worth waiting? He'll give us pills and tell us to rest.\n\nConversation 2\nMan: It's nice here, isn't it?\nWoman: Yes, it's new. It's only been open a week.\nMan: What's yours like?\nWoman: Delicious. What did you order?\nMan: The chicken with orange sauce.\nWoman: It looks interesting.\nMan: It's all right. Nothing fantastic.\nWoman: Do you want some more water?\nMan: Yes, please.\nWoman: Waiter!\n\nC. You want to know the score in a football match between Iraq and Bahrain. Listen to the radio.\n\nAnnouncer: And now, sport. At the end of an exciting game at the new National Stadium, the score was Iraq 3, Bahrain 3.\n\nD. Work out the student notes below. Then listen and check.\n\nWaiter: Are you ready to order now, sir?\nMr Andrews: Yes, we are. I'd like fried chicken with – er – rice, please.\nWaiter: Salad?\nMr Andrews: Er – salad – do I want salad? Yes, please.\nWaiter: Madam?\nMrs Andrews: Er, grilled fish, please. With fries. And I'll have salad, too.\nWaiter: Grilled fish, fries and salad. And dessert?\nMrs Andrews: Fruit salad, please.\nMr Andrews: And chocolate cake for me.\nWaiter: One chocolate cake and one fruit salad. Anything to drink?\nMr Andrews: Apple juice for me.\nMrs Andrews: And mineral water for me.\nWaiter: Apple juice and mineral water. Thank you, madam, sir.\n\n1. Listen and answer the questions.\n\nTeacher: Come in, Wendy. Don't be shy. Sit down.\nWendy: Thank you.\nTeacher: Now, what is it?\nWendy: Well – I can't sleep at night, and I get headaches all the time.\nTeacher: Are you worried about something? School? Exams?\nWendy: No, no. Nothing like that. I'm doing very well at school. And I never worry about exams. It's just that I can't sleep, and then in the morning, I have a headache. Always. Every morning.\nTeacher: Mm. Have you been to a doctor?\nWendy: No. My parents won't take me. They don't think I have a problem.\nTeacher: Do you take any pills?\nWendy: No. When I take pills, I get a stomach ache.\nTeacher: I see. You get a stomach ache. Er – what time do you eat in the evening?\nWendy: We have dinner at about 7:30, and then I have a glass of lemonade and a packet of crisps just before I go to bed. At about ten o'clock.",
             "sections": [
               {
                 "kind": "questions",
@@ -11395,7 +12589,7 @@ window.CURRICULUM_DATA = [
             "id": 585,
             "page": 98,
             "heading": "Transcripts: Unit 4 Review (Lesson 1 cont. & Lesson 3, p. 98)",
-            "text": "Unit 4 Review Transcripts (continued)\n\nTeacher: Ah. That's the problem. You shouldn't have lemonade or anything like that just before you go to bed. Have a glass of milk or some water. But no tea or coffee or lemonade. And no crisps. You'll sleep better.\nWendy: And the headaches?\nTeacher: You say you're good at schoolwork.\nWendy: Yes.\nTeacher: What about sports and games? Do you swim or play tennis?\nWendy: No. I don't like swimming or tennis.\nTeacher: How do you come to school?\nWendy: I live about one kilometre away. My father brings me in his car.\nTeacher: But that's not far! You should walk to school. And walk home. You have to take some exercise. If you do, I think you'll find that your headaches will go away.\nWendy: All right. I'll try. Thank you.\n\nLesson 3 Speaking\nB. Listen and read the sentences aloud.\n1 It's very hot today.\n2 It was very hot and windy yesterday.\n3 It was very hot and windy when we went to the beach last weekend.\n\nC. Listen to the conversations. Then read them aloud.\nConversation 1\nGirl 1: How are you? You look tired.\nGirl 2: I feel awful, and I have a headache.\nGirl 1: Have you been to the doctor?\nGirl 2: No. I'll go this afternoon.\n\nConversation 2\nMan: Can I help you?\nBoy: When do you have swimming lessons?\nMan: Are you good at swimming?\nBoy: No. I'm a beginner.\nMan: The beginners' class is at ten o'clock on Saturday morning.\n\n1. Listen and repeat.\nvolleyball\nplay volleyball\nlike to play volleyball\nI'd like to play volleyball.\n\n3. Listen and check.\na: you | help you | I help you | Can I help you?\nb: tennis | good at tennis | you good at tennis | Are you good at tennis?\nc: tennis | played tennis | never played tennis | I've never played tennis.\nd: headache | got a headache | I've got a headache.\ne: sick | feel sick | I feel sick | stomach ache | got a stomach ache | I've got a stomach ache | I've got a stomach ache, and I feel sick.\nf: like | you like | would you like | What would you like?\ng: please | lemonade please | like a lemonade please | I'd like a lemonade, please.",
+            "text": "Teacher: Ah. That's the problem. You shouldn't have lemonade or anything like that just before you go to bed. Have a glass of milk or some water. But no tea or coffee or lemonade. And no crisps. You'll sleep better.\nWendy: And the headaches?\nTeacher: You say you're good at schoolwork.\nWendy: Yes.\nTeacher: What about sports and games? Do you swim or play tennis?\nWendy: No. I don't like swimming or tennis.\nTeacher: How do you come to school?\nWendy: I live about one kilometre away. My father brings me in his car.\nTeacher: But that's not far! You should walk to school. And walk home. You have to take some exercise. If you do, I think you'll find that your headaches will go away.\nWendy: All right. I'll try. Thank you.\n\nB. Listen and read the sentences aloud.\n\n1 It's very hot today.\n2 It was very hot and windy yesterday.\n3 It was very hot and windy when we went to the beach last weekend.\n\nC. Listen to the conversations. Then read them aloud.\n\nConversation 1\nGirl 1: How are you? You look tired.\nGirl 2: I feel awful, and I have a headache.\nGirl 1: Have you been to the doctor?\nGirl 2: No. I'll go this afternoon.\n\nConversation 2\nMan: Can I help you?\nBoy: When do you have swimming lessons?\nMan: Are you good at swimming?\nBoy: No. I'm a beginner.\nMan: The beginners' class is at ten o'clock on Saturday morning.\n\n1. Listen and repeat.\n\nvolleyball\nplay volleyball\nlike to play volleyball\nI'd like to play volleyball.\n\n3. Listen and check.\n\na: you | help you | I help you | Can I help you?\nb: tennis | good at tennis | you good at tennis | Are you good at tennis?\nc: tennis | played tennis | never played tennis | I've never played tennis.\nd: headache | got a headache | I've got a headache.\ne: sick | feel sick | I feel sick | stomach ache | got a stomach ache | I've got a stomach ache | I've got a stomach ache, and I feel sick.\nf: like | you like | would you like | What would you like?\ng: please | lemonade please | like a lemonade please | I'd like a lemonade, please.",
             "sections": [
               {
                 "kind": "transcript",
@@ -11455,7 +12649,7 @@ window.CURRICULUM_DATA = [
             "id": 586,
             "page": 99,
             "heading": "Transcripts: Unit 1 & Unit 3 Extra activities (p. 99)",
-            "text": "Unit 1 Extra activities\n\n2. Listen. Match the person (a–f) to the section (1–6) they will write for their school magazine.\nNadia: Right. The interview. We need somebody to do the interview. Would you like to interview somebody, Maysam?\nMaysam: Me? No. I can't do that, Nadia. I'm doing the problem page.\nNadia: Oh, yes. Of course you are. Maysam – Problem page. But we still need somebody to do the interview.\nMaysam: How about Tanya? She likes talking to people. And she writes well.\nNadia: OK. Good idea. Tanya – Interview. What's next?\nMaysam: Um – the story. We don't have a story yet.\nNadia: Don't we? Oh, dear. Well, I'll write the story. It'll be quicker if I do it. OK with you?\nMaysam: Fine. But will you have time, Nadia?\nNadia: Sure. I'll do it. Nadia – Story. Now – who wrote about school news last time?\nMaysam: Just a minute. Um, School news – Rasha. But she doesn't want to do it again. She told me. She wants to write a review of a TV programme.\nNadia: Well, if she really wants to, I don't mind. Rasha – TV review. But who'll do the school news then?\nMaysam: I think Mona wants to do the school news this time. She asked me.\nNadia: OK. Mona – School news. That leaves just the sports news. Who's interested in sport?\nMaysam: Abla. She loves sport.\nNadia: Yes. But is she good at English?\nMaysam: Abla? Of course. She's fantastic at English.\nNadia: Well, Abla it is, then. Abla – Sports news. I think that's it.\nMaysam: Right. Let's go and get something to drink.\n\nUnit 3 Extra activities\n\n1. Listen. Which classes are going to be in the Sports Weekend? Write Y for 'yes', and N for 'no'. Then fill in the timetable.\nMale: Right – shall we try and do the timetable for the Sports Weekend?\nFemale: I've done one. Do you want to have a look at it?\nMale: Fantastic! Let me see. Now, on Saturday, we have only beginners' classes and on Sunday, only advanced classes? Is that right?\nFemale: Yes. And we start with karate. Karate beginners – Saturday, from ten o'clock to twelve o'clock.\nMale: And the advanced class is – let me see now – Sunday, from two o'clock to four o'clock. Fine.\nFemale: Next, tennis. Advanced classes only. We have no beginners. Sunday evening, from five o'clock to seven o'clock.\nMale: No beginners at tennis?\nFemale: No. Everybody is advanced. But for athletics, we only have a beginners' class. That's on Saturday, from two o'clock to four o'clock.\nMale: That leaves just two classes.\nFemale: That's right. And they'll be gymnastics.\nMale: No judo or swimming or horse riding or ...?\nFemale: No. There's no time. So, gymnastics – beginners. Saturday, from five o'clock to seven o'clock. And advanced ...\nMale: Let me guess. Sunday morning, from ten o'clock to twelve o'clock.\nFemale: Correct. Sunday. Ten to twelve. Advanced gymnastics.\nMale: So, let's check that. Karate beginners – Saturday, ten to twelve. Karate advanced – Sunday, two to four. Tennis – advanced only – Sunday, from five to seven. Athletics, beginners only – Saturday, two o'clock to four o'clock. And gymnastics, beginners – Saturday evening, five to seven. And advanced – Sunday, from ten o'clock in the morning to twelve. Fine.",
+            "text": "2. Listen. Match the person (a–f) to the section (1–6) they will write for their school magazine.\n\nNadia: Right. The interview. We need somebody to do the interview. Would you like to interview somebody, Maysam?\nMaysam: Me? No. I can't do that, Nadia. I'm doing the problem page.\nNadia: Oh, yes. Of course you are. Maysam – Problem page. But we still need somebody to do the interview.\nMaysam: How about Tanya? She likes talking to people. And she writes well.\nNadia: OK. Good idea. Tanya – Interview. What's next?\nMaysam: Um – the story. We don't have a story yet.\nNadia: Don't we? Oh, dear. Well, I'll write the story. It'll be quicker if I do it. OK with you?\nMaysam: Fine. But will you have time, Nadia?\nNadia: Sure. I'll do it. Nadia – Story. Now – who wrote about school news last time?\nMaysam: Just a minute. Um, School news – Rasha. But she doesn't want to do it again. She told me. She wants to write a review of a TV programme.\nNadia: Well, if she really wants to, I don't mind. Rasha – TV review. But who'll do the school news then?\nMaysam: I think Mona wants to do the school news this time. She asked me.\nNadia: OK. Mona – School news. That leaves just the sports news. Who's interested in sport?\nMaysam: Abla. She loves sport.\nNadia: Yes. But is she good at English?\nMaysam: Abla? Of course. She's fantastic at English.\nNadia: Well, Abla it is, then. Abla – Sports news. I think that's it.\nMaysam: Right. Let's go and get something to drink.\n\n1. Listen. Which classes are going to be in the Sports Weekend? Write Y for 'yes', and N for 'no'. Then fill in the timetable.\n\nMale: Right – shall we try and do the timetable for the Sports Weekend?\nFemale: I've done one. Do you want to have a look at it?\nMale: Fantastic! Let me see. Now, on Saturday, we have only beginners' classes and on Sunday, only advanced classes? Is that right?\nFemale: Yes. And we start with karate. Karate beginners – Saturday, from ten o'clock to twelve o'clock.\nMale: And the advanced class is – let me see now – Sunday, from two o'clock to four o'clock. Fine.\nFemale: Next, tennis. Advanced classes only. We have no beginners. Sunday evening, from five o'clock to seven o'clock.\nMale: No beginners at tennis?\nFemale: No. Everybody is advanced. But for athletics, we only have a beginners' class. That's on Saturday, from two o'clock to four o'clock.\nMale: That leaves just two classes.\nFemale: That's right. And they'll be gymnastics.\nMale: No judo or swimming or horse riding or ...?\nFemale: No. There's no time. So, gymnastics – beginners. Saturday, from five o'clock to seven o'clock. And advanced ...\nMale: Let me guess. Sunday morning, from ten o'clock to twelve o'clock.\nFemale: Correct. Sunday. Ten to twelve. Advanced gymnastics.\nMale: So, let's check that. Karate beginners – Saturday, ten to twelve. Karate advanced – Sunday, two to four. Tennis – advanced only – Sunday, from five to seven. Athletics, beginners only – Saturday, two o'clock to four o'clock. And gymnastics, beginners – Saturday evening, five to seven. And advanced – Sunday, from ten o'clock in the morning to twelve. Fine.",
             "sections": [
               {
                 "kind": "questions",
@@ -11483,7 +12677,7 @@ window.CURRICULUM_DATA = [
             "id": 587,
             "page": 100,
             "heading": "Transcripts: Unit 5 (Lessons 2 & 8, p. 100)",
-            "text": "Unit 5 Getting and sending information\n\nLesson 2 Accessing information\n2. Three people need information. Listen to their conversations and fill in the table.\n\nPart 1\nIbrahim: Hi, Saad.\nSaad: Hello, Ibrahim. I've got a problem.\nIbrahim: What's the problem?\nSaad: I want to go fishing tomorrow, but I don't know what the weather will be like.\nIbrahim: You should listen to the weather forecast on the radio.\nSaad: Oh, yes. Good idea.\n\nPart 2\nMaysam: Hi, Badria. I've got a problem.\nBadria: What is it? Maybe I can help.\nMaysam: I have to write about a famous Iraqi inventor for the magazine. Where can I find some information?\nBadria: Use the internet.\nMaysam: I've tried, but I can't find anything.\nBadria: Go to the reference section in the library then. You'll probably find some information there.\nMaysam: I'll do that. Thanks.\n\nPart 3\nBilal: Hello, Bilal here.\nKhalid: Hi, Bilal. This is Khalid. Let's go to the cinema tonight.\nBilal: Oh, fine, yes. What's on?\nKhalid: Oh, I don't know what's on. I phoned the cinema, but there's no reply.\nBilal: Have you got a newspaper?\nKhalid: A newspaper? Yes.\nBilal: Well, use it! Look at the 'What's on' section. You'll find the cinema listings there.\nKhalid: Oh, OK. I'll call you back.\n\nLesson 8 Making telephone calls\nB. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Ahhh, my stomach, my stomach!\nReceptionist: Hold on. Hold on. Who's speaking, please?\nAnas: Oh. Yes. Um. Sorry. My name is Anas. And, it really hurts.\nReceptionist: Excuse me, what are you talking about? What hurts?\nAnas: Er, my stomach. I have a bad stomach ache.\nReceptionist: Oh, OK. Are you registered at the medical centre?\nAnas: I don't know. I need to see a doctor.\nReceptionist: What is your family name? I can check to see if you are registered.\nAnas: (Muffled) Abdullah.\nReceptionist: I'm sorry. Could you repeat that, please?\nAnas: Abdullah. Anas Abdullah.\nReceptionist: Can you spell that, please?\nAnas: A-B-D-U-L-L-A-H.\nReceptionist: OK. Yes, you are registered. How long has your stomach been hurting?\nAnas: For days now. I can't remember. Since Tuesday? No, since Monday after my dinner.\nReceptionist: OK. So, for three days? Right, when can you come to see the doctor?\nAnas: I can come any time. Well, actually, I can't come until my mum gets home so she can drive me.\nReceptionist: And what time is that?\nAnas: Four o'clock.\nReceptionist: OK. I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you. That would be great.\nReceptionist: OK. We'll see you at 4:30.\nAnas: Thanks, bye.",
+            "text": "2. Three people need information. Listen to their conversations and fill in the table.\n\nPart 1\nIbrahim: Hi, Saad.\nSaad: Hello, Ibrahim. I've got a problem.\nIbrahim: What's the problem?\nSaad: I want to go fishing tomorrow, but I don't know what the weather will be like.\nIbrahim: You should listen to the weather forecast on the radio.\nSaad: Oh, yes. Good idea.\n\nPart 2\nMaysam: Hi, Badria. I've got a problem.\nBadria: What is it? Maybe I can help.\nMaysam: I have to write about a famous Iraqi inventor for the magazine. Where can I find some information?\nBadria: Use the internet.\nMaysam: I've tried, but I can't find anything.\nBadria: Go to the reference section in the library then. You'll probably find some information there.\nMaysam: I'll do that. Thanks.\n\nPart 3\nBilal: Hello, Bilal here.\nKhalid: Hi, Bilal. This is Khalid. Let's go to the cinema tonight.\nBilal: Oh, fine, yes. What's on?\nKhalid: Oh, I don't know what's on. I phoned the cinema, but there's no reply.\nBilal: Have you got a newspaper?\nKhalid: A newspaper? Yes.\nBilal: Well, use it! Look at the 'What's on' section. You'll find the cinema listings there.\nKhalid: Oh, OK. I'll call you back.\n\nB. Listen to Anas on the telephone and look at Susan's advice. What does he do wrong?\n\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Ahhh, my stomach, my stomach!\nReceptionist: Hold on. Hold on. Who's speaking, please?\nAnas: Oh. Yes. Um. Sorry. My name is Anas. And, it really hurts.\nReceptionist: Excuse me, what are you talking about? What hurts?\nAnas: Er, my stomach. I have a bad stomach ache.\nReceptionist: Oh, OK. Are you registered at the medical centre?\nAnas: I don't know. I need to see a doctor.\nReceptionist: What is your family name? I can check to see if you are registered.\nAnas: (Muffled) Abdullah.\nReceptionist: I'm sorry. Could you repeat that, please?\nAnas: Abdullah. Anas Abdullah.\nReceptionist: Can you spell that, please?\nAnas: A-B-D-U-L-L-A-H.\nReceptionist: OK. Yes, you are registered. How long has your stomach been hurting?\nAnas: For days now. I can't remember. Since Tuesday? No, since Monday after my dinner.\nReceptionist: OK. So, for three days? Right, when can you come to see the doctor?\nAnas: I can come any time. Well, actually, I can't come until my mum gets home so she can drive me.\nReceptionist: And what time is that?\nAnas: Four o'clock.\nReceptionist: OK. I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you. That would be great.\nReceptionist: OK. We'll see you at 4:30.\nAnas: Thanks, bye.",
             "sections": [
               {
                 "kind": "questions",
@@ -11511,7 +12705,7 @@ window.CURRICULUM_DATA = [
             "id": 588,
             "page": 101,
             "heading": "Transcripts: Unit 5 Story time & Unit 6 (Lessons 1–2, p. 101)",
-            "text": "Unit 5 Transcripts (continued)\n\n1. Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes.\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Hi. My name's Anas Abdullah. I need to book an appointment to see a doctor. I have a stomach ache.\nReceptionist: OK. Are you registered with us, Anas?\nAnas: Yes, I've been before. My family name is Abdullah.\nReceptionist: Could you spell that, please?\nAnas: Yes, of course. A-B-D-U-L-L-A-H.\nReceptionist: Thanks. How long have you had your stomach ache?\nAnas: Um, around three days now.\nReceptionist: OK, you'd better come in today. When would you like an appointment?\nAnas: Any time after four, please.\nReceptionist: I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you.\nReceptionist: See you at 4:30.\n\nStory time Jad and Johnny – The gondola trip\nA. Listen, read and find out.\nFor the story text, see pages 56–57.\n\nUnit 6 Jobs\n\nLesson 1 What do they do?\nA. Listen and read the descriptions. Then match them to the photographs.\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\nLesson 2 Two jobs\n4. Now listen and check.\nVoice: Where do you work?\nNurse: I work at the Red Crescent Hospital.\nVoice: Do you have to wear a uniform at work?\nNurse: Yes. I have to wear a uniform at work.\nVoice: Do you like your job?\nNurse: Yes. I like my job very much.\nVoice: How long do you have to work?\nNurse: Oh, I usually have to work ten hours a day.\nVoice: Is it hard work?\nNurse: Yes. It's very hard work, but I like taking care of sick people.",
+            "text": "1. Listen to Anas making an appointment. This time, he is following Susan's advice. Write notes.\n\nReceptionist: Baghdad Medical Centre. How can I help you?\nAnas: Hi. My name's Anas Abdullah. I need to book an appointment to see a doctor. I have a stomach ache.\nReceptionist: OK. Are you registered with us, Anas?\nAnas: Yes, I've been before. My family name is Abdullah.\nReceptionist: Could you spell that, please?\nAnas: Yes, of course. A-B-D-U-L-L-A-H.\nReceptionist: Thanks. How long have you had your stomach ache?\nAnas: Um, around three days now.\nReceptionist: OK, you'd better come in today. When would you like an appointment?\nAnas: Any time after four, please.\nReceptionist: I have an appointment at 4:30. Would that be OK?\nAnas: Yes, thank you.\nReceptionist: See you at 4:30.\n\nA. Listen, read and find out.\nFor the story text, see pages 56–57.\n\nA. Listen and read the descriptions. Then match them to the photographs.\n\na. A businesswoman works in an office and runs a business. She is very good at working with money.\nb. A pilot flies a plane and takes people to different countries. They have to wear a uniform.\nc. An architect plans and designs buildings. They work in an office.\nd. A mechanic works in a workshop or a garage and repairs people's cars.\ne. An engineer works outside or in an office. They design, build or repair machines, roads and bridges.\nf. A shop assistant works for a shopkeeper or shop owner. They help customers, the people who want to buy things in the shop.\ng. A firefighter's job is very dangerous. They put out fires and save people. A firefighter has to wear special clothes.\n\n4. Now listen and check.\n\nVoice: Where do you work?\nNurse: I work at the Red Crescent Hospital.\nVoice: Do you have to wear a uniform at work?\nNurse: Yes. I have to wear a uniform at work.\nVoice: Do you like your job?\nNurse: Yes. I like my job very much.\nVoice: How long do you have to work?\nNurse: Oh, I usually have to work ten hours a day.\nVoice: Is it hard work?\nNurse: Yes. It's very hard work, but I like taking care of sick people.",
             "sections": [
               {
                 "kind": "questions",
@@ -11526,7 +12720,12 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "questions",
                 "title": "Unit 5 Transcripts (continued) / Story time Jad and Johnny – The gondola trip",
-                "text": "A. Listen, read and find out.\nFor the story text, see pages 56–57.\n\nA. Listen and read the descriptions. Then match them to the photographs."
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 56–57."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 6 Jobs / Lesson 1 What do they do?",
+                "text": "A. Listen and read the descriptions. Then match them to the photographs."
               },
               {
                 "kind": "transcript",
@@ -11549,7 +12748,7 @@ window.CURRICULUM_DATA = [
             "id": 589,
             "page": 102,
             "heading": "Transcripts: Unit 6 (Lessons 2–4, p. 102)",
-            "text": "Unit 6 Transcripts (continued)\n\nVoice: How long did you have to study?\nNurse: I had to study for four years.\nVoice: Do you want to be a doctor?\nNurse: No, I don't want to be a doctor. I love my job.\nVoice: How many people do you see every day?\nNurse: Every day? Oh, I usually see about 40 or 50 people every day.\n\nLesson 3 A day in the life of a firefighter\n2. Listen and check your answers.\nFirefighter: When I arrived at the fire station yesterday morning, I checked my equipment as usual. We had our first call at ten o'clock. We were told there was a fire in a supermarket in the middle of town. We drove through the streets as fast as possible. When we got there, the fire was burning strongly. The heat was terrible, and some people were trapped inside. We had to get them out quickly. We got out our hoses and pointed them at the building. Twenty minutes later, the fire was out, and we were able to go into the building. We saved all the people, but some had to go to hospital.\nAt two o'clock, we were called to an accident on the ring road. The police helped us get there very fast. One car was on fire and another was upside down on the road. Fortunately, the driver of the burning car was standing by the side of the road. However, the driver of the other car was trapped. We put the fire out quickly and got the second driver out. He was badly injured.\nAt the end of the day, I was tired and upset about the accident. But it's all in a day's work for a firefighter. We do our best.\n\nLesson 4 What's my job?\nB. Listen and answer the questions.\nPart 1\nTeacher: Good morning, class.\nClass: Good morning, Miss Hadeel.\nTeacher: Today you're going to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. OK?\nClass: Yes, Miss Hadeel.\nTeacher: Student 2 has to try to find out what the job is. Student 2 can ask five questions – only five, no more. If you can find out the job with five questions or fewer, you get a point. If not – nothing. Right. You can begin. I'll listen.\nStudent 2: Have you thought of a job?\nStudent 1: Yes.\nStudent 2: Um – do you work inside?\nStudent 1: Sometimes.\nStudent 2: Do you work in an office?\nStudent 1: No.\nStudent 2: Do you make food for people?\nStudent 1: No.\nStudent 2: Do you help people?\nStudent 1: Yes.\nStudent 2: You're a doctor.\nStudent 1: Wrong. I'm a police officer.\n\nPart 2\nTeacher: Good morning, class.\nClass: Good morning, Mr Kareem.\nTeacher: Right, everybody. Today I want you to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. All right?\nClass: Yes, Mr Kareem.\nTeacher: Student 2 has to guess what the job is. Student 1 says five things about the job, and after each sentence, Student 2 makes a guess. Remember – only five things,",
+            "text": "Voice: How long did you have to study?\nNurse: I had to study for four years.\nVoice: Do you want to be a doctor?\nNurse: No, I don't want to be a doctor. I love my job.\nVoice: How many people do you see every day?\nNurse: Every day? Oh, I usually see about 40 or 50 people every day.\n\n2. Listen and check your answers.\n\nFirefighter: When I arrived at the fire station yesterday morning, I checked my equipment as usual. We had our first call at ten o'clock. We were told there was a fire in a supermarket in the middle of town. We drove through the streets as fast as possible. When we got there, the fire was burning strongly. The heat was terrible, and some people were trapped inside. We had to get them out quickly. We got out our hoses and pointed them at the building. Twenty minutes later, the fire was out, and we were able to go into the building. We saved all the people, but some had to go to hospital.\nAt two o'clock, we were called to an accident on the ring road. The police helped us get there very fast. One car was on fire and another was upside down on the road. Fortunately, the driver of the burning car was standing by the side of the road. However, the driver of the other car was trapped. We put the fire out quickly and got the second driver out. He was badly injured.\nAt the end of the day, I was tired and upset about the accident. But it's all in a day's work for a firefighter. We do our best.\n\nB. Listen and answer the questions.\n\nPart 1\nTeacher: Good morning, class.\nClass: Good morning, Miss Hadeel.\nTeacher: Today you're going to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. OK?\nClass: Yes, Miss Hadeel.\nTeacher: Student 2 has to try to find out what the job is. Student 2 can ask five questions – only five, no more. If you can find out the job with five questions or fewer, you get a point. If not – nothing. Right. You can begin. I'll listen.\nStudent 2: Have you thought of a job?\nStudent 1: Yes.\nStudent 2: Um – do you work inside?\nStudent 1: Sometimes.\nStudent 2: Do you work in an office?\nStudent 1: No.\nStudent 2: Do you make food for people?\nStudent 1: No.\nStudent 2: Do you help people?\nStudent 1: Yes.\nStudent 2: You're a doctor.\nStudent 1: Wrong. I'm a police officer.\n\nPart 2\nTeacher: Good morning, class.\nClass: Good morning, Mr Kareem.\nTeacher: Right, everybody. Today I want you to play a game.\nClass: (Slight cheer)\nTeacher: The name of this game is 'What's my job?', and this is what I want you to do. You'll work in pairs. One of you, Student 1, thinks of a job but doesn't tell her partner. All right?\nClass: Yes, Mr Kareem.\nTeacher: Student 2 has to guess what the job is. Student 1 says five things about the job, and after each sentence, Student 2 makes a guess. Remember – only five things,",
             "sections": [
               {
                 "kind": "transcript",
@@ -11582,7 +12781,7 @@ window.CURRICULUM_DATA = [
             "id": 590,
             "page": 103,
             "heading": "Transcripts: Unit 6 (Lessons 4–5, p. 103)",
-            "text": "Unit 6 Transcripts (continued)\n\nTeacher: no more. If Student 2 can guess the job after hearing just five sentences or fewer, she gets a point. If not – nothing. Right. You can begin now. I'll listen.\nStudent 1: Right – I've thought of a job.\nStudent 2: Go on.\nStudent 1: I don't work in an office.\nStudent 2: You're a farmer.\nStudent 1: No. Next thing: I wear a uniform.\nStudent 2: You're an ambulance driver.\nStudent 1: No. Third sentence. I take people to other places.\nStudent 2: You're a – er – you're a bus driver.\nStudent 1: No. I have to speak English.\nStudent 2: You're a taxi driver!\nStudent 1: Wrong. Last sentence. I work at the airport.\nStudent 2: You're a pilot! Of course!\nStudent 1: Correct. Well done. Now it's your turn.\n\nLesson 5 A train timetable\nB. Listen to three passengers in London. Write the letter next to the topic.\n\na\nTicket inspector: Good morning, madam. Can I see your ticket, please?\nEmma: Yes, of course. Here you are.\nTicket inspector: Thank you very much. And your passport, please.\nEmma: My passport! Oh, no! I forgot my passport. I think I left it on the kitchen table.\nTicket inspector: I'm sorry, madam. You can't travel on this train without a passport.\nEmma: I don't live very far away. I can get my passport and be back at the station in an hour. Can I use this ticket on any train to Paris?\nTicket inspector: Yes, madam. There's a train at 25 minutes past four.\nEmma: See you in an hour!\n\nb\nHarry: Hello. Can I check something, please?\nTicket inspector: Yes, of course, sir. How can I help?\nHarry: What time is the last train to Paris this evening?\nTicket inspector: Let me check. Erm, five minutes past eight.\nHarry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford?\nTicket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\nHarry: OK, I'll talk to my daughter. Thank you.\n\nc\nTicket inspector: Good morning. How can I help you?\nAisha: Hello. Can I check something, please? I have to be in Paris for a meeting at ten o'clock tomorrow morning. Which train should I catch?\nTicket inspector: Hmm, the first train, which leaves at five to seven, gets to Paris at twenty past ten.\nAisha: Oh dear, that's too late.\nTicket inspector: The best thing would be to go later today and stay overnight.\nAisha: Yes, that sounds a good idea. I can't be late for the meeting. Thank you.\nTicket inspector: You're welcome. Can I help you with anything else?\nAisha: That's all. Thank you very much.\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n1\nCarim: Excuse me, can you help me, please?\nTicket inspector: Yes, of course.\nCarim: What time's the next train to Ashford?\nTicket inspector: It's one o'clock now, so the next train is at 15:30.\n\n2\nBen: Excuse me.\nTicket inspector: How can I help?",
+            "text": "Teacher: no more. If Student 2 can guess the job after hearing just five sentences or fewer, she gets a point. If not – nothing. Right. You can begin now. I'll listen.\nStudent 1: Right – I've thought of a job.\nStudent 2: Go on.\nStudent 1: I don't work in an office.\nStudent 2: You're a farmer.\nStudent 1: No. Next thing: I wear a uniform.\nStudent 2: You're an ambulance driver.\nStudent 1: No. Third sentence. I take people to other places.\nStudent 2: You're a – er – you're a bus driver.\nStudent 1: No. I have to speak English.\nStudent 2: You're a taxi driver!\nStudent 1: Wrong. Last sentence. I work at the airport.\nStudent 2: You're a pilot! Of course!\nStudent 1: Correct. Well done. Now it's your turn.\n\nB. Listen to three passengers in London. Write the letter next to the topic.\n\na\nTicket inspector: Good morning, madam. Can I see your ticket, please?\nEmma: Yes, of course. Here you are.\nTicket inspector: Thank you very much. And your passport, please.\nEmma: My passport! Oh, no! I forgot my passport. I think I left it on the kitchen table.\nTicket inspector: I'm sorry, madam. You can't travel on this train without a passport.\nEmma: I don't live very far away. I can get my passport and be back at the station in an hour. Can I use this ticket on any train to Paris?\nTicket inspector: Yes, madam. There's a train at 25 minutes past four.\nEmma: See you in an hour!\n\nb\nHarry: Hello. Can I check something, please?\nTicket inspector: Yes, of course, sir. How can I help?\nHarry: What time is the last train to Paris this evening?\nTicket inspector: Let me check. Erm, five minutes past eight.\nHarry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford?\nTicket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\nHarry: OK, I'll talk to my daughter. Thank you.\n\nc\nTicket inspector: Good morning. How can I help you?\nAisha: Hello. Can I check something, please? I have to be in Paris for a meeting at ten o'clock tomorrow morning. Which train should I catch?\nTicket inspector: Hmm, the first train, which leaves at five to seven, gets to Paris at twenty past ten.\nAisha: Oh dear, that's too late.\nTicket inspector: The best thing would be to go later today and stay overnight.\nAisha: Yes, that sounds a good idea. I can't be late for the meeting. Thank you.\nTicket inspector: You're welcome. Can I help you with anything else?\nAisha: That's all. Thank you very much.\n\nC. Listen to some passengers and look at the timetable. Where do they want to go? Which trains do they catch?\n\n1\nCarim: Excuse me, can you help me, please?\nTicket inspector: Yes, of course.\nCarim: What time's the next train to Ashford?\nTicket inspector: It's one o'clock now, so the next train is at 15:30.\n\n2\nBen: Excuse me.\nTicket inspector: How can I help?",
             "sections": [
               {
                 "kind": "transcript",
@@ -11597,7 +12796,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "transcript",
                 "title": "Unit 6 Transcripts (continued) / Lesson 5 A train timetable",
-                "text": "Ticket inspector: Good morning, madam. Can I see your ticket, please?\nEmma: Yes, of course. Here you are.\nTicket inspector: Thank you very much. And your passport, please.\nEmma: My passport! Oh, no! I forgot my passport. I think I left it on the kitchen table.\nTicket inspector: I'm sorry, madam. You can't travel on this train without a passport.\nEmma: I don't live very far away. I can get my passport and be back at the station in an hour. Can I use this ticket on any train to Paris?\nTicket inspector: Yes, madam. There's a train at 25 minutes past four.\nEmma: See you in an hour!\n\nHarry: Hello. Can I check something, please?\nTicket inspector: Yes, of course, sir. How can I help?\nHarry: What time is the last train to Paris this evening?\nTicket inspector: Let me check. Erm, five minutes past eight.\nHarry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford?\nTicket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\nHarry: OK, I'll talk to my daughter. Thank you.\n\nTicket inspector: Good morning. How can I help you?\nAisha: Hello. Can I check something, please? I have to be in Paris for a meeting at ten o'clock tomorrow morning. Which train should I catch?\nTicket inspector: Hmm, the first train, which leaves at five to seven, gets to Paris at twenty past ten.\nAisha: Oh dear, that's too late.\nTicket inspector: The best thing would be to go later today and stay overnight.\nAisha: Yes, that sounds a good idea. I can't be late for the meeting. Thank you.\nTicket inspector: You're welcome. Can I help you with anything else?\nAisha: That's all. Thank you very much."
+                "text": "a\nTicket inspector: Good morning, madam. Can I see your ticket, please?\nEmma: Yes, of course. Here you are.\nTicket inspector: Thank you very much. And your passport, please.\nEmma: My passport! Oh, no! I forgot my passport. I think I left it on the kitchen table.\nTicket inspector: I'm sorry, madam. You can't travel on this train without a passport.\nEmma: I don't live very far away. I can get my passport and be back at the station in an hour. Can I use this ticket on any train to Paris?\nTicket inspector: Yes, madam. There's a train at 25 minutes past four.\nEmma: See you in an hour!\n\nb\nHarry: Hello. Can I check something, please?\nTicket inspector: Yes, of course, sir. How can I help?\nHarry: What time is the last train to Paris this evening?\nTicket inspector: Let me check. Erm, five minutes past eight.\nHarry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford?\nTicket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\nHarry: OK, I'll talk to my daughter. Thank you.\n\nc\nTicket inspector: Good morning. How can I help you?\nAisha: Hello. Can I check something, please? I have to be in Paris for a meeting at ten o'clock tomorrow morning. Which train should I catch?\nTicket inspector: Hmm, the first train, which leaves at five to seven, gets to Paris at twenty past ten.\nAisha: Oh dear, that's too late.\nTicket inspector: The best thing would be to go later today and stay overnight.\nAisha: Yes, that sounds a good idea. I can't be late for the meeting. Thank you.\nTicket inspector: You're welcome. Can I help you with anything else?\nAisha: That's all. Thank you very much."
               },
               {
                 "kind": "questions",
@@ -11607,7 +12806,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "transcript",
                 "title": "Unit 6 Transcripts (continued) / Lesson 5 A train timetable",
-                "text": "Carim: Excuse me, can you help me, please?\nTicket inspector: Yes, of course.\nCarim: What time's the next train to Ashford?\nTicket inspector: It's one o'clock now, so the next train is at 15:30.\n\nBen: Excuse me.\nTicket inspector: How can I help?"
+                "text": "1\nCarim: Excuse me, can you help me, please?\nTicket inspector: Yes, of course.\nCarim: What time's the next train to Ashford?\nTicket inspector: It's one o'clock now, so the next train is at 15:30.\n\n2\nBen: Excuse me.\nTicket inspector: How can I help?"
               }
             ]
           },
@@ -11615,12 +12814,12 @@ window.CURRICULUM_DATA = [
             "id": 591,
             "page": 104,
             "heading": "Transcripts: Unit 6 (Lesson 5 & Story time) & Unit 7 (Lesson 2, p. 104)",
-            "text": "Unit 6 Transcripts (continued)\n\nBen: What time is the first train to Calais?\nTicket inspector: The first train leaves at nine thirty. It leaves from platform two.\n\n3\nAmelia: Can I check something with you, please?\nTicket inspector: Go ahead.\nAmelia: I want to be in Paris before four o'clock. Should I catch the 12:55 train?\nTicket inspector: Yes, that train arrives at 15:25.\n\n4. Now listen and check.\na: Can I see your ticket, please?\nb: Yes, of course. Here you are.\nc: Can I use this ticket on any train to Paris?\nd: Can I check something, please?\ne: How can I help?\nf: Let me check.\ng: That's too late.\nh: You're welcome.\n\nStory time Jad and Johnny – The Alps\nA. Listen, read and find out.\nFor the story text, see pages 69–70.\n\nUnit 7 The world around us\n\nLesson 2 How can we help?\nB. Listen and read.\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\n1. Underline the strong syllable in the words. Then, listen and check.\na: something\nb: advertise\nc: everyone\nd: playground\ne: headmistress\n\n3. Listen and write notes.\nPart 1\nSuhad: Hello, Sara. I hear there's going to be a bring-and-buy sale.\nSara: Yes. That's right.\nSuhad: Well, I'll bring a camera.\nSara: A camera? Isn't that a bit ...\nSuhad: It's all right. I've just got a new one, but the old one still works.\nSara: That's great! Thank you, Suhad.\nSuhad: When's the sale?\nSara: On Monday at four o'clock.\nSuhad: Fine. See you then.",
+            "text": "Ben: What time is the first train to Calais?\nTicket inspector: The first train leaves at nine thirty. It leaves from platform two.\n\n3\nAmelia: Can I check something with you, please?\nTicket inspector: Go ahead.\nAmelia: I want to be in Paris before four o'clock. Should I catch the 12:55 train?\nTicket inspector: Yes, that train arrives at 15:25.\n\n4. Now listen and check.\n\na: Can I see your ticket, please?\nb: Yes, of course. Here you are.\nc: Can I use this ticket on any train to Paris?\nd: Can I check something, please?\ne: How can I help?\nf: Let me check.\ng: That's too late.\nh: You're welcome.\n\nA. Listen, read and find out.\nFor the story text, see pages 69–70.\n\nB. Listen and read.\n\nNoora: We should do something.\nSara: No. We must do something. But what?\nDalia: We must collect money to send some children to school.\nLayla: I know! Let's have a bring-and-buy sale.\nDalia: What's that?\nLayla: Everyone brings something to be sold. And everyone buys something.\nNoora: That's a great idea. We can advertise it in the school magazine.\nSara: Wonderful! I have some CDs. I'll bring those.\nDalia: I can help. I'll bring some plants. I grow them in our garden.\nLayla: And I have lots of clothes.\nNoora: I'll bake some cakes.\nSara: Wait! Wait! Where are we going to have this sale?\nDalia: In the school playground, I hope. Let's go and ask the headmistress.\nLayla: Good idea.\n\n1. Underline the strong syllable in the words. Then, listen and check.\n\na: something\nb: advertise\nc: everyone\nd: playground\ne: headmistress\n\n3. Listen and write notes.\n\nPart 1\nSuhad: Hello, Sara. I hear there's going to be a bring-and-buy sale.\nSara: Yes. That's right.\nSuhad: Well, I'll bring a camera.\nSara: A camera? Isn't that a bit ...\nSuhad: It's all right. I've just got a new one, but the old one still works.\nSara: That's great! Thank you, Suhad.\nSuhad: When's the sale?\nSara: On Monday at four o'clock.\nSuhad: Fine. See you then.",
             "sections": [
               {
                 "kind": "transcript",
                 "title": "Unit 6 Transcripts (continued)",
-                "text": "Ben: What time is the first train to Calais?\nTicket inspector: The first train leaves at nine thirty. It leaves from platform two.\n\nAmelia: Can I check something with you, please?\nTicket inspector: Go ahead.\nAmelia: I want to be in Paris before four o'clock. Should I catch the 12:55 train?\nTicket inspector: Yes, that train arrives at 15:25."
+                "text": "Ben: What time is the first train to Calais?\nTicket inspector: The first train leaves at nine thirty. It leaves from platform two.\n\n3\nAmelia: Can I check something with you, please?\nTicket inspector: Go ahead.\nAmelia: I want to be in Paris before four o'clock. Should I catch the 12:55 train?\nTicket inspector: Yes, that train arrives at 15:25."
               },
               {
                 "kind": "questions",
@@ -11635,7 +12834,12 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "questions",
                 "title": "Unit 6 Transcripts (continued) / Story time Jad and Johnny – The Alps",
-                "text": "A. Listen, read and find out.\nFor the story text, see pages 69–70.\n\nB. Listen and read."
+                "text": "A. Listen, read and find out.\nFor the story text, see pages 69–70."
+              },
+              {
+                "kind": "questions",
+                "title": "Unit 7 The world around us / Lesson 2 How can we help?",
+                "text": "B. Listen and read."
               },
               {
                 "kind": "transcript",
@@ -11668,7 +12872,7 @@ window.CURRICULUM_DATA = [
             "id": 592,
             "page": 105,
             "heading": "Transcripts: Unit 7 (Lessons 2, 7 & Story time, p. 105)",
-            "text": "Unit 7 Transcripts (continued)\n\nPart 2\nWisal: Hi, Sara. I heard about the bring-and-buy sale. I think it's a great idea.\nSara: Thank you, Wisal.\nWisal: I'd like to help. I've got lots of books. I'll bring the ones I've read.\nSara: That's wonderful. People always buy books.\nWisal: When do you want them?\nSara: Oh, just before the sale, please.\nWisal: When is it?\nSara: On Monday at four o'clock.\nWisal: All right. I'll bring them at quarter to four.\nSara: Fine. Thanks very much.\n\nPart 3\nWidad: Hello, Sara. I hear you need some things for the bring-and-buy sale.\nSara: Yes, we do, Widad.\nWidad: Well, I think I can help.\nSara: Oh, good!\nWidad: I have a lovely doll, but I don't play with it anymore.\nSara: A doll will be lovely. There's sure to be a child who'll want it.\nWidad: That's what I thought. Shall I take it to your house?\nSara: No, thanks. Just bring it to the playground, please. At about quarter to four.\nWidad: All right. Bye for now.\nSara: Bye, Widad.\n\nLesson 7 Throwing things away\nB. Now listen and check your ideas.\nPicture 1\nFather: Tamara! You haven't finished!\nTamara: Yes, I have, Dad.\nFather: No, you haven't. Just look at all that food on your plate.\nTamara: I can't eat it. I took too much.\nFather: That's so wasteful, Tamara. People around the world are hungry. Think of them next time.\n\nPicture 2\nMother: James, you're wasting water.\nJames: No, I'm not. I'm brushing my teeth.\nMother: But you don't need to keep the water running all the time. It's very wasteful.\nJames: But we have plenty of water.\nMother: Yes, we have now, but we may not always have plenty. Turn the tap off.\n\nPicture 3\nNasser: Oh, welcome, Kamal. Come in.\nKamal: Nasser, I thought your house was on fire!\nNasser: On fire! Why?\nKamal: There are lights blazing everywhere!\nNasser: Yes, isn't it lovely?\nKamal: No, I don't think it is. I think it's terrible to waste electricity like this. You should switch most of them off. Waste not, want not! Remember?\n\nStory time Jad and Johnny – The Eiffel Tower\nA. Listen, read and find out.\nFor the story text, see pages 80–81.",
+            "text": "Part 2\nWisal: Hi, Sara. I heard about the bring-and-buy sale. I think it's a great idea.\nSara: Thank you, Wisal.\nWisal: I'd like to help. I've got lots of books. I'll bring the ones I've read.\nSara: That's wonderful. People always buy books.\nWisal: When do you want them?\nSara: Oh, just before the sale, please.\nWisal: When is it?\nSara: On Monday at four o'clock.\nWisal: All right. I'll bring them at quarter to four.\nSara: Fine. Thanks very much.\n\nPart 3\nWidad: Hello, Sara. I hear you need some things for the bring-and-buy sale.\nSara: Yes, we do, Widad.\nWidad: Well, I think I can help.\nSara: Oh, good!\nWidad: I have a lovely doll, but I don't play with it anymore.\nSara: A doll will be lovely. There's sure to be a child who'll want it.\nWidad: That's what I thought. Shall I take it to your house?\nSara: No, thanks. Just bring it to the playground, please. At about quarter to four.\nWidad: All right. Bye for now.\nSara: Bye, Widad.\n\nB. Now listen and check your ideas.\n\nPicture 1\nFather: Tamara! You haven't finished!\nTamara: Yes, I have, Dad.\nFather: No, you haven't. Just look at all that food on your plate.\nTamara: I can't eat it. I took too much.\nFather: That's so wasteful, Tamara. People around the world are hungry. Think of them next time.\n\nPicture 2\nMother: James, you're wasting water.\nJames: No, I'm not. I'm brushing my teeth.\nMother: But you don't need to keep the water running all the time. It's very wasteful.\nJames: But we have plenty of water.\nMother: Yes, we have now, but we may not always have plenty. Turn the tap off.\n\nPicture 3\nNasser: Oh, welcome, Kamal. Come in.\nKamal: Nasser, I thought your house was on fire!\nNasser: On fire! Why?\nKamal: There are lights blazing everywhere!\nNasser: Yes, isn't it lovely?\nKamal: No, I don't think it is. I think it's terrible to waste electricity like this. You should switch most of them off. Waste not, want not! Remember?\n\nA. Listen, read and find out.\nFor the story text, see pages 80–81.",
             "sections": [
               {
                 "kind": "transcript",
@@ -11696,7 +12900,7 @@ window.CURRICULUM_DATA = [
             "id": 593,
             "page": 106,
             "heading": "Transcripts: Unit 8 Review (Lesson 1, p. 106)",
-            "text": "Unit 8 Review\n\nLesson 1 Listening\nB. Now listen and check your ideas.\nPart 1: What did Susan get wrong?\nSusan: Hello, this is Susan. Can I speak to Liz, please?\nWoman: Liz! There's nobody here called Liz.\nSusan: What? She must be there! She gave me her number and told me to phone at six o'clock. It's very important. I have to ...\nWoman: Hold on, hold on! I've told you, there's nobody ...\nSusan: But she gave me this number – 432147 – and I wrote it down.\nWoman: Well, I'm afraid you wrote down the wrong number. 432147 is my number, and I'm not Liz. I can't help you. Goodbye.\nSusan: But ... Oh, dear! Now what can I do?\n\nPart 2: What did Jalal get wrong?\nJalal: There's nobody at home. What can I do?\nTaxi driver: Ring the bell again.\nJalal: I rang it and rang it. The house is completely dark.\nTaxi driver: There must be somebody there. You've come to stay with them for a holiday, you told me.\nJalal: Yes, I have.\nTaxi driver: Are you sure this is the correct address – 24 West Street?\nJalal: Of course it is. My friend Dave phoned me, and I wrote it down on this piece of paper.\nTaxi driver: Perhaps it's the wrong number. Or perhaps it's West Road – or Drive or ...\nJalal: What can I do? I don't know anyone else in England!\nTaxi driver: Well, let's see. You can ...\n\nPart 3: What did Jane Smith get wrong?\nReceptionist: Can I help you?\nJane: Oh, yes. My name's Jane Smith. I have an interview at four o'clock. With Miss Brown.\nReceptionist: I don't think so, Miss Smith.\nJane: What do you mean?\nReceptionist: I don't think you have an interview with Miss Brown at four o'clock.\nJane: But I have! It's about a job as a secretary.\nReceptionist: Yes, Miss Brown was looking for a new secretary. And she's found one, I'm pleased to say.\nJane: She can't do that! What about my interview? I want that job. I'm a really good secretary. I'm ...\nReceptionist: Miss Smith. Please calm down. It's true, you did have an interview. But it was yesterday. You didn't come for it.\nJane: It wasn't yesterday. It's today.\nReceptionist: I'm afraid you're wrong. Look at my diary. I phoned you and told you the day and the time. You said it was all right.\nJane: Oh, dear! I must have written it down on the wrong day!\n\n1. You are going to hear a news report on the radio. Listen and tick the best answer.\nNewsreader: And now for some local news. A house in Castle Street was ruined by fire last night. Today, firefighters are trying to find out how it started. The fire started late last night. Mrs Sarah Brown and her two children, Ann, five, and Kate, three, were asleep upstairs. Mr Brown works at night, so he was not in the house when the fire broke out. Our reporter spoke to one of the Browns' neighbours, Mr Sam White.\nSam: I was coming home late – about midnight. As soon as I got out of my car, I smelt smoke. Then I saw it was coming from under the door of number 14, the Browns' house. I ran towards the house. Oh, and I used my mobile phone to call the firefighters. I couldn't open the front door, so I started shouting: 'Fire! Fire!' Then Mrs",
+            "text": "B. Now listen and check your ideas.\n\nPart 1: What did Susan get wrong?\nSusan: Hello, this is Susan. Can I speak to Liz, please?\nWoman: Liz! There's nobody here called Liz.\nSusan: What? She must be there! She gave me her number and told me to phone at six o'clock. It's very important. I have to ...\nWoman: Hold on, hold on! I've told you, there's nobody ...\nSusan: But she gave me this number – 432147 – and I wrote it down.\nWoman: Well, I'm afraid you wrote down the wrong number. 432147 is my number, and I'm not Liz. I can't help you. Goodbye.\nSusan: But ... Oh, dear! Now what can I do?\n\nPart 2: What did Jalal get wrong?\nJalal: There's nobody at home. What can I do?\nTaxi driver: Ring the bell again.\nJalal: I rang it and rang it. The house is completely dark.\nTaxi driver: There must be somebody there. You've come to stay with them for a holiday, you told me.\nJalal: Yes, I have.\nTaxi driver: Are you sure this is the correct address – 24 West Street?\nJalal: Of course it is. My friend Dave phoned me, and I wrote it down on this piece of paper.\nTaxi driver: Perhaps it's the wrong number. Or perhaps it's West Road – or Drive or ...\nJalal: What can I do? I don't know anyone else in England!\nTaxi driver: Well, let's see. You can ...\n\nPart 3: What did Jane Smith get wrong?\nReceptionist: Can I help you?\nJane: Oh, yes. My name's Jane Smith. I have an interview at four o'clock. With Miss Brown.\nReceptionist: I don't think so, Miss Smith.\nJane: What do you mean?\nReceptionist: I don't think you have an interview with Miss Brown at four o'clock.\nJane: But I have! It's about a job as a secretary.\nReceptionist: Yes, Miss Brown was looking for a new secretary. And she's found one, I'm pleased to say.\nJane: She can't do that! What about my interview? I want that job. I'm a really good secretary. I'm ...\nReceptionist: Miss Smith. Please calm down. It's true, you did have an interview. But it was yesterday. You didn't come for it.\nJane: It wasn't yesterday. It's today.\nReceptionist: I'm afraid you're wrong. Look at my diary. I phoned you and told you the day and the time. You said it was all right.\nJane: Oh, dear! I must have written it down on the wrong day!\n\n1. You are going to hear a news report on the radio. Listen and tick the best answer.\n\nNewsreader: And now for some local news. A house in Castle Street was ruined by fire last night. Today, firefighters are trying to find out how it started. The fire started late last night. Mrs Sarah Brown and her two children, Ann, five, and Kate, three, were asleep upstairs. Mr Brown works at night, so he was not in the house when the fire broke out. Our reporter spoke to one of the Browns' neighbours, Mr Sam White.\nSam: I was coming home late – about midnight. As soon as I got out of my car, I smelt smoke. Then I saw it was coming from under the door of number 14, the Browns' house. I ran towards the house. Oh, and I used my mobile phone to call the firefighters. I couldn't open the front door, so I started shouting: 'Fire! Fire!' Then Mrs",
             "sections": [
               {
                 "kind": "questions",
@@ -11724,7 +12928,7 @@ window.CURRICULUM_DATA = [
             "id": 594,
             "page": 107,
             "heading": "Transcripts: Unit 8 Review (Lessons 1–2, p. 107)",
-            "text": "Unit 8 Review Transcripts (continued)\n\nSam: Brown appeared at an upstairs window. She was shouting, 'Help! Help! I can't get to my girls.' I told her to jump, but she shouted: 'No, no! Not without the girls!' The firefighters arrived at that moment – just minutes after my call.\nNewsreader: One of the firefighters spoke to our reporter.\nFirefighter: We got up to Mrs Brown from outside the house, but, of course, she didn't want to leave her children. 'They're in their bedroom at the back of the house,' she said, 'but I can't open my bedroom door to get to them. Break it down, quickly, please, please!' 'If you go through that door,' I shouted, 'you'll die. The heat and smoke will kill you. We have special equipment. You must leave now and let us get on with our job.'\nNewsreader: The firefighters were able to get Mrs Brown out quite quickly. And they found the two girls, not in their bedroom but in the bathroom. That probably saved their lives. They had to be taken to hospital. Their mother is also in hospital, but she will be able to leave later today. The girls will be there for some time.\n\n3. Kamal Mustafa is a teacher at a school in Al Anbar. Listen and answer the questions. Write short answers.\nKamal Mustafa: History and Geography were my best subjects at school, but Maths was my favourite. However, I was quite lazy, so I was surprised when I passed all my final exams. I went to university and studied Maths. All the other students worked hard, so I did, too.\nAfter university, I didn't get the job I wanted to do, so I went to Haditha for a year as a volunteer teacher. I didn't get any money, of course, but I found that I really enjoyed teaching.\nWhen I came back home, I went on a training course and then got a job. My first job was in a big school in Ramadi. I didn't enjoy living in a big city, so after two years, I decided to move to the country. I have been in Al Anbar for five years, and I'm very happy here. I am going to stay as long as possible.\nI teach students how to work with computers. Most of them are very hard-working, so I don't have to tell them to work. They know that computers are important in today's world, and they learn very quickly. Sometimes I find that my students know more than I do, so I still have to study!\n\nLesson 2 Speaking\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\nPart 1\nFemale: I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\nPart 2\nMale: I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\n\nB. Listen. Then play a game: Going on holiday.\nPerson 1: I'm going to take a toothbrush.\nPerson 2: I'm going to take a toothbrush and toothpaste.\nPerson 3: I'm going to take a toothbrush, toothpaste and sunglasses.\nPerson 4: I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\nPerson 5: I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\nPerson 6: You forgot the guidebook, so we have to start again.",
+            "text": "Sam: Brown appeared at an upstairs window. She was shouting, 'Help! Help! I can't get to my girls.' I told her to jump, but she shouted: 'No, no! Not without the girls!' The firefighters arrived at that moment – just minutes after my call.\nNewsreader: One of the firefighters spoke to our reporter.\nFirefighter: We got up to Mrs Brown from outside the house, but, of course, she didn't want to leave her children. 'They're in their bedroom at the back of the house,' she said, 'but I can't open my bedroom door to get to them. Break it down, quickly, please, please!' 'If you go through that door,' I shouted, 'you'll die. The heat and smoke will kill you. We have special equipment. You must leave now and let us get on with our job.'\nNewsreader: The firefighters were able to get Mrs Brown out quite quickly. And they found the two girls, not in their bedroom but in the bathroom. That probably saved their lives. They had to be taken to hospital. Their mother is also in hospital, but she will be able to leave later today. The girls will be there for some time.\n\n3. Kamal Mustafa is a teacher at a school in Al Anbar. Listen and answer the questions. Write short answers.\n\nKamal Mustafa: History and Geography were my best subjects at school, but Maths was my favourite. However, I was quite lazy, so I was surprised when I passed all my final exams. I went to university and studied Maths. All the other students worked hard, so I did, too.\nAfter university, I didn't get the job I wanted to do, so I went to Haditha for a year as a volunteer teacher. I didn't get any money, of course, but I found that I really enjoyed teaching.\nWhen I came back home, I went on a training course and then got a job. My first job was in a big school in Ramadi. I didn't enjoy living in a big city, so after two years, I decided to move to the country. I have been in Al Anbar for five years, and I'm very happy here. I am going to stay as long as possible.\nI teach students how to work with computers. Most of them are very hard-working, so I don't have to tell them to work. They know that computers are important in today's world, and they learn very quickly. Sometimes I find that my students know more than I do, so I still have to study!\n\nA. Practise reading the speech bubbles aloud. Then listen carefully. Do you need to practise saying them again?\n\nPart 1\nFemale: I went to a new restaurant last night, but it was awful. The food was bad, and the waiters were very slow. Worst of all, they weren't even polite.\nPart 2\nMale: I went to a new restaurant last night, and it was fantastic! The food was delicious, and the waiters were really good. They were helpful and friendly.\n\nB. Listen. Then play a game: Going on holiday.\n\nPerson 1: I'm going to take a toothbrush.\nPerson 2: I'm going to take a toothbrush and toothpaste.\nPerson 3: I'm going to take a toothbrush, toothpaste and sunglasses.\nPerson 4: I'm going to take a toothbrush, toothpaste, sunglasses and a guidebook.\nPerson 5: I'm going to take a toothbrush, toothpaste, sunglasses and a pair of shoes.\nPerson 6: You forgot the guidebook, so we have to start again.",
             "sections": [
               {
                 "kind": "transcript",
@@ -11767,7 +12971,7 @@ window.CURRICULUM_DATA = [
             "id": 595,
             "page": 108,
             "heading": "Transcripts: Units 5 & 6 Extra activities (p. 108)",
-            "text": "Unit 5 Extra activities\n\n1. Read the sentences. Then listen to Noora and Zeena and write T for true and F for false.\nNoora: Hi, Zeena!\nZeena: Oh, hello, Noora. Where are you going?\nNoora: To the internet café.\nZeena: But you have a computer at home, don't you?\nNoora: Yes, but it's broken. And I want to send an email today.\nZeena: Who are you sending an email to?\nNoora: My friend, Helga – she lives in Germany. It's a great way of keeping in touch.\nZeena: Why don't you phone or send a text?\nNoora: That would be quite expensive! It's much cheaper to send an email.\nZeena: Oh, yes, I see.\nNoora: I want to tell Helga that we're going to Europe in the holiday, so I will be able to see her.\nZeena: Have you seen her before?\nNoora: No, but we have been penfriends for a year. So now we'll meet at last. I'm really excited! Zeena, I have to go. See you later.\nZeena: Oh, right. Enjoy the internet café – and your holiday!\n\nUnit 6 Extra activities\n\n1. Some boys and girls are talking about what they are going to be. Listen and tick the job each person is going to do.\na\nGirl 1: At school, my best subjects are English and Arabic. I'm also learning French. I'm going to try to get a job in a newspaper office. They always need help with reports from other countries.\n\nb\nBoy 1: When I leave school, I'm going to work in my father's restaurant for a year. I really like working in the kitchen making delicious food for people. Then I'm going to go to college to train. Perhaps one day I'll have my own restaurant.\n\nc\nBoy 2: My best school subject is Maths, but I also like Geography. I really want to visit other countries. In the evenings, I often go to the airport and watch the planes. As I watch them, I think, 'One day, I'm going to fly one of those!'\n\nd\nGirl 2: After school, I'm going to go to training college. My favourite subject is History – I just love it, and I want to tell other students about it later. I'm very patient, so I won't get angry if my students aren't interested in it at first. I'll just have to make my lessons more interesting.\n\ne\nBoy 3: My favourite subject at school is Science. And I'll need it in the job I'm going to do. I've always liked animals, and I don't like seeing an animal sick or in pain. I want to help make it better. First, I have to go to university, though.\n\nf\nGirl 3: At school, I'm quite good at Arabic and IT – you know, working with computers. After school, I'm going to go to college and then get a job in an office – writing letters, answering the phone, talking to visitors – all those things.",
+            "text": "1. Read the sentences. Then listen to Noora and Zeena and write T for true and F for false.\n\nNoora: Hi, Zeena!\nZeena: Oh, hello, Noora. Where are you going?\nNoora: To the internet café.\nZeena: But you have a computer at home, don't you?\nNoora: Yes, but it's broken. And I want to send an email today.\nZeena: Who are you sending an email to?\nNoora: My friend, Helga – she lives in Germany. It's a great way of keeping in touch.\nZeena: Why don't you phone or send a text?\nNoora: That would be quite expensive! It's much cheaper to send an email.\nZeena: Oh, yes, I see.\nNoora: I want to tell Helga that we're going to Europe in the holiday, so I will be able to see her.\nZeena: Have you seen her before?\nNoora: No, but we have been penfriends for a year. So now we'll meet at last. I'm really excited! Zeena, I have to go. See you later.\nZeena: Oh, right. Enjoy the internet café – and your holiday!\n\n1. Some boys and girls are talking about what they are going to be. Listen and tick the job each person is going to do.\n\na\nGirl 1: At school, my best subjects are English and Arabic. I'm also learning French. I'm going to try to get a job in a newspaper office. They always need help with reports from other countries.\n\nb\nBoy 1: When I leave school, I'm going to work in my father's restaurant for a year. I really like working in the kitchen making delicious food for people. Then I'm going to go to college to train. Perhaps one day I'll have my own restaurant.\n\nc\nBoy 2: My best school subject is Maths, but I also like Geography. I really want to visit other countries. In the evenings, I often go to the airport and watch the planes. As I watch them, I think, 'One day, I'm going to fly one of those!'\n\nd\nGirl 2: After school, I'm going to go to training college. My favourite subject is History – I just love it, and I want to tell other students about it later. I'm very patient, so I won't get angry if my students aren't interested in it at first. I'll just have to make my lessons more interesting.\n\ne\nBoy 3: My favourite subject at school is Science. And I'll need it in the job I'm going to do. I've always liked animals, and I don't like seeing an animal sick or in pain. I want to help make it better. First, I have to go to university, though.\n\nf\nGirl 3: At school, I'm quite good at Arabic and IT – you know, working with computers. After school, I'm going to go to college and then get a job in an office – writing letters, answering the phone, talking to visitors – all those things.",
             "sections": [
               {
                 "kind": "questions",
@@ -11787,7 +12991,7 @@ window.CURRICULUM_DATA = [
               {
                 "kind": "transcript",
                 "title": "Unit 6 Extra activities",
-                "text": "Girl 1: At school, my best subjects are English and Arabic. I'm also learning French. I'm going to try to get a job in a newspaper office. They always need help with reports from other countries.\n\nBoy 1: When I leave school, I'm going to work in my father's restaurant for a year. I really like working in the kitchen making delicious food for people. Then I'm going to go to college to train. Perhaps one day I'll have my own restaurant.\n\nBoy 2: My best school subject is Maths, but I also like Geography. I really want to visit other countries. In the evenings, I often go to the airport and watch the planes. As I watch them, I think, 'One day, I'm going to fly one of those!'\n\nGirl 2: After school, I'm going to go to training college. My favourite subject is History – I just love it, and I want to tell other students about it later. I'm very patient, so I won't get angry if my students aren't interested in it at first. I'll just have to make my lessons more interesting.\n\nBoy 3: My favourite subject at school is Science. And I'll need it in the job I'm going to do. I've always liked animals, and I don't like seeing an animal sick or in pain. I want to help make it better. First, I have to go to university, though.\n\nGirl 3: At school, I'm quite good at Arabic and IT – you know, working with computers. After school, I'm going to go to college and then get a job in an office – writing letters, answering the phone, talking to visitors – all those things."
+                "text": "a\nGirl 1: At school, my best subjects are English and Arabic. I'm also learning French. I'm going to try to get a job in a newspaper office. They always need help with reports from other countries.\n\nb\nBoy 1: When I leave school, I'm going to work in my father's restaurant for a year. I really like working in the kitchen making delicious food for people. Then I'm going to go to college to train. Perhaps one day I'll have my own restaurant.\n\nc\nBoy 2: My best school subject is Maths, but I also like Geography. I really want to visit other countries. In the evenings, I often go to the airport and watch the planes. As I watch them, I think, 'One day, I'm going to fly one of those!'\n\nd\nGirl 2: After school, I'm going to go to training college. My favourite subject is History – I just love it, and I want to tell other students about it later. I'm very patient, so I won't get angry if my students aren't interested in it at first. I'll just have to make my lessons more interesting.\n\ne\nBoy 3: My favourite subject at school is Science. And I'll need it in the job I'm going to do. I've always liked animals, and I don't like seeing an animal sick or in pain. I want to help make it better. First, I have to go to university, though.\n\nf\nGirl 3: At school, I'm quite good at Arabic and IT – you know, working with computers. After school, I'm going to go to college and then get a job in an office – writing letters, answering the phone, talking to visitors – all those things."
               }
             ]
           },
@@ -11795,7 +12999,7 @@ window.CURRICULUM_DATA = [
             "id": 596,
             "page": 109,
             "heading": "Transcripts: Unit 7 Extra activities (p. 109)",
-            "text": "Unit 7 Extra activities\n\n1. Listen to some boys and answer the questions.\nYassir: Phew! I'm hot. That was a long walk. Let's sit down and have something to drink.\nJamal: Good idea! Do you want a bottle of water or a can of cola? (Pause) Yassir! You aren't listening. What's wrong?\nYassir: Just look at that, Jamal!\nJamal: What?\nYassir: All that rubbish lying around on the beach.\nJamal: Hm, yes. Some litter louts must have been on the beach.\nYassir: It's horrible. We must do something.\nJamal: Do something? What can we do?\nYassir: Pick it up.\nJamal: You're joking! Why should we pick it up? We didn't put it there.\nYassir: I know, but if we don't do something, who will? Come on, Jamal. You know we've all been asked to try to keep our country clean. Here's your chance.\nJamal: Oh! Well! All right!\nYassir: Good! You collect bottles and cans. I'll collect paper.\nJamal: What do I collect them in?\nYassir: There are plenty of plastic bags lying around. Use some of them.\nJamal: I thought you were thirsty, Yassir. What about that drink you wanted?\nYassir: I'll have it later. I'll be even thirstier after picking up this lot.\nJamal: Well, I'm having some water now and when I've finished.\nYassir: (Laughing) OK, Jamal! Have some water and cheer up! Don't be so grumpy. You'll feel fantastic when you've finished!\nJamal: Hm, maybe. But I came to the beach to enjoy myself, not to work.",
+            "text": "1. Listen to some boys and answer the questions.\n\nYassir: Phew! I'm hot. That was a long walk. Let's sit down and have something to drink.\nJamal: Good idea! Do you want a bottle of water or a can of cola? (Pause) Yassir! You aren't listening. What's wrong?\nYassir: Just look at that, Jamal!\nJamal: What?\nYassir: All that rubbish lying around on the beach.\nJamal: Hm, yes. Some litter louts must have been on the beach.\nYassir: It's horrible. We must do something.\nJamal: Do something? What can we do?\nYassir: Pick it up.\nJamal: You're joking! Why should we pick it up? We didn't put it there.\nYassir: I know, but if we don't do something, who will? Come on, Jamal. You know we've all been asked to try to keep our country clean. Here's your chance.\nJamal: Oh! Well! All right!\nYassir: Good! You collect bottles and cans. I'll collect paper.\nJamal: What do I collect them in?\nYassir: There are plenty of plastic bags lying around. Use some of them.\nJamal: I thought you were thirsty, Yassir. What about that drink you wanted?\nYassir: I'll have it later. I'll be even thirstier after picking up this lot.\nJamal: Well, I'm having some water now and when I've finished.\nYassir: (Laughing) OK, Jamal! Have some water and cheer up! Don't be so grumpy. You'll feel fantastic when you've finished!\nJamal: Hm, maybe. But I came to the beach to enjoy myself, not to work.",
             "sections": [
               {
                 "kind": "questions",
@@ -11820,7 +13024,7 @@ window.CURRICULUM_DATA = [
     "lessons": [
       {
         "id": 313,
-        "title": "Grammar Unit 1: Possessive 's', For/Since, Likes & Relatives",
+        "title": "Grammar Unit 1 & 2: Possessive 's', For/Since, Like & Should (pp. 110–111)",
         "summary": "صفحة 110 - 111",
         "chunks": [
           {
@@ -11853,7 +13057,7 @@ window.CURRICULUM_DATA = [
       },
       {
         "id": 314,
-        "title": "Grammar Unit 2: Giving Advice (should/shouldn't), Common Ailments",
+        "title": "Grammar Unit 2 & 3: Quantifiers, Want & Sports Verbs (do/go/play) (pp. 112–113)",
         "summary": "صفحة 112 - 113",
         "chunks": [
           {
@@ -11886,7 +13090,7 @@ window.CURRICULUM_DATA = [
       },
       {
         "id": 315,
-        "title": "Grammar Unit 3: Sports Verbs (do/go/play), Used to",
+        "title": "Grammar Unit 3: Descriptions (Adjectives/Adverbs) & Used to (p. 114)",
         "summary": "صفحة 114 - 114",
         "chunks": [
           {
@@ -11959,12 +13163,12 @@ window.CURRICULUM_DATA = [
             "id": 605,
             "page": 118,
             "heading": "Unit 6: be good at (cont.) & Future with be going to and when (p. 118)",
-            "text": "Grammar and functions reference\n\nUse\nWe use be + good at/not good at + noun or -ing to talk about things we can or cannot do well.\nWe can use this to talk about an activity or noun.\nI'm good at English. I got 100% on my spelling test.\nI'm not good at football. I can't run very fast.\nIs she good at art?\nWe can also use this to talk about an activity or action.\nI'm good at running. I am training for a marathon.\nMy little brother is not good at playing computer games.\nAre the art students good at drawing and painting?\n\nFuture with be going to and when\nForm\nTo talk about the future with be going to and when in the same sentence, we use the present simple after when.\nI'm going to write books | when | I finish school.\nShe's going to be a businesswoman | when | she grows up.\n\nI'm not going to write books | when | I finish school.\nShe's not going to be a businesswoman | when | she grows up.\n\nWhat am I going to write | when | I finish school?\nWhat is she going to be | when | she grows up?\n\nUse\nWe use be going to and when to talk about a certain event that will happen at a point in time that is in the future.\nI'm going to study French when I go to university.\nTo make negatives, we use subject + be + not going to, followed by when and the present simple.\nMy brother is not going to study English when he goes to university.\nTo make questions, we use What + be + subject + going to + infinitive.\nWhat are you going to study when you go to university?",
+            "text": "Grammar and functions reference\n\nUse\nWe use be + good at/not good at + noun or -ing to talk about things we can or cannot do well.\nWe can use this to talk about an activity or noun.\nI'm good at English. I got 100% on my spelling test.\nI'm not good at football. I can't run very fast.\nIs she good at art?\nWe can also use this to talk about an activity or action.\nI'm good at running. I am training for a marathon.\nMy little brother is not good at playing computer games.\nAre the art students good at drawing and painting?\n\nFuture with be going to and when\nForm\nTo talk about the future with be going to and when in the same sentence, we use the present simple after when.\nbe going to | when | Present simple\nI'm going to write books | when | I finish school.\nShe's going to be a businesswoman | when | she grows up.\n\nbe + not going to | when | Present simple\nI'm not going to write books | when | I finish school.\nShe's not going to be a businesswoman | when | she grows up.\n\nWh- words + be going to | when | Present simple\nWhat am I going to write | when | I finish school?\nWhat is she going to be | when | she grows up?\n\nUse\nWe use be going to and when to talk about a certain event that will happen at a point in time that is in the future.\nI'm going to study French when I go to university.\nTo make negatives, we use subject + be + not going to, followed by when and the present simple.\nMy brother is not going to study English when he goes to university.\nTo make questions, we use What + be + subject + going to + infinitive.\nWhat are you going to study when you go to university?",
             "sections": [
               {
                 "kind": "grammar",
                 "title": "Unit 6: be good at (cont.) & Future with be going to and when (p. 118)",
-                "text": "Grammar and functions reference\n\nUse\nWe use be + good at/not good at + noun or -ing to talk about things we can or cannot do well.\nWe can use this to talk about an activity or noun.\nI'm good at English. I got 100% on my spelling test.\nI'm not good at football. I can't run very fast.\nIs she good at art?\nWe can also use this to talk about an activity or action.\nI'm good at running. I am training for a marathon.\nMy little brother is not good at playing computer games.\nAre the art students good at drawing and painting?\n\nFuture with be going to and when\nForm\nTo talk about the future with be going to and when in the same sentence, we use the present simple after when.\nI'm going to write books | when | I finish school.\nShe's going to be a businesswoman | when | she grows up.\n\nI'm not going to write books | when | I finish school.\nShe's not going to be a businesswoman | when | she grows up.\n\nWhat am I going to write | when | I finish school?\nWhat is she going to be | when | she grows up?\n\nUse\nWe use be going to and when to talk about a certain event that will happen at a point in time that is in the future.\nI'm going to study French when I go to university.\nTo make negatives, we use subject + be + not going to, followed by when and the present simple.\nMy brother is not going to study English when he goes to university.\nTo make questions, we use What + be + subject + going to + infinitive.\nWhat are you going to study when you go to university?"
+                "text": "Grammar and functions reference\n\nUse\nWe use be + good at/not good at + noun or -ing to talk about things we can or cannot do well.\nWe can use this to talk about an activity or noun.\nI'm good at English. I got 100% on my spelling test.\nI'm not good at football. I can't run very fast.\nIs she good at art?\nWe can also use this to talk about an activity or action.\nI'm good at running. I am training for a marathon.\nMy little brother is not good at playing computer games.\nAre the art students good at drawing and painting?\n\nFuture with be going to and when\nForm\nTo talk about the future with be going to and when in the same sentence, we use the present simple after when.\nbe going to | when | Present simple\nI'm going to write books | when | I finish school.\nShe's going to be a businesswoman | when | she grows up.\n\nbe + not going to | when | Present simple\nI'm not going to write books | when | I finish school.\nShe's not going to be a businesswoman | when | she grows up.\n\nWh- words + be going to | when | Present simple\nWhat am I going to write | when | I finish school?\nWhat is she going to be | when | she grows up?\n\nUse\nWe use be going to and when to talk about a certain event that will happen at a point in time that is in the future.\nI'm going to study French when I go to university.\nTo make negatives, we use subject + be + not going to, followed by when and the present simple.\nMy brother is not going to study English when he goes to university.\nTo make questions, we use What + be + subject + going to + infinitive.\nWhat are you going to study when you go to university?"
               }
             ]
           }
@@ -12161,8 +13365,8 @@ window.GRAMMAR_RULES = [
     "unit": 1,
     "category": "tenses",
     "title": "زمن المضارع البسيط (Present Simple Tense)",
-    "level": "أساسيات الأزمنة - صفحة 110",
-    "page": 110,
+    "level": "أساسيات الأزمنة (الوحدة 1)",
+    "page": 4,
     "formula": "الإثبات: Subject + V(s/es) مع (He/She/It) أو V(مجرد) مع (I/You/We/They)\nالنفي: don't / doesn't + فعل مجرد\nالسؤال: Do / Does + Subject + فعل مجرد؟",
     "explanation": "يُستخدم المضارع البسيط للتعبير عن:\n1) الحقائق العلمية والثابتة (Facts).\n2) العادات والروتين اليومي المتكرر (Habits & Routines).\nظروف التكرار المصاحبة (Adverbs of Frequency): always, usually, often, sometimes, never، وتأتي قبل الفعل الرئيسي أو بعد am/is/are، وتعبيرات مثل: every day, every week.",
     "examples": [
@@ -12202,8 +13406,8 @@ window.GRAMMAR_RULES = [
     "unit": 1,
     "category": "tenses",
     "title": "زمن الماضي البسيط (Past Simple Tense)",
-    "level": "أساسيات الأزمنة - صفحة 111",
-    "page": 111,
+    "level": "أساسيات الأزمنة (صفحة 10 و 89)",
+    "page": 10,
     "formula": "الإثبات: Subject + V-ed (أو فعل شاذ Irregular)\nالنفي: Subject + didn't + مصدر الفعل (مجرد)\nالسؤال: Did + Subject + مصدر الفعل (مجرد)؟",
     "explanation": "يُستخدم الماضي البسيط للتعبير عن حدث وقع وانتهى تماماً في الماضي في وقت محدد.\nالأفعال إما منتظمة (Regular) بإضافة ed مثل (played, visited)، أو شاذة (Irregular) تحفظ مثل (go ➔ went, see ➔ saw, buy ➔ bought).\nالظروف الدالة: yesterday (أمس), last night/week/year (الماضي), ago (مضت), in 2020.",
     "examples": [
@@ -12243,8 +13447,8 @@ window.GRAMMAR_RULES = [
     "unit": 1,
     "category": "tenses",
     "title": "زمن الماضي المستمر (Past Continuous Tense)",
-    "level": "أساسيات الأزمنة - صفحة 111",
-    "page": 111,
+    "level": "أساسيات الأزمنة (صفحة 10 و 27)",
+    "page": 10,
     "formula": "Subject + (was / were) + Verb-ing\nالنفي: wasn't / weren't + Verb-ing\nالسؤال: Was / Were + Subject + Verb-ing؟",
     "explanation": "يُستخدم الماضي المستمر للتعبير عن حدث كان مستمراً وممتداً في وقت محدد في الماضي.\nنستخدم was مع المفرد والضمائر (I, He, She, It)، ونستخدم were مع الجمع والضمائر (We, You, They).",
     "examples": [
@@ -12284,9 +13488,9 @@ window.GRAMMAR_RULES = [
     "unit": 1,
     "category": "tenses",
     "title": "الربط بين الماضي البسيط والمستمر (When & While)",
-    "level": "مهم جداً للامتحانات - صفحة 112",
-    "page": 112,
-    "formula": "While + ماضي مستمر (was/were + ing) , ماضي بسيط (ed)\nWhen + ماضي بسيط (ed) , ماضي مستمر (was/were + ing)",
+    "level": "مهم جداً للامتحانات (صفحة 10 و 89)",
+    "page": 10,
+    "formula": "While + ماضي مستمر (was/were + ing)، ماضي بسيط (ed)\nWhen + ماضي بسيط (ed)، ماضي مستمر (was/were + ing)",
     "explanation": "عندما يتقاطع حدثان في الماضي، أحدهما طويل كان مستمراً (ماضي مستمر) والآخر قصير قاطعه (ماضي بسيط):\n1) قاعدة While (بينما): يأتي بعدها مباشرة الماضي المستمر الطويل (was / were + v-ing).\n2) قاعدة When (عندما): يأتي بعدها مباشرة الماضي البسيط القصير الذي قاطع الحدث.",
     "examples": [
       {
@@ -12317,7 +13521,7 @@ window.GRAMMAR_RULES = [
       "correct": 0,
       "explanation": "بعد أداة While يأتي دائماً ماضٍ مستمر، ومع الضمير I نختار (was walking)."
     },
-    "rule": "While + ماضي مستمر (was/were + ing) , ماضي بسيط (ed)\nWhen + ماضي بسيط (ed) , ماضي مستمر (was/were + ing)",
+    "rule": "While + ماضي مستمر (was/were + ing)، ماضي بسيط (ed)\nWhen + ماضي بسيط (ed)، ماضي مستمر (was/were + ing)",
     "summary": "عندما يتقاطع حدثان في الماضي، أحدهما طويل كان مستمراً (ماضي مستمر) والآخر قصير قاطعه (ماضي بسيط):\n1) قاعدة While (بينما): يأتي بعدها مباشرة الماضي المستمر الطويل (was / were + v-ing).\n2) قاعدة When (عندما): يأتي بعدها مباشرة الماضي البسيط القصير الذي قاطع الحدث."
   },
   {
@@ -12334,7 +13538,7 @@ window.GRAMMAR_RULES = [
         "ar": "ينبغي عليك ممارسة المزيد من التمارين الرياضية."
       },
       {
-        "en": "You shouldn't eat too much crisps and sweets.",
+        "en": "You shouldn't eat too many crisps and sweets.",
         "ar": "لا ينبغي أن تأكل الكثير من المقرمشات والحلويات."
       },
       {
@@ -12549,8 +13753,8 @@ window.GRAMMAR_RULES = [
     "unit": 2,
     "category": "tenses",
     "title": "زمن المضارع المستمر (Present Continuous Tense)",
-    "level": "أساسيات الأزمنة - صفحة 110",
-    "page": 110,
+    "level": "أساسيات الأزمنة (الوحدة 2 و 3)",
+    "page": 30,
     "formula": "Subject + (am / is / are) + Verb-ing\nالنفي: am/is/are + not + Verb-ing\nالسؤال: Am/Is/Are + Subject + Verb-ing؟",
     "explanation": "يُستخدم المضارع المستمر للتعبير عن حدث مستمر ويقع أثناء لحظة الكلام الآن، أو تغييرات ومواقف مؤقتة.\nالكلمات الدالة: now (الآن), at the moment (في هذه اللحظة), Look! (انظر!), Listen! (استمع!), today (اليوم).",
     "examples": [
@@ -12630,7 +13834,7 @@ window.GRAMMAR_RULES = [
     "unit": 3,
     "title": "أفعال الرياضات: Play, Go, Do",
     "level": "مهم جداً - الوحدة 3",
-    "page": 32,
+    "page": 28,
     "formula": "Play + رياضات الكرة | Go + رياضات تنتهي بـ ing | Do + رياضات فردية وقتالية",
     "explanation": "نستخدم Play مع ألعاب الكرة والألعاب التنافسية (football, tennis, basketball, volleyball). نستخدم Go مع الرياضات والأنشطة الحركية المنتهية بـ -ing (swimming, horse riding, running, sailing). نستخدم Do مع الفنون القتالية والجمباز والأنشطة الفردية (judo, karate, gymnastics, athletics).",
     "examples": [
@@ -12671,7 +13875,7 @@ window.GRAMMAR_RULES = [
     "category": "tenses",
     "title": "الاعتياد في الماضي (Used to)",
     "level": "الوحدة 3",
-    "page": 36,
+    "page": 34,
     "formula": "Subject + used to + Base Verb (مصدر مجرد) ... but now + Present Simple",
     "explanation": "تُستخدم صيغة Used to للتعبير عن عادات أو حالات أو صفات كانت موجودة بانتظام في الماضي ولكنها لم تعد موجودة الآن (تغيرت في الحاضر). يتبعها دائماً فعل مصدر مجرد (Base Verb)، وغالباً ما تُربط بـ (but now...) في المضارع البسيط.",
     "examples": [
@@ -12715,7 +13919,7 @@ window.GRAMMAR_RULES = [
     "level": "الوحدة 5",
     "page": 51,
     "formula": "المفعول به (Subject) + am / is / are + Past Participle (التصريف الثالث) + (by + الفاعل)",
-    "explanation": "يُستخدم عندما يكون الحدث أو الفعل نفسه أهم بكثير من ذكر الفاعل الذي قام به، أو عندما يكون الفاعل غير معروف أو بديهياً:\n• المفرد يأخذ is + p.p.\n• الجمع وضمائر الجمع (we / they / you) تأخذ are + p.p.\n• الضمير I يأخذ am + p.p.\n• في النفي: is not / are not + past participle.\n• في السؤال: Is / Are + المفعول به + past participle ?",
+    "explanation": "يُستخدم عندما يكون الحدث أو الفعل نفسه أهم بكثير من ذكر الفاعل الذي قام به، أو عندما يكون الفاعل غير معروف أو بديهياً:\n• المفرد يأخذ is + p.p.\n• الجمع وضمائر الجمع (we / they / you) تأخذ are + p.p.\n• الضمير I يأخذ am + p.p.\n• في النفي: is not / are not + past participle.\n• في السؤال: Is / Are + المفعول به + past participle?",
     "examples": [
       {
         "en": "On Monday morning, an article is written in Cairo.",
@@ -12746,7 +13950,7 @@ window.GRAMMAR_RULES = [
       "explanation": "المفعول به (newspapers) جمع في زمن المضارع البسيط، لذا نستخدم are + التصريف الثالث (are sent)."
     },
     "rule": "المفعول به (Subject) + am / is / are + Past Participle (التصريف الثالث) + (by + الفاعل)",
-    "summary": "يُستخدم عندما يكون الحدث أو الفعل نفسه أهم بكثير من ذكر الفاعل الذي قام به، أو عندما يكون الفاعل غير معروف أو بديهياً:\n• المفرد يأخذ is + p.p.\n• الجمع وضمائر الجمع (we / they / you) تأخذ are + p.p.\n• الضمير I يأخذ am + p.p.\n• في النفي: is not / are not + past participle.\n• في السؤال: Is / Are + المفعول به + past participle ?"
+    "summary": "يُستخدم عندما يكون الحدث أو الفعل نفسه أهم بكثير من ذكر الفاعل الذي قام به، أو عندما يكون الفاعل غير معروف أو بديهياً:\n• المفرد يأخذ is + p.p.\n• الجمع وضمائر الجمع (we / they / you) تأخذ are + p.p.\n• الضمير I يأخذ am + p.p.\n• في النفي: is not / are not + past participle.\n• في السؤال: Is / Are + المفعول به + past participle?"
   },
   {
     "id": "passive_past",
@@ -12798,7 +14002,7 @@ window.GRAMMAR_RULES = [
     "level": "الوحدة 5",
     "page": 53,
     "formula": "المفعول به (Subject) + can / cannot + be + Past Participle (التصريف الثالث)",
-    "explanation": "يُستخدم للتعبير عن الإمكانية أو الاستطاعة العامة (أو منع الاستخدام) بصيغة المجهول:\n• الإثبات: can be + past participle (يمكن أن يُفعل).\n• النفي: cannot be + past participle (لا يمكن أن يُفعل).\n• السؤال: Can + المفعول به + be + past participle ?",
+    "explanation": "يُستخدم للتعبير عن الإمكانية أو الاستطاعة العامة (أو منع الاستخدام) بصيغة المجهول:\n• الإثبات: can be + past participle (يمكن أن يُفعل).\n• النفي: cannot be + past participle (لا يمكن أن يُفعل).\n• السؤال: Can + المفعول به + be + past participle?",
     "examples": [
       {
         "en": "Mobile phones can be used almost anywhere.",
@@ -12829,7 +14033,7 @@ window.GRAMMAR_RULES = [
       "explanation": "المبني للمجهول بعد الفعل المساعد can يتطلب be متبوعة بالتصريف الثالث (be sent)."
     },
     "rule": "المفعول به (Subject) + can / cannot + be + Past Participle (التصريف الثالث)",
-    "summary": "يُستخدم للتعبير عن الإمكانية أو الاستطاعة العامة (أو منع الاستخدام) بصيغة المجهول:\n• الإثبات: can be + past participle (يمكن أن يُفعل).\n• النفي: cannot be + past participle (لا يمكن أن يُفعل).\n• السؤال: Can + المفعول به + be + past participle ?"
+    "summary": "يُستخدم للتعبير عن الإمكانية أو الاستطاعة العامة (أو منع الاستخدام) بصيغة المجهول:\n• الإثبات: can be + past participle (يمكن أن يُفعل).\n• النفي: cannot be + past participle (لا يمكن أن يُفعل).\n• السؤال: Can + المفعول به + be + past participle?"
   },
   {
     "id": "dictionary_abbreviations",
@@ -13021,7 +14225,7 @@ window.GRAMMAR_RULES = [
     "formula": "1) أسئلة Wh (What, Why, Who, When, How, Which): تنخفض نبرة الصوت في نهاية السؤال (Voice goes DOWN ➘ - Falling Intonation).\n2) أسئلة Yes/No والأفعال المساعدة (Are, Is, Do, Have, Can): ترتفع نبرة الصوت في نهاية السؤال (Voice goes UP ➚ - Rising Intonation).",
     "explanation": "قاعدة انخفاض أو ارتفاع نبرة الصوت في نهاية الأسئلة باللغة الإنجليزية حسب نوع السؤال.",
     "level": "الوحدة 4 (مراجعة)",
-    "page": 43
+    "page": 45
   },
   {
     "id": "topic-sentence-paragraph",
@@ -13055,7 +14259,7 @@ window.GRAMMAR_RULES = [
     "formula": "تبدأ الفقرة الإنشائية دائماً بجملة الموضوع (Topic Sentence) التي تلخص الفكرة الرئيسية، ويتم التخطيط لها برسم مخطط عنكبوتي (Spidergram) لتفريغ الأفكار وترتيبها زمنياً قبل كتابة المسودة ومراجعة الإملاء وعلامات الترقيم.",
     "explanation": "منهجية كتابة وتنظيم الفقرة الإنشائية باللغة الإنجليزية باستخدام جملة الموضوع ومخطط العصف الذهني.",
     "level": "الوحدة 4 (مراجعة)",
-    "page": 43
+    "page": 46
   },
   {
     "id": "future_going_to",
@@ -13103,7 +14307,7 @@ window.GRAMMAR_RULES = [
     "title": "المستقبل مع جملة الوصل الزمنية (Future with be going to + When)",
     "level": "الوحدة 6 - صفحة 67 و 118",
     "page": 67,
-    "formula": "When + Subject + Present Simple (مضارع بسيط) , Subject + be going to + Base Verb",
+    "formula": "When + Subject + Present Simple (مضارع بسيط)، Subject + be going to + Base Verb",
     "explanation": "عند التحدث عن المستقبل باستخدام (be going to) وأداة الربط الزمنية (when) في نفس الجملة:\n• نستخدم دائماً زمن المضارع البسيط (Present Simple) في الشق الذي يلي when مباشرةً، حتى وإن كان المعنى دالاً على المستقبل بالكامل.\n• بينما يحتوي الشق الآخر على صيغة المستقبل (be going to + infinitive).\n\nأمثلة على الصيغة:\n• When I finish school, I am going to be a nurse.\n• What are you going to do when you leave university?\n• When she grows up, she is going to be a businesswoman.",
     "examples": [
       {
@@ -13126,7 +14330,7 @@ window.GRAMMAR_RULES = [
       "correct": 0,
       "explanation": "في الجمل التي تعبر عن المستقبل باستخدام when، نستخدم زمن المضارع البسيط (finish) بعد when دائماً."
     },
-    "rule": "When + Subject + Present Simple (مضارع بسيط) , Subject + be going to + Base Verb",
+    "rule": "When + Subject + Present Simple (مضارع بسيط)، Subject + be going to + Base Verb",
     "summary": "عند التحدث عن المستقبل باستخدام (be going to) وأداة الربط الزمنية (when) في نفس الجملة:\n• نستخدم دائماً زمن المضارع البسيط (Present Simple) في الشق الذي يلي when مباشرةً، حتى وإن كان المعنى دالاً على المستقبل بالكامل.\n• بينما يحتوي الشق الآخر على صيغة المستقبل (be going to + infinitive).\n\nأمثلة على الصيغة:\n• When I finish school, I am going to be a nurse.\n• What are you going to do when you leave university?\n• When she grows up, she is going to be a businesswoman."
   },
   {
@@ -13168,7 +14372,7 @@ window.GRAMMAR_RULES = [
     "summary": "نستخدم التركيب (be + good at / not good at) للتحدث عن الأشياء والمهام التي نجيدها أو لا نجيدها:\n1. متبوعة باسم مادة دراسية أو مجال (Noun):\n   • I'm good at Maths and Biology.\n   • She is not good at Geography.\n2. متبوعة بفعل مضاف إليه -ing (Gerund) للتعبير عن نشاط أو مهارة:\n   • He is very good at working with money.\n   • I'm good at running and swimming.\n   • He is not good at playing computer games.\n\nيمكن إضافة ظروف التقوية والتلطيف:\n• very good at (بارع جداً في)\n• quite good at (جيد إلى حد ما في)\n• not very good at (ليس جيداً كثيراً في)"
   },
   {
-    "id": "relative_clauses_who",
+    "id": "relative_clauses_jobs_who",
     "unit": 6,
     "category": "relative_clauses",
     "isTense": false,
@@ -13475,7 +14679,7 @@ window.GRAMMAR_RULES = [
     "formula": "1) لا تتوقف بعد كل كلمة منفردة، بل اقرأ الكلمات في مجموعات ذات معنى (Thought Groups).\n2) حرّك عينيك للأمام على الكلمات التالية أثناء نطقك للكلمات الحالية (Eye-Voice Span).\n3) غيّر نبرة صوتك لتعكس مشاعر المتحدث:\n   - نبرة الإحباط والاستياء: نبرة منخفضة متباطئة مع كلمات مثل awful, bad, slow.\n   - نبرة الحماس والبهجة: نبرة عالية مفعمة بالحيوية مع كلمات مثل fantastic, delicious, wonderful.",
     "explanation": "مهارات القراءة بطلاقة عبر تجميع الكلمات في وحدات دلالية وإظهار المشاعر بنبرة الصوت.",
     "level": "الوحدة 8 (مراجعة)",
-    "page": 86
+    "page": 87
   },
   {
     "id": "topic-sentences-reading",
@@ -13513,7 +14717,7 @@ window.GRAMMAR_RULES = [
     "formula": "1) جملة الموضوع (Topic Sentence): هي أول جملة في الفقرة عادة، وتقدم الفكرة الرئيسية لها.\n2) قراءة جمل الموضوع فقط (Skimming) تمكّنك من معرفة هيكل النص ومضمونه في ثوانٍ.\n3) استنتاج المعاني: ابحث عن الدلائل في نفس الجملة أو الجمل المحيطة لتخمين معنى المفردات الصعبة.",
     "explanation": "استراتيجية تحديد جملة الموضوع الافتتاحية لكل فقرة واستنتاج معاني الكلمات التخصصية من السياق.",
     "level": "الوحدة 8 (مراجعة)",
-    "page": 86
+    "page": 88
   },
   {
     "id": "master-punctuation-rules",
@@ -13547,7 +14751,7 @@ window.GRAMMAR_RULES = [
     "formula": "1) الحروف الكبيرة (Capital Letters): بداية الجمل، أسماء العلم، اللغات والمواد الدراسية (Maths, English, Arabic)، الدول والمدن، والضمير I.\n2) النقطة (.): نهاية الجمل الخبرية التامة.\n3) علامة الاستفهام (?): نهاية الأسئلة المباشرة.\n4) الفاصلة العليا ('): للاختصارات (You've, don't, I'm) والتملك (boy's, boys').\n5) الفاصلة (,): لفصل عناصر القائمة، وبعد الجمل الظرفية التمهيدية، وقبل أدوات الربط (but, so)، وفصل الكلام المباشر.\n6) علامات الاقتباس (\"...\"): لإحاطة الكلمات المنقولة نصياً.",
     "explanation": "القواعد الكاملة لاستخدام الحروف الكبيرة، النقطة، الفواصل، علامات الاستفهام، الفاصلة العليا وعلامات الاقتباس.",
     "level": "الوحدة 8 (مراجعة)",
-    "page": 86
+    "page": 89
   },
   {
     "id": "proofreading-tenses-connectors",
@@ -13581,7 +14785,7 @@ window.GRAMMAR_RULES = [
     "formula": "1) تدقيق الأفعال: حدد هل تكتب عن الماضي أو الحاضر أو المستقبل؟ استخدم دلالات الوقت (yesterday, last Friday, now, tomorrow) لتصحيح صيغة الفعل.\n2) أدوات الربط (Joining words): استخدم and للإضافة، but للتباين، because للسبب، so للنتيجة، when و while للروابط الزمنية.\n3) إثراء النص بالصفات والظروف: أضف صفات جذابة وظروف حال لترسم صورة ممتعة في ذهن القارئ.",
     "explanation": "خطوات مراجعة المسودة وتدقيق تطابق أزمنة الأفعال مع الدلالات الزمنية واستخدام أدوات الربط والصفات والظروف.",
     "level": "الوحدة 8 (مراجعة)",
-    "page": 86
+    "page": 89
   },
   {
     "id": "semester-2-master-grammar",
@@ -13589,16 +14793,16 @@ window.GRAMMAR_RULES = [
     "unit": 8,
     "badge": "الوحدة 8 (مراجعة شاملة)",
     "category": "Grammar Master Bank",
-    "summary": "الموسوعة الختامية لقواعد الكورس الثاني: المبني للمجهول، المستقبل، ترتيب الظروف، والوصل.",
-    "rule": "1) المبني للمجهول (Passive Voice):\n   - مضارع بسيط: Object + is / are + p.p. (e.g. The articles are written in Cairo).\n   - ماضي بسيط: Object + was / were + p.p. (e.g. A house was ruined by fire).\n   - أفعال ناقصة: Object + can be + p.p. (e.g. Plastic bottles can be recycled).\n2) المستقبل (Future Forms):\n   - be going to + verb: للنوايا والخطط والتنبؤ بدليل.\n   - will + verb: للوعود والقرارات الفورية.\n   - Future + when + Present Simple: (e.g. What are you going to do when you leave school?).\n3) ترتيب الظروف (Order of Adverbs - M-P-T):\n   - Manner (حال) + Place (مكان) + Time (زمان).\n   - مثال: He played well (M) in the stadium (P) yesterday (T).\n4) ضمائر الوصل (Relative Pronouns):\n   - who: للعاقل (e.g. The pilot who flew the plane).\n   - which / that: لغير العاقل والحيوان (e.g. The aeroplane which landed safely).",
+    "summary": "الموسوعة الختامية لقواعد الكورس الثاني: المبني للمجهول، المستقبل، الإلزام والاحتمالية، والوصل.",
+    "rule": "1) المبني للمجهول (Passive Voice):\n   - مضارع بسيط: Object + is / are + p.p. (e.g. The articles are written in Cairo).\n   - ماضي بسيط: Object + was / were + p.p. (e.g. A house was ruined by fire).\n   - أفعال ناقصة: Object + can be + p.p. (e.g. Plastic bottles can be recycled).\n2) المستقبل (Future Forms):\n   - be going to + verb: للنوايا والخطط والتنبؤ بدليل.\n   - will + verb: للوعود والقرارات الفورية.\n   - Future + when + Present Simple: (e.g. What are you going to do when you leave school?).\n3) الإلزام والنصيحة والاحتمالية (Modals & Adverbs of Manner):\n   - must / mustn't (للإلزام القوي) مقابل should / shouldn't (للنصيحة)، وmay / might (للاحتمالية).\n   - ظروف الحال (Adverbs of manner): صفة + ly (مثل slowly, carefully) والشاذة مثل (well, fast, hard).\n4) ضمائر الوصل (Relative Pronouns):\n   - who: للعاقل (e.g. The pilot who flew the plane).\n   - which / that: لغير العاقل والحيوان (e.g. The aeroplane which landed safely).",
     "examples": [
       {
         "en": "The letter was delivered yesterday (Past Passive).",
         "ar": "تم تسليم الرسالة يوم أمس (مبني للمجهول في الماضي البسيط)."
       },
       {
-        "en": "Ali drove carefully (Manner) on the highway (Place) this morning (Time).",
-        "ar": "ترتيب الظروف الثلاثي: حال (carefully) ثم مكان (on the highway) ثم زمان (this morning)."
+        "en": "We must protect wild animals, and the weather might get warmer (Pages 72, 76 & 119).",
+        "ar": "يجب أن نحمي الحيوانات البرية (إلزام)، وقد يصبح الطقس أكثر دفئاً (احتمالية)."
       },
       {
         "en": "She is going to study medicine when she finishes high school.",
@@ -13606,17 +14810,17 @@ window.GRAMMAR_RULES = [
       }
     ],
     "quiz": {
-      "question": "Which of the following sentences correctly follows the Manner-Place-Time (M-P-T) adverb order rule?",
+      "question": "Which sentence correctly combines Future with \"be going to\" and a \"when\" time clause?",
       "options": [
-        "Mazin sang beautifully (M) in the concert (P) last night (T)",
-        "Mazin sang last night (T) in the concert (P) beautifully (M)",
-        "Mazin sang in the concert (P) beautifully (M) last night (T)",
-        "Mazin beautifully (M) last night (T) sang in the concert (P)"
+        "What are you going to do when you finish school?",
+        "What are you going to do when you will finish school?",
+        "What you going to do when you finished school?",
+        "What are you going do when you finishes school?"
       ],
       "correct": 0,
-      "explanation": "Page 73 & 88: The Golden Adverb Rule is M-P-T: Manner (beautifully) + Place (in the concert) + Time (last night)."
+      "explanation": "Pages 67 & 118: After \"when\" in a future time clause, we use the Present Simple (finish), not \"will\"."
     },
-    "formula": "1) المبني للمجهول (Passive Voice):\n   - مضارع بسيط: Object + is / are + p.p. (e.g. The articles are written in Cairo).\n   - ماضي بسيط: Object + was / were + p.p. (e.g. A house was ruined by fire).\n   - أفعال ناقصة: Object + can be + p.p. (e.g. Plastic bottles can be recycled).\n2) المستقبل (Future Forms):\n   - be going to + verb: للنوايا والخطط والتنبؤ بدليل.\n   - will + verb: للوعود والقرارات الفورية.\n   - Future + when + Present Simple: (e.g. What are you going to do when you leave school?).\n3) ترتيب الظروف (Order of Adverbs - M-P-T):\n   - Manner (حال) + Place (مكان) + Time (زمان).\n   - مثال: He played well (M) in the stadium (P) yesterday (T).\n4) ضمائر الوصل (Relative Pronouns):\n   - who: للعاقل (e.g. The pilot who flew the plane).\n   - which / that: لغير العاقل والحيوان (e.g. The aeroplane which landed safely).",
+    "formula": "1) المبني للمجهول (Passive Voice):\n   - مضارع بسيط: Object + is / are + p.p. (e.g. The articles are written in Cairo).\n   - ماضي بسيط: Object + was / were + p.p. (e.g. A house was ruined by fire).\n   - أفعال ناقصة: Object + can be + p.p. (e.g. Plastic bottles can be recycled).\n2) المستقبل (Future Forms):\n   - be going to + verb: للنوايا والخطط والتنبؤ بدليل.\n   - will + verb: للوعود والقرارات الفورية.\n   - Future + when + Present Simple: (e.g. What are you going to do when you leave school?).\n3) الإلزام والنصيحة والاحتمالية (Modals & Adverbs of Manner):\n   - must / mustn't (للإلزام القوي) مقابل should / shouldn't (للنصيحة)، وmay / might (للاحتمالية).\n   - ظروف الحال (Adverbs of manner): صفة + ly (مثل slowly, carefully) والشاذة مثل (well, fast, hard).\n4) ضمائر الوصل (Relative Pronouns):\n   - who: للعاقل (e.g. The pilot who flew the plane).\n   - which / that: لغير العاقل والحيوان (e.g. The aeroplane which landed safely).",
     "explanation": "الموسوعة الختامية لقواعد الكورس الثاني: المبني للمجهول، المستقبل، ترتيب الظروف، والوصل.",
     "level": "الوحدة 8 (مراجعة شاملة)",
     "page": 86
@@ -13827,7 +15031,7 @@ window.TOPIC_CARDS = {
         "name": "Town Idea",
         "ar": "اقتراحه للمدينة",
         "icon": "🚗",
-        "def": "Build a ring road to reduce cars in the center"
+        "def": "Build a ring road to reduce cars in the centre"
       }
     ],
     "grammarFocus": {
@@ -13991,16 +15195,16 @@ window.TOPIC_CARDS = {
         "def": "and so on"
       },
       {
-        "name": "w/",
-        "ar": "مع",
-        "icon": "➕",
-        "def": "with"
+        "name": "h.w.",
+        "ar": "الواجب البيتي",
+        "icon": "📚",
+        "def": "homework"
       },
       {
-        "name": "b/c",
-        "ar": "بسبب / لأن",
-        "icon": "❓",
-        "def": "because"
+        "name": "v.",
+        "ar": "جداً",
+        "icon": "❗",
+        "def": "very"
       }
     ],
     "grammarFocus": {
@@ -14055,12 +15259,12 @@ window.TOPIC_CARDS = {
       "rule": "Past Continuous (حدث مستمر طويل) + when + Past Simple (حدث مفاجئ قاطع)",
       "examples": [
         {
-          "en": "I was carrying a tray when I slipped.",
-          "ar": "كنت أحمل صينية عندما انزلقت."
+          "en": "I picked up the mug and spilt hot coffee all over my dress.",
+          "ar": "التقطتُ الكوب وسكبتُ القهوة الساخنة على فستاني."
         },
         {
-          "en": "He was looking at clothes when he walked into the mirror.",
-          "ar": "كان ينظر للملابس عندما اصطدم بالمرآة."
+          "en": "We were looking at an old car when I ran into a big mirror.",
+          "ar": "كنا ننظر إلى سيارة قديمة عندما اصطدمتُ بمرآة كبيرة."
         }
       ]
     }
@@ -14077,35 +15281,41 @@ window.TOPIC_CARDS = {
     "icon": "🌍",
     "sections": [
       {
-        "name": "Pen friends",
-        "ar": "أصدقاء المراسلة",
-        "icon": "✉️",
-        "def": "friends who write letters to each other across countries"
+        "name": "GYM Competition",
+        "ar": "مسابقة مجلة الشباب العالمية",
+        "icon": "🌍",
+        "def": "International magazine competition for young people aged 14–17 to join a European tour"
       },
       {
-        "name": "Cultural exchange",
-        "ar": "التبادل الثقافي",
-        "icon": "🤝",
-        "def": "learning about traditions, food, and clothes of other nations"
+        "name": "European Route",
+        "ar": "مسار الرحلة الأوروبية",
+        "icon": "🗺️",
+        "def": "London → Stonehenge → Paris → Munich → Alps → Venice"
       },
       {
-        "name": "Youth hobbies",
-        "ar": "هوايات الشباب",
-        "icon": "🎸",
-        "def": "music, sports, computer games, reading"
+        "name": "Jad Aziz Ali",
+        "ar": "استمارة جاد عزيز علي",
+        "icon": "📝",
+        "def": "Age 15, from Um Qasr, Basra; speaks Arabic, English and a little French; winner of Young Photographer Award"
+      },
+      {
+        "name": "Hobbies & Travel",
+        "ar": "الهوايات والسفر",
+        "icon": "📸",
+        "def": "Photography, canoeing and rowing; has been to Canada"
       }
     ],
     "grammarFocus": {
-      "title": "المضارع التام مع ever و never (Experiences)",
-      "rule": "Have you ever + P.P? (للسؤال عن التجارب الحياتية)",
+      "title": "المضارع التام مع for و have been to (Experiences)",
+      "rule": "have/has + P.P. (للتجارب والخبرات السابقة)",
       "examples": [
         {
-          "en": "Have you ever written to a pen friend?",
-          "ar": "هل سبق لك أن راسلت صديق مراسلة؟"
+          "en": "I have worked on the school magazine for three years.",
+          "ar": "عملتُ في مجلة المدرسة لمدة ثلاث سنوات."
         },
         {
-          "en": "I have never been to another country.",
-          "ar": "لم أسافر أبداً لدولة أخرى."
+          "en": "I have been to Canada.",
+          "ar": "سبق لي أن زرتُ كندا."
         }
       ]
     }
@@ -14122,10 +15332,10 @@ window.TOPIC_CARDS = {
     "icon": "🎯",
     "sections": [
       {
-        "name": "All 9 sections",
-        "ar": "أقسام المجلة التسعة",
+        "name": "All 11 sections",
+        "ar": "أقسام المجلة الأحد عشر",
         "icon": "📰",
-        "def": "Cartoons, Jokes, Poetry, Letters, Problem page, Interviews, News, Sports, Events"
+        "def": "Cartoons, Interviews, Jokes, Letters, Poetry, Problem page, Puzzles, School news, Sports reports, Stories, Town events"
       },
       {
         "name": "Journalism jobs",
@@ -14180,22 +15390,22 @@ window.TOPIC_CARDS = {
         "def": "The famous clock tower in London"
       },
       {
-        "name": "London Eye",
-        "ar": "عين لندن",
-        "icon": "🎡",
-        "def": "A huge observation wheel on the South Bank of the River Thames"
+        "name": "St Paul's Cathedral",
+        "ar": "كاتدرائية القديس بولس",
+        "icon": "🏛️",
+        "def": "Famous London landmark seen from the River Thames alongside Big Ben"
       },
       {
         "name": "Tower Bridge",
         "ar": "جسر البرج",
         "icon": "🌉",
-        "def": "The iconic bridge that opens for tall ships"
+        "def": "Famous London bridge seen on the River Thames tour"
       },
       {
-        "name": "Double-decker",
-        "ar": "الحافلة ذات الطابقين",
+        "name": "DUCK Tour Bus-Boat",
+        "ar": "حافلة البطة البرمائية",
         "icon": "🚌",
-        "def": "The famous red London bus with two floors"
+        "def": "The yellow amphibious minibus that drove straight into the River Thames and floated"
       }
     ],
     "grammarFocus": {
@@ -14203,12 +15413,12 @@ window.TOPIC_CARDS = {
       "rule": "استخدام الصفات الوصفية: amazing, massive, iconic, excited",
       "examples": [
         {
-          "en": "The view from the London Eye was amazing!",
-          "ar": "كان المنظر من عين لندن مذهلاً!"
+          "en": "We took a yellow DUCK tour bus that turned into a boat on the River Thames.",
+          "ar": "ركبنا حافلة البطة الصفراء التي تحولت إلى قارب في نهر التايمز."
         },
         {
-          "en": "We took a red double-decker bus to Tower Bridge.",
-          "ar": "ركبنا الحافلة الحمراء ذات الطابقين إلى جسر البرج."
+          "en": "We saw Big Ben, St Paul's Cathedral and Tower Bridge.",
+          "ar": "شاهدنا ساعة بيغ بن وكاتدرائية القديس بولس وجسر البرج."
         }
       ]
     }
@@ -14694,7 +15904,7 @@ window.TOPIC_CARDS = {
         "name": "Address & Date",
         "ar": "العنوان والتاريخ",
         "icon": "📍",
-        "def": "Written in the top right-hand corner (e.g., Flat 411, Street 36, Baghdad - March 2021)."
+        "def": "Written in the top right-hand corner (e.g., 411, 36, 7, Karrada, Baghdad, 4th March 2021)."
       },
       {
         "name": "Informal Salutation",
@@ -14732,8 +15942,8 @@ window.TOPIC_CARDS = {
       "rule": "Top right: Address & Date ➔ Dear [Name], ➔ Body paragraphs ➔ Best wishes, [Name]",
       "examples": [
         {
-          "en": "Dear Marwa, I was very sorry to hear about your accident.",
-          "ar": "عزيزتي مروة، حزنت جداً لسماع نبأ الحادث الذي تعرضتِ له."
+          "en": "Dear Muna, I was very sorry to hear about your accident.",
+          "ar": "عزيزتي منى، حزنت جداً لسماع نبأ الحادث الذي تعرضتِ له."
         },
         {
           "en": "Everyone in class sends their love and wants you to get well soon.",
@@ -14788,7 +15998,7 @@ window.TOPIC_CARDS = {
         "def": "Got to school late every day because his clock always wakes him at eight!"
       },
       {
-        "name": "Humor & Nonsense",
+        "name": "Humour & Nonsense",
         "ar": "الفكاهة والغرابة",
         "icon": "😂",
         "def": "Limericks always feature absurd twists, playful rhymes, and funny endings."
@@ -14960,69 +16170,49 @@ window.TOPIC_CARDS = {
     "unit": 2,
     "lessonNumber": 11,
     "pages": [
-      17,
-      18,
-      19,
-      20,
-      25
+      63
     ],
-    "titleAr": "مشروع الوحدة: تصميم ملصق ودليل الحياة الصحية",
-    "titleEn": "Project 2: Healthy Living Poster & Campaign",
+    "titleAr": "أنشطة إضافية: قصة سلام وكمال (كراس النشاط ص 63)",
+    "titleEn": "Unit 2 Extra Activities: Story of Salam & Kamal (AB p. 63)",
     "themeColor": "#059669",
-    "icon": "📊",
+    "icon": "📖",
     "sections": [
       {
-        "name": "Project Objective",
-        "ar": "هدف المشروع",
-        "icon": "🎯",
-        "def": "Design an informative poster encouraging students to live a healthy, active life."
+        "name": "Leaving Kamal Alone",
+        "ar": "ترك كمال بمفرده",
+        "icon": "🥤",
+        "def": "Salam left 5-year-old Kamal in the sitting room while he went to the kitchen to get a cola."
       },
       {
-        "name": "Fitness Rules",
-        "ar": "إرشادات اللياقة",
-        "icon": "🏃",
-        "def": "20 minutes brisk walking daily, sports with friends, avoiding sitting too long."
+        "name": "The Accident",
+        "ar": "الحادث في الحديقة",
+        "icon": "🌳",
+        "def": "Kamal went out into the garden, climbed a tree, fell, and hit the ground."
       },
       {
-        "name": "Nutrition Plate",
-        "ar": "الطبق الغذائي الصحي",
-        "icon": "🥗",
-        "def": "5 portions of fruit/veg daily, plenty of water, cutting down salt, sugar, and fat."
+        "name": "Hospital & Recovery",
+        "ar": "المستشفى والتعافي",
+        "icon": "🏥",
+        "def": "Kamal was taken to hospital and stayed only one or two days with no broken bones."
       },
       {
-        "name": "Health & First Aid",
-        "ar": "الإسعافات والوقاية",
-        "icon": "🩺",
-        "def": "Describing symptoms properly and advising when to visit a doctor or dentist."
-      },
-      {
-        "name": "Motivational Slogans",
-        "ar": "الشعارات التحفيزية",
-        "icon": "📣",
-        "def": "'Eat Well, Keep Fit, Live Strong!' and 'You Are What You Eat!'"
-      },
-      {
-        "name": "Class Presentation",
-        "ar": "العرض والمناقشة",
-        "icon": "🎤",
-        "def": "Presenting recommendations to classmates and practicing advice with should/shouldn't."
+        "name": "Moral Lesson",
+        "ar": "العبرة المستفادة",
+        "icon": "💡",
+        "def": "I should look after my brother better and never leave young children unsupervised."
       }
     ],
     "grammarFocus": {
-      "title": "صياغة التوصيات والشعارات التحفيزية (Recommendations & Slogans)",
-      "rule": "Imperatives (أفعال الأمر) + Should / Shouldn't + Quantifiers",
+      "title": "استخدام should و shouldn't للاستخلاص الأخلاقي",
+      "rule": "should / shouldn't + infinitive (الماضي البسيط في السرد مع النصيحة)",
       "examples": [
         {
-          "en": "Drink plenty of water and eat five portions of fruit and vegetables.",
-          "ar": "اشرب الكثير من الماء وتناول خمس حصص من الفواكه والخضار."
+          "en": "Salam should look after his little brother better.",
+          "ar": "ينبغي لسلام أن يعتني بأخيه الصغير بشكل أفضل."
         },
         {
-          "en": "You should choose active sports instead of watching TV.",
-          "ar": "ينبغي عليك اختيار الرياضات النشطة بدلاً من مشاهدة التلفاز."
-        },
-        {
-          "en": "A little healthy habit every day creates a lifetime of fitness.",
-          "ar": "عادة صحية بسيطة يومياً تصنع حياة مفعمة باللياقة."
+          "en": "You should never leave young children alone in the garden.",
+          "ar": "لا ينبغي أبداً ترك الأطفال الصغار بمفردهم في الحديقة."
         }
       ]
     }
@@ -15119,7 +16309,7 @@ window.TOPIC_CARDS = {
         "name": "Beginners",
         "ar": "المبتدئون",
         "icon": "🌱",
-        "def": "Students who have never practiced the sport before and are learning the fundamentals."
+        "def": "Students who have never practised the sport before and are learning the fundamentals."
       },
       {
         "name": "Advanced",
@@ -15470,7 +16660,7 @@ window.TOPIC_CARDS = {
         "name": "Train (Practise)",
         "ar": "يتدرب بانتظام",
         "icon": "🏋️",
-        "def": "To exercise and practice disciplined skills to prepare for athletic performance."
+        "def": "To exercise and practise disciplined skills to prepare for athletic performance."
       },
       {
         "name": "Schoolwork",
@@ -15760,7 +16950,7 @@ window.TOPIC_CARDS = {
         "name": "Twice a week",
         "ar": "مرتان أسبوعياً (التكرار)",
         "icon": "🔄",
-        "def": "Adverbial expression of frequency denoting an activity practiced two times every week."
+        "def": "Adverbial expression of frequency denoting an activity practised two times every week."
       },
       {
         "name": "Bar Chart Presentation",
@@ -16002,7 +17192,7 @@ window.TOPIC_CARDS = {
         "name": "Make it Interesting",
         "ar": "إضفاء الحيوية والتشويق والمشاعر",
         "icon": "✨",
-        "def": "Sharing personal reactions, feelings, humor and details that keep the reader engaged."
+        "def": "Sharing personal reactions, feelings, humour and details that keep the reader engaged."
       },
       {
         "name": "Topic Sentence",
@@ -16039,10 +17229,11 @@ window.TOPIC_CARDS = {
       43,
       44,
       45,
-      46
+      46,
+      65
     ],
-    "titleAr": "المراجعة الشاملة وتطبيقات قواعد الفصل الدراسي الأول",
-    "titleEn": "Semester 1 Master Review & Grammar Consolidation",
+    "titleAr": "المراجعة الشاملة وتطبيقات قواعد الفصل الأول وأنشطة ص 65",
+    "titleEn": "Semester 1 Review & Unit 4 Extra Activities (AB p. 65)",
     "themeColor": "#3b82f6",
     "icon": "🏆",
     "sections": [
@@ -16071,10 +17262,10 @@ window.TOPIC_CARDS = {
         "def": "Applying falling/rising intonation rules and topic sentence paragraph structures."
       },
       {
-        "name": "Exam Preparation",
-        "ar": "الجاهزية للامتحانات المدرسية والوزارية",
-        "icon": "📊",
-        "def": "Practising multiple-choice, decoding notes, and grammar transformations with full instant feedback."
+        "name": "Writing with \"used to\" (AB p. 65)",
+        "ar": "الكتابة باستخدام used to (ص 65)",
+        "icon": "✍️",
+        "def": "Planning a spidergram and writing an 80-word paragraph on changes in your town or life since starting a new sport."
       }
     ],
     "grammarFocus": {
@@ -16511,7 +17702,7 @@ window.TOPIC_CARDS = {
     ],
     "grammarFocus": {
       "title": "العبارات الهاتفية الرسمية والمهذبة (Phone Dialogue Phrases)",
-      "rule": "Could I speak to ... ? | I'd like to make an appointment | Can I take a message?",
+      "rule": "Could I speak to ...? | I'd like to make an appointment | Can I take a message?",
       "examples": [
         {
           "en": "Layla Ahmed here. I'm calling about tomorrow's flight to Bahrain.",
@@ -16853,7 +18044,7 @@ window.TOPIC_CARDS = {
     ],
     "grammarFocus": {
       "title": "السرد القصصي بالماضي البسيط والمستمر (Past Simple & Continuous)",
-      "rule": "When + Past Simple (الحدث المفاجئ) , Past Continuous / Past Simple (الحدث الرئيسي)",
+      "rule": "When + Past Simple (الحدث المفاجئ)، Past Continuous / Past Simple (الحدث الرئيسي)",
       "examples": [
         {
           "en": "When I arrived at the fire station, I checked my equipment.",
@@ -17138,7 +18329,7 @@ window.TOPIC_CARDS = {
     ],
     "grammarFocus": {
       "title": "المستقبل مع جملة الوصل الزمنية (When + Present Simple)",
-      "rule": "When + Subject + Present Simple , Subject + be going to + infinitive",
+      "rule": "When + Subject + Present Simple، Subject + be going to + infinitive",
       "examples": [
         {
           "en": "When I finish school, I am going to study Science at university.",
@@ -17238,7 +18429,7 @@ window.TOPIC_CARDS = {
         "def": "Aziz wants to be a bus driver, Jad a photographer, and Paolo a ski instructor."
       },
       {
-        "name": "Ski Route Colors",
+        "name": "Ski Route Colours",
         "ar": "تصنيف مسارات التزلج بالألوان",
         "icon": "🚩",
         "def": "Blue = beginners (easy), Red = intermediate (difficult), Black = expert (most difficult)."
@@ -17367,7 +18558,7 @@ window.TOPIC_CARDS = {
         "name": "Industrial Water Contamination",
         "ar": "تلوث مصادر المياه الصناعية",
         "icon": "☣️",
-        "def": "Unchecked chemical runoff from riverbank factories directly spoiling municipal municipal supplies."
+        "def": "Unchecked chemical runoff from riverbank factories directly spoiling municipal water supplies."
       }
     ],
     "grammarFocus": {
@@ -17663,7 +18854,7 @@ window.TOPIC_CARDS = {
     ],
     "grammarFocus": {
       "title": "الاحتمالية في الحاضر والمستقبل مع May و Might",
-      "rule": "Subject + may / might + Infinitive (مصدر مجرد خالي من to)",
+      "rule": "Subject + may / might + Infinitive (مصدر مجرد خالٍ من to)",
       "examples": [
         {
           "en": "In some hot countries, there may be less rain.",
@@ -17941,13 +19132,13 @@ window.TOPIC_CARDS = {
         "name": "DIY Bottle Pencil Case",
         "ar": "دليل صناعة مقلمة من قنان بلاستيكية",
         "icon": "✂️",
-        "def": "Crafting a durable zip-up pencil case using two recycled plastic bottles, a zipper, glue, and scissors."
+        "def": "Crafting a durable zip-up pencil case using two recycled plastic bottles, a fastener, glue, and scissors."
       },
       {
         "name": "Step-by-Step Instructions",
         "ar": "خطوات التنفيذ الإرشادية",
         "icon": "📋",
-        "def": "1. Cut bottle tops (tall & short) | 2. Glue zipper to tall bottle | 3. Glue to lid | 4. Dry & zip."
+        "def": "1. Cut bottle tops (long & short) | 2. Glue fastener inside one bottle | 3. Glue other part to second bottle | 4. Put pencils in."
       },
       {
         "name": "Classroom Eco-Campaign",
@@ -17965,7 +19156,7 @@ window.TOPIC_CARDS = {
           "ar": "استخدم المقص لقطع قمة كل زجاجة بحيث تظل إحداهما طويلة والأخرى قصيرة (أمر إرشادي)."
         },
         {
-          "en": "This pencil case is made from two recycled plastic bottles and a zipper fastener.",
+          "en": "This pencil case is made from two recycled plastic bottles and a fastener.",
           "ar": "هذه الحافظة مصنوعة من زجاجتين بلاستيكيتين معاد تدويرهما وسحاب."
         }
       ]
@@ -17986,7 +19177,7 @@ window.TOPIC_CARDS = {
         "name": "Susan's Phone Call",
         "ar": "اتصال سوزان الهاتفي",
         "icon": "📞",
-        "def": "Susan dialed the wrong number (432147 instead of Liz) because she noted it down incorrectly."
+        "def": "Susan dialled the wrong number (432147) because she noted Liz's number down incorrectly."
       },
       {
         "name": "Jalal's England Arrival",
@@ -18022,8 +19213,8 @@ window.TOPIC_CARDS = {
           "ar": "كتبت سوزان الرقم الخاطئ. كان ينبغي عليها إعادة قراءته للتأكد: هل الرقم هو 432147؟"
         },
         {
-          "en": "Jane noted the interview on Wednesday instead of Tuesday, so she missed the secretary job.",
-          "ar": "سجلت جين المقابلة في يوم الأربعاء بدلاً من الثلاثاء، ففاتتها فرصة الحصول على وظيفة السكرتيرة."
+          "en": "Jane wrote the interview down on the wrong day, so she missed the secretary job.",
+          "ar": "كتبت جين موعد المقابلة في يوم خاطئ، ففاتتها وظيفة السكرتيرة."
         }
       ]
     }
@@ -18061,7 +19252,7 @@ window.TOPIC_CARDS = {
         "name": "Going on Holiday Game",
         "ar": "لعبة تراكم القائمة والعطلة",
         "icon": "🧳",
-        "def": "Cumulative memory game practicing pronunciation and list intonation with 'I'm going to take...'."
+        "def": "Cumulative memory game practising pronunciation and list intonation with 'I'm going to take...'."
       },
       {
         "name": "Job Inquiries by Phone",
@@ -18080,7 +19271,7 @@ window.TOPIC_CARDS = {
         },
         {
           "en": "Phone enquiry: 'Hello, I'm calling about the advertisement for garden help in the newspaper.'",
-          "ar": "استفسار هاتفي مهذب: مرحباً، أنا اتصل بخصوص الإعلان عن المساعدة في الحديقة المنشور في الجريدة."
+          "ar": "استفسار هاتفي مهذب: مرحباً، أنا أتصل بخصوص الإعلان عن المساعدة في الحديقة المنشور في الجريدة."
         }
       ]
     }
@@ -18124,7 +19315,7 @@ window.TOPIC_CARDS = {
         "name": "Pilot's Certificate & Exams",
         "ar": "شهادة الطيران والامتحانات",
         "icon": "📜",
-        "def": "Passing difficult aeronautical written exams and celebrating receiving his official pilot's license."
+        "def": "Passing difficult aeronautical written exams and celebrating receiving his official pilot's certificate (licence)."
       },
       {
         "name": "Topic Sentences Mastery",
@@ -18212,7 +19403,8 @@ window.TOPIC_CARDS = {
       86,
       87,
       88,
-      89
+      89,
+      127
     ],
     "titleAr": "المراجعة الشاملة وخلاصة قواعد الفصل الدراسي الثاني",
     "titleEn": "Semester 2 Master Grammar & Comprehensive Review",
@@ -18232,10 +19424,10 @@ window.TOPIC_CARDS = {
         "def": "Future with 'be going to' vs 'will', time clauses with 'when', and relative pronouns ('who' and 'which')."
       },
       {
-        "name": "Unit 7 — Adverbs & Ecology",
-        "ar": "الوحدة 7: الظروف وقضايا البيئة",
+        "name": "Unit 7 — Modals & Ecology",
+        "ar": "الوحدة 7: الأفعال الناقصة وقضايا البيئة",
         "icon": "🌍",
-        "def": "Adverbs of manner, M-P-T word order rule, imperatives (Do/Don't), modals (may/might), and Present Perfect Continuous."
+        "def": "Modals (must/mustn't vs should/shouldn't, may/might), imperatives (Do/Don't), and Present Perfect with ever (AB p. 127)."
       },
       {
         "name": "Unit 8 — Four Core Macro Skills",
@@ -18252,15 +19444,15 @@ window.TOPIC_CARDS = {
     ],
     "grammarFocus": {
       "title": "الخلاصة الكبرى لقواعد الكورس الثاني (Semester 2 Synthesis)",
-      "rule": "Passive (am/is/are/was/were + p.p.) | Future (going to / will) | Adverbs order: Manner + Place + Time (M-P-T) | Relative (who/which).",
+      "rule": "Passive (am/is/are/was/were + p.p.) | Future (going to / will) | Modals (should vs must, may/might) | Used to & Present Perfect.",
       "examples": [
         {
           "en": "Articles are written in Cairo and printed in Baghdad. Mobile phones can be recycled.",
           "ar": "مبني للمجهول في المضارع ومع can: تُكتب المقالات في القاهرة وتُطبع في بغداد. يمكن تدوير الهواتف."
         },
         {
-          "en": "Sami played wonderfully (Manner) in the stadium (Place) yesterday (Time).",
-          "ar": "ترتيب الظروف الثلاثي: كيف لعب؟ wonderfully، أين؟ in the stadium، متى؟ yesterday."
+          "en": "People must study at university if they want to be doctors, and we should protect wild animals.",
+          "ar": "الفرق بين الإلزام القوي (must) والنصيحة والمسؤولية الأخلاقية (should)."
         }
       ]
     }

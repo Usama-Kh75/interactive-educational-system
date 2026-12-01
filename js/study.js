@@ -18,7 +18,7 @@ function populateStudyCurriculumSelect() {
   if (eng) {
     const opt = document.createElement('option');
     opt.value = 3;
-    opt.innerText = '📘 اللغة الانجليزية (English for Iraq)';
+    opt.innerText = '📘 اللغة الإنجليزية (English for Iraq)';
     if (appData.currentCurriculumId === 3) opt.selected = true;
     select.appendChild(opt);
   }
@@ -1925,40 +1925,48 @@ function updateLessonGrammarAlert(lesson) {
   const t = lesson.title.toLowerCase();
 
   let matchedRule = null;
-  if (t.includes('lesson 1') || t.includes('school magazine')) {
+  if (t.includes('school magazine')) {
     matchedRule = 's التملك (Possessive \'s\') - صفحة 4';
-  } else if (t.includes('interview') || t.includes('lesson 4') || t.includes('for') || t.includes('since')) {
+  } else if (t.includes('a new project')) {
+    matchedRule = 'تقديم الاقتراحات (Why don\'t we / Let\'s / What shall we) - صفحة 5';
+  } else if (t.includes('for & since') || (t.includes('interview') && t.includes('part b'))) {
     matchedRule = 'المضارع التام مع For و Since والتعبير عن الإعجاب - صفحة 7';
-  } else if (t.includes('problems') || t.includes('aunt sally') || t.includes('keep fit')) {
-    matchedRule = 'تقديم النصائح باستخدام Should و Shouldn\'t - صفحة 8 و 17';
-  } else if (t.includes('eat the right food') || t.includes('healthy food')) {
+  } else if (t.includes('problems') && !t.includes('world problems')) {
+    matchedRule = 'تقديم النصائح باستخدام Should و Shouldn\'t - صفحة 8';
+  } else if (t.includes('keep fit')) {
+    matchedRule = 'إعطاء النصيحة باستخدام Should و Shouldn\'t - صفحة 17';
+  } else if (t.includes('eat the right food')) {
     matchedRule = 'محددات الكمية (Too much, Too many, A few, A little, A lot of) - صفحة 18';
-  } else if (t.includes('restaurant') || t.includes('menu')) {
+  } else if (t.includes('restaurant')) {
     matchedRule = 'أساليب الطلب المؤدب وطرق الطهي (fried, grilled, baked) - صفحة 19';
   } else if (t.includes('aches') || t.includes('pains')) {
     matchedRule = 'التعبير عن الأوجاع والأعراض (have got a headache / hurts) - صفحة 20';
   } else if (t.includes('jalal')) {
-    matchedRule = 'السرد القصصي وقاعدة الرغبة (want + pronoun + to + verb) - صفحة 21';
+    matchedRule = 'السرد القصصي وقاعدة الرغبة (want + pronoun + to + verb) - صفحة 21 و 25';
   } else if (t.includes('get well')) {
     matchedRule = 'عبارات التمني والدعاء بالشفاء العاجل (Get well soon) - صفحة 22';
-  } else if (t.includes('informal letter') || t.includes('letter')) {
+  } else if (t.includes('informal letter')) {
     matchedRule = 'هيكل وكتابة الرسالة غير الرسمية لصديق مريض - صفحة 23';
   } else if (t.includes('limerick')) {
     matchedRule = 'قواعد وهيكل قصائد الليمريك الفكاهية (قافية AABBA) - صفحة 24';
-  } else if (t.includes('round up')) {
-    matchedRule = 'المراجعة الشاملة لكفايات وقواعد الوحدة - صفحة 25';
+  } else if (t.includes('unit 2 round up')) {
+    matchedRule = 'المراجعة الشاملة لقواعد الوحدة الثانية - صفحة 25';
   } else if (t.includes('stonehenge')) {
     matchedRule = 'السرد القصصي والماضي المستمر (was/were + -ing) - صفحة 26 و 27';
-  } else if (t.includes('healthy living poster') || t.includes('project 2')) {
-    matchedRule = 'مشروع الوحدة: إعداد ملصق وتوصيات نمط الحياة الصحي - صفحات 17-25';
-  } else if (t.includes('sports') || t.includes('booking')) {
-    matchedRule = 'أفعال الرياضات (play, go, do) والاعتياد (used to) - صفحة 32';
-  } else if (t.includes('telephone') || t.includes('passive')) {
-    matchedRule = 'المبني للمجهول (Passive Voice) - صفحة 51';
-  } else if (t.includes('job') || t.includes('future')) {
-    matchedRule = 'المستقبل المخطط له (be going to) - صفحة 63';
-  } else if (t.includes('world problems') || t.includes('rules')) {
-    matchedRule = 'قواعد الإلزام والنصيحة (must vs should) والاحتمالية (may & might) - صفحة 74';
+  } else if (t.includes('sports centre') || t.includes('booking lessons')) {
+    matchedRule = 'أفعال الرياضات (play, go, do) والتعبير عن الرغبة (would like to) - صفحة 28 و 30';
+  } else if (t.includes('changes') || t.includes('used to')) {
+    matchedRule = 'قاعدة الاعتياد في الماضي (Used to) - صفحة 34';
+  } else if (t.includes('from cairo to baghdad') || t.includes('great inventions') || t.includes('telephones') || t.includes('passive')) {
+    matchedRule = 'المبني للمجهول (Present & Past Passive, Passive with can) - صفحات 50-54';
+  } else if (t.includes('what are they going to be') || t.includes('career plans')) {
+    matchedRule = 'المستقبل المخطط له (be going to) والربط بـ when والمهارات (good at) - صفحات 65-67';
+  } else if (t.includes('world problems')) {
+    matchedRule = 'قواعد العناوين الصحفية (Headlines Grammar) - صفحة 71';
+  } else if (t.includes('how can we help')) {
+    matchedRule = 'قواعد الإلزام والنصيحة (must vs should) - صفحة 72';
+  } else if (t.includes('warmer world') || t.includes('may و might')) {
+    matchedRule = 'قواعد الاحتمالية في الحاضر والمستقبل (may & might) - صفحة 76';
   } else if (t.includes('علامات الإعراب') || t.includes('العلامات الأصلية')) {
     matchedRule = 'علامات الإعراب الأصلية (الضمة، الفتحة، الكسرة، السكون) والفرعية (الواو، الألف، الياء، النون، حذف العلة) - الجزء 1 ص 9-16';
   } else if (t.includes('الأسماء الخمسة')) {
