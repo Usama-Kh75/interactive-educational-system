@@ -201,8 +201,8 @@ function syncStudyTreeSearchControls(currId) {
   if (input) {
     if (input.value !== studyTreeSearchQuery) input.value = studyTreeSearchQuery;
     input.placeholder = isEn
-      ? 'ابحث بوحدة، درس، أو صفحة (45 / SB 12 / نشاط 24)...'
-      : 'ابحث بفصل، درس، أو رقم صفحة (مثل 45 أو الفصل 3)...';
+      ? 'ابحث بدرس، فصل، أو صفحة (45 / AB 12)'
+      : 'ابحث بفصل، درس، أو صفحة (45 / الفصل 3)';
   }
   const clearBtn = document.getElementById('studyTreeSearchClearBtn');
   if (clearBtn) clearBtn.classList.toggle('hidden', !studyTreeSearchQuery);
@@ -1682,7 +1682,8 @@ function toggleFocusMode() {
   studyLayout.classList.toggle('focus-mode');
   const isFocused = studyLayout.classList.contains('focus-mode');
   if (btn) {
-    btn.innerHTML = isFocused ? '<span>🔙</span> إلغاء التركيز' : '<span>👁️</span> وضع التركيز (ملء الشاشة)';
+    btn.innerHTML = isFocused ? '<span>↩</span> إنهاء التركيز' : '<span>⛶</span> تركيز';
+    btn.classList.toggle('active', isFocused);
     btn.setAttribute('aria-pressed', isFocused ? 'true' : 'false');
   }
 }
@@ -1705,7 +1706,7 @@ function toggleAiChatPanel(forceState) {
     studyLayout.classList.remove('hide-ai-panel');
     panel.style.display = 'flex';
     if (btn) {
-      btn.innerHTML = '<span>💬</span> إخفاء المعلم الذكي';
+      btn.innerHTML = '<span>💬</span> إخفاء المعلم';
       btn.classList.add('active');
       btn.setAttribute('aria-expanded', 'true');
     }

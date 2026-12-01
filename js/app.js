@@ -125,17 +125,25 @@ function saveData() {
 
 // فحص الاتصال بالخادم
 async function checkBackendConnection() {
+  const statusEl = document.getElementById('systemStatusText');
+  const badgeEl = document.getElementById('systemStatusBadge');
   if (!IS_LOCAL_SERVER) {
-    document.getElementById('systemStatusText').innerText = 'وضع الويب السحابي التفاعلي (PWA أوفلاين)';
-    document.getElementById('systemStatusBadge').style.borderColor = 'var(--primary)';
+    if (statusEl) statusEl.innerText = 'أوفلاين PWA';
+    if (badgeEl) {
+      badgeEl.style.borderColor = 'var(--primary)';
+      badgeEl.title = 'وضع الويب السحابي التفاعلي (PWA أوفلاين 100%)';
+    }
     return;
   }
   try {
     const res = await fetch('http://127.0.0.1:8000/api/health');
     if (res.ok) {
       window.LOCAL_BACKEND_AVAILABLE = true;
-      document.getElementById('systemStatusText').innerText = 'الخادم المحلي متصل نشط (API & AI)';
-      document.getElementById('systemStatusBadge').style.borderColor = 'var(--success)';
+      if (statusEl) statusEl.innerText = 'خادم محلي نشط';
+      if (badgeEl) {
+        badgeEl.style.borderColor = 'var(--success)';
+        badgeEl.title = 'الخادم المحلي متصل نشط (API & AI)';
+      }
 
       const currsRes = await fetch('http://127.0.0.1:8000/api/curriculums');
       if (currsRes.ok) {
@@ -163,31 +171,33 @@ async function checkBackendConnection() {
       }
     }
   } catch (e) {
-    document.getElementById('systemStatusText').innerText = 'الوضع المحلي المستقل (أوفلاين 100%)';
+    if (statusEl) statusEl.innerText = 'أوفلاين محلي';
+    if (badgeEl) badgeEl.title = 'الوضع المحلي المستقل (أوفلاين 100%)';
   }
 }
 
 // التبديل بين التبويبات مع تفعيل التحميل الكسول عند الدخول الفعلي للتبويب
 function switchTab(tabId, options = {}) {
-  if (tabId !== 'study' && typeof closeMobileStudyDrawers === 'function') {
+  const resolvedTab = (tabId === 'curriculums') ? 'dashboard' : tabId;
+  if (resolvedTab !== 'study' && typeof closeMobileStudyDrawers === 'function') {
     closeMobileStudyDrawers(false);
   }
 
-  const tabs = ['dashboard', 'curriculums', 'study', 'grammar', 'exams', 'settings'];
+  const tabs = ['dashboard', 'study', 'grammar', 'exams', 'settings'];
   tabs.forEach(t => {
     const sec = document.getElementById('tab-' + t);
     if (sec) sec.classList.add('hidden');
   });
 
-  const activeSec = document.getElementById('tab-' + tabId);
+  const activeSec = document.getElementById('tab-' + resolvedTab);
   if (activeSec) activeSec.classList.remove('hidden');
 
-  const targetActiveTab = (tabId === 'study') ? 'curriculums' : tabId;
+  const targetActiveTab = resolvedTab;
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.remove('active');
     const oc = btn.getAttribute('onclick') || '';
     const dt = btn.getAttribute('data-tab') || '';
-    const isMatched = (dt === targetActiveTab || (targetActiveTab !== 'curriculums' && oc.includes("'" + targetActiveTab + "'")));
+    const isMatched = (dt === targetActiveTab || oc.includes("'" + targetActiveTab + "'"));
     if (isMatched) {
       btn.classList.add('active');
     }
@@ -208,9 +218,9 @@ function switchTab(tabId, options = {}) {
   updateGlobalSubjectContextBars(activeCurrObj);
 
   let tabPromise = null;
-  if (tabId === 'study') {
+  if (resolvedTab === 'study') {
     tabPromise = renderStudyView();
-  } else if (tabId === 'grammar') {
+  } else if (resolvedTab === 'grammar') {
     currentActiveGrammarFilter = 'all';
     if (!options.preserveGrammarSearch) {
       const searchInput = document.getElementById('grammarSearchInput');
@@ -219,35 +229,23 @@ function switchTab(tabId, options = {}) {
     if (!options.skipGrammarRender) {
       tabPromise = renderGrammarRules();
     }
-  } else if (tabId === 'exams') {
+  } else if (resolvedTab === 'exams') {
     if (!options.skipExamsRender) {
       tabPromise = renderExamsCenter();
     }
-  } else if (tabId === 'curriculums') {
-    if (!currentCurriculumViewTab) {
-      if (appData.currentCurriculumId === 4 || appData.currentCurriculumId === 5) {
-        currentCurriculumViewTab = 'arabic';
-      } else if ([6, 7, 8, 9, 10, 11].includes(appData.currentCurriculumId)) {
-        currentCurriculumViewTab = appData.currentCurriculumId;
-      } else {
-        currentCurriculumViewTab = 3;
-      }
-    }
-    renderCurriculaTabsNav();
-    renderCurriculumsList();
-    renderActiveSubjectShowcase();
+  } else if (resolvedTab === 'dashboard') {
+    renderDashboard();
   }
 
   const tabLabels = {
-    dashboard: 'لوحة المعلومات',
-    curriculums: 'المناهج الدراسية',
+    dashboard: 'الرئيسية وبوابة المناهج',
     study: 'قاعة المذاكرة',
     grammar: 'القواعد والمفاهيم',
     exams: 'الاختبارات الشاملة',
     settings: 'الإعدادات والحفظ'
   };
   if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
-    window.A11yManager.announce(`تم الانتقال إلى ${tabLabels[tabId] || tabId}`);
+    window.A11yManager.announce(`تم الانتقال إلى ${tabLabels[resolvedTab] || resolvedTab}`);
   }
 
   if (!options.skipScroll) {
@@ -722,13 +720,22 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       versionLabel: CURRENT_VERSION_LABEL,
       date: '2026-12-01',
       author: SYSTEM_AUTHOR,
-      title: 'تحسين الواجهة وتفعيل الصور والبحث بالصفحات والفصول عبر المواد التسع (v5.17.0)',
+      title: 'الإطلاق النهائي الرسمي للإصدار v6.0.0 — توحيد فلسفة التصميم وتجربة المذاكرة الشاملة',
       whatsNew: [
-        'إضافة البحث المباشر برقم الصفحة أو الفصل داخل قاعة المذاكرة والبحث الشامل (Ctrl+K) مع دعم كتاب الطالب (SB) وكراس النشاط (AB) للغة الإنجليزية.',
-        'تبسيط الواجهة الرئيسية وإزالة التكرار وتفعيل النقر المباشر على الصور الفوتوغرافية الثلاث وأغلفة الكتب الـ 9 ومصغّرات الصفحات.',
-        'تحسين تجربة المذاكرة بطي لوحة المعلم الذكي افتراضياً على الشاشات المتوسطة وإصلاح شريط الجوال السفلي وتخزين version.json للعمل أوفلاين.'
+        'توحيد بوابة الدخول إلى المناهج من الصفحة الرئيسية مباشرة وإزالة التكرار والبطاقات الإضافية مع شبكة متوازنة 3×3 للكتب التسعة وبطاقة عرض موحدة الأسلوب.',
+        'تحسين شريط قاعة المذاكرة وشريط القارئ الصوتي لمنع تزاحم الأزرار، وإبراز زر «استوديو الصوت» بنص أبيض واضح وتباين عالٍ.',
+        'مزامنة وثائق الإطلاق النهائي وتحديث عامل الخدمة إلى interactive-edu-pwa-v6.0.0 للعمل أوفلاين 100%.'
       ],
       history: [
+        {
+          version: '5.17.0',
+          versionLabel: 'v5.17.0',
+          date: '2026-12-01',
+          title: 'تحسين الواجهة وتفعيل الصور والبحث بالصفحات والفصول عبر المواد التسع',
+          notes: [
+            'إضافة البحث المباشر برقم الصفحة أو الفصل داخل قاعة المذاكرة والبحث الشامل (Ctrl+K) وتفعيل النقر على الأغلفة ومصغّرات الصفحات.'
+          ]
+        },
         {
           version: '5.3.0',
           versionLabel: 'v5.3.0',

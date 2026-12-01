@@ -50,7 +50,7 @@ const audioPlayer = {
 
     enVoices.sort((a, b) => this.rateVoiceNaturalness(b) - this.rateVoiceNaturalness(a));
 
-    let html = '<option value="auto">✨ طبيعي ذكي (الأفضل تلقائياً حسب المتصفح)</option>';
+    let html = '<option value="auto">✨ تلقائي ذكي (الأفضل)</option>';
     enVoices.forEach(v => {
       const isNatural = v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Online');
       const icon = isNatural ? '🌟 ' : '';
@@ -819,7 +819,7 @@ const audioPlayer = {
         playBtn.innerHTML = '<span>▶️</span> استئناف';
         playBtn.onclick = () => audioPlayer.resume();
       } else {
-        playBtn.innerHTML = '<span>▶️</span> استمع للدرس بصوت مسموع';
+        playBtn.innerHTML = '<span>▶️</span> استمع للدرس';
         playBtn.onclick = () => audioPlayer.playCurrentLesson();
       }
     }
