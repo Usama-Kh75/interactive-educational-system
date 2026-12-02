@@ -1,6 +1,6 @@
 // =========================================================================
 // محرك الرسومات التوضيحية المتجهية (SVG) المضمنة داخل الإجابات والحلول والمعلم الذكي
-// الرياضيات (8) • الفيزياء (7) • الكيمياء (10)
+// الرياضيات (8) • الفيزياء (7) • الكيمياء (10) • علم الأحياء (11)
 // إعداد المهندس أسامة خليل هاشم
 // =========================================================================
 
@@ -976,6 +976,372 @@ window.InlineDiagramEngine = (() => {
     return null;
   }
 
+  // =========================================================================
+  // 4. المولدات المتجهية الديناميكية لمادة علم الأحياء (currId === 11)
+  // =========================================================================
+
+  const BIO_LATIN_CATALOG = [
+    { genus: 'Canis', species: 'familiaris', ar: 'الكلب الأليف' },
+    { genus: 'Canis', species: 'lupus', ar: 'الذئب الرمادي' },
+    { genus: 'Felis', species: 'catus', ar: 'القط الأليف' },
+    { genus: 'Panthera', species: 'leo', ar: 'الأسد' },
+    { genus: 'Musca', species: 'domestica', ar: 'الذبابة المنزلية' },
+    { genus: 'Vicia', species: 'faba', ar: 'نبات الباقلاء' },
+    { genus: 'Upupa', species: 'epops', ar: 'طائر الهدهد' },
+    { genus: 'Homo', species: 'sapiens', ar: 'الإنسان' },
+    { genus: 'Amoeba', species: 'proteus', ar: 'الأميبا الحرة' },
+    { genus: 'Paramecium', species: 'caudatum', ar: 'البراميسيوم' },
+    { genus: 'Euglena', species: 'viridis', ar: 'اليوغلينا الخضراء' }
+  ];
+
+  function tryBuildBioBinomialNameSVG(qRaw, aRaw) {
+    const rawAll = stripTags(`${qRaw} ${aRaw}`);
+    const cleanAll = normAr(rawAll);
+    let matched = null;
+
+    for (const item of BIO_LATIN_CATALOG) {
+      const re = new RegExp(`\\b${item.genus}\\s+${item.species}\\b`, 'i');
+      if (re.test(rawAll)) {
+        matched = item;
+        break;
+      }
+    }
+
+    if (!matched && (cleanAll.includes('اسم علمي') || cleanAll.includes('تسميه ثنائي') || cleanAll.includes('لينيوس'))) {
+      const genRe = /\b([A-Z][a-z]{2,})\s+([a-z]{3,})\b/g;
+      for (const m of rawAll.matchAll(genRe)) {
+        if (!['The', 'And', 'For', 'With', 'From', 'This', 'That'].includes(m[1])) {
+          matched = { genus: m[1], species: m[2], ar: 'كائن حي' };
+          break;
+        }
+      }
+    }
+    if (!matched) return null;
+
+    const fullSci = `${matched.genus} ${matched.species}`;
+    const W = 640, H = 250;
+    const body = `
+      <rect x="44" y="56" width="552" height="58" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+      <text x="320" y="77" fill="#166534" font-size="11.5" font-weight="800" text-anchor="middle">الاسم العلمي المعتمد (${escSvg(matched.ar)}) وفق نظام التسمية الثنائية للينيوس</text>
+      <text x="320" y="102" fill="#0f172a" font-size="20" font-style="italic" font-weight="900" text-anchor="middle">${escSvg(fullSci)}</text>
+
+      <rect x="64" y="128" width="225" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="176" y="154" fill="#14532d" font-size="17" font-style="italic" font-weight="900" text-anchor="middle">${escSvg(matched.genus)}</text>
+      <text x="176" y="177" fill="#15803d" font-size="11" font-weight="800" text-anchor="middle">1. اسم الجنس (Genus) • يبدأ بحرف كبير</text>
+
+      <text x="320" y="166" fill="#16a34a" font-size="24" font-weight="900" text-anchor="middle">+</text>
+
+      <rect x="351" y="128" width="225" height="62" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="463" y="154" fill="#0c4a6e" font-size="17" font-style="italic" font-weight="900" text-anchor="middle">${escSvg(matched.species)}</text>
+      <text x="463" y="177" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">2. اسم النوع (species) • أحرف صغيرة</text>
+
+      <rect x="64" y="198" width="512" height="24" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="320" y="214" fill="#334155" font-size="10.8" font-weight="700" text-anchor="middle">في الطباعة يُكتب مائلاً (${escSvg(fullSci)}) • وبخط اليد يُوضع خط تحت كل كلمة</text>
+    `;
+    return {
+      id: `dyn_bio_binom_${matched.genus}_${matched.species}`,
+      subjectKey: 'biology',
+      category: 'علم التصنيف والتسمية الثنائية',
+      title: `تشريح الاسم العلمي: ${fullSci} (${matched.ar})`,
+      formula: `${fullSci} = الجنس (${matched.genus}) + النوع (${matched.species})`,
+      summary: `يتألف الاسم العلمي (${fullSci}) باللغة اللاتينية من كلمتين: اسم الجنس (${matched.genus}) بحرف أول كبير، واسم النوع (${matched.species}) بأحرف صغيرة.`,
+      keyPoints: [
+        `اسم الجنس (${matched.genus}): الكلمة الأولى وتبدأ بحرف كبير (Capital).`,
+        `اسم النوع (${matched.species}): الكلمة الثانية وتبدأ بحرف صغير (small).`,
+        'يكتب الاسم العلمي بالطباعة بخط مائل (Italic) أو يوضع خط تحته عند الكتابة باليد.'
+      ],
+      svg: svgShell(W, H, '#16a34a', `قواعد التسمية الثنائية للاسم العلمي: ${fullSci}`, body, 'علم الأحياء')
+    };
+  }
+
+  function tryBuildBioProtistCompareSVG(qRaw, aRaw) {
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+    const hasAmoeba = clean.includes('اميبا');
+    const hasPara = clean.includes('براميسيوم');
+    const hasEuglena = clean.includes('يوغلينا');
+    const count = (hasAmoeba ? 1 : 0) + (hasPara ? 1 : 0) + (hasEuglena ? 1 : 0);
+    if (count < 2) return null;
+
+    const specs = [];
+    if (hasAmoeba) {
+      specs.push({
+        key: 'amoeba',
+        name: 'الأميبا (Amoeba)',
+        phylum: 'شعبة اللحميات',
+        move: 'الأقدام الكاذبة',
+        feed: 'البلعمة (فجوة غذائية)',
+        repro: 'انشطار ثنائي بسيط',
+        special: 'شكل متغير + فجوة متقلصة',
+        bg: '#f0fdf4',
+        border: '#16a34a',
+        titleCol: '#14532d',
+        iconSvg: `<path d="M22,38 Q36,18 58,28 Q78,20 86,38 Q95,52 74,60 Q52,68 32,58 Q16,50 22,38 Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><circle cx="52" cy="44" r="7" fill="#047857"/><circle cx="38" cy="48" r="4" fill="#38bdf8"/>`
+      });
+    }
+    if (hasPara) {
+      specs.push({
+        key: 'para',
+        name: 'البراميسيوم (Paramecium)',
+        phylum: 'شعبة الهدبيات',
+        move: 'الأهداب (Cilia)',
+        feed: 'الميزاب الفمي',
+        repro: 'انشطار مستعرض + اقتران',
+        special: 'نواتان (كبيرة وصغيرة)',
+        bg: '#eff6ff',
+        border: '#2563eb',
+        titleCol: '#1e3a8a',
+        iconSvg: `<ellipse cx="55" cy="44" rx="34" ry="15" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><ellipse cx="55" cy="44" rx="38" ry="18" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="2 3"/><ellipse cx="54" cy="43" rx="9" ry="5" fill="#1d4ed8"/><circle cx="43" cy="48" r="3" fill="#1e3a8a"/>`
+      });
+    }
+    if (hasEuglena) {
+      specs.push({
+        key: 'euglena',
+        name: 'اليوغلينا (Euglena)',
+        phylum: 'شعبة السوطيات',
+        move: 'السوط (Flagellum)',
+        feed: 'مزدوجة (ضوئي + امتصاص)',
+        repro: 'انشطار ثنائي طولي',
+        special: 'بقعة عينية + بلاستيدات',
+        bg: '#ecfdf5',
+        border: '#059669',
+        titleCol: '#065f46',
+        iconSvg: `<path d="M20,40 Q10,30 14,18" fill="none" stroke="#ca8a04" stroke-width="2.2"/><ellipse cx="56" cy="43" rx="34" ry="13" fill="#86efac" stroke="#059669" stroke-width="2"/><circle cx="30" cy="40" r="3.5" fill="#dc2626"/><ellipse cx="58" cy="43" rx="8" ry="6" fill="#047857"/><ellipse cx="44" cy="39" rx="5" ry="3" fill="#15803d"/><ellipse cx="70" cy="46" rx="5" ry="3" fill="#15803d"/>`
+      });
+    }
+
+    const W = 640, H = 290;
+    const gap = 14;
+    const totalPad = 48;
+    const cardW = Math.floor((W - totalPad - gap * (specs.length - 1)) / specs.length);
+    let cardsSvg = '';
+    specs.forEach((sp, idx) => {
+      const x = 24 + idx * (cardW + gap);
+      const cx = Math.floor(cardW / 2);
+      cardsSvg += `
+        <g transform="translate(${x}, 54)">
+          <rect width="${cardW}" height="206" rx="10" fill="${sp.bg}" stroke="${sp.border}" stroke-width="1.6"/>
+          <rect width="${cardW}" height="28" rx="10" fill="${sp.border}"/>
+          <text x="${cx}" y="19" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">${escSvg(sp.name)}</text>
+          <g transform="translate(${cx - 55}, 30)">${sp.iconSvg}</g>
+          <text x="${cx}" y="112" fill="${sp.titleCol}" font-size="10.5" font-weight="800" text-anchor="middle">${escSvg(sp.phylum)}</text>
+          <line x1="12" y1="120" x2="${cardW - 12}" y2="120" stroke="${sp.border}" stroke-opacity="0.35"/>
+          <text x="${cardW - 12}" y="138" fill="#1e293b" font-size="10" font-weight="700" text-anchor="end">• الحركة: ${escSvg(sp.move)}</text>
+          <text x="${cardW - 12}" y="156" fill="#1e293b" font-size="10" font-weight="700" text-anchor="end">• التغذية: ${escSvg(sp.feed)}</text>
+          <text x="${cardW - 12}" y="174" fill="#1e293b" font-size="10" font-weight="700" text-anchor="end">• التكاثر: ${escSvg(sp.repro)}</text>
+          <text x="${cardW - 12}" y="192" fill="${sp.titleCol}" font-size="10" font-weight="800" text-anchor="end">★ ${escSvg(sp.special)}</text>
+        </g>
+      `;
+    });
+
+    const namesTitle = specs.map(s => s.name.split(' ')[0]).join(' و ');
+    return {
+      id: `dyn_bio_protist_cmp_${specs.map(s => s.key).join('_')}`,
+      subjectKey: 'biology',
+      category: 'مملكة الطليعيات',
+      title: `مقارنة تشريحية ووظيفية بين ${namesTitle}`,
+      formula: specs.map(s => `${s.name.split(' ')[0]}: ${s.move}`).join('  |  '),
+      summary: `مقارنة مباشرة بين ${namesTitle} من حيث عضو الحركة وطريقة التغذية والتكاثر والتراكيب الخلوية المميزة.`,
+      keyPoints: specs.map(s => `${s.name}: الحركة بـ(${s.move})، التغذية (${s.feed})، والتكاثر (${s.repro}).`),
+      svg: svgShell(W, H, '#16a34a', `مقارنة الطليعيات: ${namesTitle}`, cardsSvg, 'علم الأحياء')
+    };
+  }
+
+  function tryBuildBioFoodChainPyramidSVG(qRaw, aRaw) {
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+    const asc = toAsciiDigits(stripTags(`${qRaw} ${aRaw}`));
+    const isEcoFlow = clean.includes('هرم الطاقه') || clean.includes('سلسله غذائي') ||
+      (clean.includes('مستويات غذائي') && (clean.includes('طاقه') || clean.includes('90%') || clean.includes('10%')));
+    if (!isEcoFlow) return null;
+
+    const energyM = asc.match(/(\d{3,6})\s*(?:kcal|j|سعر|جول|وحده طاقه|وحدة طاقة)/i);
+    const baseEnergy = energyM ? Number(energyM[1]) : 10000;
+    const unitLabel = energyM ? energyM[0].replace(/^\d+\s*/, '') : 'وحدة طاقة';
+    const e1 = baseEnergy;
+    const e2 = +(e1 * 0.1).toFixed(1);
+    const e3 = +(e1 * 0.01).toFixed(2);
+    const e4 = +(e1 * 0.001).toFixed(3);
+
+    const W = 640, H = 265;
+    const body = `
+      <!-- هرم الطاقة المتدرج -->
+      <polygon points="165,60 225,60 245,98 145,98" fill="#dc2626"/>
+      <text x="195" y="83" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">مستهلك ثالث (${e4})</text>
+
+      <polygon points="145,101 245,101 272,141 118,141" fill="#f97316"/>
+      <text x="195" y="125" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">مستهلك ثانوي (${e3})</text>
+
+      <polygon points="118,144 272,144 302,186 88,186" fill="#eab308"/>
+      <text x="195" y="169" fill="#1e293b" font-size="11.5" font-weight="800" text-anchor="middle">مستهلك أولي - عواشب (${e2})</text>
+
+      <polygon points="88,189 302,189 336,232 54,232" fill="#16a34a"/>
+      <text x="195" y="214" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">المنتجات - النباتات (${e1} ${escSvg(unitLabel)})</text>
+
+      <!-- لوحة قاعدة 10% -->
+      <rect x="360" y="58" width="256" height="174" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+      <text x="488" y="82" fill="#14532d" font-size="12" font-weight="900" text-anchor="middle">تدفق الطاقة في السلسلة الغذائية</text>
+      <text x="602" y="108" fill="#166534" font-size="10.5" font-weight="700" text-anchor="end">• تنتقل 10% فقط من الطاقة لكل مستوى أعلى.</text>
+      <text x="602" y="130" fill="#b91c1c" font-size="10.5" font-weight="700" text-anchor="end">• يُفقد ~90% كحرارة وتنفس وفضلات.</text>
+      <text x="602" y="152" fill="#1e293b" font-size="10.5" font-weight="700" text-anchor="end">• منتجات ➔ عواشب ➔ لواحم ➔ محللات.</text>
+      <rect x="374" y="168" width="228" height="48" rx="6" fill="#ffffff" stroke="#16a34a"/>
+      <text x="488" y="188" fill="#15803d" font-size="10.8" font-weight="800" text-anchor="middle">${e1} ➔ ${e2} ➔ ${e3} ➔ ${e4}</text>
+      <text x="488" y="206" fill="#475569" font-size="10" font-weight="700" text-anchor="middle">المحللات (بكتيريا وفطريات) تعيد المغذيات</text>
+    `;
+    return {
+      id: `dyn_bio_energy_pyr_${e1}`,
+      subjectKey: 'biology',
+      category: 'البيئة ومواردها',
+      title: `هرم الطاقة وسلسلة انتقال المغذيات (${e1} ➔ ${e4})`,
+      formula: `طاقة المستوى التالي = 10% من المستوى السابق (فقد 90% كحرارة)`,
+      summary: `يوضح الهرم تناقص الطاقة المتاحة من قاعدة المنتجات (${e1}) حتى المستهلكات العليا (${e4}) مع دور المحللات في إعادة تدوير المواد.`,
+      keyPoints: [
+        `المنتجات (100%): ${e1} ${unitLabel}`,
+        `المستهلكات الأولية (10%): ${e2} ${unitLabel}`,
+        `المستهلكات الثانوية والعليا (1% ثم 0.1%): ${e3} ثم ${e4} ${unitLabel}`
+      ],
+      svg: svgShell(W, H, '#16a34a', 'هرم الطاقة وانتقال المغذيات في السلسلة الغذائية', body, 'علم الأحياء')
+    };
+  }
+
+  function tryBuildBioTaxonomyCompareSVG(qRaw, aRaw) {
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+
+    // 1. التماثل والمضاهاة
+    if (clean.includes('تماثل') && clean.includes('مضاهاه')) {
+      const W = 640, H = 240;
+      const body = `
+        <rect x="34" y="58" width="276" height="148" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+        <rect x="34" y="58" width="276" height="28" rx="9" fill="#16a34a"/>
+        <text x="172" y="77" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">التماثل (Homology)</text>
+        <text x="296" y="108" fill="#14532d" font-size="10.8" font-weight="800" text-anchor="end">• التشابه في النشوء والتركيب التشريحي</text>
+        <text x="296" y="130" fill="#166534" font-size="10.5" font-weight="700" text-anchor="end">• قد تختلف الوظيفة الحيوية الظاهرية</text>
+        <text x="296" y="152" fill="#166534" font-size="10.5" font-weight="700" text-anchor="end">• يدل على سلف تشريحي مشترك</text>
+        <rect x="48" y="166" width="248" height="28" rx="6" fill="#ffffff" stroke="#86efac"/>
+        <text x="172" y="184" fill="#15803d" font-size="10.5" font-weight="800" text-anchor="middle">مثال: الأطراف الأمامية للإنسان والطير</text>
+
+        <rect x="330" y="58" width="276" height="148" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+        <rect x="330" y="58" width="276" height="28" rx="9" fill="#2563eb"/>
+        <text x="468" y="77" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">المضاهاة (Analogy)</text>
+        <text x="592" y="108" fill="#1e3a8a" font-size="10.8" font-weight="800" text-anchor="end">• التشابه في الوظيفة فقط لا النشوء</text>
+        <text x="592" y="130" fill="#1d4ed8" font-size="10.5" font-weight="700" text-anchor="end">• يختلف الأصل والتركيب الجنيني تماماً</text>
+        <text x="592" y="152" fill="#1d4ed8" font-size="10.5" font-weight="700" text-anchor="end">• ناتج عن التكيف لبيئة متشابهة</text>
+        <rect x="344" y="166" width="248" height="28" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="468" y="184" fill="#1d4ed8" font-size="10.5" font-weight="800" text-anchor="middle">مثال: جناح الفراشة وجناح الطير</text>
+      `;
+      return {
+        id: 'dyn_bio_homology_analogy',
+        subjectKey: 'biology',
+        category: 'علم التصنيف',
+        title: 'المقارنة بين التماثل (Homology) والمضاهاة (Analogy)',
+        formula: 'التماثل = تشابه في التركيب والنشوء  ⇋  المضاهاة = تشابه في الوظيفة فقط',
+        summary: 'يميز علماء التصنيف بين التماثل (تشابه البنية التشريحية كأطراف الإنسان والطير) والمضاهاة (تشابه الوظيفة كأجنحة الفراشة والطير).',
+        keyPoints: [
+          'التماثل: تشابه بالنشوء والتركيب مع اختلاف الوظيفة غالباً (كالأطراف الأمامية للإنسان والطير).',
+          'المضاهاة: تشابه بالوظيفة مع اختلاف التركيب والأصل (كجناح الفراشة وجناح الطير).'
+        ],
+        svg: svgShell(W, H, '#16a34a', 'الفرق العلمي بين التماثل والمضاهاة في علم التصنيف', body, 'علم الأحياء')
+      };
+    }
+
+    // 2. أنظمة التصنيف الثلاثة (الاصطناعي، الطبيعي، التطوري)
+    if (clean.includes('اصطناعي') && (clean.includes('طبيعي') || clean.includes('تطوري'))) {
+      const W = 640, H = 240;
+      const body = `
+        <rect x="28" y="58" width="186" height="148" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <rect x="28" y="58" width="186" height="28" rx="9" fill="#d97706"/>
+        <text x="121" y="77" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">1. النظام الاصطناعي</text>
+        <text x="202" y="108" fill="#78350f" font-size="10.2" font-weight="700" text-anchor="end">• أقدم أنظمة التصنيف</text>
+        <text x="202" y="130" fill="#78350f" font-size="10.2" font-weight="700" text-anchor="end">• يعتمد صفات ظاهرية فقط</text>
+        <text x="202" y="152" fill="#78350f" font-size="10.2" font-weight="700" text-anchor="end">• اللون والشكل والحجم</text>
+        <text x="202" y="180" fill="#92400e" font-size="10" font-weight="800" text-anchor="end">مثال: حيوانات مائية/برية</text>
+
+        <rect x="227" y="58" width="186" height="148" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+        <rect x="227" y="58" width="186" height="28" rx="9" fill="#16a34a"/>
+        <text x="320" y="77" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">2. النظام الطبيعي</text>
+        <text x="401" y="108" fill="#14532d" font-size="10.2" font-weight="700" text-anchor="end">• يعتمد التشابه التشريحي</text>
+        <text x="401" y="130" fill="#14532d" font-size="10.2" font-weight="700" text-anchor="end">• التكوين الجنيني والأنسجة</text>
+        <text x="401" y="152" fill="#14532d" font-size="10.2" font-weight="700" text-anchor="end">• التماثل ووظائف الأعضاء</text>
+        <text x="401" y="180" fill="#15803d" font-size="10" font-weight="800" text-anchor="end">يبرز القرابة الحقيقية</text>
+
+        <rect x="426" y="58" width="186" height="148" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <rect x="426" y="58" width="186" height="28" rx="9" fill="#2563eb"/>
+        <text x="519" y="77" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">3. النظام التطوري</text>
+        <text x="600" y="108" fill="#1e3a8a" font-size="10.2" font-weight="700" text-anchor="end">• العلاقات التطورية والوراثة</text>
+        <text x="600" y="130" fill="#1e3a8a" font-size="10.2" font-weight="700" text-anchor="end">• يرتب من الأبسط للأرقى</text>
+        <text x="600" y="152" fill="#1e3a8a" font-size="10.2" font-weight="700" text-anchor="end">• فحوص الحمض النووي DNA</text>
+        <text x="600" y="180" fill="#1d4ed8" font-size="10" font-weight="800" text-anchor="end">الأساس المعتمد حديثاً</text>
+      `;
+      return {
+        id: 'dyn_bio_taxonomy_systems',
+        subjectKey: 'biology',
+        category: 'علم التصنيف',
+        title: 'مقارنة أنظمة التصنيف الثلاثة: الاصطناعي والطبيعي والتطوري',
+        formula: 'اصطناعي (صفات ظاهرية) ➔ طبيعي (تشريح وتكوين جنيني) ➔ تطوري (قرابة تطورية وراثية)',
+        summary: 'مقارنة بين أنظمة التصنيف الثلاثة في علم الأحياء من حيث الأسس المعتمدة ودقة القرابة بين الكائنات.',
+        keyPoints: [
+          'الاصطناعي: يعتمد الصفات المظهرية الخارجية فقط.',
+          'الطبيعي: يعتمد التشابه التشريحي والتكوين الجنيني ووظائف الأعضاء.',
+          'التطوري: يرتب الكائنات حسب علاقتها التطورية ودرجة تعقيدها وتركيبها الوراثي.'
+        ],
+        svg: svgShell(W, H, '#16a34a', 'مقارنة أنظمة التصنيف الثلاثة للكائنات الحية', body, 'علم الأحياء')
+      };
+    }
+
+    // 3. دورة الماء في الطبيعة (عند السؤال عنها حصراً دون النيتروجين)
+    if (clean.includes('دوره الماء') && !clean.includes('نيتروجين')) {
+      const W = 640, H = 240;
+      const body = `
+        <rect x="34" y="56" width="572" height="150" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
+        <!-- 4 stages -->
+        <rect x="50" y="76" width="122" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="111" y="102" fill="#92400e" font-size="12" font-weight="900" text-anchor="middle">1. التبخر والنتح</text>
+        <text x="111" y="122" fill="#78350f" font-size="10" font-weight="700" text-anchor="middle">من البحار وأوراق</text>
+        <text x="111" y="137" fill="#78350f" font-size="10" font-weight="700" text-anchor="middle">النباتات بحرارة الشمس</text>
+
+        <line x1="176" y1="112" x2="196" y2="112" stroke="#0284c7" stroke-width="2.5"/>
+        <polygon points="200,112 192,107 192,117" fill="#0284c7"/>
+
+        <rect x="202" y="76" width="122" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+        <text x="263" y="102" fill="#0369a1" font-size="12" font-weight="900" text-anchor="middle">2. التكاثف</text>
+        <text x="263" y="122" fill="#0c4a6e" font-size="10" font-weight="700" text-anchor="middle">صعود البخار للطبقات</text>
+        <text x="263" y="137" fill="#0c4a6e" font-size="10" font-weight="700" text-anchor="middle">الباردة وتكوين الغيوم</text>
+
+        <line x1="328" y1="112" x2="348" y2="112" stroke="#0284c7" stroke-width="2.5"/>
+        <polygon points="352,112 344,107 344,117" fill="#0284c7"/>
+
+        <rect x="354" y="76" width="122" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+        <text x="415" y="102" fill="#15803d" font-size="12" font-weight="900" text-anchor="middle">3. الهطول</text>
+        <text x="415" y="122" fill="#14532d" font-size="10" font-weight="700" text-anchor="middle">سقوط الأمطار والثلوج</text>
+        <text x="415" y="137" fill="#14532d" font-size="10" font-weight="700" text-anchor="middle">والبَرَد نحو الأرض</text>
+
+        <line x1="480" y1="112" x2="500" y2="112" stroke="#0284c7" stroke-width="2.5"/>
+        <polygon points="504,112 496,107 496,117" fill="#0284c7"/>
+
+        <rect x="506" y="76" width="84" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="548" y="102" fill="#1d4ed8" font-size="11.5" font-weight="900" text-anchor="middle">4. الجريان</text>
+        <text x="548" y="122" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">للأنهار والمياه</text>
+        <text x="548" y="137" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">الجوفية والبحار</text>
+
+        <rect x="100" y="164" width="440" height="28" rx="6" fill="#ffffff" stroke="#0284c7"/>
+        <text x="320" y="182" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">حركة مستمرة للماء بين الغلاف الجوي واليابسة والمسطحات المائية بفضل الطاقة الشمسية</text>
+      `;
+      return {
+        id: 'dyn_bio_water_cycle',
+        subjectKey: 'biology',
+        category: 'البيئة ومواردها',
+        title: 'دورة الماء في الطبيعة (Water Cycle)',
+        formula: 'التبخر والنتح ➔ التكاثف وتكون السحب ➔ الهطول (أمطار وثلوج) ➔ الجريان السطحي والجوفي',
+        summary: 'دورة طبيعية مستمرة تغذيها الطاقة الشمسية وتضم التبخر من المسطحات والنتح من النباتات، ثم التكاثف، والهطول، والعودة للبحار والمياه الجوفية.',
+        keyPoints: [
+          'التبخر والنتح: ارتفاع بخار الماء من البحار والأنهار وأوراق النباتات.',
+          'التكاثف والهطول: تحول البخار لغيوم ثم أمطار وثلوج تعود للأرض.'
+        ],
+        svg: svgShell(W, H, '#16a34a', 'مخطط دورة الماء في الطبيعة (التبخر • التكاثف • الهطول)', body, 'علم الأحياء')
+      };
+    }
+
+    return null;
+  }
+
   function tryBuildDynamicDiagram(currId, qRaw, aRaw) {
     const id = Number(currId);
     if (id === 8) {
@@ -994,6 +1360,13 @@ window.InlineDiagramEngine = (() => {
       return tryBuildPhysicsDisplacementSVG(qRaw, aRaw)
         || tryBuildPhysicsLeverSVG(qRaw, aRaw)
         || tryBuildPhysicsWaveOrEchoSVG(qRaw, aRaw)
+        || null;
+    }
+    if (id === 11) {
+      return tryBuildBioBinomialNameSVG(qRaw, aRaw)
+        || tryBuildBioProtistCompareSVG(qRaw, aRaw)
+        || tryBuildBioFoodChainPyramidSVG(qRaw, aRaw)
+        || tryBuildBioTaxonomyCompareSVG(qRaw, aRaw)
         || null;
     }
     return null;
@@ -1057,6 +1430,25 @@ window.InlineDiagramEngine = (() => {
       { id: 'diag_salts_neutralization', kw: ['التعادل', 'تفاعل التعادل', 'الاملاح', 'ملح وماء', 'تسميه الاملاح'] },
       { id: 'diag_laboratory_glassware', kw: ['زجاجيات', 'ادوات المختبر', 'سحاحه', 'ماصه', 'دورق', 'مخبار مدرج'] },
       { id: 'diag_periodic_table_interactive', kw: ['الجدول الدوري', 'الزمر', 'الدورات', 'الفلزات القلويه', 'الهالوجينات', 'الغازات النبيله'] }
+    ],
+    biology: [
+      { id: 'diag_bio_five_kingdoms', kw: ['الممالك الخمس', 'وايتكر', 'بدائيات', 'البدائيات', 'ممالك الحيه', 'مملكه البدائيات', 'حقيقيه النواه', 'بدائيه النواه'] },
+      { id: 'diag_bio_taxonomic_hierarchy', kw: ['المراتب التصنيفيه', 'مراتب التصنيف', 'هرم التصنيف', 'مملكه', 'شعبه', 'رتبه', 'عائله', 'النوع', 'جنس'] },
+      { id: 'diag_bio_binomial_nomenclature', kw: ['التسميه الثنائيه', 'الاسم العلمي', 'لينيوس', 'اللاتيني', 'canis', 'musca', 'vicia', 'panthera'] },
+      { id: 'diag_bio_amoeba_anatomy', kw: ['اميبا', 'الاميبا', 'اقدام كاذبه', 'الاقدام الكاذبه', 'اللحميات', 'بلعمه', 'زحار اميبي', 'فجوه متقلصه'] },
+      { id: 'diag_bio_paramecium_anatomy', kw: ['براميسيوم', 'البراميسيوم', 'اهداب', 'الاهداب', 'الهدبيات', 'ميزاب فمي', 'نواتان', 'نواه كبيره', 'نواه صغيره', 'اقتران'] },
+      { id: 'diag_bio_euglena_anatomy', kw: ['يوغلينا', 'اليوغلينا', 'سوط', 'السوطيات', 'بقعه عينيه', 'البقعه العينيه', 'انشطار طولي'] },
+      { id: 'diag_bio_fungi_types_spores', kw: ['فطريات', 'الفطريات', 'عفن الخبز', 'خميره', 'مشروم', 'عيش الغراب', 'اشنات', 'الاشنات', 'كايتين', 'بنسيليوم', 'ابواغ'] },
+      { id: 'diag_bio_moss_alternation_generations', kw: ['تعاقب الاجيال', 'حزازيات', 'الحزازيات', 'سرخسيات', 'السرخسيات', 'فيوناريا', 'بوليبوديوم', 'جيل مشيجي', 'جيل بوغي', 'لابذريه'] },
+      { id: 'diag_bio_plant_kingdom_classification', kw: ['مملكه النبات', 'النباتات', 'وعائيه', 'لاوعائيه', 'معرات البذور', 'عاريات البذور', 'مغطات البذور', 'صنوبر', 'الخشب واللحاء'] },
+      { id: 'diag_bio_flower_seed_anatomy', kw: ['ذوات الفلقه', 'ذوات الفلقتين', 'فلقه واحده', 'فلقتين', 'تعرق متوازي', 'تعرق شبكي', 'جذر وتدي', 'جذور ليفيه'] },
+      { id: 'diag_bio_invertebrates_diversity', kw: ['لافقريات', 'اللافقريات', 'اسفنجيات', 'جوفمعويات', 'لاسعات', 'هيدرا', 'ديدان مسطحه', 'ديدان حلقيه', 'مفصليات', 'رخويات', 'شوكيات الجلد'] },
+      { id: 'diag_bio_vertebrates_classes', kw: ['فقريات', 'الفقريات', 'حبليات', 'اسماك', 'الاسماك', 'برمائيات', 'ضفدع', 'زواحف', 'الطيور', 'ثدييات', 'لبائن', 'حجاب حاجز'] },
+      { id: 'diag_bio_ecosystem_energy_pyramid', kw: ['نظام بيئي', 'النظام البيئي', 'هرم الطاقه', 'سلسله غذائيه', 'شبكه غذائيه', 'منتجات', 'مستهلكات', 'محللات', 'عوامل غير حيه'] },
+      { id: 'diag_bio_carbon_oxygen_cycle', kw: ['دوره الكربون', 'دوره الاكسجين', 'بناء ضوئي', 'تنفس خلوي', 'ثاني اوكسيد الكربون', 'غاز الاكسجين'] },
+      { id: 'diag_bio_nitrogen_cycle', kw: ['دوره النيتروجين', 'تثبيت النيتروجين', 'عقد جذريه', 'ريزوبيوم', 'نترات', 'نزع النيتروجين', 'نترته'] },
+      { id: 'diag_bio_environmental_pollution_greenhouse', kw: ['تلوث', 'التلوث', 'احتباس حراري', 'امطار حامضيه', 'مطر حامضي', 'اوزون', 'ثقب الاوزون', 'دفيئه', 'cfcs'] },
+      { id: 'diag_bio_ecosystem_conservation_biodiversity', kw: ['استدامه', 'ترشيد', 'اعاده استخدام', 'اعاده تدوير', '3rs', 'محميات طبيعيه', 'تنوع احيائي', 'قائمه حمراء', 'انقراض'] }
     ]
   };
 
@@ -1080,14 +1472,14 @@ window.InlineDiagramEngine = (() => {
 
   function hasVisualCue(textStr) {
     const c = normAr(stripTags(textStr));
-    return /(ارسم|رسم|مثل بيانيا|مثل على|مخطط|شكل|لوحه|بالرسم|توزيع الكتروني|بنيه الكترونيه)/.test(c);
+    return /(ارسم|رسم|مثل بيانيا|مثل على|مخطط|شكل|لوحه|بالرسم|توزيع الكتروني|بنيه الكترونيه|تشريح|تركيب|قارن|مقارنه|دوره|هرم|شجره|مراتب)/.test(c);
   }
 
   // واجهة الحلول النموذجية في الدروس والمراجعات والاختبارات التفاعلية
   function resolveForAnswer({ currId, lessonId = null, questionText = '', answerText = '', explicitDiagramId = null, context = 'exercise' }) {
     const cId = Number(currId);
     const subjectKey = getSubjectKey(cId);
-    if (!subjectKey || subjectKey === 'biology') return null;
+    if (!subjectKey) return null;
 
     if (explicitDiagramId) {
       const explicit = findBankDiagram(subjectKey, explicitDiagramId);
@@ -1155,7 +1547,7 @@ window.InlineDiagramEngine = (() => {
   function resolveForTutor({ currId, lessonId = null, query = '', content = '' }) {
     const cId = Number(currId);
     const subjectKey = getSubjectKey(cId);
-    if (!subjectKey || subjectKey === 'biology') return [];
+    if (!subjectKey) return [];
 
     const results = [];
     const dyn = tryBuildDynamicDiagram(cId, query, content);
@@ -1228,9 +1620,12 @@ window.InlineDiagramEngine = (() => {
     }
 
     const galleryAction = subjectKey === 'math'
-      ? `openAllMathDiagramsGallery()`
-      : (subjectKey === 'physics' ? `openAllPhysicsDiagramsGallery()` : `openAllChemistryDiagramsGallery()`);
+      ? 'openAllMathDiagramsGallery()'
+      : (subjectKey === 'physics'
+        ? 'openAllPhysicsDiagramsGallery()'
+        : (subjectKey === 'biology' ? 'openAllBiologyDiagramsGallery()' : 'openAllChemistryDiagramsGallery()'));
     const badgeLabel = isDynamic ? 'رسم تفاعلي مخصص SVG' : 'لوحة توضيحية معتمدة SVG';
+    const formulaLabel = subjectKey === 'biology' ? '🧬 القاعدة / الخلاصة الحيوية:' : '📐 القانون / الصيغة:';
 
     return `
       <div class="inline-svg-card inline-svg-card--${mode}" style="border-color: ${meta.border};">
@@ -1258,7 +1653,7 @@ window.InlineDiagramEngine = (() => {
         </div>
         ${diagram.formula ? `
           <div class="inline-svg-meta" style="background: ${meta.bg}; color: ${meta.dark}; border-top-color: ${meta.border};">
-            <strong>📐 القانون / الصيغة:</strong> <span dir="ltr" class="phy-formula">${escHtmlStr(diagram.formula)}</span>
+            <strong>${formulaLabel}</strong> <span dir="ltr" class="phy-formula">${escHtmlStr(diagram.formula)}</span>
           </div>
         ` : ''}
       </div>

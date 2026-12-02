@@ -903,7 +903,7 @@ window.ReportManager = (() => {
                       ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box">الكلمات المساعدة: ${ex.words_box.map(w => `<span>${getEscaped(w)}</span>`).join(' ')}</div>` : ''}
                       ${(ex.questions || []).map(qObj => {
                         let svgRep = '';
-                        if (includeSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10].includes(snap.currId)) {
+                        if (includeSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10, 11].includes(snap.currId)) {
                           const d = window.InlineDiagramEngine.resolveForAnswer({
                             currId: snap.currId,
                             lessonId: snap.lesson ? snap.lesson.id : null,
@@ -1077,7 +1077,7 @@ window.ReportManager = (() => {
                 <div class="report-ex-title">${getEscaped(ex.num || ('س' + (exIdx + 1)))}: ${getEscaped(ex.title || '')}</div>
                 ${(ex.questions || []).map(qObj => {
                   let svgRep = '';
-                  if (withSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10].includes(cfg.currId)) {
+                  if (withSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10, 11].includes(cfg.currId)) {
                     const d = window.InlineDiagramEngine.resolveForAnswer({
                       currId: cfg.currId,
                       lessonId: item.lesson ? item.lesson.id : null,
@@ -1154,7 +1154,7 @@ window.ReportManager = (() => {
               ${q.branchC ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchC.title)}</strong>${(q.branchC.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
               ${Array.isArray(q.items) ? q.items.map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('') : ''}
               ${withSol && (q.answer || q.solution) ? `<div class="report-q-ans" style="margin-top:0.6rem;"><strong>الجواب النموذجي:</strong><div>${formatPhysicsMathSafeHTML(q.answer || q.solution)}</div>${(() => {
-                const examCurrId = ctx.mode === 'phy' ? 7 : (ctx.mode === 'math' ? 8 : (ctx.mode === 'chem' ? 10 : null));
+                const examCurrId = ctx.mode === 'phy' ? 7 : (ctx.mode === 'math' ? 8 : (ctx.mode === 'chem' ? 10 : (ctx.mode === 'bio' ? 11 : null)));
                 if (!examCurrId || !window.InlineDiagramEngine) return '';
                 return window.InlineDiagramEngine.resolveForExamQuestion(examCurrId, q).map(d => window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' })).join('');
               })()}</div>` : ''}
@@ -1293,7 +1293,7 @@ window.ReportManager = (() => {
   async function printCurrentLesson(withSolutions = true) {
     const currId = Number((window.appData && window.appData.currentCurriculumId) || 3);
     if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(currId)) {
-      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10].includes(currId) });
+      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10, 11].includes(currId) });
     }
     const html = buildReportDocumentBodyHTML('lesson', { withSolutions });
     printPrintableReportDocument(html);
@@ -1586,7 +1586,7 @@ window.ReportManager = (() => {
         if (bodyEl && window.CurriculumLoader.renderLoadingHTML) {
           bodyEl.innerHTML = window.CurriculumLoader.renderLoadingHTML('بيانات الدرس الحالي');
         }
-        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10].includes(currId) });
+        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10, 11].includes(currId) });
       }
     }
 

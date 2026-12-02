@@ -217,6 +217,22 @@ async function renderGrammarRules() {
           <div style="font-size: 0.8rem; color: var(--slate-600); line-height: 1.6; white-space: pre-line; background: #ffffff; border: 1px dashed #cbd5e1; padding: 0.75rem; border-radius: 8px;">
             ${formatPhysicsMath(rule.details)}
           </div>
+          ${(() => {
+            let diag = null;
+            if (window.InlineDiagramEngine && window.BIOLOGY_DIAGRAMS) {
+              diag = window.InlineDiagramEngine.resolveForAnswer({
+                currId: 11,
+                questionText: rule.title || '',
+                answerText: rule.summary || '',
+                context: 'rule'
+              });
+            }
+            return (diag && !diag.isDynamic && diag.id) ? `
+              <button type="button" class="btn btn-sm" onclick="openBiologyDiagramModal('${diag.id}')" style="background: #16a34a; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
+                <span>🧬</span> عرض الرسم التوضيحي (${escapeHtml(diag.title.substring(0, 32))}...)
+              </button>
+            ` : '';
+          })()}
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; font-size: 0.72rem; color: #15803d; font-weight: 700;">
           <span>🌱 علم الأحياء - الثاني متوسط</span>

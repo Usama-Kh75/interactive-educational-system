@@ -598,7 +598,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
         let qListHtml = '';
         if (ex.questions && ex.questions.length > 0) {
           const isEnCfg = cfg.currId === 3;
-          const useInlineSvg = Boolean(window.InlineDiagramEngine && (cfg.currId === 7 || cfg.currId === 8 || cfg.currId === 10));
+          const useInlineSvg = Boolean(window.InlineDiagramEngine && (cfg.currId === 7 || cfg.currId === 8 || cfg.currId === 10 || cfg.currId === 11));
           const seenStaticDiagIds = new Set();
           qListHtml = ex.questions.map((qObj, qIdx) => {
             const qIsEn = isEnCfg && /[a-zA-Z]{3,}/.test(qObj.q || '');

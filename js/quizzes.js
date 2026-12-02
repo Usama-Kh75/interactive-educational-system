@@ -145,8 +145,8 @@ async function startRandomSubjectQuiz(specificCurrId = null) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  if ([7, 8, 10].includes(currId)) {
-    const diagKey = currId === 7 ? 'physics' : (currId === 8 ? 'math' : 'chemistry');
+  if ([7, 8, 10, 11].includes(currId)) {
+    const diagKey = currId === 7 ? 'physics' : (currId === 8 ? 'math' : (currId === 10 ? 'chemistry' : 'biology'));
     await CurriculumLoader.ensureDiagramsLoaded(diagKey, { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
@@ -174,8 +174,8 @@ async function loadChapterQuiz(currId, chapterId) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  if ([7, 8, 10].includes(cId)) {
-    const diagKey = cId === 7 ? 'physics' : (cId === 8 ? 'math' : 'chemistry');
+  if ([7, 8, 10, 11].includes(cId)) {
+    const diagKey = cId === 7 ? 'physics' : (cId === 8 ? 'math' : (cId === 10 ? 'chemistry' : 'biology'));
     await CurriculumLoader.ensureDiagramsLoaded(diagKey, { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
@@ -307,7 +307,7 @@ function renderQuizQuestions() {
       <div id="explanation-${q.id}" class="hidden" style="margin-top: 0.85rem; padding: 0.75rem 1rem; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.82rem; color: var(--slate-700); direction: ${textDir}; text-align: ${textAlign}; line-height: 1.65; box-shadow: var(--shadow-sm);">
         <strong style="color: var(--primary);">💡 التفسير والشرح النموذجي: </strong><span>${fmtQuiz(q.explanation || 'إجابة منهجية معتمدة وفق كتاب وزارة التربية العراقية.')}</span>
         ${(() => {
-          if (!window.InlineDiagramEngine || ![7, 8, 10].includes(currId)) return '';
+          if (!window.InlineDiagramEngine || ![7, 8, 10, 11].includes(currId)) return '';
           const quizDiag = window.InlineDiagramEngine.resolveForAnswer({
             currId,
             lessonId: null,
@@ -733,7 +733,7 @@ async function generateQuizForCurrentLesson() {
   const lessonId = appData.currentLessonId;
 
   if (lessonId && BUILTIN_CURRICULUM_IDS.has(currId) && !CurriculumLoader.isCurriculumLoaded(currId)) {
-    await CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: false });
+    await CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10, 11].includes(currId) });
   }
   await CurriculumLoader.ensureQuizzesLoaded();
 

@@ -21,7 +21,7 @@ function resetAiChatForLesson(lesson) {
   let greeting = '';
   if (isBiology) {
     greeting = `أهلاً بك! أنا معلمك الذكي الموثق لمنهج <strong>علم الأحياء (الصف الثاني المتوسط)</strong> 🧬.<br>` +
-               `اسألني عن ممالك الكائنات الحية الخمس، أو الكائنات البسيطة (الأميبا والبراميسيوم واليوغلينا والفطريات)، أو الحزازيات والسرخسيات والنباتات، أو اللافقريات والفقريات، أو سلاسل الغذاء وتوازن البيئة ودورات العناصر في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق أرقام الصفحات والرسوم العلمية التوضيحية المعتمدة.`;
+               `اسألني عن ممالك الكائنات الحية الخمس، أو التسمية الثنائية (مثل: Canis familiaris)، أو الكائنات البسيطة (الأميبا والبراميسيوم واليوغلينا والفطريات)، أو النباتات والحيوانات، أو هرم الطاقة ودورات العناصر والتوازن البيئي في درس «${lesson.title}» وسأشرحها لك فوراً مع الرسومات التوضيحية المتجهية (SVG) مباشرة داخل الرد.`;
   } else if (isChemistry) {
     greeting = `أهلاً بك! أنا معلمك الذكي الموثق لمنهج <strong>الكيمياء (الصف الثاني المتوسط)</strong> 🧪.<br>` +
                `اسألني عن التوزيع الإلكتروني للذرة والأيون (مثل: ارسم ذرة وأيون الألمنيوم Al = 13)، أو الروابط الأيونية والتساهمية، أو موازنة المعادلات، أو الحوامض والقواعد ومقياس pH في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق الصفحة والرسومات التوضيحية المتجهية (SVG) مباشرة داخل الرد.`;
@@ -59,6 +59,7 @@ function updateSuggestedChips(lesson) {
   container.innerHTML = '';
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
+  const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
   const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
@@ -68,7 +69,52 @@ function updateSuggestedChips(lesson) {
 
   let suggestions = [];
 
-  if (isChemistry) {
+  if (isBiology) {
+    const lt = (lesson.title || '').toLowerCase();
+    if (lt.includes('تصنيف') || lt.includes('مراتب') || lt.includes('تسمية') || lt.includes('ممالك')) {
+      suggestions = [
+        'اشرح قواعد التسمية الثنائية للاسم العلمي Canis familiaris مع الرسم',
+        'ما هي المراتب التصنيفية السبع وممالك وايتكر الخمس؟',
+        'قارن بين التماثل والمضاهاة مع الرسم التوضيحي'
+      ];
+    } else if (lt.includes('طليعيات') || lt.includes('أميبا') || lt.includes('براميسيوم') || lt.includes('يوغلينا')) {
+      suggestions = [
+        'قارن بين الأميبا والبراميسيوم واليوغلينا مع الرسم التشريحي',
+        'اشرح تركيب الأميبا والأقدام الكاذبة والفجوة المتقلصة',
+        'لماذا تجمع اليوغلينا بين صفات النبات والحيوان؟'
+      ];
+    } else if (lt.includes('فطريات') || lt.includes('أشنات')) {
+      suggestions = [
+        'ما هي أنواع الفطريات الرئيسية وطرائق تكاثرها مع الرسم؟',
+        'ما هي الأشنات وكيف تتبادل المنفعة بين الفطر والطحلب؟',
+        'لماذا لا تُصنّف الفطريات ضمن مملكة النباتات؟'
+      ];
+    } else if (lt.includes('نبات') || lt.includes('حزازيات') || lt.includes('سرخسيات') || lt.includes('بذرية')) {
+      suggestions = [
+        'اشرح ظاهرة تعاقب الأجيال في الحزازيات والسرخسيات مع الرسم',
+        'قارن بين ذوات الفلقة الواحدة وذوات الفلقتين بالرسم',
+        'ما الفرق بين معرات البذور ومغطات البذور؟'
+      ];
+    } else if (lt.includes('حيوان') || lt.includes('لافقري') || lt.includes('فقري')) {
+      suggestions = [
+        'ما هي شعب الحيوانات اللافقارية الثماني وخصائصها مع الرسم؟',
+        'ما هي أصناف الحيوانات الفقارية الخمسة وتكيفاتها بالرسم؟',
+        'ما الفرق بين الإسفنجيات والجوفمعويات والمفصليات؟'
+      ];
+    } else if (lt.includes('بيئة') || lt.includes('تلوث') || lt.includes('استدامة') || lt.includes('دورات') || lt.includes('توازن')) {
+      suggestions = [
+        'اشرح هرم الطاقة وسلسلة الغذاء بطاقة 10000 جول مع الرسم',
+        'اشرح دورة النيتروجين ودورة الكربون والأكسجين بالرسم',
+        'ما هي مشكلات التلوث البيئي وقواعد الاستدامة 3Rs؟'
+      ];
+    } else {
+      suggestions = [
+        'قارن بين الأميبا والبراميسيوم واليوغلينا مع الرسم التشريحي',
+        'اشرح التسمية الثنائية للاسم العلمي Canis familiaris بالرسم',
+        'اشرح هرم الطاقة في النظام البيئي بطاقة 10000 وحدة'
+      ];
+    }
+  } else if (isChemistry) {
     const lt = (lesson.title || '').toLowerCase();
     if (lt.includes('ذري') || lt.includes('تكافؤ') || lt.includes('بناء')) {
       suggestions = [
@@ -537,9 +583,9 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
   }
   botDiv.innerHTML = botHtml;
 
-  // إلحاق الرسوم التوضيحية المتجهية (SVG) داخل رد المعلم الذكي في الرياضيات والفيزياء والكيمياء
+  // إلحاق الرسوم التوضيحية المتجهية (SVG) داخل رد المعلم الذكي في الرياضيات والفيزياء والكيمياء وعلم الأحياء
   const currIdNum = Number(appData.currentCurriculumId || 3);
-  if (window.InlineDiagramEngine && [7, 8, 10].includes(currIdNum)) {
+  if (window.InlineDiagramEngine && [7, 8, 10, 11].includes(currIdNum)) {
     let resolvedDiags = Array.isArray(explicitDiagrams) ? explicitDiagrams.filter(Boolean) : [];
     if (resolvedDiags.length === 0) {
       resolvedDiags = window.InlineDiagramEngine.resolveForTutor({
@@ -1565,69 +1611,121 @@ function generateChemistryLocalAnswer(query, lessonId, curr) {
 function generateBiologyLocalAnswer(query, lessonId, curr) {
   const qClean = normalizeArabicSearchText(query);
   const bioRules = window.BIOLOGY_RULES || [];
+  const bioDiags = window.BIOLOGY_DIAGRAMS || [];
 
-  if (qClean.includes('تصنيف') || qClean.includes('مراتب تصنيف') || qClean.includes('وايتكر') || qClean.includes('لينيوس') || qClean.includes('نوع') || qClean.includes('تسميه ثنائي')) {
+  function findBioDiag(id) {
+    return bioDiags.find(d => d.id === id) || null;
+  }
+
+  // 1. فحص الرسوم الديناميكية المخصصة (التسمية الثنائية للأسماء اللاتينية، مقارنة الطليعيات، هرم الطاقة، التماثل والمضاهاة، أنظمة التصنيف، دورة الماء)
+  if (window.InlineDiagramEngine) {
+    const dynBio = window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: '' });
+    if (dynBio.length > 0 && dynBio[0].isDynamic) {
+      const d = dynBio[0];
+      return {
+        content: `📌 **${d.title} (كتاب علم الأحياء):**\n\n` +
+                 `• **الخلاصة العلمية:** ${d.summary}\n` +
+                 (d.formula ? `• **القاعدة الحيوية:** ${d.formula}\n` : '') +
+                 (d.keyPoints ? d.keyPoints.map(k => `• ${k}`).join('\n') : ''),
+        sources: [{ page: 12, heading: d.category || 'علم الأحياء' }],
+        diagrams: dynBio
+      };
+    }
+  }
+
+  if (qClean.includes('تصنيف') || qClean.includes('مراتب') || qClean.includes('وايتكر') || qClean.includes('لينيوس') || qClean.includes('ممالك') || qClean.includes('تسميه ثنائي') || qClean.includes('اسم علمي')) {
+    const contentStr = '📌 **علم التصنيف والممالك الخمس والتسمية الثنائية (كتاب الأحياء ص 4-22):**\n\n' +
+             '• **مفهوم النوع (جون راي ولينيوس):** الوحدة الأساسية في التصنيف، ويضم أفراداً متشابهين قادرين على التزاوج الخصب.\n' +
+             '• **نظام التسمية الثنائية (لينيوس):** اسم لاتيني من كلمتين: اسم الجنس (Capital) واسم النوع (small).\n' +
+             '• **المراتب السبع الهرمية:** مملكة ➔ شعبة ➔ صنف ➔ رتبة ➔ عائلة ➔ جنس ➔ نوع.\n' +
+             '• **ممالك وايتكر الخمس (1969):** 1. البدائيات (البكتيريا)، 2. الطليعيات (الأميبا والبراميسيوم واليوغلينا)، 3. الفطريات (عفن الخبز والمشروم)، 4. النباتات، 5. الحيوانات.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: contentStr }) : [];
+    const fallbackId = (qClean.includes('تسميه') || qClean.includes('لينيوس') || qClean.includes('اسم علمي'))
+      ? 'diag_bio_binomial_nomenclature'
+      : (qClean.includes('مراتب') ? 'diag_bio_taxonomic_hierarchy' : 'diag_bio_five_kingdoms');
     return {
-      content: '📌 **علم التصنيف والممالك الخمس والتسمية الثنائية (كتاب الأحياء ص 4-22):**\n\n' +
-               '• **مفهوم النوع (جون راي ولينيوس):** الوحدة الأساسية في التصنيف، ويضم أفراداً متشابهين قادرين على التزاوج الخصب.\n' +
-               '• **نظام التسمية الثنائية (لينيوس):** اسم لاتيني من كلمتين: اسم الجنس (Capital) واسم النوع (small).\n' +
-               '• **المراتب السبع الهرمية:** مملكة ➔ شعبة ➔ صنف ➔ رتبة ➔ عائلة ➔ جنس ➔ نوع.\n' +
-               '• **ممالك وايتكر الخمس (1969):** 1. البدائيات (البكتيريا)، 2. الطليعيات (الأميبا والبراميسيوم واليوغلينا)، 3. الفطريات (عفن الخبز والمشروم)، 4. النباتات، 5. الحيوانات.',
-      sources: [{ page: 12, heading: 'علم التصنيف والممالك الخمس' }]
+      content: contentStr,
+      sources: [{ page: 12, heading: 'علم التصنيف والممالك الخمس' }],
+      diagrams: resolved.length ? resolved : [findBioDiag(fallbackId)].filter(Boolean)
     };
   }
 
-  if (qClean.includes('اميبا') || qClean.includes('براميسيوم') || qClean.includes('يوغلينا') || qClean.includes('طليعيات') || qClean.includes('فطريات') || qClean.includes('اشنات')) {
+  if (qClean.includes('اميبا') || qClean.includes('براميسيوم') || qClean.includes('يوغلينا') || qClean.includes('طليعيات') || qClean.includes('فطريات') || qClean.includes('اشنات') || qClean.includes('خمير') || qClean.includes('مشروم')) {
+    const contentStr = '📌 **الكائنات الحية البسيطة: الطليعيات والفطريات (ص 28-36):**\n\n' +
+             '• **الأميبا:** كائن وحيد الخلية يتحرك ويقتنص الغذاء بالأقدام الكاذبة بالبلعمة، وله فجوة متقلصة لطرد الماء الزائد.\n' +
+             '• **البراميسيوم:** كائن مغزلي يتحرك بالأهداب، يدخل الغذاء عبر الميزاب الفموي، وله نواتان (كبيرة للفعاليات وصغيرة للتكاثر).\n' +
+             '• **اليوغلينا:** كائن سوطي يحوي بلاستيدات خضراء يصنع غذاءه بالضوء وبقعة عينية حساسة للضوء، ويمتص المواد العضوية في الظلام.\n' +
+             '• **الفطريات والأشنات:** خالية من الكلوروفيل وجدرانها من الكايتين؛ والأشنات معيشة تكافلية بين فطر وطحلب.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: contentStr }) : [];
+    const fallbackId = (qClean.includes('فطريات') || qClean.includes('اشنات') || qClean.includes('خمير') || qClean.includes('مشروم'))
+      ? 'diag_bio_fungi_types_spores'
+      : (qClean.includes('براميسيوم') ? 'diag_bio_paramecium_anatomy' : (qClean.includes('يوغلينا') ? 'diag_bio_euglena_anatomy' : 'diag_bio_amoeba_anatomy'));
     return {
-      content: '📌 **الكائنات الحية البسيطة: الطليعيات والفطريات (ص 28-36):**\n\n' +
-               '• **الأميبا:** كائن وحيد الخلية يتحرك ويقتنص الغذاء بالأقدام الكاذبة بالبلعمة.\n' +
-               '• **البراميسيوم:** كائن مغزلي يتحرك بالأهداب، يدخل الغذاء عبر الميزاب الفموي، وله نواتان (كبيرة وصغيرة).\n' +
-               '• **اليوغلينا:** كائن سوطي يحوي بلاستيدات خضراء يصنع غذاءه بالضوء وبقعة عينية حساسة للضوء.\n' +
-               '• **الأشنات (Lichens):** معيشة تكافلية مشتركة بين فطر وطحلب لتبادل المنفعة والحماية.',
-      sources: [{ page: 28, heading: 'مملكة الطليعيات والفطريات' }]
+      content: contentStr,
+      sources: [{ page: 28, heading: 'مملكة الطليعيات والفطريات' }],
+      diagrams: resolved.length ? resolved : [findBioDiag(fallbackId)].filter(Boolean)
     };
   }
 
-  if (qClean.includes('نبات') || qClean.includes('حزازيات') || qClean.includes('سرخسيات') || qClean.includes('تعاقب الاجيال') || qClean.includes('فلقه') || qClean.includes('فلقتين')) {
+  if (qClean.includes('نبات') || qClean.includes('حزازيات') || qClean.includes('سرخسيات') || qClean.includes('تعاقب الاجيال') || qClean.includes('فلقه') || qClean.includes('فلقتين') || qClean.includes('بذريه')) {
+    const contentStr = '📌 **مملكة النباتات وتصنيفها (ص 42-50):**\n\n' +
+             '• **الحزازيات (كالفيوناريا):** نباتات لا وعائية صغيرة تعيش بالأماكن الرطبة الظليلة ولها أشباه جذور وسيقان.\n' +
+             '• **السرخسيات (كالبوليبوديوم):** نباتات وعائية تمتلك خشب ولحاء حقيقيين وتتكاثر بالأبواغ.\n' +
+             '• **تعاقب الأجيال:** تعاقب جيل جنسي مشيجي (1n) وجيل لاجنسي بوغي (2n) في دورة حياة النبات.\n' +
+             '• **ذوات الفلقة الواحدة:** فلقة واحدة، تعرق متوازي، جذور ليفية (كالقمح والذرة).\n' +
+             '• **ذوات الفلقتين:** فلقتان، تعرق شبكي، جذور وتدية (كالباقلاء والفاصولياء).';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: contentStr }) : [];
+    const fallbackId = (qClean.includes('فلقه') || qClean.includes('فلقتين'))
+      ? 'diag_bio_flower_seed_anatomy'
+      : ((qClean.includes('تعاقب') || qClean.includes('حزازيات') || qClean.includes('سرخسيات')) ? 'diag_bio_moss_alternation_generations' : 'diag_bio_plant_kingdom_classification');
     return {
-      content: '📌 **مملكة النباتات وتصنيفها (ص 42-50):**\n\n' +
-               '• **الحزازيات (كالفيوناريا):** نباتات لا وعائية صغيرة تعيش بالأماكن الرطبة الظليلة ولها أشباه جذور وسيقان.\n' +
-               '• **السرخسيات (كالبوليبوديوم):** نباتات وعائية تمتلك خشب ولحاء حقيقيين وتتكاثر بالأبواغ.\n' +
-               '• **تعاقب الأجيال:** تعاقب جيل جنسي مشيجي (1n) وجيل لاجنسي بوغي (2n) في دورة حياة النبات.\n' +
-               '• **ذوات الفلقة الواحدة:** فلقة واحدة، تعرق متوازي، جذور ليفية (كالقمح والذرة).\n' +
-               '• **ذوات الفلقتين:** فلقتان، تعرق شبكي، جذور وتدية (كالباقلاء والفاصولياء).',
-      sources: [{ page: 44, heading: 'مملكة النباتات' }]
+      content: contentStr,
+      sources: [{ page: 44, heading: 'مملكة النباتات' }],
+      diagrams: resolved.length ? resolved : [findBioDiag(fallbackId)].filter(Boolean)
     };
   }
 
-  if (qClean.includes('حيوان') || qClean.includes('لافقريات') || qClean.includes('فقريات') || qClean.includes('اسماك') || qClean.includes('برمائيات') || qClean.includes('زواحف') || qClean.includes('طيور') || qClean.includes('ثدييات')) {
+  if (qClean.includes('حيوان') || qClean.includes('لافقريات') || qClean.includes('فقريات') || qClean.includes('اسماك') || qClean.includes('برمائيات') || qClean.includes('زواحف') || qClean.includes('طيور') || qClean.includes('ثدييات') || qClean.includes('مفصليات')) {
+    const contentStr = '📌 **مملكة الحيوانات: اللافقريات والفقريات (ص 56-66):**\n\n' +
+             '• **اللافقريات (8 شعب):** مساميات (إسفنج)، لاسعات (هيدرا)، ديدان مسطحة (بلاناريا)، ديدان خيطية (إسكارس)، ديدان حلقية (دودة الأرض)، رخويات (حلزون)، مفصليات الأرجل (حشرات وعناكب)، وشوكيات الجلد (نجم البحر).\n' +
+             '• **الفقريات (الحبليات - 5 أصناف):**\n' +
+             '1. الأسماك: خياشيم وزعانف وتعيش بالماء.\n' +
+             '2. البرمائيات: تتنفس بالخياشيم صغاراً وبالرئات والجلد كباراً (كالضفدع).\n' +
+             '3. الزواحف: جلد حرشفي جاف يمنع فقدان الماء (كالسحلية والتمساح).\n' +
+             '4. الطيور: ريش وأجنحة وعظام مجوفة وأكياس هوائية للطيران.\n' +
+             '5. الثدييات: يغطيها الشعر وترضع صغارها الحليب وثابتة درجة الحرارة.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: contentStr }) : [];
+    const fallbackId = qClean.includes('لافقريات') || qClean.includes('اسفنج') || qClean.includes('مفصليات')
+      ? 'diag_bio_invertebrates_diversity'
+      : 'diag_bio_vertebrates_classes';
     return {
-      content: '📌 **مملكة الحيوانات: اللافقريات والفقريات (ص 56-66):**\n\n' +
-               '• **اللافقريات (8 شعب):** مساميات (إسفنج)، لاسعات (هيدرا)، ديدان مسطحة (بلاناريا)، ديدان خيطية (إسكارس)، ديدان حلقية (دودة الأرض)، رخويات (حلزون)، مفصليات الأرجل (حشرات وعناكب)، وشوكيات الجلد (نجم البحر).\n' +
-               '• **الفقريات (الحبليات - 5 أصناف):**\n' +
-               '1. الأسماك: خياشيم وزعانف وتعيش بالماء.\n' +
-               '2. البرمائيات: تتنفس بالخياشيم صغاراً وبالرئات والجلد كباراً (كالضفدع).\n' +
-               '3. الزواحف: جلد حرشفي جاف يمنع فقدان الماء (كالسحلية والتمساح).\n' +
-               '4. الطيور: ريش وأجنحة وعظام مجوفة وأكياس هوائية للطيران.\n' +
-               '5. الثدييات: يغطيها الشعر وترضع صغارها الحليب وثابتة درجة الحرارة.',
-      sources: [{ page: 58, heading: 'مملكة الحيوانات' }]
+      content: contentStr,
+      sources: [{ page: 58, heading: 'مملكة الحيوانات' }],
+      diagrams: resolved.length ? resolved : [findBioDiag(fallbackId)].filter(Boolean)
     };
   }
 
-  if (qClean.includes('بيئه') || qClean.includes('نظام بيئي') || qClean.includes('سلسله غذائي') || qClean.includes('هرم طاقه') || qClean.includes('نيتروجين') || qClean.includes('كربون') || qClean.includes('احتباس حراري') || qClean.includes('امطار حامضي')) {
+  if (qClean.includes('بيئه') || qClean.includes('نظام بيئي') || qClean.includes('سلسله غذائي') || qClean.includes('هرم طاقه') || qClean.includes('نيتروجين') || qClean.includes('كربون') || qClean.includes('احتباس حراري') || qClean.includes('امطار حامضي') || qClean.includes('تلوث') || qClean.includes('استدام') || qClean.includes('محميات') || qClean.includes('اوزون')) {
+    const contentStr = '📌 **البيئة والتوازن البيئي ودورات العناصر (ص 72-90):**\n\n' +
+             '• **النظام البيئي:** مجتمع حيوي (منتجات، مستهلكات، محللات) يتفاعل مع عوامل غير حية (ماء، هواء، تربة، ضوء).\n' +
+             '• **هرم الطاقة والسلسلة الغذائية:** مسار انتقال الطاقة من المنتجات للمستهلكات مع فقدان 90% من الطاقة كحرارة وتنفس عند كل مستوى غذائي.\n' +
+             '• **دورات العناصر:**\n' +
+             '• دورة النيتروجين: تثبيت بكتيري (الريزوبيوم) ➔ امتصاص نباتي ➔ تحلل ➔ نزع النيتروجين.\n' +
+             '• دورة الكربون والأكسجين: تكامل وتوازن بين البناء الضوئي (ينتج O₂) والتنفس الخلوي (ينتج CO₂).\n' +
+             '• **المشكلات البيئية والاستدامة:** الاحتباس الحراري، الأمطار الحامضية، نضوب الأوزون، والقواعد الثلاث لاستدامة الموارد (3Rs) والمحميات الطبيعية.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: contentStr }) : [];
+    const fallbackId = qClean.includes('نيتروجين') ? 'diag_bio_nitrogen_cycle'
+      : (qClean.includes('كربون') || qClean.includes('اكسجين') ? 'diag_bio_carbon_oxygen_cycle'
+      : (qClean.includes('تلوث') || qClean.includes('احتباس') || qClean.includes('امطار') || qClean.includes('اوزون') ? 'diag_bio_environmental_pollution_greenhouse'
+      : (qClean.includes('استدام') || qClean.includes('محميات') || qClean.includes('تدوير') ? 'diag_bio_ecosystem_conservation_biodiversity' : 'diag_bio_ecosystem_energy_pyramid')));
     return {
-      content: '📌 **البيئة والتوازن البيئي ودورات العناصر (ص 72-90):**\n\n' +
-               '• **النظام البيئي:** مجتمع حيوي (منتجات، مستهلكات، محللات) يتفاعل مع عوامل غير حية (ماء، هواء، تربة، ضوء).\n' +
-               '• **هرم الطاقة والسلسلة الغذائية:** مسار انتقال الطاقة من المنتجات للمستهلكات مع فقدان 90% من الطاقة كحرارة وتنفس عند كل مستوى غذائي.\n' +
-               '• **دورات العناصر:**\n' +
-               '• دورة النيتروجين: تثبيت بكتيري ➔ امتصاص نباتي ➔ تحلل ➔ نزع النيتروجين.\n' +
-               '• دورة الكربون والأكسجين: تكامل وتوازن بين البناء الضوئي (ينتج الأكسجين) والتنفس الخلوي (ينتج CO₂).\n' +
-               '• **المشكلات البيئية:** الاحتباس الحراري، الأمطار الحامضية، والقواعد الثلاث لاستدامة الموارد (ترشيد، إعادة استخدام، تدوير 3Rs).',
-      sources: [{ page: 74, heading: 'البيئة ومواردها والتوازن' }]
+      content: contentStr,
+      sources: [{ page: 74, heading: 'البيئة ومواردها والتوازن' }],
+      diagrams: resolved.length ? resolved : [findBioDiag(fallbackId)].filter(Boolean)
     };
   }
 
-  // مطابقة عامة مع مفاهيم وقواعد علم الأحياء
+  // مطابقة عامة مع مفاهيم وقواعد علم الأحياء ورسومها المتجهية
   const matched = bioRules.find(r => {
     const titleClean = normalizeArabicSearchText(r.title);
     const catClean = normalizeArabicSearchText(r.category || '');
@@ -1635,19 +1733,32 @@ function generateBiologyLocalAnswer(query, lessonId, curr) {
   });
 
   if (matched) {
+    const contentStr = '📌 **' + matched.title + ' (علم الأحياء - الثاني متوسط):**\n\n' +
+             '• **الملخص:** ' + matched.summary + '\n\n' +
+             '• **التفاصيل العلمية:**\n' + matched.details;
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: contentStr }) : [];
     return {
-      content: '📌 **' + matched.title + ' (علم الأحياء - الثاني متوسط):**\n\n' +
-               '• **الملخص:** ' + matched.summary + '\n\n' +
-               '• **التفاصيل العلمية:**\n' + matched.details,
-      sources: [{ page: 15, heading: matched.category || 'علم الأحياء' }]
+      content: contentStr,
+      sources: [{ page: 15, heading: matched.category || 'علم الأحياء' }],
+      diagrams: resolved
+    };
+  }
+
+  const directResolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: '' }) : [];
+  if (directResolved.length > 0) {
+    const d = directResolved[0];
+    return {
+      content: `🧬 **اللوحة التوضيحية الحيوية: ${d.title}**\n\n• **التفسير العلمي:** ${d.summary || ''}` + (d.formula ? `\n• **القاعدة:** ${d.formula}` : ''),
+      sources: [{ page: 12, heading: d.category || 'علم الأحياء' }],
+      diagrams: directResolved
     };
   }
 
   return {
     content: 'أهلاً بك! أنا **معلم علم الأحياء الذكي للصف الثاني المتوسط** 🧬.\n\n' +
              'تم فحص استفسارك في كتاب علم الأحياء المعتمد بكافة وحداته وفصوله السبعة.\n' +
-             'يمكنك سؤالي عن: علم التصنيف والممالك الخمس، الطليعيات (الأميبا، البراميسيوم، اليوغلينا)، الفطريات والأشنات، مملكة النباتات (الحزازيات، السرخسيات، البذرية)، مملكة الحيوانات (اللافقريات والفقريات)، السلاسل والشبكات الغذائية، هرم الطاقة، دورات العناصر في الطبيعة (الكربون والنيتروجين والماء)، والمشكلات البيئية واستدامة الموارد.\n\n' +
-             '💡 **اكتب استفسارك وسأزودك بالإجابة الموثقة والصفحة فوراً.**',
+             'يمكنك سؤالي عن: علم التصنيف والممالك الخمس، التسمية الثنائية (مثل: Canis familiaris)، الطليعيات (الأميبا، البراميسيوم، اليوغلينا)، الفطريات والأشنات، مملكة النباتات (الحزازيات، السرخسيات، البذرية)، مملكة الحيوانات (اللافقريات والفقريات)، هرم الطاقة، دورات العناصر في الطبيعة، والمشكلات البيئية واستدامة الموارد مع الرسوم التوضيحية المتجهية.\n\n' +
+             '💡 **اكتب استفسارك وسأزودك بالإجابة الموثقة والرسوم المتجهية والصفحة فوراً.**',
     sources: [{ page: 4, heading: 'كتاب علم الأحياء' }]
   };
 }
