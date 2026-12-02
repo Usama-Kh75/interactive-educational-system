@@ -217,14 +217,49 @@ function switchTab(tabId, options = {}) {
   const activeCurrObj = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || { id: 3 };
   updateGlobalSubjectContextBars(activeCurrObj);
 
+  if (!options.skipNavSync && window.NavManager && !window.NavManager.isApplyingRoute) {
+    if (resolvedTab === 'dashboard') {
+      window.NavManager.navigate({
+        view: window.activeVisualPortal ? 'portal' : 'home',
+        portal: window.activeVisualPortal || null
+      }, { skipScroll: options.skipScroll });
+    } else if (resolvedTab === 'study') {
+      window.NavManager.navigate({
+        view: 'study',
+        subjectId: Number(appData.currentCurriculumId) || 3
+      }, { skipScroll: options.skipScroll });
+    } else if (resolvedTab === 'grammar') {
+      const cid = Number(appData.currentCurriculumId) || 3;
+      const gMeta = window.NavManager.SUBJECT_META_BY_ID && window.NavManager.SUBJECT_META_BY_ID[cid];
+      window.NavManager.navigate({
+        view: 'grammar',
+        mode: (gMeta && gMeta.grammarMode) || 'en'
+      }, { skipScroll: options.skipScroll });
+    } else if (resolvedTab === 'exams') {
+      const cid = Number(appData.currentCurriculumId) || 3;
+      const eMeta = window.NavManager.SUBJECT_META_BY_ID && window.NavManager.SUBJECT_META_BY_ID[cid];
+      window.NavManager.navigate({
+        view: 'exams',
+        mode: (eMeta && eMeta.examMode) || 'en'
+      }, { skipScroll: options.skipScroll });
+    } else if (resolvedTab === 'settings') {
+      window.NavManager.navigate({ view: 'settings' }, { skipScroll: options.skipScroll });
+    }
+  }
+
   let tabPromise = null;
   if (resolvedTab === 'study') {
+    if (typeof renderStudySubjectTools === 'function') {
+      renderStudySubjectTools(Number(appData.currentCurriculumId) || 3);
+    }
     tabPromise = renderStudyView();
   } else if (resolvedTab === 'grammar') {
     currentActiveGrammarFilter = 'all';
     if (!options.preserveGrammarSearch) {
       const searchInput = document.getElementById('grammarSearchInput');
       if (searchInput) searchInput.value = '';
+      const focusedSearchInput = document.getElementById('grammarFocusedSearchInput');
+      if (focusedSearchInput) focusedSearchInput.value = '';
     }
     if (!options.skipGrammarRender) {
       tabPromise = renderGrammarRules();
@@ -312,16 +347,20 @@ function initApp() {
   syncSystemVersionBadges();
   checkBackendConnection();
 
-  // دعم اختصارات manifest.json مثل #study و #grammar
-  const validHashTabs = new Set(['dashboard', 'curriculums', 'study', 'grammar', 'exams', 'settings']);
-  const applyHashRoute = () => {
-    const hashTab = window.location.hash.replace('#', '').trim();
-    if (validHashTabs.has(hashTab)) {
-      switchTab(hashTab);
-    }
-  };
-  applyHashRoute();
-  window.addEventListener('hashchange', applyHashRoute);
+  // تفعيل محرك التنقل الموحد وسجل التاريخ والروابط العميقة (v6.1.0)
+  if (window.NavManager && typeof window.NavManager.init === 'function') {
+    window.NavManager.init();
+  } else {
+    const validHashTabs = new Set(['dashboard', 'curriculums', 'study', 'grammar', 'exams', 'settings']);
+    const applyHashRoute = () => {
+      const hashTab = window.location.hash.replace('#', '').trim();
+      if (validHashTabs.has(hashTab)) {
+        switchTab(hashTab);
+      }
+    };
+    applyHashRoute();
+    window.addEventListener('hashchange', applyHashRoute);
+  }
 
   checkWhatsNewOnStartup();
 
@@ -721,15 +760,24 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
     dataToDisplay = {
       version: CURRENT_VERSION,
       versionLabel: CURRENT_VERSION_LABEL,
-      date: '2026-12-01',
+      date: '2026-12-02',
       author: SYSTEM_AUTHOR,
-      title: 'إعادة ضبط زر الرئيسية للوضع المحايد وإصلاح تخطيط الترويسة والبانر الرئيسي بشبكة متوازنة (v6.0.2)',
+      title: 'معمارية البوابات الصورية التفاعلية بالحركة الموجية ونظام الرجوع الموحّد (v6.1.0)',
       whatsNew: [
-        'إصلاح زر الرئيسية وزر «العودة للرئيسية» ليُعيدا النظام فوراً إلى الوضع المحايد النظيف قبل اختيار أي منهج مع زر «إغلاق المعاينة».',
-        'إصلاح التفاف شريط الترويسة العلوية ليظهر بصف واحد متناسق، وإصلاح البانر الرئيسي ليُعرض بشبكة عمودين متجاورين دون فراغ.',
-        'إكمال الهوية اللونية لبطاقات المواد التسع وتحديث عامل الخدمة إلى interactive-edu-pwa-v6.0.2 للعمل أوفلاين 100%.'
+        'تحويل الواجهة الرئيسية إلى 4 بوابات صورية تفاعلية (بيئة تعليمية، بنك القواعد، مركز الامتحانات، والمكتبة الرقمية) تنساب منها المناهج والمواد بحركة موجية RTL متناغمة.',
+        'تفعيل وضع التركيز الكامل عند اختيار أي مادة أو منهج بإخفاء الصورة وبقية المواد مع شريط تنقل سياقي يضم مسار التنقل ومبدّل المادة السريع بنقرة واحدة.',
+        'إضافة محرك تنقل موحّد (js/navigation.js) بزر «رجوع» حقيقي مربوط بسجل المتصفح وزر الرجوع في الهاتف وزر «الرئيسية»، مع شريط «تابع من حيث توقفت» وتحديث عامل الخدمة إلى interactive-edu-pwa-v6.1.0.'
       ],
       history: [
+        {
+          version: '6.0.2',
+          versionLabel: 'v6.0.2',
+          date: '2026-12-01',
+          title: 'إعادة ضبط زر الرئيسية للوضع المحايد وإصلاح تخطيط الترويسة والبانر الرئيسي بشبكة متوازنة (v6.0.2)',
+          notes: [
+            'إعادة ضبط زر الرئيسية والعودة للوضع المحايد وتثبيت تخطيط الترويسة بصف واحد والبانر الرئيسي بعمودين متجاورين.'
+          ]
+        },
         {
           version: '6.0.1',
           versionLabel: 'v6.0.1',

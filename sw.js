@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v6.0.2';
+const CACHE_NAME = 'interactive-edu-pwa-v6.1.0';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
 const ASSETS_TO_CACHE = [
   './',
@@ -9,6 +9,7 @@ const ASSETS_TO_CACHE = [
   './js/loader.js',
   './js/theme.js',
   './js/audio.js',
+  './js/navigation.js',
   './js/dashboard.js',
   './js/study.js',
   './js/tutor.js',
@@ -37,7 +38,11 @@ const ASSETS_TO_CACHE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-icon-512.png',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './book_images/atmosphere_classroom.jpeg',
+  './book_images/atmosphere_library.jpeg',
+  './book_images/atmosphere_exam.jpeg',
+  './book_images/atmosphere_digital_library.jpeg'
 ];
 
 // تثبيت Service Worker وتخزين الموارد الأساسية فوراً مع فرض جلب أحدث نسخة بدون كاش
@@ -75,6 +80,7 @@ self.addEventListener('message', (event) => {
           './js/loader.js',
           './js/theme.js',
           './js/audio.js',
+          './js/navigation.js',
           './js/dashboard.js',
           './js/study.js',
           './js/tutor.js',

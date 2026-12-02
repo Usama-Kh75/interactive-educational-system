@@ -28,7 +28,17 @@ function setGrammarSubjectMode(mode, options = {}) {
   saveData();
   const activeCurrObj = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || { id: appData.currentCurriculumId };
   updateGlobalSubjectContextBars(activeCurrObj);
+  if (!options.skipNavSync && window.NavManager && !window.NavManager.isApplyingRoute && window.NavManager.state.view === 'grammar') {
+    window.NavManager.navigate({ view: 'grammar', mode });
+    return Promise.resolve();
+  }
   return renderGrammarRules();
+}
+
+function syncGrammarSearchFromFocused(val) {
+  const mainSearch = document.getElementById('grammarSearchInput');
+  if (mainSearch) mainSearch.value = val;
+  filterGrammarRules();
 }
 
 function matchesGrammarRuleSearch(r, search) {
@@ -76,43 +86,64 @@ async function renderGrammarRules() {
   const subTitleEl = document.getElementById('grammarSectionSubtitle');
   const searchInput = document.getElementById('grammarSearchInput');
   const voiceStudioBtn = document.getElementById('grammarVoiceStudioBtn');
+  const focusedTitleEl = document.getElementById('grammarFocusedTitle');
+  const focusedSubEl = document.getElementById('grammarFocusedSubtitle');
+  const focusedSearchInput = document.getElementById('grammarFocusedSearchInput');
+  const focusedVoiceBtn = document.getElementById('grammarFocusedVoiceStudioBtn');
   if (voiceStudioBtn) {
     voiceStudioBtn.style.display = (currentMode === 'en') ? 'inline-flex' : 'none';
   }
+  if (focusedVoiceBtn) {
+    focusedVoiceBtn.style.display = (currentMode === 'en') ? 'inline-flex' : 'none';
+  }
+  if (focusedSearchInput && searchInput && focusedSearchInput.value !== searchInput.value) {
+    focusedSearchInput.value = searchInput.value;
+  }
+
+  let nextTitle = '';
+  let nextSub = '';
+  let nextPlaceholder = '';
 
   if (currentMode === 'en') {
-    if (titleEl) titleEl.innerText = '💡 المرجع الشامل لقواعد اللغة الإنجليزية والوظائف اللغوية';
-    if (subTitleEl) subTitleEl.innerText = 'شرح وافٍ لكافة القواعد المقررة بالمنهج مع الصيغ النحوية، الأمثلة المنطوقة، وتدريبات الفهم الفورية.';
-    if (searchInput) searchInput.placeholder = 'ابحث في القواعد والأزمنة (مثلاً: Past, Present, Future, since, passive)...';
+    nextTitle = '💡 المرجع الشامل لقواعد اللغة الإنجليزية والوظائف اللغوية';
+    nextSub = 'شرح وافٍ لكافة القواعد المقررة بالمنهج مع الصيغ النحوية، الأمثلة المنطوقة، وتدريبات الفهم الفورية.';
+    nextPlaceholder = 'ابحث في القواعد والأزمنة (مثلاً: Past, Present, Future, since, passive)...';
   } else if (currentMode === 'ar') {
-    if (titleEl) titleEl.innerText = '💡 المرجع الشامل لقواعد اللغة العربية (الجزء الأول والثاني)';
-    if (subTitleEl) subTitleEl.innerText = 'شرح وافٍ لكافة القواعد النحوية والصرفية المقررة مع الضوابط والشواهد الإعرابية المعتمدة.';
-    if (searchInput) searchInput.placeholder = 'ابحث في القواعد النحوية والصرفية (مثلاً: الميزان الصرفي، الأسماء الخمسة، النداء، الفاعل)...';
+    nextTitle = '💡 المرجع الشامل لقواعد اللغة العربية (الجزء الأول والثاني)';
+    nextSub = 'شرح وافٍ لكافة القواعد النحوية والصرفية المقررة مع الضوابط والشواهد الإعرابية المعتمدة.';
+    nextPlaceholder = 'ابحث في القواعد النحوية والصرفية (مثلاً: الميزان الصرفي، الأسماء الخمسة، النداء، الفاعل)...';
   } else if (currentMode === 'is') {
-    if (titleEl) titleEl.innerText = '🕌 المرجع الشامل لأحكام التلاوة والضوابط الشرعية';
-    if (subTitleEl) subTitleEl.innerText = 'المرجع الوافي لأحكام التلاوة والتجويد، العقيدة، الحديث الشريف، الفقه، والآداب المقررة في منهج التربية الإسلامية.';
-    if (searchInput) searchInput.placeholder = 'ابحث في أحكام التلاوة والآداب والقواعد الفقهية (مثلاً: المد العارض، الصلاة، المعجزة)...';
+    nextTitle = '🕌 المرجع الشامل لأحكام التلاوة والضوابط الشرعية';
+    nextSub = 'المرجع الوافي لأحكام التلاوة والتجويد، العقيدة، الحديث الشريف، الفقه، والآداب المقررة في منهج التربية الإسلامية.';
+    nextPlaceholder = 'ابحث في أحكام التلاوة والآداب والقواعد الفقهية (مثلاً: المد العارض، الصلاة، المعجزة)...';
   } else if (currentMode === 'phy') {
-    if (titleEl) titleEl.innerText = '⚛️ المرجع الشامل لقوانين ومفاهيم الفيزياء (الصف الثاني المتوسط)';
-    if (subTitleEl) subTitleEl.innerText = 'المرجع الأساسي لقوانين الحركة والقوة، الشغل والقدرة والطاقة، الآلات البسيطة، الموجات والصوت، والضوء والمرايا والعدسات.';
-    if (searchInput) searchInput.placeholder = 'ابحث في قوانين ومفاهيم الفيزياء (مثلاً: نيوتن، الشغل، القدرة، العتلات، الصدى، الانكسار)...';
+    nextTitle = '⚛️ المرجع الشامل لقوانين ومفاهيم الفيزياء (الصف الثاني المتوسط)';
+    nextSub = 'المرجع الأساسي لقوانين الحركة والقوة، الشغل والقدرة والطاقة، الآلات البسيطة، الموجات والصوت، والضوء والمرايا والعدسات.';
+    nextPlaceholder = 'ابحث في قوانين ومفاهيم الفيزياء (مثلاً: نيوتن، الشغل، القدرة، العتلات، الصدى، الانكسار)...';
   } else if (currentMode === 'math') {
-    if (titleEl) titleEl.innerText = '📐 المرجع الشامل لقوانين ونظريات الرياضيات (الصف الثاني المتوسط)';
-    if (subTitleEl) subTitleEl.innerText = 'المرجع الأساسي لقوانين الأعداد والعمليات، الجبر والتحليل، حل المعادلات والمتباينات، نظريات الهندسة والمثلثات والمجسمات، الهندسة الإحداثية، والإحصاء والاحتمالات.';
-    if (searchInput) searchInput.placeholder = 'ابحث في قوانين ونظريات ومفاهيم الرياضيات (مثلاً: فيثاغورس، الميل، العامل المشترك، المتباينة، متوازي الأضلاع، الوسيط)...';
+    nextTitle = '📐 المرجع الشامل لقوانين ونظريات الرياضيات (الصف الثاني المتوسط)';
+    nextSub = 'المرجع الأساسي لقوانين الأعداد والعمليات، الجبر والتحليل، حل المعادلات والمتباينات، نظريات الهندسة والمثلثات والمجسمات، الهندسة الإحداثية، والإحصاء والاحتمالات.';
+    nextPlaceholder = 'ابحث في قوانين ونظريات ومفاهيم الرياضيات (مثلاً: فيثاغورس، الميل، العامل المشترك، المتباينة، متوازي الأضلاع، الوسيط)...';
   } else if (currentMode === 'bio') {
-    if (titleEl) titleEl.innerText = '🧬 بنك المفاهيم والقواعد البيولوجية الشامل';
-    if (subTitleEl) subTitleEl.innerText = 'المرجع العلمي المعتمد لمفاهيم علم التصنيف، خصائص الطليعيات والفطريات، النباتات والحيوانات، ودورات النظام البيئي والتوازن.';
-    if (searchInput) searchInput.placeholder = 'ابحث في المفاهيم البيولوجية (مثلاً: لينيوس، النوع، الأميبا، البراميسيوم، تعاقب الأجيال، الطيور، النيتروجين)...';
+    nextTitle = '🧬 بنك المفاهيم والقواعد البيولوجية الشامل';
+    nextSub = 'المرجع العلمي المعتمد لمفاهيم علم التصنيف، خصائص الطليعيات والفطريات، النباتات والحيوانات، ودورات النظام البيئي والتوازن.';
+    nextPlaceholder = 'ابحث في المفاهيم البيولوجية (مثلاً: لينيوس، النوع، الأميبا، البراميسيوم، تعاقب الأجيال، الطيور، النيتروجين)...';
   } else if (currentMode === 'chem') {
-    if (titleEl) titleEl.innerText = '🧪 المرجع الشامل لقواعد ومفاهيم الكيمياء (الصف الثاني المتوسط)';
-    if (subTitleEl) subTitleEl.innerText = 'المرجع الأساسي للبناء الذري، إلكترونات التكافؤ، الروابط الكيميائية، المعادلات وتفاعلاتها، المحاليل، والحوامض والقواعد والأملاح.';
-    if (searchInput) searchInput.placeholder = 'ابحث في مفاهيم وقواعد الكيمياء (مثلاً: إلكترونات التكافؤ، الرابطة التساهمية، موازنة المعادلة، الهيدروجيني، أرهينيوس)...';
+    nextTitle = '🧪 المرجع الشامل لقواعد ومفاهيم الكيمياء (الصف الثاني المتوسط)';
+    nextSub = 'المرجع الأساسي للبناء الذري، إلكترونات التكافؤ، الروابط الكيميائية، المعادلات وتفاعلاتها، المحاليل، والحوامض والقواعد والأملاح.';
+    nextPlaceholder = 'ابحث في مفاهيم وقواعد الكيمياء (مثلاً: إلكترونات التكافؤ، الرابطة التساهمية، موازنة المعادلة، الهيدروجيني، أرهينيوس)...';
   } else if (currentMode === 'social') {
-    if (titleEl) titleEl.innerText = '🌍 المرجع الشامل لمفاهيم ومصطلحات الاجتماعيات (الصف الثاني المتوسط)';
-    if (subTitleEl) subTitleEl.innerText = 'المرجع الأساسي للمفاهيم الجغرافية، الأقاليم والمناخ، الثروات والاقتصاد، أحوال العرب والجاهلية، وتاريخ وسيرة النبي ﷺ بمكة والمدينة المنورة.';
-    if (searchInput) searchInput.placeholder = 'ابحث في المفاهيم والمصطلحات والوقائع (مثلاً: طوبقال، الهلال الخصيب، حلف الفضول، دار الندوة، وثيقة المدينة)...';
+    nextTitle = '🌍 المرجع الشامل لمفاهيم ومصطلحات الاجتماعيات (الصف الثاني المتوسط)';
+    nextSub = 'المرجع الأساسي للمفاهيم الجغرافية، الأقاليم والمناخ، الثروات والاقتصاد، أحوال العرب والجاهلية، وتاريخ وسيرة النبي ﷺ بمكة والمدينة المنورة.';
+    nextPlaceholder = 'ابحث في المفاهيم والمصطلحات والوقائع (مثلاً: طوبقال، الهلال الخصيب، حلف الفضول، دار الندوة، وثيقة المدينة)...';
   }
+
+  if (titleEl && nextTitle) titleEl.innerText = nextTitle;
+  if (subTitleEl && nextSub) subTitleEl.innerText = nextSub;
+  if (searchInput && nextPlaceholder) searchInput.placeholder = nextPlaceholder;
+  if (focusedTitleEl && nextTitle) focusedTitleEl.innerText = nextTitle;
+  if (focusedSubEl && nextSub) focusedSubEl.innerText = nextSub;
+  if (focusedSearchInput && nextPlaceholder) focusedSearchInput.placeholder = nextPlaceholder;
 
   // التحميل الكسول لبيانات المادة عند الطلب قبل عرض قواعدها
   if (BUILTIN_CURRICULUM_IDS.has(currId) && !CurriculumLoader.isCurriculumLoaded(currId)) {

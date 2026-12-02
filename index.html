@@ -55,38 +55,36 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>النظام التعليمي التفاعلي الشامل <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v6.0.2 ✨</span></h1>
+          <h1>النظام التعليمي التفاعلي الشامل <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v6.1.0 ✨</span></h1>
           <p class="brand-author" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
 
-      <!-- أزرار التنقل الرئيسية بين وظائف المنظومة -->
-      <nav class="nav-tabs" id="mainHeaderNavTabs" role="tablist" aria-label="التنقل الرئيسي للنظام">
-        <button type="button" class="tab-btn active" id="tabBtn-dashboard" onclick="switchTab('dashboard')" data-tab="dashboard" role="tab" aria-selected="true" aria-controls="tab-dashboard">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          الرئيسية
+      <!-- أزرار التنقل الهجينة: رجوع + رئيسية + اختصارات بوابات صورية للحاسوب -->
+      <nav class="nav-tabs" id="mainHeaderNavTabs" aria-label="التنقل الرئيسي للنظام">
+        <button type="button" class="tab-btn global-back-btn hidden" id="globalBackBtn" onclick="goBackNav()" aria-label="رجوع إلى الخطوة السابقة" title="رجوع خطوة للخلف">
+          <span class="back-arrow-rtl" aria-hidden="true">→</span>
+          <span>رجوع</span>
         </button>
-        <button type="button" class="tab-btn" id="tabBtn-study" onclick="openSubjectTab(appData.currentCurriculumId || 3)" data-tab="study" role="tab" aria-selected="false" aria-controls="tab-study">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          قاعة المذاكرة
+        <button type="button" class="tab-btn active" id="globalHomeBtn" onclick="goHomeNav()" aria-pressed="true" aria-label="الواجهة الرئيسية للبوابات">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>الرئيسية</span>
         </button>
 
-        <button type="button" class="tab-btn" id="tabBtn-grammar" onclick="switchTab('grammar')" data-tab="grammar" role="tab" aria-selected="false" aria-controls="tab-grammar">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          بنك القواعد
-        </button>
-        <button type="button" class="tab-btn" id="tabBtn-exams" onclick="switchTab('exams')" data-tab="exams" role="tab" aria-selected="false" aria-controls="tab-exams">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          الامتحانات
-        </button>
-        <button type="button" class="tab-btn" onclick="openDigitalLibraryReader(appData.currentCurriculumId || 3, 1)" title="تصفح صفحات الكتب المدرسية الأصلية" aria-label="فتح المكتبة الرقمية">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          المكتبة الرقمية
-        </button>
-        <button type="button" class="tab-btn" id="tabBtn-settings" onclick="switchTab('settings')" data-tab="settings" role="tab" aria-selected="false" aria-controls="tab-settings">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          الإعدادات
-        </button>
+        <div class="header-quick-portals" role="group" aria-label="اختصار البوابات التعليمية">
+          <button type="button" class="tab-btn header-quick-portal-btn" data-portal="study" onclick="openVisualPortal('study')" aria-pressed="false" title="بوابة بيئة تعليمية (المناهج)">
+            <span>🎓</span><span>بيئة تعليمية</span>
+          </button>
+          <button type="button" class="tab-btn header-quick-portal-btn" data-portal="grammar" onclick="openVisualPortal('grammar')" aria-pressed="false" title="بوابة بنك القواعد">
+            <span>💡</span><span>القواعد</span>
+          </button>
+          <button type="button" class="tab-btn header-quick-portal-btn" data-portal="exams" onclick="openVisualPortal('exams')" aria-pressed="false" title="بوابة الامتحانات">
+            <span>📝</span><span>الامتحانات</span>
+          </button>
+          <button type="button" class="tab-btn header-quick-portal-btn" data-portal="library" onclick="openVisualPortal('library')" aria-pressed="false" title="بوابة المكتبة الرقمية">
+            <span>📖</span><span>المكتبة</span>
+          </button>
+        </div>
       </nav>
 
       <div class="header-actions-group">
@@ -102,11 +100,21 @@
           <span aria-hidden="true">🌙</span><span class="header-theme-label">ليلي</span>
         </button>
 
+        <!-- زر مركز التقارير السريع -->
+        <button type="button" class="btn btn-secondary btn-sm header-tool-icon-btn" onclick="openReportsCenterModal('progress')" aria-label="مركز التقارير والتصدير" title="مركز التقارير والتصدير">
+          <span aria-hidden="true">📊</span>
+        </button>
+
+        <!-- زر الإعدادات -->
+        <button type="button" class="btn btn-secondary btn-sm header-tool-icon-btn" id="tabBtn-settings" onclick="NavManager.navigate({ view: 'settings' })" aria-label="الإعدادات" title="الإعدادات وإمكانية الوصول">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+
         <!-- أزرار سريعة مصغرة للجوال -->
         <div class="mobile-header-actions">
           <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" id="mobileThemeToggleBtn" onclick="toggleThemeQuick()" aria-pressed="false" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي / النهاري">🌙</button>
-          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" onclick="openDigitalLibraryReader(appData.currentCurriculumId || 3, 1)" aria-label="فتح المكتبة الرقمية" title="المكتبة الرقمية">📖</button>
-          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" onclick="switchTab('settings')" aria-label="الإعدادات وإمكانية الوصول" title="الإعدادات">⚙️</button>
+          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" onclick="openReportsCenterModal('progress')" aria-label="مركز التقارير" title="التقارير">📊</button>
+          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" onclick="NavManager.navigate({ view: 'settings' })" aria-label="الإعدادات وإمكانية الوصول" title="الإعدادات">⚙️</button>
         </div>
 
         <!-- زر إيقاف الصوت السريع الطارئ (يظهر أثناء القراءة فقط) -->
@@ -131,68 +139,146 @@
   <!-- المحتوى الرئيسي -->
   <main id="mainContent" tabindex="-1">
 
-    <!-- 1. تبويب الرئيسية -->
-    <section id="tab-dashboard" role="tabpanel" aria-labelledby="tabBtn-dashboard">
-      <!-- 1. البانر الرئيسي المدمج والأنيق -->
-      <div class="hero-banner platform-hero-banner hero-banner-compact hero-banner-editorial">
-        <div class="hero-content-grid">
-          <div class="hero-text-col">
-            <div class="hero-eyebrow-pill">
-              <span>🌟</span> المنظومة الرقمية المعتمدة لوزارة التربية العراقية • 9 كتب • 1,251 صفحة
-            </div>
-            <h2>منظومة التعليم التفاعلي الشاملة</h2>
-            <p>
-              ادرس المناهج المعتمدة فصلاً فصلاً، واستمع للشروحات بالصوت البشري مع التتبع، وتدرّب على الامتحانات الوزارية والشهرية والحلول النموذجية في بيئة تعمل دون إنترنت 100%.
-            </p>
-            <div class="hero-actions">
-              <button type="button" class="btn-hero-primary" id="heroContinueStudyBtn" onclick="scrollToCurriculaPicker()">
-                <span class="hero-cta-icon" aria-hidden="true">📚</span>
-                <span id="heroContinueStudyLabel">استكشف المناهج وابدأ الدراسة</span>
-                <span class="hero-cta-arrow" aria-hidden="true">⌄</span>
-              </button>
-              <button type="button" class="btn-hero-secondary" onclick="openReportsCenterModal('progress')">
-                <span>📊</span> مركز التقارير والتصدير
-              </button>
-            </div>
-          </div>
+    <!-- شريط التنقل السياقي الدائم (رجوع + الرئيسية + مسار التنقل + مبدل المادة السريع) -->
+    <div id="globalContextNavBar" class="context-nav-bar hidden" role="navigation" aria-label="شريط التنقل السياقي">
+      <div class="context-nav-start">
+        <button type="button" class="btn btn-secondary btn-sm context-back-btn" onclick="goBackNav()" aria-label="رجوع إلى المرحلة السابقة" title="رجوع">
+          <span class="back-arrow-rtl" aria-hidden="true">→</span>
+          <span>رجوع</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm context-home-btn" onclick="goHomeNav()" aria-label="العودة للرئيسية" title="العودة لواجهة البوابات الرئيسية">
+          <span aria-hidden="true">🏠</span>
+          <span>الرئيسية</span>
+        </button>
+        <img id="contextPortalThumb" class="context-portal-thumb hidden" src="" alt="">
+        <nav id="contextBreadcrumb" class="context-breadcrumb" aria-label="مسار التنقل"></nav>
+      </div>
+      <div class="context-nav-end">
+        <div id="contextCrossLinks" class="context-cross-links hidden"></div>
+        <div id="contextSubjectSwitcherWrap" class="context-switcher-wrap hidden">
+          <label for="contextSubjectSwitcher" class="sr-only">تبديل المادة السريع</label>
+          <select id="contextSubjectSwitcher" class="context-subject-switcher" aria-label="تبديل المادة بسرعة" onchange="onContextSubjectSwitcherChange(this.value)"></select>
+        </div>
+      </div>
+    </div>
 
-          <div class="hero-media-col" aria-hidden="true">
-            <div class="hero-media-frame">
-              <img src="./book_images/atmosphere_classroom.jpeg" alt="أجواء الصف الدراسي والتعلم التفاعلي" loading="eager">
-              <div class="hero-media-caption">
-                <span>🎓</span> بيئة تعليمية تفاعلية • الصف الثاني المتوسط
+    <!-- 1. تبويب الرئيسية: واجهة البوابات الصورية الأربع والتدفق الموجي -->
+    <section id="tab-dashboard" role="tabpanel" aria-label="واجهة البوابات الصورية الرئيسية">
+      <!-- ترويسة ترحيبية مدمجة فوق الطية -->
+      <div id="portalHomeHeader" class="portal-home-header">
+        <div class="portal-home-header-main">
+          <div class="portal-home-eyebrow">
+            <span>🌟</span> المنظومة الرقمية المعتمدة لوزارة التربية العراقية • الصف الثاني المتوسط • 9 كتب • 1,251 صفحة
+          </div>
+          <h2>اختر بوابتك التعليمية للانطلاق</h2>
+          <p>انقر على أي صورة أدناه لتنساب أمامك المناهج والمواد بحركة متناغمة، ثم اختر مادتك للتركيز الكامل دون تشتيت.</p>
+        </div>
+        <div class="portal-home-header-actions">
+          <button type="button" class="btn btn-secondary btn-sm portal-reports-btn" onclick="openReportsCenterModal('progress')">
+            <span>📊</span> مركز التقارير والتصدير
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط المتابعة السريعة: تابع من حيث توقفت -->
+      <div id="portalResumeStrip" class="portal-resume-strip hidden" aria-live="polite"></div>
+
+      <!-- مسرح البوابات الصورية + لوحة المناهج المتموجة -->
+      <div id="visualPortalsStage" class="visual-portals-stage" data-stage-mode="home">
+        <div id="visualPortalsGrid" class="visual-portals-grid" role="region" aria-label="البوابات الصورية الرئيسية">
+          <!-- بوابة 1: بيئة تعليمية (المناهج والدروس) -->
+          <button type="button" class="portal-card" id="portalCard-study" data-portal="study" aria-expanded="false" onclick="openVisualPortal('study')">
+            <img src="./book_images/atmosphere_classroom.jpeg" alt="بيئة تعليمية تفاعلية" loading="eager">
+            <div class="portal-card-scrim" aria-hidden="true"></div>
+            <div class="portal-card-top">
+              <span class="portal-card-badge">9 كتب • 347 درساً</span>
+              <span class="portal-card-chip-icon" aria-hidden="true">🎓</span>
+            </div>
+            <div class="portal-card-bottom">
+              <h3>بيئة تعليمية</h3>
+              <p>المناهج الدراسية المعتمدة، القارئ الصوتي، والمعلم الذكي الموثق</p>
+              <div class="portal-card-cta-row">
+                <span class="portal-card-cta">اختر المنهج <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
+                <span class="portal-card-mini-icons" aria-hidden="true">📘 📙 🕌 ⚛️ 📐 🌍 🧪 🧬</span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </button>
 
-      <!-- 2. اختيار وتفعيل المناهج الدراسية التسعة مباشرة -->
-      <div style="margin-bottom: 1.75rem;" id="dashboardCurriculaSection">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
-          <div>
-            <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-light); color: var(--primary); padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; margin-bottom: 0.25rem;">
-              <span>⚡</span> اختر المادة الدراسية للبدء
+          <!-- بوابة 2: بنك القواعد والمفاهيم -->
+          <button type="button" class="portal-card" id="portalCard-grammar" data-portal="grammar" aria-expanded="false" onclick="openVisualPortal('grammar')">
+            <img src="./book_images/atmosphere_library.jpeg" alt="بنك القواعد والمفاهيم" loading="eager">
+            <div class="portal-card-scrim" aria-hidden="true"></div>
+            <div class="portal-card-top">
+              <span class="portal-card-badge">181 قاعدة • 8 مواد</span>
+              <span class="portal-card-chip-icon" aria-hidden="true">💡</span>
             </div>
-            <h3 style="font-size: 1.2rem; font-weight: 900; color: var(--slate-900); margin: 0;">المناهج والمقررات الدراسية المعتمدة (9 كتب)</h3>
+            <div class="portal-card-bottom">
+              <h3>بنك القواعد</h3>
+              <p>القواعد النحوية، القوانين الفيزيائية، النظريات الرياضية، والمفاهيم</p>
+              <div class="portal-card-cta-row">
+                <span class="portal-card-cta">تصفح القواعد <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
+                <span class="portal-card-mini-icons" aria-hidden="true">💡 43+18+15+18+22+13+24+28</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- بوابة 3: مركز الامتحانات والتقييم -->
+          <button type="button" class="portal-card" id="portalCard-exams" data-portal="exams" aria-expanded="false" onclick="openVisualPortal('exams')">
+            <img src="./book_images/atmosphere_exam.jpeg" alt="مركز الامتحانات والتدريب الوزاري" loading="eager">
+            <div class="portal-card-scrim" aria-hidden="true"></div>
+            <div class="portal-card-top">
+              <span class="portal-card-badge">26 نموذجاً • 640 سؤالاً</span>
+              <span class="portal-card-chip-icon" aria-hidden="true">📝</span>
+            </div>
+            <div class="portal-card-bottom">
+              <h3>مركز الامتحانات</h3>
+              <p>نماذج وزارية وشهرية بالحلول النموذجية واختبارات تدريبية فورية</p>
+              <div class="portal-card-cta-row">
+                <span class="portal-card-cta">ابدأ التدريب <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
+                <span class="portal-card-mini-icons" aria-hidden="true">🏆 26 نموذجاً • 640 سؤالاً</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- بوابة 4: المكتبة الرقمية المصورة -->
+          <button type="button" class="portal-card" id="portalCard-library" data-portal="library" aria-expanded="false" onclick="openVisualPortal('library')">
+            <img src="./book_images/atmosphere_digital_library.jpeg" alt="المكتبة الرقمية وصفحات الكتب الأصلية" loading="eager">
+            <div class="portal-card-scrim" aria-hidden="true"></div>
+            <div class="portal-card-top">
+              <span class="portal-card-badge">9 كتب • 1,251 صفحة</span>
+              <span class="portal-card-chip-icon" aria-hidden="true">📖</span>
+            </div>
+            <div class="portal-card-bottom">
+              <h3>المكتبة الرقمية</h3>
+              <p>تصفح صفحات الكتب المدرسية الأصلية عالية الدقة مع التكبير والاستماع</p>
+              <div class="portal-card-cta-row">
+                <span class="portal-card-cta">تصفح الكتب <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
+                <span class="portal-card-mini-icons" aria-hidden="true">📚 كتاب الطالب وكراس النشاط</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- لوحة ظهور المناهج والمواد بحركة موجية بجانب الصورة المختارة -->
+        <div id="portalWavePanel" class="portal-wave-panel hidden" role="region" aria-live="polite" aria-label="المناهج والمواد المتاحة في البوابة">
+          <div class="portal-wave-panel-header">
+            <div>
+              <h3 id="portalWavePanelTitle">اختر المادة الدراسية</h3>
+              <p id="portalWavePanelSubtitle">انقر على المادة للدخول في وضع التركيز الكامل</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm portal-wave-close-btn" onclick="goHomeNav()" title="إغلاق البوابة والعودة للبوابات الأربع">
+              <span>✕</span> كل البوابات
+            </button>
           </div>
-          <span style="font-size: 0.78rem; color: var(--slate-500); font-weight: 700;">انقر على أي مادة لمعاينة تفاصيلها وأدواتها</span>
-        </div>
-
-        <!-- شريط أزرار المناهج الدراسية المعتمدة (شبكة متوازنة 3×3) -->
-        <div class="curr-nav-buttons-bar" id="dashboardCurriculaQuickBar">
-          <!-- تتولد ديناميكياً بواسطة renderDashboardCurriculaQuickBar() -->
-        </div>
-
-        <!-- مساحة عرض تفاصيل وأزرار المنهج المختار -->
-        <div id="activeSubjectShowcase" class="is-empty">
-          <!-- تتولد ديناميكياً بواسطة renderActiveSubjectShowcase() -->
+          <div id="portalWaveSubjectsGrid" class="portal-wave-grid">
+            <!-- تتولد ديناميكياً بواسطة renderPortalWaveSubjects() -->
+          </div>
         </div>
       </div>
 
-      <!-- 3. إحصائيات المنصة الشاملة -->
-      <div style="margin-bottom: 1.5rem;">
-        <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--slate-900); margin: 0 0 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+      <!-- إحصائيات المنصة الشاملة (تختفي عند فتح بوابة لتركيز أكبر) -->
+      <div id="dashboardStatsSection" style="margin-top: 1.35rem; margin-bottom: 1.5rem;">
+        <h4 style="font-size: 1rem; font-weight: 800; color: var(--slate-900); margin: 0 0 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
           <span>📊</span> إحصائيات المنظومة التعليمية
         </h4>
         <div class="stats-grid">
@@ -243,12 +329,10 @@
             ✅ المنهج الوزاري المعتمد
           </span>
         </div>
-        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+        <div style="display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;">
+          <div id="studySubjectToolsStrip" class="study-subject-tools-strip"></div>
           <button type="button" class="btn btn-secondary btn-sm" id="studyQuickFontBtn" onclick="cycleQuickFontScale()" aria-label="تبديل حجم خط القراءة" title="تبديل حجم خط القراءة (100% / 112% / 125%)" style="font-size: 0.8rem; font-weight: 800;">
             <span>🔎</span> أ±
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('dashboard')" style="font-size: 0.8rem; font-weight: 700;">
-            <span>🏠</span> العودة للرئيسية
           </button>
         </div>
       </div>
@@ -473,8 +557,8 @@
     </section>
 
     <!-- 4. تبويب القواعد المهمة (Grammar & Rules) -->
-    <section id="tab-grammar" class="hidden" role="tabpanel" aria-labelledby="tabBtn-grammar">
-      <div class="section-visual-banner grammar-visual-banner">
+    <section id="tab-grammar" class="hidden" role="tabpanel" aria-label="بنك القواعد والمفاهيم">
+      <div class="section-visual-banner grammar-visual-banner" id="grammarVisualBanner">
         <div class="section-visual-main">
           <div>
             <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-light); color: var(--primary); padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; margin-bottom: 0.35rem;">
@@ -494,6 +578,20 @@
         <div class="section-visual-media" aria-hidden="true">
           <img src="./book_images/atmosphere_library.jpeg" alt="المكتبة المرجعية للقواعد والمفاهيم" loading="lazy">
           <span class="section-visual-pill">181 قاعدة • 8 مواد</span>
+        </div>
+      </div>
+
+      <!-- شريط التركيز النظيف لقواعد المادة المختارة (يظهر في وضع التركيز بدل الصورة وشريط المواد) -->
+      <div id="grammarFocusedHeader" class="focused-section-bar">
+        <div class="focused-section-title-col">
+          <h2 id="grammarFocusedTitle">💡 قواعد المادة المختارة</h2>
+          <p id="grammarFocusedSubtitle">وضع التركيز الصافي: تصفح القواعد والأمثلة أو ابحث فوراً</p>
+        </div>
+        <div class="focused-section-tools">
+          <button type="button" class="btn btn-secondary btn-sm" id="grammarFocusedVoiceStudioBtn" onclick="openVoiceStudioModal()" style="display: none; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.78rem; font-weight: 700;">
+            <span>🎙️</span> استوديو الصوت
+          </button>
+          <input type="text" id="grammarFocusedSearchInput" class="form-control grammar-search-input" aria-label="ابحث في قواعد المادة" placeholder="ابحث في قواعد هذه المادة..." oninput="syncGrammarSearchFromFocused(this.value)">
         </div>
       </div>
 
@@ -522,9 +620,9 @@
     </section>
 
     <!-- 5. تبويب نماذج الامتحانات والتقييم -->
-    <section id="tab-exams" class="hidden" role="tabpanel" aria-labelledby="tabBtn-exams">
+    <section id="tab-exams" class="hidden" role="tabpanel" aria-label="مركز الامتحانات والتقييم">
       <!-- رأس مركز الامتحانات -->
-      <div class="section-visual-banner exams-visual-banner">
+      <div class="section-visual-banner exams-visual-banner" id="examsVisualBanner">
         <div class="section-visual-main">
           <div>
             <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-light); color: var(--primary); padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; margin-bottom: 0.35rem;">
@@ -558,8 +656,29 @@
         </div>
       </div>
 
+      <!-- شريط التركيز النظيف لامتحانات المادة المختارة -->
+      <div id="examsFocusedHeader" class="focused-section-bar">
+        <div class="focused-section-title-col">
+          <h2 id="examsFocusedTitle">📝 مركز امتحانات المادة</h2>
+          <p id="examsFocusedSubtitle">نماذج وزارية وشهرية بالحلول النموذجية واختبار تدريبي فوري</p>
+        </div>
+        <div class="focused-section-tools">
+          <button type="button" class="btn btn-secondary btn-sm" id="examsFocusedVoiceStudioBtn" onclick="openVoiceStudioModal()" style="display: none; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.78rem; font-weight: 700;">
+            <span>🎙️</span> استوديو الصوت
+          </button>
+          <div class="past-exams-subnav" style="margin-bottom: 0;">
+            <button type="button" class="past-exams-subnav-btn active" id="btnSubtabPastExamsFocused" onclick="switchExamSubtab('past-exams')">
+              <span>📑</span> نماذج الامتحانات السابقة
+            </button>
+            <button type="button" class="past-exams-subnav-btn" id="btnSubtabInteractiveFocused" onclick="switchExamSubtab('interactive')">
+              <span>⚡</span> الاختبار التدريبي الفوري
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- شريط اختيار المادة الامتحانية -->
-      <div style="background: white; border: 1px solid var(--slate-200); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow-sm);">
+      <div id="examsSubjectSelectorBar" style="background: white; border: 1px solid var(--slate-200); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow-sm);">
         <span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.5rem;">اختر المادة الامتحانية:</span>
         <button type="button" id="btnExamSubjectBio" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('bio')" style="font-weight: 800; font-size: 0.78rem;">
           🧬 مادة علم الأحياء (نموذجان وزاري وفصلي)
@@ -910,7 +1029,7 @@
                 <div style="font-size: 0.75rem; color: var(--slate-500);">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
               </div>
             </div>
-            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v6.0.2</span>
+            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v6.1.0</span>
           </div>
           
           <p style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.6; margin-bottom: 1rem;">
@@ -935,7 +1054,7 @@
         <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem; font-size: 0.8rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
             <span style="font-weight: 700; color: var(--slate-800);">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v6.0.2</span>
+            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v6.1.0</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; color: var(--slate-600);">
             <span>المهندس المعد للنظام:</span>
@@ -944,7 +1063,7 @@
           
           <div style="background: #ffffff; border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.55rem;">
             <div style="font-size: 0.78rem; color: var(--slate-700); line-height: 1.6;">
-              <strong style="color: var(--primary);">آخر تحديث (v6.0.1):</strong> توظيف الصور التعليمية الثلاث بأسلوب احترافي في البانر الرئيسي والقواعد والامتحانات دون تكرار مداخل المنهج، وإصلاح انضغاط أزرار نافذة مراجعة الفصول ومنع خروج اللوحات الهندسية على شاشة الهاتف.
+              <strong style="color: var(--primary);">آخر تحديث (v6.1.0):</strong> تحويل المنظومة إلى بوابات صورية تفاعلية بحركة موجية RTL، مع وضع التركيز الكامل عند اختيار المادة، وشريط تنقل سياقي يضم زر الرجوع الحقيقي والرئيسية ومبدّل المادة السريع.
             </div>
             <div>
               <button type="button" class="btn btn-secondary btn-sm" onclick="showWhatsNewModal()" style="font-size: 0.78rem; font-weight: 800;">
@@ -965,7 +1084,7 @@
       <div style="font-weight: 700; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
         <span style="display: inline-block; width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v6.0.2</span>
+        <span class="version-badge" id="footerVersionBadge">v6.1.0</span>
       </div>
       <div style="font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 0.35rem 1rem; border-radius: 9999px; border: 1px solid rgba(79, 70, 229, 0.2);">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -978,23 +1097,23 @@
 
   <!-- شريط التنقل السفلي السريع للهواتف الذكية -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="التنقل السريع للجوال">
-    <button type="button" class="mobile-bottom-btn active" data-mobile-tab="dashboard" onclick="switchTab('dashboard')" aria-current="page">
+    <button type="button" class="mobile-bottom-btn active" data-mobile-view="home" onclick="goHomeNav()" aria-current="page">
       <span class="mb-icon" aria-hidden="true">🏠</span>
       <span class="mb-label">الرئيسية</span>
     </button>
-    <button type="button" class="mobile-bottom-btn" data-mobile-tab="study" onclick="openSubjectTab(appData.currentCurriculumId || 3)">
-      <span class="mb-icon" aria-hidden="true">📖</span>
-      <span class="mb-label">المذاكرة</span>
+    <button type="button" class="mobile-bottom-btn is-disabled" id="mobileBackBtn" onclick="goBackNav()" disabled>
+      <span class="mb-icon" aria-hidden="true">→</span>
+      <span class="mb-label">رجوع</span>
     </button>
     <button type="button" class="mobile-bottom-btn mobile-search-trigger" onclick="openGlobalSearchModal()" aria-label="فتح البحث الشامل">
       <span class="mb-icon" aria-hidden="true">🔍</span>
       <span class="mb-label">بحث</span>
     </button>
-    <button type="button" class="mobile-bottom-btn" data-mobile-tab="grammar" onclick="switchTab('grammar')">
+    <button type="button" class="mobile-bottom-btn" data-mobile-view="grammar" onclick="openVisualPortal('grammar')">
       <span class="mb-icon" aria-hidden="true">💡</span>
       <span class="mb-label">القواعد</span>
     </button>
-    <button type="button" class="mobile-bottom-btn" data-mobile-tab="exams" onclick="switchTab('exams')">
+    <button type="button" class="mobile-bottom-btn" data-mobile-view="exams" onclick="openVisualPortal('exams')">
       <span class="mb-icon" aria-hidden="true">📝</span>
       <span class="mb-label">الامتحانات</span>
     </button>
@@ -1442,7 +1561,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v6.0.2</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v6.1.0</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" onclick="dismissUpdateBanner()" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1470,13 +1589,13 @@
         <button type="button" onclick="closeWhatsNewModal()" aria-label="إغلاق نافذة ما الجديد" style="position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(255,255,255,0.18); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v6.0.2؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v6.1.0؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v6.0.2</span>
+          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v6.1.0</span>
         </div>
       </div>
 
@@ -1485,7 +1604,7 @@
         <div class="whatsnew-card" style="background: #eef2ff; border-color: #c7d2fe;">
           <div style="font-weight: 800; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
             <span>🚀</span>
-            <span id="whatsNewReleaseSummaryTitle">توظيف الهوية البصرية للصور التعليمية وإصلاح نافذة مراجعة الفصول وعرض الهاتف (v6.0.1)</span>
+            <span id="whatsNewReleaseSummaryTitle">معمارية البوابات الصورية التفاعلية بالحركة الموجية ونظام الرجوع الموحّد (v6.1.0)</span>
           </div>
           <div id="whatsNewFeatureList">
             <!-- تتولد ديناميكياً من version.json أو القائمة الافتراضية -->
@@ -1563,12 +1682,13 @@
   <!-- مؤشر التحميل الكسول للمناهج -->
   <div id="lazyLoadToast" class="lazy-toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- وحدات الجافاسكريبت المعيارية المنظمة (v5.4.0) -->
+  <!-- وحدات الجافاسكريبت المعيارية المنظمة (v6.1.0) -->
   <script src="js/config.js"></script>
   <script src="js/loader.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/a11y.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/navigation.js"></script>
   <script src="js/dashboard.js"></script>
   <script src="js/study.js"></script>
   <script src="js/tutor.js"></script>

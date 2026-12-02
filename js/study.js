@@ -367,14 +367,26 @@ function onCurriculumSelectChange(currId, skipRender = false) {
   renderDashboardCurriculaQuickBar();
   renderCurriculaTabsNav();
   syncStudySubjectContextBar(idNum);
+  if (typeof renderStudySubjectTools === 'function') {
+    renderStudySubjectTools(idNum);
+  }
   if (!skipRender) {
-    renderStudyView();
+    if (window.NavManager && !window.NavManager.isApplyingRoute && window.NavManager.state.view === 'study') {
+      window.NavManager.navigate({ view: 'study', subjectId: idNum });
+    } else {
+      renderStudyView();
+    }
   }
 }
 
 function selectCurriculumForStudy(currId) {
-  onCurriculumSelectChange(currId, true);
-  switchTab('study');
+  const idNum = Number(currId) || 3;
+  onCurriculumSelectChange(idNum, true);
+  if (window.NavManager && !window.NavManager.isApplyingRoute) {
+    window.NavManager.navigate({ view: 'study', subjectId: idNum });
+  } else {
+    switchTab('study');
+  }
 }
 
 function openSubjectTab(currId = 3) {
@@ -656,6 +668,14 @@ async function renderCurrentLessonContent(currId, chapters) {
 
   if (window.ReportManager && typeof window.ReportManager.recordLessonVisit === 'function') {
     window.ReportManager.recordLessonVisit(currId, activeLesson.id);
+  }
+  if (typeof saveLastResumeState === 'function') {
+    saveLastResumeState({
+      currId,
+      lessonId: activeLesson.id,
+      lessonTitle,
+      unitTitle
+    });
   }
 
   if (headerSpan) headerSpan.innerText = `${lessonTitle}`;

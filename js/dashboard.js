@@ -4,6 +4,8 @@
 // =========================================================================
 
 window.dashboardSelectedCurrId = null;
+window.activeVisualPortal = null;
+const LAST_RESUME_STORAGE_KEY = 'interactive_edu_last_resume';
 
 function resetHomeToNeutralState() {
   if (typeof audioPlayer !== 'undefined' && typeof audioPlayer.stop === 'function') {
@@ -13,13 +15,14 @@ function resetHomeToNeutralState() {
     closeMobileStudyDrawers(false);
   }
   window.dashboardSelectedCurrId = null;
+  window.activeVisualPortal = null;
   if (typeof appData === 'object' && appData) {
     appData.currentLessonId = null;
   }
   if (typeof saveData === 'function') {
     saveData();
   }
-  if (window.location.hash && window.location.hash !== '#dashboard') {
+  if (typeof NavManager === 'undefined' && window.location.hash && window.location.hash !== '#dashboard') {
     try {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     } catch (_) {}
@@ -351,6 +354,8 @@ function renderDashboard() {
 
   renderDashboardCurriculaQuickBar();
   renderActiveSubjectShowcase();
+  if (typeof renderPortalResumeStrip === 'function') renderPortalResumeStrip();
+  if (typeof renderPortalStage === 'function') renderPortalStage(window.activeVisualPortal || null);
 }
 
 // عرض بطاقات المناهج بأسلوب المنصات العالمية بدون تكرار
@@ -1505,8 +1510,12 @@ function updateGlobalSubjectContextBars(curr) {
   if (grammarIcon) grammarIcon.innerText = icon;
 
   const voiceStudioBtn = document.getElementById('grammarVoiceStudioBtn');
+  const focusedVoiceStudioBtn = document.getElementById('grammarFocusedVoiceStudioBtn');
   if (voiceStudioBtn) {
     voiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
+  }
+  if (focusedVoiceStudioBtn) {
+    focusedVoiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
   }
   const audioBar = document.getElementById('audioPlayerBar');
   if (audioBar) {
@@ -1520,7 +1529,310 @@ function updateGlobalSubjectContextBars(curr) {
   if (examsIcon) examsIcon.innerText = icon;
 
   const examsVoiceStudioBtn = document.getElementById('examsVoiceStudioBtn');
+  const examsFocusedVoiceBtn = document.getElementById('examsFocusedVoiceStudioBtn');
   if (examsVoiceStudioBtn) {
     examsVoiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
   }
+  if (examsFocusedVoiceBtn) {
+    examsFocusedVoiceBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
+  }
+}
+
+// =========================================================================
+// بوابات العرض الصورية والحركة الموجية وشريط المتابعة وأدوات التركيز (v6.1.0)
+// =========================================================================
+
+const PORTAL_GRAMMAR_CARDS = [
+  { mode: 'en', currId: 3, icon: '📘', title: 'اللغة الإنجليزية', badge: '43 قاعدة', meta: 'الأزمنة والوظائف اللغوية', accent: '#4f46e5', soft: '#eef2ff' },
+  { mode: 'ar', currId: 4, icon: '📚', title: 'اللغة العربية', badge: '18 قاعدة', meta: 'النحو والصرف والإملاء (الجزآن)', accent: '#059669', soft: '#ecfdf5' },
+  { mode: 'is', currId: 6, icon: '🕌', title: 'التربية الإسلامية', badge: '15 حكماً', meta: 'التلاوة والعقيدة والفقه والآداب', accent: '#0d9488', soft: '#f0fdfa' },
+  { mode: 'phy', currId: 7, icon: '⚛️', title: 'الفيزياء', badge: '18 قانوناً', meta: 'الحركة، الشغل، الآلات، الصوت والضوء', accent: '#0284c7', soft: '#f0f9ff' },
+  { mode: 'math', currId: 8, icon: '📐', title: 'الرياضيات', badge: '22 نظرية', meta: 'الجبر، الهندسة، الإحداثيات، الإحصاء', accent: '#7e22ce', soft: '#faf5ff' },
+  { mode: 'social', currId: 9, icon: '🌍', title: 'الاجتماعيات', badge: '13 مفهوماً', meta: 'الجغرافية الطبيعية والسيرة النبوية', accent: '#b45309', soft: '#fffbeb' },
+  { mode: 'chem', currId: 10, icon: '🧪', title: 'الكيمياء', badge: '24 مفهوماً', meta: 'الروابط، المعادلات، المحاليل، الحوامض', accent: '#059669', soft: '#ecfdf5' },
+  { mode: 'bio', currId: 11, icon: '🧬', title: 'علم الأحياء', badge: '28 مفهوماً', meta: 'التصنيف والممالك والتوازن البيئي', accent: '#16a34a', soft: '#f0fdf4' }
+];
+
+const PORTAL_EXAMS_CARDS = [
+  { mode: 'en', currId: 3, icon: '📘', title: 'اللغة الإنجليزية', badge: '5 نماذج', meta: 'وزاري وفصلي + اختبار تفاعلي', accent: '#4f46e5', soft: '#eef2ff' },
+  { mode: 'ar', currId: 4, icon: '📚', title: 'اللغة العربية', badge: '4 نماذج', meta: 'القواعد والمطالعة والإملاء', accent: '#059669', soft: '#ecfdf5' },
+  { mode: 'is', currId: 6, icon: '🕌', title: 'التربية الإسلامية', badge: '4 نماذج', meta: 'القرآن والحديث والفقه والسيرة', accent: '#0d9488', soft: '#f0fdfa' },
+  { mode: 'phy', currId: 7, icon: '⚛️', title: 'الفيزياء', badge: '5 نماذج', meta: 'مسائل وتعاليل وقوانين الحركة والضوء', accent: '#0284c7', soft: '#f0f9ff' },
+  { mode: 'math', currId: 8, icon: '📐', title: 'الرياضيات', badge: 'نموذجان', meta: 'وزاري وفصلي + مسائل شاملة', accent: '#7e22ce', soft: '#faf5ff' },
+  { mode: 'soc', currId: 9, icon: '🌍', title: 'الاجتماعيات', badge: 'نموذجان', meta: 'الجغرافية والتاريخ والسيرة النبوية', accent: '#b45309', soft: '#fffbeb' },
+  { mode: 'chem', currId: 10, icon: '🧪', title: 'الكيمياء', badge: 'نموذجان', meta: 'المعادلات والروابط والمحاليل', accent: '#059669', soft: '#ecfdf5' },
+  { mode: 'bio', currId: 11, icon: '🧬', title: 'علم الأحياء', badge: 'نموذجان', meta: 'التصنيف والممالك والبيئة', accent: '#16a34a', soft: '#f0fdf4' }
+];
+
+const PORTAL_BOOK_IDS = [3, 4, 5, 6, 7, 8, 9, 10, 11];
+
+function saveLastResumeState(info) {
+  if (!info || !info.currId) return;
+  try {
+    const payload = {
+      currId: Number(info.currId),
+      lessonId: info.lessonId ? Number(info.lessonId) : null,
+      lessonTitle: String(info.lessonTitle || ''),
+      unitTitle: String(info.unitTitle || ''),
+      ts: Date.now()
+    };
+    localStorage.setItem(LAST_RESUME_STORAGE_KEY, JSON.stringify(payload));
+  } catch (_) {}
+}
+
+function getLastResumeState() {
+  try {
+    const raw = localStorage.getItem(LAST_RESUME_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.currId) return null;
+    return parsed;
+  } catch (_) {
+    return null;
+  }
+}
+
+function resumeLastStudyPosition() {
+  const last = getLastResumeState();
+  if (!last || !last.currId) {
+    openVisualPortal('study');
+    return;
+  }
+  if (typeof appData === 'object' && appData) {
+    appData.currentCurriculumId = Number(last.currId);
+    if (last.lessonId) appData.currentLessonId = Number(last.lessonId);
+    if (typeof saveData === 'function') saveData();
+  }
+  if (window.NavManager && typeof window.NavManager.navigate === 'function') {
+    window.NavManager.navigate({ view: 'study', subjectId: Number(last.currId) });
+  } else if (typeof openSubjectTab === 'function') {
+    openSubjectTab(Number(last.currId));
+  }
+}
+
+function renderPortalResumeStrip() {
+  const strip = document.getElementById('portalResumeStrip');
+  if (!strip) return;
+  const last = getLastResumeState();
+  if (!last || !last.currId || window.activeVisualPortal) {
+    strip.classList.add('hidden');
+    strip.innerHTML = '';
+    return;
+  }
+  const cfg = SUBJECT_SHOWCASE_CONFIG[Number(last.currId)];
+  const subjName = cfg ? cfg.shortName : 'المادة الدراسية';
+  const subjIcon = cfg ? cfg.icon : '📘';
+  const lessonPart = last.lessonTitle ? ` — ${escapeHtml(last.lessonTitle)}` : '';
+
+  strip.classList.remove('hidden');
+  strip.innerHTML = `
+    <div class="resume-strip-info">
+      <span class="resume-strip-pill">▶️ تابع من حيث توقفت</span>
+      <span class="resume-strip-label">${subjIcon} <strong>${escapeHtml(subjName)}</strong>${lessonPart}</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm resume-strip-btn" onclick="resumeLastStudyPosition()">
+      <span>متابعة المذاكرة</span>
+      <span aria-hidden="true">←</span>
+    </button>
+  `;
+}
+
+function renderPortalStage(activePortalId) {
+  const stage = document.getElementById('visualPortalsStage');
+  const wavePanel = document.getElementById('portalWavePanel');
+  const waveGrid = document.getElementById('portalWaveSubjectsGrid');
+  const panelTitle = document.getElementById('portalWavePanelTitle');
+  const panelSub = document.getElementById('portalWavePanelSubtitle');
+  const homeHeader = document.getElementById('portalHomeHeader');
+  const statsSection = document.getElementById('dashboardStatsSection');
+  const resumeStrip = document.getElementById('portalResumeStrip');
+  if (!stage || !wavePanel || !waveGrid) return;
+
+  const portalMetaMap = (window.NavManager && window.NavManager.PORTAL_CONFIG) ? window.NavManager.PORTAL_CONFIG : {};
+  const isExpanded = Boolean(activePortalId && portalMetaMap[activePortalId]);
+
+  stage.setAttribute('data-stage-mode', isExpanded ? 'expanded' : 'home');
+  if (homeHeader) homeHeader.classList.toggle('hidden', isExpanded);
+  if (statsSection) statsSection.classList.toggle('hidden', isExpanded);
+  if (resumeStrip) {
+    if (isExpanded) resumeStrip.classList.add('hidden');
+    else renderPortalResumeStrip();
+  }
+
+  document.querySelectorAll('#visualPortalsGrid .portal-card').forEach(card => {
+    const pid = card.getAttribute('data-portal');
+    const isThis = isExpanded && (pid === activePortalId);
+    card.classList.toggle('is-portal-active', isThis);
+    card.classList.toggle('is-portal-hidden', isExpanded && !isThis);
+    card.setAttribute('aria-expanded', isThis ? 'true' : 'false');
+  });
+
+  if (!isExpanded) {
+    wavePanel.classList.add('hidden');
+    waveGrid.innerHTML = '';
+    return;
+  }
+
+  const portalMeta = portalMetaMap[activePortalId];
+  if (panelTitle) panelTitle.innerText = `${portalMeta.icon} ${portalMeta.title}`;
+  if (panelSub) panelSub.innerText = portalMeta.instruction;
+
+  const remembered = (window.NavManager && typeof window.NavManager.getRememberedSubject === 'function')
+    ? window.NavManager.getRememberedSubject(activePortalId)
+    : null;
+
+  let cardsHtml = '';
+
+  if (activePortalId === 'study') {
+    const customCurrs = (appData.curriculums || []).filter(c =>
+      c && typeof BUILTIN_CURRICULUM_IDS !== 'undefined' && !BUILTIN_CURRICULUM_IDS.has(Number(c.id)) && Number(c.id) !== 1
+    );
+    const items = PORTAL_BOOK_IDS.map(id => {
+      const cfg = SUBJECT_SHOWCASE_CONFIG[id];
+      return {
+        id,
+        icon: cfg.icon,
+        title: cfg.shortName,
+        meta: cfg.metaBadge,
+        badge: cfg.coverPagesText,
+        coverSrc: cfg.coverSrc,
+        accent: cfg.accent,
+        soft: cfg.accentSoft
+      };
+    }).concat(customCurrs.map(c => ({
+      id: Number(c.id),
+      icon: '📘',
+      title: c.name,
+      meta: c.grade || 'منهج مضاف',
+      badge: 'محلي',
+      coverSrc: '',
+      accent: '#4f46e5',
+      soft: '#eef2ff'
+    })));
+
+    cardsHtml = items.map((item, idx) => {
+      const isLast = Number(remembered) === Number(item.id);
+      return `
+        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" onclick="selectSubjectFromPortal('study', ${item.id})">
+          <div class="portal-wave-card-thumb">
+            ${item.coverSrc ? `<img src="${item.coverSrc}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none';">` : `<span>${item.icon}</span>`}
+          </div>
+          <div class="portal-wave-card-body">
+            <div class="portal-wave-card-top">
+              <strong>${item.icon} ${escapeHtml(item.title)}</strong>
+              ${isLast ? '<span class="wave-last-pill">آخر زيارة</span>' : `<span class="wave-meta-pill">${escapeHtml(item.badge)}</span>`}
+            </div>
+            <div class="portal-wave-card-sub">${escapeHtml(item.meta)}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  } else if (activePortalId === 'grammar') {
+    cardsHtml = PORTAL_GRAMMAR_CARDS.map((item, idx) => {
+      const isLast = remembered === item.mode;
+      return `
+        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" onclick="selectSubjectFromPortal('grammar', '${item.mode}')">
+          <div class="portal-wave-card-icon">${item.icon}</div>
+          <div class="portal-wave-card-body">
+            <div class="portal-wave-card-top">
+              <strong>${escapeHtml(item.title)}</strong>
+              ${isLast ? '<span class="wave-last-pill">آخر زيارة</span>' : `<span class="wave-meta-pill">${escapeHtml(item.badge)}</span>`}
+            </div>
+            <div class="portal-wave-card-sub">${escapeHtml(item.meta)}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  } else if (activePortalId === 'exams') {
+    cardsHtml = PORTAL_EXAMS_CARDS.map((item, idx) => {
+      const isLast = remembered === item.mode;
+      return `
+        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" onclick="selectSubjectFromPortal('exams', '${item.mode}')">
+          <div class="portal-wave-card-icon">${item.icon}</div>
+          <div class="portal-wave-card-body">
+            <div class="portal-wave-card-top">
+              <strong>${escapeHtml(item.title)}</strong>
+              ${isLast ? '<span class="wave-last-pill">آخر زيارة</span>' : `<span class="wave-meta-pill">${escapeHtml(item.badge)}</span>`}
+            </div>
+            <div class="portal-wave-card-sub">${escapeHtml(item.meta)}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  } else if (activePortalId === 'library') {
+    cardsHtml = PORTAL_BOOK_IDS.map((id, idx) => {
+      const cfg = SUBJECT_SHOWCASE_CONFIG[id];
+      const isLast = Number(remembered) === id;
+      const defaultPage = (id === 3 || id === 6 || id === 8 || id === 9 || id === 11) ? 4 : (id === 7 || id === 10 ? 5 : 1);
+      const isEng = (id === 3);
+      return `
+        <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" onclick="selectLibraryBookFromPortal(${id}, ${defaultPage}, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLibraryBookFromPortal(${id}, ${defaultPage}, 'student');}">
+          <div class="portal-wave-card-thumb">
+            <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" loading="lazy" onerror="this.style.display='none';">
+          </div>
+          <div class="portal-wave-card-body">
+            <div class="portal-wave-card-top">
+              <strong>${cfg.icon} ${escapeHtml(cfg.shortName)}</strong>
+              ${isLast ? '<span class="wave-last-pill">آخر كتاب</span>' : `<span class="wave-meta-pill">${escapeHtml(cfg.coverPagesText)}</span>`}
+            </div>
+            <div class="portal-wave-card-sub">${isEng ? 'كتاب الطالب (SB) وكراس النشاط (AB)' : 'تصفح صفحات الكتاب الأصلية بالصوت والتكبير'}</div>
+            ${isEng ? `
+              <div class="wave-lib-subbtns">
+                <button type="button" class="wave-lib-pill" onclick="event.stopPropagation(); selectLibraryBookFromPortal(3, 4, 'student')">📖 الطالب SB</button>
+                <button type="button" class="wave-lib-pill" onclick="event.stopPropagation(); selectLibraryBookFromPortal(3, 4, 'activity')">📝 الكراس AB</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  waveGrid.innerHTML = cardsHtml;
+  wavePanel.classList.remove('hidden');
+  wavePanel.classList.remove('wave-retrigger');
+  void wavePanel.offsetWidth;
+  wavePanel.classList.add('wave-retrigger');
+}
+
+function selectSubjectFromPortal(portalId, targetVal) {
+  if (window.NavManager && typeof window.NavManager.rememberSubject === 'function') {
+    window.NavManager.rememberSubject(portalId, targetVal);
+  }
+  if (portalId === 'study') {
+    if (typeof openSubjectTab === 'function') openSubjectTab(Number(targetVal));
+  } else if (portalId === 'grammar') {
+    if (window.NavManager) window.NavManager.navigate({ view: 'grammar', mode: String(targetVal) });
+  } else if (portalId === 'exams') {
+    if (window.NavManager) window.NavManager.navigate({ view: 'exams', mode: String(targetVal) });
+  }
+}
+
+function selectLibraryBookFromPortal(currId, pageNum, bookType) {
+  if (window.NavManager && typeof window.NavManager.rememberSubject === 'function') {
+    window.NavManager.rememberSubject('library', Number(currId));
+  }
+  if (typeof openDigitalLibraryReader === 'function') {
+    openDigitalLibraryReader(Number(currId), Number(pageNum) || 1, bookType || 'student');
+  }
+}
+
+function renderStudySubjectTools(currId) {
+  const strip = document.getElementById('studySubjectToolsStrip');
+  if (!strip) return;
+  const cfg = SUBJECT_SHOWCASE_CONFIG[Number(currId)];
+  if (!cfg || !Array.isArray(cfg.actions)) {
+    strip.innerHTML = '';
+    return;
+  }
+  // عرض أزرار الأدوات المتخصصة للمادة (المراجعات، الأطلس، الكتاب) داخل شريط سياق قاعة المذاكرة
+  const relevant = cfg.actions.filter(a =>
+    a && a.onclick && !a.onclick.includes("switchTab('grammar')") && !a.onclick.includes("switchTab('exams')")
+  );
+  strip.innerHTML = relevant.map(act => `
+    <button type="button" class="btn btn-secondary btn-sm study-tool-pill" onclick="${act.onclick}" title="${escapeHtml(act.title || act.label)}">
+      <span>${act.icon}</span>
+      <span>${escapeHtml(act.label)}</span>
+    </button>
+  `).join('');
 }

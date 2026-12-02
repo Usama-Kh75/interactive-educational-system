@@ -685,12 +685,32 @@ function inferExamSubjectFromExamId(examId) {
 }
 
 // تبديل المادة الامتحانية في مركز الامتحانات
-async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null) {
+async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null, options = {}) {
   const reqToken = ++examsRenderToken;
   if (mode === 'auto') {
     mode = resolveCurriculumToExamSubject(appData.currentCurriculumId);
   }
   currentExamSubjectMode = mode;
+
+  if (!options.skipNavSync && window.NavManager && !window.NavManager.isApplyingRoute && window.NavManager.state.view === 'exams') {
+    window.NavManager.navigate({ view: 'exams', mode, examId: targetExamId || null });
+    return;
+  }
+
+  const examSubjectTitles = {
+    en: '📘 مركز امتحانات اللغة الإنجليزية',
+    ar: '📚 مركز امتحانات اللغة العربية',
+    is: '🕌 مركز امتحانات التربية الإسلامية',
+    phy: '⚛️ مركز امتحانات الفيزياء',
+    math: '📐 مركز امتحانات الرياضيات',
+    soc: '🌍 مركز امتحانات الاجتماعيات',
+    chem: '🧪 مركز امتحانات الكيمياء',
+    bio: '🧬 مركز امتحانات علم الأحياء'
+  };
+  const examsFocusedTitle = document.getElementById('examsFocusedTitle');
+  if (examsFocusedTitle) examsFocusedTitle.innerText = examSubjectTitles[mode] || '📝 مركز الامتحانات والتقييم';
+  const examsFocusedVoiceBtn = document.getElementById('examsFocusedVoiceStudioBtn');
+  if (examsFocusedVoiceBtn) examsFocusedVoiceBtn.style.display = (mode === 'en') ? 'inline-flex' : 'none';
 
   // تحديث مظهر أزرار المواد فوراً
   const subjectModes = ['bio', 'chem', 'soc', 'math', 'phy', 'is', 'ar', 'en'];
@@ -707,6 +727,18 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
   // مزامنة اختيار المادة مع الاختبار التفاعلي المنهجي عند النقر المباشر أثناء فتح تبويب الاختبار الفوري
   const examModeToCurrId = { en: 3, ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
   const mappedCurrId = examModeToCurrId[mode] || 3;
+  appData.currentCurriculumId = mappedCurrId;
+  if (typeof saveData === 'function') saveData();
+  if (typeof updateGlobalSubjectContextBars === 'function') {
+    const activeCurrObj = (appData.curriculums || []).find(c => Number(c.id) === mappedCurrId) || { id: mappedCurrId };
+    updateGlobalSubjectContextBars(activeCurrObj);
+  }
+  if (window.NavManager && window.NavManager.state.view === 'exams' && !window.NavManager.isApplyingRoute) {
+    window.NavManager.rememberSubject('exams', mode);
+    window.NavManager.state.mode = mode;
+    window.NavManager.state.subjectId = mappedCurrId;
+    window.NavManager.syncNavigationUI();
+  }
   const quizContainer = document.getElementById('interactiveQuizViewContainer');
   if (userExplicit && quizContainer && !quizContainer.classList.contains('hidden')) {
     const subSelect = document.getElementById('quizSubjectSelect');
@@ -1048,18 +1080,24 @@ async function switchExamSubtab(subtab, skipAutoLoad = false) {
   const quizContainer = document.getElementById('interactiveQuizViewContainer');
   const btnPast = document.getElementById('btnSubtabPastExams');
   const btnQuiz = document.getElementById('btnSubtabInteractive');
+  const btnPastFocused = document.getElementById('btnSubtabPastExamsFocused');
+  const btnQuizFocused = document.getElementById('btnSubtabInteractiveFocused');
 
   if (subtab === 'past-exams') {
     if (pastContainer) pastContainer.classList.remove('hidden');
     if (quizContainer) quizContainer.classList.add('hidden');
     if (btnPast) btnPast.classList.add('active');
     if (btnQuiz) btnQuiz.classList.remove('active');
+    if (btnPastFocused) btnPastFocused.classList.add('active');
+    if (btnQuizFocused) btnQuizFocused.classList.remove('active');
     renderPastExam(currentSelectedPastExamId);
   } else {
     if (pastContainer) pastContainer.classList.add('hidden');
     if (quizContainer) quizContainer.classList.remove('hidden');
     if (btnPast) btnPast.classList.remove('active');
     if (btnQuiz) btnQuiz.classList.add('active');
+    if (btnPastFocused) btnPastFocused.classList.remove('active');
+    if (btnQuizFocused) btnQuizFocused.classList.add('active');
 
     if (!skipAutoLoad) {
       const reqToken = ++quizLoadToken;
@@ -1081,9 +1119,16 @@ async function switchExamSubtab(subtab, skipAutoLoad = false) {
 
 async function openPastExamsTab(examId) {
   if (examId) {
-    switchTab('exams', { skipExamsRender: true });
-    await switchExamSubtab('past-exams', true);
-    await selectPastExam(examId);
+    const inferredMode = inferExamSubjectFromExamId(examId);
+    if (window.NavManager && !window.NavManager.isApplyingRoute) {
+      await window.NavManager.navigate({ view: 'exams', mode: inferredMode, examId });
+      await switchExamSubtab('past-exams', true);
+      await selectPastExam(examId);
+    } else {
+      switchTab('exams', { skipExamsRender: true });
+      await switchExamSubtab('past-exams', true);
+      await selectPastExam(examId);
+    }
   } else {
     switchTab('exams');
     await switchExamSubtab('past-exams');
