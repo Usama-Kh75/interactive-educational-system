@@ -605,15 +605,113 @@ window.ReportManager = (() => {
   // -----------------------------------------------------------------------
   // 3. تجميع بيانات التقرير حسب النوع (progress | audit | lesson | quiz | exam | review)
   // -----------------------------------------------------------------------
+  function getAppDataSafe() {
+    if (typeof appData !== 'undefined' && appData) return appData;
+    return window.appData || null;
+  }
+
+  function getActiveQuizQuestionsSafe() {
+    if (Array.isArray(window.currentQuizQuestions)) return window.currentQuizQuestions;
+    if (typeof currentQuizQuestions !== 'undefined' && Array.isArray(currentQuizQuestions)) return currentQuizQuestions;
+    return [];
+  }
+
+  function getActiveQuizAnswersSafe() {
+    if (window.selectedQuizAnswers && typeof window.selectedQuizAnswers === 'object') return window.selectedQuizAnswers;
+    if (typeof selectedQuizAnswers !== 'undefined' && selectedQuizAnswers && typeof selectedQuizAnswers === 'object') return selectedQuizAnswers;
+    return {};
+  }
+
+  function getActiveQuizMetaSafe() {
+    if (typeof currentQuizMeta !== 'undefined' && currentQuizMeta) return currentQuizMeta;
+    if (window.currentQuizMeta) return window.currentQuizMeta;
+    return { title: 'الاختبار التفاعلي', subjectName: '', currId: 3 };
+  }
+
+  function getLessonBankDiagrams(currId, lesson) {
+    const cid = Number(currId);
+    const lid = lesson ? lesson.id : null;
+    if (!lid) return [];
+    let list = [];
+    if (cid === 3 && typeof window.getEnglishDiagramsForLesson === 'function') list = window.getEnglishDiagramsForLesson(lid);
+    else if ((cid === 4 || cid === 5) && typeof window.getArabicDiagramsForLesson === 'function') list = window.getArabicDiagramsForLesson(lid);
+    else if (cid === 6 && typeof window.getIslamicDiagramsForLesson === 'function') list = window.getIslamicDiagramsForLesson(lid);
+    else if (cid === 7 && typeof window.getPhysicsDiagram === 'function') {
+      const p = window.getPhysicsDiagram(lid);
+      list = p ? [p] : [];
+    } else if (cid === 8 && typeof window.getMathDiagramsForLesson === 'function') list = window.getMathDiagramsForLesson(lid);
+    else if (cid === 9 && typeof window.getSocialDiagramsForLesson === 'function') list = window.getSocialDiagramsForLesson(lid);
+    else if (cid === 10 && typeof window.getChemistryDiagramsForLesson === 'function') list = window.getChemistryDiagramsForLesson(lid);
+    else if (cid === 11 && typeof window.getBiologyDiagramsForLesson === 'function') list = window.getBiologyDiagramsForLesson(lid);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function findBankDiagramById(currId, diagId) {
+    if (!diagId) return null;
+    if (window.InlineDiagramEngine && typeof window.InlineDiagramEngine.findBankDiagram === 'function') {
+      const sKey = window.InlineDiagramEngine.getSubjectKey(currId);
+      const found = sKey ? window.InlineDiagramEngine.findBankDiagram(sKey, diagId) : null;
+      if (found) return { ...found, subjectKey: sKey, isDynamic: false };
+    }
+    const pools = [
+      ['english', window.ENGLISH_DIAGRAMS],
+      ['arabic', window.ARABIC_DIAGRAMS],
+      ['islamic', window.ISLAMIC_DIAGRAMS],
+      ['physics', window.PHYSICS_DIAGRAMS],
+      ['math', window.MATH_DIAGRAMS],
+      ['social', window.SOCIAL_DIAGRAMS],
+      ['chemistry', window.CHEMISTRY_DIAGRAMS],
+      ['biology', window.BIOLOGY_DIAGRAMS]
+    ];
+    for (const [sKey, pool] of pools) {
+      if (Array.isArray(pool)) {
+        const hit = pool.find(d => d && d.id === diagId);
+        if (hit) return { ...hit, subjectKey: sKey, isDynamic: false };
+      }
+    }
+    return null;
+  }
+
+  async function ensureDiagramsForReportType(type) {
+    if (!window.CurriculumLoader) return;
+    if (type === 'lesson') {
+      const ad = getAppDataSafe();
+      const currId = Number((ad && ad.currentCurriculumId) || 3);
+      if (typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function') {
+        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: true, silent: true });
+      }
+    } else if (type === 'quiz') {
+      const meta = getActiveQuizMetaSafe();
+      const currId = Number(meta.currId || 3);
+      if (typeof window.CurriculumLoader.ensureDiagramsLoaded === 'function') {
+        await window.CurriculumLoader.ensureDiagramsLoaded(currId, { silent: true });
+      }
+    } else if (type === 'exam') {
+      const ctx = (typeof getActivePastExamContext === 'function') ? getActivePastExamContext() : null;
+      const modeMap = { en: 3, ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
+      const currId = (ctx && modeMap[ctx.mode]) || 3;
+      if (typeof window.CurriculumLoader.ensureDiagramsLoaded === 'function') {
+        await window.CurriculumLoader.ensureDiagramsLoaded(currId, { silent: true });
+      }
+    } else if (type === 'review') {
+      const ctx = (typeof getActiveChapterReviewContext === 'function') ? getActiveChapterReviewContext() : null;
+      const currId = ctx && ctx.cfg ? Number(ctx.cfg.currId) : null;
+      if (currId && typeof window.CurriculumLoader.ensureDiagramsLoaded === 'function') {
+        await window.CurriculumLoader.ensureDiagramsLoaded(currId, { silent: true });
+      }
+    }
+  }
+
   function getActiveLessonSnapshot(includeSolutions = true) {
-    const currId = Number((window.appData && window.appData.currentCurriculumId) || 3);
-    const currObj = (window.appData && Array.isArray(window.appData.curriculums))
-      ? window.appData.curriculums.find(c => Number(c.id) === currId)
+    const ad = getAppDataSafe();
+    const currId = Number((ad && ad.currentCurriculumId) || 3);
+    const currObj = (ad && Array.isArray(ad.curriculums))
+      ? ad.curriculums.find(c => Number(c.id) === currId)
       : null;
     const chapters = (typeof getCurriculumChapters === 'function') ? getCurriculumChapters(currId) : [];
     let activeChapter = null;
     let activeLesson = null;
-    const targetLessonId = window.appData ? window.appData.currentLessonId : null;
+    const targetLessonId = ad ? ad.currentLessonId : null;
 
     for (const ch of chapters) {
       for (const l of (ch.lessons || [])) {
@@ -784,7 +882,7 @@ window.ReportManager = (() => {
       return `
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">التدقيق المنهجي الحي لمحتوى النظام (${typeof CURRENT_VERSION_LABEL !== 'undefined' ? CURRENT_VERSION_LABEL : 'v5.4.0'})</div>
+            <div class="report-doc-kicker">التدقيق المنهجي الحي لمحتوى النظام (${typeof CURRENT_VERSION_LABEL !== 'undefined' ? CURRENT_VERSION_LABEL : 'v6.6.0'})</div>
             <h2>تقرير مقارنة المناهج التسعة بالمادة المعروضة</h2>
             <div class="report-doc-meta"><span><strong>تاريخ الفحص:</strong> ${getEscaped(formatDateAr(audit.generatedAt))}</span></div>
           </div>
@@ -804,8 +902,8 @@ window.ReportManager = (() => {
             <div class="report-kpi-lbl">إجمالي الأسئلة والحلول التفاعلية</div>
           </div>
           <div class="report-kpi-card">
-            <div class="report-kpi-val">${audit.totals.chapterQuizQuestions}</div>
-            <div class="report-kpi-lbl">أسئلة اختبارات الفصول</div>
+            <div class="report-kpi-val">${audit.totals.chapterQuizQuestions} (${audit.totals.diagrams} SVG)</div>
+            <div class="report-kpi-lbl">اختبارات الفصول واللوحات المتجهية</div>
           </div>
           <div class="report-kpi-card">
             <div class="report-kpi-val">${audit.totals.diskImages}</div>
@@ -824,6 +922,7 @@ window.ReportManager = (() => {
               <th>الأسئلة المجابة</th>
               <th>حلول نافذة المراجعة</th>
               <th>اختبارات الفصول</th>
+              <th>لوحات SVG</th>
               <th>صور الكتاب</th>
               <th>التقييم</th>
             </tr>
@@ -838,6 +937,7 @@ window.ReportManager = (() => {
                 <td>${r.answeredQuestionsCount} (${r.exerciseCardsCount} تمرين)</td>
                 <td>${r.modalReviewAnswersCount > 0 ? r.modalReviewAnswersCount + ' إجابة' : (r.exerciseCardsCount > 0 ? 'مربوطة بالدروس' : '—')}</td>
                 <td>${r.chapterQuizQuestionsCount} (${r.chapterQuizzesCount} فصل)</td>
+                <td>${r.diagramsCount}</td>
                 <td>${r.actualDiskImages} / ${r.declaredPages}</td>
                 <td><span class="report-pill ${r.statusTone === 'success' ? 'ok' : (r.statusTone === 'danger' ? 'bad' : 'warn')}">${getEscaped(r.status)}</span></td>
               </tr>
@@ -871,14 +971,29 @@ window.ReportManager = (() => {
         return '<div class="report-empty-note">يرجى اختيار درس من قاعة المذاكرة أولاً لتوليد ملخصه القابل للطباعة والتصدير.</div>';
       }
       const chunks = snap.lesson.chunks || [];
+      const isEnCurr = snap.currId === 3;
+      const renderedBankDiagIds = new Set();
+      const sectionKindLabels = {
+        reading: '📖 نص القراءة (Reading)',
+        notice: '📰 إعلان / لوحة معلومات',
+        story: '📚 نص القصة (Story)',
+        dialogue: '💬 الحوار (Dialogue)',
+        transcript: '🎙️ نص الاستماع (Transcript)',
+        questions: '❓ أسئلة ونشاطات الكتاب',
+        grammar: '💡 قاعدة وملاحظة لغوية',
+        vocabulary: '📝 مفردات ومعاني الدرس',
+        tips: '✨ إرشادات ومهارات'
+      };
+      const lessonBankDiags = getLessonBankDiagrams(snap.currId, snap.lesson);
+
       return `
         <div class="report-doc-header">
           <div>
             <div class="report-doc-kicker">${getEscaped(snap.subjectName)} • ${getEscaped(snap.chapterTitle)}</div>
             <h2>${getEscaped(snap.lesson.title)}</h2>
             <div class="report-doc-meta">
-              <span>${getEscaped(snap.lesson.summary || '')}</span>
-              ${buildStudentHeaderMetaHTML() ? `<span style="opacity:0.45;">|</span> ${buildStudentHeaderMetaHTML()}` : ''}
+              ${snap.lesson.summary ? `<span>${getEscaped(snap.lesson.summary)}</span>` : ''}
+              ${buildStudentHeaderMetaHTML() ? `${snap.lesson.summary ? '<span style="opacity:0.45;">|</span> ' : ''}${buildStudentHeaderMetaHTML()}` : ''}
             </div>
           </div>
           <div class="report-doc-brand">
@@ -889,22 +1004,64 @@ window.ReportManager = (() => {
 
         ${chunks.map((ck, idx) => {
           const exercises = ck.exercises || [];
+          const isActivity = Boolean(ck.is_activity_book || ck.activity_book);
+          const hasExercises = exercises.length > 0;
+          const pageBadge = isActivity
+            ? `كراس النشاط ص ${ck.activity_book_page || ck.page || '—'}`
+            : `صفحة ${ck.page || ck.page_number || '—'}`;
+
+          let chunkTextHtml = '';
+          if (isEnCurr && !isActivity && !ck.hide_text_when_exercises && Array.isArray(ck.sections) && ck.sections.length > 0) {
+            chunkTextHtml = ck.sections.map(sec => {
+              const secText = sec.text || '';
+              const isLtrSec = /[a-zA-Z]{2,}/.test(secText);
+              const kindLbl = sectionKindLabels[sec.kind] || sectionKindLabels.reading;
+              return `
+                <div class="report-section-card">
+                  <div class="report-section-badge">${getEscaped(kindLbl)}${sec.title ? ` — ${getEscaped(sec.title)}` : ''}</div>
+                  <div class="report-lesson-chunk-body" ${isLtrSec ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(secText, snap.useMath)}</div>
+                </div>
+              `;
+            }).join('');
+          } else if (!hasExercises || (ck.display_text_before_exercises && ck.display_text_before_exercises.trim())) {
+            const rawText = hasExercises ? ck.display_text_before_exercises : (ck.content_text || ck.text || '');
+            if (rawText && String(rawText).trim()) {
+              const isLtrBody = isEnCurr && /[a-zA-Z]{2,}/.test(rawText);
+              chunkTextHtml = `<div class="report-lesson-chunk-body" ${isLtrBody ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(rawText, snap.useMath)}</div>`;
+            }
+          }
+
+          let chunkBankDiagHtml = '';
+          if (ck.diagram_id && window.InlineDiagramEngine) {
+            const cDiag = findBankDiagramById(snap.currId, ck.diagram_id);
+            if (cDiag) {
+              renderedBankDiagIds.add(cDiag.id);
+              chunkBankDiagHtml = window.InlineDiagramEngine.renderCardHTML(cDiag, { mode: 'report' });
+            }
+          }
+
           return `
             <div class="report-lesson-chunk">
               <div class="report-lesson-chunk-head">
                 <strong>${idx + 1}. ${getEscaped(ck.heading || ('مقطع ' + (idx + 1)))}</strong>
-                <span>صفحة ${getEscaped(ck.activity_book_page || ck.page || '—')}</span>
+                <span>${getEscaped(pageBadge)}</span>
               </div>
-              ${ck.text ? `<div class="report-lesson-chunk-body">${formatRichText(ck.text, snap.useMath)}</div>` : ''}
-              ${exercises.length > 0 ? `
+              ${chunkTextHtml}
+              ${chunkBankDiagHtml}
+              ${hasExercises ? `
                 <div class="report-lesson-exercises">
                   ${exercises.map((ex, exIdx) => {
                     const seenStaticIds = new Set();
                     return `
                     <div class="report-ex-box">
-                      <div class="report-ex-title">${getEscaped(ex.num || ('تمرين ' + (exIdx + 1)))}: ${getEscaped(ex.title || '')}</div>
-                      ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box">الكلمات المساعدة: ${ex.words_box.map(w => `<span>${getEscaped(w)}</span>`).join(' ')}</div>` : ''}
+                      <div class="report-ex-title">
+                        ${getEscaped(ex.num || ('تمرين ' + (exIdx + 1)))}: ${formatRichText(ex.title || '', snap.useMath)}
+                        ${ex.title_ar ? `<div style="font-size:0.78rem;font-weight:600;color:#475569;margin-top:0.15rem;">${getEscaped(ex.title_ar)}</div>` : ''}
+                      </div>
+                      ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box"><strong>الكلمات / الخيارات المساعدة:</strong> ${ex.words_box.map(w => `<span>${formatRichText(w, snap.useMath)}</span>`).join(' • ')}</div>` : ''}
                       ${(ex.questions || []).map(qObj => {
+                        const qIsLtr = isEnCurr && /[a-zA-Z]{3,}/.test(qObj.q || '');
+                        const aIsLtr = isEnCurr && /[a-zA-Z]{3,}/.test(qObj.a || '');
                         let svgRep = '';
                         if (includeSol && qObj.a && window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(snap.currId)) {
                           const d = window.InlineDiagramEngine.resolveForAnswer({
@@ -917,13 +1074,16 @@ window.ReportManager = (() => {
                           });
                           if (d && (d.isDynamic || !seenStaticIds.has(d.id))) {
                             if (!d.isDynamic) seenStaticIds.add(d.id);
+                            if (!d.isDynamic) renderedBankDiagIds.add(d.id);
                             svgRep = window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' });
                           }
                         }
                         return `
                         <div class="report-q-row">
-                          <div class="report-q-text">${formatRichText(qObj.q || '', snap.useMath)}</div>
-                          ${includeSol && qObj.a ? `<div class="report-q-ans"><strong>الحل النموذجي:</strong> ${formatRichText(qObj.a, snap.useMath)}${svgRep}</div>` : ''}
+                          <div class="report-q-text" ${qIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.q || '', snap.useMath)}</div>
+                          ${(qObj.options && qObj.options.length > 0) ? `<div class="report-options-strip" ${qIsLtr ? 'dir="ltr"' : ''}>${qObj.options.map(opt => `<span>${formatRichText(opt, snap.useMath)}</span>`).join('')}</div>` : ''}
+                          ${qObj.q_ar ? `<div style="font-size:0.78rem;color:#475569;margin-top:0.15rem;" dir="rtl">${getEscaped(qObj.q_ar)}</div>` : ''}
+                          ${includeSol && qObj.a ? `<div class="report-q-ans"><strong dir="rtl">الحل النموذجي:</strong> <div ${aIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.a, snap.useMath)}</div>${svgRep}</div>` : ''}
                         </div>
                       `;
                       }).join('')}
@@ -936,6 +1096,19 @@ window.ReportManager = (() => {
           `;
         }).join('')}
 
+        ${(() => {
+          if (!window.InlineDiagramEngine) return '';
+          const extraDiags = lessonBankDiags.filter(d => d && !renderedBankDiagIds.has(d.id));
+          if (extraDiags.length === 0) return '';
+          const sKey = window.InlineDiagramEngine.getSubjectKey(snap.currId);
+          return `
+            <div class="report-lesson-diagrams">
+              <h3 class="report-sec-title">🎨 اللوحات والمخططات المتجهية المرافقة للدرس (SVG)</h3>
+              ${extraDiags.map(d => window.InlineDiagramEngine.renderCardHTML({ ...d, subjectKey: sKey, isDynamic: false }, { mode: 'report' })).join('')}
+            </div>
+          `;
+        })()}
+
         <div class="report-doc-footer">
           <span>ملخص تعليمي معتمد من كتاب وزارة التربية العراقية</span>
           <strong>${SIGNATURE_TEXT}</strong>
@@ -944,9 +1117,9 @@ window.ReportManager = (() => {
     }
 
     if (type === 'quiz') {
-      const qs = Array.isArray(window.currentQuizQuestions) ? window.currentQuizQuestions : [];
-      const ans = (typeof window.selectedQuizAnswers === 'object' && window.selectedQuizAnswers) ? window.selectedQuizAnswers : {};
-      const meta = (typeof currentQuizMeta !== 'undefined' && currentQuizMeta) ? currentQuizMeta : { title: 'الاختبار التفاعلي', subjectName: '' };
+      const qs = getActiveQuizQuestionsSafe();
+      const ans = getActiveQuizAnswersSafe();
+      const meta = getActiveQuizMetaSafe();
 
       if (qs.length === 0) {
         const hist = getProgressData().quizHistory;
@@ -971,7 +1144,10 @@ window.ReportManager = (() => {
       }
 
       let score = 0;
-      const letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+      const isEnQuiz = Number(meta.currId) === 3;
+      const useQuizMath = (typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(meta.currId) : (meta.currId === 7 || meta.currId === 8 || meta.currId === 10 || meta.currId === 11));
+      const seenStaticQuizDiags = new Set();
+
       qs.forEach(q => {
         const correctIdx = q.correct !== undefined ? q.correct : q.answer;
         if (ans[q.id] === correctIdx) score++;
@@ -995,7 +1171,7 @@ window.ReportManager = (() => {
           <thead>
             <tr>
               <th>#</th>
-              <th>السؤال</th>
+              <th>السؤال والشرح المرفق</th>
               <th>إجابتك</th>
               <th>الإجابة الصحيحة</th>
               <th>الحالة</th>
@@ -1003,21 +1179,42 @@ window.ReportManager = (() => {
           </thead>
           <tbody>
             ${qs.map((q, idx) => {
-              const useQuizMath = (typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(meta.currId) : (meta.currId === 7 || meta.currId === 8 || meta.currId === 10 || meta.currId === 11));
+              const isArabicQ = !isEnQuiz || /[\u0600-\u06FF]/.test(q.question || '');
+              const letters = isArabicQ ? ['أ', 'ب', 'ج', 'د', 'هـ', 'و'] : ['A', 'B', 'C', 'D', 'E', 'F'];
+              const qDirAttr = isArabicQ ? 'rtl' : 'ltr';
+              const qAlignStyle = isArabicQ ? 'text-align:right;' : 'text-align:left;';
               const correctIdx = q.correct !== undefined ? q.correct : q.answer;
               const userIdx = ans[q.id];
               const isOk = userIdx === correctIdx;
               const userText = (userIdx !== undefined && q.options[userIdx]) ? `${letters[userIdx] || ''}) ${q.options[userIdx]}` : 'لم يُجب';
               const corrText = q.options[correctIdx] ? `${letters[correctIdx] || ''}) ${q.options[correctIdx]}` : '—';
+
+              let quizSvgHtml = '';
+              if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(meta.currId)) {
+                const qDiag = window.InlineDiagramEngine.resolveForAnswer({
+                  currId: meta.currId,
+                  lessonId: null,
+                  questionText: q.question || '',
+                  answerText: q.explanation || '',
+                  explicitDiagramId: q.diagram_id || null,
+                  context: 'quiz'
+                });
+                if (qDiag && (qDiag.isDynamic || !seenStaticQuizDiags.has(qDiag.id))) {
+                  if (!qDiag.isDynamic) seenStaticQuizDiags.add(qDiag.id);
+                  quizSvgHtml = window.InlineDiagramEngine.renderCardHTML(qDiag, { mode: 'report' });
+                }
+              }
+
               return `
                 <tr>
                   <td>${idx + 1}</td>
                   <td>
-                    <div><strong>${formatRichText(q.question, useQuizMath)}</strong></div>
-                    ${q.explanation ? `<div style="font-size:0.78rem;color:#475569;margin-top:0.2rem;">التفسير: ${formatRichText(q.explanation, useQuizMath)}</div>` : ''}
+                    <div dir="${qDirAttr}" style="${qAlignStyle}"><strong>${formatRichText(q.question, useQuizMath)}</strong></div>
+                    ${q.explanation ? `<div dir="${qDirAttr}" style="font-size:0.78rem;color:#475569;margin-top:0.2rem;${qAlignStyle}"><strong dir="rtl">التفسير:</strong> ${formatRichText(q.explanation, useQuizMath)}</div>` : ''}
+                    ${quizSvgHtml}
                   </td>
-                  <td>${formatRichText(userText, useQuizMath)}</td>
-                  <td>${formatRichText(corrText, useQuizMath)}</td>
+                  <td dir="${userIdx !== undefined ? qDirAttr : 'rtl'}" style="${userIdx !== undefined ? qAlignStyle : 'text-align:right;'}">${formatRichText(userText, useQuizMath)}</td>
+                  <td dir="${qDirAttr}" style="${qAlignStyle}">${formatRichText(corrText, useQuizMath)}</td>
                   <td><span class="report-pill ${isOk ? 'ok' : 'bad'}">${isOk ? 'صحيحة' : 'خاطئة'}</span></td>
                 </tr>
               `;
@@ -1040,6 +1237,9 @@ window.ReportManager = (() => {
       const { cfg, activeMeta, sections, chunkItems } = ctx;
       const withSol = options.withSolutions !== false;
       const useMath = Boolean(cfg.usePhysicsMath);
+      const isEnCfg = Number(cfg.currId) === 3;
+      const seenReviewStaticDiags = new Set();
+
       return `
         <div class="report-doc-header">
           <div>
@@ -1061,24 +1261,60 @@ window.ReportManager = (() => {
             <div class="report-lesson-chunk-head"><strong>${getEscaped(sec.title)}</strong></div>
             ${withSol ? `
               <div class="report-lesson-exercises">
-                ${(sec.answers || []).map(a => `<div class="report-q-ans">${formatRichText(a, useMath)}</div>`).join('')}
+                ${(sec.answers || []).map(a => {
+                  let secSvg = '';
+                  if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(cfg.currId)) {
+                    const sd = window.InlineDiagramEngine.resolveForAnswer({
+                      currId: cfg.currId,
+                      lessonId: null,
+                      questionText: sec.title || '',
+                      answerText: a || '',
+                      context: 'exercise'
+                    });
+                    if (sd && (sd.isDynamic || !seenReviewStaticDiags.has(sd.id))) {
+                      if (!sd.isDynamic) seenReviewStaticDiags.add(sd.id);
+                      secSvg = window.InlineDiagramEngine.renderCardHTML(sd, { mode: 'report' });
+                    }
+                  }
+                  return `<div class="report-q-ans">${formatRichText(a, useMath)}${secSvg}</div>`;
+                }).join('')}
               </div>
             ` : '<div class="report-empty-note">تم إخفاء الحلول في هذه النسخة.</div>'}
           </div>
         `).join('') : ''}
 
-        ${Array.isArray(chunkItems) && chunkItems.length > 0 ? chunkItems.map((item, idx) => `
+        ${Array.isArray(chunkItems) && chunkItems.length > 0 ? chunkItems.map((item, idx) => {
+          const isActChunk = Boolean(item.chunk.is_activity_book || item.chunk.activity_book);
+          const pageTxt = isActChunk && item.chunk.activity_book_page
+            ? `كراس النشاط ص ${item.chunk.activity_book_page}`
+            : `ص ${item.chunk.page || activeMeta.startPage || ''}`;
+          let chunkDiagHtml = '';
+          if (item.chunk.diagram_id && window.InlineDiagramEngine) {
+            const cDiag = findBankDiagramById(cfg.currId, item.chunk.diagram_id);
+            if (cDiag && !seenReviewStaticDiags.has(cDiag.id)) {
+              seenReviewStaticDiags.add(cDiag.id);
+              chunkDiagHtml = window.InlineDiagramEngine.renderCardHTML(cDiag, { mode: 'report' });
+            }
+          }
+          return `
           <div class="report-lesson-chunk">
             <div class="report-lesson-chunk-head">
               <strong>${idx + 1}. ${getEscaped(item.chunk.heading || ('مراجعة - صفحة ' + (item.chunk.page || '')))}</strong>
-              <span>ص ${getEscaped(item.chunk.page || activeMeta.startPage || '')}</span>
+              <span>${getEscaped(pageTxt)}</span>
             </div>
+            ${chunkDiagHtml}
             ${(item.chunk.exercises || []).map((ex, exIdx) => {
               const seenStaticIds = new Set();
               return `
               <div class="report-ex-box">
-                <div class="report-ex-title">${getEscaped(ex.num || ('س' + (exIdx + 1)))}: ${getEscaped(ex.title || '')}</div>
+                <div class="report-ex-title">
+                  ${getEscaped(ex.num || ('س' + (exIdx + 1)))}: ${formatRichText(ex.title || '', useMath)}
+                  ${ex.title_ar ? `<div style="font-size:0.78rem;font-weight:600;color:#475569;margin-top:0.15rem;">${getEscaped(ex.title_ar)}</div>` : ''}
+                </div>
+                ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box"><strong>الكلمات / الخيارات المتاحة:</strong> ${ex.words_box.map(w => `<span>${formatRichText(w, useMath)}</span>`).join(' • ')}</div>` : ''}
                 ${(ex.questions || []).map(qObj => {
+                  const qIsLtr = isEnCfg && /[a-zA-Z]{3,}/.test(qObj.q || '');
+                  const aIsLtr = isEnCfg && /[a-zA-Z]{3,}/.test(qObj.a || '');
                   let svgRep = '';
                   if (withSol && qObj.a && window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(cfg.currId)) {
                     const d = window.InlineDiagramEngine.resolveForAnswer({
@@ -1096,8 +1332,10 @@ window.ReportManager = (() => {
                   }
                   return `
                   <div class="report-q-row">
-                    <div class="report-q-text">${formatRichText(qObj.q || '', useMath)}</div>
-                    ${withSol && qObj.a ? `<div class="report-q-ans"><strong>الحل النموذجي:</strong> ${formatRichText(qObj.a, useMath)}${svgRep}</div>` : ''}
+                    <div class="report-q-text" ${qIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.q || '', useMath)}</div>
+                    ${(qObj.options && qObj.options.length > 0) ? `<div class="report-options-strip" ${qIsLtr ? 'dir="ltr"' : ''}>${qObj.options.map(opt => `<span>${formatRichText(opt, useMath)}</span>`).join('')}</div>` : ''}
+                    ${qObj.q_ar ? `<div style="font-size:0.78rem;color:#475569;margin-top:0.15rem;" dir="rtl">${getEscaped(qObj.q_ar)}</div>` : ''}
+                    ${withSol && qObj.a ? `<div class="report-q-ans"><strong dir="rtl">الحل النموذجي:</strong> <div ${aIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.a, useMath)}</div>${svgRep}</div>` : ''}
                   </div>
                 `;
                 }).join('')}
@@ -1105,7 +1343,8 @@ window.ReportManager = (() => {
             `;
             }).join('')}
           </div>
-        `).join('') : ''}
+        `;
+        }).join('') : ''}
 
         <div class="report-doc-footer">
           <span>مركز الحلول النموذجية المعتمدة • النظام التعليمي التفاعلي</span>
@@ -1124,6 +1363,13 @@ window.ReportManager = (() => {
       const isEn = ctx.mode === 'en';
       const dir = isEn ? 'ltr' : 'rtl';
       const align = isEn ? 'left' : 'right';
+      const renderBranchHTML = (branch) => {
+        if (!branch) return '';
+        const wordsHtml = (Array.isArray(branch.boxWords) && branch.boxWords.length > 0)
+          ? `<div class="report-words-box" style="text-align:center;font-weight:700;margin:0.3rem 0;">[ ${branch.boxWords.map(w => getEscaped(w)).join('  •  ')} ]</div>`
+          : '';
+        return `<div style="margin-bottom:0.45rem;"><strong>${formatPhysicsMathSafeHTML(branch.title, isEn)}</strong>${wordsHtml}${(branch.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it, isEn)}</div>`).join('')}</div>`;
+      };
       return `
         <div class="report-doc-header">
           <div>
@@ -1151,12 +1397,12 @@ window.ReportManager = (() => {
             <div style="direction:${dir}; text-align:${align}; line-height:1.7;">
               ${q.instructions ? `<div style="font-size:0.85rem;color:#475569;margin-bottom:0.4rem;">${getEscaped(q.instructions)}</div>` : ''}
               ${q.passage ? `<div class="report-words-box" style="margin-bottom:0.5rem;">${getEscaped(q.passage)}</div>` : ''}
-              ${q.content ? `<div style="margin-bottom:0.5rem;">${formatPhysicsMathSafeHTML(q.content)}</div>` : ''}
-              ${q.branchA ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchA.title)}</strong>${(q.branchA.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
-              ${q.branchB ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchB.title)}</strong>${(q.branchB.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
-              ${q.branchC ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchC.title)}</strong>${(q.branchC.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
-              ${Array.isArray(q.items) ? q.items.map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('') : ''}
-              ${withSol && (q.answer || q.solution) ? `<div class="report-q-ans" style="margin-top:0.6rem;"><strong>الجواب النموذجي:</strong><div>${formatPhysicsMathSafeHTML(q.answer || q.solution)}</div>${(() => {
+              ${q.content ? `<div style="margin-bottom:0.5rem;">${formatPhysicsMathSafeHTML(q.content, isEn)}</div>` : ''}
+              ${renderBranchHTML(q.branchA)}
+              ${renderBranchHTML(q.branchB)}
+              ${renderBranchHTML(q.branchC)}
+              ${Array.isArray(q.items) ? q.items.map(it => `<div>${formatPhysicsMathSafeHTML(it, isEn)}</div>`).join('') : ''}
+              ${withSol && (q.answer || q.solution) ? `<div class="report-q-ans" style="margin-top:0.6rem;" dir="rtl"><strong dir="rtl">الجواب النموذجي:</strong><div dir="${dir}" style="text-align:${align};">${formatPhysicsMathSafeHTML(q.answer || q.solution, isEn)}</div>${(() => {
                 const examModeMap = { en: 3, ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
                 const examCurrId = examModeMap[ctx.mode] || null;
                 if (!examCurrId || !window.InlineDiagramEngine) return '';
@@ -1176,9 +1422,9 @@ window.ReportManager = (() => {
   }
 
   // مساعدة لتحويل نصوص الامتحانات التي قد تحتوي وسوم HTML منسقة مسبقاً
-  function formatPhysicsMathSafeHTML(raw) {
+  function formatPhysicsMathSafeHTML(raw, skipInline = false) {
     if (!raw) return '';
-    return (typeof formatPhysicsMath === 'function') ? formatPhysicsMath(String(raw)) : String(raw);
+    return (typeof formatPhysicsMath === 'function') ? formatPhysicsMath(String(raw), { skipInline: Boolean(skipInline) }) : String(raw);
   }
 
   // -----------------------------------------------------------------------
@@ -1194,10 +1440,18 @@ window.ReportManager = (() => {
     }
 
     let cleaned = false;
+    let mqList = null;
+    let mqHandler = null;
     const finish = () => {
       if (cleaned) return;
       cleaned = true;
       clearTimeout(printSafetyTimer);
+      if (mqList && mqHandler) {
+        try {
+          if (typeof mqList.removeEventListener === 'function') mqList.removeEventListener('change', mqHandler);
+          else if (typeof mqList.removeListener === 'function') mqList.removeListener(mqHandler);
+        } catch {}
+      }
       delete document.body.dataset.printMode;
       document.body.classList.remove('printing-interactive-quiz');
       if (typeof cleanupFn === 'function') {
@@ -1206,19 +1460,47 @@ window.ReportManager = (() => {
     };
 
     window.addEventListener('afterprint', finish, { once: true });
+    if (typeof window.matchMedia === 'function') {
+      mqList = window.matchMedia('print');
+      mqHandler = (e) => {
+        if (!e.matches) finish();
+      };
+      if (typeof mqList.addEventListener === 'function') mqList.addEventListener('change', mqHandler);
+      else if (typeof mqList.addListener === 'function') mqList.addListener(mqHandler);
+    }
     window.print();
-    printSafetyTimer = setTimeout(finish, 1800);
+    printSafetyTimer = setTimeout(finish, 60000);
   }
 
-  function printExamPaper(withSolutions = false) {
+  async function printExamPaper(withSolutions = false) {
+    if (withSolutions) {
+      await ensureDiagramsForReportType('exam');
+    }
     const exams = (typeof getSubjectExams === 'function') ? getSubjectExams(currentExamSubjectMode) : {};
     const exam = exams[currentSelectedPastExamId];
     const prevStates = new Map();
     const prevAllFlag = typeof allExamSolutionsVisible !== 'undefined' ? allExamSolutionsVisible : false;
+    let injectedExamMeta = null;
 
     triggerPrint(
       withSolutions ? 'exam-solved' : 'exam-blank',
       () => {
+        const examArea = document.getElementById('printableExamArea');
+        const p = getStudentProfile();
+        if (examArea && (p.name || p.section || p.school)) {
+          const parts = [];
+          if (p.name) parts.push(`الطالب: ${p.name}`);
+          if (p.section) parts.push(`الصف/الشعبة: ${p.section}`);
+          if (p.school) parts.push(`المدرسة: ${p.school}`);
+          injectedExamMeta = document.createElement('div');
+          injectedExamMeta.className = 'print-only-meta-strip';
+          injectedExamMeta.style.cssText = 'font-size:0.82rem;color:#334155;font-weight:700;margin:0 0 0.85rem;padding:0.4rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;';
+          injectedExamMeta.textContent = parts.join('  •  ');
+          const headerEl = examArea.querySelector('.exam-official-header');
+          if (headerEl && headerEl.parentNode) {
+            headerEl.parentNode.insertBefore(injectedExamMeta, headerEl.nextSibling);
+          }
+        }
         if (exam && Array.isArray(exam.questions)) {
           exam.questions.forEach(q => {
             const box = document.getElementById(`solBox_${q.id}`);
@@ -1231,6 +1513,9 @@ window.ReportManager = (() => {
         }
       },
       () => {
+        if (injectedExamMeta && injectedExamMeta.parentNode) {
+          injectedExamMeta.parentNode.removeChild(injectedExamMeta);
+        }
         prevStates.forEach((wasHidden, qId) => {
           const box = document.getElementById(`solBox_${qId}`);
           if (box) {
@@ -1244,7 +1529,8 @@ window.ReportManager = (() => {
     );
   }
 
-  function printInteractiveQuiz() {
+  async function printInteractiveQuiz() {
+    await ensureDiagramsForReportType('quiz');
     const banner = document.getElementById('quizResultBanner');
     let injectedMeta = null;
 
@@ -1295,15 +1581,17 @@ window.ReportManager = (() => {
   }
 
   async function printCurrentLesson(withSolutions = true) {
-    const currId = Number((window.appData && window.appData.currentCurriculumId) || 3);
+    const ad = getAppDataSafe();
+    const currId = Number((ad && ad.currentCurriculumId) || 3);
     if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(currId)) {
-      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
+      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(currId), silent: true });
     }
     const html = buildReportDocumentBodyHTML('lesson', { withSolutions });
     printPrintableReportDocument(html);
   }
 
-  function printCurrentChapterReview(withSolutions = true) {
+  async function printCurrentChapterReview(withSolutions = true) {
+    await ensureDiagramsForReportType('review');
     const html = buildReportDocumentBodyHTML('review', { withSolutions });
     printPrintableReportDocument(html);
   }
@@ -1311,6 +1599,8 @@ window.ReportManager = (() => {
   async function printActiveReport() {
     if (activeReportTab === 'audit' && !lastAuditResult) {
       await runCurriculumAudit();
+    } else {
+      await ensureDiagramsForReportType(activeReportTab);
     }
     const html = buildReportDocumentBodyHTML(activeReportTab, { withSolutions: includeSolutionsInLessonReport });
     printPrintableReportDocument(html);
@@ -1333,55 +1623,72 @@ window.ReportManager = (() => {
 
   function getExportStylesCSS() {
     return `
-      @page { size: A4 portrait; margin: 14mm 12mm; }
+      @page { size: A4 portrait; margin: 14mm 12mm 16mm 12mm; }
       * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', 'Cairo', 'Tajawal', sans-serif; }
       body { margin: 0; padding: 1.5rem; background: #f8fafc; color: #0f172a; direction: rtl; text-align: right; line-height: 1.65; }
       .export-toolbar { max-width: 960px; margin: 0 auto 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem 1rem; }
       .export-toolbar button { background: #4338ca; color: #ffffff; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 800; cursor: pointer; font-family: inherit; }
       .report-sheet { max-width: 960px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 1.5rem; }
-      .report-doc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 2px solid #4338ca; padding-bottom: 0.9rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
+      .report-doc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 2px solid #4338ca; padding-bottom: 0.9rem; margin-bottom: 1.1rem; flex-wrap: wrap; break-inside: avoid; page-break-inside: avoid; }
       .report-doc-kicker { font-size: 0.78rem; font-weight: 800; color: #4338ca; margin-bottom: 0.25rem; }
       .report-doc-header h2 { margin: 0 0 0.35rem; font-size: 1.3rem; color: #0f172a; }
       .report-doc-meta { font-size: 0.82rem; color: #475569; font-weight: 600; }
       .report-doc-brand { text-align: left; font-size: 0.85rem; font-weight: 800; color: #0f172a; }
       .report-doc-brand small { display: block; color: #4338ca; margin-top: 0.2rem; }
       .report-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
-      .report-kpi-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem; text-align: center; }
+      .report-kpi-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem; text-align: center; break-inside: avoid; page-break-inside: avoid; }
       .report-kpi-val { font-size: 1.25rem; font-weight: 900; color: #4338ca; }
       .report-kpi-lbl { font-size: 0.75rem; color: #475569; font-weight: 700; margin-top: 0.15rem; }
-      .report-sec-title { font-size: 1rem; font-weight: 800; color: #0f172a; margin: 1.25rem 0 0.6rem; border-right: 4px solid #4338ca; padding-right: 0.55rem; }
+      .report-sec-title { font-size: 1rem; font-weight: 800; color: #0f172a; margin: 1.25rem 0 0.6rem; border-right: 4px solid #4338ca; padding-right: 0.55rem; break-after: avoid; page-break-after: avoid; }
       .report-table { width: 100%; border-collapse: collapse; margin-bottom: 1.15rem; font-size: 0.84rem; }
       .report-table th, .report-table td { border: 1px solid #cbd5e1; padding: 0.5rem 0.65rem; text-align: right; vertical-align: top; }
       .report-table th { background: #eef2ff; color: #1e1b4b; font-weight: 800; }
       .report-table tr:nth-child(even) td { background: #f8fafc; }
-      .report-pill { display: inline-block; padding: 0.12rem 0.5rem; border-radius: 9999px; font-size: 0.74rem; font-weight: 800; }
+      .report-table-compact { font-size: 0.74rem; }
+      .report-table-compact th, .report-table-compact td { padding: 0.35rem 0.42rem; }
+      .report-pill { display: inline-block; padding: 0.12rem 0.5rem; border-radius: 9999px; font-size: 0.74rem; font-weight: 800; white-space: nowrap; }
       .report-pill.ok { background: #dcfce7; color: #166534; }
       .report-pill.warn { background: #fef3c7; color: #92400e; }
       .report-pill.bad { background: #fee2e2; color: #991b1b; }
       .report-gaps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
-      .report-gap-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem 0.9rem; background: #f8fafc; break-inside: avoid; }
-      .report-gap-title { font-weight: 800; margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+      .report-gap-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem 0.9rem; background: #f8fafc; break-inside: avoid; page-break-inside: avoid; }
+      .report-gap-title { font-weight: 800; margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
       .report-gap-card ul { margin: 0; padding-inline-start: 1.15rem; font-size: 0.8rem; color: #334155; }
-      .report-lesson-chunk { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem; margin-bottom: 0.85rem; break-inside: avoid; }
-      .report-lesson-chunk-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem; margin-bottom: 0.55rem; font-size: 0.9rem; color: #1e1b4b; }
-      .report-lesson-chunk-body { white-space: pre-wrap; font-size: 0.9rem; color: #1e293b; }
+      .report-lesson-chunk { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem; margin-bottom: 0.85rem; }
+      .report-lesson-chunk-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem; margin-bottom: 0.55rem; font-size: 0.9rem; color: #1e1b4b; break-after: avoid; page-break-after: avoid; }
+      .report-lesson-chunk-body { white-space: pre-wrap; font-size: 0.9rem; color: #1e293b; line-height: 1.75; }
+      .report-section-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.8rem; margin-bottom: 0.55rem; break-inside: avoid; page-break-inside: avoid; }
+      .report-section-badge { font-size: 0.75rem; font-weight: 800; color: #4338ca; margin-bottom: 0.3rem; }
       .report-ex-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem; margin-top: 0.55rem; }
-      .report-ex-title { font-weight: 800; color: #0f172a; margin-bottom: 0.4rem; font-size: 0.88rem; }
-      .report-q-row { padding: 0.4rem 0; border-bottom: 1px solid #e2e8f0; }
+      .report-ex-title { font-weight: 800; color: #0f172a; margin-bottom: 0.4rem; font-size: 0.88rem; break-after: avoid; page-break-after: avoid; }
+      .report-q-row { padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; break-inside: avoid; page-break-inside: avoid; }
       .report-q-row:last-child { border-bottom: none; }
       .report-q-text { font-weight: 700; white-space: pre-wrap; }
+      .report-options-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.3rem 0; }
+      .report-options-strip span { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 0.14rem 0.45rem; font-size: 0.8rem; font-weight: 600; color: #1e293b; }
       .report-q-ans { margin-top: 0.35rem; background: #f0fdf4; border-right: 3px solid #16a34a; padding: 0.45rem 0.7rem; border-radius: 6px; color: #14532d; white-space: pre-wrap; font-size: 0.86rem; }
-      .report-words-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 0.45rem 0.65rem; border-radius: 6px; font-size: 0.82rem; margin-bottom: 0.4rem; }
+      .report-words-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 0.45rem 0.65rem; border-radius: 6px; font-size: 0.82rem; margin-bottom: 0.4rem; break-inside: avoid; page-break-inside: avoid; }
       .report-empty-note { padding: 1.25rem; text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; color: #475569; font-weight: 700; }
-      .report-doc-footer { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between; font-size: 0.78rem; color: #475569; }
+      .report-doc-footer { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between; font-size: 0.78rem; color: #475569; break-inside: avoid; page-break-inside: avoid; }
+      .report-lesson-diagrams { margin-top: 1rem; }
+      .inline-svg-card { margin-top: 0.55rem; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; max-width: 100%; break-inside: avoid; page-break-inside: avoid; }
+      .inline-svg-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.4rem 0.7rem; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+      .inline-svg-title-group { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 800; }
+      .inline-svg-badge { display: inline-block; color: #ffffff; font-size: 0.65rem; font-weight: 800; padding: 0.1rem 0.45rem; border-radius: 9999px; }
+      .inline-svg-canvas { background: #f8fafc; padding: 0.45rem; display: flex; justify-content: center; align-items: center; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
+      .inline-svg-canvas svg { width: 100%; max-width: 520px; height: auto !important; display: block; }
+      .inline-svg-meta { padding: 0.4rem 0.7rem; font-size: 0.76rem; font-weight: 700; border-top: 1px solid #e2e8f0; line-height: 1.5; }
       .phy-math-block { direction: ltr; unicode-bidi: isolate; text-align: center; font-weight: 800; margin: 0.4rem 0; padding: 0.35rem; background: #eef2ff; border-radius: 6px; color: #1e1b4b; }
       .phy-formula { direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; color: #1e40af; padding: 0 0.25rem; }
       .math-ltr { direction: ltr; unicode-bidi: isolate; display: inline; }
       .math-ltr-code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
       @media print {
-        body { background: #ffffff; padding: 0; }
+        body { background: #ffffff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .no-print { display: none !important; }
         .report-sheet { border: none; padding: 0; max-width: none; }
+        thead { display: table-header-group; }
+        tr { break-inside: avoid; page-break-inside: avoid; }
+        .inline-svg-canvas svg { max-width: 100%; max-height: 155mm; }
       }
     `;
   }
@@ -1389,6 +1696,8 @@ window.ReportManager = (() => {
   async function exportReportHTML(type = activeReportTab, options = {}) {
     if (type === 'audit' && !lastAuditResult) {
       await runCurriculumAudit();
+    } else {
+      await ensureDiagramsForReportType(type);
     }
     const bodyHtml = buildReportDocumentBodyHTML(type, options);
     const titleMap = {
@@ -1443,12 +1752,12 @@ window.ReportManager = (() => {
 
     if (type === 'audit') {
       if (!lastAuditResult) await runCurriculumAudit();
-      const headers = ['المعرف', 'المادة', 'الفصول', 'الدروس الفعلية', 'الدروس المعلنة', 'دروس بتمارين', 'دروس بدون تمارين', 'بطاقات التمارين', 'الأسئلة المجابة', 'إجابات نافذة المراجعة', 'القواعد/المفاهيم', 'اختبارات الفصول', 'صور الكتاب الفعلية', 'الصفحات المعلنة', 'التقييم', 'الفجوات المرصودة'];
+      const headers = ['المعرف', 'المادة', 'الفصول', 'الدروس الفعلية', 'الدروس المعلنة', 'دروس بتمارين', 'دروس بدون تمارين', 'بطاقات التمارين', 'الأسئلة المجابة', 'إجابات نافذة المراجعة', 'القواعد/المفاهيم', 'اختبارات الفصول', 'لوحات SVG', 'صور الكتاب الفعلية', 'الصفحات المعلنة', 'التقييم', 'الفجوات المرصودة'];
       const rows = lastAuditResult.rows.map(r => [
         r.id, r.name, r.chaptersCount, r.lessonsCount, r.declaredLessons,
         r.lessonsWithExercises, r.lessonsWithoutExercises, r.exerciseCardsCount,
         r.answeredQuestionsCount, r.modalReviewAnswersCount, r.rulesCount,
-        r.chapterQuizQuestionsCount, r.actualDiskImages, r.declaredPages,
+        r.chapterQuizQuestionsCount, r.diagramsCount, r.actualDiskImages, r.declaredPages,
         r.status, r.gaps.join(' | ')
       ]);
       downloadBlob(`edu_curriculum_audit_${dateTag}.csv`, buildCsvRows(headers, rows), 'text/csv;charset=utf-8');
@@ -1456,8 +1765,8 @@ window.ReportManager = (() => {
     }
 
     if (type === 'quiz') {
-      const qs = Array.isArray(window.currentQuizQuestions) ? window.currentQuizQuestions : [];
-      const ans = window.selectedQuizAnswers || {};
+      const qs = getActiveQuizQuestionsSafe();
+      const ans = getActiveQuizAnswersSafe();
       if (qs.length > 0) {
         const headers = ['#', 'السؤال', 'إجابة الطالب', 'الإجابة الصحيحة', 'الحالة', 'التفسير'];
         const rows = qs.map((q, idx) => {
@@ -1483,18 +1792,20 @@ window.ReportManager = (() => {
     }
 
     if (type === 'lesson') {
+      await ensureDiagramsForReportType('lesson');
       const snap = getActiveLessonSnapshot(true);
       const headers = ['المادة', 'الفصل', 'الدرس', 'الصفحة', 'عنوان المقطع / التمرين', 'السؤال', 'الحل النموذجي'];
       const rows = [];
       if (snap.lesson) {
         (snap.lesson.chunks || []).forEach(ck => {
           const exs = ck.exercises || [];
+          const pg = ck.activity_book_page || ck.page || '';
           if (exs.length === 0) {
-            rows.push([snap.subjectName, snap.chapterTitle, snap.lesson.title, ck.page || '', ck.heading || '', '', ck.text || '']);
+            rows.push([snap.subjectName, snap.chapterTitle, snap.lesson.title, pg, ck.heading || '', '', ck.text || '']);
           } else {
             exs.forEach(ex => {
               (ex.questions || []).forEach(qObj => {
-                rows.push([snap.subjectName, snap.chapterTitle, snap.lesson.title, ck.page || '', `${ck.heading || ''} - ${ex.title || ''}`, qObj.q || '', qObj.a || '']);
+                rows.push([snap.subjectName, snap.chapterTitle, snap.lesson.title, pg, `${ck.heading || ''} - ${ex.title || ''}`, qObj.q || '', qObj.a || '']);
               });
             });
           }
@@ -1526,12 +1837,13 @@ window.ReportManager = (() => {
       if (!lastAuditResult) await runCurriculumAudit();
       dataPayload = lastAuditResult;
     } else if (type === 'lesson') {
+      await ensureDiagramsForReportType('lesson');
       dataPayload = getActiveLessonSnapshot(includeSolutionsInLessonReport);
     } else if (type === 'quiz') {
       dataPayload = {
-        meta: typeof currentQuizMeta !== 'undefined' ? currentQuizMeta : null,
-        questions: window.currentQuizQuestions || [],
-        answers: window.selectedQuizAnswers || {},
+        meta: getActiveQuizMetaSafe(),
+        questions: getActiveQuizQuestionsSafe(),
+        answers: getActiveQuizAnswersSafe(),
         history: getProgressData().quizHistory
       };
     } else if (type === 'exam') {
@@ -1544,7 +1856,7 @@ window.ReportManager = (() => {
 
     const envelope = {
       system: 'النظام التعليمي التفاعلي الشامل',
-      version: typeof CURRENT_VERSION_LABEL !== 'undefined' ? CURRENT_VERSION_LABEL : 'v5.4.0',
+      version: typeof CURRENT_VERSION_LABEL !== 'undefined' ? CURRENT_VERSION_LABEL : 'v6.6.0',
       author: SIGNATURE_TEXT,
       reportType: type,
       generatedAt: new Date().toISOString(),
@@ -1584,7 +1896,8 @@ window.ReportManager = (() => {
     });
 
     if (activeReportTab === 'lesson') {
-      const currId = Number((window.appData && window.appData.currentCurriculumId) || 3);
+      const ad = getAppDataSafe();
+      const currId = Number((ad && ad.currentCurriculumId) || 3);
       if (window.CurriculumLoader && !window.CurriculumLoader.isCurriculumLoaded(currId)) {
         const bodyEl = document.getElementById('reportsModalBody');
         if (bodyEl && window.CurriculumLoader.renderLoadingHTML) {
@@ -1592,6 +1905,8 @@ window.ReportManager = (() => {
         }
         await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
       }
+    } else if (activeReportTab === 'quiz') {
+      await ensureDiagramsForReportType('quiz');
     }
 
     if (activeReportTab === 'audit' && !lastAuditResult && !auditLoading) {
@@ -1742,8 +2057,15 @@ function printCurrentChapterReview(withSolutions = true) {
   return window.ReportManager.printCurrentChapterReview(withSolutions);
 }
 
-function exportCurrentExamHTML() {
-  return window.ReportManager.exportReportHTML('exam', { withSolutions: Boolean(window.allExamSolutionsVisible) });
+function exportCurrentExamHTML(withSolutions) {
+  let includeSol = false;
+  if (typeof withSolutions === 'boolean') {
+    includeSol = withSolutions;
+  } else {
+    const anyVisible = Boolean(document.querySelector('#printableExamArea .exam-model-answer-box:not(.hidden)'));
+    includeSol = Boolean(window.allExamSolutionsVisible) || anyVisible;
+  }
+  return window.ReportManager.exportReportHTML('exam', { withSolutions: includeSol });
 }
 
 function exportCurrentChapterReviewHTML() {

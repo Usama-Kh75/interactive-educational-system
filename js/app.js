@@ -123,10 +123,27 @@ function saveData() {
   }
 }
 
+function updateOfflineStatusBadge() {
+  const statusEl = document.getElementById('systemStatusText');
+  const badgeEl = document.getElementById('systemStatusBadge');
+  if (!navigator.onLine) {
+    if (statusEl) statusEl.innerText = 'أوفلاين PWA (يعمل بدون إنترنت)';
+    if (badgeEl) {
+      badgeEl.style.borderColor = 'var(--warning, #d97706)';
+      badgeEl.title = 'وضع العمل دون اتصال نشط بالكامل (PWA Offline 100%)';
+    }
+    return true;
+  }
+  return false;
+}
+
 // فحص الاتصال بالخادم
 async function checkBackendConnection() {
   const statusEl = document.getElementById('systemStatusText');
   const badgeEl = document.getElementById('systemStatusBadge');
+  if (updateOfflineStatusBadge()) {
+    return;
+  }
   if (!IS_LOCAL_SERVER) {
     if (statusEl) statusEl.innerText = 'أوفلاين PWA';
     if (badgeEl) {
@@ -373,7 +390,12 @@ function initApp() {
   }, 30 * 60 * 1000);
 
   window.addEventListener('online', () => {
+    checkBackendConnection();
     checkForSystemUpdate(false);
+  });
+
+  window.addEventListener('offline', () => {
+    updateOfflineStatusBadge();
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -684,7 +706,7 @@ async function applySystemUpdate() {
   }
 
   setTimeout(() => {
-    window.location.reload(true);
+    window.location.reload();
   }, 500);
 }
 
@@ -762,13 +784,22 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       versionLabel: CURRENT_VERSION_LABEL,
       date: '2026-12-02',
       author: SYSTEM_AUTHOR,
-      title: 'دعم المخططات والبطاقات المتجهية (SVG) لقواعد وأزمنة وقصص اللغة الإنجليزية والتدقيق البصري الشامل للوضع الليلي والهاتف (v6.5.0)',
+      title: 'مراجعة جودة الطباعة الورقية (A4 RTL) وتصدير التقارير والامتحانات مع اللوحات المتجهية SVG والتحقق الشامل أوفلاين ومراجعة حلول الإنجليزية (v6.6.0)',
       whatsNew: [
-        'إضافة بنك المخططات والبطاقات المتجهية التفاعلية للغة الإنجليزية (18 لوحة SVG معتمدة): 6 مخططات للأزمنة، و6 لوحات للقواعد والوظائف، و6 بطاقات مصورة لقصص جاد وجوني.',
-        'دمج بنك ومحرّك الإنجليزية (مع 3 مولدات SVG ديناميكية) في قاعة المذاكرة، وبنك القواعد، والاختبارات، والامتحانات، والبحث الشامل، والتقارير، والمعلم الذكي.',
-        'تدقيق بصري شامل وإصلاحات دقيقة للوضع الليلي والهاتف (صفر طفح أفقي، تباين مريح، وتخفيف سطوع لوحات SVG ليلاً).'
+        'ترقية محرك الطباعة الورقية (A4 RTL) وإصلاح تسرّب الوضع الليلي، وتضمين اللوحات المتجهية SVG بدقة كاملة في الدروس والمراجعات والاختبارات والامتحانات.',
+        'تطوير محرك التصدير المستقل أوفلاين (HTML / CSV / JSON) وإصلاح ربط الحالة النشطة وتضمين SVG وخيارات تصدير الامتحان أبيض أو محلولاً.',
+        'تعزيز التحقق أوفلاين 100% (sw.js) ومراجعة وتصحيح 25 ملاحظة في حلول تمارين ونماذج امتحانات اللغة الإنجليزية.'
       ],
       history: [
+        {
+          version: '6.5.0',
+          versionLabel: 'v6.5.0',
+          date: '2026-12-02',
+          title: 'دعم المخططات والبطاقات المتجهية (SVG) لقواعد وأزمنة وقصص اللغة الإنجليزية والتدقيق البصري الشامل للوضع الليلي والهاتف (v6.5.0)',
+          notes: [
+            'إضافة 18 لوحة SVG للغة الإنجليزية ودمجها عبر جميع الشاشات مع تدقيق الوضع الليلي والهاتف.'
+          ]
+        },
         {
           version: '6.4.0',
           versionLabel: 'v6.4.0',
@@ -1028,7 +1059,7 @@ if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || win
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!refreshing) {
         refreshing = true;
-        window.location.reload(true);
+        window.location.reload();
       }
     });
   });

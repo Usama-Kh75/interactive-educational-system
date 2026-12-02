@@ -35,7 +35,7 @@ const PAST_EXAMS_DATABASE = {
           <strong>1.</strong> He has always wanted to be a pilot. (أراد دائماً أن يصبح طياراً).<br>
           <strong>2.</strong> Because he knew that English is the 'language of the air' needed by pilots. (لأن الإنجليزية هي لغة الطيران الدولية).<br>
           <strong>3.</strong> In Germany. (في ألمانيا).<br>
-          <strong>4.</strong> He was a little nervous, but also excited to be flying a plane by himself. (كان متوتراً قليلاً ومتحمساً جداً للطيران بمفرده).<br>
+          <strong>4.</strong> He was nervous on his first solo flight, but he flew successfully and safely. (كان متوتراً في أول رحلة طيران فردية له، لكنه طار بنجاح وأمان).<br>
           <strong>5.</strong> The day he got his pilot's certificate. (يوم حصوله على شهادة ورخصة الطيران).<br>
           <strong>6.</strong> "A High-Flying Job" / "Muhammad the Pilot" / "A Boy's Dream". (أي عنوان ملائم).
         `
@@ -58,7 +58,7 @@ const PAST_EXAMS_DATABASE = {
         solution: `
           <strong>الحل النموذجي وتوزيع الدرجات (15 درجة - 3 درجات لكل نقطة):</strong><br>
           <strong>1.</strong> They are illegally killed for their ivory tusks. (يُقتلون لسرقة العاج).<br>
-          <strong>2.</strong> Sandstorms, lack of rain, cutting down trees, and overgrazing. (العواصف الرملية وقلة الأمطار وقطع الأشجار والرعي الجائر).<br>
+          <strong>2.</strong> Sand storms, low rainfall, tree cutting, and burning oil wells (as well as draining the marshes). (العواصف الرملية، قلة الأمطار، قطع الأشجار، وحرق آبار النفط وتجفيف الأهوار).<br>
           <strong>3.</strong> A useful zip-up pencil case. (مقلمة مدرسية مفيدة بسحاب).<br>
           <strong>4.</strong> She wrote down the wrong telephone number (432147). (كتبت الرقم الخطأ).<br>
           <strong>5.</strong> He had the wrong address (street name or suffix) from his friend Dave. (كان العنوان غير دقيق).<br>
@@ -91,7 +91,7 @@ const PAST_EXAMS_DATABASE = {
             '3. "When do you have flying lessons?" (Does this question have a rising or falling intonation?) (Answer)',
             '4. What are you going to do when you (finish) school? (Correct the verb)',
             '5. I\'ll help you clean the classroom. (What language function is this?) (Answer)',
-            '6. Mazin sang (well / in the hall / beautifully). (Arrange: Manner + Place)'
+            '6. Mazin sang (in the hall / beautifully). (Arrange: Manner + Place)'
           ]
         },
         solution: `
@@ -108,7 +108,7 @@ const PAST_EXAMS_DATABASE = {
           <strong>3.</strong> <strong>Falling intonation</strong> (نبرة هابطة ➘ لأن السؤال يبدأ بأداة استفهام Wh).<br>
           <strong>4.</strong> <strong>finish</strong> (مضارع بسيط بعد أداة الربط when).<br>
           <strong>5.</strong> <strong>Making an offer</strong> (تقديم عرض مساعدة تطوعي).<br>
-          <strong>6.</strong> beautifully in the hall (حال ثم مكان).
+          <strong>6.</strong> Mazin sang <strong>beautifully in the hall</strong>. (حال ثم مكان).
         `
       },
       {
@@ -202,7 +202,7 @@ const PAST_EXAMS_DATABASE = {
         items: [
           '1. Why was Tariq often tired last year?',
           '2. What kind of food did Tariq start eating to become healthy?',
-          '3. Tariq plays basketball with his school team every afternoon. (True / False)',
+          '3. Every afternoon, Tariq plays basketball with his school team or goes swimming. (True / False)',
           '4. What was the title of the article Tariq wrote for the school magazine?',
           '5. Tariq still eats lots of crisps and sweets every day. (True / False)',
           '6. Give the passage a suitable title.'
@@ -221,24 +221,24 @@ const PAST_EXAMS_DATABASE = {
         id: 'my_q2',
         number: 'Q2',
         title: 'Textbook Passages & Stories (قطع ونصوص وقصص الكتاب المقررة)',
-        marks: '10 Marks',
-        instructions: 'Answer (5) of the following questions using information from your textbook: (10 Marks / 2 marks each)',
+        marks: '15 Marks',
+        instructions: 'Answer (5) of the following questions using information from your textbook: (15 Marks / 3 marks each)',
         passage: null,
         items: [
           '1. Why did the students in Unit 1 decide to create a school magazine? (Unit 1)',
           '2. What does an "editor" do in a magazine team? (Unit 1)',
           '3. In Unit 2, what does the word "unfit" mean? (Unit 2)',
-          '4. Why did people laugh at Bob in the ice cream shop? (Bob and Basim Story)',
-          '5. How many boys were selected for the World Youth Camp in the story? (Bob and Basim Story)',
+          '4. Why did the driver and passengers laugh at Johnny on the DUCK tour in London? (Jad and Johnny – Unit 1)',
+          '5. How many boys went on the Global Youth Magazine (GYM) trip to Stonehenge? (Jad and Johnny – Unit 2)',
           '6. Which sport uses a racket and a small yellow ball? (Unit 3)'
         ],
         solution: `
-          <strong>الحل النموذجي وتوزيع الدرجات (10 درجات - درجتان لكل نقطة):</strong><br>
+          <strong>الحل النموذجي وتوزيع الدرجات (15 درجة - 3 درجات لكل نقطة):</strong><br>
           <strong>1.</strong> To write interesting articles, reports, and tell school news. (لكتابة المقالات والتقارير ونقل أخبار المدرسة).<br>
           <strong>2.</strong> An editor decides what goes into the magazine and checks/edits the articles. (المحرر هو من يراجع المقالات ويقرر ما يُنشر).<br>
           <strong>3.</strong> It means someone who cannot run or walk easily and gets out of breath quickly. (الشخص غير اللائق الذي لا يستطيع المشي أو الجري بسهولة وينقطع نفسه).<br>
-          <strong>4.</strong> Because his huge ice cream scoop fell off onto his shirt and shoes! (لأن كرة المثلجات الكبيرة سقطت على قميصه وحذائه).<br>
-          <strong>5.</strong> Four boys: Bob, Basim, Aziz, and Gareth. (أربعة فتيان: بوب، باسم، عزيز، وغاريث).<br>
+          <strong>4.</strong> Because he thought the minibus would sink in the River Thames and shouted 'STOP!', when it actually floated like a boat. (لأنه ظن أن الحافلة ستغرق في نهر التايمز وصرخ توقف، بينما كانت تطفو كقارب).<br>
+          <strong>5.</strong> Five boys: Johnny, Jad, Paolo, Marcus, and Aziz. (خمسة فتيان: جوني، جاد، باولو، ماركوس، وعزيز).<br>
           <strong>6.</strong> Tennis. (كرة المضرب / التنس).
         `
       },
@@ -246,11 +246,11 @@ const PAST_EXAMS_DATABASE = {
         id: 'my_q3',
         number: 'Q3',
         title: 'Grammar and Functions (القواعد والوظائف اللغوية)',
-        marks: '20 Marks',
-        instructions: 'Answer both branches: (A) Choices (10 Marks) & (B) Do as required (10 Marks):',
+        marks: '25 Marks',
+        instructions: 'Answer both branches: (A) Choices (15 Marks) & (B) Do as required (10 Marks):',
         passage: null,
         branchA: {
-          title: 'Branch (A) - Choose the correct word between brackets: (10 Marks / 2 marks each - Answer 5)',
+          title: 'Branch (A) - Choose the correct word between brackets: (15 Marks / 3 marks each - Answer 5)',
           items: [
             '1. I have lived in Basra (since / for) 2018.',
             '2. You have a very bad toothache. You (should / shouldn\'t) see a dentist.',
@@ -272,7 +272,7 @@ const PAST_EXAMS_DATABASE = {
           ]
         },
         solution: `
-          <strong>الحل النموذجي للفرع (A) - الاختيارات مع القاعدة (10 درجات):</strong><br>
+          <strong>الحل النموذجي للفرع (A) - الاختيارات مع القاعدة (15 درجة):</strong><br>
           <strong>1. since</strong> (لأن 2018 نقطة بداية زمنية محددة في الماضي).<br>
           <strong>2. should</strong> (نصيحة إيجابية بضرورة مراجعة طبيب الأسنان).<br>
           <strong>3. was cooking</strong> (بعد While يأتي ماضٍ مستمر Past Continuous).<br>
@@ -292,8 +292,8 @@ const PAST_EXAMS_DATABASE = {
         id: 'my_q4',
         number: 'Q4',
         title: 'Vocabulary, Spelling and Punctuation (المفردات والإملاء والتنقيط)',
-        marks: '20 Marks',
-        instructions: 'Answer all branches: (A) Vocabulary (10 M), (B) Spelling (5 M), (C) Punctuation (5 M):',
+        marks: '25 Marks',
+        instructions: 'Answer all branches: (A) Vocabulary (10 M), (B) Spelling (5 M), (C) Punctuation (10 M):',
         passage: null,
         branchA: {
           title: 'Branch (A) - Complete the sentences using words from the box below: (10 Marks / 2 marks each)',
@@ -317,7 +317,7 @@ const PAST_EXAMS_DATABASE = {
           ]
         },
         branchC: {
-          title: 'Branch (C) - Punctuation: Re-write the sentence using capital letters and correct punctuation marks: (5 Marks)',
+          title: 'Branch (C) - Punctuation: Re-write the sentence using capital letters and correct punctuation marks: (10 Marks)',
           items: [
             'ali and ahmed didn t travel to erbil last friday'
           ]
@@ -335,7 +335,7 @@ const PAST_EXAMS_DATABASE = {
           3. <strong>worse</strong> (مقارنة شاذة للصفة bad).<br>
           4. <strong>feet</strong> (جمع شاذ لكلمة foot).<br>
           5. <strong>lying</strong> (تحويل ie إلى y عند إضافة ing).<br><br>
-          <strong>الحل النموذجي للفرع (C) - التنقيط (5 درجات):</strong><br>
+          <strong>الحل النموذجي للفرع (C) - التنقيط (10 درجات):</strong><br>
           <strong>Ali and Ahmed didn't travel to Erbil last Friday.</strong><br>
           (توزيع الدرجات: حرف A كبير في Ali، وحرف A كبير في Ahmed، والفارزة العليا في didn't، وحرف E كبير في Erbil، وحرف F كبير في Friday، ونقطة النهاية .).
         `
@@ -344,8 +344,8 @@ const PAST_EXAMS_DATABASE = {
         id: 'my_q5',
         number: 'Q5',
         title: 'Written Composition (الإنشاء والتعبير التحريري)',
-        marks: '15 Marks',
-        instructions: 'Choose either (A) or (B) to write a complete, coherent paragraph with a title: (15 Marks)',
+        marks: '20 Marks',
+        instructions: 'Choose either (A) or (B) to write a complete, coherent paragraph with a title: (20 Marks)',
         passage: null,
         items: [
           'Topic (A): Write a paragraph about "An Embarrassing Moment" in your life. (الوحدة الأولى)',
@@ -385,7 +385,7 @@ const PAST_EXAMS_DATABASE = {
         title: 'Reading Comprehension (استيعاب المقروء)',
         marks: '10 Marks',
         instructions: 'Read the short text and answer (5) questions: (10 Marks)',
-        passage: `Al-Mustafa Intermediate School started a monthly magazine called "Students' Voice". Four students were chosen for the editorial team: Zaid is the editor, Mazin writes sports articles, and Omar collects jokes and cartoons. Last week, Zaid interviewed Mr. Kareem, the English teacher, about his favourite hobbies. Mr. Kareem said he enjoys reading history books and gardening in his spare time.`,
+        passage: `Al-Mustafa Intermediate School started a monthly magazine called "Students' Voice". Three students were chosen for the editorial team: Zaid is the editor, Mazin writes sports articles, and Omar collects jokes and cartoons. Last week, Zaid interviewed Mr. Kareem, the English teacher, about his favourite hobbies. Mr. Kareem said he enjoys reading history books and gardening in his spare time.`,
         items: [
           '1. What is the name of the school magazine?',
           '2. Who is the editor of the magazine team?',
@@ -434,7 +434,7 @@ const PAST_EXAMS_DATABASE = {
         passage: null,
         items: [
           'A) Fill in the blanks with: [article, cartoon, editor, report]:<br>1. An ______ is someone who checks and decides what to publish.<br>2. A ______ is a funny drawing with a joke.<br>3. I wrote a ______ about the football match.',
-          'B) Spelling:<br>1. look, looked ; buy, ______ (bought)<br>2. happy, unhappy ; polite, ______ (impolite)<br>3. one, first ; two, ______ (second)'
+          'B) Spelling:<br>1. look, looked ; buy, ______<br>2. happy, unhappy ; polite, ______<br>3. one, first ; two, ______'
         ],
         solution: `
           <strong>الحل النموذجي (15 درجة):</strong><br>
@@ -525,7 +525,7 @@ const PAST_EXAMS_DATABASE = {
         passage: null,
         items: [
           'A) Complete the phrases: [stomach ache, toothache, headache, earache]:<br>1. When my head hurts, I have a ______.<br>2. When I eat too much candy and my tooth hurts, I have a ______.<br>3. After eating bad food, Jalal had a severe ______.',
-          'B) Opposites & Plurals:<br>1. fit x ______ (unfit)<br>2. healthy x ______ (unhealthy)<br>3. foot -> ______ (feet)'
+          'B) Opposites & Plurals:<br>1. fit x ______<br>2. healthy x ______<br>3. tooth -> teeth ; foot -> ______'
         ],
         solution: `
           <strong>الحل النموذجي (15 درجة):</strong><br>
@@ -616,7 +616,7 @@ const PAST_EXAMS_DATABASE = {
         passage: null,
         items: [
           'A) Match sport with equipment: [racket, net, goggles, ball]:<br>1. Swimming needs ______.<br>2. Tennis needs a ball and a ______.<br>3. Volleyball needs a ball and a high ______.',
-          'B) Spelling and verb changes:<br>1. win -> ______ (won)<br>2. lose -> ______ (lost)<br>3. beat -> ______ (beat)'
+          'B) Write the past simple form of these verbs:<br>1. win -> ______<br>2. lose -> ______<br>3. beat -> ______'
         ],
         solution: `
           <strong>الحل النموذجي (15 درجة):</strong><br>

@@ -2044,29 +2044,31 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
   color: var(--slate-600);
 }
 
-html[data-theme="dark"] .chunk-section-card {
-  background: #0f172a;
-  border-color: #334155;
-  color: #e2e8f0;
-}
+@media screen {
+  html[data-theme="dark"] .chunk-section-card {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
 
-html[data-theme="dark"] .chunk-section-card.kind-questions {
-  background: #111827;
-  border-color: #334155;
-}
+  html[data-theme="dark"] .chunk-section-card.kind-questions {
+    background: #111827;
+    border-color: #334155;
+  }
 
-html[data-theme="dark"] .chunk-section-card.kind-grammar {
-  background: #1e1b13;
-  border-color: #78350f;
-}
+  html[data-theme="dark"] .chunk-section-card.kind-grammar {
+    background: #1e1b13;
+    border-color: #78350f;
+  }
 
-html[data-theme="dark"] .chunk-section-card.kind-notice {
-  background: #0d1f16;
-  border-color: #166534;
-}
+  html[data-theme="dark"] .chunk-section-card.kind-notice {
+    background: #0d1f16;
+    border-color: #166534;
+  }
 
-html[data-theme="dark"] .chunk-section-subtitle {
-  color: #94a3b8;
+  html[data-theme="dark"] .chunk-section-subtitle {
+    color: #94a3b8;
+  }
 }
 
 /* محادثة المساعد الذكي */
@@ -3259,6 +3261,16 @@ html[data-theme="dark"] .chunk-section-subtitle {
   #mobileDrawerBackdrop,
   .skip-to-content,
   .modal-overlay,
+  .modal-close-circle,
+  .section-visual-banner,
+  .focused-section-bar,
+  .subject-context-bar,
+  .grammar-unit-filters-bar,
+  #grammarSubjectFilters,
+  .study-header-actions,
+  .study-actions-bar,
+  .lesson-media-toggles,
+  .quiz-controls-no-print,
   .past-exams-subnav,
   .exam-toggle-sol-btn,
   .exam-listen-btn,
@@ -3278,23 +3290,51 @@ html[data-theme="dark"] .chunk-section-subtitle {
   .exam-paper-container,
   .exam-q-card,
   .quiz-question,
-  .chunk-box {
+  .chunk-box,
+  .chunk-diagram-card,
+  .report-sheet,
+  .report-ex-box,
+  .report-section-card {
     background: #ffffff !important;
     color: #0f172a !important;
     box-shadow: none !important;
     border-color: #cbd5e1 !important;
   }
 
-  h1, h2, h3, h4 {
+  .chunk-diagram-card svg,
+  .inline-svg-card svg,
+  #diagramViewerSvgWrapper svg {
+    filter: none !important;
+    max-width: 100% !important;
+    max-height: 155mm !important;
+    height: auto !important;
+  }
+
+  .inline-svg-card,
+  .inline-svg-canvas {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  h1, h2, h3, h4,
+  .exam-q-header,
+  .report-lesson-chunk-head,
+  .report-ex-title,
+  .report-sec-title {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  .exam-q-card,
+  .exam-official-header,
+  .report-doc-header,
+  .report-doc-footer,
   .quiz-question,
-  .report-lesson-chunk,
+  .report-q-row,
   .report-gap-card,
-  .report-kpi-card {
+  .report-kpi-card,
+  .report-words-box,
+  .report-section-card,
+  .chunk-diagram-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -3311,6 +3351,15 @@ html[data-theme="dark"] .chunk-section-subtitle {
   tr {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .report-table-compact {
+    font-size: 10px !important;
+  }
+
+  .report-table-compact th,
+  .report-table-compact td {
+    padding: 3.5px 4px !important;
   }
 
   /* وضع طباعة التقارير والدروس والمراجعات (#printableReportArea) */
@@ -3354,18 +3403,20 @@ html[data-theme="dark"] .chunk-section-subtitle {
     margin: 0 !important;
   }
 
-  body[data-print-mode="exam-blank"] .exam-model-answer-box,
-  body:not([data-print-mode]) .exam-model-answer-box {
+  body[data-print-mode="exam-blank"] .exam-model-answer-box {
     display: none !important;
   }
 
-  body[data-print-mode="exam-solved"] .exam-model-answer-box {
+  body:not([data-print-mode]) .exam-model-answer-box.hidden {
+    display: none !important;
+  }
+
+  body[data-print-mode="exam-solved"] .exam-model-answer-box,
+  body:not([data-print-mode]) .exam-model-answer-box:not(.hidden) {
     display: block !important;
     background: #f0fdf4 !important;
     border: 1px solid #86efac !important;
     color: #14532d !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
 
   /* وضع طباعة تقرير ونتيجة الاختبار التفاعلي */
@@ -3394,14 +3445,36 @@ html[data-theme="dark"] .chunk-section-subtitle {
   body[data-print-mode="quiz-result"] #submitQuizBtn,
   body[data-print-mode="quiz-result"] #quizResultBanner button,
   body[data-print-mode="quiz-result"] #interactiveQuizViewContainer select,
-  body[data-print-mode="quiz-result"] #interactiveQuizViewContainer .card button,
+  body[data-print-mode="quiz-result"] #interactiveQuizViewContainer .quiz-controls-no-print,
   body.printing-interactive-quiz #quizJumpGrid,
   body.printing-interactive-quiz #btnToggleQuizTimer,
   body.printing-interactive-quiz #btnToggleInstantFeedback,
   body.printing-interactive-quiz #submitQuizBtn,
   body.printing-interactive-quiz #quizResultBanner button,
-  body.printing-interactive-quiz #interactiveQuizViewContainer select {
+  body.printing-interactive-quiz #interactiveQuizViewContainer select,
+  body.printing-interactive-quiz #interactiveQuizViewContainer .quiz-controls-no-print {
     display: none !important;
+  }
+
+  body[data-print-mode="quiz-result"] .quiz-option,
+  body.printing-interactive-quiz .quiz-option {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  body[data-print-mode="quiz-result"] .quiz-option.correct,
+  body.printing-interactive-quiz .quiz-option.correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+  }
+
+  body[data-print-mode="quiz-result"] .quiz-option.wrong,
+  body.printing-interactive-quiz .quiz-option.wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #991b1b !important;
   }
 
   /* طباعة متصفح مباشرة من قاعة المذاكرة */
@@ -5033,6 +5106,42 @@ svg {
   line-height: 1.75;
 }
 
+.report-section-card {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.55rem;
+}
+
+.report-section-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.report-options-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.3rem 0;
+}
+
+.report-options-strip span {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 5px;
+  padding: 0.14rem 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-800);
+}
+
+.report-lesson-diagrams {
+  margin-top: 1rem;
+}
+
 .report-ex-box {
   background: #ffffff;
   border: 1px solid var(--slate-200);
@@ -5934,6 +6043,8 @@ html[data-theme="dark"] .enterprise-feature-block,
 html[data-theme="dark"] .a11y-settings-card,
 html[data-theme="dark"] .report-sheet,
 html[data-theme="dark"] .report-ex-box,
+html[data-theme="dark"] .report-section-card,
+html[data-theme="dark"] .report-options-strip span,
 html[data-theme="dark"] .reports-modal-subcontrols,
 html[data-theme="dark"] .reports-modal-footer,
 html[data-theme="dark"] .global-search-controls,

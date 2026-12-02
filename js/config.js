@@ -6,9 +6,9 @@
 const LEGACY_STORAGE_KEY = 'interactive_educational_system_v2';
 const STORAGE_KEY = 'interactive_edu_state_v1';
 const BUILTIN_CURRICULUM_IDS = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11]);
-const CURRENT_VERSION = '6.5.0';
-const CURRENT_VERSION_LABEL = 'v6.5.0';
-const SYSTEM_VERSION = 'v6.5.0';
+const CURRENT_VERSION = '6.6.0';
+const CURRENT_VERSION_LABEL = 'v6.6.0';
+const SYSTEM_VERSION = 'v6.6.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -491,19 +491,19 @@ function isolateInlineMathHTML(htmlText) {
 }
 
 // متغيرات الحالة المشتركة
-let pendingUpdateData = null;
-let pendingServiceWorker = null;
+var pendingUpdateData = null;
+var pendingServiceWorker = null;
 
-let appData = {
+var appData = {
   curriculums: [],
   currentCurriculumId: 3,
   currentLessonId: null
 };
 
-let selectedQuizAnswers = {};
-let currentQuizQuestions = [];
-let currentActiveGrammarFilter = 'all';
-let currentCurriculumViewTab = 3;
-let currentExamSubjectMode = 'auto';
-let currentSelectedPastExamId = null;
-let allExamSolutionsVisible = false;
+var selectedQuizAnswers = {};
+var currentQuizQuestions = [];
+var currentActiveGrammarFilter = 'all';
+var currentCurriculumViewTab = 3;
+var currentExamSubjectMode = 'auto';
+var currentSelectedPastExamId = null;
+var allExamSolutionsVisible = false;

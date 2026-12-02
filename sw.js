@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v6.5.0';
+const CACHE_NAME = 'interactive-edu-pwa-v6.6.0';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
 const ASSETS_TO_CACHE = [
   './',
@@ -136,7 +136,9 @@ self.addEventListener('activate', (event) => {
 
 // استراتيجية التعامل مع الطلبات
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   // ملف version.json يُجلب من الشبكة بدون تخزين مؤقت ثم يُخزَّن أحدث إصدار محلياً للعمل أوفلاين
   if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('version.json')) {
@@ -180,24 +182,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // لصور صفحات الكتب المدرسية الثابتة: Cache-First نقي في مخزن صور مستقل لا يُحذف مع ترقية الإصدار ولا يستهلك البيانات بالخلفية
+  // لصور صفحات الكتب المدرسية الثابتة وخلفيات الواجهة: البحث في مخزن الصور ثم مخزن التطبيق الأساسي
   if (url.pathname.includes('/book_images/')) {
     event.respondWith(
-      caches.match(event.request, { cacheName: IMAGES_CACHE_NAME }).then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        return fetch(event.request).then((networkResponse) => {
-          if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
-            return networkResponse;
+      caches.match(event.request, { cacheName: IMAGES_CACHE_NAME })
+        .then((cached) => cached || caches.match(event.request, { cacheName: CACHE_NAME }))
+        .then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
           }
-          const responseToCache = networkResponse.clone();
-          caches.open(IMAGES_CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-          return networkResponse;
-        });
-      })
+          return fetch(event.request).then((networkResponse) => {
+            if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+              return networkResponse;
+            }
+            const responseToCache = networkResponse.clone();
+            caches.open(IMAGES_CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+            return networkResponse;
+          }).catch(() => new Response('', { status: 503, statusText: 'Offline' }));
+        })
     );
     return;
   }
@@ -226,9 +230,13 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       });
     }).catch(() => {
-      if (event.request.mode === 'navigate') {
-        return caches.match('./index.html', { cacheName: CACHE_NAME });
-      }
+      return caches.match(event.request, { cacheName: CACHE_NAME, ignoreSearch: true }).then((fallback) => {
+        if (fallback) return fallback;
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html', { cacheName: CACHE_NAME });
+        }
+        return new Response('', { status: 503, statusText: 'Offline' });
+      });
     })
   );
 });

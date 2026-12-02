@@ -14,7 +14,7 @@ let quizTimerSecondsRemaining = 900; // 15 دقيقة
 let quizTimerActive = false;
 let instantFeedbackMode = true;
 let quizLoadToken = 0;
-let currentQuizMeta = {
+var currentQuizMeta = {
   currId: 3,
   chapterId: null,
   title: '',
@@ -733,7 +733,7 @@ async function generateQuizForCurrentLesson() {
   const lessonId = appData.currentLessonId;
 
   if (lessonId && BUILTIN_CURRICULUM_IDS.has(currId) && !CurriculumLoader.isCurriculumLoaded(currId)) {
-    await CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10, 11].includes(currId) });
+    await CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
   }
   await CurriculumLoader.ensureQuizzesLoaded();
 
