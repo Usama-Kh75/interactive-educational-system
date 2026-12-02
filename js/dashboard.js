@@ -1586,6 +1586,24 @@ const PORTAL_EXAMS_CARDS = [
 
 const PORTAL_BOOK_IDS = [3, 4, 5, 6, 7, 8, 9, 10, 11];
 
+function clearLastResumeState() {
+  try {
+    localStorage.removeItem(LAST_RESUME_STORAGE_KEY);
+  } catch (_) {}
+  const strip = document.getElementById('portalResumeStrip');
+  if (strip) {
+    strip.classList.add('hidden');
+    strip.innerHTML = '';
+  }
+}
+
+function dismissLastResumePrompt() {
+  clearLastResumeState();
+  if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+    window.A11yManager.announce('تم إغلاق تنبيه العودة للدرس والبقاء في وضع الاستعداد بالرئيسية.');
+  }
+}
+
 function saveLastResumeState(info) {
   if (!info || !info.currId) return;
   try {
@@ -1647,13 +1665,17 @@ function renderPortalResumeStrip() {
   strip.classList.remove('hidden');
   strip.innerHTML = `
     <div class="resume-strip-info">
-      <span class="resume-strip-pill">▶️ تابع من حيث توقفت</span>
-      <span class="resume-strip-label">${subjIcon} <strong>${escapeHtml(subjName)}</strong>${lessonPart}</span>
+      <span class="resume-strip-pill">🔔 هل تريد العودة؟</span>
+      <span class="resume-strip-label">هل تريد العودة إلى آخر درس توقفت عنده؟ (${subjIcon} <strong>${escapeHtml(subjName)}</strong>${lessonPart})</span>
     </div>
-    <button type="button" class="btn btn-primary btn-sm resume-strip-btn" onclick="resumeLastStudyPosition()">
-      <span>متابعة المذاكرة</span>
-      <span aria-hidden="true">←</span>
-    </button>
+    <div class="resume-strip-actions">
+      <button type="button" class="btn btn-primary btn-sm resume-strip-btn" onclick="resumeLastStudyPosition()">
+        <span>✓ نعم، العودة للدرس</span>
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm resume-strip-dismiss-btn" onclick="dismissLastResumePrompt()" title="إنهاء التنبيه والبقاء في وضع الاستعداد">
+        <span>✕ لا، البقاء في الرئيسية</span>
+      </button>
+    </div>
   `;
 }
 

@@ -401,6 +401,9 @@
     goHome(options = {}) {
       const closeModalFn = getOpenModalCloser();
       if (closeModalFn) closeModalFn();
+      if (options.clearResume && typeof clearLastResumeState === 'function') {
+        clearLastResumeState();
+      }
       if (typeof resetHomeToNeutralState === 'function') {
         resetHomeToNeutralState();
       }
@@ -626,7 +629,7 @@
 
   window.NavManager = NavManager;
   window.goBackNav = function () { return NavManager.goBack(); };
-  window.goHomeNav = function () { return NavManager.goHome(); };
+  window.goHomeNav = function () { return NavManager.goHome({ clearResume: true }); };
   window.openVisualPortal = function (portalId) { return NavManager.openPortal(portalId); };
   window.onContextSubjectSwitcherChange = function (val) {
     const view = NavManager.state.view;

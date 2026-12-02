@@ -6884,11 +6884,25 @@ html[data-theme="dark"] .modal-nav-pills-bar {
   border-radius: 9999px;
 }
 
+.resume-strip-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .resume-strip-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   font-weight: 800;
+}
+
+.resume-strip-dismiss-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
 }
 
 /* مسرح البوابات الصورية الأربع */

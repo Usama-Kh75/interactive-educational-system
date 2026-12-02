@@ -723,10 +723,12 @@ async function applySystemUpdate() {
     if (window.caches) {
       const keys = await caches.keys();
       const targetCacheName = 'interactive-edu-pwa-v' + targetVer;
-      for (const key of keys) {
-        if (key.startsWith('interactive-edu-pwa-') && key !== targetCacheName && key !== 'interactive-edu-pwa-images-v1') {
-          console.log('[PWA Update] Deleting old cache from window:', key);
-          await caches.delete(key);
+      if (keys.includes(targetCacheName)) {
+        for (const key of keys) {
+          if (key.startsWith('interactive-edu-pwa-') && key !== targetCacheName && key !== 'interactive-edu-pwa-images-v1') {
+            console.log('[PWA Update] Deleting old cache from window:', key);
+            await caches.delete(key);
+          }
         }
       }
     }
@@ -828,13 +830,22 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       versionLabel: CURRENT_VERSION_LABEL,
       date: '2026-12-03',
       author: SYSTEM_AUTHOR,
-      title: 'التدقيق الشامل لحلول التمارين والامتحانات والاختبارات في بقية المواد الثماني وإصلاح تكرار إشعار التحديث (v6.7.0)',
+      title: 'إصلاح زر الرئيسية لوضع الاستعداد وتنبيه العودة للدرس والتحقق من التحديث المباشر (v6.8.0)',
       whatsNew: [
-        'مراجعة وتدقيق حلول تمارين ونماذج امتحانات واختبارات بقية المواد الثماني (العربية بجزأيها، الإسلامية، الفيزياء، الرياضيات، الاجتماعيات، الكيمياء، والأحياء) وتصحيح الملاحظات العلمية واللغوية والمنهجية.',
-        'إزالة وسوم الماركداون الخام وتكرار عبارة «الحل النموذجي:» ومواءمة نصوص الامتحانات والاختبارات مع المنهج العراقي المعتمد.',
-        'إصلاح تكرار إشعار التحديث ونافذة «ما الجديد / فهمت» بانتظار اكتمال عامل الخدمة وإعادة التحميل مرة واحدة فقط.'
+        'إصلاح زر «الرئيسية» ليعود فوراً إلى وضع استعداد النظام النظيف دون بقاء مطالبة إكمال الدرس السابقة.',
+        'تطوير تنبيه «هل تريد العودة إلى آخر درس توقفت عنده؟» بخياري «نعم، العودة للدرس» للرجوع المباشر للدرس أو «لا، البقاء في الرئيسية» (أو ضغط زر «الرئيسية») لإنهاء التنبيه والبقاء في وضع الاستعداد.',
+        'التحقق من تجربة التحديث المباشر من v6.7.0 وحماية المخزن النشط في عامل الخدمة أثناء مسار التحديث الاحتياطي.'
       ],
       history: [
+        {
+          version: '6.7.0',
+          versionLabel: 'v6.7.0',
+          date: '2026-12-03',
+          title: 'التدقيق الشامل لحلول التمارين والامتحانات والاختبارات في بقية المواد الثماني وإصلاح تكرار إشعار التحديث (v6.7.0)',
+          notes: [
+            'مراجعة وتدقيق حلول تمارين ونماذج امتحانات واختبارات بقية المواد الثماني وتصحيح أكثر من 70 ملاحظة وإصلاح تكرار إشعار التحديث.'
+          ]
+        },
         {
           version: '6.6.0',
           versionLabel: 'v6.6.0',
