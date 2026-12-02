@@ -489,7 +489,8 @@ async function openChapterReviewsModal(subjectKey, targetId = null) {
   const titleEl = document.getElementById('unifiedReviewItemTitle');
   const pagesEl = document.getElementById('unifiedReviewItemPages');
 
-  if (!CurriculumLoader.isCurriculumLoaded(cfg.currId)) {
+  const needsDiagrams = [7, 8, 10, 11].includes(cfg.currId);
+  if (!CurriculumLoader.isCurriculumLoaded(cfg.currId) || (needsDiagrams && !CurriculumLoader.isDiagramsLoaded(subjectKey))) {
     if (navContainer) navContainer.innerHTML = '';
     if (badgeEl) badgeEl.innerText = cfg.itemTypeLabel;
     if (titleEl) titleEl.innerText = 'جارٍ تحميل بيانات المراجعة...';
@@ -497,7 +498,7 @@ async function openChapterReviewsModal(subjectKey, targetId = null) {
     if (contentContainer) {
       contentContainer.innerHTML = CurriculumLoader.renderLoadingHTML(cfg.title);
     }
-    const ok = await CurriculumLoader.ensureCurriculumLoaded(cfg.currId, { includeDiagrams: false });
+    const ok = await CurriculumLoader.ensureCurriculumLoaded(cfg.currId, { includeDiagrams: needsDiagrams });
     if (reqToken !== reviewsRenderToken) return;
     if (!ok) {
       if (contentContainer) {
@@ -597,6 +598,8 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
         let qListHtml = '';
         if (ex.questions && ex.questions.length > 0) {
           const isEnCfg = cfg.currId === 3;
+          const useInlineSvg = Boolean(window.InlineDiagramEngine && (cfg.currId === 7 || cfg.currId === 8 || cfg.currId === 10));
+          const seenStaticDiagIds = new Set();
           qListHtml = ex.questions.map((qObj, qIdx) => {
             const qIsEn = isEnCfg && /[a-zA-Z]{3,}/.test(qObj.q || '');
             const aIsEn = isEnCfg && /[a-zA-Z]{3,}/.test(qObj.a || '');
@@ -604,6 +607,24 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
             const qAlign = qIsEn ? 'left' : 'right';
             const aDir = aIsEn ? 'ltr' : 'rtl';
             const aAlign = aIsEn ? 'left' : 'right';
+            let inlineSvgHtml = '';
+            if (useInlineSvg) {
+              const revDiag = window.InlineDiagramEngine.resolveForAnswer({
+                currId: cfg.currId,
+                lessonId: lesson ? lesson.id : null,
+                questionText: `${ex.title || ''} ${qObj.q || ''}`,
+                answerText: qObj.a || '',
+                explicitDiagramId: qObj.diagram_id || null,
+                context: 'exercise'
+              });
+              if (revDiag) {
+                const isDupStatic = !revDiag.isDynamic && seenStaticDiagIds.has(revDiag.id);
+                if (!revDiag.isDynamic) seenStaticDiagIds.add(revDiag.id);
+                inlineSvgHtml = window.InlineDiagramEngine.renderCardHTML(revDiag, {
+                  mode: isDupStatic ? 'compact-pill' : 'answer'
+                });
+              }
+            }
             return `
             <div style="margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid ${t.rowBorder};">
               <div style="font-weight: 700; color: var(--slate-900); font-size: 0.9rem; direction: ${qDir}; text-align: ${qAlign}; line-height: 1.6; white-space: pre-wrap;">${formatReviewText(cfg, qObj.q)}</div>
@@ -618,6 +639,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
                   <span>💡</span> الحل النموذجي المعتمد:
                 </div>
                 <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${t.solText}; white-space: pre-wrap; line-height: 1.7;">${formatReviewText(cfg, qObj.a)}</div>
+                ${inlineSvgHtml}
               </div>
             </div>
           `;
@@ -1158,9 +1180,10 @@ async function openDiagramViewerModal(subjectKey, diagId) {
 
   currentUnifiedDiagramZoom = 1;
   if (svgWrap) {
+    const scopedSvg = window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg;
     svgWrap.innerHTML = `
       <div id="unifiedDiagramZoomTarget" style="display: inline-block; width: 100%; max-width: 760px; transition: transform 0.2s ease; transform-origin: top center; margin: 0 auto;">
-        ${diag.svg}
+        ${scopedSvg}
       </div>
     `;
   }
@@ -1186,6 +1209,66 @@ async function openDiagramViewerModal(subjectKey, diagId) {
           </div>
         `).join('')}
       </div>
+    `;
+  }
+
+  modal.classList.remove('hidden');
+}
+
+function openCustomDiagramViewerModal(diag) {
+  if (!diag || !diag.svg) return;
+  const subjectKey = diag.subjectKey || 'math';
+  const cfg = DIAGRAM_MODAL_CONFIGS[subjectKey] || DIAGRAM_MODAL_CONFIGS.math;
+  const modal = document.getElementById('diagramViewerModal');
+  const iconEl = document.getElementById('diagramViewerModalIcon');
+  const titleEl = document.getElementById('diagramViewerModalTitle');
+  const subEl = document.getElementById('diagramViewerModalSubtitle');
+  const svgWrap = document.getElementById('diagramViewerSvgWrapper');
+  const infoWrap = document.getElementById('diagramViewerInfoWrapper');
+  if (!modal) return;
+
+  modal.setAttribute('aria-label', diag.title || cfg.viewerDefaultTitle);
+  if (iconEl) iconEl.innerText = cfg.viewerIcon;
+  if (titleEl) titleEl.innerText = diag.title || cfg.viewerDefaultTitle;
+  if (subEl) {
+    subEl.innerText = `${diag.category || 'رسم توضيحي مخصص'} • ${cfg.viewerSubPrefix}`;
+    subEl.style.color = cfg.accentColor;
+  }
+
+  currentUnifiedDiagramZoom = 1;
+  if (svgWrap) {
+    const scopedSvg = window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg;
+    svgWrap.innerHTML = `
+      <div id="unifiedDiagramZoomTarget" style="display: inline-block; width: 100%; max-width: 760px; transition: transform 0.2s ease; transform-origin: top center; margin: 0 auto;">
+        ${scopedSvg}
+      </div>
+    `;
+  }
+
+  if (infoWrap) {
+    const fmtDiag = (s) => (typeof formatPhysicsMath === 'function') ? formatPhysicsMath(s) : s;
+    infoWrap.innerHTML = `
+      ${diag.summary ? `
+        <div style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
+          <strong>${cfg.summaryLabel}</strong> ${fmtDiag(diag.summary)}
+        </div>
+      ` : ''}
+      ${diag.formula ? `
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <span style="font-size: 1.1rem;">${cfg.formulaIcon}</span>
+          <strong style="font-size: 0.85rem; color: #1d4ed8;">${cfg.formulaLabel}</strong>
+          <span dir="ltr" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${escapeHtml(diag.formula)}</span>
+        </div>
+      ` : ''}
+      ${(diag.keyPoints && diag.keyPoints.length > 0) ? `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem;">
+          ${diag.keyPoints.map(pt => `
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.45rem 0.75rem; font-size: 0.78rem; color: #334155; line-height: 1.5;">
+              <span style="color: ${cfg.accentColor}; font-weight: 800;">✔️</span> ${fmtDiag(pt)}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
     `;
   }
 
@@ -1305,7 +1388,7 @@ function renderUnifiedDiagramsGrid() {
         </div>
         <h4 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; line-height: 1.35;">${diag.title}</h4>
         <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeHtml(diag.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiagramViewerModal('${cfg.key}', '${diag.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.6rem; cursor: pointer;" onclick="openDiagramViewerModal('${cfg.key}', '${diag.id}')" title="انقر لتكبير الرسم">
-          ${diag.svg}
+          ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg}
         </div>
         <p style="margin: 0 0 0.5rem 0; font-size: 0.77rem; color: #475569; line-height: 1.5;">${useGridMathFmt ? formatPhysicsMath(diag.summary) : diag.summary}</p>
       </div>

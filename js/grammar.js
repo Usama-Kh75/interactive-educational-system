@@ -291,21 +291,22 @@ async function renderGrammarRules() {
             let diag = null;
             if (window.CHEMISTRY_DIAGRAMS) {
               const t = rule.title || '';
-              if (t.includes('الذري') || t.includes('التكافؤ') || t.includes('التأكسد')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_atomic_structure' || d.id === 'diag_chem_valence_electrons');
-              else if (t.includes('الأيونية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_ionic_bond');
-              else if (t.includes('التساهمية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_covalent_bond');
-              else if (t.includes('الهيدروجينية') || t.includes('فان در فال')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_hydrogen_bond');
-              else if (t.includes('الصيغ الكيميائية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_chemical_formulas');
-              else if (t.includes('المعادلة الكيميائية') || t.includes('موازنة')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_equation_balancing');
-              else if (t.includes('أنواع التفاعلات')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_reaction_types');
-              else if (t.includes('الحرارة') || t.includes('طاقة التفاعل')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_energy_reactions');
-              else if (t.includes('المخاليط') || t.includes('فصل')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_separation_methods');
-              else if (t.includes('المحاليل') || t.includes('الذوبان')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_solutions_solubility');
-              else if (t.includes('الحوامض')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_acids_arrhenius');
-              else if (t.includes('القواعد')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_bases_properties');
-              else if (t.includes('الدلائل') || t.includes('الهيدروجيني') || t.includes('pH')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_ph_scale');
-              else if (t.includes('التعادل') || t.includes('الأملاح')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_neutralization_salts');
-              else if (t.includes('المختبرية') || t.includes('الجدول')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chem_lab_tools');
+              if (t.includes('التأين') || t.includes('التأكسد') || t.includes('التكافؤ وعدد')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_ions_formation');
+              else if (t.includes('الذري') || t.includes('الأغلفة') || t.includes('التكافؤ')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_electron_shells_bohr');
+              else if (t.includes('خواص المركبات')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_ionic_vs_covalent_properties');
+              else if (t.includes('الأيونية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_ionic_bonding_nacl');
+              else if (t.includes('التساهمية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_covalent_bonding_molecules');
+              else if (t.includes('الهيدروجينية') || t.includes('فان در فال')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_intermolecular_forces_hbond');
+              else if (t.includes('الصيغة') || t.includes('الصيغ الكيميائية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_chemical_formula_anatomy');
+              else if (t.includes('المعادلات') || t.includes('موازنة')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_balancing_chemical_equations');
+              else if (t.includes('الاتحاد') || t.includes('الاستبدال') || t.includes('الحرارة') || t.includes('تفاعلات')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_types_chemical_reactions');
+              else if (t.includes('المخاليط') || t.includes('فصل')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_mixtures_and_separation_methods');
+              else if (t.includes('المحاليل') || t.includes('الذوبان')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_solubility_factors');
+              else if (t.includes('الحوامض') || t.includes('القواعد') || t.includes('أرهينيوس')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_acids_bases_arrhenius');
+              else if (t.includes('الدلائل') || t.includes('الهيدروجيني') || t.includes('pH')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_ph_scale_indicators');
+              else if (t.includes('التعادل') || t.includes('الأملاح')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_salts_neutralization');
+              else if (t.includes('الجدول الدوري')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_periodic_table_interactive');
+              else if (t.includes('المختبرية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_laboratory_glassware');
             }
             return diag ? `
               <button class="btn btn-sm" onclick="openChemistryDiagramModal('${diag.id}')" style="background: #059669; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">

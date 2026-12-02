@@ -750,17 +750,19 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
     }
   }
 
-  // التحميل الكسول لنماذج المادة عند الحاجة (الإنجليزية مدمجة في PAST_EXAMS_DATABASE)
+  // التحميل الكسول لنماذج المادة والرسوم التوضيحية عند الحاجة (الإنجليزية مدمجة في PAST_EXAMS_DATABASE)
   const filterContainer = document.getElementById('pastExamFilterButtons');
   const printArea = document.getElementById('printableExamArea');
-  if (mode !== 'en' && !CurriculumLoader.isCurriculumLoaded(mappedCurrId)) {
+  const needsDiagrams = [7, 8, 10].includes(mappedCurrId);
+  const diagSubjKey = mappedCurrId === 7 ? 'physics' : (mappedCurrId === 8 ? 'math' : (mappedCurrId === 10 ? 'chemistry' : null));
+  if (mode !== 'en' && (!CurriculumLoader.isCurriculumLoaded(mappedCurrId) || (needsDiagrams && diagSubjKey && !CurriculumLoader.isDiagramsLoaded(diagSubjKey)))) {
     if (filterContainer) {
       filterContainer.innerHTML = '<span style="font-size: 0.8rem; color: var(--slate-500); font-weight: 700;">جارٍ تحميل نماذج المادة...</span>';
     }
     if (printArea) {
       printArea.innerHTML = CurriculumLoader.renderLoadingHTML('نماذج الامتحانات الرسمية للمادة');
     }
-    const ok = await CurriculumLoader.ensureCurriculumLoaded(mappedCurrId, { includeDiagrams: false });
+    const ok = await CurriculumLoader.ensureCurriculumLoaded(mappedCurrId, { includeDiagrams: needsDiagrams });
     if (reqToken !== examsRenderToken) return;
     if (!ok) {
       if (printArea) {
@@ -987,6 +989,12 @@ function renderPastExam(examId) {
             <div style="font-size: 0.88rem; line-height: 1.8; color: #166534;">
               ${fmtExam(q.answer || q.solution || '')}
             </div>
+            ${(() => {
+              const examCurrId = currentExamSubjectMode === 'phy' ? 7 : (currentExamSubjectMode === 'math' ? 8 : (currentExamSubjectMode === 'chem' ? 10 : null));
+              if (!examCurrId || !window.InlineDiagramEngine) return '';
+              const diags = window.InlineDiagramEngine.resolveForExamQuestion(examCurrId, q);
+              return diags.map(d => window.InlineDiagramEngine.renderCardHTML(d, { mode: 'exam' })).join('');
+            })()}
           </div>
         </div>
       `).join('')}

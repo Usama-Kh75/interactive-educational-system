@@ -1046,6 +1046,8 @@ async function renderCurrentLessonContent(currId, chapters) {
 
         let qListHtml = '';
         if (ex.questions && ex.questions.length > 0) {
+          const seenStaticDiagIds = new Set();
+          const useInlineSvg = Boolean(window.InlineDiagramEngine && (appData.currentCurriculumId === 7 || appData.currentCurriculumId === 8 || appData.currentCurriculumId === 10));
           qListHtml = ex.questions.map((qObj, qIdx) => {
             const isEnglishText = /[a-zA-Z]{3,}/.test(qObj.q) && isEnCurr;
             const qDir = isEnglishText ? 'ltr' : 'rtl';
@@ -1058,6 +1060,25 @@ async function renderCurrentLessonContent(currId, chapters) {
             const solBgColor = isEnCurr ? '#f0fdfa' : (isBioCurr ? '#f0fdf4' : (isChemCurr ? '#ecfdf5' : (isSocCurr ? '#fffdf5' : (isArCurr ? '#f0fdf4' : (isMathCurr ? '#fdf4ff' : '#f0f9ff')))));
             const solHeaderColor = isEnCurr ? '#0d9488' : (isBioCurr ? '#15803d' : (isChemCurr ? '#065f46' : (isSocCurr ? '#92400e' : (isArCurr ? '#059669' : (isMathCurr ? '#7e22ce' : '#0284c7')))));
             const solBodyColor = isEnCurr ? '#065f46' : (isBioCurr ? '#14532d' : (isChemCurr ? '#064e3b' : (isSocCurr ? '#78350f' : (isArCurr ? '#064e3b' : (isMathCurr ? '#701a75' : '#0c4a6e')))));
+
+            let inlineSvgHtml = '';
+            if (useInlineSvg) {
+              const ansDiag = window.InlineDiagramEngine.resolveForAnswer({
+                currId: appData.currentCurriculumId,
+                lessonId: activeLesson.id,
+                questionText: `${ex.title || ''} ${qObj.q || ''}`,
+                answerText: qObj.a || '',
+                explicitDiagramId: qObj.diagram_id || null,
+                context: 'exercise'
+              });
+              if (ansDiag) {
+                const isDupStatic = !ansDiag.isDynamic && seenStaticDiagIds.has(ansDiag.id);
+                if (!ansDiag.isDynamic) seenStaticDiagIds.add(ansDiag.id);
+                inlineSvgHtml = window.InlineDiagramEngine.renderCardHTML(ansDiag, {
+                  mode: isDupStatic ? 'compact-pill' : 'answer'
+                });
+              }
+            }
 
             return `
               <div style="margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid #f1f5f9;">
@@ -1075,6 +1096,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                     <span>✅</span> الحل النموذجي المعتمد والشرح:
                   </div>
                   <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${useMathFmt ? formatPhysicsMath(qObj.a) : qObj.a}</div>
+                  ${inlineSvgHtml}
                 </div>
               </div>
             `;
@@ -1125,16 +1147,19 @@ async function renderCurrentLessonContent(currId, chapters) {
       if (window.BIOLOGY_DIAGRAMS) diag = window.BIOLOGY_DIAGRAMS.find(d => d.id === ch.diagram_id);
       if (!diag && window.CHEMISTRY_DIAGRAMS) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === ch.diagram_id);
       if (!diag && window.MATH_DIAGRAMS) diag = window.MATH_DIAGRAMS.find(d => d.id === ch.diagram_id);
+      if (!diag && window.PHYSICS_DIAGRAMS) diag = window.PHYSICS_DIAGRAMS.find(d => d.id === ch.diagram_id);
       if (diag) {
         const isBioDiag = (diag.id && diag.id.startsWith('diag_bio_')) || (appData.currentCurriculumId === 11);
         const isMathDiag = (diag.id && diag.id.startsWith('diag_math_')) || (appData.currentCurriculumId === 8);
-        const borderCol = isMathDiag ? '#7e22ce' : (isBioDiag ? '#16a34a' : '#059669');
-        const bgLight = isMathDiag ? '#faf5ff' : (isBioDiag ? '#f0fdf4' : '#ecfdf5');
-        const textDark = isMathDiag ? '#581c87' : (isBioDiag ? '#166534' : '#065f46');
-        const icon = isMathDiag ? '📐' : (isBioDiag ? '🧬' : '🧪');
-        const diagTypeLabel = isMathDiag ? 'لوحة هندسية وبيانية معتمدة' : 'لوحة توضيحية علمية معتمدة';
+        const isPhysicsDiag = appData.currentCurriculumId === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === diag.id));
+        const borderCol = isMathDiag ? '#7e22ce' : (isPhysicsDiag ? '#0284c7' : (isBioDiag ? '#16a34a' : '#059669'));
+        const bgLight = isMathDiag ? '#faf5ff' : (isPhysicsDiag ? '#f0f9ff' : (isBioDiag ? '#f0fdf4' : '#ecfdf5'));
+        const textDark = isMathDiag ? '#581c87' : (isPhysicsDiag ? '#0369a1' : (isBioDiag ? '#166534' : '#065f46'));
+        const icon = isMathDiag ? '📐' : (isPhysicsDiag ? '⚛️' : (isBioDiag ? '🧬' : '🧪'));
+        const diagTypeLabel = isMathDiag ? 'لوحة هندسية وبيانية معتمدة' : (isPhysicsDiag ? 'لوحة توضيحية فيزيائية معتمدة' : 'لوحة توضيحية علمية معتمدة');
         const diagExplainLabel = isMathDiag ? '💡 الشرح الهندسي المرافق للرسم: ' : '💡 الشرح العلمي المرافق للرسم: ';
-        const openModalFn = isMathDiag ? `openMathDiagramModal('${diag.id}')` : (isBioDiag ? `openBiologyDiagramModal('${diag.id}')` : `openChemistryDiagramModal('${diag.id}')`);
+        const openModalFn = isMathDiag ? `openMathDiagramModal('${diag.id}')` : (isPhysicsDiag ? `openPhysicsDiagramModal('${diag.id}')` : (isBioDiag ? `openBiologyDiagramModal('${diag.id}')` : `openChemistryDiagramModal('${diag.id}')`));
+        const scopedChunkSvg = window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg;
 
         chunkDiagramHtml = `
           <div class="chunk-diagram-card" style="margin: 0.85rem 0; background: #ffffff; border: 2px solid ${borderCol}; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 14px rgba(0,0,0,0.06); max-width: 100%; min-width: 0; overflow: hidden;">
@@ -1152,7 +1177,7 @@ async function renderCurrentLessonContent(currId, chapters) {
             </div>
             <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openModalFn};}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer; min-width: 0; max-width: 100%; overflow: hidden;" onclick="${openModalFn}" title="انقر لتكبير وفحص اللوحة التوضيحية">
               <div style="width: 100%; max-width: 650px; min-width: 0; overflow: hidden;">
-                ${diag.svg}
+                ${scopedChunkSvg}
               </div>
             </div>
             <div style="margin-top: 0.5rem; background: ${bgLight}; border-right: 4px solid ${borderCol}; padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.82rem; color: ${textDark}; line-height: 1.5; overflow-wrap: anywhere;">

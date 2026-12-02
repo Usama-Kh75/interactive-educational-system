@@ -145,6 +145,12 @@ async function startRandomSubjectQuiz(specificCurrId = null) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
+  if ([7, 8, 10].includes(currId)) {
+    const diagKey = currId === 7 ? 'physics' : (currId === 8 ? 'math' : 'chemistry');
+    await CurriculumLoader.ensureDiagramsLoaded(diagKey, { silent: true });
+    if (reqToken !== quizLoadToken) return;
+  }
+
   populateQuizChaptersDropdown(currId);
 
   const qs = (typeof getRandomQuestionsForCurriculum === 'function')
@@ -167,6 +173,12 @@ async function loadChapterQuiz(currId, chapterId) {
   const chId = Number(chapterId);
 
   if (!(await ensureQuizzesReady(reqToken))) return;
+
+  if ([7, 8, 10].includes(cId)) {
+    const diagKey = cId === 7 ? 'physics' : (cId === 8 ? 'math' : 'chemistry');
+    await CurriculumLoader.ensureDiagramsLoaded(diagKey, { silent: true });
+    if (reqToken !== quizLoadToken) return;
+  }
 
   const quizData = (typeof getChapterQuiz === 'function') ? getChapterQuiz(cId, chId) : null;
   if (!quizData) {
@@ -294,6 +306,18 @@ function renderQuizQuestions() {
 
       <div id="explanation-${q.id}" class="hidden" style="margin-top: 0.85rem; padding: 0.75rem 1rem; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.82rem; color: var(--slate-700); direction: ${textDir}; text-align: ${textAlign}; line-height: 1.65; box-shadow: var(--shadow-sm);">
         <strong style="color: var(--primary);">💡 التفسير والشرح النموذجي: </strong><span>${fmtQuiz(q.explanation || 'إجابة منهجية معتمدة وفق كتاب وزارة التربية العراقية.')}</span>
+        ${(() => {
+          if (!window.InlineDiagramEngine || ![7, 8, 10].includes(currId)) return '';
+          const quizDiag = window.InlineDiagramEngine.resolveForAnswer({
+            currId,
+            lessonId: null,
+            questionText: q.question || '',
+            answerText: q.explanation || '',
+            explicitDiagramId: q.diagram_id || null,
+            context: 'quiz'
+          });
+          return quizDiag ? window.InlineDiagramEngine.renderCardHTML(quizDiag, { mode: 'quiz' }) : '';
+        })()}
       </div>
     `;
     container.appendChild(qDiv);

@@ -1,0 +1,1287 @@
+// =========================================================================
+// محرك الرسومات التوضيحية المتجهية (SVG) المضمنة داخل الإجابات والحلول والمعلم الذكي
+// الرياضيات (8) • الفيزياء (7) • الكيمياء (10)
+// إعداد المهندس أسامة خليل هاشم
+// =========================================================================
+
+window.InlineDiagramEngine = (() => {
+  let svgScopeSeq = 0;
+  let customTokenSeq = 0;
+  const customRegistry = new Map();
+  const MAX_CUSTOM_REGISTRY = 400;
+
+  const SUBJECT_META = {
+    7: { key: 'physics', icon: '⚛️', label: 'الفيزياء', accent: '#0284c7', bg: '#f0f9ff', border: '#bae6fd', dark: '#0369a1' },
+    8: { key: 'math', icon: '📐', label: 'الرياضيات', accent: '#7e22ce', bg: '#faf5ff', border: '#d8b4fe', dark: '#581c87' },
+    10: { key: 'chemistry', icon: '🧪', label: 'الكيمياء', accent: '#059669', bg: '#ecfdf5', border: '#a7f3d0', dark: '#065f46' },
+    11: { key: 'biology', icon: '🧬', label: 'علم الأحياء', accent: '#16a34a', bg: '#f0fdf4', border: '#86efac', dark: '#166534' }
+  };
+
+  function getSubjectMeta(currIdOrKey) {
+    if (typeof currIdOrKey === 'string') {
+      const entry = Object.values(SUBJECT_META).find(m => m.key === currIdOrKey);
+      if (entry) return entry;
+    }
+    return SUBJECT_META[Number(currIdOrKey)] || SUBJECT_META[8];
+  }
+
+  function getSubjectKey(currId) {
+    const meta = SUBJECT_META[Number(currId)];
+    return meta ? meta.key : null;
+  }
+
+  function getBankList(subjectKey) {
+    if (subjectKey === 'physics') return window.PHYSICS_DIAGRAMS || [];
+    if (subjectKey === 'math') return window.MATH_DIAGRAMS || [];
+    if (subjectKey === 'chemistry') return window.CHEMISTRY_DIAGRAMS || [];
+    if (subjectKey === 'biology') return window.BIOLOGY_DIAGRAMS || [];
+    return [];
+  }
+
+  function findBankDiagram(subjectKey, id) {
+    if (!id) return null;
+    return getBankList(subjectKey).find(d => d.id === id) || null;
+  }
+
+  function normAr(str) {
+    if (!str) return '';
+    if (typeof normalizeArabicSearchText === 'function') {
+      return normalizeArabicSearchText(String(str));
+    }
+    return String(str)
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[إأآٱ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function toAsciiDigits(str) {
+    return String(str || '')
+      .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/−/g, '-');
+  }
+
+  function stripTags(str) {
+    return String(str || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function escSvg(str) {
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escHtmlStr(str) {
+    if (typeof escapeHtml === 'function') return escapeHtml(str);
+    return escSvg(str).replace(/'/g, '&#39;');
+  }
+
+  // تعقيم معرفات العناصر الداخلية في SVG لمنع تعارض التدرجات والأسهم عند تكرار الرسوم في الصفحة
+  function scopeSvgIds(svgStr) {
+    if (!svgStr || typeof svgStr !== 'string') return svgStr || '';
+    const suffix = `_s${++svgScopeSeq}`;
+    const idMap = new Map();
+    let out = svgStr.replace(/\bid\s*=\s*(["'])([^"']+)\1/g, (m, q, idVal) => {
+      if (!idMap.has(idVal)) idMap.set(idVal, `${idVal}${suffix}`);
+      return `id=${q}${idMap.get(idVal)}${q}`;
+    });
+    if (idMap.size === 0) return out;
+    out = out.replace(/url\(\s*#([^)\s]+)\s*\)/g, (m, ref) => {
+      return idMap.has(ref) ? `url(#${idMap.get(ref)})` : m;
+    });
+    out = out.replace(/(\b(?:xlink:href|href)\s*=\s*)(["'])#([^"']+)\2/g, (m, attr, q, ref) => {
+      return idMap.has(ref) ? `${attr}${q}#${idMap.get(ref)}${q}` : m;
+    });
+    return out;
+  }
+
+  function registerCustomSvg(diagObj) {
+    const token = `dyn_svg_${++customTokenSeq}`;
+    if (customRegistry.size >= MAX_CUSTOM_REGISTRY) {
+      const oldestKey = customRegistry.keys().next().value;
+      if (oldestKey) customRegistry.delete(oldestKey);
+    }
+    customRegistry.set(token, { ...diagObj, isDynamic: true, token });
+    return token;
+  }
+
+  function getCustomSvg(token) {
+    return customRegistry.get(token) || null;
+  }
+
+  function svgShell(width, height, accent, headerTitle, bodySvg, subjectLabel) {
+    return `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="${width}" height="${height}" rx="10" fill="#f8fafc"/>
+  <rect x="8" y="8" width="${width - 16}" height="${height - 16}" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <rect x="16" y="14" width="${width - 32}" height="32" rx="7" fill="${accent}"/>
+  <text x="${width / 2}" y="35" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">${escSvg(headerTitle)}</text>
+  ${bodySvg}
+  <text x="${width - 18}" y="${height - 15}" fill="#64748b" font-size="10" font-weight="700" text-anchor="end">إعداد المهندس أسامة خليل هاشم</text>
+  <text x="18" y="${height - 15}" fill="${accent}" font-size="10" font-weight="700" text-anchor="start">النظام التعليمي التفاعلي • ${escSvg(subjectLabel)}</text>
+</svg>`;
+  }
+
+  // =========================================================================
+  // 1. المولدات المتجهية الديناميكية لمادة الرياضيات (currId === 8)
+  // =========================================================================
+
+  function tryBuildMathNumberLineSVG(qRaw, aRaw) {
+    const qClean = normAr(stripTags(qRaw));
+    const aClean = normAr(stripTags(aRaw));
+    const combined = `${qClean} ${aClean}`;
+    const qAsc = toAsciiDigits(stripTags(qRaw));
+    const aAsc = toAsciiDigits(stripTags(aRaw));
+
+    // أ) متباينات على مستقيم الأعداد
+    if (combined.includes('متباين') || combined.includes('مستقيم الاعداد') || combined.includes('خط الاعداد') || combined.includes('مجموعه الحل')) {
+      const compoundRe = /(-?\d+(?:\.\d+)?)\s*(<=|>=|≤|≥|<|>)\s*([a-zA-Z])\s*(<=|>=|≤|≥|<|>)\s*(-?\d+(?:\.\d+)?)/g;
+      const simpleRe = /([a-zA-Z])\s*(<=|>=|≤|≥|<|>)\s*(-?\d+(?:\.\d+)?(?:\/\d+)?)/g;
+      const revSimpleRe = /(-?\d+(?:\.\d+)?)\s*(<=|>=|≤|≥|<|>)\s*([a-zA-Z])\b/g;
+
+      function parseNumToken(tok) {
+        if (tok.includes('/')) {
+          const [n, d] = tok.split('/').map(Number);
+          return d ? +(n / d).toFixed(2) : NaN;
+        }
+        return Number(tok);
+      }
+
+      let matchInfo = null;
+      const searchSources = aAsc ? [aAsc, qAsc] : [qAsc];
+      for (const src of searchSources) {
+        const compMatches = [...src.matchAll(compoundRe)];
+        if (compMatches.length > 0) {
+          const m = compMatches[compMatches.length - 1];
+          const v1 = Number(m[1]), op1 = m[2], vr = m[3], op2 = m[4], v2 = Number(m[5]);
+          if (!Number.isNaN(v1) && !Number.isNaN(v2) && v1 < v2 && Math.abs(v1) <= 50 && Math.abs(v2) <= 50) {
+            matchInfo = { kind: 'compound', v1, op1, vr, op2, v2 };
+            break;
+          }
+        }
+        const simpMatches = [...src.matchAll(simpleRe)];
+        if (simpMatches.length > 0) {
+          const m = simpMatches[simpMatches.length - 1];
+          const vr = m[1], op = m[2], val = parseNumToken(m[3]);
+          if (!Number.isNaN(val) && Math.abs(val) <= 60) {
+            matchInfo = { kind: 'ray', vr, op, val, rawVal: m[3] };
+            break;
+          }
+        }
+        const revMatches = [...src.matchAll(revSimpleRe)];
+        if (revMatches.length > 0) {
+          const m = revMatches[revMatches.length - 1];
+          const val = Number(m[1]), rawOp = m[2], vr = m[3];
+          const flip = { '<': '>', '<=': '>=', '≤': '≥', '>': '<', '>=': '<=', '≥': '≤' };
+          if (!Number.isNaN(val) && Math.abs(val) <= 60) {
+            matchInfo = { kind: 'ray', vr, op: flip[rawOp] || rawOp, val, rawVal: String(val) };
+            break;
+          }
+        }
+      }
+
+      if (matchInfo) {
+        const W = 640, H = 185;
+        const lineY = 104, xLeft = 58, xRight = 582;
+        if (matchInfo.kind === 'ray') {
+          const { vr, op, val, rawVal } = matchInfo;
+          const isGte = op === '>=' || op === '≥';
+          const isLte = op === '<=' || op === '≤';
+          const isClosed = isGte || isLte;
+          const isRight = op === '>' || isGte;
+          const center = Math.round(val);
+          const minTick = center - 5;
+          const maxTick = center + 5;
+          const span = maxTick - minTick;
+          const toX = v => xLeft + ((v - minTick) / span) * (xRight - xLeft);
+          const px = toX(val);
+
+          let ticksSvg = '';
+          for (let t = minTick; t <= maxTick; t++) {
+            const tx = toX(t);
+            const isZero = t === 0;
+            ticksSvg += `<line x1="${tx.toFixed(1)}" y1="${lineY - (isZero ? 8 : 5)}" x2="${tx.toFixed(1)}" y2="${lineY + (isZero ? 8 : 5)}" stroke="${isZero ? '#0f172a' : '#64748b'}" stroke-width="${isZero ? 2 : 1.4}"/>`;
+            ticksSvg += `<text x="${tx.toFixed(1)}" y="${lineY + 24}" fill="${isZero ? '#0f172a' : '#475569'}" font-size="11.5" font-weight="${isZero ? 900 : 700}" text-anchor="middle">${t}</text>`;
+          }
+          const rayEnd = isRight ? xRight + 10 : xLeft - 10;
+          const arrowPts = isRight
+            ? `${xRight + 14},${lineY} ${xRight + 2},${lineY - 6} ${xRight + 2},${lineY + 6}`
+            : `${xLeft - 14},${lineY} ${xLeft - 2},${lineY - 6} ${xLeft - 2},${lineY + 6}`;
+          const opSym = op === '>=' ? '≥' : (op === '<=' ? '≤' : op);
+          const circleDesc = isClosed ? 'دائرة مغلقة ● (العدد مشمول)' : 'دائرة مفتوحة ○ (العدد غير مشمول)';
+
+          const body = `
+            <rect x="195" y="54" width="250" height="24" rx="6" fill="#faf5ff" stroke="#d8b4fe"/>
+            <text x="320" y="70" fill="#581c87" font-size="12.5" font-weight="900" text-anchor="middle">${escSvg(vr)} ${escSvg(opSym)} ${escSvg(rawVal)}  •  ${circleDesc}</text>
+            <line x1="${xLeft - 14}" y1="${lineY}" x2="${xRight + 14}" y2="${lineY}" stroke="#94a3b8" stroke-width="2.2"/>
+            ${ticksSvg}
+            <line x1="${px.toFixed(1)}" y1="${lineY}" x2="${rayEnd}" y2="${lineY}" stroke="#7e22ce" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="${arrowPts}" fill="#7e22ce"/>
+            <circle cx="${px.toFixed(1)}" cy="${lineY}" r="6.5" fill="${isClosed ? '#7e22ce' : '#ffffff'}" stroke="#7e22ce" stroke-width="2.8"/>
+            <text x="${px.toFixed(1)}" y="${lineY - 13}" fill="#7e22ce" font-size="11.5" font-weight="900" text-anchor="middle">${escSvg(rawVal)}</text>
+          `;
+          return {
+            id: `dyn_math_nl_${vr}_${val}`,
+            subjectKey: 'math',
+            category: 'المعادلات والمتباينات',
+            title: `تمثيل المتباينة (${vr} ${opSym} ${rawVal}) على مستقيم الأعداد`,
+            formula: `${vr} ${opSym} ${rawVal}`,
+            summary: `يمثّل الحل بشعاع يبدأ من النقطة (${rawVal}) ب${circleDesc} ويتجه نحو ${isRight ? 'اليمين (الأكبر)' : 'اليسار (الأصغر)'}.`,
+            keyPoints: [
+              isClosed ? 'وجود إشارة المساواة (≥ أو ≤) يعني تضليل الدائرة عند نقطة البداية.' : 'عدم وجود إشارة المساواة (> أو <) يعني إبقاء الدائرة مفتوحة.',
+              isRight ? 'الاتجاه نحو اليمين يمثل القيم الأكبر من نقطة البداية.' : 'الاتجاه نحو اليسار يمثل القيم الأصغر من نقطة البداية.'
+            ],
+            svg: svgShell(W, H, '#7e22ce', `تمثيل حل المتباينة على مستقيم الأعداد: ${vr} ${opSym} ${rawVal}`, body, 'الرياضيات')
+          };
+        } else {
+          const { v1, op1, vr, op2, v2 } = matchInfo;
+          const c1 = op1 === '<=' || op1 === '≤';
+          const c2 = op2 === '<=' || op2 === '≤';
+          const pad = Math.max(2, Math.ceil((v2 - v1) * 0.4));
+          const minTick = Math.floor(v1 - pad);
+          const maxTick = Math.ceil(v2 + pad);
+          const span = Math.max(4, maxTick - minTick);
+          const toX = v => xLeft + ((v - minTick) / span) * (xRight - xLeft);
+          const p1 = toX(v1), p2 = toX(v2);
+          const step = span > 14 ? Math.ceil(span / 10) : 1;
+          let ticksSvg = '';
+          for (let t = minTick; t <= maxTick; t += step) {
+            const tx = toX(t);
+            ticksSvg += `<line x1="${tx.toFixed(1)}" y1="${lineY - 5}" x2="${tx.toFixed(1)}" y2="${lineY + 5}" stroke="#64748b" stroke-width="1.4"/>`;
+            ticksSvg += `<text x="${tx.toFixed(1)}" y="${lineY + 24}" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">${t}</text>`;
+          }
+          const op1S = op1 === '<=' ? '≤' : op1;
+          const op2S = op2 === '<=' ? '≤' : op2;
+          const body = `
+            <rect x="200" y="54" width="240" height="24" rx="6" fill="#faf5ff" stroke="#d8b4fe"/>
+            <text x="320" y="70" fill="#581c87" font-size="12.5" font-weight="900" text-anchor="middle">${v1} ${op1S} ${vr} ${op2S} ${v2}</text>
+            <line x1="${xLeft - 14}" y1="${lineY}" x2="${xRight + 14}" y2="${lineY}" stroke="#94a3b8" stroke-width="2.2"/>
+            ${ticksSvg}
+            <line x1="${p1.toFixed(1)}" y1="${lineY}" x2="${p2.toFixed(1)}" y2="${lineY}" stroke="#7e22ce" stroke-width="5.5"/>
+            <circle cx="${p1.toFixed(1)}" cy="${lineY}" r="6.5" fill="${c1 ? '#7e22ce' : '#ffffff'}" stroke="#7e22ce" stroke-width="2.8"/>
+            <circle cx="${p2.toFixed(1)}" cy="${lineY}" r="6.5" fill="${c2 ? '#7e22ce' : '#ffffff'}" stroke="#7e22ce" stroke-width="2.8"/>
+          `;
+          return {
+            id: `dyn_math_nl_int_${v1}_${v2}`,
+            subjectKey: 'math',
+            category: 'المعادلات والمتباينات',
+            title: `تمثيل الفترة (${v1} ${op1S} ${vr} ${op2S} ${v2}) على مستقيم الأعداد`,
+            formula: `${v1} ${op1S} ${vr} ${op2S} ${v2}`,
+            summary: `فترة محصورة بين ${v1} و ${v2} على مستقيم الأعداد.`,
+            keyPoints: ['النقطة المغلقة ● تعني الانتماء للفترة، والمفتوحة ○ تعني عدم الانتماء.'],
+            svg: svgShell(W, H, '#7e22ce', `تمثيل المتباينة المركبة على مستقيم الأعداد`, body, 'الرياضيات')
+          };
+        }
+      }
+    }
+
+    // ب) تمثيل الجذور والأعداد الحقيقية على مستقيم الأعداد (مثل √8 ≈ 2.8 أو -√2 ≈ -1.4)
+    if (combined.includes('مستقيم الاعداد') || combined.includes('خط الاعداد')) {
+      const rootM = (`${qAsc} ${aAsc}`).match(/(-?)√\(?(\d+(?:\.\d+)?)\)?(?:\s*[≈=]\s*(-?\d+(?:\.\d+)?))?/);
+      if (rootM) {
+        const sign = rootM[1] === '-' ? -1 : 1;
+        const inner = Number(rootM[2]);
+        const approx = rootM[3] ? Number(rootM[3]) : +(sign * Math.sqrt(inner)).toFixed(2);
+        if (!Number.isNaN(approx) && Math.abs(approx) <= 25) {
+          const W = 640, H = 180;
+          const lineY = 104, xLeft = 58, xRight = 582;
+          const center = Math.round(approx);
+          const minTick = center - 4;
+          const maxTick = center + 4;
+          const toX = v => xLeft + ((v - minTick) / (maxTick - minTick)) * (xRight - xLeft);
+          const px = toX(approx);
+          let ticksSvg = '';
+          for (let t = minTick; t <= maxTick; t++) {
+            const tx = toX(t);
+            const isZero = t === 0;
+            ticksSvg += `<line x1="${tx.toFixed(1)}" y1="${lineY - (isZero ? 8 : 5)}" x2="${tx.toFixed(1)}" y2="${lineY + (isZero ? 8 : 5)}" stroke="${isZero ? '#0f172a' : '#64748b'}" stroke-width="${isZero ? 2 : 1.4}"/>`;
+            ticksSvg += `<text x="${tx.toFixed(1)}" y="${lineY + 24}" fill="${isZero ? '#0f172a' : '#475569'}" font-size="11.5" font-weight="${isZero ? 900 : 700}" text-anchor="middle">${t}</text>`;
+          }
+          const lbl = `${sign < 0 ? '-' : ''}√${inner} ≈ ${approx}`;
+          const body = `
+            <rect x="210" y="54" width="220" height="24" rx="6" fill="#faf5ff" stroke="#d8b4fe"/>
+            <text x="320" y="70" fill="#581c87" font-size="12.5" font-weight="900" text-anchor="middle">${escSvg(lbl)}</text>
+            <line x1="${xLeft - 14}" y1="${lineY}" x2="${xRight + 14}" y2="${lineY}" stroke="#475569" stroke-width="2.2"/>
+            ${ticksSvg}
+            <line x1="${px.toFixed(1)}" y1="${lineY - 20}" x2="${px.toFixed(1)}" y2="${lineY - 6}" stroke="#7e22ce" stroke-width="2"/>
+            <circle cx="${px.toFixed(1)}" cy="${lineY}" r="6.5" fill="#7e22ce" stroke="#ffffff" stroke-width="2"/>
+            <text x="${px.toFixed(1)}" y="${lineY - 24}" fill="#7e22ce" font-size="12" font-weight="900" text-anchor="middle">${escSvg(sign < 0 ? `-√${inner}` : `√${inner}`)}</text>
+          `;
+          return {
+            id: `dyn_math_nl_root_${inner}_${sign}`,
+            subjectKey: 'math',
+            category: 'الأعداد الحقيقية',
+            title: `تمثيل العدد الحقيقي (${lbl}) على مستقيم الأعداد`,
+            formula: lbl,
+            summary: `يقع العدد ${lbl} بين العددين الصحيحين ${Math.floor(approx)} و ${Math.ceil(approx)} على مستقيم الأعداد.`,
+            keyPoints: ['نقرب الجذر التربيعي لأقرب عُشر ثم نحدد موقعه بين العددين الصحيحين المتتاليين.'],
+            svg: svgShell(W, H, '#7e22ce', `تمثيل الجذر على مستقيم الأعداد: ${lbl}`, body, 'الرياضيات')
+          };
+        }
+      }
+    }
+    return null;
+  }
+
+  function tryBuildMathRightTriangleSVG(qRaw, aRaw) {
+    const combined = normAr(stripTags(`${qRaw} ${aRaw}`));
+    if (!(combined.includes('فيثاغورس') || combined.includes('مثلث قائم') || combined.includes('الوتر'))) return null;
+
+    const cleanNumSrc = (s) => toAsciiDigits(stripTags(s))
+      .replace(/\(\s*\d+\s*[-–]\s*\d+\s*\)/g, ' ')
+      .replace(/(?:^|\s)\d+\s*\)/g, ' ');
+
+    const qAsc = cleanNumSrc(qRaw);
+    const aAsc = cleanNumSrc(aRaw);
+
+    // إذا كان الجواب يعطي الوتر والضلع القائم صراحةً مثل: الوتر = 12 و b = √(12² - 6²) ≈ 10.4
+    const hypExplicit = aAsc.match(/الوتر\s*=\s*(√?\d+(?:\.\d+)?)/);
+    const diffRootM = aAsc.match(/([ab])\s*=\s*√\(\s*(√?\d+(?:\.\d+)?)²\s*-\s*(√?\d+(?:\.\d+)?)²\s*\)/i);
+
+    let aLbl, bLbl, cLbl, isRightNote = '';
+    if (diffRootM) {
+      const cTok = hypExplicit ? hypExplicit[1] : diffRootM[2];
+      const legTok = diffRootM[3];
+      const cVal = cTok.startsWith('√') ? Math.sqrt(Number(cTok.slice(1))) : Number(cTok);
+      const aVal = legTok.startsWith('√') ? Math.sqrt(Number(legTok.slice(1))) : Number(legTok);
+      const diffSq = Math.round((cVal ** 2 - aVal ** 2) * 100) / 100;
+      const diffRoot = diffSq > 0 ? Math.sqrt(diffSq) : NaN;
+      const missingApprox = Number.isNaN(diffRoot) ? '?' : (Number.isInteger(diffRoot) ? String(diffRoot) : diffRoot.toFixed(1));
+      const missingDisp = Number.isNaN(diffRoot) ? '?' : (Number.isInteger(diffRoot) ? String(diffRoot) : `√${diffSq} ≈ ${missingApprox}`);
+      aLbl = legTok;
+      bLbl = missingDisp;
+      cLbl = cTok;
+      isRightNote = `b = √(${cLbl}² - ${aLbl}²) = ${missingDisp}`;
+    } else {
+      const asc = `${qAsc} ${aAsc}`;
+      const nums = [];
+      const dimMatches = [...asc.matchAll(/(?:^|[\s،,=:(])(√?\d+(?:\.\d+)?)\s*(?:cm|m|km|سم|م|كم|وحد[ةه])?(?=[\s،,);.]|$)/gi)];
+      for (const m of dimMatches) {
+        const tok = m[1];
+        const val = tok.startsWith('√') ? Math.sqrt(Number(tok.slice(1))) : Number(tok);
+        if (!Number.isNaN(val) && val > 0 && val < 2000 && !nums.includes(tok)) {
+          nums.push(tok);
+        }
+        if (nums.length >= 3) break;
+      }
+      if (nums.length < 2) return null;
+
+      const parsed = nums.slice(0, 3).map(tok => ({
+        tok,
+        val: tok.startsWith('√') ? Math.sqrt(Number(tok.slice(1))) : Number(tok)
+      }));
+      parsed.sort((x, y) => x.val - y.val);
+
+      if (parsed.length === 2) {
+        aLbl = parsed[0].tok;
+        bLbl = parsed[1].tok;
+        const hypSq = Math.round((parsed[0].val ** 2 + parsed[1].val ** 2) * 100) / 100;
+        const hyp = Math.sqrt(hypSq);
+        cLbl = Number.isInteger(hyp) ? String(hyp) : `√${hypSq}`;
+        isRightNote = `c = √(${aLbl}² + ${bLbl}²) = ${cLbl}`;
+      } else {
+        aLbl = parsed[0].tok;
+        bLbl = parsed[1].tok;
+        cLbl = parsed[2].tok;
+        const left = Math.round(parsed[2].val ** 2);
+        const right = Math.round(parsed[0].val ** 2 + parsed[1].val ** 2);
+        isRightNote = (Math.abs(left - right) <= 0.1)
+          ? `${cLbl}² = ${aLbl}² + ${bLbl}²  (مثلث قائم الزاوية ✓)`
+          : `${cLbl}² ≠ ${aLbl}² + ${bLbl}²  (ليس قائم الزاوية ✗)`;
+      }
+    }
+
+    const W = 640, H = 250;
+    const body = `
+      <polygon points="105,195 310,195 105,72" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.8" stroke-linejoin="round"/>
+      <rect x="105" y="179" width="16" height="16" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <circle cx="113" cy="187" r="2" fill="#dc2626"/>
+      <text x="94" y="138" fill="#15803d" font-size="13" font-weight="900" text-anchor="end">a = ${escSvg(aLbl)}</text>
+      <text x="208" y="214" fill="#1d4ed8" font-size="13" font-weight="900" text-anchor="middle">b = ${escSvg(bLbl)}</text>
+      <text x="222" y="122" fill="#7e22ce" font-size="13.5" font-weight="900" text-anchor="start">الوتر c = ${escSvg(cLbl)}</text>
+      <rect x="350" y="72" width="265" height="125" rx="8" fill="#f8fafc" stroke="#d8b4fe" stroke-width="1.5"/>
+      <text x="482" y="98" fill="#581c87" font-size="13" font-weight="900" text-anchor="middle">علاقة فيثاغورس للمثلث</text>
+      <rect x="366" y="112" width="233" height="32" rx="6" fill="#faf5ff" stroke="#a855f7"/>
+      <text x="482" y="133" fill="#6b21a8" font-size="13" font-weight="900" text-anchor="middle">c² = a² + b²</text>
+      <text x="482" y="174" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">${escSvg(isRightNote)}</text>
+    `;
+    return {
+      id: `dyn_math_tri_${aLbl}_${bLbl}_${cLbl}`,
+      subjectKey: 'math',
+      category: 'الهندسة والقياس',
+      title: `رسم توضيحي لمثلث فيثاغورس (${aLbl}, ${bLbl}, ${cLbl})`,
+      formula: isRightNote,
+      summary: `الوتر (${cLbl}) يقابل الزاوية القائمة (90°) والضلعان القائمان هما (${aLbl}) و (${bLbl}).`,
+      keyPoints: [
+        'الزاوية القائمة (90°) تقع بين الضلعين القائمين وتقابل أطول ضلع (الوتر).',
+        isRightNote
+      ],
+      svg: svgShell(W, H, '#7e22ce', `تمثيل المثلث القائم ومبرهنة فيثاغورس (${aLbl}, ${bLbl}, ${cLbl})`, body, 'الرياضيات')
+    };
+  }
+
+  function tryBuildMathCoordinatePlaneSVG(qRaw, aRaw) {
+    const combined = normAr(stripTags(`${qRaw} ${aRaw}`));
+    const isCoordTopic = combined.includes('مستوي احداثي') || combined.includes('نقطت') || combined.includes('ميل') ||
+      combined.includes('انعكاس') || combined.includes('دوران') || combined.includes('انسحاب') ||
+      combined.includes('داله') || combined.includes('المسافه');
+    if (!isCoordTopic) return null;
+
+    const asc = toAsciiDigits(stripTags(`${qRaw} ${aRaw}`));
+    const pairRe = /(?:([A-Za-z]'?)\s*)?\(\s*(-?\d+(?:\.\d+)?)\s*[,،]\s*(-?\d+(?:\.\d+)?)\s*\)/g;
+    const points = [];
+    const seenCoords = new Set();
+    for (const m of asc.matchAll(pairRe)) {
+      const label = m[1] || `P${points.length + 1}`;
+      const x = Number(m[2]), y = Number(m[3]);
+      if (Number.isNaN(x) || Number.isNaN(y) || Math.abs(x) > 20 || Math.abs(y) > 20) continue;
+      const key = `${x},${y}`;
+      if (!seenCoords.has(key)) {
+        seenCoords.add(key);
+        points.push({ label, x, y, isImage: label.includes("'") });
+      }
+      if (points.length >= 6) break;
+    }
+    if (points.length < 2) return null;
+
+    const maxAbs = Math.max(5, ...points.map(p => Math.max(Math.abs(p.x), Math.abs(p.y))) + [0]) + 1;
+    const range = Math.min(14, Math.ceil(maxAbs));
+    const W = 640, H = 305;
+    const cx = 210, cy = 166, halfSize = 104;
+    const scale = halfSize / range;
+    const toPx = x => cx + x * scale;
+    const toPy = y => cy - y * scale;
+
+    let grid = '';
+    const step = range > 8 ? 2 : 1;
+    for (let i = -range; i <= range; i += step) {
+      const gx = toPx(i), gy = toPy(i);
+      grid += `<line x1="${gx.toFixed(1)}" y1="${cy - halfSize}" x2="${gx.toFixed(1)}" y2="${cy + halfSize}" stroke="#e2e8f0" stroke-width="1"/>`;
+      grid += `<line x1="${cx - halfSize}" y1="${gy.toFixed(1)}" x2="${cx + halfSize}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+      if (i !== 0 && i % (step * 2) === 0) {
+        grid += `<text x="${gx.toFixed(1)}" y="${cy + 12}" fill="#64748b" font-size="9" text-anchor="middle">${i}</text>`;
+        grid += `<text x="${cx - 6}" y="${gy.toFixed(1)}" fill="#64748b" font-size="9" text-anchor="end">${i}</text>`;
+      }
+    }
+
+    let polySvg = '';
+    if (points.length === 2) {
+      const p1 = points[0], p2 = points[1];
+      polySvg = `<line x1="${toPx(p1.x).toFixed(1)}" y1="${toPy(p1.y).toFixed(1)}" x2="${toPx(p2.x).toFixed(1)}" y2="${toPy(p2.y).toFixed(1)}" stroke="#7e22ce" stroke-width="2.5" stroke-dasharray="${p2.isImage ? '5 3' : 'none'}"/>`;
+      if (combined.includes('مساف') || combined.includes('ميل')) {
+        polySvg += `<line x1="${toPx(p1.x).toFixed(1)}" y1="${toPy(p1.y).toFixed(1)}" x2="${toPx(p2.x).toFixed(1)}" y2="${toPy(p1.y).toFixed(1)}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+        polySvg += `<line x1="${toPx(p2.x).toFixed(1)}" y1="${toPy(p1.y).toFixed(1)}" x2="${toPx(p2.x).toFixed(1)}" y2="${toPy(p2.y).toFixed(1)}" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+      }
+    } else if (points.length >= 3) {
+      const origPts = points.filter(p => !p.isImage);
+      const imgPts = points.filter(p => p.isImage);
+      if (origPts.length >= 2) {
+        const dStr = origPts.map(p => `${toPx(p.x).toFixed(1)},${toPy(p.y).toFixed(1)}`).join(' ');
+        polySvg += `<polygon points="${dStr}" fill="rgba(126,34,206,0.12)" stroke="#7e22ce" stroke-width="2.2"/>`;
+      }
+      if (imgPts.length >= 2) {
+        const dStr2 = imgPts.map(p => `${toPx(p.x).toFixed(1)},${toPy(p.y).toFixed(1)}`).join(' ');
+        polySvg += `<polygon points="${dStr2}" fill="rgba(2,132,199,0.14)" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      }
+    }
+
+    const dotsSvg = points.map(p => {
+      const px = toPx(p.x), py = toPy(p.y);
+      const col = p.isImage ? '#0284c7' : '#7e22ce';
+      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.8" fill="${col}" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="${(px + 6).toFixed(1)}" y="${(py - 6).toFixed(1)}" fill="${col}" font-size="10.5" font-weight="900">${escSvg(p.label)}(${p.x},${p.y})</text>`;
+    }).join('');
+
+    const listRows = points.map((p, idx) => {
+      const col = p.isImage ? '#0284c7' : '#581c87';
+      return `<text x="600" y="${96 + idx * 24}" fill="${col}" font-size="12" font-weight="800" text-anchor="end">• ${escSvg(p.label)} = (${p.x} , ${p.y})</text>`;
+    }).join('');
+
+    const body = `
+      <rect x="64" y="54" width="292" height="222" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      ${grid}
+      <line x1="${cx - halfSize - 6}" y1="${cy}" x2="${cx + halfSize + 8}" y2="${cy}" stroke="#334155" stroke-width="1.8"/>
+      <line x1="${cx}" y1="${cy + halfSize + 6}" x2="${cx}" y2="${cy - halfSize - 8}" stroke="#334155" stroke-width="1.8"/>
+      <text x="${cx + halfSize + 12}" y="${cy + 4}" fill="#0f172a" font-size="11" font-weight="900">X</text>
+      <text x="${cx}" y="${cy - halfSize - 11}" fill="#0f172a" font-size="11" font-weight="900" text-anchor="middle">Y</text>
+      ${polySvg}
+      ${dotsSvg}
+      <rect x="374" y="54" width="242" height="222" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.4"/>
+      <text x="495" y="75" fill="#581c87" font-size="12.5" font-weight="900" text-anchor="middle">إحداثيات النقاط في المستوي</text>
+      ${listRows}
+      <text x="495" y="258" fill="#475569" font-size="10.5" font-weight="700" text-anchor="middle">الأزواج المرتبة (x , y) ممثلة بيانياً بدقة</text>
+    `;
+
+    return {
+      id: `dyn_math_coord_${points.map(p => `${p.x}_${p.y}`).join('_')}`,
+      subjectKey: 'math',
+      category: 'الهندسة الإحداثية',
+      title: `التمثيل البياني في المستوي الإحداثي (${points.length} نقاط)`,
+      formula: points.map(p => `${p.label}(${p.x}, ${p.y})`).join(' • '),
+      summary: `تمثيل إحداثيات النقاط في المستوي الديكارتي مع إبراز المحورين السيني (X) والصادي (Y).`,
+      keyPoints: points.map(p => `النقطة ${p.label}(${p.x}, ${p.y})`),
+      svg: svgShell(W, H, '#7e22ce', 'التمثيل البياني في المستوي الإحداثي (X , Y)', body, 'الرياضيات')
+    };
+  }
+
+  // =========================================================================
+  // 2. المولدات المتجهية الديناميكية لمادة الكيمياء (currId === 10)
+  // =========================================================================
+
+  const CHEM_ELEMENTS = [
+    { z: 1, sym: 'H', ar: 'هيدروجين', aliases: ['هيدروجين', 'الهيدروجين'], shells: [1], ionCharge: '+1', ionSym: 'H⁺', ionShells: [], action: 'فقدان أو مساهمة 1 e⁻' },
+    { z: 2, sym: 'He', ar: 'هيليوم', aliases: ['هيليوم', 'الهيليوم'], shells: [2], ionCharge: '0', ionSym: 'He', ionShells: [2], action: 'غلاف خارجي مشبع (مستقر)' },
+    { z: 3, sym: 'Li', ar: 'ليثيوم', aliases: ['ليثيوم', 'الليثيوم'], shells: [2, 1], ionCharge: '+1', ionSym: 'Li⁺', ionShells: [2], action: 'فقدان 1 e⁻' },
+    { z: 4, sym: 'Be', ar: 'بيريليوم', aliases: ['بيريليوم', 'البيريليوم', 'بريليوم'], shells: [2, 2], ionCharge: '+2', ionSym: 'Be²⁺', ionShells: [2], action: 'فقدان 2 e⁻' },
+    { z: 5, sym: 'B', ar: 'بورون', aliases: ['بورون', 'البورون'], shells: [2, 3], ionCharge: '+3', ionSym: 'B³⁺', ionShells: [2], action: 'فقدان أو مساهمة 3 e⁻' },
+    { z: 6, sym: 'C', ar: 'كربون', aliases: ['كربون', 'الكربون', 'كاربون'], shells: [2, 4], ionCharge: '±4', ionSym: 'C (تساهمي)', ionShells: [2, 4], action: 'مساهمة بـ 4 e⁻' },
+    { z: 7, sym: 'N', ar: 'نتروجين', aliases: ['نتروجين', 'النتروجين', 'نيتروجين', 'النيتروجين'], shells: [2, 5], ionCharge: '-3', ionSym: 'N³⁻', ionShells: [2, 8], action: 'اكتساب 3 e⁻' },
+    { z: 8, sym: 'O', ar: 'أوكسجين', aliases: ['اوكسجين', 'الاوكسجين', 'اكسجين', 'الاكسجين'], shells: [2, 6], ionCharge: '-2', ionSym: 'O²⁻', ionShells: [2, 8], action: 'اكتساب 2 e⁻' },
+    { z: 9, sym: 'F', ar: 'فلور', aliases: ['فلور', 'الفلور', 'فلوريد'], shells: [2, 7], ionCharge: '-1', ionSym: 'F⁻', ionShells: [2, 8], action: 'اكتساب 1 e⁻' },
+    { z: 10, sym: 'Ne', ar: 'نيون', aliases: ['نيون', 'النيون'], shells: [2, 8], ionCharge: '0', ionSym: 'Ne', ionShells: [2, 8], action: 'غلاف خارجي مشبع (مستقر)' },
+    { z: 11, sym: 'Na', ar: 'صوديوم', aliases: ['صوديوم', 'الصوديوم'], shells: [2, 8, 1], ionCharge: '+1', ionSym: 'Na⁺', ionShells: [2, 8], action: 'فقدان 1 e⁻' },
+    { z: 12, sym: 'Mg', ar: 'مغنيسيوم', aliases: ['مغنيسيوم', 'المغنيسيوم'], shells: [2, 8, 2], ionCharge: '+2', ionSym: 'Mg²⁺', ionShells: [2, 8], action: 'فقدان 2 e⁻' },
+    { z: 13, sym: 'Al', ar: 'ألمنيوم', aliases: ['المنيوم', 'الالمنيوم', 'الومنيوم'], shells: [2, 8, 3], ionCharge: '+3', ionSym: 'Al³⁺', ionShells: [2, 8], action: 'فقدان 3 e⁻' },
+    { z: 14, sym: 'Si', ar: 'سيليكون', aliases: ['سيليكون', 'السيليكون', 'سليكون'], shells: [2, 8, 4], ionCharge: '±4', ionSym: 'Si (تساهمي)', ionShells: [2, 8, 4], action: 'مساهمة بـ 4 e⁻' },
+    { z: 15, sym: 'P', ar: 'فسفور', aliases: ['فسفور', 'الفسفور', 'فوسفور'], shells: [2, 8, 5], ionCharge: '-3', ionSym: 'P³⁻', ionShells: [2, 8, 8], action: 'اكتساب 3 e⁻' },
+    { z: 16, sym: 'S', ar: 'كبريت', aliases: ['كبريت', 'الكبريت', 'كبريتيد'], shells: [2, 8, 6], ionCharge: '-2', ionSym: 'S²⁻', ionShells: [2, 8, 8], action: 'اكتساب 2 e⁻' },
+    { z: 17, sym: 'Cl', ar: 'كلور', aliases: ['كلور', 'الكلور', 'كلوريد'], shells: [2, 8, 7], ionCharge: '-1', ionSym: 'Cl⁻', ionShells: [2, 8, 8], action: 'اكتساب 1 e⁻' },
+    { z: 18, sym: 'Ar', ar: 'أرغون', aliases: ['ارغون', 'الارغون', 'ارجون'], shells: [2, 8, 8], ionCharge: '0', ionSym: 'Ar', ionShells: [2, 8, 8], action: 'غلاف خارجي مشبع (مستقر)' },
+    { z: 19, sym: 'K', ar: 'بوتاسيوم', aliases: ['بوتاسيوم', 'البوتاسيوم'], shells: [2, 8, 8, 1], ionCharge: '+1', ionSym: 'K⁺', ionShells: [2, 8, 8], action: 'فقدان 1 e⁻' },
+    { z: 20, sym: 'Ca', ar: 'كالسيوم', aliases: ['كالسيوم', 'الكالسيوم'], shells: [2, 8, 8, 2], ionCharge: '+2', ionSym: 'Ca²⁺', ionShells: [2, 8, 8], action: 'فقدان 2 e⁻' }
+  ];
+
+  function detectChemElements(rawText) {
+    const clean = normAr(stripTags(rawText));
+    const asc = toAsciiDigits(stripTags(rawText));
+    const found = [];
+    const seenZ = new Set();
+
+    // 1. مطابقة حسب الأسماء العربية والأعداد الذرية
+    for (const el of CHEM_ELEMENTS) {
+      if (el.aliases.some(al => clean.includes(normAr(al)))) {
+        if (!seenZ.has(el.z)) {
+          seenZ.add(el.z);
+          found.push(el);
+        }
+      }
+    }
+    // 2. مطابقة حسب العدد الذري الصريح (العدد الذري = 13 أو Z = 7)
+    for (const m of asc.matchAll(/(?:العدد الذري|Z)\s*(?:له|لها|=|:|يساوي)?\s*(\d{1,2})/gi)) {
+      const z = Number(m[1]);
+      const el = CHEM_ELEMENTS.find(e => e.z === z);
+      if (el && !seenZ.has(el.z)) {
+        seenZ.add(el.z);
+        found.push(el);
+      }
+    }
+    // 3. مطابقة الرمز الكيميائي المستقل مثل Na, Al, Cl, Mg
+    for (const el of CHEM_ELEMENTS) {
+      if (el.sym.length === 2 && new RegExp(`(?:^|[^A-Za-z])${el.sym}(?:[^A-Za-z]|$)`, 'g').test(asc)) {
+        if (!seenZ.has(el.z)) {
+          seenZ.add(el.z);
+          found.push(el);
+        }
+      }
+    }
+    return found.slice(0, 2);
+  }
+
+  function renderBohrShells(cx, cy, shells, label, badgeText, badgeBg, badgeColor, zNum, sym) {
+    const radii = [26, 44, 62, 78];
+    const shellNames = ['K', 'L', 'M', 'N'];
+    let out = `
+      <circle cx="${cx}" cy="${cy}" r="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="${cx}" y="${cy + 3.5}" fill="#92400e" font-size="10.5" font-weight="900" text-anchor="middle">${escSvg(sym)}+${zNum}</text>
+    `;
+    shells.forEach((eCount, sIdx) => {
+      const r = radii[sIdx] || (78 + (sIdx - 3) * 14);
+      out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="${sIdx === shells.length - 1 ? 'none' : '3 2'}"/>`;
+      const isOuter = sIdx === shells.length - 1;
+      for (let i = 0; i < eCount; i++) {
+        const angle = (2 * Math.PI * i) / eCount - Math.PI / 2;
+        const ex = cx + r * Math.cos(angle);
+        const ey = cy + r * Math.sin(angle);
+        out += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="3.6" fill="${isOuter ? '#059669' : '#0284c7'}" stroke="#ffffff" stroke-width="1"/>`;
+      }
+    });
+    const shellDesc = shells.length > 0 ? shells.map((c, idx) => `${shellNames[idx]}=${c}`).join(' , ') : '0 e⁻';
+    out += `
+      <rect x="${cx - 72}" y="${cy + 86}" width="144" height="24" rx="6" fill="${badgeBg}" stroke="${badgeColor}"/>
+      <text x="${cx}" y="${cy + 102}" fill="${badgeColor}" font-size="11" font-weight="900" text-anchor="middle">${escSvg(label)}</text>
+      <text x="${cx}" y="${cy + 123}" fill="#475569" font-size="10.5" font-weight="700" text-anchor="middle">${escSvg(badgeText)} (${escSvg(shellDesc)})</text>
+    `;
+    return out;
+  }
+
+  function tryBuildChemBohrAtomSVG(qRaw, aRaw) {
+    const combined = normAr(stripTags(`${qRaw} ${aRaw}`));
+    const hasBohrCue = combined.includes('البنيه الالكترونيه') || combined.includes('التوزيع الالكتروني') ||
+      combined.includes('توزيع الكتروني') || combined.includes('ارسم') || combined.includes('ذره وايون') ||
+      combined.includes('غلاف') || combined.includes('اغلفه') || combined.includes('الكترونات التكافؤ') ||
+      (combined.includes('العدد الذري') && combined.includes('ايون'));
+    if (!hasBohrCue) return null;
+
+    const elements = detectChemElements(`${qRaw} ${aRaw}`);
+    if (elements.length === 0) return null;
+
+    const W = 640;
+    const rowH = 225;
+    const H = elements.length === 1 ? 292 : 518;
+    let body = '';
+
+    elements.forEach((el, idx) => {
+      const cy = 132 + idx * rowH;
+      const isNoble = el.ionCharge === '0';
+      const ionLabel = isNoble ? `ذرة ${el.ar} المستقرة (${el.sym})` : `أيون ${el.ar} (${el.ionSym})`;
+      const ionBg = el.ionCharge.startsWith('+') ? '#dbeafe' : (el.ionCharge.startsWith('-') ? '#fee2e2' : '#dcfce7');
+      const ionCol = el.ionCharge.startsWith('+') ? '#1d4ed8' : (el.ionCharge.startsWith('-') ? '#b91c1c' : '#15803d');
+
+      body += renderBohrShells(165, cy, el.shells, `ذرة ${el.ar} المتعادلة (${el.sym})`, `Z=${el.z}`, '#ecfdf5', '#065f46', el.z, el.sym);
+      body += `
+        <line x1="258" y1="${cy}" x2="368" y2="${cy}" stroke="#059669" stroke-width="2.8"/>
+        <polygon points="374,${cy} 362,${cy - 6} 362,${cy + 6}" fill="#059669"/>
+        <rect x="255" y="${cy - 30}" width="122" height="22" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="316" y="${cy - 15}" fill="#065f46" font-size="10.5" font-weight="800" text-anchor="middle">${escSvg(el.action)}</text>
+      `;
+      body += renderBohrShells(472, cy, el.ionShells, ionLabel, `الشحنة ${el.ionCharge}`, ionBg, ionCol, el.z, el.sym);
+      if (idx === 0 && elements.length > 1) {
+        body += `<line x1="30" y1="${cy + 132}" x2="610" y2="${cy + 132}" stroke="#cbd5e1" stroke-dasharray="5 4"/>`;
+      }
+    });
+
+    const elNames = elements.map(e => `${e.ar} (${e.sym} = ${e.z})`).join(' و ');
+    return {
+      id: `dyn_chem_bohr_${elements.map(e => e.sym).join('_')}`,
+      subjectKey: 'chemistry',
+      category: 'البناء الذري',
+      title: `رسم التوزيع الإلكتروني لذرة وأيون ${elNames}`,
+      formula: elements.map(e => `${e.sym}: [${e.shells.join(', ')}] ➔ ${e.ionSym}`).join('  |  '),
+      summary: `يوضح الرسم توزيع الإلكترونات في الأغلفة الرئيسية (K, L, M, N) وتحوّل الذرة المتعادلة إلى أيون مستقر عبر ${elements.map(e => e.action).join(' و ')}.`,
+      keyPoints: elements.map(e => `${e.ar} (Z=${e.z}): توزيع الذرة (${e.shells.join('، ')}) ➔ ${e.action} ➔ ${e.ionSym}`),
+      svg: svgShell(W, H, '#059669', `البنية الإلكترونية لذرة وأيون ${elNames}`, body, 'الكيمياء')
+    };
+  }
+
+  function tryBuildChemBondSVG(qRaw, aRaw) {
+    const asc = toAsciiDigits(stripTags(`${qRaw} ${aRaw}`));
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+    const normSub = asc.replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4');
+
+    const BOND_SPECS = [
+      { key: 'NaCl', match: /\bNaCl\b|كلوريد الصوديوم/i, type: 'ionic', title: 'الرابطة الأيونية في كلوريد الصوديوم (NaCl)', formula: 'Na⁺ + Cl⁻ ➔ NaCl', desc: 'تفقد ذرة الصوديوم 1 e⁻ لتصبح Na⁺ وتكتسبه ذرة الكلور لتصبح Cl⁻', left: 'Na (2,8,1) ➔ Na⁺', right: 'Cl (2,8,7) ➔ Cl⁻', transfer: 'انتقال 1 e⁻' },
+      { key: 'Na2O', match: /\bNa2O\b|اوكسيد الصوديوم/i, type: 'ionic', title: 'الرابطة الأيونية في أوكسيد الصوديوم (Na₂O)', formula: '2Na⁺ + O²⁻ ➔ Na₂O', desc: 'تفقد ذرتا صوديوم إلكترونين وتكتسبهما ذرة الأوكسجين ليصبح O²⁻', left: '2 × Na⁺ (2,8)', right: 'O²⁻ (2,8)', transfer: 'انتقال 2 e⁻' },
+      { key: 'MgO', match: /\bMgO\b|اوكسيد المغنيسيوم/i, type: 'ionic', title: 'الرابطة الأيونية في أوكسيد المغنيسيوم (MgO)', formula: 'Mg²⁺ + O²⁻ ➔ MgO', desc: 'تفقد ذرة المغنيسيوم 2 e⁻ لتصبح Mg²⁺ وتكتسبهما ذرة الأوكسجين لتصبح O²⁻', left: 'Mg²⁺ (2,8)', right: 'O²⁻ (2,8)', transfer: 'انتقال 2 e⁻' },
+      { key: 'LiF', match: /\bLiF\b|فلوريد الليثيوم/i, type: 'ionic', title: 'الرابطة الأيونية في فلوريد الليثيوم (LiF)', formula: 'Li⁺ + F⁻ ➔ LiF', desc: 'تفقد ذرة الليثيوم 1 e⁻ وتكتسبه ذرة الفلور', left: 'Li⁺ (2)', right: 'F⁻ (2,8)', transfer: 'انتقال 1 e⁻' },
+      { key: 'CaCl2', match: /\bCaCl2\b|كلوريد الكالسيوم/i, type: 'ionic', title: 'الرابطة الأيونية في كلوريد الكالسيوم (CaCl₂)', formula: 'Ca²⁺ + 2Cl⁻ ➔ CaCl₂', desc: 'تفقد ذرة الكالسيوم 2 e⁻ تكتسبها ذرتا كلور', left: 'Ca²⁺ (2,8,8)', right: '2 × Cl⁻ (2,8,8)', transfer: 'انتقال 2 e⁻' },
+      { key: 'H2O', match: /\bH2O\b|جزيء الماء/i, type: 'covalent', title: 'الرابطة التساهمية في جزيء الماء (H₂O)', formula: 'H — O — H  (زوجان مشتركان)', desc: 'تساهم ذرة الأوكسجين بإلكترونين مع ذرتي هيدروجين', center: 'O', satellites: ['H', 'H'], pairs: 'رابطتان تساهميتان أحاديتان' },
+      { key: 'NH3', match: /\bNH3\b|الامونيا|امونيا/i, type: 'covalent', title: 'الرابطة التساهمية في جزيء الأمونيا (NH₃)', formula: 'N مع 3 ذرات H (ثلاث روابط تساهمية)', desc: 'تساهم ذرة النتروجين بـ 3 إلكترونات مع 3 ذرات هيدروجين', center: 'N', satellites: ['H', 'H', 'H'], pairs: '3 أزواج إلكترونية مشتركة' },
+      { key: 'CH4', match: /\bCH4\b|الميثان|ميثان/i, type: 'covalent', title: 'الرابطة التساهمية في جزيء الميثان (CH₄)', formula: 'C مع 4 ذرات H (أربع روابط تساهمية)', desc: 'تساهم ذرة الكربون بـ 4 إلكترونات مع 4 ذرات هيدروجين', center: 'C', satellites: ['H', 'H', 'H', 'H'], pairs: '4 أزواج إلكترونية مشتركة' },
+      { key: 'HCl', match: /\bHCl\b|كلوريد الهيدروجين/i, type: 'covalent', title: 'الرابطة التساهمية في كلوريد الهيدروجين (HCl)', formula: 'H : Cl  (زوج مشترك واحد)', desc: 'تشارك ذرة H وذرة Cl بزوج إلكتروني مشترك واحد', center: 'Cl', satellites: ['H'], pairs: 'زوج إلكتروني مشترك' },
+      { key: 'CO2', match: /\bCO2\b|ثنائي اوكسيد الكربون/i, type: 'covalent', title: 'الرابطة التساهمية المزدوجة في (CO₂)', formula: 'O = C = O', desc: 'تشارك ذرة الكربون برابطتين تساهميتين مزدوجتين مع ذرتي أوكسجين', center: 'C', satellites: ['O', 'O'], pairs: 'رابطتان تساهميتان مزدوجتان' }
+    ];
+
+    if (!(clean.includes('رابط') || clean.includes('ترابط') || clean.includes('ارسم') || clean.includes('وضح') || clean.includes('جزيء'))) {
+      return null;
+    }
+
+    const spec = BOND_SPECS.find(s => s.match.test(normSub) || s.match.test(clean));
+    if (!spec) return null;
+
+    const W = 640, H = 240;
+    let body = '';
+    if (spec.type === 'ionic') {
+      body = `
+        <rect x="38" y="64" width="190" height="118" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+        <text x="133" y="102" fill="#1d4ed8" font-size="16" font-weight="900" text-anchor="middle">${escSvg(spec.left)}</text>
+        <text x="133" y="132" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">أيون موجب (فقد إلكترونات)</text>
+        <text x="133" y="162" fill="#1e40af" font-size="12" font-weight="900" text-anchor="middle">+</text>
+
+        <line x1="238" y1="120" x2="394" y2="120" stroke="#059669" stroke-width="3"/>
+        <polygon points="402,120 390,114 390,126" fill="#059669"/>
+        <rect x="255" y="86" width="130" height="24" rx="6" fill="#ecfdf5" stroke="#059669"/>
+        <text x="320" y="102" fill="#065f46" font-size="11.5" font-weight="900" text-anchor="middle">${escSvg(spec.transfer)}</text>
+        <text x="320" y="148" fill="#047857" font-size="11.5" font-weight="800" text-anchor="middle">تجاذب إلكتروستاتيكي</text>
+
+        <rect x="412" y="64" width="190" height="118" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="507" y="102" fill="#b91c1c" font-size="16" font-weight="900" text-anchor="middle">${escSvg(spec.right)}</text>
+        <text x="507" y="132" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">أيون سالب (اكتسب إلكترونات)</text>
+        <text x="507" y="162" fill="#991b1b" font-size="12" font-weight="900" text-anchor="middle">−</text>
+
+        <rect x="110" y="192" width="420" height="26" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="320" y="209" fill="#064e3b" font-size="12" font-weight="900" text-anchor="middle">${escSvg(spec.formula)}</text>
+      `;
+    } else {
+      const cx = 230, cy = 126;
+      const offsets = spec.satellites.length === 1 ? [[85, 0]]
+        : (spec.satellites.length === 2 ? [[-82, 0], [82, 0]]
+          : (spec.satellites.length === 3 ? [[-78, 34], [78, 34], [0, -68]]
+            : [[-80, 0], [80, 0], [0, -64], [0, 64]]));
+      let molSvg = `<circle cx="${cx}" cy="${cy}" r="30" fill="#dcfce7" stroke="#059669" stroke-width="2.4"/>
+        <text x="${cx}" y="${cy + 6}" fill="#065f46" font-size="17" font-weight="900" text-anchor="middle">${escSvg(spec.center)}</text>`;
+      spec.satellites.forEach((sat, idx) => {
+        const [dx, dy] = offsets[idx];
+        const sx = cx + dx, sy = cy + dy;
+        const mx = (cx + sx) / 2, my = (cy + sy) / 2;
+        molSvg += `
+          <line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#0284c7" stroke-width="3.5" opacity="0.4"/>
+          <circle cx="${sx}" cy="${sy}" r="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="${sx}" y="${sy + 5}" fill="#0369a1" font-size="13.5" font-weight="900" text-anchor="middle">${escSvg(sat)}</text>
+          <circle cx="${mx - 4}" cy="${my}" r="3.4" fill="#059669"/><circle cx="${mx + 4}" cy="${my}" r="3.4" fill="#0284c7"/>
+        `;
+      });
+      body = `
+        ${molSvg}
+        <rect x="360" y="68" width="256" height="122" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text x="488" y="96" fill="#065f46" font-size="13" font-weight="900" text-anchor="middle">${escSvg(spec.formula)}</text>
+        <text x="488" y="126" fill="#047857" font-size="11.5" font-weight="800" text-anchor="middle">${escSvg(spec.pairs)}</text>
+        <text x="488" y="158" fill="#334155" font-size="10.5" font-weight="700" text-anchor="middle">مشاركة إلكترونية للوصول لحالة الاستقرار</text>
+      `;
+    }
+
+    return {
+      id: `dyn_chem_bond_${spec.key}`,
+      subjectKey: 'chemistry',
+      category: 'الروابط الكيميائية',
+      title: spec.title,
+      formula: spec.formula,
+      summary: spec.desc,
+      keyPoints: [spec.formula, spec.desc],
+      svg: svgShell(W, H, '#059669', spec.title, body, 'الكيمياء')
+    };
+  }
+
+  function tryBuildChemPhScaleSVG(qRaw, aRaw) {
+    const asc = toAsciiDigits(stripTags(`${qRaw} ${aRaw}`));
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+    if (!(clean.includes('ph') || clean.includes('الرقم الهيدروجيني') || clean.includes('الهيدروجيني'))) return null;
+    const m = asc.match(/(?:pH(?:\s*له|\s*يساوي)?|الرقم الهيدروجيني(?:\s*له|\s*يساوي)?)\s*(?:=|يساوي|هو|:)?\s*(\d{1,2}(?:\.\d+)?)/i);
+    if (!m) return null;
+    const ph = Number(m[1]);
+    if (Number.isNaN(ph) || ph < 0 || ph > 14) return null;
+
+    const W = 640, H = 200;
+    const xStart = 42, cellW = 37, barY = 98, barH = 32;
+    const phColors = ['#b91c1c','#dc2626','#ea580c','#f97316','#f59e0b','#eab308','#84cc16','#22c55e','#14b8a6','#06b6d4','#0284c7','#2563eb','#4f46e5','#6d28d9','#581c87'];
+    let cells = '';
+    for (let i = 0; i <= 14; i++) {
+      const cx = xStart + i * cellW;
+      cells += `<rect x="${cx}" y="${barY}" width="${cellW - 2}" height="${barH}" rx="4" fill="${phColors[i]}"/>`;
+      cells += `<text x="${cx + (cellW - 2) / 2}" y="${barY + 21}" fill="#ffffff" font-size="11.5" font-weight="900" text-anchor="middle">${i}</text>`;
+    }
+    const ptrX = xStart + ph * cellW + (cellW - 2) / 2;
+    const kind = ph < 7 ? 'محلول حامضي (Acidic)' : (ph === 7 ? 'محلول متعادل (Neutral)' : 'محلول قاعدي (Basic)');
+    const kindCol = ph < 7 ? '#dc2626' : (ph === 7 ? '#16a34a' : '#2563eb');
+    const body = `
+      <rect x="145" y="52" width="350" height="24" rx="6" fill="#f8fafc" stroke="${kindCol}"/>
+      <text x="320" y="68" fill="${kindCol}" font-size="12" font-weight="900" text-anchor="middle">pH = ${ph}  •  ${kind}</text>
+      ${cells}
+      <polygon points="${ptrX.toFixed(1)},${barY - 2} ${(ptrX - 7).toFixed(1)},${barY - 14} ${(ptrX + 7).toFixed(1)},${barY - 14}" fill="#0f172a"/>
+      <text x="95" y="${barY + 52}" fill="#dc2626" font-size="11" font-weight="800" text-anchor="middle">حامضي قوي (0–3)</text>
+      <text x="320" y="${barY + 52}" fill="#16a34a" font-size="11" font-weight="800" text-anchor="middle">متعادل (pH = 7)</text>
+      <text x="545" y="${barY + 52}" fill="#2563eb" font-size="11" font-weight="800" text-anchor="middle">قاعدي قوي (11–14)</text>
+    `;
+    return {
+      id: `dyn_chem_ph_${ph}`,
+      subjectKey: 'chemistry',
+      category: 'الدلائل والأملاح',
+      title: `تحديد قيمة (pH = ${ph}) على مقياس الرقم الهيدروجيني`,
+      formula: `pH = ${ph} (${kind})`,
+      summary: `تقع القيمة pH = ${ph} ضمن نطاق ${kind}.`,
+      keyPoints: ['pH < 7 حامضي (يحمر زهرة الشمس)', 'pH = 7 متعادل', 'pH > 7 قاعدي (يزرق زهرة الشمس)'],
+      svg: svgShell(W, H, '#059669', `مقياس الرقم الهيدروجيني عند القيمة pH = ${ph}`, body, 'الكيمياء')
+    };
+  }
+
+  // =========================================================================
+  // 3. المولدات المتجهية الديناميكية لمادة الفيزياء (currId === 7)
+  // =========================================================================
+
+  function tryBuildPhysicsDisplacementSVG(qRaw, aRaw) {
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+    if (!(clean.includes('ازاح') && (clean.includes('محصل') || clean.includes('شرق') || clean.includes('غرب') || clean.includes('شمال') || clean.includes('جنوب')))) {
+      return null;
+    }
+    const asc = toAsciiDigits(stripTags(`${qRaw} ${aRaw}`));
+    const vecMatches = [...asc.matchAll(/(\d+(?:\.\d+)?)\s*(km|m|cm|كم|م)\s*(?:ب[إا]تجاه\s*)?(الشرق|شرقا|الغرب|غربا|الشمال|شمالا|الجنوب|جنوبا)/gi)];
+    if (vecMatches.length < 2) return null;
+
+    const normDir = d => {
+      const s = normAr(d);
+      if (s.includes('شرق')) return { dx: 1, dy: 0, label: 'شرقاً' };
+      if (s.includes('غرب')) return { dx: -1, dy: 0, label: 'غرباً' };
+      if (s.includes('شمال')) return { dx: 0, dy: -1, label: 'شمالاً' };
+      return { dx: 0, dy: 1, label: 'جنوباً' };
+    };
+
+    const v1 = { val: Number(vecMatches[0][1]), unit: vecMatches[0][2], ...normDir(vecMatches[0][3]) };
+    const v2 = { val: Number(vecMatches[1][1]), unit: vecMatches[1][2], ...normDir(vecMatches[1][3]) };
+    const rx = v1.val * v1.dx + v2.val * v2.dx;
+    const ry = -(v1.val * v1.dy + v2.val * v2.dy); // رياضي: الشمال موجب
+    const magR = Math.round(Math.hypot(rx, ry) * 100) / 100;
+    const isPerp = (v1.dx !== 0 && v2.dy !== 0) || (v1.dy !== 0 && v2.dx !== 0);
+
+    const W = 640, H = 245;
+    let body = '';
+    if (isPerp) {
+      const ox = 115, oy = 175, maxLen = 115;
+      const scale = maxLen / Math.max(v1.val, v2.val, 1);
+      const p1x = ox + v1.dx * v1.val * scale, p1y = oy + v1.dy * v1.val * scale;
+      const p2x = p1x + v2.dx * v2.val * scale, p2y = p1y + v2.dy * v2.val * scale;
+      body = `
+        <rect x="44" y="54" width="290" height="162" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+        <line x1="${ox}" y1="${oy}" x2="${p1x.toFixed(1)}" y2="${p1y.toFixed(1)}" stroke="#2563eb" stroke-width="3.2"/>
+        <line x1="${p1x.toFixed(1)}" y1="${p1y.toFixed(1)}" x2="${p2x.toFixed(1)}" y2="${p2y.toFixed(1)}" stroke="#16a34a" stroke-width="3.2"/>
+        <line x1="${ox}" y1="${oy}" x2="${p2x.toFixed(1)}" y2="${p2y.toFixed(1)}" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 3"/>
+        <circle cx="${ox}" cy="${oy}" r="4.5" fill="#0f172a"/>
+        <circle cx="${p2x.toFixed(1)}" cy="${p2y.toFixed(1)}" r="4.5" fill="#dc2626"/>
+        <text x="${((ox + p1x) / 2).toFixed(1)}" y="${((oy + p1y) / 2 + 15).toFixed(1)}" fill="#1d4ed8" font-size="11.5" font-weight="900" text-anchor="middle">x₁=${v1.val}${v1.unit}</text>
+        <text x="${((p1x + p2x) / 2 + 10).toFixed(1)}" y="${((p1y + p2y) / 2).toFixed(1)}" fill="#15803d" font-size="11.5" font-weight="900">x₂=${v2.val}${v2.unit}</text>
+        <text x="${((ox + p2x) / 2 - 12).toFixed(1)}" y="${((oy + p2y) / 2 - 8).toFixed(1)}" fill="#dc2626" font-size="12" font-weight="900" text-anchor="end">xR=${magR}${v1.unit}</text>
+      `;
+    } else {
+      const sameDir = (v1.dx === v2.dx && v1.dy === v2.dy);
+      body = `
+        <rect x="44" y="54" width="290" height="162" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+        <line x1="70" y1="100" x2="180" y2="100" stroke="#2563eb" stroke-width="4"/>
+        <polygon points="186,100 175,94 175,106" fill="#2563eb"/>
+        <text x="125" y="88" fill="#1d4ed8" font-size="11.5" font-weight="900" text-anchor="middle">x₁ = ${v1.val} ${v1.unit} ${v1.label}</text>
+        <line x1="${sameDir ? 188 : 300}" y1="130" x2="${sameDir ? 298 : 190}" y2="130" stroke="#16a34a" stroke-width="4"/>
+        <polygon points="${sameDir ? '304,130 293,124 293,136' : '184,130 195,124 195,136'}" fill="#16a34a"/>
+        <text x="242" y="118" fill="#15803d" font-size="11.5" font-weight="900" text-anchor="middle">x₂ = ${v2.val} ${v2.unit} ${v2.label}</text>
+        <line x1="70" y1="172" x2="290" y2="172" stroke="#dc2626" stroke-width="4.5"/>
+        <polygon points="298,172 286,166 286,178" fill="#dc2626"/>
+        <text x="184" y="196" fill="#b91c1c" font-size="12.5" font-weight="900" text-anchor="middle">المحصلة xR = ${magR} ${v1.unit}</text>
+      `;
+    }
+
+    const formulaTxt = isPerp
+      ? `xR = √(${v1.val}² + ${v2.val}²) = ${magR} ${v1.unit}`
+      : (v1.dx === v2.dx && v1.dy === v2.dy ? `xR = x₁ + x₂ = ${v1.val} + ${v2.val} = ${magR} ${v1.unit}` : `xR = |x₁ - x₂| = ${magR} ${v1.unit}`);
+
+    body += `
+      <rect x="352" y="54" width="262" height="162" rx="8" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.4"/>
+      <text x="483" y="82" fill="#0369a1" font-size="13" font-weight="900" text-anchor="middle">حساب محصلة الإزاحتين</text>
+      <text x="598" y="110" fill="#334155" font-size="11.5" font-weight="700" text-anchor="end">• الإزاحة الأولى: ${v1.val} ${v1.unit} ${v1.label}</text>
+      <text x="598" y="132" fill="#334155" font-size="11.5" font-weight="700" text-anchor="end">• الإزاحة الثانية: ${v2.val} ${v2.unit} ${v2.label}</text>
+      <rect x="366" y="150" width="234" height="34" rx="6" fill="#f0f9ff" stroke="#0284c7"/>
+      <text x="483" y="172" fill="#0369a1" font-size="12" font-weight="900" text-anchor="middle">${escSvg(formulaTxt)}</text>
+    `;
+
+    return {
+      id: `dyn_phy_disp_${v1.val}_${v2.val}`,
+      subjectKey: 'physics',
+      category: 'الحركة والقياس',
+      title: `مخطط متجهات محصلة الإزاحة (${v1.val} و ${v2.val} ${v1.unit})`,
+      formula: formulaTxt,
+      summary: `رسم المتجهات يبين الإزاحة الأولى (${v1.val} ${v1.unit} ${v1.label}) والثانية (${v2.val} ${v2.unit} ${v2.label}) والمحصلة (${magR} ${v1.unit}).`,
+      keyPoints: [formulaTxt],
+      svg: svgShell(W, H, '#0284c7', 'مخطط حساب محصلة الإزاحتين بيانياً', body, 'الفيزياء')
+    };
+  }
+
+  function tryBuildPhysicsLeverSVG(qRaw, aRaw) {
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+    if (!clean.includes('عتل')) return null;
+
+    let leverClass = null;
+    if (clean.includes('النوع الاول') || clean.includes('نوع اول')) leverClass = 1;
+    else if (clean.includes('النوع الثاني') || clean.includes('نوع ثاني')) leverClass = 2;
+    else if (clean.includes('النوع الثالث') || clean.includes('نوع ثالث')) leverClass = 3;
+
+    const asc = toAsciiDigits(stripTags(`${qRaw} ${aRaw}`));
+    const f1M = asc.match(/F1\s*=\s*(\d+(?:\.\d+)?)/i);
+    const f2M = asc.match(/F2\s*=\s*(\d+(?:\.\d+)?)/i);
+    const d1M = asc.match(/d1\s*=\s*(\d+(?:\.\d+)?)/i);
+    const d2M = asc.match(/d2\s*=\s*(\d+(?:\.\d+)?)/i);
+
+    if (!leverClass && !(f1M || f2M)) return null;
+    const cls = leverClass || 1;
+    const W = 640, H = 230;
+    const fulX = cls === 1 ? 320 : (cls === 2 ? 120 : 120);
+    const f1X = cls === 1 ? 120 : (cls === 2 ? 520 : 320);
+    const f2X = cls === 1 ? 520 : (cls === 2 ? 320 : 520);
+
+    const body = `
+      <rect x="70" y="106" width="500" height="12" rx="4" fill="#334155"/>
+      <!-- Fulcrum -->
+      <polygon points="${fulX},118 ${fulX - 20},152 ${fulX + 20},152" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <text x="${fulX}" y="170" fill="#92400e" font-size="11.5" font-weight="900" text-anchor="middle">المرتكز (F)</text>
+      <!-- Effort F1 -->
+      <line x1="${f1X}" y1="${cls === 1 ? 62 : 148}" x2="${f1X}" y2="${cls === 1 ? 102 : 70}" stroke="#0284c7" stroke-width="3.5"/>
+      <polygon points="${f1X},${cls === 1 ? 105 : 64} ${f1X - 6},${cls === 1 ? 94 : 76} ${f1X + 6},${cls === 1 ? 94 : 76}" fill="#0284c7"/>
+      <text x="${f1X}" y="56" fill="#0369a1" font-size="12" font-weight="900" text-anchor="middle">القوة F₁${f1M ? ' = ' + f1M[1] + 'N' : ''}</text>
+      <!-- Load F2 -->
+      <rect x="${f2X - 20}" y="82" width="40" height="24" rx="4" fill="#dc2626"/>
+      <text x="${f2X}" y="74" fill="#b91c1c" font-size="12" font-weight="900" text-anchor="middle">المقاومة F₂${f2M ? ' = ' + f2M[1] + 'N' : ''}</text>
+      <!-- Law Pill -->
+      <rect x="130" y="182" width="380" height="26" rx="6" fill="#f0f9ff" stroke="#0284c7"/>
+      <text x="320" y="199" fill="#0369a1" font-size="12" font-weight="900" text-anchor="middle">العتلة من النوع (${cls})  •  F₁ × d₁ = F₂ × d₂${d1M && d2M ? ` (d₁=${d1M[1]}m, d₂=${d2M[1]}m)` : ''}</text>
+    `;
+    return {
+      id: `dyn_phy_lever_${cls}_${f1M ? f1M[1] : 'x'}`,
+      subjectKey: 'physics',
+      category: 'الآلات البسيطة',
+      title: `مخطط العتلة من النوع (${cls}) وقانون العتلات`,
+      formula: 'F₁ × d₁ = F₂ × d₂  |  MA = F₂ / F₁ = d₁ / d₂',
+      summary: `تمثيل مواضع المرتكز والقوة F₁ والمقاومة F₂ في عتلة النوع ${cls}.`,
+      keyPoints: ['قانون العتلات: القوة × ذراعها = المقاومة × ذراعها.'],
+      svg: svgShell(W, H, '#0284c7', `مخطط العتلة من النوع (${cls}) وتوزيع القوى`, body, 'الفيزياء')
+    };
+  }
+
+  function tryBuildPhysicsWaveOrEchoSVG(qRaw, aRaw) {
+    const clean = normAr(stripTags(`${qRaw} ${aRaw}`));
+    const asc = toAsciiDigits(stripTags(`${qRaw} ${aRaw}`));
+    if ((clean.includes('صدى') || clean.includes('صدي') || clean.includes('سونار')) && (clean.includes('عمق') || clean.includes('قاع') || clean.includes('ت= ') || /t\s*=/.test(asc))) {
+      const tM = asc.match(/t(?:_total)?\s*=\s*(\d+(?:\.\d+)?)/i);
+      const dM = asc.match(/d\s*=\s*[^=\n]*?=\s*(\d+(?:\.\d+)?)\s*m/i);
+      const tVal = tM ? tM[1] : '2';
+      const dVal = dM ? dM[1] : '1500';
+      const W = 640, H = 225;
+      const body = `
+        <rect x="40" y="54" width="560" height="145" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
+        <rect x="275" y="64" width="90" height="22" rx="6" fill="#0369a1"/>
+        <text x="320" y="79" fill="#ffffff" font-size="11.5" font-weight="900" text-anchor="middle">السفينة (السونار)</text>
+        <rect x="40" y="175" width="560" height="24" fill="#94a3b8"/>
+        <text x="320" y="191" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">قاع البحر (السطح العاكس)</text>
+        <line x1="295" y1="88" x2="295" y2="170" stroke="#dc2626" stroke-width="3"/>
+        <polygon points="295,174 289,163 301,163" fill="#dc2626"/>
+        <text x="284" y="132" fill="#b91c1c" font-size="11.5" font-weight="900" text-anchor="end">الموجة الساقطة</text>
+        <line x1="345" y1="170" x2="345" y2="92" stroke="#16a34a" stroke-width="3" stroke-dasharray="5 3"/>
+        <polygon points="345,88 339,99 351,99" fill="#16a34a"/>
+        <text x="358" y="132" fill="#15803d" font-size="11.5" font-weight="900">الصدى المنعكس</text>
+        <rect x="420" y="102" width="168" height="52" rx="6" fill="#ffffff" stroke="#0284c7"/>
+        <text x="504" y="123" fill="#0369a1" font-size="11.5" font-weight="900" text-anchor="middle">d = (v × t) / 2</text>
+        <text x="504" y="143" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">t=${tVal}s  ➔  d=${dVal}m</text>
+      `;
+      return {
+        id: `dyn_phy_sonar_${tVal}_${dVal}`,
+        subjectKey: 'physics',
+        category: 'الحركة الموجية والصوت',
+        title: `مخطط حساب العمق بظاهرة صدى الصوت (السونار)`,
+        formula: `d = (v × t) / 2`,
+        summary: `تقطع الموجة فوق الصوتية المسافة ذهاباً وإياباً خلال زمن (${tVal} s)، لذا نقسم المسافة الكلية على 2.`,
+        keyPoints: ['d = (v × t) / 2 لأن الزمن المقاس يشمل الذهاب والإياب.'],
+        svg: svgShell(W, H, '#0284c7', 'ظاهرة صدى الصوت وحساب الأعماق بالسونار', body, 'الفيزياء')
+      };
+    }
+    return null;
+  }
+
+  function tryBuildDynamicDiagram(currId, qRaw, aRaw) {
+    const id = Number(currId);
+    if (id === 8) {
+      return tryBuildMathNumberLineSVG(qRaw, aRaw)
+        || tryBuildMathRightTriangleSVG(qRaw, aRaw)
+        || tryBuildMathCoordinatePlaneSVG(qRaw, aRaw)
+        || null;
+    }
+    if (id === 10) {
+      return tryBuildChemBohrAtomSVG(qRaw, aRaw)
+        || tryBuildChemBondSVG(qRaw, aRaw)
+        || tryBuildChemPhScaleSVG(qRaw, aRaw)
+        || null;
+    }
+    if (id === 7) {
+      return tryBuildPhysicsDisplacementSVG(qRaw, aRaw)
+        || tryBuildPhysicsLeverSVG(qRaw, aRaw)
+        || tryBuildPhysicsWaveOrEchoSVG(qRaw, aRaw)
+        || null;
+    }
+    return null;
+  }
+
+  // =========================================================================
+  // 4. قواعد مطابقة لوحات البنوك المنهجية (48 لوحة: 17 رياضيات + 15 فيزياء + 16 كيمياء)
+  // =========================================================================
+
+  const BANK_TOPIC_RULES = {
+    math: [
+      { id: 'diag_math_pythagoras', kw: ['فيثاغورس', 'الوتر', 'ضلعين قائمين', 'عكس نظريه فيثاغورس', 'مثلث قائم'] },
+      { id: 'diag_math_distance_formula', kw: ['قانون المسافه', 'مسافه بين نقطتين', 'المسافه بين النقطتين'] },
+      { id: 'diag_math_parallel_angles', kw: ['متناظر', 'متبادل', 'داخليتان', 'عكس مبرهن', 'توازي', 'القاطع', 'متوازين'] },
+      { id: 'diag_math_triangle_congruence', kw: ['تطابق المثلث', 'sss', 'sas', 'asa', 'ض.ض.ض', 'ض.ز.ض', 'ز.ض.ز'] },
+      { id: 'diag_math_triangle_properties', kw: ['متساوي الساقين', 'متساوي الاضلاع', 'خواص المثلث'] },
+      { id: 'diag_math_quadrilaterals', kw: ['متوازي الاضلاع', 'المعين', 'شبه المنحرف', 'الاشكال الرباعيه'] },
+      { id: 'diag_math_regular_polygons', kw: ['مضلع منتظم', 'مضلعات منتظمه', 'الزاويه المركزيه', 'الزاويه الداخليه', 'ثماني منتظم', 'سداسي منتظم'] },
+      { id: 'diag_math_cylinder_sphere', kw: ['اسطوانه', 'الاسطوانه', 'الكره', 'حجم الكره', 'المساحه السطحيه للاسطوانه'] },
+      { id: 'diag_math_pyramid_cone', kw: ['الهرم', 'المخروط', 'المساحه الجانبيه للهرم', 'حجم المخروط', 'ارتفاع جانبي'] },
+      { id: 'diag_math_composite_shapes', kw: ['الاشكال المركبه', 'شكل مركب', 'تجزئه هندسيه'] },
+      { id: 'diag_math_coordinate_plane', kw: ['جدول داله', 'تمثيل الداله', 'الارباع الاربعه', 'المستوي الاحداثي'] },
+      { id: 'diag_math_slope_functions', kw: ['ميل المستقيم', 'الميل موجب', 'الميل سالب', 'التغير الصادي', 'مخطط سهمي', 'الميل غير محدد'] },
+      { id: 'diag_math_linear_functions', kw: ['داله خطيه', 'معادله المستقيم', 'المقطع الصادي', 'y = mx'] },
+      { id: 'diag_math_reflection_rotation', kw: ['الانعكاس', 'الدوران', 'حول محور السينات', 'حول محور الصادات', 'بزاويه 90', 'بزاويه 180', 'بزاويه 270'] },
+      { id: 'diag_math_translation', kw: ['الانسحاب', 'انسحاب النقطه', 'وحدات نحو اليمين', 'وحدات نحو اليسار', 'نحو الاعلى', 'نحو الاسفل'] },
+      { id: 'diag_math_stats_box_pie', kw: ['الساق والورقه', 'الشاربين', 'القطاعات الدائريه', 'الربيع الادنى', 'الربيع الاعلى', 'الوسيط'] },
+      { id: 'diag_math_probability_tree', kw: ['الرسم الشجري', 'فضاء العينه', 'تجربه عشوائيه', 'الاحتمال النظري', 'الاحتمال التجريبي', 'الحدث المتمم', 'مبدا العد'] }
+    ],
+    physics: [
+      { id: 'diag_measurement_prefixes', kw: ['بادئ', 'تيرا', 'جيجا', 'ميجا', 'نانو', 'فيمتو', 'مايكرو', 'النظام الدولي', 'ادوات القياس', 'دقه القياس'] },
+      { id: 'diag_distance_displacement', kw: ['المسافه', 'الازاحه', 'محصله ازاحتين', 'كميه اتجاهيه', 'كميه مقدارية'] },
+      { id: 'diag_velocity_acceleration', kw: ['التعجيل', 'السرعه', 'الانطلاق', 'تسارعي', 'تباطئي'] },
+      { id: 'diag_newton_laws', kw: ['قانون نيوتن', 'قوانين نيوتن', 'نيوتن', 'القصور الذاتي', 'فعل ورد فعل', 'يندف', 'عطاله'] },
+      { id: 'diag_mass_vs_weight', kw: ['الوزن', 'الكتله', 'القبان الحلزوني', 'الجذب العام', 'السقوط الحر', 'انعدام الوزن'] },
+      { id: 'diag_work_power', kw: ['الشغل', 'القدره', 'الجول', 'الواط', 'قدره حصانيه'] },
+      { id: 'diag_pendulum_energy', kw: ['الطاقه الحركيه', 'الطاقه الكامنه', 'حفظ الطاقه', 'البندول', 'تحولات الطاقه'] },
+      { id: 'diag_levers_classes', kw: ['عتل', 'المرتكز', 'ذراع القوه', 'الفائده الميكانيكيه', 'ربح قوه', 'ربح سرعه'] },
+      { id: 'diag_pulleys_inclined_plane', kw: ['البكر', 'السطح المائل', 'البريمه', 'الاسفين', 'العجله والمحور', 'كفاءه الاله'] },
+      { id: 'diag_waves_transverse_longitudinal', kw: ['موجه مستعرضه', 'موجه طوليه', 'طول موجي', 'تردد', 'سعه الموجه', 'تضاغط', 'تخلخل', 'قمه وقاع'] },
+      { id: 'diag_sound_echo_sonar', kw: ['صدى', 'سونار', 'عمق البحر', 'فوق صوتيه', 'درجه الصوت', 'شده الصوت'] },
+      { id: 'diag_shadows_eclipses', kw: ['الظل', 'شبه الظل', 'كسوف', 'خسوف', 'الاجسام المعتمه'] },
+      { id: 'diag_reflection_mirrors', kw: ['انعكاس الضوء', 'مراه مستويه', 'مراه مقعره', 'مراه محدبه', 'زاويه السقوط', 'زاويه الانعكاس'] },
+      { id: 'diag_refraction_lenses_vision', kw: ['انكسار الضوء', 'العدسه المحدبه', 'العدسه المقعره', 'قصر البصر', 'طول البصر', 'عيوب البصر'] },
+      { id: 'diag_total_internal_reflection_prism', kw: ['الانعكاس الكلي', 'الزاويه الحرجه', 'الالياف البصريه', 'المنشور', 'قوس قزح', 'تحلل الضوء'] }
+    ],
+    chemistry: [
+      { id: 'diag_electron_shells_bohr', kw: ['غلاف الكتروني', 'الاغلفه الالكترونيه', 'توزيع الكتروني', 'الكترونات التكافؤ', 'بنيه الكترونيه', 'مستويات الطاقه'] },
+      { id: 'diag_ions_formation', kw: ['ايون موجب', 'ايون سالب', 'كاتيون', 'انيون', 'التاين', 'عدد التاكسد', 'اعداد التاكسد'] },
+      { id: 'diag_ionic_bonding_nacl', kw: ['الرابطه الايونيه', 'مركب ايوني', 'كلوريد الصوديوم', 'nacl', 'بلوره الملح'] },
+      { id: 'diag_covalent_bonding_molecules', kw: ['الرابطه التساهميه', 'مشاركه الالكترونات', 'جزيء الماء', 'الامونيا', 'الميثان'] },
+      { id: 'diag_ionic_vs_covalent_properties', kw: ['خواص المركبات الايونيه', 'خواص المركبات التساهميه', 'درجه انصهار', 'التوصيل الكهربائي'] },
+      { id: 'diag_intermolecular_forces_hbond', kw: ['فان در فال', 'الرابطه الهيدروجينيه', 'قوى الترابط بين الجزيئات', 'شذوذ الماء'] },
+      { id: 'diag_chemical_formula_anatomy', kw: ['الصيغه الكيميائيه', 'المعامل', 'الرقم السفلي', 'حساب عدد الذرات'] },
+      { id: 'diag_balancing_chemical_equations', kw: ['موازنه المعادله', 'حفظ الكتله', 'معادله كيميائيه موزونه'] },
+      { id: 'diag_types_chemical_reactions', kw: ['انواع التفاعلات', 'تفاعل الاتحاد', 'تفاعل التفكك', 'استبدال احادي', 'استبدال ثنائي', 'باعث للحراره', 'ماص للحراره'] },
+      { id: 'diag_mixtures_and_separation_methods', kw: ['مخلوط متجانس', 'مخلوط غير متجانس', 'الترشيح', 'التقطير', 'التبلور', 'طرائق الفصل', 'الكروماتوغرافيا'] },
+      { id: 'diag_solubility_factors', kw: ['الذوبان', 'قابليه الذوبان', 'المحلول المشبع', 'سرعه الذوبان', 'التحريك', 'درجه الحراره'] },
+      { id: 'diag_acids_bases_arrhenius', kw: ['ارهينيوس', 'حامض', 'الحوامض', 'القاعده', 'القواعد', 'ايون الهيدروجين', 'ايون الهيدروكسيل'] },
+      { id: 'diag_ph_scale_indicators', kw: ['الرقم الهيدروجيني', 'ph', 'الكاشف العام', 'زهره الشمس', 'الفينولفثالين', 'الدلائل'] },
+      { id: 'diag_salts_neutralization', kw: ['التعادل', 'تفاعل التعادل', 'الاملاح', 'ملح وماء', 'تسميه الاملاح'] },
+      { id: 'diag_laboratory_glassware', kw: ['زجاجيات', 'ادوات المختبر', 'سحاحه', 'ماصه', 'دورق', 'مخبار مدرج'] },
+      { id: 'diag_periodic_table_interactive', kw: ['الجدول الدوري', 'الزمر', 'الدورات', 'الفلزات القلويه', 'الهالوجينات', 'الغازات النبيله'] }
+    ]
+  };
+
+  function scoreBankDiagrams(subjectKey, textStr) {
+    const clean = normAr(stripTags(textStr));
+    const rules = BANK_TOPIC_RULES[subjectKey] || [];
+    const scored = [];
+    for (const r of rules) {
+      let score = 0;
+      for (const kw of r.kw) {
+        if (clean.includes(normAr(kw))) score++;
+      }
+      if (score > 0) {
+        const diag = findBankDiagram(subjectKey, r.id);
+        if (diag) scored.push({ diag, score });
+      }
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored;
+  }
+
+  function hasVisualCue(textStr) {
+    const c = normAr(stripTags(textStr));
+    return /(ارسم|رسم|مثل بيانيا|مثل على|مخطط|شكل|لوحه|بالرسم|توزيع الكتروني|بنيه الكترونيه)/.test(c);
+  }
+
+  // واجهة الحلول النموذجية في الدروس والمراجعات والاختبارات التفاعلية
+  function resolveForAnswer({ currId, lessonId = null, questionText = '', answerText = '', explicitDiagramId = null, context = 'exercise' }) {
+    const cId = Number(currId);
+    const subjectKey = getSubjectKey(cId);
+    if (!subjectKey || subjectKey === 'biology') return null;
+
+    if (explicitDiagramId) {
+      const explicit = findBankDiagram(subjectKey, explicitDiagramId);
+      if (explicit) return { ...explicit, subjectKey, isDynamic: false };
+    }
+
+    // 1. الأولوية للمولدات الديناميكية المطابقة لبيانات المسألة نفسها
+    const dynamic = tryBuildDynamicDiagram(cId, questionText, answerText);
+    if (dynamic) return { ...dynamic, isDynamic: true };
+
+    // 2. التطابق الموضوعي مع لوحات البنك المعتمد (بتطبيق بوابة جودة تمنع التكرار العشوائي في المسائل الحسابية البحتة)
+    const combined = `${questionText} ${answerText}`;
+    const scored = scoreBankDiagrams(subjectKey, combined);
+    if (scored.length === 0) return null;
+
+    const top = scored[0];
+    const minScore = (context === 'exercise' || context === 'quiz')
+      ? (hasVisualCue(combined) ? 1 : 2)
+      : 1;
+
+    if (top.score >= minScore) {
+      return { ...top.diag, subjectKey, isDynamic: false };
+    }
+    return null;
+  }
+
+  // واجهة أسئلة الامتحانات الوزارية والشهرية (قد تتضمن أكثر من فرع علمي)
+  function resolveForExamQuestion(currId, examQuestionObj) {
+    const cId = Number(currId);
+    const subjectKey = getSubjectKey(cId);
+    if (!subjectKey || !examQuestionObj) return [];
+
+    const qParts = [
+      examQuestionObj.title || '',
+      examQuestionObj.instructions || '',
+      examQuestionObj.content || '',
+      ...(examQuestionObj.items || []),
+      examQuestionObj.branchA ? `${examQuestionObj.branchA.title || ''} ${(examQuestionObj.branchA.items || []).join(' ')}` : '',
+      examQuestionObj.branchB ? `${examQuestionObj.branchB.title || ''} ${(examQuestionObj.branchB.items || []).join(' ')}` : '',
+      examQuestionObj.branchC ? `${examQuestionObj.branchC.title || ''} ${(examQuestionObj.branchC.items || []).join(' ')}` : ''
+    ].join(' ');
+    const ansText = examQuestionObj.answer || examQuestionObj.solution || '';
+
+    const results = [];
+    const seenIds = new Set();
+
+    const dyn = tryBuildDynamicDiagram(cId, qParts, ansText);
+    if (dyn) {
+      results.push({ ...dyn, isDynamic: true });
+      seenIds.add(dyn.id);
+    }
+
+    const scored = scoreBankDiagrams(subjectKey, `${qParts} ${ansText}`);
+    for (const item of scored) {
+      if (results.length >= 2) break;
+      if (item.score >= 2 && !seenIds.has(item.diag.id)) {
+        seenIds.add(item.diag.id);
+        results.push({ ...item.diag, subjectKey, isDynamic: false });
+      }
+    }
+    return results;
+  }
+
+  // واجهة المعلم الذكي
+  function resolveForTutor({ currId, lessonId = null, query = '', content = '' }) {
+    const cId = Number(currId);
+    const subjectKey = getSubjectKey(cId);
+    if (!subjectKey || subjectKey === 'biology') return [];
+
+    const results = [];
+    const dyn = tryBuildDynamicDiagram(cId, query, content);
+    if (dyn) {
+      results.push({ ...dyn, isDynamic: true });
+      return results;
+    }
+
+    const scored = scoreBankDiagrams(subjectKey, `${query} ${content}`);
+    if (scored.length > 0 && scored[0].score >= 1) {
+      results.push({ ...scored[0].diag, subjectKey, isDynamic: false });
+      return results;
+    }
+
+    if (lessonId && hasVisualCue(query)) {
+      const list = getBankList(subjectKey);
+      const lid = Number(lessonId);
+      const lessonDiag = list.find(d => d.lessonId === lid || (Array.isArray(d.lessonIds) && d.lessonIds.includes(lid)));
+      if (lessonDiag) results.push({ ...lessonDiag, subjectKey, isDynamic: false });
+    }
+    return results;
+  }
+
+  // =========================================================================
+  // 5. مُخرج البطاقات التفاعلية الموحد (إجابات • معلم ذكي • اختبارات • تقارير)
+  // =========================================================================
+
+  function renderCardHTML(diagram, options = {}) {
+    if (!diagram || !diagram.svg) return '';
+    const mode = options.mode || 'answer';
+    const subjectKey = diagram.subjectKey || options.subjectKey || 'math';
+    const meta = getSubjectMeta(subjectKey);
+    const isDynamic = Boolean(diagram.isDynamic);
+    const scopedSvg = scopeSvgIds(diagram.svg);
+
+    let openAction = '';
+    if (isDynamic) {
+      const token = diagram.token || registerCustomSvg({ ...diagram, subjectKey });
+      openAction = `openInlineSvgInViewer('${token}')`;
+    } else {
+      openAction = `openDiagramViewerModal('${subjectKey}', '${diagram.id}')`;
+    }
+
+    if (mode === 'compact-pill') {
+      return `
+        <div class="inline-svg-pill-wrap">
+          <button type="button" class="inline-svg-pill-btn" onclick="${openAction}" style="border-color: ${meta.border}; background: ${meta.bg}; color: ${meta.dark};">
+            <span>${meta.icon}</span>
+            <span>معاينة الرسم التوضيحي المرافق: ${escHtmlStr(diagram.title)}</span>
+            <span class="inline-svg-pill-zoom">🔍 تكبير</span>
+          </button>
+        </div>
+      `;
+    }
+
+    if (mode === 'report') {
+      return `
+        <div class="inline-svg-card inline-svg-card--report" style="border-color: ${meta.border};">
+          <div class="inline-svg-header" style="background: ${meta.bg}; border-bottom-color: ${meta.border};">
+            <div class="inline-svg-title-group">
+              <span>${meta.icon}</span>
+              <strong style="color: ${meta.dark};">${escHtmlStr(diagram.title)}</strong>
+            </div>
+            <span class="inline-svg-badge" style="background: ${meta.accent}; color: #ffffff;">رسم متجهي SVG</span>
+          </div>
+          <div class="inline-svg-canvas">${scopedSvg}</div>
+          ${diagram.formula ? `<div class="inline-svg-meta" style="color: ${meta.dark}; background: ${meta.bg};">📐 ${escHtmlStr(diagram.formula)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    const galleryAction = subjectKey === 'math'
+      ? `openAllMathDiagramsGallery()`
+      : (subjectKey === 'physics' ? `openAllPhysicsDiagramsGallery()` : `openAllChemistryDiagramsGallery()`);
+    const badgeLabel = isDynamic ? 'رسم تفاعلي مخصص SVG' : 'لوحة توضيحية معتمدة SVG';
+
+    return `
+      <div class="inline-svg-card inline-svg-card--${mode}" style="border-color: ${meta.border};">
+        <div class="inline-svg-header" style="background: ${meta.bg}; border-bottom-color: ${meta.border};">
+          <div class="inline-svg-title-group">
+            <span aria-hidden="true">${meta.icon}</span>
+            <div style="min-width: 0;">
+              <div class="inline-svg-title" style="color: ${meta.dark};">${escHtmlStr(diagram.title)}</div>
+              <span class="inline-svg-badge" style="background: ${meta.accent};">${badgeLabel}</span>
+            </div>
+          </div>
+          <div class="inline-svg-actions">
+            <button type="button" class="inline-svg-zoom-btn" onclick="${openAction}" style="color: ${meta.dark}; border-color: ${meta.border};">
+              🔍 تكبير
+            </button>
+            ${mode === 'tutor' ? `
+              <button type="button" class="inline-svg-zoom-btn" onclick="${galleryAction}" style="color: ${meta.dark}; border-color: ${meta.border};">
+                🎨 المعرض
+              </button>
+            ` : ''}
+          </div>
+        </div>
+        <div class="inline-svg-canvas" role="button" tabindex="0" onclick="${openAction}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openAction};}" title="انقر لتكبير وفحص الرسم التوضيحي">
+          ${scopedSvg}
+        </div>
+        ${diagram.formula ? `
+          <div class="inline-svg-meta" style="background: ${meta.bg}; color: ${meta.dark}; border-top-color: ${meta.border};">
+            <strong>📐 القانون / الصيغة:</strong> <span dir="ltr" class="phy-formula">${escHtmlStr(diagram.formula)}</span>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  return {
+    scopeSvgIds,
+    registerCustomSvg,
+    getCustomSvg,
+    getSubjectKey,
+    findBankDiagram,
+    resolveForAnswer,
+    resolveForExamQuestion,
+    resolveForTutor,
+    renderCardHTML
+  };
+})();
+
+function openInlineSvgInViewer(token) {
+  if (!window.InlineDiagramEngine) return;
+  const diagObj = window.InlineDiagramEngine.getCustomSvg(token);
+  if (diagObj && typeof openCustomDiagramViewerModal === 'function') {
+    openCustomDiagramViewerModal(diagObj);
+  }
+}

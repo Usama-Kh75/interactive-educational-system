@@ -7329,3 +7329,210 @@ html[data-reduced-motion="true"] .portal-wave-card {
     color: #c7d2fe;
   }
 }
+
+/* ========================================================================= */
+/* بطاقات الرسوم التوضيحية المتجهية (SVG) المضمنة داخل الحلول والمعلم الذكي */
+/* ========================================================================= */
+.inline-svg-card {
+  margin-top: 0.7rem;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.inline-svg-card--tutor {
+  margin-top: 0.55rem;
+}
+
+.inline-svg-card--report {
+  margin-top: 0.55rem;
+  box-shadow: none;
+}
+
+.inline-svg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.inline-svg-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1 1 170px;
+}
+
+.inline-svg-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.inline-svg-badge {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  margin-top: 0.15rem;
+}
+
+.inline-svg-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.inline-svg-zoom-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.inline-svg-zoom-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.inline-svg-canvas {
+  background: #f8fafc;
+  padding: 0.45rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.inline-svg-canvas svg {
+  max-width: 620px;
+  width: 100%;
+  height: auto !important;
+  display: block;
+}
+
+.inline-svg-card--tutor .inline-svg-canvas svg {
+  max-width: 100%;
+}
+
+.inline-svg-meta {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-top: 1px solid #e2e8f0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.inline-svg-pill-wrap {
+  margin-top: 0.5rem;
+}
+
+.inline-svg-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: right;
+}
+
+.inline-svg-pill-zoom {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 5px;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.7rem;
+}
+
+.tutor-svg-container {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0.6rem;
+  min-width: 0;
+}
+
+#diagramViewerSvgWrapper {
+  flex-shrink: 0;
+}
+
+#diagramViewerSvgWrapper svg {
+  max-width: 100%;
+  height: auto !important;
+  display: block;
+}
+
+@media screen {
+  html[data-theme="dark"] .inline-svg-card {
+    background: #162033;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .inline-svg-header {
+    background: #1e293b !important;
+    border-bottom-color: #334155 !important;
+  }
+  html[data-theme="dark"] .inline-svg-title {
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .inline-svg-zoom-btn {
+    background: #0f172a;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+  }
+  html[data-theme="dark"] .inline-svg-canvas {
+    background: #f8fafc;
+  }
+  html[data-theme="dark"] .inline-svg-meta {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-top-color: #334155 !important;
+  }
+  html[data-theme="dark"] .inline-svg-pill-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+  }
+  html[data-theme="dark"] .inline-svg-pill-zoom {
+    background: #0f172a;
+    color: #cbd5e1;
+  }
+}
+
+@media print {
+  .inline-svg-card,
+  .inline-svg-canvas {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .inline-svg-actions,
+  .inline-svg-pill-wrap {
+    display: none !important;
+  }
+  .inline-svg-canvas svg {
+    max-width: 520px;
+  }
+}

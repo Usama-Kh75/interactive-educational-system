@@ -895,18 +895,38 @@ window.ReportManager = (() => {
               ${ck.text ? `<div class="report-lesson-chunk-body">${formatRichText(ck.text, snap.useMath)}</div>` : ''}
               ${exercises.length > 0 ? `
                 <div class="report-lesson-exercises">
-                  ${exercises.map((ex, exIdx) => `
+                  ${exercises.map((ex, exIdx) => {
+                    const seenStaticIds = new Set();
+                    return `
                     <div class="report-ex-box">
                       <div class="report-ex-title">${getEscaped(ex.num || ('تمرين ' + (exIdx + 1)))}: ${getEscaped(ex.title || '')}</div>
                       ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box">الكلمات المساعدة: ${ex.words_box.map(w => `<span>${getEscaped(w)}</span>`).join(' ')}</div>` : ''}
-                      ${(ex.questions || []).map(qObj => `
+                      ${(ex.questions || []).map(qObj => {
+                        let svgRep = '';
+                        if (includeSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10].includes(snap.currId)) {
+                          const d = window.InlineDiagramEngine.resolveForAnswer({
+                            currId: snap.currId,
+                            lessonId: snap.lesson ? snap.lesson.id : null,
+                            questionText: `${ex.title || ''} ${qObj.q || ''}`,
+                            answerText: qObj.a || '',
+                            explicitDiagramId: qObj.diagram_id || null,
+                            context: 'exercise'
+                          });
+                          if (d && (d.isDynamic || !seenStaticIds.has(d.id))) {
+                            if (!d.isDynamic) seenStaticIds.add(d.id);
+                            svgRep = window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' });
+                          }
+                        }
+                        return `
                         <div class="report-q-row">
                           <div class="report-q-text">${formatRichText(qObj.q || '', snap.useMath)}</div>
-                          ${includeSol && qObj.a ? `<div class="report-q-ans"><strong>الحل النموذجي:</strong> ${formatRichText(qObj.a, snap.useMath)}</div>` : ''}
+                          ${includeSol && qObj.a ? `<div class="report-q-ans"><strong>الحل النموذجي:</strong> ${formatRichText(qObj.a, snap.useMath)}${svgRep}</div>` : ''}
                         </div>
-                      `).join('')}
+                      `;
+                      }).join('')}
                     </div>
-                  `).join('')}
+                  `;
+                  }).join('')}
                 </div>
               ` : ''}
             </div>
@@ -1050,17 +1070,37 @@ window.ReportManager = (() => {
               <strong>${idx + 1}. ${getEscaped(item.chunk.heading || ('مراجعة - صفحة ' + (item.chunk.page || '')))}</strong>
               <span>ص ${getEscaped(item.chunk.page || activeMeta.startPage || '')}</span>
             </div>
-            ${(item.chunk.exercises || []).map((ex, exIdx) => `
+            ${(item.chunk.exercises || []).map((ex, exIdx) => {
+              const seenStaticIds = new Set();
+              return `
               <div class="report-ex-box">
                 <div class="report-ex-title">${getEscaped(ex.num || ('س' + (exIdx + 1)))}: ${getEscaped(ex.title || '')}</div>
-                ${(ex.questions || []).map(qObj => `
+                ${(ex.questions || []).map(qObj => {
+                  let svgRep = '';
+                  if (withSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10].includes(cfg.currId)) {
+                    const d = window.InlineDiagramEngine.resolveForAnswer({
+                      currId: cfg.currId,
+                      lessonId: item.lesson ? item.lesson.id : null,
+                      questionText: `${ex.title || ''} ${qObj.q || ''}`,
+                      answerText: qObj.a || '',
+                      explicitDiagramId: qObj.diagram_id || null,
+                      context: 'exercise'
+                    });
+                    if (d && (d.isDynamic || !seenStaticIds.has(d.id))) {
+                      if (!d.isDynamic) seenStaticIds.add(d.id);
+                      svgRep = window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' });
+                    }
+                  }
+                  return `
                   <div class="report-q-row">
                     <div class="report-q-text">${formatRichText(qObj.q || '', useMath)}</div>
-                    ${withSol && qObj.a ? `<div class="report-q-ans"><strong>الحل النموذجي:</strong> ${formatRichText(qObj.a, useMath)}</div>` : ''}
+                    ${withSol && qObj.a ? `<div class="report-q-ans"><strong>الحل النموذجي:</strong> ${formatRichText(qObj.a, useMath)}${svgRep}</div>` : ''}
                   </div>
-                `).join('')}
+                `;
+                }).join('')}
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         `).join('') : ''}
 
@@ -1113,7 +1153,11 @@ window.ReportManager = (() => {
               ${q.branchB ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchB.title)}</strong>${(q.branchB.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
               ${q.branchC ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchC.title)}</strong>${(q.branchC.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
               ${Array.isArray(q.items) ? q.items.map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('') : ''}
-              ${withSol && (q.answer || q.solution) ? `<div class="report-q-ans" style="margin-top:0.6rem;"><strong>الجواب النموذجي:</strong><div>${formatPhysicsMathSafeHTML(q.answer || q.solution)}</div></div>` : ''}
+              ${withSol && (q.answer || q.solution) ? `<div class="report-q-ans" style="margin-top:0.6rem;"><strong>الجواب النموذجي:</strong><div>${formatPhysicsMathSafeHTML(q.answer || q.solution)}</div>${(() => {
+                const examCurrId = ctx.mode === 'phy' ? 7 : (ctx.mode === 'math' ? 8 : (ctx.mode === 'chem' ? 10 : null));
+                if (!examCurrId || !window.InlineDiagramEngine) return '';
+                return window.InlineDiagramEngine.resolveForExamQuestion(examCurrId, q).map(d => window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' })).join('');
+              })()}</div>` : ''}
             </div>
           </div>
         `).join('')}
@@ -1249,7 +1293,7 @@ window.ReportManager = (() => {
   async function printCurrentLesson(withSolutions = true) {
     const currId = Number((window.appData && window.appData.currentCurriculumId) || 3);
     if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(currId)) {
-      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: false });
+      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10].includes(currId) });
     }
     const html = buildReportDocumentBodyHTML('lesson', { withSolutions });
     printPrintableReportDocument(html);
@@ -1542,7 +1586,7 @@ window.ReportManager = (() => {
         if (bodyEl && window.CurriculumLoader.renderLoadingHTML) {
           bodyEl.innerHTML = window.CurriculumLoader.renderLoadingHTML('بيانات الدرس الحالي');
         }
-        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: false });
+        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10].includes(currId) });
       }
     }
 

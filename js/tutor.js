@@ -24,16 +24,16 @@ function resetAiChatForLesson(lesson) {
                `اسألني عن ممالك الكائنات الحية الخمس، أو الكائنات البسيطة (الأميبا والبراميسيوم واليوغلينا والفطريات)، أو الحزازيات والسرخسيات والنباتات، أو اللافقريات والفقريات، أو سلاسل الغذاء وتوازن البيئة ودورات العناصر في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق أرقام الصفحات والرسوم العلمية التوضيحية المعتمدة.`;
   } else if (isChemistry) {
     greeting = `أهلاً بك! أنا معلمك الذكي الموثق لمنهج <strong>الكيمياء (الصف الثاني المتوسط)</strong> 🧪.<br>` +
-               `اسألني عن أي مفهوم كيميائي، أو إلكترونات التكافؤ، أو الروابط الأيونية والتساهمية، أو موازنة المعادلات، أو الحوامض والقواعد والأملاح في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق الصفحة والرسوم العلمية.`;
+               `اسألني عن التوزيع الإلكتروني للذرة والأيون (مثل: ارسم ذرة وأيون الألمنيوم Al = 13)، أو الروابط الأيونية والتساهمية، أو موازنة المعادلات، أو الحوامض والقواعد ومقياس pH في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق الصفحة والرسومات التوضيحية المتجهية (SVG) مباشرة داخل الرد.`;
   } else if (isSocial) {
     greeting = `أهلاً بك! أنا معلمك الذكي الموثق لمنهج <strong>الاجتماعيات (الصف الثاني المتوسط)</strong> 🌍.<br>` +
                `اسألني عن أي ظاهرة جغرافية، أو إقليم مناخي، أو ثروة اقتصادية، أو واقعة وتاريخ وشخصية في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق أرقام الصفحات بدقة.`;
   } else if (isMath) {
     greeting = `أهلاً بك! أنا معلمك الذكي الموثق لمنهج <strong>الرياضيات (الصف الثاني المتوسط)</strong> 📐.<br>` +
-               `اسألني عن أي قانون رياضي، أو خطوة حل مسألة، أو نظرية هندسية، أو تبسيط جملة عددية في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق الخطوات الرياضية.`;
+               `اسألني عن أي قانون رياضي، أو خطوة حل مسألة، أو نظرية فيثاغورس، أو تمثيل المتباينات والنقاط والمستقيمات والتحويلات الهندسية في درس «${lesson.title}» وسأشرحها لك فوراً مع الرسوم الهندسية المتجهية (SVG) مباشرة داخل الرد.`;
   } else if (isPhysics) {
     greeting = `أهلاً بك! أنا معلمك الذكي الموثق لمنهج <strong>الفيزياء (الصف الثاني المتوسط)</strong> ⚛️.<br>` +
-               `اسألني عن أي قانون رياضي، أو مسألة حسابية، أو مفهوم علمي، أو تفسير ظاهرة فيزيائية في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق الصفحة والمعادلات الدقيقة.`;
+               `اسألني عن أي قانون رياضي، أو مسألة حسابية (مثل محصلة الإزاحتين، العتلات، الصدى، المرايا والعدسات) في درس «${lesson.title}» وسأشرحها لك فوراً مع المعادلات الدقيقة والرسومات التوضيحية المتجهية (SVG) داخل الرد.`;
   } else if (isIslamic) {
     greeting = `أهلاً بك! أنا معلمك الذكي الموثق لمنهج <strong>التربية الإسلامية والقرآن الكريم</strong> 🕌.<br>` +
                `اسألني عن معاني وتفسير الآيات، أو شرح الأحاديث النبوية، أو الأحكام الفقهية والتجويدية في درس «${lesson.title}» وسأشرحها لك فوراً مع توثيق الصفحة.`;
@@ -72,33 +72,33 @@ function updateSuggestedChips(lesson) {
     const lt = (lesson.title || '').toLowerCase();
     if (lt.includes('ذري') || lt.includes('تكافؤ') || lt.includes('بناء')) {
       suggestions = [
-        'ما هو عدد التأكسد وإلكترونات التكافؤ؟',
-        'كيف يتم رسم التوزيع الإلكتروني للذرة والأيون؟',
-        'ما هو الفرق بين الفقدان والاكتساب في الغلاف الخارجي؟'
+        'ارسم التوزيع الإلكتروني لذرة وأيون الألمنيوم Al (13)',
+        'ارسم البنية الإلكترونية لذرة وأيون النتروجين N (7)',
+        'ما هو عدد التأكسد وإلكترونات التكافؤ؟'
       ];
     } else if (lt.includes('رابط') || lt.includes('ترابط') || lt.includes('أيون') || lt.includes('تساهم')) {
       suggestions = [
-        'ما هو الفرق بين الرابطة الأيونية والرابطة التساهمية؟',
-        'كيف تتكون الرابطة الأيونية في مركب كلوريد الصوديوم NaCl؟',
-        'ما هي خواص المركبات الأيونية والتساهمية؟'
+        'ارسم الرابطة الأيونية في كلوريد الصوديوم NaCl',
+        'وضح بالرسم الرابطة التساهمية في جزيء الماء H2O والأمونيا NH3',
+        'ما هو الفرق بين الرابطة الأيونية والرابطة التساهمية؟'
       ];
     } else if (lt.includes('معادل') || lt.includes('صيغ') || lt.includes('تفاعل')) {
       suggestions = [
         'كيف تتم موازنة المعادلة الكيميائية بالتفصيل؟',
-        'ما هي أنواع التفاعلات الكيميائية الخمسة؟',
-        'ما هو الفرق بين التفاعل الباعث للحرارة والماص للحرارة؟'
+        'ما هي أنواع التفاعلات الكيميائية الخمسة مع الرسم؟',
+        'اشرح تشريح الصيغة الكيميائية وحساب عدد الذرات'
       ];
     } else if (lt.includes('حامض') || lt.includes('قاعد') || lt.includes('ملح') || lt.includes('ph') || lt.includes('دليل')) {
       suggestions = [
         'ما هو تعريف أرهينيوس للحامض والقاعدة؟',
-        'ما هو مقياس الرقم الهيدروجيني pH وعلاقته بالحموضة والقاعدية؟',
+        'حدد محلول قيمة pH له = 2 على مقياس الرقم الهيدروجيني',
         'كيف يحدث تفاعل التعادل لإنتاج الملح والماء؟'
       ];
     } else {
       suggestions = [
-        'اشرح لي المفاهيم الأساسية في هذا الدرس',
-        'ما هي أهم التعاريف والتعاليل الواردة في هذا الدرس؟',
-        'ما هي الأسئلة الامتحانية المتوقعة لهذا الدرس؟'
+        'ارسم التوزيع الإلكتروني لذرة وأيون الألمنيوم Al (13)',
+        'وضح بالرسم الرابطة الأيونية في كلوريد الصوديوم NaCl',
+        'اشرح مقياس الرقم الهيدروجيني pH مع الرسم التوضيحي'
       ];
     }
   } else if (isSocial) {
@@ -182,13 +182,45 @@ function updateSuggestedChips(lesson) {
       ];
     }
   } else if (isMath) {
-    suggestions = [
-      'ما هي خطوات ترتيب العمليات الحسابية على الأعداد النسبية؟',
-      'اشرح كيفية التعامل مع الأسس السالبة والصورة العلمية',
-      'ما هو نص وتطبيقات نظرية فيثاغورس؟',
-      'كيف نحلل المقدار الجبري باستخراج العامل المشترك الأكبر G.C.F؟',
-      'كيف نجد ميل المستقيم ونحل معادلات ومتباينات الدرجة الأولى؟'
-    ];
+    const lt = (lesson.title || '').toLowerCase();
+    if (lt.includes('فيثاغورس') || lt.includes('حقيقية')) {
+      suggestions = [
+        'ارسم ومثّل نظرية فيثاغورس على مثلث (3, 4, 5)',
+        'مثّل √8 ≈ 2.8 على مستقيم الأعداد',
+        'كيف نحسب المسافة بين النقطتين A(1,1) و B(5,4) مع الرسم؟'
+      ];
+    } else if (lt.includes('متباين') || lt.includes('معادل')) {
+      suggestions = [
+        'مثّل المتباينة x ≥ 2 على مستقيم الأعداد',
+        'مثّل المتباينة x < -3 على مستقيم الأعداد',
+        'اشرح معادلات القيمة المطلقة والمتباينات'
+      ];
+    } else if (lt.includes('هندس') || lt.includes('توازي') || lt.includes('تطابق') || lt.includes('مجسم') || lt.includes('أشكال')) {
+      suggestions = [
+        'اشرح عكس مبرهنات التوازي والزوايا المتناظرة والمتبادلة مع الرسم',
+        'ما هي حالات تطابق المثلثين (SSS, SAS, ASA) مع الرسم؟',
+        'اشرح قوانين الأسطوانة والكرة والهرم والمخروط مع الرسم'
+      ];
+    } else if (lt.includes('إحداث') || lt.includes('ميل') || lt.includes('دال') || lt.includes('انعكاس') || lt.includes('انسحاب') || lt.includes('دوران')) {
+      suggestions = [
+        'اشرح حالات ميل المستقيم الأربع مع الرسم التوضيحي',
+        'مثّل انسحاب النقطة A(3,5) أربع وحدات لليسار إلى A\'(-1,5)',
+        'اشرح الانعكاس والدوران في المستوي الإحداثي مع الرسم'
+      ];
+    } else if (lt.includes('إحصاء') || lt.includes('احتمال') || lt.includes('شاربين') || lt.includes('شجري')) {
+      suggestions = [
+        'اشرح الساق والورقة وبيان الشاربين والقطاعات الدائرية مع الرسم',
+        'اشرح التجربة العشوائية والرسم الشجري والاحتمالات مع الرسم',
+        'كيف نحسب مقاييس النزعة المركزية والمدى؟'
+      ];
+    } else {
+      suggestions = [
+        'ارسم ومثّل نظرية فيثاغورس على مثلث (3, 4, 5)',
+        'مثّل المتباينة x ≥ 2 على مستقيم الأعداد',
+        'كيف نجد المسافة بين A(1,1) و B(5,4) وميل المستقيم مع الرسم؟',
+        'كيف نحلل المقدار الجبري باستخراج العامل المشترك الأكبر G.C.F؟'
+      ];
+    }
   } else if (isPhysics) {
     const lid = lesson.id;
     const lt = (lesson.title || '').toLowerCase();
@@ -469,11 +501,13 @@ async function sendChatMessage(customQuery = null) {
     }
   }
 
-  // 2. المحرك التعليمي الذكي المحلي (مبني على نصوص الكتاب وقواعده)
-  await CurriculumLoader.ensureCurriculumLoaded(appData.currentCurriculumId || 3, { silent: true });
+  // 2. المحرك التعليمي الذكي المحلي (مبني على نصوص الكتاب وقواعده والرسوم المتجهية)
+  const targetCurrId = appData.currentCurriculumId || 3;
+  const needsDiags = [7, 8, 10, 11].includes(Number(targetCurrId));
+  await CurriculumLoader.ensureCurriculumLoaded(targetCurrId, { includeDiagrams: needsDiags, silent: true });
   setTimeout(() => {
     const localAns = generateLocalAnswer(query, appData.currentLessonId);
-    renderBotResponse(botDiv, localAns.content, localAns.sources, localAns.speakText);
+    renderBotResponse(botDiv, localAns.content, localAns.sources, localAns.speakText, localAns.diagrams || null, query);
   }, 200);
 }
 
@@ -496,13 +530,35 @@ function formatSafeBotMarkdown(raw) {
     .replace(/\n/g, '<br>');
 }
 
-function renderBotResponse(botDiv, content, sources = [], speakText = '') {
+function renderBotResponse(botDiv, content, sources = [], speakText = '', explicitDiagrams = null, originalQuery = '') {
   let botHtml = formatSafeBotMarkdown(content);
   if (typeof isScientificFormulaCurriculum === 'function' && isScientificFormulaCurriculum(appData.currentCurriculumId) && typeof formatPhysicsMath === 'function') {
     botHtml = formatPhysicsMath(botHtml);
   }
   botDiv.innerHTML = botHtml;
-  
+
+  // إلحاق الرسوم التوضيحية المتجهية (SVG) داخل رد المعلم الذكي في الرياضيات والفيزياء والكيمياء
+  const currIdNum = Number(appData.currentCurriculumId || 3);
+  if (window.InlineDiagramEngine && [7, 8, 10].includes(currIdNum)) {
+    let resolvedDiags = Array.isArray(explicitDiagrams) ? explicitDiagrams.filter(Boolean) : [];
+    if (resolvedDiags.length === 0) {
+      resolvedDiags = window.InlineDiagramEngine.resolveForTutor({
+        currId: currIdNum,
+        lessonId: appData.currentLessonId,
+        query: originalQuery || '',
+        content: content || ''
+      });
+    }
+    if (resolvedDiags.length > 0) {
+      const svgHolder = document.createElement('div');
+      svgHolder.className = 'tutor-svg-container';
+      svgHolder.innerHTML = resolvedDiags
+        .map(d => window.InlineDiagramEngine.renderCardHTML(d, { mode: 'tutor' }))
+        .join('');
+      botDiv.appendChild(svgHolder);
+    }
+  }
+
   const audioToSpeak = speakText || content.replace(/<[^>]*>/g, '');
   
   const actionRow = document.createElement('div');
@@ -544,22 +600,25 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
   const diagrams = window.PHYSICS_DIAGRAMS || [];
 
   // 1. فحص أسئلة حل المسائل الحسابية والقوانين الرياضية المحددة
-  if (qClean.includes('مسال') || qClean.includes('احسب') || qClean.includes('حل مسال') || qClean.includes('قانون')) {
+  if (qClean.includes('مسال') || qClean.includes('احسب') || qClean.includes('حل مسال') || qClean.includes('قانون') || qClean.includes('ارسم') || qClean.includes('محصل')) {
     if (qClean.includes('ازاح') || qClean.includes('محصل') || qClean.includes('فيثاغورس')) {
+      const contentStr = `📌 **حل مسألة حساب محصلة إزاحتين (كتاب الفيزياء ص 15-17):**\n\n` +
+               `1. **إذا كانت الإزاحتان باتجاه واحد:**\n` +
+               `• نجمع الإزاحتين: <span dir='ltr' class='phy-formula'>x<sub>R</sub> = x₁ + x₂</span>\n` +
+               `• مثال: تحرك جسم 3km شرقاً ثم 4km شرقاً ➔ المحصلة = 3 + 4 = 7km شرقاً.\n\n` +
+               `2. **إذا كانت الإزاحتان باتجاهين متعاكسين:**\n` +
+               `• نطرح الصغرى من الكبرى: <span dir='ltr' class='phy-formula'>x<sub>R</sub> = x₁ - x₂</span> (باتجاه الإزاحة الأكبر).\n` +
+               `• مثال: 5km شرقاً و 2km غرباً ➔ المحصلة = 5 - 2 = 3km شرقاً.\n\n` +
+               `3. **إذا كانت الإزاحتان متعامدتين (بزاوية 90°):**\n` +
+               `• نطبق مبرهنة فيثاغورس: <span dir='ltr' class='phy-formula'>x<sub>R</sub> = √(x₁² + x₂²)</span>\n` +
+               `• مثال الكتاب: تحركت سيارة 3km شمالاً و 4km شرقاً:\n` +
+               `<div dir='ltr' class='phy-math-block'>x<sub>R</sub> = √(3² + 4²) = √(9 + 16) = √25 = 5 km</div>\n` +
+               `والاتجاه: شمال الشرق (بزاوية 37° تقريباً).`;
+      const dynDisp = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 7, query, content: contentStr }) : [];
       return {
-        content: `📌 **حل مسألة حساب محصلة إزاحتين (كتاب الفيزياء ص 15-17):**\n\n` +
-                 `1. **إذا كانت الإزاحتان باتجاه واحد:**\n` +
-                 `• نجمع الإزاحتين: <span dir='ltr' class='phy-formula'>x<sub>R</sub> = x₁ + x₂</span>\n` +
-                 `• مثال: تحرك جسم 3km شرقاً ثم 4km شرقاً ➔ المحصلة = 3 + 4 = 7km شرقاً.\n\n` +
-                 `2. **إذا كانت الإزاحتان باتجاهين متعاكسين:**\n` +
-                 `• نطرح الصغرى من الكبرى: <span dir='ltr' class='phy-formula'>x<sub>R</sub> = x₁ - x₂</span> (باتجاه الإزاحة الأكبر).\n` +
-                 `• مثال: 5km شرقاً و 2km غرباً ➔ المحصلة = 5 - 2 = 3km شرقاً.\n\n` +
-                 `3. **إذا كانت الإزاحتان متعامدتين (بزاوية 90°):**\n` +
-                 `• نطبق مبرهنة فيثاغورس: <span dir='ltr' class='phy-formula'>x<sub>R</sub> = √(x₁² + x₂²)</span>\n` +
-                 `• مثال الكتاب: تحركت سيارة 3km شمالاً و 4km شرقاً:\n` +
-                 `<div dir='ltr' class='phy-math-block'>x<sub>R</sub> = √(3² + 4²) = √(9 + 16) = √25 = 5 km</div>\n` +
-                 `والاتجاه: شمال الشرق (بزاوية 37° تقريباً).`,
-        sources: [{ page: 16, heading: 'محصلة إزاحتين' }]
+        content: contentStr,
+        sources: [{ page: 16, heading: 'محصلة إزاحتين' }],
+        diagrams: dynDisp.length ? dynDisp : [diagrams.find(d => d.id === 'diag_distance_displacement')].filter(Boolean)
       };
     }
     if (qClean.includes('سرع') || qClean.includes('انطلاق') || qClean.includes('تعجيل')) {
@@ -575,7 +634,8 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
                  `• <span dir='ltr' class='phy-formula'>a = (v<sub>f</sub> - v<sub>i</sub>) / t</span> (التعجيل = التغير بالسرعة ÷ الزمن).\n` +
                  `• الوحدة: م/ث² (m/s²).\n` +
                  `• إذا كانت السرعة تزداد فالتعجيل **تسارعي موجب**، وإذا تباطأت فالتعجيل **تباطئي سالب**.`,
-        sources: [{ page: 18, heading: 'الانطلاق والسرعة والتعجيل' }]
+        sources: [{ page: 18, heading: 'الانطلاق والسرعة والتعجيل' }],
+        diagrams: [diagrams.find(d => d.id === 'diag_velocity_acceleration')].filter(Boolean)
       };
     }
     if (qClean.includes('شغل') || qClean.includes('قدر')) {
@@ -589,33 +649,40 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
                  `• <span dir='ltr' class='phy-formula'>P = W / t</span> (القدرة = الشغل المنجز ÷ الزمن المستغرق).\n` +
                  `• الوحدة: الواط (Watt) = جول/ثانية (<span dir='ltr' class='phy-formula'>J/s</span>).\n` +
                  `• القدرة الحصانية: <span dir='ltr' class='phy-formula'>1 hp = 746 Watt</span>.`,
-        sources: [{ page: 37, heading: 'الشغل والقدرة' }]
+        sources: [{ page: 37, heading: 'الشغل والقدرة' }],
+        diagrams: [diagrams.find(d => d.id === 'diag_work_power')].filter(Boolean)
       };
     }
     if (qClean.includes('عتل') || qClean.includes('فائده ميكانيك')) {
+      const contentStr = `📌 **قوانين ومسائل العتلات والفائدة الميكانيكية (ص 47-49):**\n\n` +
+               `1. **قانون العتلات الأساسي:**\n` +
+               `<div dir='ltr' class='phy-math-block'>القوة × ذراعها = المقاومة × ذراعها</div>\n` +
+               `<div dir='ltr' class='phy-math-block'>F₁ × d₁ = F₂ × d₂</div>\n\n` +
+               `2. **قانون الفائدة الميكانيكية (Mechanical Advantage - MA):**\n` +
+               `<div dir='ltr' class='phy-math-block'>MA = F₂ / F₁ = d₁ / d₂</div>\n` +
+               `• إذا كان <span dir='ltr' class='phy-formula'>MA > 1</span>: نحصل على **ربح قوة** (القوة أصغر من المقاومة).\n` +
+               `• إذا كان <span dir='ltr' class='phy-formula'>MA < 1</span>: نحصل على **ربح سرعة** (ذراع المقاومة أطول من ذراع القوة).\n` +
+               `• إذا كان <span dir='ltr' class='phy-formula'>MA = 1</span>: لا ربح قوة ولا ربح سرعة (مثل الميزان ذي الكفتين).`;
+      const dynLever = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 7, query, content: contentStr }) : [];
       return {
-        content: `📌 **قوانين ومسائل العتلات والفائدة الميكانيكية (ص 47-49):**\n\n` +
-                 `1. **قانون العتلات الأساسي:**\n` +
-                 `<div dir='ltr' class='phy-math-block'>القوة × ذراعها = المقاومة × ذراعها</div>\n` +
-                 `<div dir='ltr' class='phy-math-block'>F₁ × d₁ = F₂ × d₂</div>\n\n` +
-                 `2. **قانون الفائدة الميكانيكية (Mechanical Advantage - MA):**\n` +
-                 `<div dir='ltr' class='phy-math-block'>MA = F₂ / F₁ = d₁ / d₂</div>\n` +
-                 `• إذا كان <span dir='ltr' class='phy-formula'>MA > 1</span>: نحصل على **ربح قوة** (القوة أصغر من المقاومة).\n` +
-                 `• إذا كان <span dir='ltr' class='phy-formula'>MA < 1</span>: نحصل على **ربح سرعة** (ذراع المقاومة أطول من ذراع القوة).\n` +
-                 `• إذا كان <span dir='ltr' class='phy-formula'>MA = 1</span>: لا ربح قوة ولا ربح سرعة (مثل الميزان ذي الكفتين).`,
-        sources: [{ page: 48, heading: 'قانون العتلات' }]
+        content: contentStr,
+        sources: [{ page: 48, heading: 'قانون العتلات' }],
+        diagrams: dynLever.length ? dynLever : [diagrams.find(d => d.id === 'diag_levers_classes')].filter(Boolean)
       };
     }
     if (qClean.includes('صدى') || qClean.includes('صدي') || qClean.includes('عمق') || qClean.includes('بحر')) {
+      const contentStr = `📌 **مسألة حساب عمق البحر بصدى الصوت (ص 64-65):**\n\n` +
+               `• ينتقل الصوت في ماء البحر بسرعة <span dir='ltr' class='phy-formula'>v ≈ 1500 m/s</span>.\n` +
+               `• النبضة الصوتية تقطع المسافة **ذهاباً وإياباً**، فالزمن المقاس t هو زمن الذهاب والإياب.\n` +
+               `• قانون العمق:\n` +
+               `<div dir='ltr' class='phy-math-block'>d = (v × t) / 2</div>\n` +
+               `• **مثال:** أرسلت سفينة موجة فوق صوتية لقاع البحر واستلمت صداها بعد <span dir='ltr' class='phy-formula'>t = 2 s</span>:\n` +
+               `<div dir='ltr' class='phy-math-block'>d = (1500 × 2) / 2 = 1500 m</div> (عمق البحر = 1.5 كيلومتر).`;
+      const dynEcho = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 7, query, content: contentStr }) : [];
       return {
-        content: `📌 **مسألة حساب عمق البحر بصدى الصوت (ص 64-65):**\n\n` +
-                 `• ينتقل الصوت في ماء البحر بسرعة <span dir='ltr' class='phy-formula'>v ≈ 1500 m/s</span>.\n` +
-                 `• النبضة الصوتية تقطع المسافة **ذهاباً وإياباً**، فالزمن المقاس t هو زمن الذهاب والإياب.\n` +
-                 `• قانون العمق:\n` +
-                 `<div dir='ltr' class='phy-math-block'>d = (v × t) / 2</div>\n` +
-                 `• **مثال:** أرسلت سفينة موجة فوق صوتية لقاع البحر واستلمت صداها بعد <span dir='ltr' class='phy-formula'>t = 2 s</span>:\n` +
-                 `<div dir='ltr' class='phy-math-block'>d = (1500 × 2) / 2 = 1500 m</div> (عمق البحر = 1.5 كيلومتر).`,
-        sources: [{ page: 65, heading: 'تطبيقات صدى الصوت' }]
+        content: contentStr,
+        sources: [{ page: 65, heading: 'تطبيقات صدى الصوت' }],
+        diagrams: dynEcho.length ? dynEcho : [diagrams.find(d => d.id === 'diag_sound_echo_sonar')].filter(Boolean)
       };
     }
   }
@@ -663,19 +730,32 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
   if (matchedRuleId) {
     const rule = rules.find(r => r.id === matchedRuleId);
     if (rule) {
-      let diagNotice = '';
-      const diag = diagrams.find(d => {
-        const dt = (d.title || '') + ' ' + (d.category || '');
-        return dt.includes(rule.title.substring(0, 10)) || 
-               (rule.title.includes('نيوتن') && d.id === 'diag_newton_laws') || 
-               (rule.title.includes('الشغل') && d.id === 'diag_work_power') || 
-               (rule.title.includes('العتلات') && d.id === 'diag_levers_classes') || 
-               (rule.title.includes('الصدى') && d.id === 'diag_sound_echo') || 
-               (rule.title.includes('البادئات') && d.id === 'diag_measurement_prefixes');
-      });
-      if (diag) {
-        diagNotice = `\n\n🔬 **اللوحة والتمثيل البياني المعتمد:** يتوفر رسم توضيحي هندسي متكامل لهذا المفهوم بعنوان «${diag.title}»، ويمكنك معاينته وتكبيره عبر زر "🔬 الرسم التوضيحي" بالدرس أو من معرض اللوحات.`;
-      }
+      const ruleDiagMap = {
+        701: 'diag_measurement_prefixes',
+        702: 'diag_distance_displacement',
+        703: 'diag_distance_displacement',
+        704: 'diag_distance_displacement',
+        705: 'diag_velocity_acceleration',
+        706: 'diag_newton_laws',
+        707: 'diag_newton_laws',
+        708: 'diag_newton_laws',
+        709: 'diag_mass_vs_weight',
+        710: 'diag_work_power',
+        711: 'diag_work_power',
+        712: 'diag_pendulum_energy',
+        713: 'diag_levers_classes',
+        714: 'diag_pulleys_inclined_plane',
+        715: 'diag_waves_transverse_longitudinal',
+        716: 'diag_sound_echo_sonar',
+        717: 'diag_reflection_mirrors',
+        718: 'diag_refraction_lenses_vision'
+      };
+      const mappedDiagId = (qClean.includes('كسوف') || qClean.includes('خسوف') || qClean.includes('ظل'))
+        ? 'diag_shadows_eclipses'
+        : ((qClean.includes('منشور') || qClean.includes('زاويه حرجه') || qClean.includes('الياف') || qClean.includes('طيف'))
+          ? 'diag_total_internal_reflection_prism'
+          : ruleDiagMap[rule.id]);
+      const diag = diagrams.find(d => d.id === mappedDiagId) || diagrams.find(d => (d.title || '').includes(rule.title.substring(0, 8)));
 
       const pageNum = {
         701: 5, 702: 8, 703: 11, 704: 14, 705: 17,
@@ -689,8 +769,9 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
       return {
         content: `📌 **${rule.title}** (كتاب الفيزياء - الصف الثاني المتوسط):\n\n` +
                  `💡 **الخلاصة العلمية:** ${rule.summary}\n\n` +
-                 `📐 **القوانين والتفاصيل والضوابط:**\n${rule.details}${diagNotice}`,
-        sources: [{ page: pageNum, heading: rule.title }]
+                 `📐 **القوانين والتفاصيل والضوابط:**\n${rule.details}`,
+        sources: [{ page: pageNum, heading: rule.title }],
+        diagrams: diag ? [diag] : []
       };
     }
   }
@@ -707,16 +788,19 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
                `💡 **التفسير الفيزيائي للرسم:** ${diag.summary}\n\n` +
                `📐 **المعادلة الرياضية للرسم:** ${diag.formula}\n\n` +
                `📌 **أهم مخرجات واستنتاجات اللوحة:**\n` +
-               diag.keyPoints.map(p => `• ${p}`).join('\n') + `\n\n` +
-               `🔍 يمكنك النقر على زر **«🔬 الرسم التوضيحي للدرس»** في أعلى الصفحة لتكبير اللوحة وفحص عناصرها بدقة فائقة.`,
-      sources: [{ page: 5, heading: diag.title }]
+               diag.keyPoints.map(p => `• ${p}`).join('\n'),
+      sources: [{ page: 5, heading: diag.title }],
+      diagrams: diag ? [diag] : []
     };
   }
 
   // 4. البحث في مقاطع الدرس الحالي المفتوح (Chunks)
-  if (window.PHYSICS_CURRICULUM && window.PHYSICS_CURRICULUM.chapters) {
+  const phyChaps = Array.isArray(window.PHYSICS_CURRICULUM)
+    ? window.PHYSICS_CURRICULUM
+    : ((window.PHYSICS_CURRICULUM && window.PHYSICS_CURRICULUM.chapters) || []);
+  if (phyChaps.length > 0) {
     let activeChunks = [];
-    for (const ch of window.PHYSICS_CURRICULUM.chapters) {
+    for (const ch of phyChaps) {
       for (const l of ch.lessons || []) {
         if (l.id === appData.currentLessonId) {
           activeChunks = l.chunks || [];
@@ -741,10 +825,12 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
       });
 
       if (bestChunk && maxMatches >= 2) {
+        const lessonDiag = (typeof window.getPhysicsDiagram === 'function') ? window.getPhysicsDiagram(appData.currentLessonId) : null;
         return {
           content: `📖 **إجابة موثقة من الدرس الحالي (${bestChunk.heading || 'كتاب الفيزياء'}):**\n\n` +
                    `${bestChunk.content || bestChunk.text}`,
-          sources: [{ page: bestChunk.page_number || bestChunk.page || 5, heading: bestChunk.heading || 'منهج الفيزياء' }]
+          sources: [{ page: bestChunk.page_number || bestChunk.page || 5, heading: bestChunk.heading || 'منهج الفيزياء' }],
+          diagrams: lessonDiag ? [lessonDiag] : []
         };
       }
     }
@@ -1011,38 +1097,143 @@ function generateArabicLocalAnswer(query, lessonId, curr) {
 function generateMathLocalAnswer(query, lessonId, curr) {
   const qClean = normalizeArabicSearchText(query);
   const mathRules = window.MATH_RULES || [];
+  const mathDiags = window.MATH_DIAGRAMS || [];
+
+  function findMathDiag(id) {
+    return mathDiags.find(d => d.id === id) || null;
+  }
 
   if (qClean.includes('فيثاغورس') || qClean.includes('مثلث قائم') || qClean.includes('وتر') || qClean.includes('عكس فيثاغورس')) {
+    const contentStr = '📌 **مبرهنة فيثاغورس وتطبيقاتها (كتاب الرياضيات - الفصل 2):**\n\n' +
+             '• **نص المبرهنة:** في أي مثلث قائم الزاوية، مساحة المربع المنشأ على الوتر تساوي مجموع مساحتي المربعين المنشأين على الضلعين القائمين الآخرين.\n' +
+             '• **الصيغة الرياضية:** <span dir="ltr" class="phy-formula">c² = a² + b²</span> (حيث c هو الوتر).\n' +
+             '• **طول الوتر:** <span dir="ltr" class="phy-formula">c = √(a² + b²)</span>.\n' +
+             '• **عكس مبرهنة فيثاغورس:** إذا كان مربع أطول أضلاع مثلث يساوي مجموع مربعي الضلعين الآخرين، فإن المثلث قائم الزاوية حتماً مقابل ذلك الضلع.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
     return {
-      content: '📌 **مبرهنة فيثاغورس وتطبيقاتها (كتاب الرياضيات - الفصل 2):**\n\n' +
-               '• **نص المبرهنة:** في أي مثلث قائم الزاوية، مساحة المربع المنشأ على الوتر تساوي مجموع مساحتي المربعين المنشأين على الضلعين القائمين الآخرين.\n' +
-               '• **الصيغة الرياضية:** <span dir="ltr" class="phy-formula">c² = a² + b²</span> (حيث c هو الوتر).\n' +
-               '• **طول الوتر:** <span dir="ltr" class="phy-formula">c = √(a² + b²)</span>.\n' +
-               '• **عكس مبرهنة فيثاغورس:** إذا كان مربع أطول أضلاع مثلث يساوي مجموع مربعي الضلعين الآخرين، فإن المثلث قائم الزاوية حتماً المقابلة لذلك الضلع.',
-      sources: [{ page: 46, heading: 'تطبيقات نظرية فيثاغورس' }]
+      content: contentStr,
+      sources: [{ page: 46, heading: 'تطبيقات نظرية فيثاغورس' }],
+      diagrams: resolved.length ? resolved : [findMathDiag('diag_math_pythagoras')].filter(Boolean)
     };
   }
 
-  if (qClean.includes('مسافه بين نقطت') || qClean.includes('قانون المسافه') || qClean.includes('مستوي احداثي')) {
+  if (qClean.includes('مسافه بين نقطت') || qClean.includes('قانون المسافه') || qClean.includes('مستوي احداثي') || qClean.includes('جدول دال')) {
+    const contentStr = '📌 **قانون المسافة والمستوي الإحداثي (الفصل 2 والفصل 6):**\n\n' +
+             '• تعطى المسافة d بين النقطتين <span dir="ltr" class="phy-formula">A(x₁, y₁)</span> و <span dir="ltr" class="phy-formula">B(x₂, y₂)</span> بالقانون:\n' +
+             '<div dir="ltr" class="phy-math-block">d = √[ (x₂ - x₁)² + (y₂ - y₁)² ]</div>\n' +
+             '• **خطوات الحل:** 1. نحدد إحداثيات النقطتين، 2. نطرح السينات ونربع، 3. نطرح الصادات ونربع، 4. نجمع الناتجين ونأخذ الجذر التربيعي الموجب.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
+    const fallbackId = qClean.includes('مساف') ? 'diag_math_distance_formula' : 'diag_math_coordinate_plane';
     return {
-      content: '📌 **قانون المسافة بين نقطتين في المستوي الإحداثي (ص 52):**\n\n' +
-               '• تعطى المسافة d بين النقطتين <span dir="ltr" class="phy-formula">A(x₁, y₁)</span> و <span dir="ltr" class="phy-formula">B(x₂, y₂)</span> بالقانون:\n' +
-               '<div dir="ltr" class="phy-math-block">d = √[ (x₂ - x₁)² + (y₂ - y₁)² ]</div>\n' +
-               '• **خطوات الحل:** 1. نحدد إحداثيات النقطتين، 2. نطرح السينات ونربع، 3. نطرح الصادات ونربع، 4. نجمع الناتجين ونأخذ الجذر التربيعي الموجب.',
-      sources: [{ page: 52, heading: 'المستوي الإحداثي وقانون المسافة' }]
+      content: contentStr,
+      sources: [{ page: 52, heading: 'المستوي الإحداثي وقانون المسافة' }],
+      diagrams: resolved.length ? resolved : [findMathDiag(fallbackId)].filter(Boolean)
     };
   }
 
-  if (qClean.includes('ميل') || qClean.includes('ميل المستقيم') || qClean.includes('تغير صادي') || qClean.includes('تغير سيني')) {
+  if (qClean.includes('ميل') || qClean.includes('ميل المستقيم') || qClean.includes('تغير صادي') || qClean.includes('تغير سيني') || qClean.includes('داله خطي') || qClean.includes('معادله المستقيم')) {
+    const isLinearEq = qClean.includes('داله خطي') || qClean.includes('معادله المستقيم') || qClean.includes('مقطع صادي');
     return {
-      content: '📌 **ميل المستقيم وحالاته الأربع (كتاب الرياضيات - الفصل 6):**\n\n' +
+      content: '📌 **ميل المستقيم والدوال الخطية (كتاب الرياضيات - الفصل 6):**\n\n' +
                '• **قانون الميل:** <span dir="ltr" class="phy-formula">m = (y₂ - y₁) / (x₂ - x₁)</span> (حيث x₂ ≠ x₁).\n' +
                '• **الحالات الأربع للميل:**\n' +
                '1. **الميل موجب (m > 0):** المستقيم يتجه للأعلى نحو اليمين (كلما زادت x زادت y).\n' +
                '2. **الميل سالب (m < 0):** المستقيم يتجه للأسفل نحو اليمين (كلما زادت x تناقصت y).\n' +
                '3. **الميل صفر (m = 0):** مستقيم أفقي موازٍ لمحور السينات، وقيم y ثابتة.\n' +
-               '4. **الميل غير محدد (غير معرف):** مستقيم عمودي (رأسي) موازٍ لمحور الصادات، والمقام x₂ - x₁ = 0.',
-      sources: [{ page: 12, heading: 'ميل المستقيم' }]
+               '4. **الميل غير محدد (غير معرف):** مستقيم عمودي (رأسي) موازٍ لمحور الصادات، والمقام x₂ - x₁ = 0.\n' +
+               '• **معادلة المستقيم بالميل والمقطع الصادي:** <span dir="ltr" class="phy-formula">y = mx + k</span>.',
+      sources: [{ page: 12, heading: 'ميل المستقيم والدوال الخطية' }],
+      diagrams: [findMathDiag(isLinearEq ? 'diag_math_linear_functions' : 'diag_math_slope_functions')].filter(Boolean)
+    };
+  }
+
+  if (qClean.includes('توازي') || qClean.includes('متناظر') || qClean.includes('متبادل') || qClean.includes('داخليت')) {
+    return {
+      content: '📌 **علاقة الزوايا والمستقيمات المتوازية وعكس مبرهنات التوازي (الفصل 5):**\n\n' +
+               '1. **الزاويتان المتناظرتان:** إحداهما داخلية والأخرى خارجية على جهة واحدة من القاطع؛ إذا تساوتا في القياس فإن <span dir="ltr" class="phy-formula">L₁ // L₂</span>.\n' +
+               '2. **الزاويتان المتبادلتان:** داخليتان في جهتين مختلفتين من القاطع؛ إذا تساوتا فإن <span dir="ltr" class="phy-formula">L₁ // L₂</span>.\n' +
+               '3. **الزاويتان الداخليتان:** على جهة واحدة من القاطع؛ إذا كان مجموعهما <span dir="ltr" class="phy-formula">180°</span> فإن <span dir="ltr" class="phy-formula">L₁ // L₂</span>.',
+      sources: [{ page: 6, heading: 'علاقة الزوايا والمستقيمات' }],
+      diagrams: [findMathDiag('diag_math_parallel_angles')].filter(Boolean)
+    };
+  }
+
+  if (qClean.includes('تطابق') || qClean.includes('متساوي الساقين') || qClean.includes('متساوي الاضلاع') || qClean.includes('خواص المثلث')) {
+    const isCong = qClean.includes('تطابق');
+    return {
+      content: isCong
+        ? '📌 **حالات تطابق المثلثين الثلاث المعتمدة (الفصل 5):**\n\n' +
+          '1. **ض.ض.ض (SSS):** تطابق الأضلاع الثلاثة المتناظرة في المثلثين.\n' +
+          '2. **ض.ز.ض (SAS):** تطابق ضلعين والزاوية المحصورة بينهما.\n' +
+          '3. **ز.ض.ز (ASA):** تطابق زاويتين والضلع الواصل بين رأسيهما.'
+        : '📌 **خواص المثلثات الأساسية (الفصل 5):**\n\n' +
+          '• **مثلث متساوي الساقين:** تتساوى زاويتا القاعدة ومنصف زاوية الرأس عمودي على القاعدة وينصفها.\n' +
+          '• **مثلث متساوي الأضلاع:** أضلاعه الثلاثة متساوية وكل زاوية داخلية = <span dir="ltr" class="phy-formula">60°</span>.\n' +
+          '• **مثلث قائم الزاوية:** إحدى زواياه <span dir="ltr" class="phy-formula">90°</span> ويخضع لنظرية فيثاغورس.',
+      sources: [{ page: 10, heading: isCong ? 'تطابق المثلثات' : 'خواص المثلثات' }],
+      diagrams: [findMathDiag(isCong ? 'diag_math_triangle_congruence' : 'diag_math_triangle_properties')].filter(Boolean)
+    };
+  }
+
+  if (qClean.includes('متوازي اضلاع') || qClean.includes('معين') || qClean.includes('شبه منحرف') || qClean.includes('مضلع منتظم')) {
+    const isPoly = qClean.includes('مضلع');
+    return {
+      content: isPoly
+        ? '📌 **المضلعات المنتظمة وزواياها (الفصل 5):**\n\n' +
+          '• **مجموع الزوايا الداخلية:** <span dir="ltr" class="phy-formula">(n - 2) × 180°</span>.\n' +
+          '• **قياس كل زاوية داخلية في المضلع المنتظم:** <span dir="ltr" class="phy-formula">[(n - 2) × 180°] / n</span>.\n' +
+          '• **مجموع الزوايا الخارجية:** <span dir="ltr" class="phy-formula">360°</span> دائماً، والزاوية المركزية = <span dir="ltr" class="phy-formula">360° / n</span>.'
+        : '📌 **خواص الأشكال الرباعية ومساحاتها (الفصل 5):**\n\n' +
+          '• **متوازي الأضلاع:** كل ضلعين متقابلين متوازيان ومتساويان، وكل زاويتين متقابلتين متساويتان، والقطران متناصفان.\n' +
+          '• **المعين:** جميع أضلاعه متساوية، وقطراه متعامدان، ومساحته <span dir="ltr" class="phy-formula">A = ½ d₁ d₂</span>.\n' +
+          '• **شبه المنحرف:** فيه ضلعان متوازيان (القاعدتان)، ومساحته <span dir="ltr" class="phy-formula">A = ½(a + b)h</span>.',
+      sources: [{ page: 18, heading: isPoly ? 'المضلعات المنتظمة' : 'الأشكال الرباعية' }],
+      diagrams: [findMathDiag(isPoly ? 'diag_math_regular_polygons' : 'diag_math_quadrilaterals')].filter(Boolean)
+    };
+  }
+
+  if (qClean.includes('اسطوان') || qClean.includes('كره') || qClean.includes('هرم') || qClean.includes('مخروط') || qClean.includes('اشكال مركب') || qClean.includes('شكل مركب')) {
+    const dId = (qClean.includes('هرم') || qClean.includes('مخروط'))
+      ? 'diag_math_pyramid_cone'
+      : ((qClean.includes('مركب')) ? 'diag_math_composite_shapes' : 'diag_math_cylinder_sphere');
+    const diag = findMathDiag(dId);
+    return {
+      content: `📌 **${diag ? diag.title : 'المجسمات والأشكال المركبة'} (الفصل 5):**\n\n` +
+               `• **الملخص الهندسي:** ${diag ? diag.summary : ''}\n` +
+               (diag && diag.formula ? `• **القوانين المعتمدة:** <span dir="ltr" class="phy-formula">${diag.formula}</span>` : ''),
+      sources: [{ page: 22, heading: 'المجسمات والأشكال المركبة' }],
+      diagrams: diag ? [diag] : []
+    };
+  }
+
+  if (qClean.includes('انعكاس') || qClean.includes('دوران') || qClean.includes('انسحاب')) {
+    const isTrans = qClean.includes('انسحاب');
+    const contentStr = isTrans
+      ? '📌 **الانسحاب في المستوي الإحداثي (الفصل 6 - الدرس 6-5):**\n\n' +
+        '• **الانسحاب الأفقي:** لليمين <span dir="ltr" class="phy-formula">(x + a, y)</span>، ولليسار <span dir="ltr" class="phy-formula">(x - a, y)</span>.\n' +
+        '• **الانسحاب العمودي:** للأعلى <span dir="ltr" class="phy-formula">(x, y + b)</span>، وللأسفل <span dir="ltr" class="phy-formula">(x, y - b)</span>.\n' +
+        '• **الانسحاب المائل:** <span dir="ltr" class="phy-formula">T(x, y) = (x ± a, y ± b)</span>.'
+      : '📌 **الانعكاس والدوران في المستوي الإحداثي (الفصل 6 - الدرس 6-4):**\n\n' +
+        '• **الانعكاس حول محور X:** <span dir="ltr" class="phy-formula">R_x(x, y) = (x, -y)</span>.\n' +
+        '• **الانعكاس حول محور Y:** <span dir="ltr" class="phy-formula">R_y(x, y) = (-x, y)</span>.\n' +
+        '• **الدوران حول الأصل:** <span dir="ltr" class="phy-formula">90° عكس العقارب: (-y, x)</span>، <span dir="ltr" class="phy-formula">180°: (-x, -y)</span>، <span dir="ltr" class="phy-formula">270° عكس العقارب: (y, -x)</span>.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
+    return {
+      content: contentStr,
+      sources: [{ page: isTrans ? 54 : 50, heading: isTrans ? 'الانسحاب' : 'الانعكاس والدوران' }],
+      diagrams: resolved.length ? resolved : [findMathDiag(isTrans ? 'diag_math_translation' : 'diag_math_reflection_rotation')].filter(Boolean)
+    };
+  }
+
+  if (qClean.includes('ساق') || qClean.includes('ورق') || qClean.includes('شاربين') || qClean.includes('قطاعات دائري') || qClean.includes('احتمال') || qClean.includes('رسم شجري') || qClean.includes('نزعه مركزي')) {
+    const isProb = qClean.includes('احتمال') || qClean.includes('شجري') || qClean.includes('عشوائي');
+    const diag = findMathDiag(isProb ? 'diag_math_probability_tree' : 'diag_math_stats_box_pie');
+    return {
+      content: `📌 **${diag ? diag.title : 'الإحصاء والاحتمالات'} (الفصل 7):**\n\n` +
+               `• ${diag ? diag.summary : ''}\n` +
+               (diag && diag.formula ? `• **القانون:** <span dir="ltr" class="phy-formula">${diag.formula}</span>` : ''),
+      sources: [{ page: 68, heading: isProb ? 'الاحتمالات' : 'الإحصاء وتمثيل البيانات' }],
+      diagrams: diag ? [diag] : []
     };
   }
 
@@ -1058,17 +1249,20 @@ function generateMathLocalAnswer(query, lessonId, curr) {
     };
   }
 
-  if (qClean.includes('مطلق') || qClean.includes('معادله القيمه المطلقه') || qClean.includes('متباينه') || qClean.includes('حل متباينه')) {
+  if (qClean.includes('مطلق') || qClean.includes('معادله القيمه المطلقه') || qClean.includes('متباينه') || qClean.includes('متباين') || qClean.includes('مستقيم الاعداد') || qClean.includes('خط الاعداد')) {
+    const contentStr = '📌 **معادلات القيمة المطلقة والمتباينات والتمثيل على مستقيم الأعداد (الفصل 2 والفصل 4):**\n\n' +
+             '• **معادلة المطلق |x| = a (حيث a ≥ 0):** تكافئ حالتين: إما <span dir="ltr" class="phy-formula">x = a</span> أو <span dir="ltr" class="phy-formula">x = -a</span>.\n' +
+             '• **قاعدة ذهبية في المتباينات:** عند ضرب أو قسمة طرفي المتباينة على عدد سالب، يجب **عكس اتجاه رمز التباين**.\n' +
+             '• **على مستقيم الأعداد:** نرسم دائرة مغلقة (●) عند وجود المساواة (≥ أو ≤)، ودائرة مفتوحة (○) عند (> أو <).';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
     return {
-      content: '📌 **معادلات القيمة المطلقة والمتباينات (كتاب الرياضيات - الفصل 4):**\n\n' +
-               '• **معادلة المطلق |x| = a (حيث a ≥ 0):** تكافئ حالتين: إما <span dir="ltr" class="phy-formula">x = a</span> أو <span dir="ltr" class="phy-formula">x = -a</span>.\n' +
-               '• إذا كان a < 0 فإن مجموعة الحل خالية <span dir="ltr" class="phy-formula">S = ∅</span> لأن المطلق موجب دوماً.\n' +
-               '• **قاعدة ذهبية في المتباينات:** عند ضرب أو قسمة طرفي المتباينة على عدد سالب، يجب **عكس اتجاه رمز التباين** (الأكبر يصبح أصغر والعكس).',
-      sources: [{ page: 104, heading: 'معادلات القيمة المطلقة والمتباينات' }]
+      content: contentStr,
+      sources: [{ page: 104, heading: 'المعادلات والمتباينات' }],
+      diagrams: resolved
     };
   }
 
-  // مطابقة عامة مع بنك قوانين الرياضيات
+  // مطابقة عامة مع بنك قوانين الرياضيات ورسومه
   const matched = mathRules.find(r => {
     const titleClean = normalizeArabicSearchText(r.title);
     const catClean = normalizeArabicSearchText(r.category || '');
@@ -1076,19 +1270,59 @@ function generateMathLocalAnswer(query, lessonId, curr) {
   });
 
   if (matched) {
+    const contentStr = '📌 **' + matched.title + ' (رياضيات الثاني متوسط):**\n\n' +
+             '• **الملخص:** ' + matched.summary + '\n\n' +
+             '• **التفاصيل والقوانين:**\n' + matched.details;
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
     return {
-      content: '📌 **' + matched.title + ' (رياضيات الثاني متوسط):**\n\n' +
-               '• **الملخص:** ' + matched.summary + '\n\n' +
-               '• **التفاصيل والقوانين:**\n' + matched.details,
-      sources: [{ page: matched.page || 6, heading: matched.category || 'قوانين الرياضيات' }]
+      content: contentStr,
+      sources: [{ page: matched.page || 6, heading: matched.category || 'قوانين الرياضيات' }],
+      diagrams: resolved
+    };
+  }
+
+  // البحث داخل مقاطع الدرس الحالي المفتوح
+  const mathChaps = Array.isArray(window.MATH_CURRICULUM) ? window.MATH_CURRICULUM : [];
+  if (mathChaps.length > 0 && lessonId) {
+    for (const ch of mathChaps) {
+      for (const l of (ch.lessons || [])) {
+        if (l.id === lessonId) {
+          const qWords = qClean.split(/\s+/).filter(w => w.length > 2);
+          let bestChunk = null, bestScore = 0;
+          (l.chunks || []).forEach(ck => {
+            const txt = normalizeArabicSearchText(`${ck.heading || ''} ${ck.text || ''}`);
+            let sc = 0;
+            qWords.forEach(w => { if (txt.includes(w)) sc++; });
+            if (sc > bestScore) { bestScore = sc; bestChunk = ck; }
+          });
+          if (bestChunk && bestScore >= 2) {
+            const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: bestChunk.text || '' }) : [];
+            return {
+              content: `📖 **إجابة موثقة من الدرس الحالي (${bestChunk.heading || l.title}):**\n\n${bestChunk.text || ''}`,
+              sources: [{ page: bestChunk.page || 6, heading: bestChunk.heading || l.title }],
+              diagrams: resolved
+            };
+          }
+        }
+      }
+    }
+  }
+
+  const directResolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: '' }) : [];
+  if (directResolved.length > 0) {
+    const d = directResolved[0];
+    return {
+      content: `📐 **الرسم التوضيحي الهندسي: ${d.title}**\n\n• **الشرح:** ${d.summary || ''}` + (d.formula ? `\n• **الصيغة:** <span dir="ltr" class="phy-formula">${d.formula}</span>` : ''),
+      sources: [{ page: 6, heading: d.category || 'رسوم الرياضيات' }],
+      diagrams: directResolved
     };
   }
 
   return {
     content: 'أهلاً بك! أنا **معلم الرياضيات الذكي للصف الثاني المتوسط** 📐.\n\n' +
              'تم فحص استفسارك في كتاب الرياضيات المعتمد بجزأيه الأول والثاني.\n' +
-             'يمكنك سؤالي عن: مبرهنة فيثاغورس، المسافة بين نقطتين، ميل المستقيم، تحليل المقادير الجبرية (العامل المشترك والفرق بين مربعين)، معادلات القيمة المطلقة، المتباينات، وحساب حجوم ومساحات الهرم والمخروط والإحصاء.\n\n' +
-             '💡 **اكتب مسألتك أو استفسارك وسأزودك بالقانون وخطوات الحل والصفحة المعتمدة فوراً.**',
+             'يمكنك سؤالي عن: مبرهنة فيثاغورس، المسافة بين نقطتين، تمثيل المتباينات على مستقيم الأعداد، ميل المستقيم، تحليل المقادير الجبرية، الأشكال الرباعية والمجسمات، والتحويلات الهندسية والإحصاء والاحتمالات مع الرسومات التوضيحية المتجهية.\n\n' +
+             '💡 **اكتب مسألتك أو استفسارك وسأزودك بالقانون وخطوات الحل والرسم التوضيحي والصفحة المعتمدة فوراً.**',
     sources: [{ page: 6, heading: 'كتاب الرياضيات' }]
   };
 }
@@ -1173,55 +1407,121 @@ function generateSocialLocalAnswer(query, lessonId, curr) {
 function generateChemistryLocalAnswer(query, lessonId, curr) {
   const qClean = normalizeArabicSearchText(query);
   const chemRules = window.CHEMISTRY_RULES || [];
+  const chemDiags = window.CHEMISTRY_DIAGRAMS || [];
 
-  if (qClean.includes('رابطه ايوني') || qClean.includes('رابطه تساهمي') || qClean.includes('ترابط كيميائي')) {
+  function findChemDiag(id) {
+    return chemDiags.find(d => d.id === id) || null;
+  }
+
+  // 1. فحص رسم البنية الإلكترونية لذرة وأيون محدد (مثل الألمنيوم 13، النتروجين 7، الصوديوم 11)
+  if (window.InlineDiagramEngine && (qClean.includes('ارسم') || qClean.includes('توزيع الكتروني') || qClean.includes('بنيه الكترونيه') || qClean.includes('غلاف') || qClean.includes('ذره وايون'))) {
+    const dynBohr = window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query, content: '' });
+    if (dynBohr.length > 0 && dynBohr[0].isDynamic) {
+      const d = dynBohr[0];
+      return {
+        content: `📌 **${d.title} (كتاب الكيمياء - الفصل 1):**\n\n` +
+                 `• **الخلاصة:** ${d.summary}\n` +
+                 `• **التمثيل:** <span dir="ltr" class="phy-formula">${d.formula}</span>\n` +
+                 (d.keyPoints ? d.keyPoints.map(k => `• ${k}`).join('\n') : ''),
+        sources: [{ page: 8, heading: 'البناء الذري وتكوين الأيونات' }],
+        diagrams: dynBohr
+      };
+    }
+  }
+
+  if (qClean.includes('رابطه ايوني') || qClean.includes('رابطه تساهمي') || qClean.includes('ترابط كيميائي') || qClean.includes('nacl') || qClean.includes('na2o') || qClean.includes('nh3') || qClean.includes('h2o')) {
+    const contentStr = '📌 **الروابط الكيميائية: الأيونية والتساهمية (كتاب الكيمياء ص 12-16):**\n\n' +
+             '1. **الرابطة الأيونية (Ionic Bond):** قوة جذب إلكتروستاتيكية تنشأ بين أيون فلزي موجب فقد إلكترونات وأيون لافلزي سالب اكتسبها (مثل: <span dir="ltr" class="phy-formula">Na⁺ + Cl⁻ ➔ NaCl</span> و <span dir="ltr" class="phy-formula">Na₂O</span>).\n' +
+             '2. **الرابطة التساهمية (Covalent Bond):** قوة ربط تنشأ بين ذرتين لافلزيتين بمشاركة زوج أو أكثر من الإلكترونات للوصول لحالة الاستقرار الثماني (مثل جزيء الماء <span dir="ltr" class="phy-formula">H₂O</span> والأمونيا <span dir="ltr" class="phy-formula">NH₃</span> والميثان <span dir="ltr" class="phy-formula">CH₄</span>).\n' +
+             '• المركبات الأيونية درجات انصهارها مرتفعة وتوصل الكهرباء بمحاليلها، بينما التساهمية درجات انصهارها منخفضة ولا توصل محاليلها التيار الكهربائي.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query, content: contentStr }) : [];
+    const fallbackId = qClean.includes('تساهمي') ? 'diag_covalent_bonding_molecules' : 'diag_ionic_bonding_nacl';
     return {
-      content: '📌 **الروابط الكيميائية: الأيونية والتساهمية (كتاب الكيمياء ص 12-16):**\n\n' +
-               '1. **الرابطة الأيونية (Ionic Bond):** قوة جذب إلكتروستاتيكية تنشأ بين أيون فلزي موجب فقد إلكترونات وأيون لافلزي سالب اكتسبها (مثل: <span dir="ltr" class="phy-formula">Na⁺ + Cl⁻ ➔ NaCl</span>).\n' +
-               '2. **الرابطة التساهمية (Covalent Bond):** قوة ربط تنشأ بين ذرتين لافلزيتين بمشاركة زوج أو أكثر من الإلكترونات للوصول لحالة الاستقرار الثماني (مثل جزيء الماء H₂O وغاز الميثان CH₄).\n' +
-               '• المركبات الأيونية درجات انصهارها مرتفعة وتوصل الكهرباء بمحاليلها، بينما التساهمية درجات انصهارها منخفضة ولا توصل محاليلها التيار الكهربائي.',
-      sources: [{ page: 14, heading: 'الروابط الكيميائية' }]
+      content: contentStr,
+      sources: [{ page: 14, heading: 'الروابط الكيميائية' }],
+      diagrams: resolved.length ? resolved : [findChemDiag(fallbackId)].filter(Boolean)
+    };
+  }
+
+  if (qClean.includes('فان در فال') || qClean.includes('هيدروجيني') || qClean.includes('قوى الترابط')) {
+    return {
+      content: '📌 **قوى الترابط بين الجزيئات: فان در فال والرابطة الهيدروجينية (ص 26-30):**\n\n' +
+               '• **قوى فان در فال:** قوى تجاذب ضعيفة بين الجزيئات غير القطبية تزداد بزيادة الحجم والكتلة الجزيئية.\n' +
+               '• **الرابطة الهيدروجينية:** تجاذب كهربائي بين ذرة هيدروجين مرتبطة بذرة عالية السالبية (F, O, N) وذرة أخرى في جزيء مجاور، وهي سبب شذوذ خواص الماء وارتفاع درجة غليانه.',
+      sources: [{ page: 27, heading: 'قوى الترابط بين الجزيئات' }],
+      diagrams: [findChemDiag('diag_intermolecular_forces_hbond')].filter(Boolean)
     };
   }
 
   if (qClean.includes('الكترونات التكافؤ') || qClean.includes('تكافؤ') || qClean.includes('اعداد التاكسد') || qClean.includes('عدد تاكسد')) {
+    const contentStr = '📌 **إلكترونات التكافؤ وأعداد التأكسد (ص 8-10):**\n\n' +
+             '• **إلكترونات التكافؤ:** هي إلكترونات الغلاف الخارجي الأبعد عن النواة وتحدد قابلية الذرة للدخول في التفاعلات الكيميائية.\n' +
+             '• **أعداد التأكسد:** شحنة كهربائية موجبة أو سالبة تدل على عدد الإلكترونات التي فقدتها الذرة أو اكتسبتها أو شاركت بها.\n' +
+             '• **قاعدة عامة:** مجموع أعداد التأكسد لجميع ذرات أي مركب كيميائي متعادل يساوي **صفراً**، بينما للأيون يساوي شحنة الأيون.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query, content: contentStr }) : [];
+    const fallbackId = (qClean.includes('تاكسد') || qClean.includes('ايون')) ? 'diag_ions_formation' : 'diag_electron_shells_bohr';
     return {
-      content: '📌 **إلكترونات التكافؤ وأعداد التأكسد (ص 8-10):**\n\n' +
-               '• **إلكترونات التكافؤ:** هي إلكترونات الغلاف الخارجي الأبعد عن النواة وتحدد قابلية الذرة للدخول في التفاعلات الكيميائية.\n' +
-               '• **أعداد التأكسد:** شحنة كهربائية موجبة أو سالبة تدل على عدد الإلكترونات التي فقدتها الذرة أو اكتسبتها أو شاركت بها.\n' +
-               '• **قاعدة عامة:** مجموع أعداد التأكسد لجميع ذرات أي مركب كيميائي متعادل يساوي **صفراً**، بينما للأيون يساوي شحنة الأيون.',
-      sources: [{ page: 9, heading: 'البناء الذري وإلكترونات التكافؤ' }]
+      content: contentStr,
+      sources: [{ page: 9, heading: 'البناء الذري وإلكترونات التكافؤ' }],
+      diagrams: resolved.length ? resolved : [findChemDiag(fallbackId)].filter(Boolean)
+    };
+  }
+
+  if (qClean.includes('صيغه كيميائي') || qClean.includes('تشريح الصيغ')) {
+    return {
+      content: '📌 **الصيغة الكيميائية وكتابتها وحساب عدد الذرات (ص 34-37):**\n\n' +
+               '• تعبّر الصيغة الكيميائية عن نوع وعدد الذرات المكوّنة للجزيء أو وحدة الصيغة.\n' +
+               '• **الرقم السفلي (Subscript):** يوضح عدد ذرات العنصر في الجزيء الواحد، و**المعامل (Coefficient):** يوضح عدد الجزيئات الكلي.',
+      sources: [{ page: 35, heading: 'الصيغ الكيميائية' }],
+      diagrams: [findChemDiag('diag_chemical_formula_anatomy')].filter(Boolean)
     };
   }
 
   if (qClean.includes('موازنه') || qClean.includes('معادله كيميائي') || qClean.includes('تفاعل كيميائي') || qClean.includes('انواع التفاعلات')) {
+    const isTypes = qClean.includes('انواع') || qClean.includes('اتحاد') || qClean.includes('تفكك') || qClean.includes('استبدال') || qClean.includes('باعث') || qClean.includes('ماص');
     return {
       content: '📌 **المعادلات الكيميائية وأنواع التفاعلات وموازنتها (ص 38-44):**\n\n' +
                '• **قانون حفظ الكتلة:** مجموع كتل المواد المتفاعلة يساوي مجموع كتل المواد الناتجة، ولذلك نزن المعادلة بجعل عدد ذرات كل عنصر متساوياً بالطرفين.\n' +
-               '• **أنواع التفاعلات الرئيسية الأربعة:**\n' +
-               '1. **تفاعل الاتحاد:** مادتان تتحدان لتكوين مادة واحدة (<span dir="ltr" class="phy-formula">A + B ➔ AB</span>).\n' +
-               '2. **تفاعل التفكك (الانحلال):** مركب يتفكك لمركبين أو عنصرين أبسط (<span dir="ltr" class="phy-formula">AB ➔ A + B</span>).\n' +
-               '3. **تفاعل الاستبدال الأحادي:** عنصر يحل محل عنصر آخر في مركب (<span dir="ltr" class="phy-formula">A + BC ➔ AC + B</span>).\n' +
-               '4. **تفاعل الاستبدال الثنائي:** تبادل أيونات بين مركبين لتكوين مركبين جديدين.',
-      sources: [{ page: 40, heading: 'التفاعلات الكيميائية وموازنتها' }]
+               '• **أنواع التفاعلات الرئيسية:**\n' +
+               '1. **تفاعل الاتحاد:** <span dir="ltr" class="phy-formula">A + B ➔ AB</span>.\n' +
+               '2. **تفاعل التفكك (الانحلال):** <span dir="ltr" class="phy-formula">AB ➔ A + B</span>.\n' +
+               '3. **الاستبدال الأحادي:** <span dir="ltr" class="phy-formula">A + BC ➔ AC + B</span>.\n' +
+               '4. **الاستبدال الثنائي:** تبادل أيونات بين مركبين.\n' +
+               '5. **التفاعلات الباعثة والماصة للحرارة.**',
+      sources: [{ page: 40, heading: 'التفاعلات الكيميائية وموازنتها' }],
+      diagrams: [findChemDiag(isTypes ? 'diag_types_chemical_reactions' : 'diag_balancing_chemical_equations')].filter(Boolean)
     };
   }
 
-  if (qClean.includes('حامض') || qClean.includes('قاعده') || qClean.includes('ارهينيوس') || qClean.includes('ph') || qClean.includes('رقم هيدروجيني') || qClean.includes('زهره الشمس')) {
+  if (qClean.includes('مخلوط') || qClean.includes('مخاليط') || qClean.includes('ترشيح') || qClean.includes('تقطير') || qClean.includes('ذوبان') || qClean.includes('محلول')) {
+    const isMix = qClean.includes('مخلوط') || qClean.includes('مخاليط') || qClean.includes('ترشيح') || qClean.includes('تقطير') || qClean.includes('فصل');
+    const diag = findChemDiag(isMix ? 'diag_mixtures_and_separation_methods' : 'diag_solubility_factors');
     return {
-      content: '📌 **الحوامض والقواعد ومقياس الرقم الهيدروجيني pH (ص 66-86):**\n\n' +
-               '• **الحامض (أرهينيوس):** يحرر أيونات <span dir="ltr" class="phy-formula">H⁺</span> بالماء، طعمه حامض لاذع، ويحول ورقة زهرة الشمس إلى **الأحمر**.\n' +
-               '• **القاعدة (أرهينيوس):** تحرر أيونات <span dir="ltr" class="phy-formula">OH⁻</span> بالماء، ملمسها صابوني زلق، وتحول ورقة زهرة الشمس إلى **الأزرق**.\n' +
-               '• **مقياس الرقم الهيدروجيني (pH):**\n' +
-               '• <span dir="ltr" class="phy-formula">pH < 7</span>: محلول حامضي (كلما قل زادت الحامضية).\n' +
-               '• <span dir="ltr" class="phy-formula">pH = 7</span>: محلول متعادل كالمياه النقية.\n' +
-               '• <span dir="ltr" class="phy-formula">pH > 7</span>: محلول قاعدي (كلما زاد زادت القاعدية).\n' +
-               '• **تفاعل التعادل:** حامض + قاعدة ➔ ملح + ماء.',
-      sources: [{ page: 70, heading: 'الحوامض والقواعد والأملاح' }]
+      content: `📌 **${diag ? diag.title : 'المحاليل والمخاليط'} (ص 50-58):**\n\n` +
+               `• ${diag ? diag.summary : ''}\n` +
+               (diag && diag.keyPoints ? diag.keyPoints.map(k => `• ${k}`).join('\n') : ''),
+      sources: [{ page: isMix ? 51 : 56, heading: isMix ? 'المخاليط وطرائق الفصل' : 'المحاليل والذوبان' }],
+      diagrams: diag ? [diag] : []
     };
   }
 
-  // مطابقة عامة مع قواعد الكيمياء
+  if (qClean.includes('حامض') || qClean.includes('قاعده') || qClean.includes('ارهينيوس') || qClean.includes('ph') || qClean.includes('رقم هيدروجيني') || qClean.includes('زهره الشمس') || qClean.includes('تعادل') || qClean.includes('املاح')) {
+    const contentStr = '📌 **الحوامض والقواعد ومقياس الرقم الهيدروجيني pH والتعادل (ص 66-86):**\n\n' +
+             '• **الحامض (أرهينيوس):** يحرر أيونات <span dir="ltr" class="phy-formula">H⁺</span> بالماء، طعمه حامض لاذع، ويحول ورقة زهرة الشمس إلى **الأحمر**.\n' +
+             '• **القاعدة (أرهينيوس):** تحرر أيونات <span dir="ltr" class="phy-formula">OH⁻</span> بالماء، ملمسها صابوني زلق، وتحول ورقة زهرة الشمس إلى **الأزرق**.\n' +
+             '• **مقياس الرقم الهيدروجيني (pH):** <span dir="ltr" class="phy-formula">pH < 7</span> حامضي، <span dir="ltr" class="phy-formula">pH = 7</span> متعادل، <span dir="ltr" class="phy-formula">pH > 7</span> قاعدي.\n' +
+             '• **تفاعل التعادل:** حامض + قاعدة ➔ ملح + ماء.';
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query, content: contentStr }) : [];
+    const fallbackId = (qClean.includes('تعادل') || qClean.includes('املاح')) ? 'diag_salts_neutralization'
+      : ((qClean.includes('ph') || qClean.includes('رقم هيدروجيني') || qClean.includes('زهره الشمس')) ? 'diag_ph_scale_indicators' : 'diag_acids_bases_arrhenius');
+    return {
+      content: contentStr,
+      sources: [{ page: 70, heading: 'الحوامض والقواعد والأملاح' }],
+      diagrams: resolved.length ? resolved : [findChemDiag(fallbackId)].filter(Boolean)
+    };
+  }
+
+  // مطابقة عامة مع قواعد الكيمياء ورسومها
   const matched = chemRules.find(r => {
     const titleClean = normalizeArabicSearchText(r.title);
     const catClean = normalizeArabicSearchText(r.category || '');
@@ -1229,19 +1529,32 @@ function generateChemistryLocalAnswer(query, lessonId, curr) {
   });
 
   if (matched) {
+    const contentStr = '📌 **' + matched.title + ' (كتاب الكيمياء ص ' + (matched.page || 10) + '):**\n\n' +
+             '• **الملخص:** ' + matched.summary + '\n\n' +
+             '• **التفاصيل والشرح العلمي:**\n' + matched.details;
+    const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query, content: contentStr }) : [];
     return {
-      content: '📌 **' + matched.title + ' (كتاب الكيمياء ص ' + (matched.page || 10) + '):**\n\n' +
-               '• **الملخص:** ' + matched.summary + '\n\n' +
-               '• **التفاصيل والشرح العلمي:**\n' + matched.details,
-      sources: [{ page: matched.page || 10, heading: matched.category || 'الكيمياء' }]
+      content: contentStr,
+      sources: [{ page: matched.page || 10, heading: matched.category || 'الكيمياء' }],
+      diagrams: resolved
+    };
+  }
+
+  const directResolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query, content: '' }) : [];
+  if (directResolved.length > 0) {
+    const d = directResolved[0];
+    return {
+      content: `🧪 **اللوحة التوضيحية الكيميائية: ${d.title}**\n\n• **التفسير العلمي:** ${d.summary || ''}` + (d.formula ? `\n• **الصيغة:** <span dir="ltr" class="phy-formula">${d.formula}</span>` : ''),
+      sources: [{ page: 10, heading: d.category || 'الكيمياء' }],
+      diagrams: directResolved
     };
   }
 
   return {
     content: 'أهلاً بك! أنا **معلم الكيمياء الذكي للصف الثاني المتوسط** 🧪.\n\n' +
              'تم فحص استفسارك في كتاب الكيمياء المعتمد بكافة فصوله الستة.\n' +
-             'يمكنك سؤالي عن: البناء الذري وإلكترونات التكافؤ، أعداد التأكسد، الروابط الأيونية والتساهمية، قوى فان در فال والروابط الهيدروجينية، كتابة الصيغ الكيميائية وموازنة المعادلات، طرائق فصل المخاليط، الحوامض والقواعد، مقياس الرقم الهيدروجيني pH، وتفاعلات التعادل وتكون الأملاح.\n\n' +
-             '💡 **اكتب سؤالك وسأجيبك فوراً مع الصيغ الكيميائية والصفحة المعتمدة.**',
+             'يمكنك سؤالي عن: رسم التوزيع الإلكتروني للذرة والأيون (مثل: ارسم ذرة وأيون الألمنيوم 13)، أعداد التأكسد، الروابط الأيونية والتساهمية، قوى فان در فال والروابط الهيدروجينية، كتابة الصيغ الكيميائية وموازنة المعادلات، طرائق فصل المخاليط، الحوامض والقواعد، ومقياس الرقم الهيدروجيني pH مع الرسوم التوضيحية المتجهية.\n\n' +
+             '💡 **اكتب سؤالك وسأجيبك فوراً مع الصيغ الكيميائية والرسوم المتجهية والصفحة المعتمدة.**',
     sources: [{ page: 5, heading: 'كتاب الكيمياء' }]
   };
 }
@@ -1342,14 +1655,15 @@ function generateBiologyLocalAnswer(query, lessonId, curr) {
 // محرك الإجابة المحلي الذكي الموثق الشامل
 function generateLocalAnswer(query, lessonId) {
   const q = query.toLowerCase().trim();
-  const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
-  const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
-  const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
-  const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
-  const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
-  const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
-  const isIslamic = curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
-  const isArabic = curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب'));
+  const currIdNum = Number(appData.currentCurriculumId || 0);
+  const curr = (appData.curriculums || []).find(c => Number(c.id) === currIdNum) || {};
+  const isBiology = currIdNum === 11 || curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
+  const isChemistry = currIdNum === 10 || curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
+  const isSocial = currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
+  const isMath = currIdNum === 8 || curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
+  const isPhysics = currIdNum === 7 || curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
+  const isIslamic = currIdNum === 6 || curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
+  const isArabic = currIdNum === 4 || currIdNum === 5 || curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب'));
 
   // توجيه السؤال مباشرة إلى محرك المادة المعتمد حصراً منعاً لأي تداخل بين المناهج
   if (isBiology) {
