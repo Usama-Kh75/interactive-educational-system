@@ -6433,8 +6433,7 @@ html[data-theme="dark"] .modal-nav-pills-bar {
   color: #ffffff;
 }
 
-.global-back-btn:hover .back-arrow-rtl,
-.context-back-btn:hover .back-arrow-rtl {
+.global-back-btn:hover .back-arrow-rtl {
   transform: translateX(3px);
 }
 
@@ -6503,21 +6502,6 @@ html[data-theme="dark"] .modal-nav-pills-bar {
   align-items: center;
   gap: 0.55rem;
   flex-wrap: wrap;
-}
-
-.context-back-btn,
-.context-home-btn {
-  font-weight: 800;
-  font-size: 0.8rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.context-back-btn {
-  background: var(--primary-light);
-  color: var(--primary);
-  border-color: rgba(79, 70, 229, 0.25);
 }
 
 .context-portal-thumb {
@@ -6705,7 +6689,7 @@ html[data-theme="dark"] .modal-nav-pills-bar {
 
 .visual-portals-stage[data-stage-mode="expanded"] {
   display: grid;
-  grid-template-columns: minmax(270px, 34%) minmax(0, 1fr);
+  grid-template-columns: minmax(245px, 30%) minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
 }
@@ -6951,8 +6935,8 @@ html[data-theme="dark"] .modal-nav-pills-bar {
 .portal-wave-card {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.72rem;
+  gap: 0.65rem;
+  padding: 0.72rem 0.78rem;
   border-radius: 14px;
   border: 1.5px solid var(--slate-200);
   background: #ffffff;
@@ -7024,23 +7008,27 @@ html[data-theme="dark"] .modal-nav-pills-bar {
 
 .portal-wave-card-top {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem;
-  margin-bottom: 0.2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.24rem;
+  margin-bottom: 0.24rem;
 }
 
 .portal-wave-card-top strong {
-  font-size: 0.88rem;
+  display: block;
+  width: 100%;
+  font-size: 0.92rem;
   font-weight: 900;
+  line-height: 1.35;
   color: var(--slate-900);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .wave-meta-pill {
-  font-size: 0.65rem;
+  align-self: flex-start;
+  font-size: 0.68rem;
   font-weight: 800;
   color: var(--wave-accent, var(--primary));
   background: var(--wave-soft, #eef2ff);
@@ -7050,7 +7038,8 @@ html[data-theme="dark"] .modal-nav-pills-bar {
 }
 
 .wave-last-pill {
-  font-size: 0.64rem;
+  align-self: flex-start;
+  font-size: 0.68rem;
   font-weight: 800;
   color: #ffffff;
   background: var(--wave-accent, var(--primary));
@@ -7155,7 +7144,7 @@ body.portal-focus-active #examsFocusedHeader {
   cursor: default;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1280px) {
   .portal-wave-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -7221,10 +7210,15 @@ body.portal-focus-active #examsFocusedHeader {
   }
   .portal-wave-card-top {
     flex-direction: column;
+    align-items: center;
     gap: 0.25rem;
   }
   .portal-wave-card-top strong {
     white-space: normal;
+  }
+  .wave-meta-pill,
+  .wave-last-pill {
+    align-self: center;
   }
   .context-nav-bar {
     padding: 0.55rem 0.7rem;
@@ -7235,7 +7229,7 @@ body.portal-focus-active #examsFocusedHeader {
   }
 }
 
-@media (max-width: 319px) {
+@media (max-width: 359px) {
   .portal-wave-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -533,12 +533,12 @@
         else btn.removeAttribute('aria-current');
       });
 
-      // شريط السياق العلوي (يظهر خارج الشاشة الرئيسية)
+      // شريط السياق العلوي (يظهر في وضع التركيز للمادة فقط دون تكرار أزرار الترويسة)
       const contextBar = document.getElementById('globalContextNavBar');
       if (contextBar) {
-        contextBar.classList.toggle('hidden', isHome);
+        contextBar.classList.toggle('hidden', !isFocused);
       }
-      if (isHome) return;
+      if (!isFocused) return;
 
       // الصورة المصغرة للبوابة الحالية في شريط السياق
       const thumbEl = document.getElementById('contextPortalThumb');
@@ -558,19 +558,11 @@
       const bcEl = document.getElementById('contextBreadcrumb');
       if (bcEl) {
         const crumbs = [];
-        crumbs.push(`<button type="button" class="ctx-crumb-link" onclick="goHomeNav()">🏠 الرئيسية</button>`);
-        if (r.view === 'portal' && portalMeta) {
-          crumbs.push(`<span class="ctx-crumb-sep" aria-hidden="true">‹</span>`);
-          crumbs.push(`<span class="ctx-crumb-current">${portalMeta.icon} ${portalMeta.title}</span>`);
-        } else if (isFocused && portalMeta) {
-          crumbs.push(`<span class="ctx-crumb-sep" aria-hidden="true">‹</span>`);
+        if (portalMeta) {
           crumbs.push(`<button type="button" class="ctx-crumb-link" onclick="openVisualPortal('${portalMeta.id}')">${portalMeta.icon} ${portalMeta.title}</button>`);
           crumbs.push(`<span class="ctx-crumb-sep" aria-hidden="true">‹</span>`);
-          crumbs.push(`<span class="ctx-crumb-current">${getSubjectDisplayLabel(r.subjectId, r.mode)}</span>`);
-        } else if (r.view === 'settings') {
-          crumbs.push(`<span class="ctx-crumb-sep" aria-hidden="true">‹</span>`);
-          crumbs.push(`<span class="ctx-crumb-current">⚙️ الإعدادات والتخصيص</span>`);
         }
+        crumbs.push(`<span class="ctx-crumb-current">${getSubjectDisplayLabel(r.subjectId, r.mode)}</span>`);
         bcEl.innerHTML = crumbs.join('');
       }
 
