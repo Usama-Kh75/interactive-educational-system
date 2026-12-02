@@ -662,13 +662,20 @@ function dismissUpdateBanner() {
   }
 }
 
+let _isApplyingSystemUpdate = false;
+let _updateCheckInFlight = null;
+let _whatsNewStartupScheduled = false;
+
 async function applySystemUpdate() {
+  if (_isApplyingSystemUpdate) return;
+  _isApplyingSystemUpdate = true;
+
   const banner = document.getElementById('pwaUpdateNotification');
   if (banner) {
     banner.innerHTML = `
       <div style="display: flex; align-items: center; gap: 0.75rem; justify-content: center; width: 100%; padding: 0.6rem 0;">
         <span class="update-spinner"></span>
-        <strong style="color: white; font-size: 0.88rem;">جارٍ تطبيق التحديث وتثبيت النسخة الجديدة...</strong>
+        <strong style="color: white; font-size: 0.88rem;">جارٍ تحميل وتثبيت التحديث الجديد...</strong>
       </div>
     `;
   }
@@ -679,25 +686,47 @@ async function applySystemUpdate() {
     modalApplyBtn.innerHTML = '<span class="update-spinner"></span> جارٍ التحديث...';
   }
 
-  try {
-    if (window.caches) {
-      const keys = await caches.keys();
-      const targetCacheName = 'interactive-edu-pwa-v' + (pendingUpdateData && pendingUpdateData.version ? pendingUpdateData.version : CURRENT_VERSION);
-      for (const key of keys) {
-        if (key.startsWith('interactive-edu-pwa-') && key !== targetCacheName && key !== 'interactive-edu-pwa-images-v1') {
-          console.log('[PWA Update] Deleting old cache from window:', key);
-          await caches.delete(key);
-        }
-      }
-    }
+  const targetVer = pendingUpdateData && pendingUpdateData.version ? String(pendingUpdateData.version) : CURRENT_VERSION;
 
+  try {
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
       if (reg) {
         await reg.update().catch(() => {});
-        const targetWorker = reg.waiting || pendingServiceWorker || reg.active;
-        if (targetWorker) {
-          targetWorker.postMessage('skipWaiting');
+
+        // انتظار اكتمال تثبيت عامل الخدمة الجديد قبل تفعيله وإعادة التحميل (حد أقصى 15 ثانية)
+        const installing = reg.installing;
+        if (installing && installing.state !== 'installed') {
+          await new Promise((resolve) => {
+            const timeoutId = setTimeout(resolve, 15000);
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'installed' || installing.state === 'redundant') {
+                clearTimeout(timeoutId);
+                resolve();
+              }
+            });
+          });
+        }
+
+        const waitingWorker = reg.waiting || (installing && installing.state === 'installed' ? installing : null) || (pendingServiceWorker && pendingServiceWorker.state === 'installed' ? pendingServiceWorker : null);
+        if (waitingWorker) {
+          waitingWorker.postMessage('skipWaiting');
+          // سيعيد مستمع controllerchange التحميل مرة واحدة فور التفعيل، مع مؤقت احتياطي
+          setTimeout(() => {
+            window.location.reload();
+          }, 2500);
+          return;
+        }
+      }
+    }
+
+    if (window.caches) {
+      const keys = await caches.keys();
+      const targetCacheName = 'interactive-edu-pwa-v' + targetVer;
+      for (const key of keys) {
+        if (key.startsWith('interactive-edu-pwa-') && key !== targetCacheName && key !== 'interactive-edu-pwa-images-v1') {
+          console.log('[PWA Update] Deleting old cache from window:', key);
+          await caches.delete(key);
         }
       }
     }
@@ -707,59 +736,74 @@ async function applySystemUpdate() {
 
   setTimeout(() => {
     window.location.reload();
-  }, 500);
+  }, 300);
 }
 
 async function checkForSystemUpdate(isManual = false) {
+  if (_isApplyingSystemUpdate) return;
+  if (!isManual && _updateCheckInFlight) return _updateCheckInFlight;
+
   const statusEl = document.getElementById('updateCheckStatus');
   if (isManual && statusEl) {
     statusEl.innerHTML = '<span class="update-spinner" style="border-top-color: var(--primary); width: 14px; height: 14px; vertical-align: middle;"></span> جارٍ فحص التحديثات من الخادم...';
     statusEl.style.color = 'var(--primary)';
   }
 
-  try {
-    if ('serviceWorker' in navigator) {
-      const reg = await navigator.serviceWorker.getRegistration();
-      if (reg) {
-        reg.update().catch(() => {});
-        if (reg.waiting) {
-          pendingServiceWorker = reg.waiting;
+  const runCheck = async () => {
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          reg.update().catch(() => {});
+          if (reg.waiting) {
+            pendingServiceWorker = reg.waiting;
+          }
         }
       }
-    }
 
-    const res = await fetch(`./version.json?_t=${Date.now()}`, {
-      cache: 'no-store',
-      headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' }
-    });
+      const res = await fetch(`./version.json?_t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' }
+      });
 
-    if (!res.ok) throw new Error('تعذر جلب ملف التحديث');
-    const verData = await res.json();
+      if (!res.ok) throw new Error('تعذر جلب ملف التحديث');
+      const verData = await res.json();
 
-    const isNewer = compareVersions(verData.version, CURRENT_VERSION) > 0;
-    const dismissedVer = localStorage.getItem(DISMISSED_UPDATE_KEY);
+      const isNewer = compareVersions(verData.version, CURRENT_VERSION) > 0;
+      const dismissedVer = localStorage.getItem(DISMISSED_UPDATE_KEY);
 
-    if (isNewer || pendingServiceWorker) {
-      if (isManual || dismissedVer !== String(verData.version)) {
-        showUpdateBanner(verData);
+      if (isNewer) {
+        if (isManual || dismissedVer !== String(verData.version)) {
+          showUpdateBanner(verData);
+        }
+        if (isManual && statusEl) {
+          statusEl.innerHTML = `🎉 يتوفر تحديث جديد: <strong>${escapeHtml(verData.versionLabel || verData.version)}</strong>! تم إظهار إشعار التحديث.`;
+          statusEl.style.color = 'var(--warning)';
+        }
+      } else {
+        // التطبيق يعمل بالفعل على أحدث إصدار: إخفاء أي إشعار متبقٍ وعدم إعادة إظهاره بسبب pendingServiceWorker
+        pendingUpdateData = null;
+        const banner = document.getElementById('pwaUpdateNotification');
+        if (banner && !_isApplyingSystemUpdate) banner.classList.add('hidden');
+        if (isManual && statusEl) {
+          statusEl.innerHTML = `✅ نظامك محدث بالكامل إلى آخر إصدار رسمي (${escapeHtml(CURRENT_VERSION_LABEL)}) - ${escapeHtml(verData.author || SYSTEM_AUTHOR)}.`;
+          statusEl.style.color = 'var(--success)';
+        }
       }
+    } catch (err) {
+      console.warn('Update check failed:', err);
       if (isManual && statusEl) {
-        statusEl.innerHTML = `🎉 يتوفر تحديث جديد: <strong>${escapeHtml(verData.versionLabel || verData.version)}</strong>! تم إظهار إشعار التحديث.`;
-        statusEl.style.color = 'var(--warning)';
+        statusEl.innerText = 'تعذر الاتصال بالخادم للتحقق من التحديثات (تأكد من اتصالك بالإنترنت).';
+        statusEl.style.color = 'var(--danger)';
       }
-    } else {
-      if (isManual && statusEl) {
-        statusEl.innerHTML = `✅ نظامك محدث بالكامل إلى آخر إصدار رسمي (${escapeHtml(CURRENT_VERSION_LABEL)}) - ${escapeHtml(verData.author || SYSTEM_AUTHOR)}.`;
-        statusEl.style.color = 'var(--success)';
-      }
+    } finally {
+      if (!isManual) _updateCheckInFlight = null;
     }
-  } catch (err) {
-    console.warn('Update check failed:', err);
-    if (isManual && statusEl) {
-      statusEl.innerText = 'تعذر الاتصال بالخادم للتحقق من التحديثات (تأكد من اتصالك بالإنترنت).';
-      statusEl.style.color = 'var(--danger)';
-    }
-  }
+  };
+
+  const p = runCheck();
+  if (!isManual) _updateCheckInFlight = p;
+  return p;
 }
 
 // =========================================================================
@@ -782,15 +826,24 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
     dataToDisplay = {
       version: CURRENT_VERSION,
       versionLabel: CURRENT_VERSION_LABEL,
-      date: '2026-12-02',
+      date: '2026-12-03',
       author: SYSTEM_AUTHOR,
-      title: 'مراجعة جودة الطباعة الورقية (A4 RTL) وتصدير التقارير والامتحانات مع اللوحات المتجهية SVG والتحقق الشامل أوفلاين ومراجعة حلول الإنجليزية (v6.6.0)',
+      title: 'التدقيق الشامل لحلول التمارين والامتحانات والاختبارات في بقية المواد الثماني وإصلاح تكرار إشعار التحديث (v6.7.0)',
       whatsNew: [
-        'ترقية محرك الطباعة الورقية (A4 RTL) وإصلاح تسرّب الوضع الليلي، وتضمين اللوحات المتجهية SVG بدقة كاملة في الدروس والمراجعات والاختبارات والامتحانات.',
-        'تطوير محرك التصدير المستقل أوفلاين (HTML / CSV / JSON) وإصلاح ربط الحالة النشطة وتضمين SVG وخيارات تصدير الامتحان أبيض أو محلولاً.',
-        'تعزيز التحقق أوفلاين 100% (sw.js) ومراجعة وتصحيح 25 ملاحظة في حلول تمارين ونماذج امتحانات اللغة الإنجليزية.'
+        'مراجعة وتدقيق حلول تمارين ونماذج امتحانات واختبارات بقية المواد الثماني (العربية بجزأيها، الإسلامية، الفيزياء، الرياضيات، الاجتماعيات، الكيمياء، والأحياء) وتصحيح الملاحظات العلمية واللغوية والمنهجية.',
+        'إزالة وسوم الماركداون الخام وتكرار عبارة «الحل النموذجي:» ومواءمة نصوص الامتحانات والاختبارات مع المنهج العراقي المعتمد.',
+        'إصلاح تكرار إشعار التحديث ونافذة «ما الجديد / فهمت» بانتظار اكتمال عامل الخدمة وإعادة التحميل مرة واحدة فقط.'
       ],
       history: [
+        {
+          version: '6.6.0',
+          versionLabel: 'v6.6.0',
+          date: '2026-12-02',
+          title: 'مراجعة جودة الطباعة الورقية (A4 RTL) وتصدير التقارير والامتحانات مع اللوحات المتجهية SVG والتحقق الشامل أوفلاين ومراجعة حلول الإنجليزية (v6.6.0)',
+          notes: [
+            'ترقية محرك الطباعة الورقية (A4 RTL) وتطوير التصدير أوفلاين وتعزيز sw.js ومراجعة حلول اللغة الإنجليزية.'
+          ]
+        },
         {
           version: '6.5.0',
           versionLabel: 'v6.5.0',
@@ -1012,14 +1065,15 @@ function toggleWhatsNewHistory() {
 }
 
 function checkWhatsNewOnStartup() {
+  if (_whatsNewStartupScheduled) return;
   const lastSeen = localStorage.getItem(LAST_SEEN_VERSION_KEY);
-  if (!lastSeen) {
+  if (!lastSeen || compareVersions(CURRENT_VERSION, lastSeen) > 0) {
+    _whatsNewStartupScheduled = true;
     setTimeout(() => {
-      showWhatsNewModal();
-    }, 1200);
-  } else if (compareVersions(CURRENT_VERSION, lastSeen) > 0) {
-    setTimeout(() => {
-      showWhatsNewModal();
+      const currentLastSeen = localStorage.getItem(LAST_SEEN_VERSION_KEY);
+      if (!currentLastSeen || compareVersions(CURRENT_VERSION, currentLastSeen) > 0) {
+        showWhatsNewModal();
+      }
     }, 1200);
   }
 }
@@ -1029,7 +1083,7 @@ window.addEventListener('DOMContentLoaded', initApp);
 // تسجيل Service Worker وتفعيل المراقبة اللحظية للتحديثات
 if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js')
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
       .then(reg => {
         console.log('PWA Service Worker registered:', reg.scope);
 
@@ -1057,7 +1111,7 @@ if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || win
 
     let refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!refreshing) {
+      if (!refreshing && _isApplyingSystemUpdate) {
         refreshing = true;
         window.location.reload();
       }

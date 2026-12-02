@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v6.6.0';
+const CACHE_NAME = 'interactive-edu-pwa-v6.7.0';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
 const ASSETS_TO_CACHE = [
   './',
@@ -52,7 +52,6 @@ const ASSETS_TO_CACHE = [
 
 // تثبيت Service Worker وتخزين الموارد الأساسية فوراً مع فرض جلب أحدث نسخة بدون كاش
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[Service Worker] Caching core PWA assets with reload:', CACHE_NAME);
@@ -206,20 +205,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // لباقي الموارد الثابتة (بيانات المناهج والأيقونات): Cache-First ضمن مخزن هذا التطبيق فقط مع تحديث بالخلفية
+  // لباقي الموارد الثابتة (بيانات المناهج والأيقونات): Cache-First ضمن مخزن هذا الإصدار الموثّق
   event.respondWith(
     caches.match(event.request, { cacheName: CACHE_NAME }).then((cachedResponse) => {
       if (cachedResponse) {
-        fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, networkResponse);
-            });
-          }
-        }).catch(() => {/* Offline */});
         return cachedResponse;
       }
-      return fetch(event.request).then((networkResponse) => {
+      return fetch(event.request, { cache: 'no-cache' }).then((networkResponse) => {
         if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
           return networkResponse;
         }
