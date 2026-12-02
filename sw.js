@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v6.4.0';
+const CACHE_NAME = 'interactive-edu-pwa-v6.5.0';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
 const ASSETS_TO_CACHE = [
   './',
@@ -24,6 +24,7 @@ const ASSETS_TO_CACHE = [
   './js/app.js',
   './curriculum_chapter_quizzes.js',
   './curriculum_data.js',
+  './curriculum_diagrams_english.js',
   './curriculum_data_arabic.js',
   './curriculum_diagrams_arabic.js',
   './curriculum_data_islamic.js',

@@ -569,7 +569,7 @@ main {
 /* Study Atmosphere & Visual Cards */
 .study-atmosphere-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.35rem;
   margin-bottom: 2rem;
 }
@@ -1272,7 +1272,7 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
 /* شبكة المناهج */
 .curriculums-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -2166,7 +2166,7 @@ html[data-theme="dark"] .chunk-section-subtitle {
 /* قسم القواعد المهمة */
 .grammar-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
   margin-top: 1.25rem;
 }
@@ -2869,7 +2869,7 @@ html[data-theme="dark"] .chunk-section-subtitle {
 
 .subject-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -3809,6 +3809,7 @@ button.chapter-quiz-tree-item {
   padding: 1rem 1.25rem;
   background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
   border-bottom: 1px solid var(--slate-200);
+  flex-shrink: 0;
 }
 
 .modal-close-circle {
@@ -3839,6 +3840,7 @@ button.chapter-quiz-tree-item {
   align-items: center;
   padding: 0.85rem 1.25rem 0.65rem;
   background: #ffffff;
+  flex-shrink: 0;
 }
 
 .global-search-input-wrap {
@@ -3902,8 +3904,10 @@ button.chapter-quiz-tree-item {
 
 .global-search-type-filters {
   display: flex;
+  align-items: center;
+  flex-shrink: 0;
   gap: 0.45rem;
-  padding: 0.25rem 1.25rem 0.75rem;
+  padding: 0.35rem 1.25rem 0.75rem;
   overflow-x: auto;
   scrollbar-width: none;
   border-bottom: 1px solid var(--slate-200);
@@ -3923,6 +3927,7 @@ button.chapter-quiz-tree-item {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -3987,6 +3992,7 @@ button.chapter-quiz-tree-item {
   font-size: 0.78rem;
   color: var(--slate-600);
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .search-inline-link {
@@ -4345,6 +4351,11 @@ svg {
 @media (max-width: 768px) {
   body {
     padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    overflow-x: clip;
+  }
+
+  main {
+    overflow-x: clip;
   }
 
   .nav-container {
@@ -4596,9 +4607,57 @@ svg {
   .math-diagram-media-card,
   .physics-diagram-media-card,
   .chemistry-diagram-media-card,
-  .biology-diagram-media-card {
+  .biology-diagram-media-card,
+  .social-diagram-media-card,
+  .islamic-diagram-media-card,
+  .arabic-diagram-media-card,
+  .english-diagram-media-card,
+  .diagram-gallery-card {
     padding: 0.65rem !important;
     overflow: hidden !important;
+  }
+
+  .inline-svg-header {
+    padding: 0.4rem 0.55rem;
+    gap: 0.4rem;
+  }
+
+  .inline-svg-zoom-btn {
+    min-height: 34px;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .inline-svg-canvas {
+    padding: 0.3rem;
+  }
+
+  #diagramViewerSvgWrapper {
+    padding: 0.5rem 0.3rem !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #diagramsGalleryModal .modal-flex-shell {
+    height: 92dvh !important;
+  }
+
+  #diagramViewerModalTitle {
+    font-size: 0.96rem !important;
+    line-height: 1.45;
+  }
+
+  #diagramsGalleryFilterTabs {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .context-nav-bar,
+  .focused-section-bar {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .focused-section-tools {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .phy-math-block {
@@ -4666,6 +4725,19 @@ svg {
 
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .grammar-card {
+    padding: 0.9rem;
+  }
+
+  .grammar-example-item {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .grammar-quick-test > div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
   }
 }
 
@@ -6147,6 +6219,8 @@ html[data-theme="dark"] [style*="background: #eff6ff"] {
 html[data-theme="dark"] [style*="background: #f0fdf4"],
 html[data-theme="dark"] [style*="background: #ecfdf5"],
 html[data-theme="dark"] [style*="background: #dcfce7"],
+html[data-theme="dark"] [style*="background: #d1fae5"],
+html[data-theme="dark"] [style*="background: #a7f3d0"],
 html[data-theme="dark"] [style*="background: #f0fdfa"],
 html[data-theme="dark"] [style*="background: #e6fffa"],
 html[data-theme="dark"] [style*="background: #ccfbf1"] {
@@ -6156,6 +6230,9 @@ html[data-theme="dark"] [style*="background: #ccfbf1"] {
 
 html[data-theme="dark"] [style*="background: #f0f9ff"],
 html[data-theme="dark"] [style*="background: #e0f2fe"],
+html[data-theme="dark"] [style*="background: #dbeafe"],
+html[data-theme="dark"] [style*="background: #bfdbfe"],
+html[data-theme="dark"] [style*="background: #c7d2fe"],
 html[data-theme="dark"] [style*="background: #ecfeff"] {
   background-color: #10263b !important;
   color: #bae6fd !important;
@@ -6171,15 +6248,22 @@ html[data-theme="dark"] [style*="background: #fdf4ff"] {
 html[data-theme="dark"] [style*="background: #fffbeb"],
 html[data-theme="dark"] [style*="background: #fefce8"],
 html[data-theme="dark"] [style*="background: #fef3c7"],
+html[data-theme="dark"] [style*="background: #fde68a"],
 html[data-theme="dark"] [style*="background: #fffdf5"] {
   background-color: #2b2112 !important;
   color: #fde68a !important;
 }
 
 html[data-theme="dark"] [style*="background: #fef2f2"],
+html[data-theme="dark"] [style*="background: #fee2e2"],
 html[data-theme="dark"] [style*="background: #fff1f2"] {
   background-color: #2f151b !important;
   color: #fecdd3 !important;
+}
+
+html[data-theme="dark"] [style*="background: #e2e8f0"] {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
 }
 
 html[data-theme="dark"] [style*="linear-gradient(180deg, #ffffff"],
@@ -6209,6 +6293,11 @@ html[data-theme="dark"] [style*="color: #065f46"],
 html[data-theme="dark"] [style*="color: #166534"],
 html[data-theme="dark"] [style*="color: #14532d"],
 html[data-theme="dark"] [style*="color: #15803d"],
+html[data-theme="dark"] [style*="color: #16a34a"],
+html[data-theme="dark"] [style*="color: #059669"],
+html[data-theme="dark"] [style*="color: #047857"],
+html[data-theme="dark"] [style*="color: #0f766e"],
+html[data-theme="dark"] [style*="color: #0d9488"],
 html[data-theme="dark"] [style*="color: #115e59"],
 html[data-theme="dark"] [style*="color: #134e4a"] {
   color: #6ee7b7 !important;
@@ -6217,11 +6306,13 @@ html[data-theme="dark"] [style*="color: #134e4a"] {
 html[data-theme="dark"] [style*="color: #075985"],
 html[data-theme="dark"] [style*="color: #0c4a6e"],
 html[data-theme="dark"] [style*="color: #0369a1"],
+html[data-theme="dark"] [style*="color: #0284c7"],
 html[data-theme="dark"] [style*="color: #0e7490"],
 html[data-theme="dark"] [style*="color: #1e40af"],
 html[data-theme="dark"] [style*="color: #1d4ed8"],
 html[data-theme="dark"] [style*="color: #3730a3"],
-html[data-theme="dark"] [style*="color: #4338ca"] {
+html[data-theme="dark"] [style*="color: #4338ca"],
+html[data-theme="dark"] [style*="color: #4f46e5"] {
   color: #93c5fd !important;
 }
 
@@ -6235,7 +6326,8 @@ html[data-theme="dark"] [style*="color: #7e22ce"] {
 html[data-theme="dark"] [style*="color: #78350f"],
 html[data-theme="dark"] [style*="color: #92400e"],
 html[data-theme="dark"] [style*="color: #854d0e"],
-html[data-theme="dark"] [style*="color: #b45309"] {
+html[data-theme="dark"] [style*="color: #b45309"],
+html[data-theme="dark"] [style*="color: #d97706"] {
   color: #fcd34d !important;
 }
 
@@ -6244,12 +6336,20 @@ html[data-theme="dark"] [style*="color: #991b1b"] {
   color: #fda4af !important;
 }
 
-/* الحفاظ على وضوح الرسوم المتجهية العلمية (SVG) في الوضع الليلي */
+/* الحفاظ على وضوح الرسوم المتجهية العلمية (SVG) في الوضع الليلي مع راحة العين */
 html[data-theme="dark"] #diagramViewerSvgWrapper,
-html[data-theme="dark"] #lessonMediaVisualContainer [onclick*="DiagramModal"],
-html[data-theme="dark"] #diagramsGalleryGrid [onclick*="openDiagramViewerModal"] {
-  background-color: #e2e8f0 !important;
-  border-color: #64748b !important;
+html[data-theme="dark"] #lessonMediaVisualContainer div[onclick*="DiagramModal"],
+html[data-theme="dark"] #diagramsGalleryGrid div[onclick*="openDiagramViewerModal"] {
+  background-color: #dbe4ee !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"][data-dark-dim-media="true"] .inline-svg-canvas svg,
+html[data-theme="dark"][data-dark-dim-media="true"] #diagramViewerSvgWrapper svg,
+html[data-theme="dark"][data-dark-dim-media="true"] #diagramsGalleryGrid svg,
+html[data-theme="dark"][data-dark-dim-media="true"] #lessonMediaVisualContainer svg {
+  filter: brightness(0.88) contrast(1.04);
+  transition: filter 0.2s ease;
 }
 
 /* تخفيف سطوع صفحات الكتب المصورة ليلاً لراحة العين بدون قلب الألوان */
@@ -7486,6 +7586,17 @@ html[data-reduced-motion="true"] .portal-wave-card {
   display: block;
 }
 
+.diagram-gallery-card svg {
+  display: block;
+  width: 100%;
+  height: auto !important;
+}
+
+.grammar-unit-filters-bar > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 @media screen {
   html[data-theme="dark"] .inline-svg-card {
     background: #162033;
@@ -7504,7 +7615,7 @@ html[data-reduced-motion="true"] .portal-wave-card {
     border-color: #475569 !important;
   }
   html[data-theme="dark"] .inline-svg-canvas {
-    background: #f8fafc;
+    background: #dbe4ee;
   }
   html[data-theme="dark"] .inline-svg-meta {
     background: #1e293b !important;
@@ -7519,6 +7630,61 @@ html[data-reduced-motion="true"] .portal-wave-card {
   html[data-theme="dark"] .inline-svg-pill-zoom {
     background: #0f172a;
     color: #cbd5e1;
+  }
+  html[data-theme="dark"] .diagram-gallery-card,
+  html[data-theme="dark"] #diagramsGalleryGrid > div,
+  html[data-theme="dark"] .chunk-diagram-card,
+  html[data-theme="dark"] .english-diagram-media-card,
+  html[data-theme="dark"] .arabic-diagram-media-card,
+  html[data-theme="dark"] .islamic-diagram-media-card,
+  html[data-theme="dark"] .social-diagram-media-card,
+  html[data-theme="dark"] .math-diagram-media-card,
+  html[data-theme="dark"] .physics-diagram-media-card,
+  html[data-theme="dark"] .chemistry-diagram-media-card,
+  html[data-theme="dark"] .biology-diagram-media-card,
+  html[data-theme="dark"] #topicCardSec,
+  html[data-theme="dark"] .book-pages-media-card {
+    background-color: #162033 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .diagram-gallery-card h4,
+  html[data-theme="dark"] #diagramsGalleryGrid h4,
+  html[data-theme="dark"] .chunk-diagram-card strong,
+  html[data-theme="dark"] .grammar-unit-section-banner,
+  html[data-theme="dark"] .grammar-unit-section-banner div {
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .grammar-unit-section-banner {
+    background-color: #1a2442 !important;
+    border-color: #3b4b63 !important;
+  }
+  html[data-theme="dark"] #diagramsGallerySubtitle,
+  html[data-theme="dark"] #diagramViewerModalSubtitle,
+  html[data-theme="dark"] #unifiedReviewModalSubtitle {
+    color: #93c5fd !important;
+  }
+  html[data-theme="dark"] #diagramsGalleryModal button[onclick*="close"],
+  html[data-theme="dark"] #diagramViewerModal button[onclick*="close"],
+  html[data-theme="dark"] #bookPageModal button[onclick*="close"],
+  html[data-theme="dark"] #unifiedReviewsModal button[onclick*="close"] {
+    background: #1e293b !important;
+    border: 1px solid #475569 !important;
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .portal-wave-card-icon,
+  html[data-theme="dark"] .wave-meta-pill {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: #e0e7ff !important;
+  }
+  html[data-theme="dark"] .book-modal-nav-bar {
+    background: #111827 !important;
+    border-color: #293548 !important;
+  }
+  html[data-theme="dark"] #bookPageAudioStatusBanner {
+    background: rgba(16, 185, 129, 0.2) !important;
+    border-color: #059669 !important;
+    color: #a7f3d0 !important;
   }
 }
 

@@ -31,7 +31,7 @@ window.ReportManager = (() => {
       globalKey: 'CURRICULUM_DATA',
       rulesKey: 'GRAMMAR_RULES',
       examMode: 'en',
-      diagramsKey: null,
+      diagramsKey: 'ENGLISH_DIAGRAMS',
       declaredLessons: 84,
       declaredPages: 120,
       declaredActivityPages: 127
@@ -491,7 +491,7 @@ window.ReportManager = (() => {
         const missingEngSb = [40, 42, 81, 83, 84, 85].filter(p => !referencedPages.has(p));
         const hasEnReviewModal = typeof openEnglishReviewsModal === 'function';
         if (missingEngSb.length === 0 && hasEnReviewModal) {
-          gaps.push(`تغطية كاملة 100%؛ أغنى مادة تفاعلياً (${answeredQuestionsCount} سؤالاً مجاباً عبر ${exerciseCardsCount} بطاقة و124/127 صفحة نشاط)، مع ربط جميع صفحات المحتوى الـ ${referencedPages.size} من كتاب الطالب (ص 4–120) وفتحها وتمارين الكراس من نافذة المراجعات الموحدة.`);
+          gaps.push(`تغطية كاملة 100%؛ أغنى مادة تفاعلياً (${answeredQuestionsCount} سؤالاً مجاباً عبر ${exerciseCardsCount} بطاقة و124/127 صفحة نشاط)، مع ربط جميع صفحات المحتوى الـ ${referencedPages.size} من كتاب الطالب (ص 4–120) وفتحها وتمارين الكراس من نافذة المراجعات الموحدة مع ${diagramsCount} لوحة وبطاقة متجهية SVG.`);
         } else {
           gaps.push(`فجوات ربط في اللغة الإنجليزية: صفحات غير مرتبطة (${missingEngSb.length}) أو نافذة المراجعات غير مفعلة.`);
         }
@@ -1157,7 +1157,7 @@ window.ReportManager = (() => {
               ${q.branchC ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchC.title)}</strong>${(q.branchC.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
               ${Array.isArray(q.items) ? q.items.map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('') : ''}
               ${withSol && (q.answer || q.solution) ? `<div class="report-q-ans" style="margin-top:0.6rem;"><strong>الجواب النموذجي:</strong><div>${formatPhysicsMathSafeHTML(q.answer || q.solution)}</div>${(() => {
-                const examModeMap = { ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
+                const examModeMap = { en: 3, ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
                 const examCurrId = examModeMap[ctx.mode] || null;
                 if (!examCurrId || !window.InlineDiagramEngine) return '';
                 return window.InlineDiagramEngine.resolveForExamQuestion(examCurrId, q).map(d => window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' })).join('');
@@ -1297,7 +1297,7 @@ window.ReportManager = (() => {
   async function printCurrentLesson(withSolutions = true) {
     const currId = Number((window.appData && window.appData.currentCurriculumId) || 3);
     if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(currId)) {
-      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
+      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
     }
     const html = buildReportDocumentBodyHTML('lesson', { withSolutions });
     printPrintableReportDocument(html);
@@ -1358,7 +1358,7 @@ window.ReportManager = (() => {
       .report-pill.ok { background: #dcfce7; color: #166534; }
       .report-pill.warn { background: #fef3c7; color: #92400e; }
       .report-pill.bad { background: #fee2e2; color: #991b1b; }
-      .report-gaps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+      .report-gaps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
       .report-gap-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem 0.9rem; background: #f8fafc; break-inside: avoid; }
       .report-gap-title { font-weight: 800; margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
       .report-gap-card ul { margin: 0; padding-inline-start: 1.15rem; font-size: 0.8rem; color: #334155; }
@@ -1590,7 +1590,7 @@ window.ReportManager = (() => {
         if (bodyEl && window.CurriculumLoader.renderLoadingHTML) {
           bodyEl.innerHTML = window.CurriculumLoader.renderLoadingHTML('بيانات الدرس الحالي');
         }
-        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
+        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
       }
     }
 

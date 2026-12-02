@@ -11,6 +11,7 @@ window.InlineDiagramEngine = (() => {
   const MAX_CUSTOM_REGISTRY = 400;
 
   const SUBJECT_META = {
+    3: { key: 'english', icon: '📘', label: 'اللغة الإنجليزية', accent: '#4f46e5', bg: '#eef2ff', border: '#c7d2fe', dark: '#3730a3' },
     4: { key: 'arabic', icon: '🖋️', label: 'اللغة العربية', accent: '#b45309', bg: '#fffbeb', border: '#fde68a', dark: '#92400e' },
     5: { key: 'arabic', icon: '🖋️', label: 'اللغة العربية', accent: '#b45309', bg: '#fffbeb', border: '#fde68a', dark: '#92400e' },
     6: { key: 'islamic', icon: '🕌', label: 'التربية الإسلامية', accent: '#047857', bg: '#ecfdf5', border: '#a7f3d0', dark: '#065f46' },
@@ -40,6 +41,7 @@ window.InlineDiagramEngine = (() => {
   }
 
   function getBankList(subjectKey) {
+    if (subjectKey === 'english') return window.ENGLISH_DIAGRAMS || [];
     if (subjectKey === 'arabic') return window.ARABIC_DIAGRAMS || [];
     if (subjectKey === 'islamic') return window.ISLAMIC_DIAGRAMS || [];
     if (subjectKey === 'physics') return window.PHYSICS_DIAGRAMS || [];
@@ -1551,8 +1553,248 @@ window.InlineDiagramEngine = (() => {
     };
   }
 
+  // =========================================================================
+  // 5هـ. محرك توليد المخططات التفاعلية المخصصة للغة الإنجليزية (currId === 3)
+  // =========================================================================
+
+  function tryBuildEnglishTenseTimelineSVG(qRaw, aRaw) {
+    const raw = stripTags(`${qRaw || ''} ${aRaw || ''}`);
+    const low = raw.toLowerCase();
+    const ar = normAr(raw);
+
+    let spec = null;
+    if (/\b(?:since|for)\b/.test(low) && /(present\s+perfect|have\s+\w+|has\s+\w+|lived|been|how\s+long|مضارع\s+تام|منذ|لمده)/.test(low + ' ' + ar)) {
+      spec = {
+        id: 'dyn_en_tense_pp',
+        accent: '#7c3aed',
+        bg: '#f5f3ff',
+        tenseEn: 'Present Perfect (For & Since)',
+        tenseAr: 'المضارع التام: نقطة البداية مقابل المدة',
+        formula: 'S + have / has + P.P.  •  since (point) / for (period)',
+        leftLabel: 'SINCE (بداية الحدث)',
+        leftEx: 'since 2018 / since I was born',
+        midLabel: 'FOR (طول المدة)',
+        midEx: 'for 3 years / for two hours',
+        rightLabel: 'NOW (مستمر للآن)',
+        rightEx: "I've lived here since 2018."
+      };
+    } else if (/(past\s+continuous|was\s+\w+ing|were\s+\w+ing|ماضي\s+مستمر)/.test(low + ' ' + ar) || (/\bwhen\b|\bwhile\b/.test(low) && /(was|were)/.test(low))) {
+      spec = {
+        id: 'dyn_en_tense_pc',
+        accent: '#d97706',
+        bg: '#fffbeb',
+        tenseEn: 'Past Continuous & Past Simple',
+        tenseAr: 'حدث طويل مستمر قطعه حدث قصير (When / While)',
+        formula: 'While + was/were + V-ing, V2  |  was/were + V-ing + when + V2',
+        leftLabel: 'WHILE / AS + مستمر',
+        leftEx: 'While I was walking...',
+        midLabel: 'WHEN + قاطع (V2)',
+        midEx: '...when I slipped and fell.',
+        rightLabel: 'القاعدة',
+        rightEx: 'was (I/he/she/it) • were (you/we/they)'
+      };
+    } else if (/\bused\s+to\b|\buse\s+to\b|الاعتياد\s+في\s+الماضي/.test(low + ' ' + ar)) {
+      spec = {
+        id: 'dyn_en_tense_used_to',
+        accent: '#b45309',
+        bg: '#fffbeb',
+        tenseEn: 'Used to (Past Habits vs Now)',
+        tenseAr: 'الاعتياد في الماضي وتغيّر الحال الآن',
+        formula: "(+) S + used to + V1  |  (-) didn't use to + V1  |  (?) Did + S + use to + V1?",
+        leftLabel: 'الإثبات (+)',
+        leftEx: 'I used to play for school.',
+        midLabel: 'النفي والسؤال (-/?)',
+        midEx: "didn't use to / Did ... use to?",
+        rightLabel: 'الحاضر (Now)',
+        rightEx: 'but now + Present Simple'
+      };
+    } else if (/\bgoing\s+to\b|المستقبل\s+المخطط/.test(low + ' ' + ar)) {
+      spec = {
+        id: 'dyn_en_tense_going_to',
+        accent: '#0284c7',
+        bg: '#f0f9ff',
+        tenseEn: 'Future: be going to (+ When)',
+        tenseAr: 'الخطط المستقبلية المؤكدة والتنبؤ بدليل',
+        formula: 'S + am/is/are + going to + V1  |  When + Present Simple, be going to',
+        leftLabel: 'الصيغة',
+        leftEx: 'am / is / are + going to + V1',
+        midLabel: 'مع When',
+        midEx: 'When I finish, I am going to...',
+        rightLabel: 'تنبيه مهم',
+        rightEx: 'لا نضع will بعد When أبداً!'
+      };
+    } else if (/(present\s+simple|present\s+continuous|past\s+simple|مضارع\s+بسيط|مضارع\s+مستمر|ماضي\s+بسيط)/.test(low + ' ' + ar)) {
+      const isPresCont = /(present\s+continuous|مضارع\s+مستمر)/.test(low + ' ' + ar);
+      const isPastSimp = /(past\s+simple|ماضي\s+بسيط)/.test(low + ' ' + ar);
+      spec = isPresCont ? {
+        id: 'dyn_en_tense_pr_c',
+        accent: '#4f46e5',
+        bg: '#eef2ff',
+        tenseEn: 'Present Continuous Tense',
+        tenseAr: 'زمن المضارع المستمر (الحدث الآن)',
+        formula: 'S + am / is / are + V-ing  (now, at the moment, Look!)',
+        leftLabel: 'الإثبات',
+        leftEx: 'We are writing an article now.',
+        midLabel: 'النفي والسؤال',
+        midEx: "isn't / aren't + V-ing | Is/Are + S...?",
+        rightLabel: 'الدلالات',
+        rightEx: 'now, today, at the moment'
+      } : isPastSimp ? {
+        id: 'dyn_en_tense_past_s',
+        accent: '#dc2626',
+        bg: '#fef2f2',
+        tenseEn: 'Past Simple Tense',
+        tenseAr: 'زمن الماضي البسيط (حدث منتهٍ)',
+        formula: "S + V2 (ed / irregular)  |  (-) didn't + V1  |  (?) Did + S + V1?",
+        leftLabel: 'الإثبات',
+        leftEx: 'walked / went / wrote / saw',
+        midLabel: 'النفي والسؤال',
+        midEx: "didn't + V1  |  Did + S + V1?",
+        rightLabel: 'الدلالات',
+        rightEx: 'yesterday, last, ago, in 1926'
+      } : {
+        id: 'dyn_en_tense_pr_s',
+        accent: '#059669',
+        bg: '#ecfdf5',
+        tenseEn: 'Present Simple Tense',
+        tenseAr: 'زمن المضارع البسيط (العادات والحقائق)',
+        formula: "S + V1 / V-s(es)  |  (-) don't / doesn't + V1",
+        leftLabel: 'He / She / It',
+        leftEx: 'adds -s / -es (works, goes)',
+        midLabel: 'I / You / We / They',
+        midEx: 'base V1 (work, go)',
+        rightLabel: 'ظروف التكرار',
+        rightEx: 'always, usually, often, never'
+      };
+    }
+
+    if (!spec) return null;
+    const body = `
+      <rect x="24" y="54" width="592" height="30" rx="7" fill="${spec.bg}" stroke="${spec.accent}" stroke-width="1.2"/>
+      <text x="320" y="73" fill="${spec.accent}" font-size="11.5" font-weight="800" text-anchor="middle">${escSvg(spec.tenseAr)} — ${escSvg(spec.formula)}</text>
+
+      <rect x="24" y="96" width="186" height="82" rx="9" fill="#ffffff" stroke="${spec.accent}" stroke-width="1.5"/>
+      <text x="117" y="118" fill="${spec.accent}" font-size="11.5" font-weight="800" text-anchor="middle">${escSvg(spec.leftLabel)}</text>
+      <text x="117" y="148" fill="#1e293b" font-size="10.8" font-weight="700" text-anchor="middle">${escSvg(spec.leftEx)}</text>
+
+      <rect x="227" y="96" width="186" height="82" rx="9" fill="#ffffff" stroke="${spec.accent}" stroke-width="1.5"/>
+      <text x="320" y="118" fill="${spec.accent}" font-size="11.5" font-weight="800" text-anchor="middle">${escSvg(spec.midLabel)}</text>
+      <text x="320" y="148" fill="#1e293b" font-size="10.8" font-weight="700" text-anchor="middle">${escSvg(spec.midEx)}</text>
+
+      <rect x="430" y="96" width="186" height="82" rx="9" fill="#ffffff" stroke="${spec.accent}" stroke-width="1.5"/>
+      <text x="523" y="118" fill="${spec.accent}" font-size="11.5" font-weight="800" text-anchor="middle">${escSvg(spec.rightLabel)}</text>
+      <text x="523" y="148" fill="#1e293b" font-size="10.8" font-weight="700" text-anchor="middle">${escSvg(spec.rightEx)}</text>
+    `;
+    return {
+      id: spec.id,
+      subjectKey: 'english',
+      category: 'الأزمنة الإنجليزية',
+      title: `خط الزمن السريع: ${spec.tenseEn}`,
+      formula: spec.formula,
+      summary: spec.tenseAr,
+      keyPoints: [spec.leftEx, spec.midEx, spec.rightEx],
+      svg: svgShell(640, 215, spec.accent, spec.tenseEn, body, 'اللغة الإنجليزية'),
+      isDynamic: true
+    };
+  }
+
+  function tryBuildEnglishPassiveTransformSVG(qRaw, aRaw) {
+    const raw = stripTags(`${qRaw || ''} ${aRaw || ''}`);
+    const low = raw.toLowerCase();
+    const ar = normAr(raw);
+    if (!/(passive|مبني للمجهول|\bis\s+written\b|\bis\s+sent\b|\bare\s+printed\b|\bwas\s+invented\b|\bcan\s+be\s+used\b)/.test(low + ' ' + ar)) {
+      return null;
+    }
+    const isPast = /(past\s+passive|\bwas\b|\bwere\b|1926|invented|ماضي)/.test(low + ' ' + ar);
+    const isModal = /(can\s+be|can't\s+be|cannot\s+be|الناقص)/.test(low + ' ' + ar);
+    const activeEx = isModal ? 'People can use mobile phones anywhere.' : (isPast ? 'Baird invented television in 1926.' : 'A reporter writes an article in Cairo.');
+    const passiveEx = isModal ? 'Mobile phones can be used anywhere.' : (isPast ? 'Television was invented in 1926.' : 'An article is written in Cairo.');
+    const ruleFormula = isModal ? 'Object + can / can\'t + be + P.P.' : (isPast ? 'Object + was / were + P.P.' : 'Object + is / are + P.P.');
+
+    const body = `
+      <rect x="28" y="60" width="246" height="86" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="151" y="82" fill="#991b1b" font-size="11.5" font-weight="800" text-anchor="middle">1. Active (المبني للمعلوم)</text>
+      <text x="151" y="108" fill="#1e293b" font-size="10.8" font-weight="700" text-anchor="middle">${escSvg(activeEx)}</text>
+      <text x="151" y="130" fill="#64748b" font-size="10" text-anchor="middle">Subject + Verb + Object</text>
+
+      <text x="320" y="110" fill="#7c3aed" font-size="22" font-weight="900" text-anchor="middle">➔</text>
+
+      <rect x="366" y="60" width="246" height="86" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+      <text x="489" y="82" fill="#065f46" font-size="11.5" font-weight="800" text-anchor="middle">2. Passive (المبني للمجهول)</text>
+      <text x="489" y="108" fill="#047857" font-size="10.8" font-weight="800" text-anchor="middle">${escSvg(passiveEx)}</text>
+      <text x="489" y="130" fill="#334155" font-size="10" font-weight="700" text-anchor="middle">${escSvg(ruleFormula)}</text>
+
+      <rect x="28" y="158" width="584" height="30" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
+      <text x="320" y="177" fill="#5b21b6" font-size="11" font-weight="800" text-anchor="middle">القاعدة: نبدأ بالمفعول به + فعل الكينونة (is/are • was/were • can be) + التصريف الثالث (P.P.)</text>
+    `;
+    return {
+      id: `dyn_en_passive_${isModal ? 'can' : (isPast ? 'past' : 'pres')}`,
+      subjectKey: 'english',
+      category: 'الأزمنة الإنجليزية',
+      title: 'مخطط التحويل إلى المبني للمجهول (Active ➔ Passive)',
+      formula: ruleFormula,
+      summary: 'تحويل الجملة من المعلوم إلى المجهول بتقديم المفعول به واستعمال التصريف الثالث (P.P.).',
+      keyPoints: [activeEx, passiveEx],
+      svg: svgShell(640, 220, '#7c3aed', 'Passive Voice Transformation — التحويل للمبني للمجهول', body, 'اللغة الإنجليزية'),
+      isDynamic: true
+    };
+  }
+
+  function tryBuildEnglishModalMeterSVG(qRaw, aRaw) {
+    const raw = stripTags(`${qRaw || ''} ${aRaw || ''}`);
+    const low = raw.toLowerCase();
+    const ar = normAr(raw);
+    if (!/(should|shouldn't|must|mustn't|have\s+to|has\s+to|\bmay\b|\bmight\b|الزام|نصيحه|احتماليه)/.test(low + ' ' + ar)) {
+      return null;
+    }
+    const body = `
+      <rect x="24" y="58" width="142" height="106" rx="9" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="95" y="80" fill="#0369a1" font-size="12" font-weight="900" text-anchor="middle">May / Might</text>
+      <text x="95" y="102" fill="#475569" font-size="10.2" text-anchor="middle">احتمال (25%)</text>
+      <text x="95" y="128" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">Sea levels may</text>
+      <text x="95" y="144" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">rise in future.</text>
+
+      <rect x="174" y="58" width="142" height="106" rx="9" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="245" y="80" fill="#15803d" font-size="12" font-weight="900" text-anchor="middle">Should / Shouldn't</text>
+      <text x="245" y="102" fill="#475569" font-size="10.2" text-anchor="middle">نصيحة (55%)</text>
+      <text x="245" y="128" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">You should eat</text>
+      <text x="245" y="144" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">healthy food.</text>
+
+      <rect x="324" y="58" width="142" height="106" rx="9" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="395" y="80" fill="#b45309" font-size="12" font-weight="900" text-anchor="middle">Have / Has to</text>
+      <text x="395" y="102" fill="#475569" font-size="10.2" text-anchor="middle">واجب مهني (80%)</text>
+      <text x="395" y="128" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">A pilot has to</text>
+      <text x="395" y="144" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">check the plane.</text>
+
+      <rect x="474" y="58" width="142" height="106" rx="9" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+      <text x="545" y="80" fill="#b91c1c" font-size="12" font-weight="900" text-anchor="middle">Must / Mustn't</text>
+      <text x="545" y="102" fill="#475569" font-size="10.2" text-anchor="middle">إلزام صارم (100%)</text>
+      <text x="545" y="128" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">You mustn't drop</text>
+      <text x="545" y="144" fill="#1e293b" font-size="10" font-weight="700" text-anchor="middle">litter in rivers.</text>
+
+      <text x="320" y="182" fill="#065f46" font-size="10.8" font-weight="800" text-anchor="middle">جميعها يُتبع دائماً بالفعل المجرد (Infinitive V1) بدون (to) ما عدا (have to)</text>
+    `;
+    return {
+      id: 'dyn_en_modals_meter',
+      subjectKey: 'english',
+      category: 'القواعد والوظائف',
+      title: 'مقياس قوة الأفعال الناقصة (May/Might < Should < Have to < Must)',
+      formula: 'May/Might (possibility) < Should (advice) < Have to (duty) < Must (strict rule) + V1',
+      summary: 'مقارنة سريعة بين الاحتمال والنصيحة والواجب المهني والإلزام القاطع.',
+      keyPoints: ['may/might للاحتمال، should للنصيحة، have to للواجب، must للقوانين الصارمة.'],
+      svg: svgShell(640, 212, '#047857', 'Modal Verbs Comparison — مقارنة الأفعال الناقصة', body, 'اللغة الإنجليزية'),
+      isDynamic: true
+    };
+  }
+
   function tryBuildDynamicDiagram(currId, qRaw, aRaw) {
     const id = Number(currId);
+    if (id === 3) {
+      return tryBuildEnglishPassiveTransformSVG(qRaw, aRaw)
+        || tryBuildEnglishTenseTimelineSVG(qRaw, aRaw)
+        || tryBuildEnglishModalMeterSVG(qRaw, aRaw)
+        || null;
+    }
     if (id === 4 || id === 5) {
       return tryBuildArabicMizanSarfiSVG(qRaw, aRaw) || null;
     }
@@ -1597,6 +1839,26 @@ window.InlineDiagramEngine = (() => {
   // =========================================================================
 
   const BANK_TOPIC_RULES = {
+    english: [
+      { id: 'diag_en_tenses_master_timeline', kw: ['master', 'tenses', 'timeline', 'الازمنه', 'ملخص الازمنه', 'semester 2 master', 'خلاصه القواعد'] },
+      { id: 'diag_en_present_perfect_for_since', kw: ['for', 'since', 'present perfect', 'how long', 'المضارع التام', 'منذ', 'لمده', 'ashby'] },
+      { id: 'diag_en_past_simple_vs_continuous', kw: ['when', 'while', 'past continuous', 'past simple', 'embarrassing', 'الماضي المستمر', 'الماضي البسيط', 'jalal'] },
+      { id: 'diag_en_used_to_changes', kw: ['used to', 'use to', "didn't use to", 'الاعتياد في الماضي', 'changes', 'shy', 'confident'] },
+      { id: 'diag_en_passive_voice_suite', kw: ['passive', 'مبني للمجهول', 'is written', 'is sent', 'are printed', 'was invented', 'can be used', 'cairo to baghdad', 'baird', 'marconi'] },
+      { id: 'diag_en_future_going_to_when', kw: ['going to', 'be going to', "i'll", 'i will', 'making offers', 'career plans', 'المستقبل المخطط', 'العروض', 'firas', 'halla'] },
+      { id: 'diag_en_possessive_s_likes_who', kw: ['possessive', "boy's", "boys'", "children's", 'likes', 'dislikes', 'enjoy', 'hate', 'avoid', 'relative', 'who', 'التملك', 'ضمائر الوصل', 'المهن'] },
+      { id: 'diag_en_advice_obligation_modals', kw: ['should', "shouldn't", 'must', "mustn't", 'have to', 'has to', 'had to', 'may', 'might', 'imperatives', 'warmer world', 'aunt sally', 'الالزام', 'النصيحه', 'الاحتماليه'] },
+      { id: 'diag_en_quantifiers_healthy_diet', kw: ['too many', 'too much', 'a few', 'a little', 'a lot of', 'how often', 'frequency', 'quantifiers', 'aches', 'headache', 'earache', 'want', 'محددات الكميه', 'التكرار', 'الاوجاع', 'الغذاء الصحي'] },
+      { id: 'diag_en_sports_verbs_play_go_do', kw: ['play', 'go', 'do', 'judo', 'karate', 'swimming', 'cycling', 'athletics', 'gymnastics', 'olympic', 'sports centre', 'beat', 'draw', 'افعال الرياضات'] },
+      { id: 'diag_en_dictionary_communication_skills', kw: ['dictionary', 'abbreviations', 'noun', 'verb', 'adjective', 'adverb', 'headline', 'headlines', 'telephone', 'etiquette', 'timetable', '24-hour', 'agree', 'disagree', 'قاموس', 'العناوين الصحفيه', 'الهاتفيه'] },
+      { id: 'diag_en_writing_punctuation_intonation', kw: ['intonation', 'rising', 'falling', 'topic sentence', 'spidergram', 'punctuation', 'proofreading', 'limerick', 'aabba', 'نبرات الصوت', 'علامات الترقيم', 'الليمريك', 'المسوده'] },
+      { id: 'diag_en_story_london_tour', kw: ['london', 'thames', 'dukw', 'tour of london', 'amphibious', 'sinking', 'لندن', 'التيمز', 'الحافله البرمائيه', 'جوله في لندن'] },
+      { id: 'diag_en_story_stonehenge_camping', kw: ['stonehenge', 'camping', 'paolo', 'clara', 'alien', 'spaceships', 'sheep', 'ستونهنج', 'تخييم', 'الفضائيين', 'خراف'] },
+      { id: 'diag_en_story_munich_football', kw: ['munich', 'germany', 'girls team', 'under-12', 'football match', 'ميونيخ', 'المانيا', 'مباراه كره القدم', 'فتيات ميونيخ'] },
+      { id: 'diag_en_story_venice_gondola', kw: ['venice', 'gondola', 'canal', 'marcus', 'pizza', 'phone', 'sank', 'البندقيه', 'فينيسيا', 'الجندول', 'هاتف ماركوس'] },
+      { id: 'diag_en_story_alps_skiing', kw: ['alps', 'ski lift', 'skiing', 'ski race', 'accident', 'taking photos', 'جبال الالب', 'التزلج', 'المصعد'] },
+      { id: 'diag_en_story_paris_eiffel', kw: ['paris', 'eiffel', 'tower', 'use your hands', 'crowd', 'lift', 'برج ايفل', 'باريس', 'استخدم يديك'] }
+    ],
     math: [
       { id: 'diag_math_pythagoras', kw: ['فيثاغورس', 'الوتر', 'ضلعين قائمين', 'عكس نظريه فيثاغورس', 'مثلث قائم'] },
       { id: 'diag_math_distance_formula', kw: ['قانون المسافه', 'مسافه بين نقطتين', 'المسافه بين النقطتين'] },
@@ -1740,7 +2002,7 @@ window.InlineDiagramEngine = (() => {
 
   function hasVisualCue(textStr) {
     const c = normAr(stripTags(textStr));
-    return /(ارسم|رسم|مثل بيانيا|مثل على|مخطط|شكل|لوحه|بالرسم|توزيع الكتروني|بنيه الكترونيه|تشريح|تركيب|قارن|مقارنه|دوره|هرم|شجره|مراتب|خريطه|خرائط|موقع|تضاريس|مسار|هجره|غزوه|سلاسل|مضيق|اقاليم|شروط|اركان|مبطلات|سجود|تجويد|مد عارض|ميزان صرفي|اعراب|منادى|همزه|اوزان|جمع|مثنى|ممدود|منقوص|مقصور|ممنوع من الصرف)/.test(c);
+    return /(ارسم|رسم|مثل بيانيا|مثل على|مخطط|شكل|لوحه|بالرسم|توزيع الكتروني|بنيه الكترونيه|تشريح|تركيب|قارن|مقارنه|دوره|هرم|شجره|مراتب|خريطه|خرائط|موقع|تضاريس|مسار|هجره|غزوه|سلاسل|مضيق|اقاليم|شروط|اركان|مبطلات|سجود|تجويد|مد عارض|ميزان صرفي|اعراب|منادى|همزه|اوزان|جمع|مثنى|ممدود|منقوص|مقصور|ممنوع من الصرف|tense|timeline|passive|modal|quantifier|story|jad|johnny|london|stonehenge|munich|venice|gondola|alps|eiffel|paris|used to|going to|for and since|when and while|play.*go.*do|limerick|intonation|ازمنه|المضارع التام|الماضي المستمر|جاد وجوني|مبني للمجهول)/.test(c);
   }
 
   // واجهة الحلول النموذجية في الدروس والمراجعات والاختبارات التفاعلية
@@ -1874,7 +2136,7 @@ window.InlineDiagramEngine = (() => {
     }
 
     const isRtlFormula = Boolean(
-      diagram.formula && (
+      diagram.formula && subjectKey !== 'english' && (
         subjectKey === 'social' ||
         subjectKey === 'islamic' ||
         subjectKey === 'arabic' ||
@@ -1900,6 +2162,7 @@ window.InlineDiagramEngine = (() => {
     }
 
     const galleryMap = {
+      english: 'openAllEnglishDiagramsGallery()',
       arabic: 'openAllArabicDiagramsGallery()',
       islamic: 'openAllIslamicDiagramsGallery()',
       physics: 'openAllPhysicsDiagramsGallery()',
@@ -1911,6 +2174,7 @@ window.InlineDiagramEngine = (() => {
     const galleryAction = galleryMap[subjectKey] || 'openAllMathDiagramsGallery()';
     const badgeLabel = isDynamic ? 'رسم تفاعلي مخصص SVG' : 'لوحة توضيحية معتمدة SVG';
     const formulaLabelMap = {
+      english: '📘 القاعدة / الصيغة (Formula):',
       arabic: '🖋️ القاعدة النحوية / الإملائية:',
       islamic: '🕌 الخلاصة الشرعية / التجويدية:',
       social: '🌍 الخلاصة الجغرافية / التاريخية:',

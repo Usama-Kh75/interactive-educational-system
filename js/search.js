@@ -393,6 +393,7 @@ window.GlobalSearch = (() => {
     indexRulesList('rules_10', window.CHEMISTRY_RULES, 10, 'chem');
     indexRulesList('rules_11', window.BIOLOGY_RULES, 11, 'bio');
 
+    indexDiagramsList('diag_3', window.ENGLISH_DIAGRAMS, 3, 'english');
     indexDiagramsList('diag_4', window.ARABIC_DIAGRAMS, (d) => Number(d && d.currId) || 4, 'arabic');
     indexDiagramsList('diag_6', window.ISLAMIC_DIAGRAMS, 6, 'islamic');
     indexDiagramsList('diag_7', window.PHYSICS_DIAGRAMS, 7, 'physics');
@@ -432,7 +433,7 @@ window.GlobalSearch = (() => {
 
   function isEverythingIndexed() {
     const allBuiltinsLoaded = [3, 4, 5, 6, 7, 8, 9, 10, 11].every(id => CurriculumLoader.isCurriculumLoaded(id));
-    const allDiagsLoaded = ['arabic', 'islamic', 'physics', 'math', 'social', 'chemistry', 'biology'].every(k => CurriculumLoader.isDiagramsLoaded(k));
+    const allDiagsLoaded = ['english', 'arabic', 'islamic', 'physics', 'math', 'social', 'chemistry', 'biology'].every(k => CurriculumLoader.isDiagramsLoaded(k));
     return allBuiltinsLoaded && allDiagsLoaded && CurriculumLoader.isQuizzesLoaded();
   }
 

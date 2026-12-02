@@ -363,6 +363,7 @@ async function renderGrammarRules() {
         <button class="btn ${currentActiveGrammarFilter == 6 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(6, this)">الوحدة 6</button>
         <button class="btn ${currentActiveGrammarFilter == 7 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(7, this)">الوحدة 7</button>
         <button class="btn ${currentActiveGrammarFilter == 8 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(8, this)">الوحدة 8</button>
+        <button class="btn btn-sm" onclick="openAllEnglishDiagramsGallery()" style="background: #4f46e5; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(79,70,229,0.3); margin-right: 0.5rem;">🎨 استعراض أطلس المخططات والقصص (18 لوحة)</button>
       `;
     } else if (currentMode === 'ar') {
       filtersEl.innerHTML = `
@@ -797,6 +798,9 @@ async function renderGrammarRules() {
   }
 
   // القواعد الإنجليزية
+  if (window.CurriculumLoader && !window.CurriculumLoader.isDiagramsLoaded('english')) {
+    await window.CurriculumLoader.ensureDiagramsLoaded('english', { silent: true });
+  }
   const rules = window.GRAMMAR_RULES || [];
   const search = (document.getElementById('grammarSearchInput').value || '').toLowerCase().trim();
 
@@ -917,6 +921,23 @@ async function renderGrammarRules() {
         </div>
         <div id="gquiz-exp-${rule.id}" class="hidden" style="margin-top: 0.4rem; font-size: 0.72rem; padding: 0.35rem 0.5rem; border-radius: 4px;"></div>
       </div>
+      ${(() => {
+        let diag = null;
+        if (window.InlineDiagramEngine && window.ENGLISH_DIAGRAMS) {
+          diag = window.InlineDiagramEngine.resolveForAnswer({
+            currId: 3,
+            questionText: rule.title || '',
+            answerText: `${rule.formula || rule.rule || ''} ${rule.explanation || rule.summary || ''}`,
+            context: 'rule',
+            preferBank: true
+          });
+        }
+        return (diag && !diag.isDynamic && diag.id) ? `
+          <button type="button" class="btn btn-sm" onclick="openEnglishDiagramModal('${diag.id}')" style="background: #4f46e5; color: #ffffff; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(79,70,229,0.3); align-self: flex-start;">
+            <span>📘</span> عرض المخطط التوضيحي (${escapeHtml(diag.title.substring(0, 32))}...)
+          </button>
+        ` : '';
+      })()}
     `;
     container.appendChild(card);
   });

@@ -1200,6 +1200,28 @@ const DIAGRAM_MODAL_CONFIGS = {
       ['قواعد الجزء الثاني', 'قواعد الجزء الثاني']
     ],
     getList: () => window.ARABIC_DIAGRAMS || []
+  },
+  english: {
+    key: 'english',
+    galleryIcon: '📘',
+    viewerIcon: '📘',
+    galleryTitle: 'أطلس المخططات والبطاقات المتجهية للغة الإنجليزية',
+    gallerySubtitle: '18 لوحة وبطاقة متجهية تغطي الأزمنة والقواعد والوظائف وقصص جاد وجوني • إعداد المهندس أسامة خليل هاشم',
+    viewerDefaultTitle: 'المخطط / البطاقة التفاعلية للغة الإنجليزية',
+    viewerSubPrefix: 'منهج اللغة الإنجليزية (English for Iraq) • إعداد المهندس أسامة خليل هاشم',
+    summaryLabel: '💡 الخلاصة اللغوية والتطبيقية:',
+    formulaIcon: '📘',
+    formulaLabel: 'القاعدة / الصيغة (Formula):',
+    accentColor: '#4f46e5',
+    badgeBg: '#e0e7ff',
+    badgeText: '#3730a3',
+    categories: [
+      ['all', 'كل اللوحات والبطاقات (18)'],
+      ['الأزمنة الإنجليزية', '⏱️ الأزمنة (6)'],
+      ['القواعد والوظائف', '📘 القواعد والوظائف (6)'],
+      ['قصص جاد وجوني', '📖 قصص جاد وجوني (6)']
+    ],
+    getList: () => window.ENGLISH_DIAGRAMS || []
   }
 };
 
@@ -1261,20 +1283,21 @@ async function openDiagramViewerModal(subjectKey, diagId) {
   if (infoWrap) {
     const useMathFmt = (subjectKey === 'math' || subjectKey === 'physics' || subjectKey === 'chemistry' || subjectKey === 'biology') && typeof formatPhysicsMath === 'function';
     const fmtDiag = (s) => useMathFmt ? formatPhysicsMath(s) : s;
+    const isRtlForm = subjectKey !== 'english' && (subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
-      <div style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
+      <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
         <strong>${cfg.summaryLabel}</strong> ${fmtDiag(diag.summary)}
       </div>
       ${diag.formula ? `
-        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <div class="diagram-viewer-formula" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <span style="font-size: 1.1rem;">${cfg.formulaIcon}</span>
           <strong style="font-size: 0.85rem; color: #1d4ed8;">${cfg.formulaLabel}</strong>
-          <span dir="${(subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula) && !/[=→⇌]/.test(diag.formula))) ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${fmtDiag(diag.formula)}</span>
+          <span dir="${isRtlForm ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${fmtDiag(diag.formula)}</span>
         </div>
       ` : ''}
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.5rem;">
         ${(diag.keyPoints || []).map(pt => `
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.45rem 0.75rem; font-size: 0.78rem; color: #334155; line-height: 1.5;">
+          <div class="diagram-viewer-keypoint" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.45rem 0.75rem; font-size: 0.78rem; color: #334155; line-height: 1.5;">
             <span style="color: ${cfg.accentColor}; font-weight: 800;">✔️</span> ${fmtDiag(pt)}
           </div>
         `).join('')}
@@ -1317,23 +1340,24 @@ function openCustomDiagramViewerModal(diag) {
 
   if (infoWrap) {
     const fmtDiag = (s) => (typeof formatPhysicsMath === 'function') ? formatPhysicsMath(s) : s;
+    const isRtlCustomForm = subjectKey !== 'english' && (subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
       ${diag.summary ? `
-        <div style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
+        <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
           <strong>${cfg.summaryLabel}</strong> ${fmtDiag(diag.summary)}
         </div>
       ` : ''}
       ${diag.formula ? `
-        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <div class="diagram-viewer-formula" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <span style="font-size: 1.1rem;">${cfg.formulaIcon}</span>
           <strong style="font-size: 0.85rem; color: #1d4ed8;">${cfg.formulaLabel}</strong>
-          <span dir="${(subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula) && !/[=→⇌]/.test(diag.formula))) ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${escapeHtml(diag.formula)}</span>
+          <span dir="${isRtlCustomForm ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${escapeHtml(diag.formula)}</span>
         </div>
       ` : ''}
       ${(diag.keyPoints && diag.keyPoints.length > 0) ? `
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.5rem;">
           ${diag.keyPoints.map(pt => `
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.45rem 0.75rem; font-size: 0.78rem; color: #334155; line-height: 1.5;">
+            <div class="diagram-viewer-keypoint" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.45rem 0.75rem; font-size: 0.78rem; color: #334155; line-height: 1.5;">
               <span style="color: ${cfg.accentColor}; font-weight: 800;">✔️</span> ${fmtDiag(pt)}
             </div>
           `).join('')}
@@ -1448,7 +1472,7 @@ function renderUnifiedDiagramsGrid() {
 
   const useGridMathFmt = (cfg.key === 'math' || cfg.key === 'physics' || cfg.key === 'chemistry' || cfg.key === 'biology') && typeof formatPhysicsMath === 'function';
   grid.innerHTML = list.map(diag => `
-    <div style="background: white; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="diagram-gallery-card" style="background: white; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
           <span class="badge" style="background: ${cfg.badgeBg}; color: ${cfg.badgeText}; font-size: 0.7rem; font-weight: 800;">${diag.category}</span>
@@ -1504,3 +1528,8 @@ function openArabicDiagramModal(diagId) { return openDiagramViewerModal('arabic'
 function closeArabicDiagramModal() { closeDiagramViewerModal(); }
 function openAllArabicDiagramsGallery(filterCat) { return openDiagramsGalleryModal('arabic', filterCat); }
 function closeAllArabicDiagramsGallery() { closeDiagramsGalleryModal(); }
+
+function openEnglishDiagramModal(diagId) { return openDiagramViewerModal('english', diagId); }
+function closeEnglishDiagramModal() { closeDiagramViewerModal(); }
+function openAllEnglishDiagramsGallery(filterCat) { return openDiagramsGalleryModal('english', filterCat); }
+function closeAllEnglishDiagramsGallery() { closeDiagramsGalleryModal(); }

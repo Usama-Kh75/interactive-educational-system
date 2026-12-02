@@ -425,6 +425,9 @@ function renderCurriculumsList() {
             <button class="btn btn-secondary" onclick="switchTab('grammar')" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
               💡 بنك القواعد النحوية
             </button>
+            <button class="btn btn-secondary" onclick="openAllEnglishDiagramsGallery()" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+              🎨 المخططات والقصص (18 لوحة)
+            </button>
           </div>
         </div>
       </div>
@@ -1098,6 +1101,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
       { icon: '🎯', label: 'المراجعات والكراس (8 وحدات)', onclick: 'openEnglishReviewsModal()', title: 'عرض تمارين كراس النشاط ومراجعات الوحدات' },
       { icon: '📖', label: 'كتاب الطالب (120 ص)', onclick: "openDigitalLibraryReader(3, 4, 'student')", title: 'تصفح صفحات كتاب الطالب الأصلية' },
       { icon: '📝', label: 'كراس النشاط (127 ص)', onclick: "openDigitalLibraryReader(3, 4, 'activity')", title: 'تصفح صفحات كراس النشاط الأصلية' },
+      { icon: '🎨', label: 'المخططات والقصص (18 لوحة)', onclick: 'openAllEnglishDiagramsGallery()', title: 'فتح أطلس المخططات والبطاقات المتجهية للغة الإنجليزية' },
       { icon: '💡', label: 'القواعد (43)', onclick: "switchTab('grammar')", title: 'فتح بنك القواعد والوظائف اللغوية' },
       { icon: '📝', label: 'الامتحانات', onclick: "openPastExamsTab('final')", title: 'فتح نماذج الامتحانات الوزارية' }
     ],

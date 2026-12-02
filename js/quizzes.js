@@ -145,7 +145,7 @@ async function startRandomSubjectQuiz(specificCurrId = null) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  const quizDiagMeta = { 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
+  const quizDiagMeta = { 3: 'english', 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
   if (quizDiagMeta[currId]) {
     await CurriculumLoader.ensureDiagramsLoaded(quizDiagMeta[currId], { silent: true });
     if (reqToken !== quizLoadToken) return;
@@ -174,7 +174,7 @@ async function loadChapterQuiz(currId, chapterId) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  const quizDiagMetaLoad = { 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
+  const quizDiagMetaLoad = { 3: 'english', 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
   if (quizDiagMetaLoad[cId]) {
     await CurriculumLoader.ensureDiagramsLoaded(quizDiagMetaLoad[cId], { silent: true });
     if (reqToken !== quizLoadToken) return;

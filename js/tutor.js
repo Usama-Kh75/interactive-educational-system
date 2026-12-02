@@ -549,7 +549,7 @@ async function sendChatMessage(customQuery = null) {
 
   // 2. المحرك التعليمي الذكي المحلي (مبني على نصوص الكتاب وقواعده والرسوم المتجهية)
   const targetCurrId = appData.currentCurriculumId || 3;
-  const needsDiags = [4, 5, 6, 7, 8, 9, 10, 11].includes(Number(targetCurrId));
+  const needsDiags = [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(Number(targetCurrId));
   await CurriculumLoader.ensureCurriculumLoaded(targetCurrId, { includeDiagrams: needsDiags, silent: true });
   setTimeout(() => {
     const localAns = generateLocalAnswer(query, appData.currentLessonId);
@@ -2310,6 +2310,65 @@ function generateLocalAnswer(query, lessonId) {
                `• فعل: يودع مالاً، أو تميل الطائرة وتنعطف.`,
       sources: [{ page: 49, heading: 'Reading tip 6: Dictionaries' }, { page: 55, heading: 'Unit 5 Round up' }],
       speakText: "Dictionaries arrange words alphabetically. Key abbreviations are n for noun, v for verb, adj for adjective, adv for adverb, prep for preposition, and conj for conjunction."
+    };
+  }
+
+  // فحص قصة جاد وجوني: جولة لندن (Unit 1)
+  if (q.includes('london') || q.includes('لندن') || q.includes('thames') || q.includes('تيمز') || q.includes('dukw') || q.includes('برمائية')) {
+    return {
+      content: `📌 **قصة جاد وجوني 1: جولة في لندن (A Tour of London - صفحة 13 و 14):**\n` +
+               `1. **الراوي والشخصيات:** يروي القصة جوني (Johnny) بعد فوزه بالمسابقة، ويلتقي في القطار/لندن بجاد (Jad) القادم من العراق ومعه كاميرته دائماً.\n` +
+               `2. **الحافلة البرمائية (DUKW):** ركبا حافلة سياحية صفراء تسير في شوارع لندن ثم تنعطف وتنزل إلى نهر التيمز (River Thames).\n` +
+               `3. **الموقف الطريف:** ظن جوني أن الحافلة تغرق في النهر، ففتح الباب وصرخ فزعاً فضحك عليه جميع الركاب!`,
+      sources: [{ page: 13, heading: 'Story time: A tour of London' }, { page: 14, heading: 'Story time Part 2' }],
+      speakText: "Johnny and Jad met in London after winning a competition. Their yellow DUKW bus drove into the River Thames. Johnny thought it was sinking and shouted, making everyone laugh."
+    };
+  }
+
+  // فحص قصة جاد وجوني: مباراة ميونيخ (Unit 3)
+  if (q.includes('munich') || q.includes('ميونيخ') || q.includes('germany') || q.includes('ألمانيا') || q.includes('فتيات') || q.includes('girls team')) {
+    return {
+      content: `📌 **قصة جاد وجوني 3: مباراة كرة القدم في ميونيخ (The Football Match - صفحة 37 و 38):**\n` +
+               `1. **المكان والخصم:** سافر الأولاد إلى ميونيخ (جنوب ألمانيا) للعب ضد فريق فتيات ميونيخ تحت 12 سنة (Munich Under-12s girls team).\n` +
+               `2. **الغرور والمفاجأة:** قال عزيز إن الفوز سيكون سهلاً، لكن فريق الفتيات لعب بمهارة عالية وتفوق عليهم.\n` +
+               `3. **العبرة:** عدم الاستهانة بأي منافس واحترام جميع اللاعبين بروح رياضية.`,
+      sources: [{ page: 37, heading: 'Story time: The football match' }, { page: 38, heading: 'Story time Part 2' }],
+      speakText: "In Munich, southern Germany, the boys played a football match against the Munich Under-12s girls team. Aziz thought it would be easy, but the girls played very well."
+    };
+  }
+
+  // فحص قصة جاد وجوني: جبال الألب (Unit 6)
+  if (q.includes('alps') || q.includes('ألب') || q.includes('ski') || q.includes('تزلج') || q.includes('مصعد')) {
+    return {
+      content: `📌 **قصة جاد وجوني 5: مغامرة جبال الألب (Jad and Johnny in the Alps - صفحة 69 و 70):**\n` +
+               `1. **الصعود بالتلفريك (Ski Lift):** انشغل جاد بالتقاط صور للمناظر الثلجية فلم ينزل من المصعد عند المحطة المحددة.\n` +
+               `2. **المفاجأة الكبرى:** دخل جوني المبتدئ مضمار سباق التزلج دون أن يتمكن من التوقف، فعبر خط النهاية وفاز بالسباق عن طريق الصدفة!`,
+      sources: [{ page: 69, heading: 'Story time: The Alps Part 1' }, { page: 70, heading: 'Story time: The Alps Part 2' }],
+      speakText: "In the Alps, Jad missed getting off the ski lift because he was taking photos. Johnny could not stop on his skis and won the ski race by accident."
+    };
+  }
+
+  // فحص قصة جاد وجوني: برج إيفل في باريس (Unit 7)
+  if (q.includes('eiffel') || q.includes('إيفل') || q.includes('paris') || q.includes('باريس') || q.includes('use your hands')) {
+    return {
+      content: `📌 **قصة جاد وجوني 6: برج إيفل في باريس (The Eiffel Tower - صفحة 80 و 81):**\n` +
+               `1. **المحطة الأخيرة:** وصل الأصدقاء إلى باريس وصعدوا برج إيفل ليلتقط جاد صوراً للمدينة من القمة.\n` +
+               `2. **الازدحام والوداع:** بسبب كثرة الزوار عند القمة اندفعوا عائدين للمصعد، ثم ضحك الجميع مع جوني بعبارة ("Use your hands!") وودعوا بعضهم بذكريات لا تُنسى.`,
+      sources: [{ page: 80, heading: 'Story time: The Eiffel Tower Part 1' }, { page: 81, heading: 'Story time: The Eiffel Tower Part 2' }],
+      speakText: "In Paris, Jad wanted to take photos from the top of the Eiffel Tower, but the crowd pushed them back into the lift. Later everyone laughed and told Johnny: Use your hands!"
+    };
+  }
+
+  // فحص قواعد المستقبل (be going to) والأفعال الناقصة (must / may / might) والماضي المستمر (when / while)
+  if (q.includes('going to') || q.includes('مستقبل') || q.includes('future') || q.includes('when') || q.includes('while') || q.includes('must') || q.includes('might') || q.includes('may') || q.includes('past continuous') || q.includes('الماضي المستمر')) {
+    return {
+      content: `📌 **مرجع القواعد والأزمنة الأساسية (English for Iraq - ص 110–120):**\n` +
+               `• **المستقبل المخطط له:** Subject + am/is/are + going to + V1 (When I finish school, I'm going to be a pilot).\n` +
+               `• **العروض الفورية:** I'll + V1 (I'll bring some cakes for the charity market).\n` +
+               `• **الربط بين الماضي المستمر والبسيط:** While/As + (was/were + V-ing), Past Simple (V2)  |  Past Continuous + when + Past Simple.\n` +
+               `• **الأفعال الناقصة:** must / mustn't (إلزام صارم)، have/has to (واجب مهني)، should/shouldn't (نصيحة)، may/might (احتمال).`,
+      sources: [{ page: 114, heading: 'Grammar Reference' }, { page: 118, heading: 'Grammar Summary' }],
+      speakText: "Use be going to for future plans, will for offers, while with past continuous and when with past simple, and must, should, may, or might followed by an infinitive verb."
     };
   }
 

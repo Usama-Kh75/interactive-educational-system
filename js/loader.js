@@ -29,6 +29,7 @@ window.CurriculumLoader = (() => {
   };
 
   const DIAGRAM_SPECS = {
+    english: { currId: 3, script: 'curriculum_diagrams_english.js', globalKey: 'ENGLISH_DIAGRAMS', label: 'المخططات والبطاقات المتجهية للغة الإنجليزية' },
     arabic: { currId: 4, script: 'curriculum_diagrams_arabic.js', globalKey: 'ARABIC_DIAGRAMS', label: 'المخططات النحوية والإملائية للغة العربية' },
     islamic: { currId: 6, script: 'curriculum_diagrams_islamic.js', globalKey: 'ISLAMIC_DIAGRAMS', label: 'المخططات التوضيحية للتربية الإسلامية' },
     physics: { currId: 7, script: 'curriculum_diagrams_physics.js', globalKey: 'PHYSICS_DIAGRAMS', label: 'رسوم الفيزياء التوضيحية' },
@@ -43,6 +44,7 @@ window.CurriculumLoader = (() => {
     if (!raw) return null;
     if (DIAGRAM_SPECS[raw]) return DIAGRAM_SPECS[raw];
     const aliases = {
+      '3': 'english', 'en': 'english',
       '4': 'arabic', '5': 'arabic', 'ar': 'arabic', 'arabic_p1': 'arabic', 'arabic_p2': 'arabic',
       '6': 'islamic', 'is': 'islamic',
       '7': 'physics', 'phy': 'physics',

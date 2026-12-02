@@ -880,6 +880,11 @@ async function renderCurrentLessonContent(currId, chapters) {
         <button class="btn btn-secondary btn-sm" id="toggleVisualBtn" onclick="toggleMediaSection('lessonMediaVisualContainer')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem;">
           🎨 المعرض البصري والمفاهيم
         </button>
+        ${(appData.currentCurriculumId === 3 && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(activeLesson.id).length > 0) ? `
+          <button class="btn btn-sm" id="toggleEnglishDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'englishDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
+            📘 المخطط التفاعلي للدرس
+          </button>
+        ` : ''}
         ${(appData.currentCurriculumId === 7 && window.getPhysicsDiagram && window.getPhysicsDiagram(activeLesson.id)) ? `
           <button class="btn btn-sm" id="togglePhysicsDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'physicsDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #0284c7; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(2,132,199,0.3);">
             🔬 الرسم التوضيحي للدرس
@@ -1211,6 +1216,7 @@ async function renderCurrentLessonContent(currId, chapters) {
             let chunkDiagramHtml = '';
     if (ch.diagram_id) {
       const diagPools = [
+        window.ENGLISH_DIAGRAMS,
         window.BIOLOGY_DIAGRAMS,
         window.CHEMISTRY_DIAGRAMS,
         window.MATH_DIAGRAMS,
@@ -1226,13 +1232,16 @@ async function renderCurrentLessonContent(currId, chapters) {
       if (diag) {
         const did = String(diag.id || '');
         const cid = Number(appData.currentCurriculumId);
+        const isEnDiag = did.startsWith('diag_en_') || cid === 3;
         const isSocDiag = did.startsWith('diag_soc_') || cid === 9;
         const isIsDiag = did.startsWith('diag_is_') || cid === 6;
         const isArDiag = did.startsWith('diag_ar_') || cid === 4 || cid === 5;
         const isBioDiag = did.startsWith('diag_bio_') || cid === 11;
         const isMathDiag = did.startsWith('diag_math_') || cid === 8;
         const isPhysicsDiag = did.startsWith('diag_phy_') || cid === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === did));
-        const themeCfg = isSocDiag
+        const themeCfg = isEnDiag
+          ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#3730a3', icon: '📘', diagTypeLabel: 'مخطط / بطاقة إنجليزية معتمدة', diagExplainLabel: '💡 الخلاصة اللغوية والتطبيقية: ', openModalFn: `openEnglishDiagramModal('${diag.id}')` }
+          : isSocDiag
           ? { borderCol: '#0f766e', bgLight: '#f0fdfa', textDark: '#115e59', icon: '🗺️', diagTypeLabel: 'خريطة / لوحة تفاعلية معتمدة', diagExplainLabel: '💡 الخلاصة الجغرافية / التاريخية: ', openModalFn: `openSocialDiagramModal('${diag.id}')` }
           : isIsDiag
           ? { borderCol: '#047857', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🕌', diagTypeLabel: 'لوحة إسلامية وتجويدية معتمدة', diagExplainLabel: '💡 الخلاصة الشرعية المرافقة: ', openModalFn: `openIslamicDiagramModal('${diag.id}')` }
@@ -1879,6 +1888,7 @@ function initAiChatPanelState() {
 
 function getStudyDiagramsForLessonByCurr(currId, lessonId) {
   const cid = Number(currId);
+  if (cid === 3 && window.getEnglishDiagramsForLesson) return window.getEnglishDiagramsForLesson(lessonId) || [];
   if ((cid === 4 || cid === 5) && window.getArabicDiagramsForLesson) return window.getArabicDiagramsForLesson(lessonId) || [];
   if (cid === 6 && window.getIslamicDiagramsForLesson) return window.getIslamicDiagramsForLesson(lessonId) || [];
   if (cid === 7 && window.getPhysicsDiagram) {
@@ -1922,12 +1932,13 @@ function renderGalleryDiagramCardsHtml(list, cfg) {
           <strong>💡 ${cfg.explainLabel}: </strong>${escapeHtml(diag.summary || '')}
         </div>
         ${diag.formula ? `
-          <div style="background: #f8fafc; border: 1px solid ${cfg.borderSoft}; border-radius: 6px; padding: 0.4rem 0.75rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <div style="background: #f8fafc; border: 1px solid ${cfg.borderSoft}; border-radius: 6px; padding: 0.4rem 0.75rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
             <span style="font-size: 1rem;">${cfg.icon}</span>
-            <span style="font-size: 0.82rem; font-weight: 800; color: ${cfg.dark};">${cfg.formulaLabel}: ${escapeHtml(diag.formula)}</span>
+            <strong style="font-size: 0.82rem; color: ${cfg.dark};">${cfg.formulaLabel}:</strong>
+            <span dir="${(Number(diag.currId) === 3) ? 'ltr' : 'rtl'}" style="font-size: 0.82rem; font-weight: 800; color: ${cfg.dark};">${escapeHtml(diag.formula)}</span>
           </div>
         ` : ''}
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.4rem;">
           ${(diag.keyPoints || []).map(pt => `
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.74rem; color: #334155; line-height: 1.4;">
               <span style="color: ${cfg.accent}; font-weight: 800;">✔️</span> ${escapeHtml(pt)}
@@ -1944,6 +1955,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   if (!container) return;
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
+  const isEnglish = curr.id === 3;
   const isP1 = curr.id === 4 || curr.image_folder === 'arabic_p1';
   const isP2 = curr.id === 5 || curr.image_folder === 'arabic_p2';
   const isIslamic = curr.id === 6 || curr.image_folder === 'islamic';
@@ -1988,7 +2000,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         <span style="font-size: 1.15rem;">🎨</span>
         <span style="font-weight: 800; font-size: 0.92rem; color: var(--slate-800);">المعرض البصري التوضيحي للدرس</span>
       </div>
-      <div style="display: flex; gap: 0.35rem; align-items: center;">
+      <div style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap;">
         <span style="font-size: 0.72rem; color: var(--slate-500); margin-left: 0.25rem;">إعداد م. أسامة خليل هاشم</span>
         ${pages.length > 0 ? `
           <button class="btn btn-secondary btn-sm" onclick="toggleMediaSection('bookPagesSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
@@ -1998,6 +2010,11 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         ${cardData ? `
           <button class="btn btn-primary btn-sm" onclick="toggleMediaSection('topicCardSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: ${cardData.themeColor || 'var(--primary)'};">
             ✨ بطاقة المفهوم المصورة
+          </button>
+        ` : ''}
+        ${(isEnglish && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" onclick="toggleMediaSection('englishDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #4f46e5; color: #ffffff; font-weight: 700;">
+            📘 المخططات والبطاقات
           </button>
         ` : ''}
         ${(isPhysics && window.getPhysicsDiagram && window.getPhysicsDiagram(lesson.id)) ? `
@@ -2128,7 +2145,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         ` : ''}
 
         <!-- Takeaway Points -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.4rem;">
           ${(physDiagram.keyPoints || []).map(pt => `
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.76rem; color: #334155; line-height: 1.4;">
               <span style="color: #0284c7; font-weight: 800;">•</span> ${formatPhysicsMath(pt)}
@@ -2182,7 +2199,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
           ` : ''}
 
           <!-- Takeaway Points -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.4rem;">
             ${(bioDiagram.keyPoints || []).map(pt => `
               <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.74rem; color: #334155; line-height: 1.4;">
                 <span style="color: #16a34a; font-weight: 800;">✔️</span> ${formatPhysicsMath(pt)}
@@ -2239,7 +2256,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         ` : ''}
 
         <!-- Takeaway Points -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.4rem;">
             ${(chemDiagram.keyPoints || []).map(pt => `
               <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.76rem; color: #334155; line-height: 1.4;">
                 <span style="color: #059669; font-weight: 800;">•</span> ${formatPhysicsMath(pt)}
@@ -2289,7 +2306,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             </div>
           ` : ''}
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.4rem;">
             ${(mathDiagram.keyPoints || []).map(pt => `
               <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.74rem; color: #334155; line-height: 1.4;">
                 <span style="color: #7e22ce; font-weight: 800;">✔️</span> ${formatPhysicsMath(pt)}
@@ -2301,7 +2318,22 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
     });
   }
 
-  // 1.9. الخرائط والمخططات التفاعلية للاجتماعيات والتربية الإسلامية واللغة العربية
+  // 1.9. الخرائط والمخططات التفاعلية للغة الإنجليزية والاجتماعيات والتربية الإسلامية واللغة العربية
+  if (isEnglish && window.getEnglishDiagramsForLesson) {
+    html += renderGalleryDiagramCardsHtml(window.getEnglishDiagramsForLesson(lesson.id), {
+      secId: 'englishDiagramSec',
+      cardClass: 'english-diagram-media-card',
+      accent: '#4f46e5',
+      dark: '#3730a3',
+      bgSoft: '#eef2ff',
+      borderSoft: '#c7d2fe',
+      icon: '📘',
+      subtitlePrefix: 'مخطط / بطاقة متجهية معتمدة',
+      explainLabel: 'الخلاصة اللغوية والتطبيقية',
+      formulaLabel: 'القاعدة / الصيغة',
+      openFn: 'openEnglishDiagramModal'
+    });
+  }
   if (isSocial && window.getSocialDiagramsForLesson) {
     html += renderGalleryDiagramCardsHtml(window.getSocialDiagramsForLesson(lesson.id), {
       secId: 'socialDiagramSec',
