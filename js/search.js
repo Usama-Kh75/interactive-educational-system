@@ -24,7 +24,7 @@ window.GlobalSearch = (() => {
     chapter: { label: 'فصل / وحدة', icon: '📚', cls: 'type-chapter' },
     lesson: { label: 'درس ومقطع', icon: '📖', cls: 'type-lesson' },
     rule: { label: 'قاعدة ومفهوم', icon: '💡', cls: 'type-rule' },
-    diagram: { label: 'رسم توضيحي', icon: '🔬', cls: 'type-diagram' },
+    diagram: { label: 'خريطة / رسم توضيحي', icon: '🎨', cls: 'type-diagram' },
     quiz: { label: 'سؤال اختبار', icon: '🎯', cls: 'type-quiz' }
   };
 
@@ -328,10 +328,11 @@ window.GlobalSearch = (() => {
     });
   }
 
-  function indexDiagramsList(sourceKey, diagArr, currId, diagramSubject) {
+  function indexDiagramsList(sourceKey, diagArr, currIdOrFn, diagramSubject) {
     if (!Array.isArray(diagArr) || indexedSources.has(sourceKey)) return;
     indexedSources.add(sourceKey);
     diagArr.forEach(d => {
+      const resolvedCurrId = typeof currIdOrFn === 'function' ? currIdOrFn(d) : currIdOrFn;
       const title = d.title || 'رسم توضيحي';
       const subtitle = d.category || 'لوحة علمية متجهية';
       const kp = Array.isArray(d.keyPoints) ? d.keyPoints.join(' • ') : '';
@@ -339,7 +340,7 @@ window.GlobalSearch = (() => {
 
       entries.push({
         type: 'diagram',
-        currId: Number(currId),
+        currId: Number(resolvedCurrId),
         diagramSubject,
         diagramId: d.id,
         title,
@@ -392,8 +393,11 @@ window.GlobalSearch = (() => {
     indexRulesList('rules_10', window.CHEMISTRY_RULES, 10, 'chem');
     indexRulesList('rules_11', window.BIOLOGY_RULES, 11, 'bio');
 
+    indexDiagramsList('diag_4', window.ARABIC_DIAGRAMS, (d) => Number(d && d.currId) || 4, 'arabic');
+    indexDiagramsList('diag_6', window.ISLAMIC_DIAGRAMS, 6, 'islamic');
     indexDiagramsList('diag_7', window.PHYSICS_DIAGRAMS, 7, 'physics');
     indexDiagramsList('diag_8', window.MATH_DIAGRAMS, 8, 'math');
+    indexDiagramsList('diag_9', window.SOCIAL_DIAGRAMS, 9, 'social');
     indexDiagramsList('diag_10', window.CHEMISTRY_DIAGRAMS, 10, 'chemistry');
     indexDiagramsList('diag_11', window.BIOLOGY_DIAGRAMS, 11, 'biology');
 
@@ -428,7 +432,8 @@ window.GlobalSearch = (() => {
 
   function isEverythingIndexed() {
     const allBuiltinsLoaded = [3, 4, 5, 6, 7, 8, 9, 10, 11].every(id => CurriculumLoader.isCurriculumLoaded(id));
-    return allBuiltinsLoaded && CurriculumLoader.isQuizzesLoaded();
+    const allDiagsLoaded = ['arabic', 'islamic', 'physics', 'math', 'social', 'chemistry', 'biology'].every(k => CurriculumLoader.isDiagramsLoaded(k));
+    return allBuiltinsLoaded && allDiagsLoaded && CurriculumLoader.isQuizzesLoaded();
   }
 
   function getRecentSearches() {
@@ -488,6 +493,9 @@ window.GlobalSearch = (() => {
       if (BUILTIN_CURRICULUM_IDS.has(currId) && !CurriculumLoader.isCurriculumLoaded(currId)) {
         tasks.push(CurriculumLoader.ensureCurriculumLoaded(currId, { silent: true }));
       }
+      if (BUILTIN_CURRICULUM_IDS.has(currId) && !CurriculumLoader.isDiagramsLoaded(currId)) {
+        tasks.push(CurriculumLoader.ensureDiagramsLoaded(currId, { silent: true }));
+      }
       if ((currentTypeFilter === 'all' || currentTypeFilter === 'quiz') && !CurriculumLoader.isQuizzesLoaded()) {
         tasks.push(CurriculumLoader.ensureQuizzesLoaded({ silent: true }));
       }
@@ -522,7 +530,10 @@ window.GlobalSearch = (() => {
   }
 
   function parseSearchPageQuery(query) {
-    const trimmed = String(query || '').trim();
+    const trimmed = String(query || '')
+      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+      .trim();
     if (!trimmed) return null;
 
     const patterns = [
@@ -688,7 +699,7 @@ window.GlobalSearch = (() => {
       ['chapter', '📚 الفصول والوحدات', counts.chapter || 0],
       ['lesson', '📖 الدروس والمقاطع', counts.lesson],
       ['rule', '💡 القواعد والمفاهيم', counts.rule],
-      ['diagram', '🔬 الرسوم التوضيحية', counts.diagram],
+      ['diagram', '🎨 الخرائط والرسوم التوضيحية', counts.diagram],
       ['quiz', '🎯 أسئلة الاختبارات', counts.quiz]
     ];
     container.innerHTML = filters.map(([key, label, cnt]) => {
@@ -898,9 +909,17 @@ window.GlobalSearch = (() => {
     }
 
     if (item.type === 'rule') {
-      switchTab('grammar', { preserveGrammarSearch: true, skipGrammarRender: true });
-      if (typeof setGrammarSubjectMode === 'function') {
-        await setGrammarSubjectMode(item.grammarMode, { initialSearch: item.ruleTitle || item.title });
+      const searchQ = item.ruleTitle || item.title || '';
+      if (window.NavManager && !window.NavManager.isApplyingRoute) {
+        await window.NavManager.navigate(
+          { view: 'grammar', mode: item.grammarMode },
+          { force: true, skipScroll: true, initialSearch: searchQ, currId: item.currId || null }
+        );
+      } else {
+        switchTab('grammar', { preserveGrammarSearch: true, skipGrammarRender: true, skipNavSync: true });
+        if (typeof setGrammarSubjectMode === 'function') {
+          await setGrammarSubjectMode(item.grammarMode, { skipNavSync: true, initialSearch: searchQ, currId: item.currId || null });
+        }
       }
       return;
     }
@@ -916,7 +935,7 @@ window.GlobalSearch = (() => {
       if (typeof startChapterQuiz === 'function') {
         await startChapterQuiz(item.currId, item.chapterId);
         if (item.questionId && typeof jumpToQuizQuestion === 'function') {
-          setTimeout(() => jumpToQuizQuestion(item.questionId), 200);
+          requestAnimationFrame(() => jumpToQuizQuestion(item.questionId));
         }
       }
     }

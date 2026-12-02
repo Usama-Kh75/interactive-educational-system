@@ -29,11 +29,30 @@ window.CurriculumLoader = (() => {
   };
 
   const DIAGRAM_SPECS = {
+    arabic: { currId: 4, script: 'curriculum_diagrams_arabic.js', globalKey: 'ARABIC_DIAGRAMS', label: 'المخططات النحوية والإملائية للغة العربية' },
+    islamic: { currId: 6, script: 'curriculum_diagrams_islamic.js', globalKey: 'ISLAMIC_DIAGRAMS', label: 'المخططات التوضيحية للتربية الإسلامية' },
     physics: { currId: 7, script: 'curriculum_diagrams_physics.js', globalKey: 'PHYSICS_DIAGRAMS', label: 'رسوم الفيزياء التوضيحية' },
     math: { currId: 8, script: 'curriculum_diagrams_math.js', globalKey: 'MATH_DIAGRAMS', label: 'الرسوم الهندسية والبيانية للرياضيات' },
+    social: { currId: 9, script: 'curriculum_diagrams_social.js', globalKey: 'SOCIAL_DIAGRAMS', label: 'الخرائط والمخططات التفاعلية للاجتماعيات' },
     chemistry: { currId: 10, script: 'curriculum_diagrams_chemistry.js', globalKey: 'CHEMISTRY_DIAGRAMS', label: 'رسوم الكيمياء التوضيحية' },
     biology: { currId: 11, script: 'curriculum_diagrams_biology.js', globalKey: 'BIOLOGY_DIAGRAMS', label: 'رسوم علم الأحياء التوضيحية' }
   };
+
+  function resolveDiagramSpec(subjectKeyOrCurrId) {
+    const raw = String(subjectKeyOrCurrId || '').toLowerCase().trim();
+    if (!raw) return null;
+    if (DIAGRAM_SPECS[raw]) return DIAGRAM_SPECS[raw];
+    const aliases = {
+      '4': 'arabic', '5': 'arabic', 'ar': 'arabic', 'arabic_p1': 'arabic', 'arabic_p2': 'arabic',
+      '6': 'islamic', 'is': 'islamic',
+      '7': 'physics', 'phy': 'physics',
+      '8': 'math',
+      '9': 'social', 'soc': 'social',
+      '10': 'chemistry', 'chem': 'chemistry',
+      '11': 'biology', 'bio': 'biology'
+    };
+    return aliases[raw] ? DIAGRAM_SPECS[aliases[raw]] : null;
+  }
 
   function resolveCurrId(currOrMode) {
     if (typeof currOrMode === 'number' && !Number.isNaN(currOrMode)) return currOrMode;
@@ -108,7 +127,7 @@ window.CurriculumLoader = (() => {
   }
 
   function isDiagramsLoaded(subjectKey) {
-    const spec = DIAGRAM_SPECS[String(subjectKey || '').toLowerCase()];
+    const spec = resolveDiagramSpec(subjectKey);
     if (!spec) return true;
     return Boolean(window[spec.globalKey]);
   }
@@ -155,7 +174,7 @@ window.CurriculumLoader = (() => {
 
   async function ensureDiagramsLoaded(subjectKey, options = {}) {
     const { silent = false } = options;
-    const spec = DIAGRAM_SPECS[String(subjectKey || '').toLowerCase()];
+    const spec = resolveDiagramSpec(subjectKey);
     if (!spec) return false;
     if (window[spec.globalKey]) return true;
 

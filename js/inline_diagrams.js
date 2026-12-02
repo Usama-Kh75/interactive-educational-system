@@ -11,15 +11,24 @@ window.InlineDiagramEngine = (() => {
   const MAX_CUSTOM_REGISTRY = 400;
 
   const SUBJECT_META = {
+    4: { key: 'arabic', icon: '🖋️', label: 'اللغة العربية', accent: '#b45309', bg: '#fffbeb', border: '#fde68a', dark: '#92400e' },
+    5: { key: 'arabic', icon: '🖋️', label: 'اللغة العربية', accent: '#b45309', bg: '#fffbeb', border: '#fde68a', dark: '#92400e' },
+    6: { key: 'islamic', icon: '🕌', label: 'التربية الإسلامية', accent: '#047857', bg: '#ecfdf5', border: '#a7f3d0', dark: '#065f46' },
     7: { key: 'physics', icon: '⚛️', label: 'الفيزياء', accent: '#0284c7', bg: '#f0f9ff', border: '#bae6fd', dark: '#0369a1' },
     8: { key: 'math', icon: '📐', label: 'الرياضيات', accent: '#7e22ce', bg: '#faf5ff', border: '#d8b4fe', dark: '#581c87' },
+    9: { key: 'social', icon: '🌍', label: 'الاجتماعيات', accent: '#0f766e', bg: '#f0fdfa', border: '#99f6e4', dark: '#115e59' },
     10: { key: 'chemistry', icon: '🧪', label: 'الكيمياء', accent: '#059669', bg: '#ecfdf5', border: '#a7f3d0', dark: '#065f46' },
     11: { key: 'biology', icon: '🧬', label: 'علم الأحياء', accent: '#16a34a', bg: '#f0fdf4', border: '#86efac', dark: '#166534' }
   };
 
+  function hasSubjectSupport(currId) {
+    return Boolean(SUBJECT_META[Number(currId)]);
+  }
+
   function getSubjectMeta(currIdOrKey) {
     if (typeof currIdOrKey === 'string') {
-      const entry = Object.values(SUBJECT_META).find(m => m.key === currIdOrKey);
+      const k = currIdOrKey.toLowerCase();
+      const entry = Object.values(SUBJECT_META).find(m => m.key === k);
       if (entry) return entry;
     }
     return SUBJECT_META[Number(currIdOrKey)] || SUBJECT_META[8];
@@ -31,8 +40,11 @@ window.InlineDiagramEngine = (() => {
   }
 
   function getBankList(subjectKey) {
+    if (subjectKey === 'arabic') return window.ARABIC_DIAGRAMS || [];
+    if (subjectKey === 'islamic') return window.ISLAMIC_DIAGRAMS || [];
     if (subjectKey === 'physics') return window.PHYSICS_DIAGRAMS || [];
     if (subjectKey === 'math') return window.MATH_DIAGRAMS || [];
+    if (subjectKey === 'social') return window.SOCIAL_DIAGRAMS || [];
     if (subjectKey === 'chemistry') return window.CHEMISTRY_DIAGRAMS || [];
     if (subjectKey === 'biology') return window.BIOLOGY_DIAGRAMS || [];
     return [];
@@ -1342,8 +1354,216 @@ window.InlineDiagramEngine = (() => {
     return null;
   }
 
+  // =========================================================================
+  // 5د. محرك توليد المخططات التفاعلية المخصصة للاجتماعيات والإسلامية والعربية
+  // =========================================================================
+
+  function tryBuildSocialRiverCompareSVG(qRaw, aRaw) {
+    const c = normAr(`${qRaw || ''} ${aRaw || ''}`);
+    if (!/(نهر\s+الفرات|نهر\s+دجله|نهر\s+النيل|شط\s+العرب|نهري\s+دجله|الانهار\s+الطويله)/.test(c)) return null;
+    if (!/(مقارن|قارن|منبع|مصب|طول|فرات|دجله|نيل|روافد|شط)/.test(c)) return null;
+    const svg = `
+      <svg viewBox="0 0 640 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+        <defs>
+          <marker id="socRivArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="640" height="250" rx="14" fill="#f0fdfa"/>
+        <text x="320" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="#115e59">مخطط مقارنة الأنهار الطويلة في العالم العربي (المنبع ← المجرى ← المصب)</text>
+
+        <rect x="24" y="46" width="184" height="184" rx="11" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.8"/>
+        <rect x="24" y="46" width="184" height="32" rx="11" fill="#0284c7"/>
+        <text x="116" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">نهر الفرات (~2940 كم)</text>
+        <text x="116" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">المنبع: مرتفعات شرق تركيا</text>
+        <text x="116" y="117" text-anchor="middle" font-size="11" fill="#334155">(مراد صو + قرة صو)</text>
+        <line x1="116" y1="125" x2="116" y2="147" stroke="#0284c7" stroke-width="2" marker-end="url(#socRivArr)"/>
+        <text x="116" y="166" text-anchor="middle" font-size="11" fill="#0369a1">يمر بسوريا والعراق</text>
+        <text x="116" y="186" text-anchor="middle" font-size="11" fill="#475569">الخابور والبليخ (في سوريا)</text>
+        <rect x="38" y="198" width="156" height="22" rx="6" fill="#e0f2fe"/>
+        <text x="116" y="213" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0c4a6e">يلتقي بدجلة في كرمة علي</text>
+
+        <rect x="228" y="46" width="184" height="184" rx="11" fill="#ffffff" stroke="#14b8a6" stroke-width="1.8"/>
+        <rect x="228" y="46" width="184" height="32" rx="11" fill="#0d9488"/>
+        <text x="320" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">نهر دجلة (~1900 كم)</text>
+        <text x="320" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">المنبع: جنوب شرق تركيا</text>
+        <text x="320" y="117" text-anchor="middle" font-size="11" fill="#334155">(أراضي هضبة الأناضول)</text>
+        <line x1="320" y1="125" x2="320" y2="147" stroke="#0d9488" stroke-width="2" marker-end="url(#socRivArr)"/>
+        <text x="320" y="166" text-anchor="middle" font-size="11" fill="#0f766e">5 روافد مهمة داخل العراق</text>
+        <text x="320" y="186" text-anchor="middle" font-size="10.5" fill="#475569">الخابور، الزابان، العظيم، ديالى</text>
+        <rect x="242" y="198" width="156" height="22" rx="6" fill="#ccfbf1"/>
+        <text x="320" y="213" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134e4a">يكوّنان شط العرب ← الخليج</text>
+
+        <rect x="432" y="46" width="184" height="184" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+        <rect x="432" y="46" width="184" height="32" rx="11" fill="#1d4ed8"/>
+        <text x="524" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">نهر النيل (~6700 كم)</text>
+        <text x="524" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">أطول أنهار العالم</text>
+        <text x="524" y="117" text-anchor="middle" font-size="11" fill="#334155">الهضبة الاستوائية والحبشة</text>
+        <line x1="524" y1="125" x2="524" y2="147" stroke="#1d4ed8" stroke-width="2" marker-end="url(#socRivArr)"/>
+        <text x="524" y="166" text-anchor="middle" font-size="11" fill="#1e40af">الأبيض + الأزرق (الخرطوم)</text>
+        <text x="524" y="186" text-anchor="middle" font-size="11" fill="#475569">عبر السودان ومصر (السد العالي)</text>
+        <rect x="446" y="198" width="156" height="22" rx="6" fill="#dbeafe"/>
+        <text x="524" y="213" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">المصب: البحر المتوسط (الدلتا)</text>
+      </svg>`;
+    return {
+      id: 'dyn_soc_rivers',
+      title: 'مخطط مقارنة الأنهار الطويلة: الفرات ودجلة والنيل',
+      formula: 'يلتقي دجلة والفرات في كرمة علي لتكوين شط العرب بطول 180 كم يصب في الخليج العربي',
+      svg,
+      isDynamic: true
+    };
+  }
+
+  function tryBuildSocialGhazwaCompareSVG(qRaw, aRaw) {
+    const c = normAr(`${qRaw || ''} ${aRaw || ''}`);
+    if (!/(غزوه\s+بدر|غزوه\s+احد|غزوه\s+الخندق|الاحزاب|صلح\s+الحديبيه|فتح\s+مكه|الهجره\s+النبويه)/.test(c)) return null;
+    if (!/(سنه|تاريخ|نتائج|اسباب|قارن|مقارنه|متى|خندق|سلمان|بدر|احد)/.test(c)) return null;
+    const svg = `
+      <svg viewBox="0 0 640 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+        <rect x="0" y="0" width="640" height="245" rx="14" fill="#fffbeb"/>
+        <text x="320" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">الخط الزمني لمحطات السيرة والغزوات النبوية في المدينة المنورة</text>
+        <line x1="50" y1="88" x2="590" y2="88" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+
+        <circle cx="550" cy="88" r="14" fill="#047857"/>
+        <text x="550" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">2 هـ</text>
+        <rect x="490" y="112" width="120" height="114" rx="9" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+        <text x="550" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">غزوة بدر</text>
+        <text x="550" y="152" text-anchor="middle" font-size="10.5" fill="#334155">17 رمضان 2 هـ</text>
+        <text x="550" y="170" text-anchor="middle" font-size="10.5" fill="#334155">313 مقابل 1000</text>
+        <text x="550" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">نصر حاسم للمسلمين</text>
+        <text x="550" y="210" text-anchor="middle" font-size="10" fill="#64748b">فداء الأسرى بالتعليم</text>
+
+        <circle cx="400" cy="88" r="14" fill="#b45309"/>
+        <text x="400" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">3 هـ</text>
+        <rect x="340" y="112" width="120" height="114" rx="9" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="400" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">غزوة أُحد</text>
+        <text x="400" y="152" text-anchor="middle" font-size="10.5" fill="#334155">شوال سنة 3 هـ</text>
+        <text x="400" y="170" text-anchor="middle" font-size="10.5" fill="#334155">700 مقابل 3000</text>
+        <text x="400" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">درس طاعة القائد</text>
+        <text x="400" y="210" text-anchor="middle" font-size="10" fill="#64748b">ترك الرماة لمواقعهم</text>
+
+        <circle cx="245" cy="88" r="14" fill="#0369a1"/>
+        <text x="245" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">5 هـ</text>
+        <rect x="185" y="112" width="120" height="114" rx="9" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.5"/>
+        <text x="245" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#075985">الخندق (الأحزاب)</text>
+        <text x="245" y="152" text-anchor="middle" font-size="10.5" fill="#334155">شوال سنة 5 هـ</text>
+        <text x="245" y="170" text-anchor="middle" font-size="10.5" fill="#334155">مقترح سلمان الفارسي</text>
+        <text x="245" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">حفر الخندق شمالاً</text>
+        <text x="245" y="210" text-anchor="middle" font-size="10" fill="#64748b">رد الله الأحزاب</text>
+
+        <circle cx="90" cy="88" r="14" fill="#7c3aed"/>
+        <text x="90" y="92" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">6-8هـ</text>
+        <rect x="30" y="112" width="120" height="114" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+        <text x="90" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">الحديبية والفتح</text>
+        <text x="90" y="152" text-anchor="middle" font-size="10.5" fill="#334155">6 هـ صلح الحديبية</text>
+        <text x="90" y="170" text-anchor="middle" font-size="10.5" fill="#334155">8 هـ فتح مكة (عشر آلاف)</text>
+        <text x="90" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">«اذهبوا فأنتم الطلقاء»</text>
+        <text x="90" y="210" text-anchor="middle" font-size="10" fill="#64748b">10 هـ حجة الوداع</text>
+      </svg>`;
+    return {
+      id: 'dyn_soc_ghazawat',
+      title: 'الخط الزمني للغزوات النبوية وصلح الحديبية وفتح مكة',
+      formula: 'بدر (2 هـ) ← أُحد (3 هـ) ← الخندق (5 هـ) ← صلح الحديبية (6 هـ) ← فتح مكة (8 هـ)',
+      svg,
+      isDynamic: true
+    };
+  }
+
+  function tryBuildIslamicMaddAridSVG(qRaw, aRaw) {
+    const c = normAr(`${qRaw || ''} ${aRaw || ''}`);
+    if (!/(المد\s+العارض\s+للسكون|مد\s+اللين|حروف\s+المد)/.test(c)) return null;
+    // استخراج مثال من السؤال أو الجواب إن وجد
+    const sampleMatches = String(`${qRaw || ''} ${aRaw || ''}`).match(/(العالمين|نستعين|المفلحون|الرحيم|الدين|المستقيم|خوف|بيت|الشتاء|البصير)/);
+    const exWord = sampleMatches ? sampleMatches[1] : 'العالمين / خوف';
+    const svg = `
+      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+        <rect x="0" y="0" width="640" height="220" rx="14" fill="#ecfdf5"/>
+        <text x="320" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="#065f46">المد العارض للسكون ومد اللين (مثال: ${escHtmlStr(exWord)})</text>
+        <rect x="24" y="46" width="286" height="106" rx="11" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+        <text x="167" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">شروط المد العارض للسكون</text>
+        <text x="167" y="94" text-anchor="middle" font-size="11.5" fill="#1e293b">1. حرف مد (ا، و، ي) ساكن ما قبله حركة مجانسة</text>
+        <text x="167" y="114" text-anchor="middle" font-size="11.5" fill="#1e293b">2. يليه حرف أخير متحرك في الوصل</text>
+        <text x="167" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">3. تسكينه بالسكون العارض للوقف</text>
+
+        <rect x="330" y="46" width="286" height="106" rx="11" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+        <text x="473" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">حكمه ومقدار مده</text>
+        <rect x="355" y="84" width="66" height="32" rx="7" fill="#d1fae5"/>
+        <text x="388" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">حركتان</text>
+        <rect x="438" y="84" width="70" height="32" rx="7" fill="#a7f3d0"/>
+        <text x="473" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">4 حركات</text>
+        <rect x="525" y="84" width="70" height="32" rx="7" fill="#6ee7b7"/>
+        <text x="560" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#064e3b">6 حركات</text>
+        <text x="473" y="138" text-anchor="middle" font-size="11" fill="#334155">مد اللين: (و، ي) ساكنتان قبلهما فتح مثل: خَوْف، بَيْت</text>
+
+        <rect x="24" y="164" width="592" height="40" rx="9" fill="#065f46"/>
+        <text x="320" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">أمثلة تطبيقية: العَالَمِينْ ← ياء قبلها كسر + نون مسكّنة للوقف | المُفْلِحُونْ ← واو قبلها ضم + نون مسكّنة</text>
+      </svg>`;
+    return {
+      id: 'dyn_is_madd_arid',
+      title: `مخطط أحكام المد العارض للسكون: ${exWord}`,
+      formula: 'مقدار المد العارض للسكون ومد اللين عند الوقف: حركتان (قصر) أو 4 حركات (توسط) أو 6 حركات (إشباع)',
+      svg,
+      isDynamic: true
+    };
+  }
+
+  function tryBuildArabicMizanSarfiSVG(qRaw, aRaw) {
+    const c = normAr(`${qRaw || ''} ${aRaw || ''}`);
+    if (!/(الميزان\s+الصرفي|ميزان\s+الكلم|زن\s+الكلمات|وزن\s+الكلمه|فعلل|حذف\s+الاصول)/.test(c)) return null;
+    const svg = `
+      <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+        <rect x="0" y="0" width="640" height="230" rx="14" fill="#fffbeb"/>
+        <text x="320" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="#92400e">الميزان الصرفي: مقابلة أصول الكلمة بـ (ف ـ ع ـ ل)</text>
+
+        <rect x="24" y="46" width="186" height="164" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+        <rect x="24" y="46" width="186" height="30" rx="10" fill="#d97706"/>
+        <text x="117" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">1. المجرد (ثلاثي/رباعي)</text>
+        <text x="117" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">كَتَبَ ⟵ فَعَلَ</text>
+        <text x="117" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">كَرُمَ ⟵ فَعُلَ</text>
+        <text x="117" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">دَحْرَجَ ⟵ فَعْلَلَ</text>
+        <text x="117" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">سَفَرْجَل ⟵ فَعَلَّل</text>
+        <text x="117" y="192" text-anchor="middle" font-size="10.5" fill="#92400e">تُزاد لام في الرباعي ولامان بالخماسي</text>
+
+        <rect x="227" y="46" width="186" height="164" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+        <rect x="227" y="46" width="186" height="30" rx="10" fill="#059669"/>
+        <text x="320" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">2. المزيد (سألتمونيها)</text>
+        <text x="320" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">أَكْرَمَ ⟵ أَفْعَلَ</text>
+        <text x="320" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">اسْتَغْفَرَ ⟵ اسْتَفْعَلَ</text>
+        <text x="320" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">مَكْتُوب ⟵ مَفْعُول</text>
+        <text x="320" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">قَدَّمَ ⟵ فَعَّلَ (تضعيف)</text>
+        <text x="320" y="192" text-anchor="middle" font-size="10.5" fill="#065f46">تُنزل أحرف الزيادة كما هي بالميزان</text>
+
+        <rect x="430" y="46" width="186" height="164" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+        <rect x="430" y="46" width="186" height="30" rx="10" fill="#dc2626"/>
+        <text x="523" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">3. الحذف في الأصول</text>
+        <text x="523" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">قِفْ (وقف) ⟵ عِلْ</text>
+        <text x="523" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">قُلْ (قال) ⟵ فُلْ</text>
+        <text x="523" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">ارْمِ (رمى) ⟵ افْعِ</text>
+        <text x="523" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">عِ / قِ (وعى/وقى) ⟵ عِ</text>
+        <text x="523" y="192" text-anchor="middle" font-size="10.5" fill="#991b1b">يُحذف في الميزان ما يقابل المحذوف</text>
+      </svg>`;
+    return {
+      id: 'dyn_ar_mizan',
+      title: 'مخطط الميزان الصرفي (المجرد والمزيد والحذف)',
+      formula: 'أصل الميزان (ف ـ ع ـ ل): يُزاد فيه ما زاد على الأصول (سألتمونيها) ويُحذف ما حُذف منها',
+      svg,
+      isDynamic: true
+    };
+  }
+
   function tryBuildDynamicDiagram(currId, qRaw, aRaw) {
     const id = Number(currId);
+    if (id === 4 || id === 5) {
+      return tryBuildArabicMizanSarfiSVG(qRaw, aRaw) || null;
+    }
+    if (id === 6) {
+      return tryBuildIslamicMaddAridSVG(qRaw, aRaw) || null;
+    }
+    if (id === 9) {
+      return tryBuildSocialRiverCompareSVG(qRaw, aRaw)
+        || tryBuildSocialGhazwaCompareSVG(qRaw, aRaw)
+        || null;
+    }
     if (id === 8) {
       return tryBuildMathNumberLineSVG(qRaw, aRaw)
         || tryBuildMathRightTriangleSVG(qRaw, aRaw)
@@ -1449,6 +1669,54 @@ window.InlineDiagramEngine = (() => {
       { id: 'diag_bio_nitrogen_cycle', kw: ['دوره النيتروجين', 'تثبيت النيتروجين', 'عقد جذريه', 'ريزوبيوم', 'نترات', 'نزع النيتروجين', 'نترته'] },
       { id: 'diag_bio_environmental_pollution_greenhouse', kw: ['تلوث', 'التلوث', 'احتباس حراري', 'امطار حامضيه', 'مطر حامضي', 'اوزون', 'ثقب الاوزون', 'دفيئه', 'cfcs'] },
       { id: 'diag_bio_ecosystem_conservation_biodiversity', kw: ['استدامه', 'ترشيد', 'اعاده استخدام', 'اعاده تدوير', '3rs', 'محميات طبيعيه', 'تنوع احيائي', 'قائمه حمراء', 'انقراض'] }
+    ],
+    social: [
+      { id: 'diag_soc_arab_world_map', kw: ['موقع العالم العربي', 'الموقع الجغرافي', 'الموقع الفلكي', 'مساحه العالم العربي', 'مضيق هرمز', 'باب المندب', 'جبل طارق', 'قناه السويس', 'خطوط الطول', 'دوائر العرض', 'الجناح الاسيوي', 'الجناح الافريقي'] },
+      { id: 'diag_soc_mountains_relief_map', kw: ['تضاريس العالم العربي', 'السلاسل الجبليه', 'جبال شمال العراق', 'هلكرد', 'حصاروست', 'جبال بلاد الشام', 'طوبقال', 'جبال الاطلس', 'جبال البحر الاحمر', 'الهضبه الافريقيه', 'السهل الفيضي', 'السهول الساحليه'] },
+      { id: 'diag_soc_climate_zones_map', kw: ['المناخ', 'الاقاليم المناخيه', 'اقليم البحر المتوسط', 'الاقليم الصحراوي', 'اقليم شبه الجاف', 'السهوب', 'الاقليم المداري', 'الاقليم الاستوائي', 'النبات الطبيعي', 'حاله الصيف', 'حاله الشتاء'] },
+      { id: 'diag_soc_rivers_network_map', kw: ['الانهار الطويله', 'نهر دجله', 'نهر الفرات', 'شط العرب', 'كرمه علي', 'نهر النيل', 'النيل الابيض', 'النيل الازرق', 'المجاري المائيه', 'الزاب', 'ديالى', 'الخابور'] },
+      { id: 'diag_soc_water_resources_chart', kw: ['الانهار القصيره', 'الانهار الداخليه', 'نهر الاردن', 'نهر بردى', 'البحيرات', 'المياه الجوفيه', 'العيون', 'الينابيع', 'الكاريز', 'الافلاج'] },
+      { id: 'diag_soc_population_regions', kw: ['سكان العالم العربي', 'الاقاليم السكانيه', 'اقليم شبه الجزيره', 'اقليم الهلال الخصيب', 'اقليم وادي النيل', 'اقليم المغرب العربي', 'الكثافه السكانيه', 'المستقر الاول', 'الهجرات'] },
+      { id: 'diag_soc_economy_resources_map', kw: ['النشاط الاقتصادي', 'الزراعه', 'الاقاليم الزراعيه', 'الثروه الحيوانيه', 'السمكيه', 'الثروات المعدنيه', 'النفط', 'الغاز الطبيعي', 'الفوسفات', 'الكبريت', 'الحديد', 'التجاره', 'الميزان التجاري', 'الصناعه'] },
+      { id: 'diag_soc_arabia_pre_islam_map', kw: ['شبه الجزيره العربيه', 'قبل الاسلام', 'التنظيمات السياسيه', 'الغساسنه', 'المناذره', 'كنده', 'سبا', 'حمير', 'معين', 'طرق القوافل', 'سوق عكاظ', 'رحله الشتاء والصيف', 'الحنفاء'] },
+      { id: 'diag_soc_makkah_admin_chart', kw: ['مكه المكرمه', 'قصي بن كلاب', 'دار الندوه', 'السقايه', 'الرفاده', 'الحجابه', 'السدانه', 'اللواء', 'ايلاف', 'هاشم بن عبد مناف', 'عبد المطلب', 'بئر زمزم', 'ابرهه'] },
+      { id: 'diag_soc_seerah_makkah_timeline', kw: ['السيره النبويه في مكه', 'عام الفيل', 'حلف الفضول', 'حرب الفجار', 'غار حراء', 'الدعوه السريه', 'الهجره الى الحبشه', 'عام الحزن', 'الاسراء والمعراج', 'بيعه العقبه'] },
+      { id: 'diag_soc_hijrah_route_map', kw: ['الهجره الى المدينه', 'الهجره النبويه', 'غار ثور', 'ام معبد', 'سراقه بن مالك', 'مسجد قباء', 'الاوس والخزرج', 'يثرب'] },
+      { id: 'diag_soc_madinah_state_pillars', kw: ['بناء الدوله', 'وثيقه المدينه', 'المؤاخاه', 'المهاجرين والانصار', 'بناء المسجد', 'الصحيفه'] },
+      { id: 'diag_soc_ghazawat_map_timeline', kw: ['الغزوات', 'غزوه بدر', 'غزوه احد', 'غزوه الخندق', 'الاحزاب', 'سلمان الفارسي', 'بئر بدر', 'جبل الرماه'] },
+      { id: 'diag_soc_hudaybiyah_fath_timeline', kw: ['صلح الحديبيه', 'بيعه الرضوان', 'فتح مكه', 'الطلقاء', 'غزوه حنين', 'تبوك', 'حجه الوداع', 'مؤته'] }
+    ],
+    islamic: [
+      { id: 'diag_is_madd_arid_chart', kw: ['المد العارض للسكون', 'مد اللين', 'حروف المد', 'علامات الوقف', 'الوقف الجائز', 'الوقف اللازم', 'ضبط المصحف', 'التجويد', 'احكام التلاوه'] },
+      { id: 'diag_is_quran_surahs_map', kw: ['سوره النبا', 'سوره القيامه', 'سوره المزمل', 'سوره الجمعه', 'سوره الصف', 'يتساءلون', 'النبا العظيم', 'النفس اللوامه', 'قم الليل'] },
+      { id: 'diag_is_miracle_conditions', kw: ['المعجزه', 'شروط المعجزه', 'معجزات الرسول', 'معجزات موسى', 'معجزات عيسى', 'انشقاق القمر', 'العصا', 'ابراء الاكمه', 'الابرص', 'التحدي'] },
+      { id: 'diag_is_hypocrite_signs', kw: ['علامات المنافق', 'ايه المنافق ثلاث', 'حدث كذب', 'وعد اخلف', 'اؤتمن خان', 'النفاق'] },
+      { id: 'diag_is_prayer_pillars', kw: ['فقه الصلاه', 'شروط الصلاه', 'اركان الصلاه', 'واجبات الصلاه', 'مبطلات الصلاه', 'تكبيره الاحرام', 'الركوع', 'الطمانينه', 'التشهد'] },
+      { id: 'diag_is_jamaah_layl_prayer', kw: ['صلاه الجماعه', 'صلاه الليل', 'قيام الليل', 'سبع وعشرين', 'الشفع والوتر', 'التهجد', 'صلاه الفذ'] },
+      { id: 'diag_is_ayat_prayer', kw: ['صلاه الايات', 'الكسوف', 'الخسوف', 'الزلزله', 'خمس ركوعات'] },
+      { id: 'diag_is_fasting_fiqh', kw: ['فريضه الصوم', 'الصيام', 'اركان الصوم', 'مبطلات الصوم', 'المفطرات', 'الاعذار المبيحه', 'القضاء والكفاره', 'شهر رمضان'] },
+      { id: 'diag_is_sujood_seven_bones', kw: ['السجود لله', 'الاعضاء السبعه', 'سجود السهو', 'سجود الشكر', 'سجود التلاوه', 'اعظم سبعه'] },
+      { id: 'diag_is_hadith_ethics_map', kw: ['الامر بالمعروف', 'النهي عن المنكر', 'حرمه المسلم', 'كل المسلم على المسلم', 'في الاخلاق', 'اقربكم مني مجلسا', 'منع الضرر', 'لا ضرر ولا ضرار'] },
+      { id: 'diag_is_seerah_companions', kw: ['فتح مكه', 'وفاه الرسول', 'امهات المؤمنين', 'عمر بن الخطاب', 'عثمان بن عفان', 'جعفر الطيار', 'اسماء بنت ابي بكر', 'جليبيب'] },
+      { id: 'diag_is_tahdheeb_values', kw: ['الايثار', 'الاسراف والتبذير', 'صله الرحم', 'اصحاب البستان', 'التهذيب', 'الاداب العامه', 'اداب شخصيه'] }
+    ],
+    arabic: [
+      { id: 'diag_ar_irab_signs', kw: ['علامات الاعراب', 'الضمه المقدره', 'الفتحه', 'الكسره', 'ثبوت النون', 'حذف النون', 'حذف حرف العله'] },
+      { id: 'diag_ar_asmaa_khamsa', kw: ['الاسماء الخمسه', 'اب اخ', 'حم فو ذو', 'ياء المتكلم', 'شروط الاسماء الخمسه'] },
+      { id: 'diag_ar_mizan_sarfi', kw: ['الميزان الصرفي', 'فعلل', 'سالتمونيها', 'حذف الاصول', 'الاحرف الاصليه', 'وزن الكلمه'] },
+      { id: 'diag_ar_lazim_mutaaddi', kw: ['الفعل اللازم', 'الفعل المتعدي', 'مفعول به', 'هاء الغائب', 'ظن واخواتها', 'اعطى وكسا', 'ينصب مفعولين'] },
+      { id: 'diag_ar_naib_fail', kw: ['نائب الفاعل', 'المبني للمجهول', 'ضم اوله', 'كسر ما قبل اخره', 'فتح ما قبل اخره'] },
+      { id: 'diag_ar_mafail_chart', kw: ['المفعول فيه', 'ظرف الزمان', 'ظرف المكان', 'المفعول المطلق', 'مؤكد للفعل', 'مبين للنوع', 'مبين للعدد'] },
+      { id: 'diag_ar_hal_istithna', kw: ['الحال', 'صاحب الحال', 'جمله الحال', 'واو الحال', 'الاستثناء', 'المستثنى', 'تام متصل', 'مفرغ'] },
+      { id: 'diag_ar_hamza_p1', kw: ['الهمزه المتوسطه', 'اقوى الحركات', 'الهمزه على الواو', 'الهمزه على الياء', 'الهمزه على السطر', 'الخط القياسي'] },
+      { id: 'diag_ar_nidaa_chart', kw: ['اسلوب النداء', 'المنادى', 'يا ايها', 'العلم المفرد', 'نكره مقصوده', 'نكره غير مقصوده', 'الشبيه بالمضاف'] },
+      { id: 'diag_ar_istifham_chart', kw: ['اسلوب الاستفهام', 'التصديق', 'التصور', 'ام المعادله', 'اسماء الاستفهام', 'متى واين', 'كم وكيف'] },
+      { id: 'diag_ar_mudari_binaa', kw: ['بناء الفعل المضارع', 'نون النسوه', 'نون التوكيد', 'الثقيله والخفيفه', 'شروط توكيد المضارع'] },
+      { id: 'diag_ar_muthanna_chart', kw: ['المثنى', 'الملحق بالمثنى', 'اثنان', 'اثنتان', 'كلا وكلتا', 'تحذف نون المثنى'] },
+      { id: 'diag_ar_jumoo_salim_chart', kw: ['جمع المذكر السالم', 'جمع المؤنث السالم', 'الملحق بجمع', 'اولو', 'عالمون', 'اهلون', 'اولات', 'الفاظ العقود'] },
+      { id: 'diag_ar_jam_taksir', kw: ['جمع التكسير', 'اوزان القله', 'اوزان الكثره', 'افعله', 'افعل', 'فعله', 'افعال'] },
+      { id: 'diag_ar_maqsour_manqous_mamdoud', kw: ['الاسم المقصور', 'الاسم المنقوص', 'الاسم الممدود', 'حذف ياء المنقوص', 'همزه الممدود', 'للتانيث'] },
+      { id: 'diag_ar_mamnoo_sarf_imlaa', kw: ['الممنوع من الصرف', 'يجر بالفتحه', 'صيغه منتهى الجموع', 'علم مؤنث', 'الف لينه', 'علامات الترقيم', 'الضاد والظاء', 'الهمزه المتطرفه'] }
     ]
   };
 
@@ -1472,11 +1740,11 @@ window.InlineDiagramEngine = (() => {
 
   function hasVisualCue(textStr) {
     const c = normAr(stripTags(textStr));
-    return /(ارسم|رسم|مثل بيانيا|مثل على|مخطط|شكل|لوحه|بالرسم|توزيع الكتروني|بنيه الكترونيه|تشريح|تركيب|قارن|مقارنه|دوره|هرم|شجره|مراتب)/.test(c);
+    return /(ارسم|رسم|مثل بيانيا|مثل على|مخطط|شكل|لوحه|بالرسم|توزيع الكتروني|بنيه الكترونيه|تشريح|تركيب|قارن|مقارنه|دوره|هرم|شجره|مراتب|خريطه|خرائط|موقع|تضاريس|مسار|هجره|غزوه|سلاسل|مضيق|اقاليم|شروط|اركان|مبطلات|سجود|تجويد|مد عارض|ميزان صرفي|اعراب|منادى|همزه|اوزان|جمع|مثنى|ممدود|منقوص|مقصور|ممنوع من الصرف)/.test(c);
   }
 
   // واجهة الحلول النموذجية في الدروس والمراجعات والاختبارات التفاعلية
-  function resolveForAnswer({ currId, lessonId = null, questionText = '', answerText = '', explicitDiagramId = null, context = 'exercise' }) {
+  function resolveForAnswer({ currId, lessonId = null, questionText = '', answerText = '', explicitDiagramId = null, context = 'exercise', preferBank = false }) {
     const cId = Number(currId);
     const subjectKey = getSubjectKey(cId);
     if (!subjectKey) return null;
@@ -1486,9 +1754,11 @@ window.InlineDiagramEngine = (() => {
       if (explicit) return { ...explicit, subjectKey, isDynamic: false };
     }
 
-    // 1. الأولوية للمولدات الديناميكية المطابقة لبيانات المسألة نفسها
-    const dynamic = tryBuildDynamicDiagram(cId, questionText, answerText);
-    if (dynamic) return { ...dynamic, isDynamic: true };
+    // 1. الأولوية للمولدات الديناميكية المطابقة لبيانات المسألة نفسها (ما لم يُطلب البنك مباشرة للبطاقات)
+    if (!preferBank) {
+      const dynamic = tryBuildDynamicDiagram(cId, questionText, answerText);
+      if (dynamic) return { ...dynamic, isDynamic: true };
+    }
 
     // 2. التطابق الموضوعي مع لوحات البنك المعتمد (بتطبيق بوابة جودة تمنع التكرار العشوائي في المسائل الحسابية البحتة)
     const combined = `${questionText} ${answerText}`;
@@ -1603,6 +1873,16 @@ window.InlineDiagramEngine = (() => {
       `;
     }
 
+    const isRtlFormula = Boolean(
+      diagram.formula && (
+        subjectKey === 'social' ||
+        subjectKey === 'islamic' ||
+        subjectKey === 'arabic' ||
+        (/[\u0600-\u06FF]{2,}/.test(diagram.formula) && !/[=→⇌]/.test(diagram.formula))
+      )
+    );
+    const formulaDir = isRtlFormula ? 'rtl' : 'ltr';
+
     if (mode === 'report') {
       return `
         <div class="inline-svg-card inline-svg-card--report" style="border-color: ${meta.border};">
@@ -1614,18 +1894,29 @@ window.InlineDiagramEngine = (() => {
             <span class="inline-svg-badge" style="background: ${meta.accent}; color: #ffffff;">رسم متجهي SVG</span>
           </div>
           <div class="inline-svg-canvas">${scopedSvg}</div>
-          ${diagram.formula ? `<div class="inline-svg-meta" style="color: ${meta.dark}; background: ${meta.bg};">📐 ${escHtmlStr(diagram.formula)}</div>` : ''}
+          ${diagram.formula ? `<div class="inline-svg-meta" style="color: ${meta.dark}; background: ${meta.bg};" dir="${formulaDir}">📐 ${escHtmlStr(diagram.formula)}</div>` : ''}
         </div>
       `;
     }
 
-    const galleryAction = subjectKey === 'math'
-      ? 'openAllMathDiagramsGallery()'
-      : (subjectKey === 'physics'
-        ? 'openAllPhysicsDiagramsGallery()'
-        : (subjectKey === 'biology' ? 'openAllBiologyDiagramsGallery()' : 'openAllChemistryDiagramsGallery()'));
+    const galleryMap = {
+      arabic: 'openAllArabicDiagramsGallery()',
+      islamic: 'openAllIslamicDiagramsGallery()',
+      physics: 'openAllPhysicsDiagramsGallery()',
+      math: 'openAllMathDiagramsGallery()',
+      social: 'openAllSocialDiagramsGallery()',
+      chemistry: 'openAllChemistryDiagramsGallery()',
+      biology: 'openAllBiologyDiagramsGallery()'
+    };
+    const galleryAction = galleryMap[subjectKey] || 'openAllMathDiagramsGallery()';
     const badgeLabel = isDynamic ? 'رسم تفاعلي مخصص SVG' : 'لوحة توضيحية معتمدة SVG';
-    const formulaLabel = subjectKey === 'biology' ? '🧬 القاعدة / الخلاصة الحيوية:' : '📐 القانون / الصيغة:';
+    const formulaLabelMap = {
+      arabic: '🖋️ القاعدة النحوية / الإملائية:',
+      islamic: '🕌 الخلاصة الشرعية / التجويدية:',
+      social: '🌍 الخلاصة الجغرافية / التاريخية:',
+      biology: '🧬 القاعدة / الخلاصة الحيوية:'
+    };
+    const formulaLabel = formulaLabelMap[subjectKey] || '📐 القانون / الصيغة:';
 
     return `
       <div class="inline-svg-card inline-svg-card--${mode}" style="border-color: ${meta.border};">
@@ -1653,7 +1944,7 @@ window.InlineDiagramEngine = (() => {
         </div>
         ${diagram.formula ? `
           <div class="inline-svg-meta" style="background: ${meta.bg}; color: ${meta.dark}; border-top-color: ${meta.border};">
-            <strong>${formulaLabel}</strong> <span dir="ltr" class="phy-formula">${escHtmlStr(diagram.formula)}</span>
+            <strong>${formulaLabel}</strong> <span dir="${formulaDir}" class="phy-formula">${escHtmlStr(diagram.formula)}</span>
           </div>
         ` : ''}
       </div>
@@ -1664,6 +1955,7 @@ window.InlineDiagramEngine = (() => {
     scopeSvgIds,
     registerCustomSvg,
     getCustomSvg,
+    hasSubjectSupport,
     getSubjectKey,
     findBankDiagram,
     resolveForAnswer,

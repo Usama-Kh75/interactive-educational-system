@@ -521,6 +521,9 @@ function renderCurriculumsList() {
               <button type="button" class="btn btn-secondary btn-sm" onclick="selectCurriculumForStudy(4); switchTab('grammar');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="قواعد الجزء الأول">
                 💡 القواعد
               </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openAllArabicDiagramsGallery('قواعد الجزء الأول')" style="background: #fffbeb; color: #b45309; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="المخططات النحوية والإملائية">
+                🎨 المخططات النحوية (16)
+              </button>
             </div>
           </div>
 
@@ -560,6 +563,9 @@ function renderCurriculumsList() {
               </button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="selectCurriculumForStudy(5); switchTab('grammar');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="قواعد الجزء الثاني">
                 💡 القواعد
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openAllArabicDiagramsGallery('قواعد الجزء الثاني')" style="background: #fffbeb; color: #b45309; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="المخططات النحوية">
+                🎨 المخططات النحوية (16)
               </button>
             </div>
           </div>
@@ -658,6 +664,9 @@ function renderCurriculumsList() {
           </button>
           <button class="btn btn-secondary" onclick="selectCurriculumForStudy(6); switchTab('grammar'); setGrammarSubjectMode('is');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             💡 بنك أحكام وقواعد التربية الإسلامية
+          </button>
+          <button class="btn btn-secondary" onclick="openAllIslamicDiagramsGallery()" style="background: #ecfdf5; color: #047857; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+            🕌 المخططات الإسلامية والتجويدية (12 لوحة)
           </button>
           <button class="btn btn-secondary" onclick="openDigitalLibraryReader(6, 4)" style="background: #ffffff; color: #0f766e; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             📖 تصفح صفحات الكتاب (120 صفحة)
@@ -883,6 +892,9 @@ function renderCurriculumsList() {
           </button>
           <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${socCardCurr.id}); switchTab('grammar'); setGrammarSubjectMode('social');" style="background: #fffbeb; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             💡 بنك المصطلحات والمفاهيم
+          </button>
+          <button class="btn btn-secondary" onclick="openAllSocialDiagramsGallery()" style="background: #f0fdfa; color: #0f766e; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+            🗺️ الخرائط والمخططات التفاعلية (14 لوحة)
           </button>
           <button class="btn btn-secondary" onclick="openSocialReviewsModal()" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎯 مراجعات الدروس والفصول (164 سؤالاً)
@@ -1115,6 +1127,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', onclick: 'openArabicP1ReviewsModal()', title: 'عرض حلول مراجعات الجزء الأول' },
       { icon: '📖', label: 'تصفح الكتاب (136 ص)', onclick: "openDigitalLibraryReader(4, 1, 'student')", title: 'تصفح صفحات الكتاب الأصلي' },
+      { icon: '🎨', label: 'المخططات النحوية (16 لوحة)', onclick: "openAllArabicDiagramsGallery('قواعد الجزء الأول')", title: 'فتح أطلس المخططات النحوية والإملائية' },
       { icon: '💡', label: 'القواعد (18)', onclick: "selectCurriculumForStudy(4); switchTab('grammar');", title: 'فتح بنك قواعد اللغة العربية' },
       { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(4); switchTab('exams');", title: 'فتح مركز الامتحانات' }
     ],
@@ -1144,6 +1157,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', onclick: 'openArabicP2ReviewsModal()', title: 'عرض حلول مراجعات الجزء الثاني' },
       { icon: '📖', label: 'تصفح الكتاب (136 ص)', onclick: "openDigitalLibraryReader(5, 1, 'student')", title: 'تصفح صفحات الكتاب الأصلي' },
+      { icon: '🎨', label: 'المخططات النحوية (16 لوحة)', onclick: "openAllArabicDiagramsGallery('قواعد الجزء الثاني')", title: 'فتح أطلس المخططات النحوية والإملائية' },
       { icon: '💡', label: 'القواعد (18)', onclick: "selectCurriculumForStudy(5); switchTab('grammar');", title: 'فتح بنك قواعد اللغة العربية' },
       { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(5); switchTab('exams');", title: 'فتح مركز الامتحانات' }
     ],
@@ -1171,6 +1185,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     actions: [
       { icon: '🎯', label: 'المناقشات والحلول (6 وحدات)', onclick: 'openIslamicReviewsModal()', title: 'عرض حلول مناقشات الوحدات الست' },
       { icon: '📖', label: 'تصفح الكتاب (120 ص)', onclick: "openDigitalLibraryReader(6, 4, 'student')", title: 'تصفح صفحات كتاب التربية الإسلامية' },
+      { icon: '🕌', label: 'المخططات الإسلامية (12 لوحة)', onclick: 'openAllIslamicDiagramsGallery()', title: 'فتح أطلس المخططات الإسلامية والتجويدية' },
       { icon: '💡', label: 'الأحكام والقواعد (15)', onclick: "selectCurriculumForStudy(6); switchTab('grammar'); setGrammarSubjectMode('is');", title: 'فتح بنك الأحكام والقواعد' },
       { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(6); switchTab('exams');", title: 'فتح مركز الامتحانات' }
     ],
@@ -1254,6 +1269,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (164 سؤالاً)', onclick: 'openSocialReviewsModal()', title: 'عرض حلول مراجعات فصول الاجتماعيات' },
       { icon: '📖', label: 'تصفح الكتاب (140 ص)', onclick: "openDigitalLibraryReader(9, 1, 'student')", title: 'تصفح صفحات كتاب الاجتماعيات' },
+      { icon: '🗺️', label: 'الخرائط والمخططات (14 لوحة)', onclick: 'openAllSocialDiagramsGallery()', title: 'فتح أطلس الخرائط والمخططات التفاعلية للاجتماعيات' },
       { icon: '💡', label: 'المصطلحات (13)', onclick: "selectCurriculumForStudy(9); switchTab('grammar'); setGrammarSubjectMode('social');", title: 'فتح بنك المصطلحات الجغرافية والتاريخية' },
       { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(9); switchTab('exams'); setExamSubjectMode('soc');", title: 'فتح امتحانات الاجتماعيات' }
     ],

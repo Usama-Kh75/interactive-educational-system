@@ -145,9 +145,9 @@ async function startRandomSubjectQuiz(specificCurrId = null) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  if ([7, 8, 10, 11].includes(currId)) {
-    const diagKey = currId === 7 ? 'physics' : (currId === 8 ? 'math' : (currId === 10 ? 'chemistry' : 'biology'));
-    await CurriculumLoader.ensureDiagramsLoaded(diagKey, { silent: true });
+  const quizDiagMeta = { 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
+  if (quizDiagMeta[currId]) {
+    await CurriculumLoader.ensureDiagramsLoaded(quizDiagMeta[currId], { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
 
@@ -174,9 +174,9 @@ async function loadChapterQuiz(currId, chapterId) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  if ([7, 8, 10, 11].includes(cId)) {
-    const diagKey = cId === 7 ? 'physics' : (cId === 8 ? 'math' : (cId === 10 ? 'chemistry' : 'biology'));
-    await CurriculumLoader.ensureDiagramsLoaded(diagKey, { silent: true });
+  const quizDiagMetaLoad = { 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
+  if (quizDiagMetaLoad[cId]) {
+    await CurriculumLoader.ensureDiagramsLoaded(quizDiagMetaLoad[cId], { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
 
@@ -307,7 +307,7 @@ function renderQuizQuestions() {
       <div id="explanation-${q.id}" class="hidden" style="margin-top: 0.85rem; padding: 0.75rem 1rem; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.82rem; color: var(--slate-700); direction: ${textDir}; text-align: ${textAlign}; line-height: 1.65; box-shadow: var(--shadow-sm);">
         <strong style="color: var(--primary);">💡 التفسير والشرح النموذجي: </strong><span>${fmtQuiz(q.explanation || 'إجابة منهجية معتمدة وفق كتاب وزارة التربية العراقية.')}</span>
         ${(() => {
-          if (!window.InlineDiagramEngine || ![7, 8, 10, 11].includes(currId)) return '';
+          if (!window.InlineDiagramEngine || !window.InlineDiagramEngine.hasSubjectSupport(currId)) return '';
           const quizDiag = window.InlineDiagramEngine.resolveForAnswer({
             currId,
             lessonId: null,

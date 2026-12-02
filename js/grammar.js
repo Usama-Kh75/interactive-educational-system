@@ -15,7 +15,9 @@ function setGrammarSubjectMode(mode, options = {}) {
   else if (mode === 'phy') appData.currentCurriculumId = 7;
   else if (mode === 'is') appData.currentCurriculumId = 6;
   else if (mode === 'ar') {
-    if (appData.currentCurriculumId !== 4 && appData.currentCurriculumId !== 5) {
+    if (options.currId === 4 || options.currId === 5) {
+      appData.currentCurriculumId = options.currId;
+    } else if (appData.currentCurriculumId !== 4 && appData.currentCurriculumId !== 5) {
       appData.currentCurriculumId = 4;
     }
   } else if (mode === 'en') {
@@ -29,7 +31,10 @@ function setGrammarSubjectMode(mode, options = {}) {
   const activeCurrObj = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || { id: appData.currentCurriculumId };
   updateGlobalSubjectContextBars(activeCurrObj);
   if (!options.skipNavSync && window.NavManager && !window.NavManager.isApplyingRoute && window.NavManager.state.view === 'grammar') {
-    window.NavManager.navigate({ view: 'grammar', mode });
+    window.NavManager.navigate(
+      { view: 'grammar', mode },
+      { force: Boolean(options.initialSearch), initialSearch: options.initialSearch || '', currId: options.currId || null }
+    );
     return Promise.resolve();
   }
   return renderGrammarRules();
@@ -373,6 +378,7 @@ async function renderGrammarRules() {
         <button class="btn ${currentActiveGrammarFilter == 7 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(7, this)">الوحدة 7</button>
         <button class="btn ${currentActiveGrammarFilter == 8 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(8, this)">الوحدة 8</button>
         <button class="btn ${currentActiveGrammarFilter == 9 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(9, this)">الوحدة 9</button>
+        <button class="btn btn-sm" onclick="openAllArabicDiagramsGallery()" style="background: #b45309; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(180,83,9,0.3); margin-right: 0.5rem;">🎨 استعراض بنك المخططات النحوية (16 لوحة)</button>
       `;
     } else if (currentMode === 'is') {
       filtersEl.innerHTML = `
@@ -382,6 +388,7 @@ async function renderGrammarRules() {
         <button class="btn ${currentActiveGrammarFilter === 'hadith' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('hadith', this)">📜 الحديث النبوي الشريف</button>
         <button class="btn ${currentActiveGrammarFilter === 'fiqh' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('fiqh', this)">🕌 الفقه والعبادات</button>
         <button class="btn ${currentActiveGrammarFilter === 'seerah' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('seerah', this)">🕊️ السيرة والآداب الإسلامية</button>
+        <button class="btn btn-sm" onclick="openAllIslamicDiagramsGallery()" style="background: #047857; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(4,120,87,0.3); margin-right: 0.5rem;">🎨 استعراض بنك المخططات الإسلامية (12 لوحة)</button>
       `;
     } else if (currentMode === 'phy') {
       filtersEl.innerHTML = `
@@ -411,6 +418,7 @@ async function renderGrammarRules() {
         <button class="btn ${currentActiveGrammarFilter === 'econ' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('econ', this)">📈 سكان واقتصاد (فصل 2)</button>
         <button class="btn ${currentActiveGrammarFilter === 'history' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('history', this)">🏺 شبه الجزيرة ومكة (فصل 3 و 4)</button>
         <button class="btn ${currentActiveGrammarFilter === 'seerah' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('seerah', this)">🕊️ السيرة النبوية والغزوات (فصل 5 و 6)</button>
+        <button class="btn btn-sm" onclick="openAllSocialDiagramsGallery()" style="background: #0f766e; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(15,118,110,0.3); margin-right: 0.5rem;">🗺️ استعراض الخرائط والمخططات التفاعلية (14 لوحة)</button>
       `;
     } else if (currentMode === 'chem') {
       filtersEl.innerHTML = `
@@ -471,6 +479,23 @@ async function renderGrammarRules() {
           <div style="white-space: pre-wrap; font-size: 0.82rem; color: var(--slate-700); line-height: 1.7; background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-200);">
             ${term.details}
           </div>
+          ${(() => {
+            let diag = null;
+            if (window.InlineDiagramEngine && window.SOCIAL_DIAGRAMS) {
+              diag = window.InlineDiagramEngine.resolveForAnswer({
+                currId: 9,
+                questionText: term.title || '',
+                answerText: `${term.summary || ''} ${term.details || ''}`,
+                context: 'rule',
+                preferBank: true
+              });
+            }
+            return (diag && !diag.isDynamic && diag.id) ? `
+              <button type="button" class="btn btn-sm" onclick="openSocialDiagramModal('${diag.id}')" style="background: #0f766e; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
+                <span>🗺️</span> عرض الخريطة / المخطط (${escapeHtml(diag.title.substring(0, 32))}...)
+              </button>
+            ` : '';
+          })()}
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; margin-top: 0.4rem;">
           <span style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700;">الصف الثاني المتوسط • مقرر وزاري</span>
@@ -678,6 +703,23 @@ async function renderGrammarRules() {
           <div style="white-space: pre-wrap; font-size: 0.82rem; color: var(--slate-700); line-height: 1.7; background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-200);">
             ${rule.details}
           </div>
+          ${(() => {
+            let diag = null;
+            if (window.InlineDiagramEngine && window.ISLAMIC_DIAGRAMS) {
+              diag = window.InlineDiagramEngine.resolveForAnswer({
+                currId: 6,
+                questionText: rule.title || '',
+                answerText: `${rule.summary || ''} ${rule.details || ''}`,
+                context: 'rule',
+                preferBank: true
+              });
+            }
+            return (diag && !diag.isDynamic && diag.id) ? `
+              <button type="button" class="btn btn-sm" onclick="openIslamicDiagramModal('${diag.id}')" style="background: #047857; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
+                <span>🕌</span> عرض المخطط التوضيحي (${escapeHtml(diag.title.substring(0, 32))}...)
+              </button>
+            ` : '';
+          })()}
         </div>
       `;
       container.appendChild(card);
@@ -729,6 +771,24 @@ async function renderGrammarRules() {
           <div style="white-space: pre-wrap; font-size: 0.82rem; color: var(--slate-700); line-height: 1.7; background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-200);">
             ${rule.details}
           </div>
+          ${(() => {
+            let diag = null;
+            const arCurrId = (rule.category && rule.category.includes('الجزء الثاني')) ? 5 : 4;
+            if (window.InlineDiagramEngine && window.ARABIC_DIAGRAMS) {
+              diag = window.InlineDiagramEngine.resolveForAnswer({
+                currId: arCurrId,
+                questionText: rule.title || '',
+                answerText: `${rule.summary || ''} ${rule.details || ''}`,
+                context: 'rule',
+                preferBank: true
+              });
+            }
+            return (diag && !diag.isDynamic && diag.id) ? `
+              <button type="button" class="btn btn-sm" onclick="openArabicDiagramModal('${diag.id}')" style="background: #b45309; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
+                <span>🖋️</span> عرض المخطط النحوي (${escapeHtml(diag.title.substring(0, 32))}...)
+              </button>
+            ` : '';
+          })()}
         </div>
       `;
       container.appendChild(card);

@@ -44,7 +44,7 @@ window.ReportManager = (() => {
       globalKey: 'ARABIC_CURRICULUM_P1',
       rulesKey: 'ARABIC_GRAMMAR_RULES',
       examMode: 'ar',
-      diagramsKey: null,
+      diagramsKey: 'ARABIC_DIAGRAMS',
       declaredLessons: 40,
       declaredPages: 136
     },
@@ -56,7 +56,7 @@ window.ReportManager = (() => {
       globalKey: 'ARABIC_CURRICULUM_P2',
       rulesKey: 'ARABIC_GRAMMAR_RULES',
       examMode: 'ar',
-      diagramsKey: null,
+      diagramsKey: 'ARABIC_DIAGRAMS',
       declaredLessons: 40,
       declaredPages: 136
     },
@@ -68,7 +68,7 @@ window.ReportManager = (() => {
       globalKey: 'ISLAMIC_CURRICULUM',
       rulesKey: 'ISLAMIC_RULES',
       examMode: 'is',
-      diagramsKey: null,
+      diagramsKey: 'ISLAMIC_DIAGRAMS',
       declaredLessons: 31,
       declaredPages: 120
     },
@@ -104,7 +104,7 @@ window.ReportManager = (() => {
       globalKey: 'SOCIAL_CURRICULUM',
       rulesKey: 'SOCIAL_TERMS_BANK',
       examMode: 'soc',
-      diagramsKey: null,
+      diagramsKey: 'SOCIAL_DIAGRAMS',
       declaredLessons: 39,
       declaredPages: 140
     },
@@ -386,7 +386,10 @@ window.ReportManager = (() => {
       const chapterQuizzesCount = Object.keys(quizzesMap).length;
       const chapterQuizQuestionsCount = Object.values(quizzesMap).reduce((sum, item) => sum + ((item && item.questions) ? item.questions.length : 0), 0);
 
-      const diagramsCount = spec.diagramsKey && Array.isArray(window[spec.diagramsKey]) ? window[spec.diagramsKey].length : 0;
+      const diagramsList = spec.diagramsKey && Array.isArray(window[spec.diagramsKey]) ? window[spec.diagramsKey] : [];
+      const diagramsCount = (spec.id === 4 || spec.id === 5)
+        ? diagramsList.filter(d => Number(d && d.currId) === spec.id).length
+        : diagramsList.length;
       const actualDiskImages = ACTUAL_BOOK_IMAGES_COUNT[spec.id] ?? 0;
 
       // رصد الفجوات المحددة لكل منهج بدقة
@@ -428,7 +431,7 @@ window.ReportManager = (() => {
           gaps.push(`${(actualDiskImages - 4) - referencedPages.size} صفحة محتوى من أصل ${actualDiskImages - 4} صفحة غير مرتبطة مباشرة بمقاطع الدروس.`);
         }
         if (gaps.length === 0) {
-          gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وأنشطة صفية وحلول نموذجية (${answeredQuestionsCount} سؤالاً)، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 4–139) مربوطة بمقاطعها.`);
+          gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وأنشطة صفية وحلول نموذجية (${answeredQuestionsCount} سؤالاً)، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 4–139) مربوطة بمقاطعها مع ${diagramsCount} خريطة ومخططاً تفاعلياً SVG.`);
         }
       } else if (spec.id === 7) {
         if (lessonsWithoutExercises > 0) {
@@ -461,7 +464,7 @@ window.ReportManager = (() => {
         const minQ = unitQuestionCounts.length > 0 ? Math.min(...unitQuestionCounts) : 0;
         const maxQ = unitQuestionCounts.length > 0 ? Math.max(...unitQuestionCounts) : 0;
         if (unitQuestionCounts.length === 9 && minQ >= 20) {
-          gaps.push(`تغطية كاملة ومتوازنة 100%؛ جميع الوحدات التسع تضم تمارين وتطبيقات تفاعلية متوازنة (${answeredQuestionsCount} سؤالاً محلولاً عبر ${exerciseCardsCount} بطاقة، بمعدل ${minQ}–${maxQ} سؤالاً لكل وحدة) وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 5–135) مربوطة بمقاطعها.`);
+          gaps.push(`تغطية كاملة ومتوازنة 100%؛ جميع الوحدات التسع تضم تمارين وتطبيقات تفاعلية متوازنة (${answeredQuestionsCount} سؤالاً محلولاً عبر ${exerciseCardsCount} بطاقة، بمعدل ${minQ}–${maxQ} سؤالاً لكل وحدة) وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 5–135) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         } else {
           gaps.push(`تفاوت عدد الأسئلة بين الوحدات (${minQ} إلى ${maxQ} سؤالاً).`);
         }
@@ -475,12 +478,12 @@ window.ReportManager = (() => {
           gaps.push('درس المطالعة (وصف الربيع لأبي تمام - 5042) يخلو من تمارين المناقشة التفاعلية.');
         }
         if (gaps.length === 0) {
-          gaps.push(`تغطية كاملة 100%؛ جميع الوحدات التسع (بما فيها مطالعة وصف الربيع لأبي تمام) تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً)، وبنك القواعد يضم قاعدة «الممنوع من الصرف»، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 3–135) مربوطة بمقاطعها.`);
+          gaps.push(`تغطية كاملة 100%؛ جميع الوحدات التسع (بما فيها مطالعة وصف الربيع لأبي تمام) تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً)، وبنك القواعد يضم قاعدة «الممنوع من الصرف»، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 3–135) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         }
       } else if (spec.id === 6) {
         const missingIslamic = [46, 68, 74, 96].filter(p => !referencedPages.has(p));
         if (missingIslamic.length === 0 && referencedPages.size >= (actualDiskImages - 5)) {
-          gaps.push(`تغطية كاملة 100%؛ جميع الوحدات الست تشتمل على مناقشات وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 4–118 بما فيها 46، 68، 74، 96) مربوطة بمقاطع الدروس.`);
+          gaps.push(`تغطية كاملة 100%؛ جميع الوحدات الست تشتمل على مناقشات وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 4–118 بما فيها 46، 68، 74، 96) مربوطة بمقاطع الدروس مع ${diagramsCount} لوحة SVG.`);
         } else {
           gaps.push(`صفحات داخلية غير مشار إليها في المقاطع (${missingIslamic.join('، ') || (actualDiskImages - 5 - referencedPages.size)}).`);
         }
@@ -903,7 +906,7 @@ window.ReportManager = (() => {
                       ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box">الكلمات المساعدة: ${ex.words_box.map(w => `<span>${getEscaped(w)}</span>`).join(' ')}</div>` : ''}
                       ${(ex.questions || []).map(qObj => {
                         let svgRep = '';
-                        if (includeSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10, 11].includes(snap.currId)) {
+                        if (includeSol && qObj.a && window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(snap.currId)) {
                           const d = window.InlineDiagramEngine.resolveForAnswer({
                             currId: snap.currId,
                             lessonId: snap.lesson ? snap.lesson.id : null,
@@ -1077,7 +1080,7 @@ window.ReportManager = (() => {
                 <div class="report-ex-title">${getEscaped(ex.num || ('س' + (exIdx + 1)))}: ${getEscaped(ex.title || '')}</div>
                 ${(ex.questions || []).map(qObj => {
                   let svgRep = '';
-                  if (withSol && qObj.a && window.InlineDiagramEngine && [7, 8, 10, 11].includes(cfg.currId)) {
+                  if (withSol && qObj.a && window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(cfg.currId)) {
                     const d = window.InlineDiagramEngine.resolveForAnswer({
                       currId: cfg.currId,
                       lessonId: item.lesson ? item.lesson.id : null,
@@ -1154,7 +1157,8 @@ window.ReportManager = (() => {
               ${q.branchC ? `<div style="margin-bottom:0.4rem;"><strong>${formatPhysicsMathSafeHTML(q.branchC.title)}</strong>${(q.branchC.items || []).map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('')}</div>` : ''}
               ${Array.isArray(q.items) ? q.items.map(it => `<div>${formatPhysicsMathSafeHTML(it)}</div>`).join('') : ''}
               ${withSol && (q.answer || q.solution) ? `<div class="report-q-ans" style="margin-top:0.6rem;"><strong>الجواب النموذجي:</strong><div>${formatPhysicsMathSafeHTML(q.answer || q.solution)}</div>${(() => {
-                const examCurrId = ctx.mode === 'phy' ? 7 : (ctx.mode === 'math' ? 8 : (ctx.mode === 'chem' ? 10 : (ctx.mode === 'bio' ? 11 : null)));
+                const examModeMap = { ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
+                const examCurrId = examModeMap[ctx.mode] || null;
                 if (!examCurrId || !window.InlineDiagramEngine) return '';
                 return window.InlineDiagramEngine.resolveForExamQuestion(examCurrId, q).map(d => window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' })).join('');
               })()}</div>` : ''}
@@ -1293,7 +1297,7 @@ window.ReportManager = (() => {
   async function printCurrentLesson(withSolutions = true) {
     const currId = Number((window.appData && window.appData.currentCurriculumId) || 3);
     if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(currId)) {
-      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10, 11].includes(currId) });
+      await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
     }
     const html = buildReportDocumentBodyHTML('lesson', { withSolutions });
     printPrintableReportDocument(html);
@@ -1586,7 +1590,7 @@ window.ReportManager = (() => {
         if (bodyEl && window.CurriculumLoader.renderLoadingHTML) {
           bodyEl.innerHTML = window.CurriculumLoader.renderLoadingHTML('بيانات الدرس الحالي');
         }
-        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [7, 8, 10, 11].includes(currId) });
+        await window.CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: [4, 5, 6, 7, 8, 9, 10, 11].includes(currId) });
       }
     }
 

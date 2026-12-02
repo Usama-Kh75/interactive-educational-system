@@ -456,7 +456,11 @@
             await switchTab('grammar', { skipNavSync: true, skipGrammarRender: true, skipScroll: true });
           }
           if (typeof setGrammarSubjectMode === 'function') {
-            await setGrammarSubjectMode(mode, { skipNavSync: true });
+            await setGrammarSubjectMode(mode, {
+              skipNavSync: true,
+              initialSearch: options.initialSearch || '',
+              currId: options.currId || null
+            });
           }
         } else if (r.view === 'exams') {
           window.activeVisualPortal = null;

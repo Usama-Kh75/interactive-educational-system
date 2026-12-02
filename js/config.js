@@ -6,9 +6,9 @@
 const LEGACY_STORAGE_KEY = 'interactive_educational_system_v2';
 const STORAGE_KEY = 'interactive_edu_state_v1';
 const BUILTIN_CURRICULUM_IDS = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11]);
-const CURRENT_VERSION = '6.3.0';
-const CURRENT_VERSION_LABEL = 'v6.3.0';
-const SYSTEM_VERSION = 'v6.3.0';
+const CURRENT_VERSION = '6.4.0';
+const CURRENT_VERSION_LABEL = 'v6.4.0';
+const SYSTEM_VERSION = 'v6.4.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -45,6 +45,8 @@ const BUILTIN_CURRICULA_META = [
     image_folder: 'arabic_p1',
     description: 'المنهج الرسمي المعتمد لكتاب اللغة العربية (الجزء الأول): المطالعة والنصوص القرآنية والأدبية، قواعد اللغة العربية، الإملاء، والخط والتعبير مع القراءة الصوتية وعارض الصفحات الأصلية.',
     scripts: ['curriculum_data_arabic.js'],
+    diagramsScript: 'curriculum_diagrams_arabic.js',
+    diagramsGlobalKey: 'ARABIC_DIAGRAMS',
     globalKey: 'ARABIC_CURRICULUM_P1',
     metaChaptersCount: 10,
     metaLessonsCount: 40,
@@ -59,6 +61,8 @@ const BUILTIN_CURRICULA_META = [
     image_folder: 'arabic_p2',
     description: 'المنهج الرسمي المعتمد لكتاب اللغة العربية (الجزء الثاني): نصوص الفداء والإحسان والربيع وإرادة الحياة، وقواعد النداء والاستفهام والمضارع والمثنى والجموع والمقصور والمنقوص والممدود والممنوع من الصرف.',
     scripts: ['curriculum_data_arabic.js'],
+    diagramsScript: 'curriculum_diagrams_arabic.js',
+    diagramsGlobalKey: 'ARABIC_DIAGRAMS',
     globalKey: 'ARABIC_CURRICULUM_P2',
     metaChaptersCount: 10,
     metaLessonsCount: 40,
@@ -73,6 +77,8 @@ const BUILTIN_CURRICULA_META = [
     image_folder: 'islamic',
     description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب التربية الإسلامية: أحكام التلاوة والمد العارض للسكون، السور الكريمة (النبأ، القيامة، المزمل، الجمعة، والصف)، الأحاديث النبوية، العقيدة والمعجزات، فقه الصلاة والجماعة والليل والآيات والصوم والسجود، السيرة النبوية والتراجم، ومكارم الأخلاق والتهذيب.',
     scripts: ['curriculum_data_islamic.js'],
+    diagramsScript: 'curriculum_diagrams_islamic.js',
+    diagramsGlobalKey: 'ISLAMIC_DIAGRAMS',
     globalKey: 'ISLAMIC_CURRICULUM',
     metaChaptersCount: 6,
     metaLessonsCount: 31,
@@ -119,6 +125,8 @@ const BUILTIN_CURRICULA_META = [
     image_folder: 'social',
     description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الاجتماعيات (الباب الأول: جغرافية العالم العربي وتضاريسه ومناخه وموارده وسكانه ونشاطه الاقتصادي، والباب الثاني: تاريخ العالم العربي وشبه الجزيرة ومكة المكرمة والسيرة النبوية الشريفة في مكة والمدينة) مع ربط كافة صفحات المحتوى (4–139) و 71 بطاقة تمارين و 164 سؤالاً محلولاً والقراءة الصوتية.',
     scripts: ['curriculum_data_social.js'],
+    diagramsScript: 'curriculum_diagrams_social.js',
+    diagramsGlobalKey: 'SOCIAL_DIAGRAMS',
     globalKey: 'SOCIAL_CURRICULUM',
     metaChaptersCount: 6,
     metaLessonsCount: 39,

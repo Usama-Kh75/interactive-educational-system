@@ -753,8 +753,9 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
   // التحميل الكسول لنماذج المادة والرسوم التوضيحية عند الحاجة (الإنجليزية مدمجة في PAST_EXAMS_DATABASE)
   const filterContainer = document.getElementById('pastExamFilterButtons');
   const printArea = document.getElementById('printableExamArea');
-  const needsDiagrams = [7, 8, 10, 11].includes(mappedCurrId);
-  const diagSubjKey = mappedCurrId === 7 ? 'physics' : (mappedCurrId === 8 ? 'math' : (mappedCurrId === 10 ? 'chemistry' : (mappedCurrId === 11 ? 'biology' : null)));
+  const diagKeyMap = { 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
+  const diagSubjKey = diagKeyMap[mappedCurrId] || null;
+  const needsDiagrams = Boolean(diagSubjKey);
   if (mode !== 'en' && (!CurriculumLoader.isCurriculumLoaded(mappedCurrId) || (needsDiagrams && diagSubjKey && !CurriculumLoader.isDiagramsLoaded(diagSubjKey)))) {
     if (filterContainer) {
       filterContainer.innerHTML = '<span style="font-size: 0.8rem; color: var(--slate-500); font-weight: 700;">جارٍ تحميل نماذج المادة...</span>';
@@ -990,7 +991,8 @@ function renderPastExam(examId) {
               ${fmtExam(q.answer || q.solution || '')}
             </div>
             ${(() => {
-              const examCurrId = currentExamSubjectMode === 'phy' ? 7 : (currentExamSubjectMode === 'math' ? 8 : (currentExamSubjectMode === 'chem' ? 10 : (currentExamSubjectMode === 'bio' ? 11 : null)));
+              const examModeToCurr = { ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
+              const examCurrId = examModeToCurr[currentExamSubjectMode] || null;
               if (!examCurrId || !window.InlineDiagramEngine) return '';
               const diags = window.InlineDiagramEngine.resolveForExamQuestion(examCurrId, q);
               return diags.map(d => window.InlineDiagramEngine.renderCardHTML(d, { mode: 'exam' })).join('');

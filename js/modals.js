@@ -489,7 +489,7 @@ async function openChapterReviewsModal(subjectKey, targetId = null) {
   const titleEl = document.getElementById('unifiedReviewItemTitle');
   const pagesEl = document.getElementById('unifiedReviewItemPages');
 
-  const needsDiagrams = [7, 8, 10, 11].includes(cfg.currId);
+  const needsDiagrams = window.InlineDiagramEngine ? window.InlineDiagramEngine.hasSubjectSupport(cfg.currId) : [4, 5, 6, 7, 8, 9, 10, 11].includes(cfg.currId);
   if (!CurriculumLoader.isCurriculumLoaded(cfg.currId) || (needsDiagrams && !CurriculumLoader.isDiagramsLoaded(subjectKey))) {
     if (navContainer) navContainer.innerHTML = '';
     if (badgeEl) badgeEl.innerText = cfg.itemTypeLabel;
@@ -598,7 +598,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
         let qListHtml = '';
         if (ex.questions && ex.questions.length > 0) {
           const isEnCfg = cfg.currId === 3;
-          const useInlineSvg = Boolean(window.InlineDiagramEngine && (cfg.currId === 7 || cfg.currId === 8 || cfg.currId === 10 || cfg.currId === 11));
+          const useInlineSvg = Boolean(window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(cfg.currId));
           const seenStaticDiagIds = new Set();
           qListHtml = ex.questions.map((qObj, qIdx) => {
             const qIsEn = isEnCfg && /[a-zA-Z]{3,}/.test(qObj.q || '');
@@ -1130,6 +1130,76 @@ const DIAGRAM_MODAL_CONFIGS = {
       ['البيئة', 'البيئة ودورات العناصر']
     ],
     getList: () => window.BIOLOGY_DIAGRAMS || []
+  },
+  social: {
+    key: 'social',
+    galleryIcon: '🗺️',
+    viewerIcon: '🌍',
+    galleryTitle: 'أطلس الخرائط والمخططات التفاعلية للاجتماعيات',
+    gallerySubtitle: '14 خريطة ومخططاً تفاعلياً تغطي جغرافية العالم العربي وتاريخه والسيرة النبوية • إعداد المهندس أسامة خليل هاشم',
+    viewerDefaultTitle: 'الخريطة / المخطط التفاعلي المعتمد',
+    viewerSubPrefix: 'منهج الاجتماعيات للصف الثاني المتوسط • إعداد المهندس أسامة خليل هاشم',
+    summaryLabel: '💡 الخلاصة الجغرافية والتاريخية:',
+    formulaIcon: '🌍',
+    formulaLabel: 'المحور الأساسي:',
+    accentColor: '#0f766e',
+    badgeBg: '#ccfbf1',
+    badgeText: '#115e59',
+    categories: [
+      ['all', 'كل الخرائط والمخططات (14)'],
+      ['جغرافية العالم العربي', 'جغرافية العالم العربي'],
+      ['المناخ والموارد المائية', 'المناخ والموارد المائية'],
+      ['السكان والاقتصاد', 'السكان والاقتصاد'],
+      ['تاريخ شبه الجزيرة ومكة', 'شبه الجزيرة ومكة'],
+      ['السيرة النبوية والغزوات', 'السيرة النبوية والغزوات']
+    ],
+    getList: () => window.SOCIAL_DIAGRAMS || []
+  },
+  islamic: {
+    key: 'islamic',
+    galleryIcon: '🕌',
+    viewerIcon: '🕌',
+    galleryTitle: 'أطلس المخططات الإسلامية وأحكام التلاوة والفقه',
+    gallerySubtitle: '12 لوحة ومخططاً تفاعلياً تغطي التلاوة والقرآن والحديث والفقه والسيرة • إعداد المهندس أسامة خليل هاشم',
+    viewerDefaultTitle: 'المخطط التوضيحي الإسلامي المعتمد',
+    viewerSubPrefix: 'منهج التربية الإسلامية للصف الثاني المتوسط • إعداد المهندس أسامة خليل هاشم',
+    summaryLabel: '💡 الخلاصة الشرعية والتربوية:',
+    formulaIcon: '🕌',
+    formulaLabel: 'الضابط الشرعي / التجويدي:',
+    accentColor: '#047857',
+    badgeBg: '#d1fae5',
+    badgeText: '#065f46',
+    categories: [
+      ['all', 'كل المخططات (12)'],
+      ['أحكام التلاوة والقرآن', 'أحكام التلاوة والقرآن'],
+      ['العقيدة والمعجزات', 'العقيدة والمعجزات'],
+      ['الحديث الشريف والتهذيب', 'الحديث والتهذيب'],
+      ['فقه العبادات', 'فقه العبادات'],
+      ['السيرة النبوية والتراجم', 'السيرة النبوية والتراجم']
+    ],
+    getList: () => window.ISLAMIC_DIAGRAMS || []
+  },
+  arabic: {
+    key: 'arabic',
+    galleryIcon: '🖋️',
+    viewerIcon: '🖋️',
+    galleryTitle: 'أطلس المخططات النحوية والإملائية للغة العربية',
+    gallerySubtitle: '16 لوحة ومخططاً تفاعلياً شاملة لقواعد وإملاء الجزء الأول والجزء الثاني • إعداد المهندس أسامة خليل هاشم',
+    viewerDefaultTitle: 'المخطط النحوي التوضيحي المعتمد',
+    viewerSubPrefix: 'منهج اللغة العربية (الجزء الأول والثاني) • إعداد المهندس أسامة خليل هاشم',
+    summaryLabel: '💡 الخلاصة النحوية والتطبيقية:',
+    formulaIcon: '🖋️',
+    formulaLabel: 'القاعدة النحوية / الإملائية:',
+    accentColor: '#b45309',
+    badgeBg: '#fef3c7',
+    badgeText: '#92400e',
+    categories: [
+      ['all', 'كل المخططات (16)'],
+      ['قواعد الجزء الأول', 'قواعد الجزء الأول'],
+      ['الإملاء والخط', 'الإملاء والخط'],
+      ['قواعد الجزء الثاني', 'قواعد الجزء الثاني']
+    ],
+    getList: () => window.ARABIC_DIAGRAMS || []
   }
 };
 
@@ -1196,10 +1266,10 @@ async function openDiagramViewerModal(subjectKey, diagId) {
         <strong>${cfg.summaryLabel}</strong> ${fmtDiag(diag.summary)}
       </div>
       ${diag.formula ? `
-        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <span style="font-size: 1.1rem;">${cfg.formulaIcon}</span>
           <strong style="font-size: 0.85rem; color: #1d4ed8;">${cfg.formulaLabel}</strong>
-          <span style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${fmtDiag(diag.formula)}</span>
+          <span dir="${(subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula) && !/[=→⇌]/.test(diag.formula))) ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${fmtDiag(diag.formula)}</span>
         </div>
       ` : ''}
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem;">
@@ -1257,7 +1327,7 @@ function openCustomDiagramViewerModal(diag) {
         <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <span style="font-size: 1.1rem;">${cfg.formulaIcon}</span>
           <strong style="font-size: 0.85rem; color: #1d4ed8;">${cfg.formulaLabel}</strong>
-          <span dir="ltr" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${escapeHtml(diag.formula)}</span>
+          <span dir="${(subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula) && !/[=→⇌]/.test(diag.formula))) ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${escapeHtml(diag.formula)}</span>
         </div>
       ` : ''}
       ${(diag.keyPoints && diag.keyPoints.length > 0) ? `
@@ -1419,3 +1489,18 @@ function openMathDiagramModal(diagId) { return openDiagramViewerModal('math', di
 function closeMathDiagramModal() { closeDiagramViewerModal(); }
 function openAllMathDiagramsGallery(filterCat) { return openDiagramsGalleryModal('math', filterCat); }
 function closeAllMathDiagramsGallery() { closeDiagramsGalleryModal(); }
+
+function openSocialDiagramModal(diagId) { return openDiagramViewerModal('social', diagId); }
+function closeSocialDiagramModal() { closeDiagramViewerModal(); }
+function openAllSocialDiagramsGallery(filterCat) { return openDiagramsGalleryModal('social', filterCat); }
+function closeAllSocialDiagramsGallery() { closeDiagramsGalleryModal(); }
+
+function openIslamicDiagramModal(diagId) { return openDiagramViewerModal('islamic', diagId); }
+function closeIslamicDiagramModal() { closeDiagramViewerModal(); }
+function openAllIslamicDiagramsGallery(filterCat) { return openDiagramsGalleryModal('islamic', filterCat); }
+function closeAllIslamicDiagramsGallery() { closeDiagramsGalleryModal(); }
+
+function openArabicDiagramModal(diagId) { return openDiagramViewerModal('arabic', diagId); }
+function closeArabicDiagramModal() { closeDiagramViewerModal(); }
+function openAllArabicDiagramsGallery(filterCat) { return openDiagramsGalleryModal('arabic', filterCat); }
+function closeAllArabicDiagramsGallery() { closeDiagramsGalleryModal(); }

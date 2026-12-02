@@ -130,7 +130,10 @@ let studyTreeSearchQuery = '';
 let studyEnglishBookFilter = 'all';
 
 function parseCurriculumPageQuery(rawQuery, currId, englishFilter = 'all') {
-  const q = String(rawQuery || '').trim();
+  const q = String(rawQuery || '')
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+    .trim();
   if (!q) return null;
   const isEn = Number(currId) === 3;
   let bookType = (isEn && (englishFilter === 'student' || englishFilter === 'activity')) ? englishFilter : 'all';
@@ -230,11 +233,15 @@ function applyStudyTreeFilter() {
     '1': 'الاول', '2': 'الثاني', '3': 'الثالث', '4': 'الرابع', '5': 'الخامس',
     '6': 'السادس', '7': 'السابع', '8': 'الثامن', '9': 'التاسع', '10': 'العاشر'
   };
+  const ordinalToDigit = Object.fromEntries(Object.entries(arabicOrdinals).map(([k, v]) => [v, k]));
   let altChapPhrase = '';
   if (isChapterPhraseQ) {
     const ordM = normRawQ.match(/^((?:الفصل|الوحده|الباب)\s+)(\d+)$/);
+    const revM = normRawQ.match(/^((?:الفصل|الوحده|الباب)\s+)(\S+)$/);
     if (ordM && arabicOrdinals[ordM[2]]) {
       altChapPhrase = ordM[1] + arabicOrdinals[ordM[2]];
+    } else if (revM && ordinalToDigit[revM[2]]) {
+      altChapPhrase = revM[1] + ordinalToDigit[revM[2]];
     }
   }
 
@@ -318,7 +325,22 @@ function applyStudyTreeFilter() {
       quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(targetLesId)}')">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
       quickBar.classList.remove('hidden');
     } else if (pageInfo && !firstVisibleItem) {
-      const fallbackItem = treeContainer.querySelector('.tree-item');
+      const allItems = Array.from(treeContainer.querySelectorAll('.tree-item'));
+      let fallbackItem = null;
+      let bestDist = Infinity;
+      const pageAttr = pageInfo.bookType === 'activity' ? 'data-ab-pages' : 'data-sb-pages';
+      allItems.forEach(it => {
+        const rawNums = (it.getAttribute(pageAttr) || it.getAttribute('data-sb-pages') || '')
+          .split(',').map(Number).filter(n => !Number.isNaN(n) && n > 0);
+        rawNums.forEach(p => {
+          const dist = Math.abs(p - pageInfo.pageNum);
+          if (dist < bestDist) {
+            bestDist = dist;
+            fallbackItem = it;
+          }
+        });
+      });
+      if (!fallbackItem) fallbackItem = allItems[0] || null;
       if (fallbackItem) {
         const fbId = fallbackItem.getAttribute('data-lesson-id') || '';
         const fbTitle = fallbackItem.getAttribute('data-lesson-title') || 'أول درس في المنهج';
@@ -530,8 +552,12 @@ async function renderStudyView() {
         les.activity_book_pages.forEach(p => { if (p) abPageSet.add(String(p)); });
       }
       const chunkHeadings = [];
+      const exTitles = [];
       (les.chunks || []).forEach(ck => {
         if (ck.heading) chunkHeadings.push(ck.heading);
+        if (Array.isArray(ck.exercises)) {
+          ck.exercises.forEach(ex => { if (ex && ex.title) exTitles.push(ex.title); });
+        }
         const isAb = Boolean(ck.is_activity_book || ck.activity_book);
         const pg = isAb ? (ck.activity_book_page || ck.page || ck.page_number) : (ck.page || ck.page_number);
         if (pg) {
@@ -539,6 +565,8 @@ async function renderStudyView() {
           else sbPageSet.add(String(pg));
         }
       });
+      const lessonDiags = getStudyDiagramsForLessonByCurr(appData.currentCurriculumId, les.id);
+      const diagTitles = lessonDiags.map(d => `${d.title || ''} ${d.category || ''}`.trim()).filter(Boolean);
       const sbArr = Array.from(sbPageSet);
       const abArr = Array.from(abPageSet);
       const sbNums = sbArr.map(Number).filter(Boolean);
@@ -549,7 +577,7 @@ async function renderStudyView() {
       item.setAttribute('data-ab-pages', abArr.join(','));
       item.setAttribute('data-sb-range', sbNums.length ? `${Math.min(...sbNums)}-${Math.max(...sbNums)}` : '');
       item.setAttribute('data-ab-range', abNums.length ? `${Math.min(...abNums)}-${Math.max(...abNums)}` : '');
-      item.setAttribute('data-search-text', `${chap.title || ''} ${les.title || ''} ${les.summary || ''} ${chunkHeadings.join(' ')} ${sbArr.map(p => 'ص ' + p).join(' ')} ${abArr.map(p => 'نشاط ' + p + ' ab ' + p).join(' ')}`);
+      item.setAttribute('data-search-text', `${chap.title || ''} ${les.title || ''} ${les.summary || ''} ${chunkHeadings.join(' ')} ${exTitles.join(' ')} ${diagTitles.join(' ')} ${sbArr.map(p => 'ص ' + p).join(' ')} ${abArr.map(p => 'نشاط ' + p + ' ab ' + p).join(' ')}`);
 
       const lesTitleHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.title)) : escapeHtml(les.title);
       const lesSummaryHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.summary || '')) : escapeHtml(les.summary || '');
@@ -867,6 +895,21 @@ async function renderCurrentLessonContent(currId, chapters) {
             🧪 الرسم التوضيحي للدرس
           </button>
         ` : ''}
+        ${((appData.currentCurriculumId === 4 || appData.currentCurriculumId === 5) && window.getArabicDiagramsForLesson && window.getArabicDiagramsForLesson(activeLesson.id).length > 0) ? `
+          <button class="btn btn-sm" id="toggleArabicDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'arabicDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
+            🖋️ المخطط النحوي للدرس
+          </button>
+        ` : ''}
+        ${(appData.currentCurriculumId === 6 && window.getIslamicDiagramsForLesson && window.getIslamicDiagramsForLesson(activeLesson.id).length > 0) ? `
+          <button class="btn btn-sm" id="toggleIslamicDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'islamicDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #047857; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
+            🕌 المخطط التوضيحي للدرس
+          </button>
+        ` : ''}
+        ${(appData.currentCurriculumId === 9 && window.getSocialDiagramsForLesson && window.getSocialDiagramsForLesson(activeLesson.id).length > 0) ? `
+          <button class="btn btn-sm" id="toggleSocialDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'socialDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #0f766e; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
+            🗺️ الخريطة / المخطط التفاعلي
+          </button>
+        ` : ''}
         ${(appData.currentCurriculumId === 11 && window.getBiologyDiagramsForLesson && window.getBiologyDiagramsForLesson(activeLesson.id).length > 0) ? `
           <button class="btn btn-sm" id="toggleBiologyDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'biologyDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #16a34a; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
             🧬 الرسم التوضيحي للدرس
@@ -1071,7 +1114,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         let qListHtml = '';
         if (ex.questions && ex.questions.length > 0) {
           const seenStaticDiagIds = new Set();
-          const useInlineSvg = Boolean(window.InlineDiagramEngine && (appData.currentCurriculumId === 7 || appData.currentCurriculumId === 8 || appData.currentCurriculumId === 10 || appData.currentCurriculumId === 11));
+          const useInlineSvg = Boolean(window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport && window.InlineDiagramEngine.hasSubjectSupport(appData.currentCurriculumId));
           qListHtml = ex.questions.map((qObj, qIdx) => {
             const isEnglishText = /[a-zA-Z]{3,}/.test(qObj.q) && isEnCurr;
             const qDir = isEnglishText ? 'ltr' : 'rtl';
@@ -1167,22 +1210,42 @@ async function renderCurrentLessonContent(currId, chapters) {
 
             let chunkDiagramHtml = '';
     if (ch.diagram_id) {
+      const diagPools = [
+        window.BIOLOGY_DIAGRAMS,
+        window.CHEMISTRY_DIAGRAMS,
+        window.MATH_DIAGRAMS,
+        window.PHYSICS_DIAGRAMS,
+        window.SOCIAL_DIAGRAMS,
+        window.ISLAMIC_DIAGRAMS,
+        window.ARABIC_DIAGRAMS
+      ];
       let diag = null;
-      if (window.BIOLOGY_DIAGRAMS) diag = window.BIOLOGY_DIAGRAMS.find(d => d.id === ch.diagram_id);
-      if (!diag && window.CHEMISTRY_DIAGRAMS) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === ch.diagram_id);
-      if (!diag && window.MATH_DIAGRAMS) diag = window.MATH_DIAGRAMS.find(d => d.id === ch.diagram_id);
-      if (!diag && window.PHYSICS_DIAGRAMS) diag = window.PHYSICS_DIAGRAMS.find(d => d.id === ch.diagram_id);
+      for (const pool of diagPools) {
+        if (!diag && Array.isArray(pool)) diag = pool.find(d => d.id === ch.diagram_id);
+      }
       if (diag) {
-        const isBioDiag = (diag.id && diag.id.startsWith('diag_bio_')) || (appData.currentCurriculumId === 11);
-        const isMathDiag = (diag.id && diag.id.startsWith('diag_math_')) || (appData.currentCurriculumId === 8);
-        const isPhysicsDiag = appData.currentCurriculumId === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === diag.id));
-        const borderCol = isMathDiag ? '#7e22ce' : (isPhysicsDiag ? '#0284c7' : (isBioDiag ? '#16a34a' : '#059669'));
-        const bgLight = isMathDiag ? '#faf5ff' : (isPhysicsDiag ? '#f0f9ff' : (isBioDiag ? '#f0fdf4' : '#ecfdf5'));
-        const textDark = isMathDiag ? '#581c87' : (isPhysicsDiag ? '#0369a1' : (isBioDiag ? '#166534' : '#065f46'));
-        const icon = isMathDiag ? '📐' : (isPhysicsDiag ? '⚛️' : (isBioDiag ? '🧬' : '🧪'));
-        const diagTypeLabel = isMathDiag ? 'لوحة هندسية وبيانية معتمدة' : (isPhysicsDiag ? 'لوحة توضيحية فيزيائية معتمدة' : 'لوحة توضيحية علمية معتمدة');
-        const diagExplainLabel = isMathDiag ? '💡 الشرح الهندسي المرافق للرسم: ' : '💡 الشرح العلمي المرافق للرسم: ';
-        const openModalFn = isMathDiag ? `openMathDiagramModal('${diag.id}')` : (isPhysicsDiag ? `openPhysicsDiagramModal('${diag.id}')` : (isBioDiag ? `openBiologyDiagramModal('${diag.id}')` : `openChemistryDiagramModal('${diag.id}')`));
+        const did = String(diag.id || '');
+        const cid = Number(appData.currentCurriculumId);
+        const isSocDiag = did.startsWith('diag_soc_') || cid === 9;
+        const isIsDiag = did.startsWith('diag_is_') || cid === 6;
+        const isArDiag = did.startsWith('diag_ar_') || cid === 4 || cid === 5;
+        const isBioDiag = did.startsWith('diag_bio_') || cid === 11;
+        const isMathDiag = did.startsWith('diag_math_') || cid === 8;
+        const isPhysicsDiag = did.startsWith('diag_phy_') || cid === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === did));
+        const themeCfg = isSocDiag
+          ? { borderCol: '#0f766e', bgLight: '#f0fdfa', textDark: '#115e59', icon: '🗺️', diagTypeLabel: 'خريطة / لوحة تفاعلية معتمدة', diagExplainLabel: '💡 الخلاصة الجغرافية / التاريخية: ', openModalFn: `openSocialDiagramModal('${diag.id}')` }
+          : isIsDiag
+          ? { borderCol: '#047857', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🕌', diagTypeLabel: 'لوحة إسلامية وتجويدية معتمدة', diagExplainLabel: '💡 الخلاصة الشرعية المرافقة: ', openModalFn: `openIslamicDiagramModal('${diag.id}')` }
+          : isArDiag
+          ? { borderCol: '#b45309', bgLight: '#fffbeb', textDark: '#92400e', icon: '🖋️', diagTypeLabel: 'مخطط نحوي / إملائي معتمد', diagExplainLabel: '💡 الخلاصة النحوية المرافقة: ', openModalFn: `openArabicDiagramModal('${diag.id}')` }
+          : isMathDiag
+          ? { borderCol: '#7e22ce', bgLight: '#faf5ff', textDark: '#581c87', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية معتمدة', diagExplainLabel: '💡 الشرح الهندسي المرافق للرسم: ', openModalFn: `openMathDiagramModal('${diag.id}')` }
+          : isPhysicsDiag
+          ? { borderCol: '#0284c7', bgLight: '#f0f9ff', textDark: '#0369a1', icon: '⚛️', diagTypeLabel: 'لوحة توضيحية فيزيائية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openModalFn: `openPhysicsDiagramModal('${diag.id}')` }
+          : isBioDiag
+          ? { borderCol: '#16a34a', bgLight: '#f0fdf4', textDark: '#166534', icon: '🧬', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openModalFn: `openBiologyDiagramModal('${diag.id}')` }
+          : { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🧪', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openModalFn: `openChemistryDiagramModal('${diag.id}')` };
+        const { borderCol, bgLight, textDark, icon, diagTypeLabel, diagExplainLabel, openModalFn } = themeCfg;
         const scopedChunkSvg = window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg;
 
         chunkDiagramHtml = `
@@ -1814,6 +1877,68 @@ function initAiChatPanelState() {
   }
 }
 
+function getStudyDiagramsForLessonByCurr(currId, lessonId) {
+  const cid = Number(currId);
+  if ((cid === 4 || cid === 5) && window.getArabicDiagramsForLesson) return window.getArabicDiagramsForLesson(lessonId) || [];
+  if (cid === 6 && window.getIslamicDiagramsForLesson) return window.getIslamicDiagramsForLesson(lessonId) || [];
+  if (cid === 7 && window.getPhysicsDiagram) {
+    const d = window.getPhysicsDiagram(lessonId);
+    return d ? [d] : [];
+  }
+  if (cid === 8 && window.getMathDiagramsForLesson) return window.getMathDiagramsForLesson(lessonId) || [];
+  if (cid === 9 && window.getSocialDiagramsForLesson) return window.getSocialDiagramsForLesson(lessonId) || [];
+  if (cid === 10 && window.getChemistryDiagramsForLesson) return window.getChemistryDiagramsForLesson(lessonId) || [];
+  if (cid === 11 && window.getBiologyDiagramsForLesson) return window.getBiologyDiagramsForLesson(lessonId) || [];
+  return [];
+}
+
+function renderGalleryDiagramCardsHtml(list, cfg) {
+  if (!Array.isArray(list) || list.length === 0) return '';
+  return list.map((diag, idx) => {
+    const scopedSvg = window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg;
+    return `
+      <div ${idx === 0 ? `id="${cfg.secId}"` : ''} class="${cfg.cardClass}" style="background: white; border: 2px solid ${cfg.accent}; border-radius: 12px; padding: 0.85rem; box-shadow: 0 4px 12px rgba(15,23,42,0.08); margin-bottom: 1rem; grid-column: 1 / -1; max-width: 100%; min-width: 0; overflow: hidden;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; border-bottom: 1px solid ${cfg.borderSoft}; padding-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1 1 180px;">
+            <span style="font-size: 1.4rem; flex-shrink: 0;">${cfg.icon}</span>
+            <div style="min-width: 0; flex: 1;">
+              <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${escapeHtml(diag.title || '')}</h4>
+              <span style="font-size: 0.72rem; color: ${cfg.dark}; font-weight: 700;">${cfg.subtitlePrefix} • ${escapeHtml(diag.category || '')}</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
+            <span style="font-size: 0.68rem; background: ${cfg.bgSoft}; color: ${cfg.dark}; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">لوحة متجهية تفاعلية</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="${cfg.openFn}('${diag.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: ${cfg.bgSoft}; border: 1px solid ${cfg.accent}; color: ${cfg.dark}; font-weight: 700;">
+              🔍 تكبير وفحص اللوحة
+            </button>
+          </div>
+        </div>
+        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title || '')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${cfg.openFn}('${diag.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="${cfg.openFn}('${diag.id}')" title="انقر لتكبير وفحص اللوحة">
+          <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
+            ${scopedSvg}
+          </div>
+        </div>
+        <div style="background: ${cfg.bgSoft}; border-right: 4px solid ${cfg.accent}; padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; color: ${cfg.dark}; margin-top: 0.5rem; margin-bottom: 0.5rem; line-height: 1.5;">
+          <strong>💡 ${cfg.explainLabel}: </strong>${escapeHtml(diag.summary || '')}
+        </div>
+        ${diag.formula ? `
+          <div style="background: #f8fafc; border: 1px solid ${cfg.borderSoft}; border-radius: 6px; padding: 0.4rem 0.75rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 1rem;">${cfg.icon}</span>
+            <span style="font-size: 0.82rem; font-weight: 800; color: ${cfg.dark};">${cfg.formulaLabel}: ${escapeHtml(diag.formula)}</span>
+          </div>
+        ` : ''}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.4rem;">
+          ${(diag.keyPoints || []).map(pt => `
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.74rem; color: #334155; line-height: 1.4;">
+              <span style="color: ${cfg.accent}; font-weight: 800;">✔️</span> ${escapeHtml(pt)}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 function renderLessonMediaGallery(lesson, chapter, chunks) {
   const container = document.getElementById('lessonMediaVisualContainer');
   if (!container) return;
@@ -1888,6 +2013,21 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         ${(isChemistry && window.getChemistryDiagramsForLesson && window.getChemistryDiagramsForLesson(lesson.id).length > 0) ? `
           <button class="btn btn-sm" onclick="toggleMediaSection('chemistryDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #059669; color: #ffffff; font-weight: 700;">
             🧪 الرسوم التوضيحية
+          </button>
+        ` : ''}
+        ${((isP1 || isP2) && window.getArabicDiagramsForLesson && window.getArabicDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" onclick="toggleMediaSection('arabicDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #b45309; color: #ffffff; font-weight: 700;">
+            🖋️ المخططات النحوية
+          </button>
+        ` : ''}
+        ${(isIslamic && window.getIslamicDiagramsForLesson && window.getIslamicDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" onclick="toggleMediaSection('islamicDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #047857; color: #ffffff; font-weight: 700;">
+            🕌 المخططات الإسلامية
+          </button>
+        ` : ''}
+        ${(isSocial && window.getSocialDiagramsForLesson && window.getSocialDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" onclick="toggleMediaSection('socialDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #0f766e; color: #ffffff; font-weight: 700;">
+            🗺️ الخرائط والمخططات
           </button>
         ` : ''}
         ${(isBiology && window.getBiologyDiagram && window.getBiologyDiagram(lesson.id)) ? `
@@ -1971,7 +2111,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         <!-- SVG Container -->
         <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(physDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhysicsDiagramModal('${physDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openPhysicsDiagramModal('${physDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
           <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
-            ${physDiagram.svg}
+            ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(physDiagram.svg) : physDiagram.svg}
           </div>
         </div>
 
@@ -2082,7 +2222,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         <!-- SVG Container -->
         <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(chemDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChemistryDiagramModal('${chemDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openChemistryDiagramModal('${chemDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
           <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
-            ${chemDiagram.svg}
+            ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(chemDiagram.svg) : chemDiagram.svg}
           </div>
         </div>
 
@@ -2134,7 +2274,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
 
           <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(mathDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMathDiagramModal('${mathDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openMathDiagramModal('${mathDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
             <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
-              ${mathDiagram.svg}
+              ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(mathDiagram.svg) : mathDiagram.svg}
             </div>
           </div>
 
@@ -2158,6 +2298,53 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
           </div>
         </div>
       `;
+    });
+  }
+
+  // 1.9. الخرائط والمخططات التفاعلية للاجتماعيات والتربية الإسلامية واللغة العربية
+  if (isSocial && window.getSocialDiagramsForLesson) {
+    html += renderGalleryDiagramCardsHtml(window.getSocialDiagramsForLesson(lesson.id), {
+      secId: 'socialDiagramSec',
+      cardClass: 'social-diagram-media-card',
+      accent: '#0f766e',
+      dark: '#115e59',
+      bgSoft: '#f0fdfa',
+      borderSoft: '#99f6e4',
+      icon: '🗺️',
+      subtitlePrefix: 'خريطة / لوحة تفاعلية معتمدة',
+      explainLabel: 'الخلاصة الجغرافية / التاريخية',
+      formulaLabel: 'المحور الأساسي',
+      openFn: 'openSocialDiagramModal'
+    });
+  }
+  if (isIslamic && window.getIslamicDiagramsForLesson) {
+    html += renderGalleryDiagramCardsHtml(window.getIslamicDiagramsForLesson(lesson.id), {
+      secId: 'islamicDiagramSec',
+      cardClass: 'islamic-diagram-media-card',
+      accent: '#047857',
+      dark: '#065f46',
+      bgSoft: '#ecfdf5',
+      borderSoft: '#a7f3d0',
+      icon: '🕌',
+      subtitlePrefix: 'لوحة إسلامية وتجويدية معتمدة',
+      explainLabel: 'الخلاصة الشرعية المرافقة',
+      formulaLabel: 'الضابط الشرعي / التجويدي',
+      openFn: 'openIslamicDiagramModal'
+    });
+  }
+  if ((isP1 || isP2) && window.getArabicDiagramsForLesson) {
+    html += renderGalleryDiagramCardsHtml(window.getArabicDiagramsForLesson(lesson.id), {
+      secId: 'arabicDiagramSec',
+      cardClass: 'arabic-diagram-media-card',
+      accent: '#b45309',
+      dark: '#92400e',
+      bgSoft: '#fffbeb',
+      borderSoft: '#fde68a',
+      icon: '🖋️',
+      subtitlePrefix: 'مخطط نحوي / إملائي معتمد',
+      explainLabel: 'الخلاصة النحوية المرافقة',
+      formulaLabel: 'القاعدة النحوية / الإملائية',
+      openFn: 'openArabicDiagramModal'
     });
   }
 

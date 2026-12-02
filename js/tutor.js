@@ -549,7 +549,7 @@ async function sendChatMessage(customQuery = null) {
 
   // 2. المحرك التعليمي الذكي المحلي (مبني على نصوص الكتاب وقواعده والرسوم المتجهية)
   const targetCurrId = appData.currentCurriculumId || 3;
-  const needsDiags = [7, 8, 10, 11].includes(Number(targetCurrId));
+  const needsDiags = [4, 5, 6, 7, 8, 9, 10, 11].includes(Number(targetCurrId));
   await CurriculumLoader.ensureCurriculumLoaded(targetCurrId, { includeDiagrams: needsDiags, silent: true });
   setTimeout(() => {
     const localAns = generateLocalAnswer(query, appData.currentLessonId);
@@ -583,9 +583,9 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
   }
   botDiv.innerHTML = botHtml;
 
-  // إلحاق الرسوم التوضيحية المتجهية (SVG) داخل رد المعلم الذكي في الرياضيات والفيزياء والكيمياء وعلم الأحياء
+  // إلحاق الرسوم والخرائط والمخططات التوضيحية المتجهية (SVG) داخل رد المعلم الذكي لجميع المواد المدعومة
   const currIdNum = Number(appData.currentCurriculumId || 3);
-  if (window.InlineDiagramEngine && [7, 8, 10, 11].includes(currIdNum)) {
+  if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport && window.InlineDiagramEngine.hasSubjectSupport(currIdNum)) {
     let resolvedDiags = Array.isArray(explicitDiagrams) ? explicitDiagrams.filter(Boolean) : [];
     if (resolvedDiags.length === 0) {
       resolvedDiags = window.InlineDiagramEngine.resolveForTutor({
@@ -906,58 +906,65 @@ function generateIslamicLocalAnswer(query, lessonId, curr) {
   let matchedRuleId = null;
   if (qClean.includes('مد') || qClean.includes('عارض') || qClean.includes('تلاو') || qClean.includes('تجويد')) {
     matchedRuleId = 601;
-  } else if (qClean.includes('معجز') || qClean.includes('عقيد') || qClean.includes('تحدي')) {
+  } else if (qClean.includes('وقف') || qClean.includes('مصحف') || qClean.includes('ضبط') || qClean.includes('قلي') || qClean.includes('صلي')) {
     matchedRuleId = 602;
-  } else if (qClean.includes('منافق')) {
+  } else if (qClean.includes('معجز') || qClean.includes('عقيد') || qClean.includes('تحدي')) {
     matchedRuleId = 603;
-  } else if (qClean.includes('ايات') || qClean.includes('ايات') || qClean.includes('كسوف') || qClean.includes('خسوف')) {
-    matchedRuleId = 608;
-  } else if (qClean.includes('جماع') || qClean.includes('ليل')) {
-    matchedRuleId = 606;
-  } else if (qClean.includes('صلاه') || qClean.includes('صلات') || qClean.includes('ركوع')) {
+  } else if (qClean.includes('منافق') || qClean.includes('نفاق')) {
     matchedRuleId = 604;
-  } else if (qClean.includes('معروف') || qClean.includes('منكر')) {
-    matchedRuleId = 605;
-  } else if (qClean.includes('حرم') || qClean.includes('دم المسلم')) {
+  } else if (qClean.includes('ايات') || qClean.includes('كسوف') || qClean.includes('خسوف') || qClean.includes('زلز')) {
+    matchedRuleId = 608;
+  } else if (qClean.includes('جماع') || qClean.includes('اقتداء')) {
+    matchedRuleId = 606;
+  } else if (qClean.includes('ليل') || qClean.includes('تهجد') || qClean.includes('شفع') || qClean.includes('وتر')) {
     matchedRuleId = 607;
-  } else if (qClean.includes('اخلاق') || qClean.includes('اقربكم مني')) {
+  } else if (qClean.includes('صلاه') || qClean.includes('صلات') || qClean.includes('ركوع')) {
+    matchedRuleId = 605;
+  } else if (qClean.includes('صوم') || qClean.includes('صيام') || qClean.includes('افطار') || qClean.includes('مفطر')) {
     matchedRuleId = 609;
-  } else if (qClean.includes('صوم') || qClean.includes('صيام') || qClean.includes('افطار')) {
+  } else if (qClean.includes('سجود') || qClean.includes('ساجد') || qClean.includes('اعضاء سبع')) {
     matchedRuleId = 610;
-  } else if (qClean.includes('ضرر') || qClean.includes('ضرار')) {
+  } else if (qClean.includes('معروف') || qClean.includes('منكر')) {
     matchedRuleId = 611;
-  } else if (qClean.includes('سجود') || qClean.includes('ساجد')) {
+  } else if (qClean.includes('حرم') || qClean.includes('دم المسلم') || qClean.includes('اعراض')) {
     matchedRuleId = 612;
   } else if (qClean.includes('ايثار')) {
     matchedRuleId = 613;
-  } else if (qClean.includes('اسراف') || qClean.includes('تبذير')) {
+  } else if (qClean.includes('اسراف') || qClean.includes('تبذير') || qClean.includes('انفاق')) {
     matchedRuleId = 614;
   } else if (qClean.includes('رحم') || qClean.includes('اقارب')) {
     matchedRuleId = 615;
+  } else if (qClean.includes('اخلاق') || qClean.includes('اقربكم مني')) {
+    matchedRuleId = 613;
   }
 
   if (matchedRuleId) {
     const rule = rules.find(r => r.id === matchedRuleId);
     if (rule) {
       const pageNum = {
-        601: 4, 602: 12, 603: 16, 604: 18, 605: 38,
-        606: 41, 607: 62, 608: 65, 609: 86, 610: 89,
-        611: 108, 612: 110, 613: 75, 614: 97, 615: 116
+        601: 4, 602: 5, 603: 12, 604: 18, 605: 20,
+        606: 41, 607: 44, 608: 65, 609: 86, 610: 109,
+        611: 40, 612: 64, 613: 75, 614: 97, 615: 116
       }[rule.id] || 7;
 
+      const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 6, lessonId, query, content: `${rule.title} ${rule.summary} ${rule.details}` }) : [];
       return {
         content: `📌 **${rule.title}** (كتاب التربية الإسلامية - الثاني المتوسط):\n\n` +
                  `💡 **الخلاصة الفقهية والعقدية:** ${rule.summary}\n\n` +
                  `📖 **الأدلة والتفاصيل والأحكام:**\n${rule.details}`,
-        sources: [{ page: pageNum, heading: rule.title }]
+        sources: [{ page: pageNum, heading: rule.title }],
+        diagrams: resolved
       };
     }
   }
 
   // البحث في مقاطع الدرس الإسلامي الحالي
-  if (window.ISLAMIC_CURRICULUM && window.ISLAMIC_CURRICULUM.chapters) {
+  const isChaps = Array.isArray(window.ISLAMIC_CURRICULUM)
+    ? window.ISLAMIC_CURRICULUM
+    : ((window.ISLAMIC_CURRICULUM && window.ISLAMIC_CURRICULUM.chapters) || []);
+  if (isChaps.length > 0) {
     let activeChunks = [];
-    for (const ch of window.ISLAMIC_CURRICULUM.chapters) {
+    for (const ch of isChaps) {
       for (const l of ch.lessons || []) {
         if (l.id === appData.currentLessonId) {
           activeChunks = l.chunks || [];
@@ -982,10 +989,13 @@ function generateIslamicLocalAnswer(query, lessonId, curr) {
       });
 
       if (bestChunk && maxMatches >= 2) {
+        const bodyTxt = bestChunk.content || bestChunk.text;
+        const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 6, lessonId: appData.currentLessonId, query, content: bodyTxt }) : [];
         return {
           content: `📖 **إجابة موثقة من الدرس الإسلامي الحالي (${bestChunk.heading || 'كتاب التربية الإسلامية'}):**\n\n` +
-                   `${bestChunk.content || bestChunk.text}`,
-          sources: [{ page: bestChunk.page_number || bestChunk.page || 7, heading: bestChunk.heading || 'التربية الإسلامية' }]
+                   `${bodyTxt}`,
+          sources: [{ page: bestChunk.page_number || bestChunk.page || 7, heading: bestChunk.heading || 'التربية الإسلامية' }],
+          diagrams: resolved
         };
       }
     }
