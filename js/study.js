@@ -735,10 +735,6 @@ async function renderCurrentLessonContent(currId, chapters) {
   // فحص القواعد المرتبطة بهذا الدرس
   updateLessonGrammarAlert(activeLesson);
 
-  // تحديث رقائق الأسئلة المقترحة وتخصيص رسالة ترحيب المعلم الذكي بحسب المادة والدرس
-  updateSuggestedChips(activeLesson);
-  resetAiChatForLesson(activeLesson);
-
   let chunks = [];
 
   // 1. محاولة جلب المقاطع من الخادم إذا كان محلياً ومتاحاً
@@ -757,6 +753,18 @@ async function renderCurrentLessonContent(currId, chapters) {
   if (!chunks || chunks.length === 0) {
     chunks = activeLesson.chunks || [];
   }
+
+  // حفظ سياق الدرس الحالي لربط التمارين والفقرات والتحديد بالمعلم الذكي
+  window.__currentStudyContext = {
+    currId: Number(currId),
+    chapter: activeChapter,
+    lesson: activeLesson,
+    chunks: chunks || []
+  };
+
+  // تحديث رقائق الأسئلة المقترحة وتخصيص رسالة ترحيب المعلم الذكي بحسب المادة والدرس ومقاطعه
+  if (typeof updateSuggestedChips === 'function') updateSuggestedChips(activeLesson, chunks);
+  if (typeof resetAiChatForLesson === 'function') resetAiChatForLesson(activeLesson);
 
   const rawPages = (chunks || [])
     .filter(ch => !(ch.is_activity_book || ch.activity_book))
@@ -1163,9 +1171,14 @@ async function renderCurrentLessonContent(currId, chapters) {
                   </div>
                 ` : ''}
                 ${qObj.q_ar ? `<div style="font-size: 0.76rem; color: var(--slate-500); margin-top: 0.15rem;">${useMathFmt ? formatPhysicsMath(qObj.q_ar) : qObj.q_ar}</div>` : ''}
+                <div class="ex-tutor-actions">
+                  <button type="button" class="ex-tutor-btn ex-tutor-hint-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'hint')">💡 تلميح</button>
+                  <button type="button" class="ex-tutor-btn ex-tutor-simplify-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'simplify')">🤖 بسّط الحل</button>
+                </div>
                 <div class="exam-model-answer-box hidden" id="sol_${exId}_${qIdx}" style="margin-top: 0.45rem; padding: 0.6rem 0.85rem; font-size: 0.85rem; border-left: 3.5px solid ${solBorderColor}; background: ${solBgColor}; border-radius: 6px;">
-                  <div style="font-weight: 800; color: ${solHeaderColor}; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.3rem;">
-                    <span>✅</span> الحل النموذجي المعتمد والشرح:
+                  <div class="sol-tutor-header-row" style="color: ${solHeaderColor};">
+                    <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span>✅</span> الحل النموذجي المعتمد والشرح:</span>
+                    <button type="button" class="sol-tutor-simplify-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'step_by_step')">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
                   <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${useMathFmt ? formatPhysicsMath(qObj.a) : qObj.a}</div>
                   ${inlineSvgHtml}
@@ -1294,6 +1307,8 @@ async function renderCurrentLessonContent(currId, chapters) {
 
     const rawHeading = heading.length > 50 ? heading.substring(0, 48) + '...' : heading;
     const displayHeading = useSciMathFmt ? formatPhysicsMath(rawHeading) : rawHeading;
+    const plainChunkLen = String(text || '').replace(/<[^>]+>/g, '').trim().length;
+    const canSimplifyChunk = !hasExercises && plainChunkLen > 60;
 
     box.innerHTML = `
       <div class="chunk-meta" ${isActivity ? 'style="background: #e6fffa; border-color: #b2f5ea;"' : ''}>
@@ -1301,11 +1316,18 @@ async function renderCurrentLessonContent(currId, chapters) {
           <span>📌 ${displayHeading} - ${pageLabel}</span>
           ${pageImgBtn}
         </div>
-        ${hasReadableAudio ? `
-          <button class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(chunkReadableText)}\`, 'en')">
-            🔊 قراءة نصوص القطعة
-          </button>
-        ` : ''}
+        <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+          ${canSimplifyChunk ? `
+            <button type="button" class="chunk-tutor-btn" onclick="if(typeof askTutorForChunk==='function') askTutorForChunk(${idx}, 'simplify')">
+              🤖 بسّط الفقرة
+            </button>
+          ` : ''}
+          ${hasReadableAudio ? `
+            <button class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(chunkReadableText)}\`, 'en')">
+              🔊 قراءة نصوص القطعة
+            </button>
+          ` : ''}
+        </div>
       </div>
       ${innerContentHtml}
       ${chunkDiagramHtml}
@@ -1352,6 +1374,7 @@ async function renderCurrentLessonContent(currId, chapters) {
   if (studyTab && !studyTab.classList.contains('hidden') && window.A11yManager && typeof window.A11yManager.announce === 'function') {
     window.A11yManager.announce(`تم تحميل الدرس: ${activeLesson.title}`);
   }
+  initLessonSelectionTutorPopover();
 }
 
 // ----------------------------------------------------
@@ -2560,4 +2583,87 @@ function updateLessonGrammarAlert(lesson) {
   } else {
     alertDiv.classList.add('hidden');
   }
+}
+
+// تهيئة الزر العائم «اشرح للمعلم الذكي» عند تحديد نص داخل الدرس
+function initLessonSelectionTutorPopover() {
+  if (window.__tutorSelectionPopoverInit) return;
+  const container = document.getElementById('lessonChunksContainer');
+  const popover = document.getElementById('tutorSelectionPopover');
+  if (!container || !popover) return;
+  window.__tutorSelectionPopoverInit = true;
+
+  let pendingSelection = { text: '', chunkIdx: 0 };
+
+  function hidePopover() {
+    popover.classList.add('hidden');
+    pendingSelection.text = '';
+  }
+
+  function updatePopoverFromSelection() {
+    const sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+      hidePopover();
+      return;
+    }
+    const raw = String(sel.toString() || '').replace(/\s+/g, ' ').trim();
+    if (raw.length < 3 || raw.length > 240) {
+      hidePopover();
+      return;
+    }
+    const anchorNode = sel.anchorNode;
+    const anchorEl = anchorNode && (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement);
+    if (!anchorEl || !container.contains(anchorEl)) {
+      hidePopover();
+      return;
+    }
+    const chunkEl = anchorEl.closest ? anchorEl.closest('.chunk-box') : null;
+    const chunkIdx = chunkEl && chunkEl.id ? Number(chunkEl.id.replace('chunk-box-', '')) || 0 : 0;
+
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) {
+      hidePopover();
+      return;
+    }
+
+    pendingSelection = { text: raw, chunkIdx };
+    popover.classList.remove('hidden');
+    const popRect = popover.getBoundingClientRect();
+    const popW = popRect.width || 165;
+    const popH = popRect.height || 34;
+    let left = rect.left + (rect.width / 2) - (popW / 2);
+    left = Math.max(10, Math.min(window.innerWidth - popW - 10, left));
+    let top = rect.top - popH - 10;
+    if (top < 10) top = Math.min(window.innerHeight - popH - 10, rect.bottom + 10);
+
+    popover.style.left = `${Math.round(left)}px`;
+    popover.style.top = `${Math.round(top)}px`;
+  }
+
+  container.addEventListener('mouseup', () => setTimeout(updatePopoverFromSelection, 20));
+  container.addEventListener('touchend', () => setTimeout(updatePopoverFromSelection, 60));
+
+  popover.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const txt = pendingSelection.text;
+    const cIdx = pendingSelection.chunkIdx;
+    hidePopover();
+    if (window.getSelection) {
+      try { window.getSelection().removeAllRanges(); } catch (_) {}
+    }
+    if (txt && typeof askTutorAboutSelection === 'function') {
+      askTutorAboutSelection(txt, cIdx);
+    }
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (e.target !== popover && !popover.contains(e.target) && !container.contains(e.target)) {
+      hidePopover();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hidePopover();
+  });
+  window.addEventListener('scroll', hidePopover, true);
 }

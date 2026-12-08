@@ -2128,12 +2128,14 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
 }
 
 .chip-btn {
+  flex-shrink: 0;
   background: white;
   border: 1px solid var(--slate-300);
   color: var(--slate-700);
-  padding: 0.2rem 0.55rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 9999px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -3274,7 +3276,13 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
   .past-exams-subnav,
   .exam-toggle-sol-btn,
   .exam-listen-btn,
-  .mini-listen-btn {
+  .mini-listen-btn,
+  .ex-tutor-actions,
+  .sol-tutor-simplify-btn,
+  .chunk-tutor-btn,
+  .tutor-selection-popover,
+  .tutor-followup-bar,
+  .tutor-stepper-controls {
     display: none !important;
   }
 
@@ -6201,12 +6209,36 @@ html[data-theme="dark"] .message.assistant {
   color: #f1f5f9;
 }
 
+html[data-theme="dark"] .suggested-chips {
+  background: #0f172a;
+  border-top-color: #293548;
+  scrollbar-color: #475569 #0f172a;
+}
+
+html[data-theme="dark"] .chip-btn,
 html[data-theme="dark"] .suggested-chip,
 html[data-theme="dark"] .search-suggestion-chip,
 html[data-theme="dark"] .search-type-pill {
   background: #1e293b;
-  border-color: #3b4b63;
-  color: #e2e8f0;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .chip-btn:hover {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: #818cf8;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .chat-footer {
+  background: #111827;
+  border-top-color: #293548;
+}
+
+html[data-theme="dark"] .source-tag {
+  background: #0f172a;
+  border-color: #475569;
+  color: #a5b4fc;
 }
 
 html[data-theme="dark"] .search-result-item:hover,
@@ -7810,6 +7842,603 @@ html[data-reduced-motion="true"] .portal-wave-card {
     background: rgba(16, 185, 129, 0.2) !important;
     border-color: #059669 !important;
     color: #a7f3d0 !important;
+  }
+}
+
+/* =========================================================================
+   تنسيقات المعلم الذكي التفاعلي السياقي (v6.9.0) + توافق الوضع الليلي والنهاري
+   ========================================================================= */
+.ai-panel-header {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-bottom: 1px solid var(--slate-200);
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.ai-panel-title {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 0.88rem;
+}
+
+.ai-panel-badge {
+  font-size: 0.65rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+.ai-external-label {
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  cursor: pointer;
+}
+
+.ai-panel-hide-btn {
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  font-size: 0.72rem;
+  cursor: pointer;
+  color: var(--slate-700);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ai-panel-hide-btn:hover {
+  background: #cbd5e1;
+  color: var(--slate-900);
+}
+
+.ai-level-bar {
+  padding: 0.4rem 0.75rem;
+  background: var(--slate-100);
+  border-bottom: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--slate-700);
+  font-weight: 600;
+}
+
+.ai-level-select {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--slate-300);
+  background: #ffffff;
+  color: var(--slate-800);
+  font-weight: 600;
+}
+
+.tutor-context-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: #eef2ff;
+  border-bottom: 1px solid #c7d2fe;
+  color: #3730a3;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tutor-context-strip.hidden {
+  display: none;
+}
+
+.tutor-context-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.tutor-context-clear {
+  background: transparent;
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  color: #4338ca;
+  border-radius: 5px;
+  padding: 0.08rem 0.38rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tutor-context-clear:hover {
+  background: rgba(79, 70, 229, 0.12);
+}
+
+/* أزرار التمارين والفقرات للربط المباشر مع المعلم الذكي */
+.ex-tutor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.45rem;
+  align-items: center;
+}
+
+.ex-tutor-btn,
+.sol-tutor-simplify-btn,
+.chunk-tutor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.22rem 0.58rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  font-family: inherit;
+}
+
+.ex-tutor-btn:hover,
+.sol-tutor-simplify-btn:hover,
+.chunk-tutor-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ex-tutor-hint-btn {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+}
+
+.ex-tutor-hint-btn:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.ex-tutor-simplify-btn,
+.chunk-tutor-btn {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+}
+
+.ex-tutor-simplify-btn:hover,
+.chunk-tutor-btn:hover {
+  background: #e0e7ff;
+  border-color: #818cf8;
+}
+
+.sol-tutor-header-row {
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sol-tutor-simplify-btn {
+  background: rgba(79, 70, 229, 0.1);
+  border: 1px solid rgba(79, 70, 229, 0.35);
+  color: #4338ca;
+  font-size: 0.72rem;
+}
+
+.sol-tutor-simplify-btn:hover {
+  background: rgba(79, 70, 229, 0.18);
+}
+
+/* الزر العائم عند تحديد نص داخل الدرس */
+.tutor-selection-popover {
+  position: fixed;
+  z-index: 1200;
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  color: #ffffff;
+  border: 1px solid #6366f1;
+  border-radius: 9999px;
+  padding: 0.36rem 0.82rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-family: inherit;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.tutor-selection-popover:hover {
+  transform: translateY(-2px);
+}
+
+.tutor-selection-popover.hidden {
+  display: none !important;
+}
+
+/* بطاقات ومكونات ردود المعلم الذكي التفاعلية */
+.tutor-box-block {
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  line-height: 1.65;
+}
+
+.tutor-rule-box {
+  background: rgba(79, 70, 229, 0.08);
+  border-right: 3px solid #4f46e5;
+  color: #1e1b4b;
+}
+
+.tutor-hint-box {
+  background: #fffbeb;
+  border-right: 3px solid #d97706;
+  color: #78350f;
+}
+
+.tutor-mistake-box {
+  background: #fef2f2;
+  border-right: 3px solid #dc2626;
+  color: #7f1d1d;
+}
+
+.tutor-stepper {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tutor-step-item {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-right: 3.5px solid #4f46e5;
+  border-radius: 9px;
+  padding: 0.5rem 0.72rem;
+  transition: opacity 0.2s ease;
+}
+
+.tutor-step-item.is-locked {
+  display: none;
+}
+
+.tutor-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.22rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #312e81;
+}
+
+.tutor-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 9999px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.tutor-step-body {
+  font-size: 0.83rem;
+  color: #0f172a;
+  font-weight: 600;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.tutor-step-why {
+  margin-top: 0.28rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.tutor-stepper-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  align-items: center;
+}
+
+.tutor-step-next-btn {
+  background: #4f46e5;
+  color: #ffffff;
+  border: 1px solid #4338ca;
+  border-radius: 7px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tutor-step-next-btn:hover {
+  background: #4338ca;
+}
+
+.tutor-step-all-btn {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 0.28rem 0.62rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tutor-step-all-btn:hover {
+  background: #f1f5f9;
+}
+
+/* أزرار المتابعة السريعة أسفل رد المعلم */
+.tutor-followup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  padding-top: 0.48rem;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.tutor-followup-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.tutor-followup-btn:hover {
+  border-color: #4f46e5;
+  color: #4338ca;
+  background: #eef2ff;
+}
+
+/* الاختبار المصغر داخل الدردشة */
+.tutor-mini-quiz {
+  margin-top: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+
+.tutor-mini-quiz-q {
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.tutor-mini-quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tutor-mini-quiz-opt {
+  text-align: right;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  border-radius: 7px;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.tutor-mini-quiz-opt:hover:not(:disabled) {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+.tutor-mini-quiz-opt.is-correct {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+}
+
+.tutor-mini-quiz-opt.is-wrong {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+}
+
+.tutor-mini-quiz-reveal {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 7px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #14532d;
+  font-size: 0.79rem;
+  line-height: 1.6;
+}
+
+@media screen {
+  html[data-theme="dark"] .ai-panel-header {
+    background: #111827 !important;
+    border-bottom-color: #293548 !important;
+  }
+  html[data-theme="dark"] .ai-panel-title {
+    color: #a5b4fc;
+  }
+  html[data-theme="dark"] .ai-panel-badge {
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    border: 1px solid rgba(129, 140, 248, 0.35);
+  }
+  html[data-theme="dark"] .ai-external-label {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .ai-panel-hide-btn {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .ai-panel-hide-btn:hover {
+    background: #334155;
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .ai-level-bar {
+    background: #0f172a;
+    border-bottom-color: #293548;
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .ai-level-select {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .tutor-context-strip {
+    background: rgba(79, 70, 229, 0.2);
+    border-bottom-color: rgba(129, 140, 248, 0.35);
+    color: #e0e7ff;
+  }
+  html[data-theme="dark"] .tutor-context-clear {
+    border-color: rgba(165, 180, 252, 0.45);
+    color: #e0e7ff;
+  }
+  html[data-theme="dark"] .ex-tutor-hint-btn {
+    background: rgba(217, 119, 6, 0.18);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+  }
+  html[data-theme="dark"] .ex-tutor-hint-btn:hover {
+    background: rgba(217, 119, 6, 0.3);
+  }
+  html[data-theme="dark"] .ex-tutor-simplify-btn,
+  html[data-theme="dark"] .chunk-tutor-btn,
+  html[data-theme="dark"] .sol-tutor-simplify-btn {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: rgba(129, 140, 248, 0.45);
+    color: #c7d2fe;
+  }
+  html[data-theme="dark"] .ex-tutor-simplify-btn:hover,
+  html[data-theme="dark"] .chunk-tutor-btn:hover,
+  html[data-theme="dark"] .sol-tutor-simplify-btn:hover {
+    background: rgba(99, 102, 241, 0.32);
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .tutor-rule-box {
+    background: rgba(99, 102, 241, 0.18);
+    border-right-color: #818cf8;
+    color: #e0e7ff;
+  }
+  html[data-theme="dark"] .tutor-hint-box {
+    background: rgba(217, 119, 6, 0.18);
+    border-right-color: #fbbf24;
+    color: #fef3c7;
+  }
+  html[data-theme="dark"] .tutor-mistake-box {
+    background: rgba(220, 38, 38, 0.18);
+    border-right-color: #f87171;
+    color: #fecaca;
+  }
+  html[data-theme="dark"] .tutor-step-item {
+    background: #0f172a;
+    border-color: #334155;
+    border-right-color: #818cf8;
+  }
+  html[data-theme="dark"] .tutor-step-head {
+    color: #c7d2fe;
+  }
+  html[data-theme="dark"] .tutor-step-body {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .tutor-step-why {
+    background: #1e293b;
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .tutor-step-all-btn {
+    background: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .tutor-step-all-btn:hover {
+    background: #334155;
+  }
+  html[data-theme="dark"] .tutor-followup-bar {
+    border-top-color: #334155;
+  }
+  html[data-theme="dark"] .tutor-followup-btn {
+    background: #0f172a;
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .tutor-followup-btn:hover {
+    background: rgba(99, 102, 241, 0.28);
+    border-color: #818cf8;
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .tutor-mini-quiz {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .tutor-mini-quiz-q {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .tutor-mini-quiz-opt {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .tutor-mini-quiz-opt:hover:not(:disabled) {
+    background: rgba(99, 102, 241, 0.28);
+    border-color: #818cf8;
+  }
+  html[data-theme="dark"] .tutor-mini-quiz-opt.is-correct {
+    background: rgba(22, 163, 74, 0.25) !important;
+    border-color: #22c55e !important;
+    color: #bbf7d0 !important;
+  }
+  html[data-theme="dark"] .tutor-mini-quiz-opt.is-wrong {
+    background: rgba(220, 38, 38, 0.25) !important;
+    border-color: #f87171 !important;
+    color: #fecaca !important;
+  }
+  html[data-theme="dark"] .tutor-mini-quiz-reveal {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #059669;
+    color: #a7f3d0;
+  }
+  html[data-theme="dark"][data-contrast="high"] .chip-btn,
+  html[data-theme="dark"][data-contrast="high"] .tutor-followup-btn,
+  html[data-theme="dark"][data-contrast="high"] .ex-tutor-btn,
+  html[data-theme="dark"][data-contrast="high"] .tutor-step-item,
+  html[data-theme="dark"][data-contrast="high"] .tutor-mini-quiz-opt {
+    border-color: #93c5fd !important;
+    border-width: 1.5px !important;
   }
 }
 

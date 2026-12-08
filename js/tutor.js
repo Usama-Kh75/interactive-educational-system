@@ -1,12 +1,83 @@
 // =========================================================================
-// المساعد التعليمي الذكي المحلي (Local AI Tutor) ومحركات المواد السبعة
+// المساعد التعليمي الذكي المحلي (Local AI Tutor) ومحركات المواد الثماني
 // إعداد المهندس أسامة خليل هاشم
 // =========================================================================
+
+window.__tutorSessionState = window.__tutorSessionState || {
+  lastContext: null,
+  activeRef: null,
+  msgSeq: 0,
+  contextsById: {},
+  quizSeq: 0,
+  quizzesById: {}
+};
+
+function getSavedTutorExplanationLevel() {
+  const saved = (typeof lsGet === 'function') ? lsGet('tutor_explanation_level') : null;
+  if (saved && ['standard', 'simple', 'deep', 'step_by_step'].includes(saved)) return saved;
+  return 'standard';
+}
+
+function syncExplanationLevelSelect() {
+  const sel = document.getElementById('explanationLevelSelect');
+  if (!sel) return;
+  const saved = getSavedTutorExplanationLevel();
+  if (sel.value !== saved) sel.value = saved;
+}
+
+function onExplanationLevelChanged() {
+  const sel = document.getElementById('explanationLevelSelect');
+  if (!sel) return;
+  const val = sel.value || 'standard';
+  if (typeof lsSet === 'function') lsSet('tutor_explanation_level', val);
+  if (window.__tutorSessionState) {
+    window.__tutorSessionState.preferredLevel = val;
+  }
+}
+
+function ensureAiPanelVisible() {
+  if (window.innerWidth <= 1100 && typeof toggleMobileStudyDrawer === 'function') {
+    toggleMobileStudyDrawer('ai', true);
+    return;
+  }
+  const studyLayout = document.querySelector('.study-layout');
+  const panel = document.getElementById('aiChatPanel');
+  if (!studyLayout || !panel) return;
+  const isHidden = studyLayout.classList.contains('hide-ai-panel') || panel.style.display === 'none';
+  if (isHidden && typeof toggleAiChatPanel === 'function') {
+    toggleAiChatPanel(true);
+  }
+}
+
+function setTutorContextStrip(label) {
+  const strip = document.getElementById('tutorContextStrip');
+  const lbl = document.getElementById('tutorContextLabel');
+  if (!strip || !lbl) return;
+  if (label) {
+    lbl.textContent = label;
+    strip.classList.remove('hidden');
+  } else {
+    lbl.textContent = '';
+    strip.classList.add('hidden');
+  }
+}
+
+function clearTutorActiveContext() {
+  if (window.__tutorSessionState) {
+    window.__tutorSessionState.activeRef = null;
+  }
+  setTutorContextStrip('');
+}
 
 // تحديث الأسئلة السريعة المقترحة
 function resetAiChatForLesson(lesson) {
   const chatMessages = document.getElementById('chatMessages');
   if (!chatMessages || !lesson) return;
+  syncExplanationLevelSelect();
+  clearTutorActiveContext();
+  if (window.__tutorSessionState) {
+    window.__tutorSessionState.lastContext = null;
+  }
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
   const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
@@ -53,7 +124,7 @@ function resetAiChatForLesson(lesson) {
 }
 
 // تحديث الأسئلة السريعة المقترحة لكل مادة ودرس
-function updateSuggestedChips(lesson) {
+function updateSuggestedChips(lesson, chunks = null) {
   const container = document.getElementById('suggestedChipsContainer');
   if (!container || !lesson) return;
   container.innerHTML = '';
@@ -472,8 +543,24 @@ function updateSuggestedChips(lesson) {
     }
   }
 
+  const lessonChunks = Array.isArray(chunks) ? chunks : (lesson.chunks || []);
+  const firstExChunkIdx = lessonChunks.findIndex(ck => Array.isArray(ck.exercises) && ck.exercises.length > 0);
+  if (firstExChunkIdx !== -1) {
+    const exBtn = document.createElement('button');
+    exBtn.type = 'button';
+    exBtn.className = 'chip-btn';
+    exBtn.innerText = '🪜 بسّط أول تمرين في هذا الدرس';
+    exBtn.onclick = () => {
+      if (typeof askTutorForExercise === 'function') {
+        askTutorForExercise(firstExChunkIdx, 0, 0, 'simplify');
+      }
+    };
+    container.appendChild(exBtn);
+  }
+
   suggestions.forEach(q => {
     const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'chip-btn';
     chip.innerText = q;
     chip.onclick = () => {
@@ -489,6 +576,7 @@ async function sendChatMessage(customQuery = null) {
   const query = (customQuery || input.value).trim();
   if (!query) return;
 
+  ensureAiPanelVisible();
   if (!customQuery) input.value = '';
   const chatMessages = document.getElementById('chatMessages');
 
@@ -506,8 +594,8 @@ async function sendChatMessage(customQuery = null) {
   chatMessages.appendChild(botDiv);
   chatMessages.scrollTop = chatMessages.scrollHeight;
 
-  const explanationLevel = document.getElementById('explanationLevelSelect').value;
-  const allowExternal = document.getElementById('allowExternalCheck').checked;
+  const explanationLevel = (document.getElementById('explanationLevelSelect') || {}).value || getSavedTutorExplanationLevel();
+  const allowExternal = Boolean((document.getElementById('allowExternalCheck') || {}).checked);
 
   // 1. المحاولة عبر الخادم أولاً إذا كان محلياً
   if (IS_LOCAL_SERVER) {
@@ -537,7 +625,7 @@ async function sendChatMessage(customQuery = null) {
         if (msgRes.ok) {
           const botData = await msgRes.json();
           if (botData.content && !botData.content.includes('غير مهيأ')) {
-            renderBotResponse(botDiv, botData.content, botData.sources);
+            renderBotResponse(botDiv, botData.content, botData.sources, '', null, query);
             return;
           }
         }
@@ -552,9 +640,17 @@ async function sendChatMessage(customQuery = null) {
   const needsDiags = [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(Number(targetCurrId));
   await CurriculumLoader.ensureCurriculumLoaded(targetCurrId, { includeDiagrams: needsDiags, silent: true });
   setTimeout(() => {
-    const localAns = generateLocalAnswer(query, appData.currentLessonId);
-    renderBotResponse(botDiv, localAns.content, localAns.sources, localAns.speakText, localAns.diagrams || null, query);
-  }, 200);
+    const localAns = generateLocalAnswer(query, appData.currentLessonId, { level: explanationLevel, allowExternal });
+    renderBotResponse(
+      botDiv,
+      localAns.content,
+      localAns.sources,
+      localAns.speakText,
+      localAns.diagrams || null,
+      query,
+      localAns.meta || {}
+    );
+  }, 160);
 }
 
 function formatSafeBotMarkdown(raw) {
@@ -576,18 +672,110 @@ function formatSafeBotMarkdown(raw) {
     .replace(/\n/g, '<br>');
 }
 
-function renderBotResponse(botDiv, content, sources = [], speakText = '', explicitDiagrams = null, originalQuery = '') {
-  let botHtml = formatSafeBotMarkdown(content);
+function formatTutorRichText(raw) {
+  let html = formatSafeBotMarkdown(raw);
   if (typeof isScientificFormulaCurriculum === 'function' && isScientificFormulaCurriculum(appData.currentCurriculumId) && typeof formatPhysicsMath === 'function') {
-    botHtml = formatPhysicsMath(botHtml);
+    html = formatPhysicsMath(html);
   }
-  botDiv.innerHTML = botHtml;
+  return html;
+}
+
+function renderBotResponse(botDiv, content, sources = [], speakText = '', explicitDiagrams = null, originalQuery = '', extraMeta = {}) {
+  const meta = extraMeta || {};
+  const subjectKey = meta.subjectKey || getCurrentTutorSubjectKey();
+  const useSciFmt = typeof isScientificFormulaCurriculum === 'function' && isScientificFormulaCurriculum(appData.currentCurriculumId) && typeof formatPhysicsMath === 'function';
+
+  let botHtml = formatTutorRichText(content);
+  botDiv.innerHTML = `<div class="tutor-msg-main">${botHtml}</div>`;
+
+  // صندوق القاعدة المستخدمة
+  if (meta.ruleBox) {
+    const ruleEl = document.createElement('div');
+    ruleEl.className = 'tutor-box-block tutor-rule-box';
+    ruleEl.innerHTML = `<strong>📐 القاعدة / المفهوم:</strong> ${formatTutorRichText(meta.ruleBox)}`;
+    botDiv.appendChild(ruleEl);
+  }
+
+  // صندوق التلميح الموجّه
+  if (meta.hintBox) {
+    const hintEl = document.createElement('div');
+    hintEl.className = 'tutor-box-block tutor-hint-box';
+    hintEl.innerHTML = `<strong>💡 مفتاح البداية:</strong> ${formatTutorRichText(meta.hintBox)}`;
+    botDiv.appendChild(hintEl);
+  }
+
+  // مكون الخطوات المتدرجة (Stepper)
+  if (Array.isArray(meta.steps) && meta.steps.length > 0) {
+    const stepperId = `tutorStepper_${++window.__tutorSessionState.msgSeq}`;
+    const startLocked = Boolean(meta.progressive);
+    const stepperWrap = document.createElement('div');
+    stepperWrap.className = 'tutor-stepper';
+    stepperWrap.id = stepperId;
+    stepperWrap.dataset.visibleCount = startLocked ? '1' : String(meta.steps.length);
+    stepperWrap.dataset.totalCount = String(meta.steps.length);
+
+    stepperWrap.innerHTML = meta.steps.map((st, idx) => {
+      const isLocked = startLocked && idx > 0;
+      const bodyHtml = formatTutorRichText(st.body || '');
+      const whyHtml = st.why ? `<div class="tutor-step-why"><strong>لماذا؟</strong> ${formatTutorRichText(st.why)}</div>` : '';
+      return `
+        <div class="tutor-step-item ${isLocked ? 'is-locked' : ''}" data-step-index="${idx}">
+          <div class="tutor-step-head">
+            <span class="tutor-step-badge">${idx + 1}</span>
+            <span>${escapeHtml(st.title || `الخطوة ${idx + 1}`)}</span>
+          </div>
+          <div class="tutor-step-body">${bodyHtml}</div>
+          ${whyHtml}
+        </div>
+      `;
+    }).join('');
+
+    if (startLocked && meta.steps.length > 1) {
+      const ctrl = document.createElement('div');
+      ctrl.className = 'tutor-stepper-controls';
+      ctrl.innerHTML = `
+        <button type="button" class="tutor-step-next-btn" onclick="advanceTutorStepper('${stepperId}')">الخطوة التالية ⬅️ (2 من ${meta.steps.length})</button>
+        <button type="button" class="tutor-step-all-btn" onclick="revealAllTutorSteps('${stepperId}')">إظهار كل الخطوات</button>
+      `;
+      stepperWrap.appendChild(ctrl);
+    }
+    botDiv.appendChild(stepperWrap);
+  }
+
+  // صندوق الخطأ الشائع
+  if (meta.mistakeBox) {
+    const misEl = document.createElement('div');
+    misEl.className = 'tutor-box-block tutor-mistake-box';
+    misEl.innerHTML = `<strong>⚠️ خطأ شائع انتبه منه:</strong> ${formatTutorRichText(meta.mistakeBox)}`;
+    botDiv.appendChild(misEl);
+  }
+
+  // مكون الاختبار المصغر التفاعلي داخل الدردشة
+  if (meta.miniQuiz && Array.isArray(meta.miniQuiz.options) && meta.miniQuiz.options.length > 0) {
+    const qzId = ++window.__tutorSessionState.quizSeq;
+    window.__tutorSessionState.quizzesById[qzId] = meta.miniQuiz;
+    const qzWrap = document.createElement('div');
+    qzWrap.className = 'tutor-mini-quiz';
+    qzWrap.id = `tutorMiniQuiz_${qzId}`;
+    const qTextHtml = useSciFmt ? formatPhysicsMath(escapeHtml(meta.miniQuiz.question || '')) : escapeHtml(meta.miniQuiz.question || '');
+    qzWrap.innerHTML = `
+      <div class="tutor-mini-quiz-q">${qTextHtml}</div>
+      <div class="tutor-mini-quiz-opts">
+        ${meta.miniQuiz.options.map((opt, oi) => {
+          const optHtml = useSciFmt ? formatPhysicsMath(escapeHtml(opt)) : escapeHtml(opt);
+          return `<button type="button" class="tutor-mini-quiz-opt" onclick="handleTutorMiniQuizAnswer(${qzId}, ${oi}, this)">${optHtml}</button>`;
+        }).join('')}
+      </div>
+      <div class="tutor-mini-quiz-reveal hidden" id="tutorMiniQuizReveal_${qzId}"></div>
+    `;
+    botDiv.appendChild(qzWrap);
+  }
 
   // إلحاق الرسوم والخرائط والمخططات التوضيحية المتجهية (SVG) داخل رد المعلم الذكي لجميع المواد المدعومة
   const currIdNum = Number(appData.currentCurriculumId || 3);
   if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport && window.InlineDiagramEngine.hasSubjectSupport(currIdNum)) {
     let resolvedDiags = Array.isArray(explicitDiagrams) ? explicitDiagrams.filter(Boolean) : [];
-    if (resolvedDiags.length === 0) {
+    if (resolvedDiags.length === 0 && !meta.skipAutoDiagram) {
       resolvedDiags = window.InlineDiagramEngine.resolveForTutor({
         currId: currIdNum,
         lessonId: appData.currentLessonId,
@@ -605,8 +793,8 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     }
   }
 
-  const audioToSpeak = speakText || content.replace(/<[^>]*>/g, '');
-  
+  const audioToSpeak = speakText || String(content || '').replace(/<[^>]*>/g, '');
+
   const actionRow = document.createElement('div');
   actionRow.style.marginTop = '0.6rem';
   actionRow.style.display = 'flex';
@@ -616,6 +804,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
 
   if (isEnglishCurriculum(appData.currentCurriculumId)) {
     const speakBtn = document.createElement('button');
+    speakBtn.type = 'button';
     speakBtn.className = 'mini-listen-btn';
     speakBtn.innerHTML = '🔊 استمع للإجابة والشرح';
     speakBtn.onclick = () => speakSnippet(audioToSpeak, 'en');
@@ -632,6 +821,60 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
   }
 
   botDiv.appendChild(actionRow);
+
+  // حفظ سياق الرد وبناء أزرار المتابعة الذكية
+  if (!meta.disableFollowups) {
+    const ctxId = ++window.__tutorSessionState.msgSeq;
+    const savedCtx = {
+      id: ctxId,
+      subjectKey,
+      query: originalQuery || '',
+      content: content || '',
+      sources: sources || [],
+      diagrams: explicitDiagrams || null,
+      meta: { ...meta }
+    };
+    window.__tutorSessionState.contextsById[ctxId] = savedCtx;
+    window.__tutorSessionState.lastContext = savedCtx;
+
+    const followBar = document.createElement('div');
+    followBar.className = 'tutor-followup-bar';
+    const isSci = ['math', 'physics', 'chemistry'].includes(subjectKey);
+
+    let followButtons = [];
+    if (meta.contextKind === 'hint' && meta.exerciseRef) {
+      const r = meta.exerciseRef;
+      followButtons = [
+        { label: '🪜 ابدأ بالخطوة الأولى', onclick: `askTutorForExercise(${r.chunkIdx}, ${r.exIdx}, ${r.qIdx}, 'step_by_step')` },
+        { label: '🤖 بسّط الحل كاملاً', onclick: `askTutorForExercise(${r.chunkIdx}, ${r.exIdx}, ${r.qIdx}, 'simplify')` },
+        { label: '❓ اختبرني بسؤال سريع', action: 'quick_quiz' }
+      ];
+    } else if (isSci) {
+      followButtons = [
+        { label: '🔍 بسّط أكثر', action: 'simplify_more' },
+        { label: '🪜 خطوة بخطوة', action: 'step_by_step' },
+        { label: '⚠️ أخطاء شائعة', action: 'common_mistakes' },
+        { label: '❓ اختبرني بسؤال سريع', action: 'quick_quiz' }
+      ];
+    } else {
+      followButtons = [
+        { label: '🔍 بسّط أكثر', action: 'simplify_more' },
+        { label: '📝 لخّصها للحفظ', action: 'summarize' },
+        { label: '⚠️ أخطاء شائعة', action: 'common_mistakes' },
+        { label: '❓ اختبرني بسؤال سريع', action: 'quick_quiz' }
+      ];
+    }
+
+    followBar.innerHTML = followButtons.map(b => {
+      if (b.onclick) {
+        return `<button type="button" class="tutor-followup-btn" onclick="${b.onclick}">${b.label}</button>`;
+      }
+      return `<button type="button" class="tutor-followup-btn" onclick="triggerTutorFollowup(${ctxId}, '${b.action}')">${b.label}</button>`;
+    }).join('');
+
+    botDiv.appendChild(followBar);
+  }
+
   const chatMessages = document.getElementById('chatMessages');
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
@@ -641,6 +884,8 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
 // محرك المعلم الذكي الموثق لمادة الفيزياء (الصف الثاني المتوسط)
 // -------------------------------------------------------------
 function generatePhysicsLocalAnswer(query, lessonId, curr) {
+  const dynSolved = (typeof trySolveDynamicProblem === 'function') ? trySolveDynamicProblem(query, 'physics', lessonId) : null;
+  if (dynSolved) return dynSolved;
   const qClean = normalizeArabicSearchText(query);
   const rules = window.PHYSICS_RULES || [];
   const diagrams = window.PHYSICS_DIAGRAMS || [];
@@ -1151,6 +1396,8 @@ function generateArabicLocalAnswer(query, lessonId, curr) {
 // محرك المعلم الذكي الموثق لمادة الرياضيات (الصف الثاني المتوسط)
 // -------------------------------------------------------------
 function generateMathLocalAnswer(query, lessonId, curr) {
+  const dynSolved = (typeof trySolveDynamicProblem === 'function') ? trySolveDynamicProblem(query, 'math', lessonId) : null;
+  if (dynSolved) return dynSolved;
   const qClean = normalizeArabicSearchText(query);
   const mathRules = window.MATH_RULES || [];
   const mathDiags = window.MATH_DIAGRAMS || [];
@@ -1461,6 +1708,8 @@ function generateSocialLocalAnswer(query, lessonId, curr) {
 // محرك المعلم الذكي الموثق لمادة الكيمياء (الصف الثاني المتوسط)
 // -------------------------------------------------------------
 function generateChemistryLocalAnswer(query, lessonId, curr) {
+  const dynSolved = (typeof trySolveDynamicProblem === 'function') ? trySolveDynamicProblem(query, 'chemistry', lessonId) : null;
+  if (dynSolved) return dynSolved;
   const qClean = normalizeArabicSearchText(query);
   const chemRules = window.CHEMISTRY_RULES || [];
   const chemDiags = window.CHEMISTRY_DIAGRAMS || [];
@@ -1774,7 +2023,14 @@ function generateBiologyLocalAnswer(query, lessonId, curr) {
 }
 
 // محرك الإجابة المحلي الذكي الموثق الشامل
-function generateLocalAnswer(query, lessonId) {
+function generateLocalAnswer(query, lessonId, options = {}) {
+  const rawRes = _generateLocalAnswerRaw(query, lessonId);
+  const level = (options && options.level) ? options.level : getSavedTutorExplanationLevel();
+  const allowExternal = Boolean(options && options.allowExternal);
+  return adaptAnswerByLevel(rawRes, level, { query, lessonId, allowExternal });
+}
+
+function _generateLocalAnswerRaw(query, lessonId) {
   const q = query.toLowerCase().trim();
   const currIdNum = Number(appData.currentCurriculumId || 0);
   const curr = (appData.curriculums || []).find(c => Number(c.id) === currIdNum) || {};
@@ -2378,4 +2634,1222 @@ function generateLocalAnswer(query, lessonId) {
     sources: [{ page: 4, heading: 'منهج اللغة الإنجليزية' }],
     speakText: "Welcome! Ask me any question about the curriculum, grammar rules, vocabulary, or lesson contents."
   };
+}
+
+// =========================================================================
+// الطبقة التفاعلية للمعلم الذكي السياقي: التبسيط، الخطوات، الحلّال، والمتابعة (v6.9.0)
+// إعداد المهندس أسامة خليل هاشم
+// =========================================================================
+
+function getCurrentTutorSubjectKey() {
+  const currIdNum = Number(appData.currentCurriculumId || 0);
+  const curr = (appData.curriculums || []).find(c => Number(c.id) === currIdNum) || {};
+  const subj = curr.subject || '';
+  if (currIdNum === 11 || subj.includes('أحياء')) return 'biology';
+  if (currIdNum === 10 || subj.includes('كيمياء')) return 'chemistry';
+  if (currIdNum === 9 || subj.includes('اجتماع')) return 'social';
+  if (currIdNum === 8 || subj.includes('رياضيات')) return 'math';
+  if (currIdNum === 7 || subj.includes('فيزياء')) return 'physics';
+  if (currIdNum === 6 || subj.includes('إسلام')) return 'islamic';
+  if (currIdNum === 4 || currIdNum === 5 || subj.includes('عرب')) return 'arabic';
+  return 'english';
+}
+
+function toEnglishDigits(str) {
+  return String(str || '')
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/−/g, '-');
+}
+
+function fmtTutorNum(n) {
+  if (!Number.isFinite(n)) return String(n);
+  if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+  return Number(n.toFixed(3)).toString();
+}
+
+function getTutorRuleBankForSubject(subjectKey) {
+  switch (subjectKey) {
+    case 'math': return window.MATH_RULES || [];
+    case 'physics': return window.PHYSICS_RULES || [];
+    case 'chemistry': return window.CHEMISTRY_RULES || [];
+    case 'biology': return window.BIOLOGY_RULES || [];
+    case 'arabic': return window.ARABIC_RULES || [];
+    case 'islamic': return window.ISLAMIC_RULES || [];
+    case 'social': return window.SOCIAL_RULES || [];
+    default: return window.GRAMMAR_RULES || [];
+  }
+}
+
+function findMatchingRuleForContext(subjectKey, text) {
+  const rules = getTutorRuleBankForSubject(subjectKey);
+  if (!Array.isArray(rules) || rules.length === 0) return null;
+  const clean = normalizeArabicSearchText(text || '');
+  const words = clean.split(/\s+/).filter(w => w.length > 2);
+  let best = null;
+  let bestScore = 0;
+  for (const r of rules) {
+    const hay = normalizeArabicSearchText(`${r.title || ''} ${r.category || ''} ${r.summary || ''}`);
+    let sc = 0;
+    for (const w of words) {
+      if (hay.includes(w)) sc++;
+    }
+    if (r.title && clean.includes(normalizeArabicSearchText(r.title))) sc += 3;
+    if (sc > bestScore) {
+      bestScore = sc;
+      best = r;
+    }
+  }
+  return bestScore >= 2 ? best : null;
+}
+
+function detectCommonMistakeForTopic(subjectKey, text) {
+  const clean = normalizeArabicSearchText(text || '');
+  if (subjectKey === 'math') {
+    if (clean.includes('متباين')) return 'عند ضرب أو قسمة طرفي المتباينة على عدد سالب يجب عكس اتجاه رمز التباين (< تصبح > والعكس)، والانتباه إلى الدائرة المغلقة ● مع (≥ ، ≤) والمفتوحة ○ مع (> ، <).';
+    if (clean.includes('فيثاغورس') || clean.includes('وتر')) return 'انتبه: الوتر هو دائماً الضلع الأطول المقابل للزاوية القائمة؛ فإذا كان المجهول ضلعاً قائماً نطرح (a² = c² - b²) ولا نجمع!';
+    if (clean.includes('x²') || clean.includes('مقدار') || clean.includes('حدود') || /[a-zA-Z]\s*[\^²³]/.test(text || '')) return 'انتبه: عند جمع أو طرح الحدود المتشابهة نجمع المعاملات فقط وتبقى الأسس كما هي (لا نجمع الأسس إلا عند الضرب!).';
+    if (clean.includes('معادل')) return 'انتبه لتغيير إشارة الحد عند نقله للطرف الآخر (الموجب يصبح سالباً والعكس)، ولا تنسَ القسمة على معامل المتغير في النهاية.';
+    if (clean.includes('فرق بين مربعين') || clean.includes('تحليل')) return 'تأكد أولاً من وجود عامل مشترك أكبر (G.C.F) قبل التحليل، ولا تحلل مجموع مربعين (a² + b²) فهو لا يتحلل في الأعداد الحقيقية.';
+    if (clean.includes('ميل') || clean.includes('مسافه')) return 'احرص على توحيد ترتيب النقطتين في البسط والمقام: (y₂ - y₁) / (x₂ - x₁) دون عكس الترتيب بين الأعلى والأسفل.';
+    return 'راجع إشارات الأعداد السالبة والموجبة وأولوية العمليات (الأقواس، ثم الأسس، ثم الضرب والقسمة، ثم الجمع والطرح).';
+  }
+  if (subjectKey === 'physics') {
+    if (clean.includes('ازاح') || clean.includes('محصل')) return 'ميّز بين المسافة (تُجمع دائماً ولا تتأثر بالاتجاه) والإزاحة (كمية اتجاهية نجمعها أو نطرحها أو نطبق فيثاغورس حسب الاتجاه).';
+    if (clean.includes('صدى') || clean.includes('عمق')) return 'في مسائل الصدى يقطع الصوت المسافة ذهاباً وإياباً، لذا يجب قسمة الزمن (أو الناتج) على 2 عند حساب المسافة أو العمق!';
+    if (clean.includes('عتل') || clean.includes('فائده')) return 'تأكد من تطابق وحدات ذراع القوة وذراع المقاومة (كلاهما بالمتر أو السنتيمتر) قبل التعويض في قانون العتلات.';
+    return 'تأكد من تحويل الوحدات إلى النظام الدولي (SI) مثل تحويل الكيلومتر إلى متر والدقيقة إلى ثانية، ولا تنسَ كتابة وحدة القياس بجانب الناتج.';
+  }
+  if (subjectKey === 'chemistry') {
+    if (clean.includes('توزيع') || clean.includes('ايون') || clean.includes('تكافؤ')) return 'تذكّر: الغلاف الأول K يتسع لـ 2 إلكترون فقط، والثاني L لـ 8 إلكترونات؛ والذرة التي في غلافها الأخير (1-3) تفقد لتصبح أيوناً موجباً، و(5-7) تكتسب لتصبح أيوناً سالباً.';
+    if (clean.includes('موازن') || clean.includes('معادل')) return 'عند موازنة المعادلة الكيميائية نغيّر المعاملات أمام الصيغ فقط، ولا نغيّر الأرقام السفلية داخل الصيغة الكيميائية أبداً!';
+    if (clean.includes('ph') || clean.includes('حامض') || clean.includes('قاعد')) return 'الحامض يحول ورقة زهرة الشمس للأحمر (pH < 7)، والقاعدة للأزرق (pH > 7)، بينما المتعادل pH = 7.';
+    return 'احرص على كتابة الشحنة الموجبة أو السالبة بدقة وربط عدد التأكسد بعدد الإلكترونات المفقودة أو المكتسبة.';
+  }
+  if (subjectKey === 'arabic') {
+    return 'انتبه إلى موقع الكلمة في الجملة قبل الحكم على حركتها الإعرابية، وتذكّر العلامات الفرعية (الواو والألف والياء وثبوت النون وحذفها) والفرق بين المبني والمعرب.';
+  }
+  if (subjectKey === 'english') {
+    return 'Pay attention to verb tense, subject-verb agreement, and whether the verb after modal/helping words (should, must, used to, going to) must be in the base infinitive form.';
+  }
+  if (subjectKey === 'islamic') {
+    return 'احرص على التمييز بين حفظ النص القرآني أو الحديث الشريف بدقة وبين فهم معاني الكلمات والحكم المستنبط في السؤال.';
+  }
+  if (subjectKey === 'biology') {
+    return 'انتبه لكتابة الاسم العلمي بصيغة التسمية الثنائية الصحيحة (الحرف الأول من الجنس كبيراً، والنوع صغيراً) والتمييز بين التراكيب المتشابهة في الممالك الخمس.';
+  }
+  return 'اربط التعريف بالسبب أو النتيجة وتجنب الخلط بين أسماء المواقع والأزمنة والشخصيات المتقاربة.';
+}
+
+// -------------------------------------------------------------
+// الحلّال الديناميكي بأرقام الطالب (الرياضيات - الفيزياء - الكيمياء)
+// -------------------------------------------------------------
+function trySolveDynamicProblem(query, subjectKey, lessonId) {
+  const qNorm = toEnglishDigits(query || '').trim();
+  const qClean = normalizeArabicSearchText(qNorm);
+
+  if (subjectKey === 'math') {
+    // 1) معادلة خطية مثل: 2x + 4 = 10 أو 3س - 5 = 16
+    if (qNorm.includes('=') && !/[<>≥≤]/.test(qNorm) && !qClean.includes('قانون') && !qClean.includes('نص') && !qNorm.includes('|') && !qNorm.includes('²') && !qNorm.includes('^2')) {
+      const eqClean = qNorm
+        .replace(/س/g, 'x')
+        .replace(/ص/g, 'y')
+        .replace(/[^\dxXyY+\-=. ]/g, ' ')
+        .replace(/\s+/g, '');
+      const m = eqClean.match(/^([+-]?\d*(?:\.\d+)?)([xy])([+-]\d+(?:\.\d+)?)?=([+-]?\d+(?:\.\d+)?)$/);
+      if (m) {
+        const aRaw = m[1];
+        const varName = m[2];
+        const b = m[3] ? parseFloat(m[3]) : 0;
+        const c = parseFloat(m[4]);
+        const a = (aRaw === '' || aRaw === '+') ? 1 : (aRaw === '-' ? -1 : parseFloat(aRaw));
+        if (Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(c) && a !== 0) {
+          const rhs = c - b;
+          const xVal = rhs / a;
+          const bSign = b >= 0 ? `+ ${fmtTutorNum(b)}` : `- ${fmtTutorNum(Math.abs(b))}`;
+          const steps = [];
+          if (b !== 0) {
+            steps.push({
+              title: 'نقل الحد الثابت للطرف الآخر',
+              body: `<span dir="ltr" class="phy-formula">${fmtTutorNum(a)}${varName} = ${fmtTutorNum(c)} ${b > 0 ? '-' : '+'} ${fmtTutorNum(Math.abs(b))} = ${fmtTutorNum(rhs)}</span>`,
+              why: `ننقل العدد (${fmtTutorNum(b)}) إلى الطرف الأيمن بعكس إشارته ليبقى المتغير وحده في اليسار.`
+            });
+          }
+          if (a !== 1) {
+            steps.push({
+              title: 'القسمة على معامل المتغير',
+              body: `<span dir="ltr" class="phy-formula">${varName} = ${fmtTutorNum(rhs)} ÷ ${fmtTutorNum(a)} = ${fmtTutorNum(xVal)}</span>`,
+              why: `نقسم طرفي المعادلة على المعامل (${fmtTutorNum(a)}) لإيجاد قيمة ${varName} واحدة.`
+            });
+          } else {
+            steps.push({
+              title: 'الناتج النهائي',
+              body: `<span dir="ltr" class="phy-formula">${varName} = ${fmtTutorNum(xVal)}</span>`,
+              why: 'المعامل يساوي 1 فالمعادلة محلولة مباشرة.'
+            });
+          }
+          steps.push({
+            title: 'التحقق من صحة الحل',
+            body: `<span dir="ltr" class="phy-formula">${fmtTutorNum(a)}(${fmtTutorNum(xVal)})${b !== 0 ? ' ' + bSign : ''} = ${fmtTutorNum(a * xVal + b)} = ${fmtTutorNum(c)} ✓</span>`,
+            why: 'نعوّض الناتج في المعادلة الأصلية للتأكد من تساوي الطرفين.'
+          });
+          return {
+            content: `📐 **حل المعادلة الخطية خطوة بخطوة (<span dir="ltr" class="phy-formula">${fmtTutorNum(a)}${varName}${b !== 0 ? ' ' + bSign : ''} = ${fmtTutorNum(c)}</span>):**\n\n✅ **مجموعة الحل:** <span dir="ltr" class="phy-formula">${varName} = ${fmtTutorNum(xVal)}</span>`,
+            sources: [{ page: 92, heading: 'حل معادلات الدرجة الأولى' }],
+            meta: {
+              subjectKey: 'math',
+              steps,
+              ruleBox: 'لعزل المجهول: ننقل الأعداد الثابتة بعكس إشارتها أولاً، ثم نقسم على معامل المجهول.',
+              mistakeBox: detectCommonMistakeForTopic('math', 'معادلة')
+            }
+          };
+        }
+      }
+    }
+
+    // 2) متباينة خطية مع خط الأعداد
+    const ineqClean = qNorm
+      .replace(/س/g, 'x')
+      .replace(/≥/g, '>=')
+      .replace(/≤/g, '<=')
+      .replace(/\s+/g, '');
+    const ineqM = ineqClean.match(/([+-]?\d*(?:\.\d+)?)x([+-]\d+(?:\.\d+)?)?(>=|<=|>|<)([+-]?\d+(?:\.\d+)?)/i);
+    if (ineqM) {
+      const aRaw = ineqM[1];
+      const a = (aRaw === '' || aRaw === '+') ? 1 : (aRaw === '-' ? -1 : parseFloat(aRaw));
+      const b = ineqM[2] ? parseFloat(ineqM[2]) : 0;
+      let op = ineqM[3];
+      const c = parseFloat(ineqM[4]);
+      if (Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(c) && a !== 0) {
+        const rhs = c - b;
+        const flipped = a < 0;
+        const flipMap = { '>': '<', '<': '>', '>=': '<=', '<=': '>=' };
+        const finalOp = flipped ? flipMap[op] : op;
+        const xVal = rhs / a;
+        const steps = [];
+        if (b !== 0) {
+          steps.push({
+            title: 'فصل الحد الثابت',
+            body: `<span dir="ltr" class="phy-formula">${fmtTutorNum(a)}x ${op} ${fmtTutorNum(c)} ${b > 0 ? '-' : '+'} ${fmtTutorNum(Math.abs(b))} ➔ ${fmtTutorNum(a)}x ${op} ${fmtTutorNum(rhs)}</span>`,
+            why: 'نضيف النظير الجمعي للعدد الثابت (ننقله للطرف الآخر بعكس الإشارة).'
+          });
+        }
+        if (a !== 1) {
+          steps.push({
+            title: flipped ? 'القسمة على سالب وعكس رمز التباين' : 'القسمة على معامل x',
+            body: `<span dir="ltr" class="phy-formula">x ${finalOp} ${fmtTutorNum(xVal)}</span>`,
+            why: flipped
+              ? `لأننا قسمنا على عدد سالب (${fmtTutorNum(a)}) نعكس رمز التباين من (${op}) إلى (${finalOp}).`
+              : `نقسم الطرفين على العدد الموجب (${fmtTutorNum(a)}) فيبقى اتجاه التباين كما هو.`
+          });
+        } else {
+          steps.push({
+            title: 'قراءة مجموعة الحل والتمثيل على خط الأعداد',
+            body: `<span dir="ltr" class="phy-formula">x ${finalOp} ${fmtTutorNum(xVal)}</span>`,
+            why: (finalOp.includes('='))
+              ? 'وجود المساواة يعني أن الدائرة على مستقيم الأعداد تكون مغلقة (●) والعدد داخل في الحل.'
+              : 'عدم وجود المساواة يعني أن الدائرة على مستقيم الأعداد تكون مفتوحة (○).'
+          });
+        }
+        const finalExpr = `x ${finalOp} ${fmtTutorNum(xVal)}`;
+        const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query: `متباينة ${finalExpr}`, content: `مستقيم الأعداد متباينة ${finalExpr}` }) : [];
+        return {
+          content: `📏 **حل المتباينة وتمثيلها على مستقيم الأعداد:**\n\n✅ **الحل النهائي:** <span dir="ltr" class="phy-formula">${finalExpr}</span>`,
+          sources: [{ page: 104, heading: 'المتباينات الجبرية في R' }],
+          diagrams: resolved,
+          meta: {
+            subjectKey: 'math',
+            steps,
+            ruleBox: 'الضرب أو القسمة على عدد سالب يعكس اتجاه المتباينة دائماً.',
+            mistakeBox: detectCommonMistakeForTopic('math', 'متباينة')
+          }
+        };
+      }
+    }
+
+    // 3) فيثاغورس بأي أرقام مثل (6, 8) أو 5 و 12 أو (3, 4, 5)
+    if (qClean.includes('فيثاغورس') || qClean.includes('مثلث قائم') || qClean.includes('وتر')) {
+      const nums = (qNorm.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n > 0 && n < 10000);
+      if (nums.length >= 2) {
+        const a = nums[0], b = nums[1];
+        const cSq = a * a + b * b;
+        const c = Math.sqrt(cSq);
+        const steps = [
+          {
+            title: 'كتابة قانون مبرهنة فيثاغورس',
+            body: '<span dir="ltr" class="phy-formula">c² = a² + b²</span>',
+            why: 'مربع طول الوتر يساوي مجموع مربعي الضلعين القائمين.'
+          },
+          {
+            title: 'التعويض والتربيع',
+            body: `<span dir="ltr" class="phy-formula">c² = ${fmtTutorNum(a)}² + ${fmtTutorNum(b)}² = ${fmtTutorNum(a * a)} + ${fmtTutorNum(b * b)} = ${fmtTutorNum(cSq)}</span>`,
+            why: `نربع الضلع الأول (${fmtTutorNum(a)}×${fmtTutorNum(a)}) والضلع الثاني (${fmtTutorNum(b)}×${fmtTutorNum(b)}) ثم نجمعهما.`
+          },
+          {
+            title: 'أخذ الجذر التربيعي الموجب',
+            body: `<span dir="ltr" class="phy-formula">c = √${fmtTutorNum(cSq)} = ${fmtTutorNum(c)}</span>`,
+            why: 'نأخذ الجذر التربيعي الموجب لأن الأطوال موجبة دائماً.'
+          }
+        ];
+        const contentStr = `📐 **تطبيق مبرهنة فيثاغورس على الضلعين (${fmtTutorNum(a)}, ${fmtTutorNum(b)}):**\n\n✅ **طول الوتر:** <span dir="ltr" class="phy-formula">c = ${fmtTutorNum(c)}</span>`;
+        const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
+        return {
+          content: contentStr,
+          sources: [{ page: 46, heading: 'تطبيقات نظرية فيثاغورس' }],
+          diagrams: resolved,
+          meta: {
+            subjectKey: 'math',
+            steps,
+            ruleBox: 'c = √(a² + b²) عندما يكون المطلوب إيجاد الوتر.',
+            mistakeBox: detectCommonMistakeForTopic('math', 'فيثاغورس')
+          }
+        };
+      }
+    }
+
+    // 4) الميل والمسافة بين نقطتين (x1, y1) و (x2, y2)
+    const ptMatches = [...qNorm.matchAll(/\(\s*([+-]?\d+(?:\.\d+)?)\s*[,،]\s*([+-]?\d+(?:\.\d+)?)\s*\)/g)];
+    if (ptMatches.length >= 2 && (qClean.includes('مساف') || qClean.includes('ميل') || qClean.includes('نقطت') || qClean.includes('مستوي'))) {
+      const x1 = parseFloat(ptMatches[0][1]), y1 = parseFloat(ptMatches[0][2]);
+      const x2 = parseFloat(ptMatches[1][1]), y2 = parseFloat(ptMatches[1][2]);
+      const dx = x2 - x1, dy = y2 - y1;
+      const distSq = dx * dx + dy * dy;
+      const dist = Math.sqrt(distSq);
+      const isSlopeQuery = qClean.includes('ميل') && !qClean.includes('مساف');
+      const steps = isSlopeQuery ? [
+        {
+          title: 'كتابة قانون الميل',
+          body: '<span dir="ltr" class="phy-formula">m = (y₂ - y₁) / (x₂ - x₁)</span>',
+          why: 'الميل يساوي التغير الصادي مقسوماً على التغير السيني.'
+        },
+        {
+          title: 'التعويض وحساب الفرقين',
+          body: `<span dir="ltr" class="phy-formula">m = (${fmtTutorNum(y2)} - ${fmtTutorNum(y1)}) / (${fmtTutorNum(x2)} - ${fmtTutorNum(x1)}) = ${fmtTutorNum(dy)} / ${fmtTutorNum(dx)}</span>`,
+          why: 'نطرح إحداثيات النقطة الأولى من الثانية بنفس الترتيب.'
+        },
+        {
+          title: 'النتيجة النهائية',
+          body: dx === 0
+            ? 'المقام يساوي صفراً ➔ **الميل غير محدد (مستقيم عمودي)**'
+            : `<span dir="ltr" class="phy-formula">m = ${fmtTutorNum(dy / dx)}</span>`,
+          why: dx === 0 ? 'القسمة على صفر غير معرفة لذا المستقيم يوازي محور الصادات.' : (dy === 0 ? 'البسط صفر لذا المستقيم أفقي يوازي محور السينات.' : 'نبسّط الكسر لإيجاد قيمة الميل.')
+        }
+      ] : [
+        {
+          title: 'حساب التغير في الإحداثيات',
+          body: `<span dir="ltr" class="phy-formula">Δx = ${fmtTutorNum(x2)} - (${fmtTutorNum(x1)}) = ${fmtTutorNum(dx)} ,  Δy = ${fmtTutorNum(y2)} - (${fmtTutorNum(y1)}) = ${fmtTutorNum(dy)}</span>`,
+          why: 'نجد المسافة الأفقية والرأسية بين النقطتين.'
+        },
+        {
+          title: 'تربيع الفرقين والجمع',
+          body: `<span dir="ltr" class="phy-formula">d² = (${fmtTutorNum(dx)})² + (${fmtTutorNum(dy)})² = ${fmtTutorNum(dx * dx)} + ${fmtTutorNum(dy * dy)} = ${fmtTutorNum(distSq)}</span>`,
+          why: 'نطبق نظرية فيثاغورس على مثلث التغير القائم.'
+        },
+        {
+          title: 'أخذ الجذر التربيعي الموجب',
+          body: `<span dir="ltr" class="phy-formula">d = √${fmtTutorNum(distSq)} = ${fmtTutorNum(dist)}</span>`,
+          why: 'المسافة دائماً كمية موجبة.'
+        }
+      ];
+      const ansText = isSlopeQuery
+        ? `📈 **ميل المستقيم المار بالنقطتين A(${fmtTutorNum(x1)}, ${fmtTutorNum(y1)}) و B(${fmtTutorNum(x2)}, ${fmtTutorNum(y2)}):**\n\n✅ ${dx === 0 ? 'الميل غير محدد (رأسي)' : `<span dir="ltr" class="phy-formula">m = ${fmtTutorNum(dy / dx)}</span>`}`
+        : `📏 **المسافة بين النقطتين A(${fmtTutorNum(x1)}, ${fmtTutorNum(y1)}) و B(${fmtTutorNum(x2)}, ${fmtTutorNum(y2)}):**\n\n✅ <span dir="ltr" class="phy-formula">d = √${fmtTutorNum(distSq)} = ${fmtTutorNum(dist)}</span>`;
+      const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: ansText }) : [];
+      return {
+        content: ansText,
+        sources: [{ page: isSlopeQuery ? 12 : 52, heading: isSlopeQuery ? 'ميل المستقيم' : 'قانون المسافة' }],
+        diagrams: resolved,
+        meta: { subjectKey: 'math', steps, mistakeBox: detectCommonMistakeForTopic('math', isSlopeQuery ? 'ميل' : 'مسافة') }
+      };
+    }
+
+    // 5) تحليل فرق بين مربعين مثل x^2 - 49 أو 4x² - 9
+    const dosClean = qNorm.replace(/س/g, 'x').replace(/²/g, '^2').replace(/\s+/g, '');
+    const dosM = dosClean.match(/(\d*)x\^2-(\d+)/i);
+    if (dosM && !qClean.includes('مجموع')) {
+      const aCoef = dosM[1] ? parseInt(dosM[1], 10) : 1;
+      const bNum = parseInt(dosM[2], 10);
+      const sqA = Math.sqrt(aCoef);
+      const sqB = Math.sqrt(bNum);
+      if (Number.isInteger(sqA) && Number.isInteger(sqB)) {
+        const termA = sqA === 1 ? 'x' : `${sqA}x`;
+        return {
+          content: `🧩 **تحليل المقدار بالفرق بين مربعين:**\n\n✅ <span dir="ltr" class="phy-formula">${aCoef === 1 ? '' : aCoef}x² - ${bNum} = (${termA} - ${sqB})(${termA} + ${sqB})</span>`,
+          sources: [{ page: 78, heading: 'تحليل المقادير الجبرية' }],
+          meta: {
+            subjectKey: 'math',
+            steps: [
+              { title: 'إيجاد الجذر التربيعي للحدين', body: `<span dir="ltr" class="phy-formula">√(${aCoef === 1 ? '' : aCoef}x²) = ${termA}  ,  √${bNum} = ${sqB}</span>`, why: 'كلا الحدين مربع كامل وبينهما إشارة طرح (-).' },
+              { title: 'فتح قوسين متعاكسين بالإشارة', body: `<span dir="ltr" class="phy-formula">(${termA} - ${sqB})(${termA} + ${sqB})</span>`, why: 'نطبق القاعدة الذهبية: a² - b² = (a - b)(a + b).' }
+            ],
+            ruleBox: 'a² - b² = (a - b)(a + b)',
+            mistakeBox: detectCommonMistakeForTopic('math', 'فرق بين مربعين')
+          }
+        };
+      }
+    }
+  }
+
+  if (subjectKey === 'physics') {
+    const nums = (qNorm.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(Number.isFinite);
+    // حساب نيوتن الثاني F = m * a
+    if ((qClean.includes('قوه') || qClean.includes('نيوتن')) && qClean.includes('كتل') && qClean.includes('تعجيل') && nums.length >= 2) {
+      const m = nums[0], a = nums[1], f = m * a;
+      return {
+        content: `⚛️ **حساب القوة (قانون نيوتن الثاني):**\n\n✅ <span dir="ltr" class="phy-formula">F = ${fmtTutorNum(m)} × ${fmtTutorNum(a)} = ${fmtTutorNum(f)} N</span>`,
+        sources: [{ page: 26, heading: 'قانون نيوتن الثاني' }],
+        meta: {
+          subjectKey: 'physics',
+          steps: [
+            { title: 'تحديد المعطيات والقانون', body: `<span dir="ltr" class="phy-formula">m = ${fmtTutorNum(m)} kg , a = ${fmtTutorNum(a)} m/s²  ➔  F = m · a</span>`, why: 'القوة تساوي حاصل ضرب الكتلة في التعجيل.' },
+            { title: 'التعويض وحساب الناتج', body: `<span dir="ltr" class="phy-formula">F = ${fmtTutorNum(f)} N</span>`, why: 'وحدة القوة في النظام الدولي هي النيوتن (N).' }
+          ],
+          mistakeBox: detectCommonMistakeForTopic('physics', 'نيوتن')
+        }
+      };
+    }
+    // حساب السرعة أو الانطلاق v = d / t
+    if ((qClean.includes('سرع') || qClean.includes('انطلاق')) && (qClean.includes('مساف') || qClean.includes('ازاح')) && qClean.includes('زمن') && nums.length >= 2 && nums[1] !== 0) {
+      const d = nums[0], t = nums[1], v = d / t;
+      return {
+        content: `⚛️ **حساب السرعة / الانطلاق:**\n\n✅ <span dir="ltr" class="phy-formula">v = ${fmtTutorNum(d)} ÷ ${fmtTutorNum(t)} = ${fmtTutorNum(v)} m/s</span>`,
+        sources: [{ page: 18, heading: 'السرعة والانطلاق' }],
+        meta: {
+          subjectKey: 'physics',
+          steps: [
+            { title: 'كتابة القانون', body: '<span dir="ltr" class="phy-formula">v = d / t</span>', why: 'السرعة (أو الانطلاق) تساوي المسافة/الإزاحة مقسومة على الزمن.' },
+            { title: 'التعويض', body: `<span dir="ltr" class="phy-formula">v = ${fmtTutorNum(d)} / ${fmtTutorNum(t)} = ${fmtTutorNum(v)} m/s</span>`, why: 'نقسم المسافة على الزمن مع التحقق من تجانس الوحدات.' }
+          ],
+          mistakeBox: detectCommonMistakeForTopic('physics', 'سرعة')
+        }
+      };
+    }
+    // حساب عمق الصدى d = v * t / 2
+    if ((qClean.includes('صدى') || qClean.includes('عمق')) && nums.length >= 2) {
+      const a = nums[0], b = nums[1];
+      const v = Math.max(a, b) > 50 ? Math.max(a, b) : 340;
+      const t = Math.max(a, b) > 50 ? Math.min(a, b) : a;
+      const dist = (v * t) / 2;
+      return {
+        content: `🔊 **حساب البعد أو العمق باستخدام الصدى:**\n\n✅ <span dir="ltr" class="phy-formula">d = (${fmtTutorNum(v)} × ${fmtTutorNum(t)}) ÷ 2 = ${fmtTutorNum(dist)} m</span>`,
+        sources: [{ page: 65, heading: 'صدى الصوت وتطبيقاته' }],
+        meta: {
+          subjectKey: 'physics',
+          steps: [
+            { title: 'كتابة قانون الصدى', body: '<span dir="ltr" class="phy-formula">d = (v × t) / 2</span>', why: 'نقسم على 2 لأن الموجة الصوتية تقطع المسافة ذهاباً وإياباً.' },
+            { title: 'التعويض والنتيجة', body: `<span dir="ltr" class="phy-formula">d = (${fmtTutorNum(v)} × ${fmtTutorNum(t)}) / 2 = ${fmtTutorNum(dist)} m</span>`, why: 'نضرب السرعة في الزمن ثم نقسم على 2.' }
+          ],
+          mistakeBox: detectCommonMistakeForTopic('physics', 'صدى')
+        }
+      };
+    }
+  }
+
+  if (subjectKey === 'chemistry') {
+    const wantsDist = qClean.includes('توزيع') || qClean.includes('بنيه') || qClean.includes('غلاف') || qClean.includes('مدار') || qClean.includes('ارسم') || qClean.includes('عدد ذري') || qClean.includes('ايون');
+    if (wantsDist) {
+      const zMatch = qNorm.match(/(?:=|العدد\s*الذري|ذري|z)\s*(\d{1,2})/i) || qNorm.match(/\b(\d{1,2})\b/);
+      const Z = zMatch ? parseInt(zMatch[1], 10) : 0;
+      if (Z >= 1 && Z <= 20) {
+        const ELEMENTS = [
+          null,
+          ['H', 'الهيدروجين'], ['He', 'الهيليوم'], ['Li', 'الليثيوم'], ['Be', 'البيريليوم'], ['B', 'البورون'],
+          ['C', 'الكربون'], ['N', 'النتروجين'], ['O', 'الأوكسجين'], ['F', 'الفلور'], ['Ne', 'النيون'],
+          ['Na', 'الصوديوم'], ['Mg', 'المغنيسيوم'], ['Al', 'الألمنيوم'], ['Si', 'السيليكون'], ['P', 'الفسفور'],
+          ['S', 'الكبريت'], ['Cl', 'الكلور'], ['Ar', 'الآركون'], ['K', 'البوتاسيوم'], ['Ca', 'الكالسيوم']
+        ];
+        const [sym, arName] = ELEMENTS[Z];
+        const caps = [2, 8, 8, 2];
+        const shellNames = ['K', 'L', 'M', 'N'];
+        let rem = Z;
+        const shells = [];
+        for (let i = 0; i < caps.length && rem > 0; i++) {
+          const take = Math.min(rem, caps[i]);
+          shells.push(take);
+          rem -= take;
+        }
+        const valence = shells[shells.length - 1];
+        const isFirstShellOnly = shells.length === 1;
+        let ionDesc = 'ذرة مستقرة مشبعة (لا تفقد ولا تكتسب)';
+        let ionSym = `${sym} (متعادل)`;
+        if (isFirstShellOnly) {
+          if (Z === 1) { ionDesc = 'يميل للفقد أو المشاركة بـ 1 إلكترون (H⁺)'; ionSym = 'H⁺'; }
+        } else if (valence >= 1 && valence <= 3) {
+          ionDesc = `يفقد ${valence} إلكترون من غلافه الخارجي ليصبح أيوناً موجباً`;
+          ionSym = `${sym}${valence === 1 ? '⁺' : `+${valence}`}`;
+        } else if (valence >= 5 && valence <= 7) {
+          const gain = 8 - valence;
+          ionDesc = `يكتسب ${gain} إلكترون لإشباع غلافه الخارجي بالثمانية ليصبح أيوناً سالباً`;
+          ionSym = `${sym}${gain === 1 ? '⁻' : `-${gain}`}`;
+        } else if (valence === 4) {
+          ionDesc = 'يميل للمشاركة التساهمية بـ 4 إلكترونات للوصول للاستقرار';
+        }
+        const shellLine = shells.map((c, idx) => `${shellNames[idx]} = ${c}`).join(' ، ');
+        const contentStr = `🧪 **التوزيع الإلكتروني لعنصر ${arName} (${sym} , Z = ${Z}):**\n\n` +
+          `• **الأغلفة:** <span dir="ltr" class="phy-formula">${shellLine}</span>\n` +
+          `• **إلكترونات التكافؤ (الغلاف الأخير):** ${valence}\n` +
+          `• **السلوك الكيميائي وتكوّن الأيون:** ${ionDesc} (<span dir="ltr" class="phy-formula">${ionSym}</span>)`;
+        const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query: `${sym} = ${Z} ${query}`, content: contentStr }) : [];
+        return {
+          content: contentStr,
+          sources: [{ page: 8, heading: 'البناء الذري وتكوين الأيونات' }],
+          diagrams: resolved,
+          meta: {
+            subjectKey: 'chemistry',
+            steps: [
+              { title: 'تعبئة الأغلفة بالترتيب', body: `<span dir="ltr" class="phy-formula">${shellLine}</span>`, why: 'الغلاف الأول K يتسع لـ 2، الثاني L لـ 8، والثالث M لـ 8 (في العناصر 1–20).' },
+              { title: 'قراءة الغلاف الخارجي وتحديد الأيون', body: `${ionDesc} ➔ <span dir="ltr" class="phy-formula">${ionSym}</span>`, why: 'تسعى الذرة لإشباع غلافها الأخير بـ 8 إلكترونات (أو 2 للهيدروجين والليثيوم).' }
+            ],
+            mistakeBox: detectCommonMistakeForTopic('chemistry', 'توزيع')
+          }
+        };
+      }
+    }
+  }
+
+  return null;
+}
+
+// -------------------------------------------------------------
+// تكييف أي إجابة محلية بحسب مستوى الشرح المختار في الواجهة
+// -------------------------------------------------------------
+function adaptAnswerByLevel(result, level, ctx = {}) {
+  if (!result || typeof result !== 'object') return result;
+  const out = { ...result, meta: { ...(result.meta || {}) } };
+  const subjectKey = out.meta.subjectKey || getCurrentTutorSubjectKey();
+  out.meta.subjectKey = subjectKey;
+
+  if (!level || level === 'standard') return out;
+
+  const plainLines = String(out.content || '')
+    .split('\n')
+    .map(l => l.trim())
+    .filter(Boolean);
+
+  if (level === 'simple') {
+    if (!out.meta.hintBox && plainLines.length > 1) {
+      const summaryLine = plainLines.find(l => !l.startsWith('📌') && !l.startsWith('🎯')) || plainLines[0];
+      out.meta.hintBox = summaryLine.replace(/\*\*/g, '');
+    }
+    if (!out.meta.mistakeBox) {
+      out.meta.mistakeBox = detectCommonMistakeForTopic(subjectKey, `${ctx.query || ''} ${out.content || ''}`);
+    }
+    return out;
+  }
+
+  if (level === 'step_by_step') {
+    out.meta.progressive = true;
+    if (!Array.isArray(out.meta.steps) || out.meta.steps.length === 0) {
+      const stepLines = plainLines.filter(l => !l.startsWith('📌') && !l.startsWith('أهلاً بك'));
+      if (stepLines.length >= 2) {
+        out.meta.steps = stepLines.slice(0, 6).map((ln, idx) => ({
+          title: `نقطة ${idx + 1}`,
+          body: ln.replace(/^[•\d.\-]+\s*/, ''),
+          why: ''
+        }));
+        out.content = plainLines[0] || '🪜 **إليك الشرح متدرجاً خطوة بخطوة:**';
+      }
+    }
+    return out;
+  }
+
+  if (level === 'deep') {
+    const matchedRule = findMatchingRuleForContext(subjectKey, `${ctx.query || ''} ${out.content || ''}`);
+    if (matchedRule && !out.meta.ruleBox) {
+      out.meta.ruleBox = `${matchedRule.title} — ${matchedRule.summary || ''}`;
+    }
+    if (!out.meta.mistakeBox) {
+      out.meta.mistakeBox = detectCommonMistakeForTopic(subjectKey, `${ctx.query || ''} ${out.content || ''}`);
+    }
+    if (ctx.allowExternal && matchedRule && matchedRule.details) {
+      out.content += `\n\n🔬 **توسّع وإثراء علمي من المنهج:**\n${matchedRule.details.split('\n').slice(0, 3).join('\n')}`;
+    }
+    return out;
+  }
+
+  return out;
+}
+
+// -------------------------------------------------------------
+// تحليل وتفكيك حلول التمارين إلى خطوات مبسطة مع "لماذا؟"
+// -------------------------------------------------------------
+function explainMathStepTransition(prevLine, currLine, qText) {
+  const prev = toEnglishDigits(prevLine || '');
+  const curr = toEnglishDigits(currLine || '');
+  const full = toEnglishDigits(`${qText || ''} ${curr}`);
+
+  if (/\([^)]+\)\s*\+\s*\([^)]+\)/.test(curr)) {
+    return 'جمعنا الحدود المتشابهة معاً داخل أقواس (الحدود التي لها نفس المتغيرات ونفس الأسس تماماً) ووضعنا الأعداد الثابتة في قوس مستقل.';
+  }
+  if (/(\d+)\s*\/\s*(\d+)/.test(prev) && /(\d+)\s*\/\s*(\d+)/.test(curr) && !curr.includes('+')) {
+    return 'جمعنا بسوط الكسور ذات المقام الموحد وأبقينا المقام كما هو تمهيداً لتبسيط الكسر.';
+  }
+  if (/\/\s*2\b/.test(prev) && !/\/\s*2\b/.test(curr)) {
+    return 'بسّطنا الكسر بقسمة البسط على المقام، وجمعنا المعاملات العددية للحدود المتشابهة مع بقاء المتغيرات والأسس كما هي.';
+  }
+  if (prev && curr && prev.includes('(') && !curr.includes('(')) {
+    return 'تخلّصنا من الأقواس بتطبيق خاصية التوزيع أو تنفيذ العمليات داخل كل قوس (جمع المعاملات المتشابهة فقط).';
+  }
+  if (full.includes('فيثاغورس') || full.includes('√(') || full.includes('c²')) {
+    return 'نطبّق مبرهنة فيثاغورس: نربع القيم ثم نجمع (لإيجاد الوتر) أو نطرح (لإيجاد ضلع قائم)، ثم نأخذ الجذر التربيعي الموجب.';
+  }
+  if (full.includes('≥') || full.includes('≤') || full.includes('>=') || full.includes('<=')) {
+    return 'نعزل المتغير في طرف والأعداد في الطرف الآخر؛ وإذا ضربنا أو قسمنا على عدد سالب نعكس اتجاه رمز التباين.';
+  }
+  if (curr.includes('(') && curr.includes(')') && (full.includes('تحليل') || full.includes('G.C.F') || full.includes('فرق'))) {
+    return 'حلّلنا المقدار بإخراج العامل المشترك الأكبر أو تطبيق قاعدة الفرق بين مربعين a² - b² = (a - b)(a + b).';
+  }
+  if (curr.includes('=') && !prev.includes('=')) {
+    return 'رتّبنا المعطيات بصورة متكافئة تمهيداً لتبسيط القيم وحساب الناتج النهائي.';
+  }
+  return 'أجرينا التبسيط الحسابي أو الجبري المباشر للانتقال إلى صورة أبسط وأوضح.';
+}
+
+function analyzeSolutionSteps(subjectKey, qObj, ex, chunk, lesson) {
+  const qText = String((qObj && qObj.q) || '').trim();
+  const aText = String((qObj && qObj.a) || '').trim();
+  const contextText = `${(lesson && lesson.title) || ''} ${(ex && ex.title) || ''} ${qText} ${aText}`;
+  const matchedRule = findMatchingRuleForContext(subjectKey, contextText);
+  const mistakeBox = detectCommonMistakeForTopic(subjectKey, contextText);
+
+  const ruleText = matchedRule
+    ? `${matchedRule.title} (ص ${matchedRule.page || (chunk && chunk.page) || 1}): ${matchedRule.summary || ''}`
+    : ((ex && ex.title) ? `موضوع التمرين: ${ex.title}` : `درس: ${(lesson && lesson.title) || 'المنهج'}`);
+
+  // تقسيم الحل النموذجي إلى خطوات منظمة
+  let rawSteps = aText
+    .split(/\r?\n/)
+    .map(s => s.trim())
+    .filter(s => s && s !== 'الحل:' && s !== 'الحل');
+
+  if (rawSteps.length <= 1 && aText.includes('=')) {
+    const parts = aText.split('=').map(s => s.trim()).filter(Boolean);
+    if (parts.length > 2) {
+      rawSteps = parts.map((p, idx) => (idx === 0 ? p : `= ${p}`));
+    }
+  } else if (rawSteps.length <= 1 && aText.includes('؛')) {
+    rawSteps = aText.split('؛').map(s => s.trim()).filter(Boolean);
+  }
+
+  let steps = [];
+  if (subjectKey === 'math') {
+    if (rawSteps.length === 0) {
+      steps = [{ title: 'تحديد المطلوب', body: qText, why: 'نقرأ المسألة جيداً لنحدد القاعدة المناسبة.' }];
+    } else {
+      steps = rawSteps.map((st, idx) => {
+        const cleanSt = st.replace(/^(الحل\s*:?\s*)/, '').trim();
+        const isLast = idx === rawSteps.length - 1;
+        let title = `الخطوة ${idx + 1}`;
+        if (idx === 0 && cleanSt.includes('(') && cleanSt.includes('+') && rawSteps.length > 1) title = 'ترتيب وتجميع الحدود المتشابهة';
+        else if (isLast && rawSteps.length > 1) title = 'التبسيط والنتيجة النهائية';
+        return {
+          title,
+          body: cleanSt,
+          why: explainMathStepTransition(idx > 0 ? rawSteps[idx - 1] : qText, cleanSt, contextText)
+        };
+      });
+    }
+  } else if (subjectKey === 'physics') {
+    steps = rawSteps.map((st, idx) => {
+      const cleanSt = st.replace(/^(الحل\s*:?\s*)/, '').trim();
+      let title = `الخطوة ${idx + 1}`;
+      let why = 'تطبيق مباشر للقانون الفيزيائي مع المحافظة على وحدة القياس.';
+      if (cleanSt.includes('المعطيات') || (idx === 0 && rawSteps.length > 2)) {
+        title = 'استخراج المعطيات والقانون';
+        why = 'نحدد الكميات المعطاة في السؤال ونكتب القانون الفيزيائي المناسب.';
+      } else if (idx === rawSteps.length - 1) {
+        title = 'الناتج النهائي ووحدة القياس';
+        why = 'نحسب القيمة العددية النهائية ونتأكد من كتابة وحدة القياس المعتمدة.';
+      }
+      return { title, body: cleanSt, why };
+    });
+  } else if (subjectKey === 'chemistry') {
+    steps = rawSteps.map((st, idx) => ({
+      title: idx === 0 ? 'الفكرة الأساسية للحل' : (idx === rawSteps.length - 1 ? 'النتيجة الكيميائية النهائية' : `الخطوة ${idx + 1}`),
+      body: st,
+      why: 'نربط بين العدد الذري / الصيغة الكيميائية وقاعدة التكافؤ أو التفاعل في الفصل.'
+    }));
+  } else if (subjectKey === 'arabic') {
+    steps = rawSteps.map((st, idx) => ({
+      title: `البيان النحوي / اللغوي ${idx + 1}`,
+      body: st,
+      why: 'نحدد موقع الكلمة أو نوع الأسلوب أولاً ثم نطبق علامة الإعراب أو القاعدة الإملائية المناسبة.'
+    }));
+  } else if (subjectKey === 'english') {
+    steps = rawSteps.map((st, idx) => ({
+      title: `خطوة الحل ${idx + 1}`,
+      body: st,
+      why: 'ننظر إلى زمن الجملة والكلمات الدالة والمفرد/الجمع لنختار الصيغة اللغوية الصحيحة.'
+    }));
+  } else {
+    steps = rawSteps.map((st, idx) => ({
+      title: `نقطة الفهم ${idx + 1}`,
+      body: st,
+      why: 'نركز على الفكرة المفتاحية والربط بالسبب أو التعليل المعتمد في الكتاب.'
+    }));
+  }
+
+  // بناء التلميح دون كشف الجواب النهائي
+  let hintText = '';
+  if (subjectKey === 'math') {
+    if (contextText.includes('جمع') && (qText.includes('x') || qText.includes('y') || qText.includes('z'))) {
+      hintText = 'ابدأ بوضع كل حدّين لهما نفس الحروف ونفس الأسس تماماً داخل قوس واحد، ثم اجمع الأرقام (المعاملات) أمامهما فقط واترك الحروف والأسس كما هي.';
+    } else if (contextText.includes('فيثاغورس')) {
+      hintText = 'حدّد أولاً هل المطلوب هو الوتر (تجمع مربعي الضلعين) أم أحد الضلعين القائمين (تطرح مربع الضلع المعلوم من مربع الوتر)، ثم خذ الجذر التربيعي.';
+    } else if (contextText.includes('متباين')) {
+      hintText = 'اعزل المتغير تماماً كما في المعادلات، وتنبّه: إذا ضربت أو قسمت على عدد سالب فعليك عكس رمز التباين.';
+    } else if (matchedRule && matchedRule.summary) {
+      hintText = `استخدم قاعدة «${matchedRule.title}»: ${matchedRule.summary}`;
+    } else {
+      hintText = 'ابدأ بترتيب المعطيات وتحديد العملية المطلوبة (تجميع، تحليل، أو تعويض في القانون) خطوةً قبل الحساب النهائي.';
+    }
+  } else if (subjectKey === 'physics') {
+    hintText = matchedRule && matchedRule.summary
+      ? `استخرج المعطيات بالوحدات الدولية (SI)، ثم طبّق: ${matchedRule.summary}`
+      : 'اكتب المعطيات والرموز على الهامش، واختر القانون الذي يربط المعطيات بالمجهول قبل التعويض.';
+  } else if (subjectKey === 'chemistry') {
+    hintText = matchedRule && matchedRule.summary
+      ? `اعتمد على: ${matchedRule.summary}`
+      : 'ابدأ بتحديد العدد الذري أو نوع التفاعل / الصيغة، ثم طبّق القاعدة العلمية الخاصة بالفصل.';
+  } else if (subjectKey === 'english') {
+    hintText = 'اقرأ الجملة كاملة وابحث عن الكلمة الدالة على الزمن أو القاعدة (مثل yesterday, since, should, used to) قبل اختيار الصيغة.';
+  } else if (subjectKey === 'arabic') {
+    hintText = 'حدّد نوع الجملة (اسمية أم فعلية) وموقع الكلمة في المعنى قبل تطبيق الحركة الإعرابية أو القاعدة.';
+  } else {
+    hintText = matchedRule && matchedRule.summary
+      ? `مفتاح الإجابة يرتبط بـ: ${matchedRule.summary}`
+      : `تذكّر الفقرة الرئيسية في درس «${(lesson && lesson.title) || ''}» وابحث عن الكلمات المفتاحية في السؤال.`;
+  }
+
+  return { ruleText, steps, hintText, mistakeBox };
+}
+
+function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
+  const ctx = window.__currentStudyContext;
+  if (!ctx || !Array.isArray(ctx.chunks)) return;
+  const chunk = ctx.chunks[chunkIdx];
+  const ex = chunk && Array.isArray(chunk.exercises) ? chunk.exercises[exIdx] : null;
+  const qObj = ex && Array.isArray(ex.questions) ? ex.questions[qIdx] : null;
+  if (!qObj) return;
+
+  ensureAiPanelVisible();
+  const chatMessages = document.getElementById('chatMessages');
+  if (!chatMessages) return;
+
+  const subjectKey = getCurrentTutorSubjectKey();
+  const exNum = ex.num || `تمرين ${exIdx + 1}`;
+  const pageNum = chunk.activity_book_page || chunk.page || chunk.page_number || 1;
+  setTutorContextStrip(`📌 ${exNum} • ص ${pageNum}`);
+
+  const modeTitle = mode === 'hint'
+    ? '💡 أطلب تلميحاً قبل الحل:'
+    : (mode === 'step_by_step' ? '🪜 فكّك لي خطوات هذا التمرين:' : '🤖 بسّط لي حل هذا التمرين:');
+
+  const userDiv = document.createElement('div');
+  userDiv.className = 'message user';
+  userDiv.innerText = `${modeTitle}\n${qObj.q}`;
+  chatMessages.appendChild(userDiv);
+
+  const botDiv = document.createElement('div');
+  botDiv.className = 'message assistant';
+  chatMessages.appendChild(botDiv);
+
+  const analysis = analyzeSolutionSteps(subjectKey, qObj, ex, chunk, ctx.lesson);
+
+  // جلب الرسم التوضيحي إن وجد
+  let diags = [];
+  if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport && window.InlineDiagramEngine.hasSubjectSupport(ctx.currId)) {
+    const d = window.InlineDiagramEngine.resolveForAnswer({
+      currId: ctx.currId,
+      lessonId: ctx.lesson ? ctx.lesson.id : null,
+      questionText: `${ex.title || ''} ${qObj.q || ''}`,
+      answerText: mode === 'hint' ? '' : (qObj.a || ''),
+      explicitDiagramId: mode === 'hint' ? null : (qObj.diagram_id || null),
+      context: 'tutor'
+    });
+    if (d) diags = [d];
+  }
+
+  const levelSelectVal = (document.getElementById('explanationLevelSelect') || {}).value || getSavedTutorExplanationLevel();
+  const isProgressive = mode === 'step_by_step' || (mode !== 'hint' && levelSelectVal === 'step_by_step');
+
+  if (mode === 'hint') {
+    renderBotResponse(
+      botDiv,
+      `💡 **تلميح موجّه للتمرين (${exNum}):**\nحاول حل المسألة بنفسك باستخدام مفتاح البداية أدناه قبل كشف الحل النهائي!`,
+      [{ page: pageNum, heading: ex.title || exNum }],
+      '',
+      null,
+      qObj.q,
+      {
+        subjectKey,
+        contextKind: 'hint',
+        exerciseRef: { chunkIdx, exIdx, qIdx },
+        ruleBox: analysis.ruleText,
+        hintBox: analysis.hintText,
+        mistakeBox: analysis.mistakeBox,
+        skipAutoDiagram: true,
+        sourceQuestion: qObj.q,
+        sourceAnswer: qObj.a
+      }
+    );
+    return;
+  }
+
+  const introMsg = isProgressive
+    ? `🪜 **تفكيك الحل خطوة بخطوة (${exNum}):**\nاتبع الخطوات بالتدريج واضغط «الخطوة التالية» لتفهم كل انتقال:`
+    : `🤖 **شرح مبسّط وواضح للتمرين (${exNum}):**\nإليك تفكيك الحل النموذجي مع سبب كل خطوة:`;
+
+  renderBotResponse(
+    botDiv,
+    introMsg,
+    [{ page: pageNum, heading: ex.title || exNum }],
+    isEnglishCurriculum(ctx.currId) ? `${qObj.q}. ${qObj.a}` : '',
+    diags,
+    `${qObj.q} ${qObj.a}`,
+    {
+      subjectKey,
+      contextKind: 'exercise',
+      exerciseRef: { chunkIdx, exIdx, qIdx },
+      ruleBox: analysis.ruleText,
+      steps: analysis.steps,
+      progressive: isProgressive,
+      mistakeBox: analysis.mistakeBox,
+      sourceQuestion: qObj.q,
+      sourceAnswer: qObj.a,
+      skipAutoDiagram: diags.length === 0
+    }
+  );
+}
+
+function askTutorForChunk(chunkIdx, mode = 'simplify') {
+  const ctx = window.__currentStudyContext;
+  if (!ctx || !Array.isArray(ctx.chunks)) return;
+  const chunk = ctx.chunks[chunkIdx];
+  if (!chunk) return;
+
+  ensureAiPanelVisible();
+  const chatMessages = document.getElementById('chatMessages');
+  if (!chatMessages) return;
+
+  const subjectKey = getCurrentTutorSubjectKey();
+  const heading = chunk.heading || `المقطع ${chunkIdx + 1}`;
+  const pageNum = chunk.page || chunk.page_number || 1;
+  setTutorContextStrip(`📖 ${heading} • ص ${pageNum}`);
+
+  const rawText = String(chunk.content_text || chunk.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const preview = rawText.length > 90 ? `${rawText.slice(0, 90)}...` : rawText;
+
+  const userDiv = document.createElement('div');
+  userDiv.className = 'message user';
+  userDiv.innerText = `🤖 بسّط لي فقرة «${heading}» (ص ${pageNum})`;
+  chatMessages.appendChild(userDiv);
+
+  const botDiv = document.createElement('div');
+  botDiv.className = 'message assistant';
+  chatMessages.appendChild(botDiv);
+
+  const sentences = String(chunk.content_text || chunk.text || '')
+    .replace(/<[^>]+>/g, '\n')
+    .split(/[\n.!؟؛]+/)
+    .map(s => s.trim())
+    .filter(s => s.length > 8);
+
+  const steps = sentences.slice(0, 5).map((s, idx) => ({
+    title: idx === 0 ? 'الفكرة الأساسية' : `نقطة مهمة ${idx + 1}`,
+    body: s,
+    why: ''
+  }));
+
+  const matchedRule = findMatchingRuleForContext(subjectKey, `${heading} ${preview}`);
+  const levelSelectVal = (document.getElementById('explanationLevelSelect') || {}).value || getSavedTutorExplanationLevel();
+
+  renderBotResponse(
+    botDiv,
+    `📖 **تبسيط فقرة «${heading}» في نقاط مركّزة:**`,
+    [{ page: pageNum, heading }],
+    isEnglishCurriculum(ctx.currId) ? rawText.slice(0, 450) : '',
+    null,
+    `${heading} ${preview}`,
+    {
+      subjectKey,
+      contextKind: 'chunk',
+      ruleBox: matchedRule ? `${matchedRule.title}: ${matchedRule.summary || ''}` : null,
+      steps: steps.length ? steps : [{ title: 'ملخص الفقرة', body: rawText, why: '' }],
+      progressive: levelSelectVal === 'step_by_step',
+      mistakeBox: detectCommonMistakeForTopic(subjectKey, `${heading} ${rawText}`)
+    }
+  );
+}
+
+function askTutorAboutSelection(selectedText, chunkIdx = 0) {
+  const cleanSel = String(selectedText || '').trim();
+  if (!cleanSel) return;
+
+  ensureAiPanelVisible();
+  const chatMessages = document.getElementById('chatMessages');
+  if (!chatMessages) return;
+
+  const ctx = window.__currentStudyContext || {};
+  const chunk = (ctx.chunks && ctx.chunks[chunkIdx]) || null;
+  const pageNum = (chunk && (chunk.page || chunk.page_number)) || 1;
+  const subjectKey = getCurrentTutorSubjectKey();
+  setTutorContextStrip(`🔍 شرح التحديد: ${cleanSel.slice(0, 32)}${cleanSel.length > 32 ? '...' : ''}`);
+
+  const userDiv = document.createElement('div');
+  userDiv.className = 'message user';
+  userDiv.innerText = `🤖 اشرح لي هذا الجزء المحدد من الدرس:\n«${cleanSel}»`;
+  chatMessages.appendChild(userDiv);
+
+  const botDiv = document.createElement('div');
+  botDiv.className = 'message assistant';
+  chatMessages.appendChild(botDiv);
+
+  const levelSelectVal = (document.getElementById('explanationLevelSelect') || {}).value || getSavedTutorExplanationLevel();
+  const allowExternal = Boolean((document.getElementById('allowExternalCheck') || {}).checked);
+
+  // محاولة الحل أو المطابقة المباشرة عبر محرك المادة
+  const dynAns = trySolveDynamicProblem(cleanSel, subjectKey, appData.currentLessonId);
+  if (dynAns) {
+    const adapted = adaptAnswerByLevel(dynAns, levelSelectVal, { query: cleanSel, allowExternal });
+    renderBotResponse(botDiv, adapted.content, adapted.sources, adapted.speakText, adapted.diagrams || null, cleanSel, adapted.meta || {});
+    return;
+  }
+
+  const matchedRule = findMatchingRuleForContext(subjectKey, cleanSel);
+  if (matchedRule) {
+    renderBotResponse(
+      botDiv,
+      `📌 **شرح المفهوم المحدد (${matchedRule.title}):**\n\n${matchedRule.summary || ''}\n\n${matchedRule.details ? matchedRule.details.split('\n').slice(0, 4).join('\n') : ''}`,
+      [{ page: matchedRule.page || pageNum, heading: matchedRule.category || matchedRule.title }],
+      '',
+      null,
+      cleanSel,
+      {
+        subjectKey,
+        ruleBox: matchedRule.title,
+        mistakeBox: detectCommonMistakeForTopic(subjectKey, cleanSel)
+      }
+    );
+    return;
+  }
+
+  // مطابقة داخل التمارين أو مقاطع الدرس الحالي
+  if (chunk && Array.isArray(chunk.exercises)) {
+    for (let eIdx = 0; eIdx < chunk.exercises.length; eIdx++) {
+      const ex = chunk.exercises[eIdx];
+      const qIdx = (ex.questions || []).findIndex(q => (q.q && q.q.includes(cleanSel)) || (q.a && q.a.includes(cleanSel)));
+      if (qIdx !== -1) {
+        const analysis = analyzeSolutionSteps(subjectKey, ex.questions[qIdx], ex, chunk, ctx.lesson);
+        renderBotResponse(
+          botDiv,
+          `🤖 **توضيح الجزء المحدد ضمن التمرين (${ex.num || ex.title || ''}):**`,
+          [{ page: pageNum, heading: ex.title || 'تمرين الدرس' }],
+          '',
+          null,
+          cleanSel,
+          {
+            subjectKey,
+            ruleBox: analysis.ruleText,
+            steps: analysis.steps,
+            progressive: levelSelectVal === 'step_by_step',
+            mistakeBox: analysis.mistakeBox
+          }
+        );
+        return;
+      }
+    }
+  }
+
+  const rawAns = _generateLocalAnswerRaw(cleanSel, appData.currentLessonId);
+  const isGenericFallback = rawAns && rawAns.content && (rawAns.content.includes('تم فحص استفسارك') || rawAns.content.includes('أهلاً بك!'));
+  if (!isGenericFallback) {
+    const adapted = adaptAnswerByLevel(rawAns, levelSelectVal, { query: cleanSel, allowExternal });
+    renderBotResponse(botDiv, adapted.content, adapted.sources, adapted.speakText, adapted.diagrams || null, cleanSel, adapted.meta || {});
+    return;
+  }
+
+  renderBotResponse(
+    botDiv,
+    `🔍 **توضيح العبارة المحددة من الدرس:**\n«${cleanSel}»\n\n• وردت هذه العبارة في **${(chunk && chunk.heading) || (ctx.lesson && ctx.lesson.title) || 'الدرس الحالي'}** لتوضيح نقطة أساسية من المنهج.\n• إذا أردت، اكتب سؤالاً محدداً حول كلمة أو رمز فيها وسأفصّله لك فوراً.`,
+    [{ page: pageNum, heading: (chunk && chunk.heading) || 'الدرس الحالي' }],
+    '',
+    null,
+    cleanSel,
+    {
+      subjectKey,
+      hintBox: detectCommonMistakeForTopic(subjectKey, `${cleanSel} ${(chunk && chunk.heading) || ''}`)
+    }
+  );
+}
+
+// التحكم بالخطوات المتدرجة (Stepper)
+function advanceTutorStepper(stepperId) {
+  const wrap = document.getElementById(stepperId);
+  if (!wrap) return;
+  const total = Number(wrap.dataset.totalCount || 0);
+  let visible = Number(wrap.dataset.visibleCount || 1);
+  if (visible < total) {
+    visible++;
+    wrap.dataset.visibleCount = String(visible);
+    const items = wrap.querySelectorAll('.tutor-step-item');
+    items.forEach((el, idx) => {
+      if (idx < visible) el.classList.remove('is-locked');
+    });
+    const nextBtn = wrap.querySelector('.tutor-step-next-btn');
+    const ctrl = wrap.querySelector('.tutor-stepper-controls');
+    if (visible >= total) {
+      if (ctrl) ctrl.remove();
+    } else if (nextBtn) {
+      nextBtn.textContent = `الخطوة التالية ⬅️ (${visible + 1} من ${total})`;
+    }
+    const chatMessages = document.getElementById('chatMessages');
+    if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+}
+
+function revealAllTutorSteps(stepperId) {
+  const wrap = document.getElementById(stepperId);
+  if (!wrap) return;
+  const total = Number(wrap.dataset.totalCount || 0);
+  wrap.dataset.visibleCount = String(total);
+  wrap.querySelectorAll('.tutor-step-item').forEach(el => el.classList.remove('is-locked'));
+  const ctrl = wrap.querySelector('.tutor-stepper-controls');
+  if (ctrl) ctrl.remove();
+}
+
+// توليد اختبار مصغر تفاعلي للمتابعة
+function buildQuickMiniQuizForContext(savedCtx) {
+  const subjectKey = (savedCtx && savedCtx.subjectKey) || getCurrentTutorSubjectKey();
+  const currId = Number(appData.currentCurriculumId || 3);
+  const studyCtx = window.__currentStudyContext || {};
+
+  // 1. من تمارين الدرس ذات الخيارات
+  if (Array.isArray(studyCtx.chunks)) {
+    for (const ck of studyCtx.chunks) {
+      for (const ex of (ck.exercises || [])) {
+        for (const qObj of (ex.questions || [])) {
+          if (Array.isArray(qObj.options) && qObj.options.length >= 2) {
+            const ansClean = normalizeArabicSearchText(qObj.a || '');
+            let correctIdx = qObj.options.findIndex(o => normalizeArabicSearchText(o) === ansClean || ansClean.includes(normalizeArabicSearchText(o)));
+            if (correctIdx === -1) correctIdx = 0;
+            return {
+              question: qObj.q,
+              options: qObj.options.slice(0, 4),
+              correct: correctIdx,
+              explanation: `الإجابة المعتمدة: ${qObj.a}`
+            };
+          }
+        }
+      }
+    }
+  }
+
+  // 2. سؤال عددي متجدد في الرياضيات والفيزياء والكيمياء
+  if (subjectKey === 'math') {
+    const a = 2 + Math.floor(Math.random() * 4);
+    const xAns = 2 + Math.floor(Math.random() * 5);
+    const b = 1 + Math.floor(Math.random() * 6);
+    const c = a * xAns + b;
+    const opts = [String(xAns), String(xAns + 1), String(xAns - 1), String(xAns + 2)];
+    return {
+      question: `سؤال تدريب سريع: ما حل المعادلة ${a}x + ${b} = ${c} ؟`,
+      options: opts,
+      correct: 0,
+      explanation: `ننقل ${b} للطرف الآخر (${c} - ${b} = ${c - b}) ثم نقسم على ${a} فيكون x = ${xAns}.`
+    };
+  }
+  if (subjectKey === 'physics') {
+    const m = 2 + Math.floor(Math.random() * 4);
+    const a = 3 + Math.floor(Math.random() * 4);
+    const f = m * a;
+    return {
+      question: `سؤال تدريب سريع: جسم كتلته ${m} kg يتحرك بتعجيل ${a} m/s²، فما مقدار القوة المؤثرة عليه؟`,
+      options: [`${f} N`, `${m + a} N`, `${f + 2} N`, `${Math.max(1, f - 3)} N`],
+      correct: 0,
+      explanation: `حسب قانون نيوتن الثاني: F = m × a = ${m} × ${a} = ${f} N.`
+    };
+  }
+  if (subjectKey === 'chemistry') {
+    return {
+      question: 'سؤال تدريب سريع: عنصر عدده الذري 11 (الصوديوم Na)، كم إلكتروناً يوجد في غلافه الخارجي الأخير؟',
+      options: ['1 إلكترون (يميل لفقدانه ويكون +1)', '7 إلكترونات', '8 إلكترونات', '2 إلكترون'],
+      correct: 0,
+      explanation: 'التوزيع الإلكتروني للصوديوم (2, 8, 1)؛ إذن في الغلاف الأخير إلكترون واحد يفقده ليصبح Na⁺.'
+    };
+  }
+
+  // 3. من بنك اختبارات الفصول إن كان محمّلاً
+  const chId = studyCtx.chapter && studyCtx.chapter.id;
+  const quizChapter = window.CHAPTER_QUIZZES && window.CHAPTER_QUIZZES[currId] && (chId ? window.CHAPTER_QUIZZES[currId][chId] : Object.values(window.CHAPTER_QUIZZES[currId])[0]);
+  if (quizChapter && Array.isArray(quizChapter.questions) && quizChapter.questions.length > 0) {
+    const pick = quizChapter.questions[Math.floor(Math.random() * quizChapter.questions.length)];
+    return {
+      question: pick.question,
+      options: pick.options,
+      correct: Number(pick.correct) || 0,
+      explanation: pick.explanation || ''
+    };
+  }
+
+  // 4. سؤال مراجعة احتياطي
+  return {
+    question: 'تحقق سريع من الفهم: ما الخطوة الأولى الصحيحة قبل حل أي تمرين في هذا الدرس؟',
+    options: [
+      'قراءة المطلوب وتحديد القاعدة أو المعطيات المناسبة بدقة',
+      'كتابة الرقم النهائي مباشرة دون خطوات',
+      'تجاهل الوحدات أو العلامات الإعرابية'
+    ],
+    correct: 0,
+    explanation: 'تحديد القاعدة والمعطيات قبل الحل يمنع الأخطاء الشائعة ويسهّل الوصول للنتيجة الصحيحة.'
+  };
+}
+
+function handleTutorMiniQuizAnswer(quizId, selectedIdx, btnEl) {
+  const quiz = window.__tutorSessionState && window.__tutorSessionState.quizzesById ? window.__tutorSessionState.quizzesById[quizId] : null;
+  const wrap = document.getElementById(`tutorMiniQuiz_${quizId}`);
+  const reveal = document.getElementById(`tutorMiniQuizReveal_${quizId}`);
+  if (!quiz || !wrap) return;
+
+  const buttons = wrap.querySelectorAll('.tutor-mini-quiz-opt');
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === Number(quiz.correct)) b.classList.add('is-correct');
+    else if (idx === Number(selectedIdx)) b.classList.add('is-wrong');
+  });
+
+  if (reveal) {
+    const isRight = Number(selectedIdx) === Number(quiz.correct);
+    reveal.classList.remove('hidden');
+    reveal.innerHTML = `<strong>${isRight ? '🎉 أحسنت! إجابة صحيحة.' : '💡 ليس تماماً — إليك التوضيح:'}</strong> ${escapeHtml(quiz.explanation || '')}`;
+  }
+}
+
+function triggerTutorFollowup(ctxId, action) {
+  const savedCtx = window.__tutorSessionState && window.__tutorSessionState.contextsById ? window.__tutorSessionState.contextsById[ctxId] : null;
+  if (!savedCtx) return;
+
+  ensureAiPanelVisible();
+  const chatMessages = document.getElementById('chatMessages');
+  if (!chatMessages) return;
+
+  const actionLabels = {
+    simplify_more: '🔍 بسّط هذا الشرح أكثر',
+    step_by_step: '🪜 اعرضها لي خطوة بخطوة بالتدريج',
+    common_mistakes: '⚠️ ما الأخطاء الشائعة التي يجب أن أنتبه منها هنا؟',
+    summarize: '📝 لخّص لي هذا الشرح في نقاط سريعة للحفظ',
+    quick_quiz: '❓ اختبرني بسؤال سريع على هذا الموضوع'
+  };
+
+  const userDiv = document.createElement('div');
+  userDiv.className = 'message user';
+  userDiv.innerText = actionLabels[action] || 'متابعة الشرح';
+  chatMessages.appendChild(userDiv);
+
+  const botDiv = document.createElement('div');
+  botDiv.className = 'message assistant';
+  chatMessages.appendChild(botDiv);
+
+  const subjectKey = savedCtx.subjectKey || getCurrentTutorSubjectKey();
+
+  if (action === 'quick_quiz') {
+    const miniQuiz = buildQuickMiniQuizForContext(savedCtx);
+    renderBotResponse(
+      botDiv,
+      '❓ **تحدي سريع لاختبار فهمك:** اختر الإجابة الصحيحة أدناه:',
+      savedCtx.sources,
+      '',
+      null,
+      savedCtx.query,
+      { subjectKey, miniQuiz, disableFollowups: false, skipAutoDiagram: true }
+    );
+    return;
+  }
+
+  if (action === 'common_mistakes') {
+    const mistake = (savedCtx.meta && savedCtx.meta.mistakeBox) || detectCommonMistakeForTopic(subjectKey, `${savedCtx.query} ${savedCtx.content}`);
+    renderBotResponse(
+      botDiv,
+      '⚠️ **تنبيهات مهمة لتجنب الأخطاء الشائعة في هذا الموضوع:**',
+      savedCtx.sources,
+      '',
+      null,
+      savedCtx.query,
+      { subjectKey, mistakeBox: mistake, skipAutoDiagram: true }
+    );
+    return;
+  }
+
+  if (action === 'step_by_step') {
+    let steps = (savedCtx.meta && Array.isArray(savedCtx.meta.steps) && savedCtx.meta.steps.length) ? savedCtx.meta.steps : null;
+    if (!steps) {
+      const lines = String(savedCtx.content || '').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('📌'));
+      steps = (lines.length ? lines : [savedCtx.content]).slice(0, 6).map((ln, idx) => ({
+        title: `الخطوة ${idx + 1}`,
+        body: ln.replace(/^[•\d.\-]+\s*/, ''),
+        why: ''
+      }));
+    }
+    renderBotResponse(
+      botDiv,
+      '🪜 **عرض الشرح متدرجاً خطوة بخطوة:**',
+      savedCtx.sources,
+      '',
+      null,
+      savedCtx.query,
+      { subjectKey, steps, progressive: true, skipAutoDiagram: true }
+    );
+    return;
+  }
+
+  if (action === 'summarize') {
+    const lines = String(savedCtx.content || '')
+      .replace(/<[^>]+>/g, ' ')
+      .split('\n')
+      .map(l => l.trim())
+      .filter(l => l && !l.startsWith('📌') && !l.startsWith('أهلاً'));
+    const topPoints = (lines.length ? lines : [savedCtx.content]).slice(0, 3).map(l => `• ${l.replace(/^[•\d.\-]+\s*/, '')}`).join('\n');
+    renderBotResponse(
+      botDiv,
+      `📝 **ملخص سريع للحفظ والمراجعة:**\n\n${topPoints}`,
+      savedCtx.sources,
+      '',
+      null,
+      savedCtx.query,
+      { subjectKey, skipAutoDiagram: true }
+    );
+    return;
+  }
+
+  // simplify_more
+  const existingSteps = (savedCtx.meta && Array.isArray(savedCtx.meta.steps) && savedCtx.meta.steps.length) ? savedCtx.meta.steps : null;
+  if (existingSteps) {
+    const simpleBullets = existingSteps.map((s, i) => `**${i + 1}. ${s.title}:** ${s.why || s.body}`).join('\n');
+    renderBotResponse(
+      botDiv,
+      `🔍 **بأبسط عبارة ممكنة:**\n\n${simpleBullets}`,
+      savedCtx.sources,
+      '',
+      null,
+      savedCtx.query,
+      { subjectKey, hintBox: detectCommonMistakeForTopic(subjectKey, savedCtx.query), skipAutoDiagram: true }
+    );
+  } else {
+    const shortLines = String(savedCtx.content || '')
+      .split('\n')
+      .map(l => l.trim())
+      .filter(l => l && !l.startsWith('📌'))
+      .slice(0, 4)
+      .map(l => `• ${l.replace(/^[•\d.\-]+\s*/, '')}`)
+      .join('\n');
+    renderBotResponse(
+      botDiv,
+      `🔍 **الفكرة ببساطة ومن دون تعقيد:**\n\n${shortLines || savedCtx.content}`,
+      savedCtx.sources,
+      '',
+      null,
+      savedCtx.query,
+      { subjectKey, hintBox: detectCommonMistakeForTopic(subjectKey, savedCtx.query), skipAutoDiagram: true }
+    );
+  }
 }

@@ -828,171 +828,129 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
     dataToDisplay = {
       version: CURRENT_VERSION,
       versionLabel: CURRENT_VERSION_LABEL,
-      date: '2026-12-03',
+      featuresVersion: (typeof CURRENT_FEATURES_VERSION !== 'undefined' ? CURRENT_FEATURES_VERSION : CURRENT_VERSION),
+      date: '2026-12-08',
       author: SYSTEM_AUTHOR,
-      title: 'إصلاح زر الرئيسية لوضع الاستعداد وتنبيه العودة للدرس والتحقق من التحديث المباشر (v6.8.0)',
+      title: 'المعلم الذكي التفاعلي السياقي — أزرار ومزايا مساعدة مباشرة (v6.9.0)',
       whatsNew: [
-        'إصلاح زر «الرئيسية» ليعود فوراً إلى وضع استعداد النظام النظيف دون بقاء مطالبة إكمال الدرس السابقة.',
-        'تطوير تنبيه «هل تريد العودة إلى آخر درس توقفت عنده؟» بخياري «نعم، العودة للدرس» للرجوع المباشر للدرس أو «لا، البقاء في الرئيسية» (أو ضغط زر «الرئيسية») لإنهاء التنبيه والبقاء في وضع الاستعداد.',
-        'التحقق من تجربة التحديث المباشر من v6.7.0 وحماية المخزن النشط في عامل الخدمة أثناء مسار التحديث الاحتياطي.'
+        'أزرار مساعدة فورية بجانب كل تمرين وفقرة: إضافة أزرار «💡 تلميح» و«🤖 بسّط الحل» لكل تمرين، وزر «🪜 فكّك الخطوات مع المعلم» داخل الحل النموذجي، وزر «🤖 بسّط الفقرة» في فقرات الشرح.',
+        'الشرح الفوري بتظليل النص: تحديد أي كلمة أو عبارة داخل الدرس يُظهر زراً عائماً «🤖 اشرح للمعلم الذكي» لشرحها مباشرة ضمن سياق الدرس الحالي.',
+        'التحكم بمستوى الشرح والتدرج التفاعلي: اختيار أسلوب الشرح (مبسط، متعمق، أو خطوات متدرجة بزر «الخطوة التالية»)، مع أزرار متابعة بعد كل رد (بسّط أكثر، مثال مشابه، واختبار سريع) وإمكانية حل مسائل الطالب بأرقامه خطوة بخطوة.'
       ],
       history: [
-        {
-          version: '6.7.0',
-          versionLabel: 'v6.7.0',
-          date: '2026-12-03',
-          title: 'التدقيق الشامل لحلول التمارين والامتحانات والاختبارات في بقية المواد الثماني وإصلاح تكرار إشعار التحديث (v6.7.0)',
-          notes: [
-            'مراجعة وتدقيق حلول تمارين ونماذج امتحانات واختبارات بقية المواد الثماني وتصحيح أكثر من 70 ملاحظة وإصلاح تكرار إشعار التحديث.'
-          ]
-        },
         {
           version: '6.6.0',
           versionLabel: 'v6.6.0',
           date: '2026-12-02',
-          title: 'مراجعة جودة الطباعة الورقية (A4 RTL) وتصدير التقارير والامتحانات مع اللوحات المتجهية SVG والتحقق الشامل أوفلاين ومراجعة حلول الإنجليزية (v6.6.0)',
+          title: 'تطوير الطباعة الورقية (A4) وتصدير التقارير والامتحانات أوفلاين',
           notes: [
-            'ترقية محرك الطباعة الورقية (A4 RTL) وتطوير التصدير أوفلاين وتعزيز sw.js ومراجعة حلول اللغة الإنجليزية.'
+            'إمكانية طباعة أوراق الامتحانات والتقارير مع الرسوم التوضيحية المتجهية وتصديرها للعمل بدون إنترنت.'
           ]
         },
         {
           version: '6.5.0',
           versionLabel: 'v6.5.0',
           date: '2026-12-02',
-          title: 'دعم المخططات والبطاقات المتجهية (SVG) لقواعد وأزمنة وقصص اللغة الإنجليزية والتدقيق البصري الشامل للوضع الليلي والهاتف (v6.5.0)',
+          title: 'البطاقات والمخططات التوضيحية التفاعلية للغة الإنجليزية',
           notes: [
-            'إضافة 18 لوحة SVG للغة الإنجليزية ودمجها عبر جميع الشاشات مع تدقيق الوضع الليلي والهاتف.'
+            'إضافة 18 لوحة ومخططاً تفاعلياً (SVG) لقواعد وأزمنة وقصص اللغة الإنجليزية داخل الدروس ومعرض الرسوم.'
           ]
         },
         {
           version: '6.4.0',
           versionLabel: 'v6.4.0',
           date: '2026-12-02',
-          title: 'الخرائط والمخططات التفاعلية (SVG) في الاجتماعيات والتربية الإسلامية واللغة العربية وإصلاح توجيه البحث الشامل والفهرس (v6.4.0)',
+          title: 'الخرائط والمخططات التفاعلية للاجتماعيات والإسلامية والعربية',
           notes: [
-            'إضافة 3 بنوك جديدة (42 لوحة SVG) للاجتماعيات والإسلامية والعربية وإصلاح توجيه البحث الشامل والفهرس.'
+            'إضافة 42 خريطة ومخططاً تفاعلياً داخل دروس الاجتماعيات والتربية الإسلامية واللغة العربية.'
           ]
         },
         {
           version: '6.3.0',
           versionLabel: 'v6.3.0',
           date: '2026-12-02',
-          title: 'دعم الرسومات التوضيحية المتجهية (SVG) في علم الأحياء وتوجيه نتائج البحث إلى مواضيع النظام (v6.3.0)',
+          title: 'الرسوم التشريحية والتوضيحية المضمنة في علم الأحياء',
           notes: [
-            'تفعيل محرك InlineDiagramEngine في علم الأحياء وتوجيه البحث الشامل والفهرس إلى مواضيع النظام.'
+            'عرض الرسوم التوضيحية التفاعلية مباشرة داخل دروس وحلول علم الأحياء.'
           ]
         },
         {
           version: '6.2.0',
           versionLabel: 'v6.2.0',
           date: '2026-12-02',
-          title: 'تطوير دعم الرسومات التوضيحية المتجهية (SVG) داخل الإجابات والحلول النموذجية وردود المعلم الذكي في الرياضيات والفيزياء والكيمياء (v6.2.0)',
+          title: 'الرسوم التوضيحية التفاعلية داخل الحلول وردود المعلم الذكي',
           notes: [
-            'إضافة محرك InlineDiagramEngine لعرض رسوم SVG التفاعلية والديناميكية في الرياضيات والفيزياء والكيمياء.'
-          ]
-        },
-        {
-          version: '6.1.1',
-          versionLabel: 'v6.1.1',
-          date: '2026-12-02',
-          title: 'تحسين وضوح أسماء المناهج وإلغاء تكرار أزرار الرئيسية والرجوع (v6.1.1)',
-          notes: [
-            'عرض أسماء المناهج والمواد كاملة بوضوح تام دون اختصار وتوحيد أزرار الرئيسية والرجوع.'
+            'دعم عرض الرسوم الهندسية والعلمية مباشرة داخل الحلول النموذجية وردود المعلم الذكي في الرياضيات والفيزياء والكيمياء.'
           ]
         },
         {
           version: '6.1.0',
           versionLabel: 'v6.1.0',
           date: '2026-12-02',
-          title: 'معمارية البوابات الصورية التفاعلية بالحركة الموجية ونظام الرجوع الموحّد (v6.1.0)',
+          title: 'واجهة البوابات الصورية الأربع ووضع التركيز الكامل',
           notes: [
-            'تحويل الواجهة الرئيسية إلى 4 بوابات صورية تفاعلية تنساب منها المناهج بحركة موجية RTL، مع وضع التركيز الكامل ومحرك التنقل الموحّد.'
-          ]
-        },
-        {
-          version: '6.0.2',
-          versionLabel: 'v6.0.2',
-          date: '2026-12-01',
-          title: 'إعادة ضبط زر الرئيسية للوضع المحايد وإصلاح تخطيط الترويسة والبانر الرئيسي بشبكة متوازنة (v6.0.2)',
-          notes: [
-            'إعادة ضبط زر الرئيسية والعودة للوضع المحايد وتثبيت تخطيط الترويسة بصف واحد والبانر الرئيسي بعمودين متجاورين.'
-          ]
-        },
-        {
-          version: '6.0.1',
-          versionLabel: 'v6.0.1',
-          date: '2026-12-01',
-          title: 'توظيف الهوية البصرية للصور التعليمية وإصلاح نافذة مراجعة الفصول وعرض الهاتف في قاعة المذاكرة (v6.0.1)',
-          notes: [
-            'توظيف الصور التعليمية الثلاث في البانر الرئيسي وبنك القواعد ومركز الامتحانات وإصلاح شريط الفصول واللوحات على الهاتف.'
-          ]
-        },
-        {
-          version: '6.0.0',
-          versionLabel: 'v6.0.0',
-          date: '2026-12-01',
-          title: 'الإطلاق النهائي الرسمي للإصدار v6.0.0 — توحيد فلسفة التصميم وتجربة المذاكرة الشاملة',
-          notes: [
-            'توحيد بوابة المناهج بالصفحة الرئيسية في شبكة 3×3 وبطاقة موحدة، وتنظيم أزرار قاعة المذاكرة وشريط القارئ الصوتي وزر استوديو الصوت.'
+            'تنظيم الصفحة الرئيسية في 4 بوابات صورية تفاعلية للتنقل السريع بين المناهج مع وضع التركيز الكامل أثناء المذاكرة.'
           ]
         },
         {
           version: '5.17.0',
           versionLabel: 'v5.17.0',
           date: '2026-12-01',
-          title: 'تحسين الواجهة وتفعيل الصور والبحث بالصفحات والفصول عبر المواد التسع',
+          title: 'البحث المباشر برقم الصفحة أو الفصل وتصفح الأغلفة',
           notes: [
-            'إضافة البحث المباشر برقم الصفحة أو الفصل داخل قاعة المذاكرة والبحث الشامل (Ctrl+K) وتفعيل النقر على الأغلفة ومصغّرات الصفحات.'
+            'إضافة البحث السريع برقم الصفحة أو الفصل داخل قاعة المذاكرة والبحث الشامل، وتفعيل النقر على أغلفة الكتب ومصغّرات الصفحات لفتحها فوراً.'
+          ]
+        },
+        {
+          version: '5.13.3',
+          versionLabel: 'v5.13.3',
+          date: '2026-11-27',
+          title: 'القراءة المتتبعة جملةً بجملة في اللغة الإنجليزية',
+          notes: [
+            'تظليل الجمل وتتبّعها لحظياً بالتزامن مع القراءة الصوتية في نصوص اللغة الإنجليزية.'
+          ]
+        },
+        {
+          version: '5.4.0',
+          versionLabel: 'v5.4.0',
+          date: '2026-11-24',
+          title: 'الوضع الليلي ومركز التقارير وتصدير النتائج',
+          notes: [
+            'إضافة زر التبديل بين الوضع النهاري والليلي والتلقائي، ومركز التقارير لتتبع تقدم الطالب وطباعة وتصدير النتائج.'
           ]
         },
         {
           version: '5.3.0',
           versionLabel: 'v5.3.0',
           date: '2026-11-24',
-          title: 'تجربة الجوال المتكاملة والبحث الشامل وإمكانية الوصول WCAG 2.1 AA',
+          title: 'البحث الشامل السريع (Ctrl+K) وتجربة الهاتف وإمكانية الوصول',
           notes: [
-            'شريط تنقل سفلي وأدراج منزلقة للجوال، محرك البحث الشامل Ctrl+K (js/search.js)، ووحدة إمكانية الوصول (js/a11y.js).'
-          ]
-        },
-        {
-          version: '5.2.0',
-          versionLabel: 'v5.2.0',
-          date: '2026-11-24',
-          title: 'تقسيم index.html وتوحيد النوافذ والتحميل الكسول للمواد',
-          notes: [
-            'فصل التنسيقات إلى css/styles.css والمنطق إلى 11 وحدة js/ مع التحميل الكسول CurriculumLoader وتوحيد نوافذ المراجعات والرسوم.'
-          ]
-        },
-        {
-          version: '5.1.2',
-          versionLabel: 'v5.1.2',
-          date: '2026-11-24',
-          title: 'تحسينات الاستقرار والأمان والأداء وإصلاح التصفح وحفظ الحالة',
-          notes: [
-            'تقليص بيانات localStorage (< 1 كيلوبايت)، إصلاح تكرار البطاقات وتفعيل شريط مواد بنك القواعد، التعقيم escapeHtml، وتقليص version.json.'
-          ]
-        },
-        {
-          version: '5.1.1',
-          versionLabel: 'v5.1.1',
-          date: '2026-11-24',
-          title: 'تحديث الصيانة الشامل وإصلاح الاختبارات وعزل PWA',
-          notes: [
-            'خلط خيارات الأسئلة الـ 640، وتفعيل القفز السريع والشهادة والطباعة والنطق العربي، وتفعيل نوافذ علم الأحياء ومراجعات الرياضيات وعزل مخازن عامل الخدمة.'
+            'إضافة نافذة البحث الشامل عبر جميع الكتب، وشريط تنقل سفلي وأدراج منزلقة للهاتف، وأدوات تكبير الخط والتباين العالي.'
           ]
         },
         {
           version: '5.1.0',
           versionLabel: 'v5.1.0',
           date: '2026-11-03',
-          title: 'تدشين المنظومة الشاملة للاختبارات التفاعلية المنهجية (640 سؤالاً)',
+          title: 'منظومة الاختبارات التفاعلية المنهجية (640 سؤالاً)',
           notes: [
-            'بناء بنك الاختبارات المنهجية لكافة المواد التسع (64 فصلاً ووحدة / 640 سؤالاً مع الشروحات والتفسيرات المعتمدة).'
+            'إضافة اختبارات تفاعلية شاملة لجميع الفصول والوحدات مع المؤقت والتصحيح الفوري والشهادة الرقمية.'
           ]
         }
       ]
     };
   }
+
+  const hasCurrentFeatures = Array.isArray(dataToDisplay.whatsNew) && dataToDisplay.whatsNew.length > 0;
+  const latestFeatureEntry = (!hasCurrentFeatures && Array.isArray(dataToDisplay.history) && dataToDisplay.history.length > 0)
+    ? dataToDisplay.history[0]
+    : null;
+  const activeFeatureItems = hasCurrentFeatures
+    ? dataToDisplay.whatsNew
+    : (latestFeatureEntry ? (latestFeatureEntry.notes || latestFeatureEntry.whatsNew || []) : []);
+  const activeFeatureTitle = hasCurrentFeatures
+    ? dataToDisplay.title
+    : (latestFeatureEntry ? `${latestFeatureEntry.title} (${latestFeatureEntry.versionLabel || ('v' + latestFeatureEntry.version)})` : dataToDisplay.title);
 
   const titleEl = document.getElementById('whatsNewModalTitle');
   if (titleEl) {
@@ -1001,7 +959,7 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
 
   const dateEl = document.getElementById('whatsNewModalDate');
   if (dateEl) {
-    dateEl.innerText = dataToDisplay.date || 'نوفمبر 2026';
+    dateEl.innerText = dataToDisplay.date || 'ديسمبر 2026';
   }
 
   const badgeEl = document.getElementById('whatsNewModalVersionBadge');
@@ -1010,13 +968,13 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
   }
 
   const summaryTitle = document.getElementById('whatsNewReleaseSummaryTitle');
-  if (summaryTitle && dataToDisplay.title) {
-    summaryTitle.innerText = dataToDisplay.title;
+  if (summaryTitle && activeFeatureTitle) {
+    summaryTitle.innerText = activeFeatureTitle;
   }
 
   const listEl = document.getElementById('whatsNewFeatureList');
-  if (listEl && Array.isArray(dataToDisplay.whatsNew)) {
-    listEl.innerHTML = dataToDisplay.whatsNew.map(item => `
+  if (listEl && Array.isArray(activeFeatureItems)) {
+    listEl.innerHTML = activeFeatureItems.map(item => `
       <div class="whatsnew-feature-item">
         <span class="whatsnew-feature-icon">✓</span>
         <div>${escapeHtml(item)}</div>
@@ -1077,12 +1035,15 @@ function toggleWhatsNewHistory() {
 
 function checkWhatsNewOnStartup() {
   if (_whatsNewStartupScheduled) return;
+  const targetFeaturesVer = (typeof CURRENT_FEATURES_VERSION !== 'undefined' && CURRENT_FEATURES_VERSION)
+    ? CURRENT_FEATURES_VERSION
+    : CURRENT_VERSION;
   const lastSeen = localStorage.getItem(LAST_SEEN_VERSION_KEY);
-  if (!lastSeen || compareVersions(CURRENT_VERSION, lastSeen) > 0) {
+  if (!lastSeen || compareVersions(targetFeaturesVer, lastSeen) > 0) {
     _whatsNewStartupScheduled = true;
     setTimeout(() => {
       const currentLastSeen = localStorage.getItem(LAST_SEEN_VERSION_KEY);
-      if (!currentLastSeen || compareVersions(CURRENT_VERSION, currentLastSeen) > 0) {
+      if (!currentLastSeen || compareVersions(targetFeaturesVer, currentLastSeen) > 0) {
         showWhatsNewModal();
       }
     }, 1200);
