@@ -606,7 +606,7 @@ async function renderStudyView() {
       group.appendChild(item);
     });
 
-    // إضافة زر اختبار الفصل التفاعلي المباشر (10 أسئلة منهجية) - إعداد المهندس أسامة خليل هاشم
+    // إضافة زر منشئ اختبار الفصل المخصص المباشر - إعداد المهندس أسامة خليل هاشم
     const chapterQuizItem = document.createElement('button');
     chapterQuizItem.type = 'button';
     chapterQuizItem.className = 'chapter-quiz-tree-item';
@@ -615,14 +615,18 @@ async function renderStudyView() {
         <span>📝</span>
         <span style="font-weight: 800;">اختبار ${chap.title}</span>
       </div>
-      <span class="badge" style="background: #4f46e5; color: #ffffff; font-weight: 800; font-size: 0.65rem; padding: 0.15rem 0.45rem; border-radius: 9999px;">10 أسئلة 🚀</span>
+      <span class="badge" style="background: #4f46e5; color: #ffffff; font-weight: 800; font-size: 0.65rem; padding: 0.15rem 0.45rem; border-radius: 9999px;">تخصيص 🛠️</span>
     `;
     chapterQuizItem.onclick = (e) => {
       e.stopPropagation();
       if (window.innerWidth <= 1100 && typeof closeMobileStudyDrawers === 'function') {
         closeMobileStudyDrawers(false);
       }
-      startChapterQuiz(currId, chap.id);
+      if (typeof openCustomQuizBuilder === 'function') {
+        openCustomQuizBuilder(currId, chap.id);
+      } else {
+        startChapterQuiz(currId, chap.id);
+      }
     };
     group.appendChild(chapterQuizItem);
 
@@ -1350,21 +1354,27 @@ async function renderCurrentLessonContent(currId, chapters) {
     chunksContainer.appendChild(box);
   });
 
-  // بطاقة التحدي واختبار الفصل التفاعلي المباشر بنهاية الدرس - إعداد المهندس أسامة خليل هاشم
+  // بطاقة التحدي واختبار الفصل المخصص المباشر بنهاية الدرس - إعداد المهندس أسامة خليل هاشم
   if (activeChapter) {
     const quizBanner = document.createElement('div');
+    quizBanner.className = 'study-chapter-quiz-banner';
     quizBanner.style.cssText = 'margin-top: 2rem; background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%); border: 2px dashed #6366f1; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; box-shadow: var(--shadow-sm);';
     quizBanner.innerHTML = `
       <div style="display: flex; align-items: center; gap: 0.85rem;">
         <div style="width: 44px; height: 44px; border-radius: 10px; background: #4f46e5; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 800; flex-shrink: 0;">📝</div>
         <div>
           <div style="font-weight: 800; font-size: 0.95rem; color: #1e1b4b;">اختبر معلوماتك في "${activeChapter.title}"</div>
-          <div style="font-size: 0.78rem; color: #4338ca; margin-top: 0.15rem;">اختبار تفاعلي وزاري شامل يضم 10 أسئلة مصممة وفق معايير الاختبارات الرسمية - إعداد المهندس أسامة خليل هاشم</div>
+          <div style="font-size: 0.78rem; color: #4338ca; margin-top: 0.15rem;">منشئ الاختبار المخصص: اختر الدروس وعدد الأسئلة والصعوبة أو اطبع ورقة (A4) — إعداد المهندس أسامة خليل هاشم</div>
         </div>
       </div>
-      <button type="button" class="btn btn-primary" style="background: #4f46e5; font-size: 0.85rem; padding: 0.6rem 1.25rem; font-weight: 800; border-radius: 8px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);" onclick="startChapterQuiz(${currId}, ${activeChapter.id})">
-        🚀 خوض اختبار الفصل الآن (10 أسئلة)
-      </button>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+        <button type="button" class="btn btn-primary" style="background: #4f46e5; font-size: 0.85rem; padding: 0.6rem 1.15rem; font-weight: 800; border-radius: 8px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);" onclick="openCustomQuizBuilder(${currId}, ${activeChapter.id})">
+          🛠️ تخصيص وبدء اختبار الفصل
+        </button>
+        <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.55rem 0.9rem; font-weight: 800; border-radius: 8px;" onclick="startChapterQuiz(${currId}, ${activeChapter.id})">
+          ⚡ اختبار سريع (10 أسئلة)
+        </button>
+      </div>
     `;
     chunksContainer.appendChild(quizBanner);
   }

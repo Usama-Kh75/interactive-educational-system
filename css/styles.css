@@ -9724,3 +9724,962 @@ html[data-contrast="high"] .btn-ghost {
 html[data-theme="dark"][data-contrast="high"] .btn-ghost {
   border-color: #93c5fd !important;
 }
+
+/* =========================================================================
+   منشئ اختبار الفصل المخصص (Custom Chapter Quiz Builder - v7.4.0)
+   إعداد المهندس أسامة خليل هاشم
+   ========================================================================= */
+.cqb-modal-box {
+  max-width: 780px;
+  width: min(96vw, 780px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cqb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--slate-200);
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.cqb-header-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.cqb-header-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(67, 56, 202, 0.28);
+}
+
+.cqb-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--slate-900);
+}
+
+.cqb-header-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 0.15rem;
+}
+
+.cqb-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cqb-author-chip {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #3730a3;
+  background: #e0e7ff;
+  border: 1px solid #c7d2fe;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.cqb-loading {
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--slate-600);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.cqb-body {
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cqb-section {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.cqb-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.cqb-section-head h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.cqb-selection-summary {
+  font-size: 0.76rem;
+  color: var(--slate-600);
+  font-weight: 700;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+
+.cqb-selection-summary strong {
+  color: var(--primary);
+}
+
+.cqb-selection-summary strong.text-danger {
+  color: var(--danger);
+}
+
+.cqb-select-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.cqb-topics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-inline-end: 0.25rem;
+}
+
+.cqb-topic-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 9px;
+  border: 1.5px solid var(--slate-200);
+  background: var(--slate-50);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.cqb-topic-item:hover {
+  border-color: #a5b4fc;
+}
+
+.cqb-topic-item.selected {
+  background: #eef2ff;
+  border-color: #818cf8;
+}
+
+.cqb-topic-item.no-questions {
+  opacity: 0.72;
+}
+
+.cqb-topic-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cqb-topic-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cqb-topic-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--slate-800);
+  line-height: 1.45;
+}
+
+.cqb-topic-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.cqb-topic-page {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--slate-600);
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+}
+
+.cqb-topic-badge {
+  font-size: 0.71rem;
+  font-weight: 800;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.cqb-topic-badge.zero {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cqb-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.cqb-option-card {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+}
+
+.cqb-option-card-wide {
+  grid-column: 1 / -1;
+}
+
+.cqb-option-label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-bottom: 0.55rem;
+}
+
+.cqb-preset-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.cqb-preset-btn {
+  min-width: 42px;
+  height: 34px;
+  padding: 0 0.65rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--slate-300);
+  background: #ffffff;
+  color: var(--slate-800);
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cqb-preset-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.cqb-preset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cqb-custom-num-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--slate-700);
+  margin-inline-start: auto;
+}
+
+.cqb-custom-num-wrap input {
+  width: 68px;
+  height: 34px;
+  padding: 0.25rem 0.45rem;
+  border: 1.5px solid var(--slate-300);
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  text-align: center;
+  background: #ffffff;
+  color: var(--slate-900);
+}
+
+.cqb-hint-text {
+  font-size: 0.73rem;
+  color: var(--slate-500);
+  font-weight: 700;
+  margin-top: 0.45rem;
+}
+
+.cqb-seg-group {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.cqb-seg-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--slate-300);
+  background: #ffffff;
+  color: var(--slate-700);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cqb-seg-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.cqb-mode-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cqb-print-key-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--slate-800);
+  cursor: pointer;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+}
+
+.cqb-print-key-toggle input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+}
+
+.cqb-timed-hint {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.38rem 0.65rem;
+}
+
+.cqb-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--slate-200);
+  background: var(--slate-50);
+  flex-shrink: 0;
+}
+
+.cqb-empty-note {
+  padding: 1rem;
+  text-align: center;
+  color: var(--slate-500);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+/* وسوم الموضوع والصفحة والصعوبة أعلى كل سؤال في الاختبار التفاعلي */
+.quiz-q-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.quiz-topic-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #3730a3;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 0.14rem 0.55rem;
+  border-radius: 9999px;
+  max-width: 100%;
+}
+
+.quiz-page-pill {
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 0.14rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.quiz-diff-pill {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
+}
+
+.quiz-diff-pill.diff-easy {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.quiz-diff-pill.diff-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.quiz-diff-pill.diff-hard {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* بطاقة تحليل النتيجة حسب الموضوع */
+.quiz-topic-breakdown {
+  text-align: right;
+  margin: 0 auto 1.25rem;
+  background: #ffffff;
+  border: 1.5px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.quiz-topic-breakdown-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--slate-900);
+  margin-bottom: 0.65rem;
+}
+
+.quiz-topic-breakdown-head small {
+  font-size: 0.74rem;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.quiz-topic-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quiz-topic-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--slate-200);
+  background: var(--slate-50);
+  flex-wrap: wrap;
+}
+
+.quiz-topic-row-main {
+  flex: 1;
+  min-width: 200px;
+}
+
+.quiz-topic-row-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-bottom: 0.25rem;
+}
+
+.quiz-topic-row-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.quiz-topic-stat-ok { color: #059669; }
+.quiz-topic-stat-bad { color: #dc2626; }
+
+.quiz-topic-pct-badge {
+  padding: 0.08rem 0.45rem;
+  border-radius: 9999px;
+  font-weight: 800;
+}
+.quiz-topic-pct-badge.tier-high { background: #dcfce7; color: #166534; }
+.quiz-topic-pct-badge.tier-mid { background: #fef3c7; color: #92400e; }
+.quiz-topic-pct-badge.tier-low { background: #fee2e2; color: #991b1b; }
+
+.quiz-topic-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--slate-200);
+  overflow: hidden;
+}
+
+.quiz-topic-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.35s ease;
+}
+.quiz-topic-bar-fill.tier-high { background: #10b981; }
+.quiz-topic-bar-fill.tier-mid { background: #f59e0b; }
+.quiz-topic-bar-fill.tier-low { background: #ef4444; }
+
+.quiz-topic-review-btn {
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+
+/* تنسيقات ورقة اختبار الفصل المخصصة للطباعة A4 */
+.cqb-print-student-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-bottom: 0.85rem;
+  font-size: 0.8rem;
+  color: #0f172a;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cqb-print-q-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.65rem;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cqb-print-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.cqb-print-q-num {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #3730a3;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.cqb-print-q-tags {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.cqb-print-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.08rem 0.4rem;
+  border-radius: 6px;
+}
+
+.cqb-print-q-text {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.cqb-print-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.cqb-print-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1e293b;
+  background: #f8fafc;
+}
+
+.cqb-print-opt.is-answer {
+  background: #ecfdf5;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 800;
+}
+
+.cqb-print-opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.cqb-print-opt.is-answer .cqb-print-opt-letter {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.cqb-print-opt-check {
+  margin-inline-start: auto;
+  color: #15803d;
+  font-weight: 900;
+}
+
+.cqb-print-key-box {
+  margin-top: 1rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cqb-print-key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+  gap: 0.4rem;
+}
+
+.cqb-print-key-cell {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.3rem 0.45rem;
+  text-align: center;
+  font-size: 0.8rem;
+  background: #f8fafc;
+}
+
+/* الوضع الليلي (Dark Mode) لمنشئ الاختبار المخصص وتحليل النتيجة */
+@media screen {
+  html[data-theme="dark"] .cqb-modal-box {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .cqb-header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+    border-bottom-color: #334155;
+  }
+  html[data-theme="dark"] .cqb-header h3 {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .cqb-header-sub {
+    color: #a5b4fc;
+  }
+  html[data-theme="dark"] .cqb-author-chip {
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.4);
+  }
+  html[data-theme="dark"] .cqb-section,
+  html[data-theme="dark"] .cqb-option-card {
+    background: #1e293b;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .cqb-section-head h4,
+  html[data-theme="dark"] .cqb-option-label {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .cqb-selection-summary,
+  html[data-theme="dark"] .cqb-hint-text,
+  html[data-theme="dark"] .cqb-custom-num-wrap {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .cqb-topic-item {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .cqb-topic-item.selected {
+    background: rgba(79, 70, 229, 0.2);
+    border-color: #818cf8;
+  }
+  html[data-theme="dark"] .cqb-topic-title {
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .cqb-topic-page {
+    background: #1e293b;
+    color: #cbd5e1;
+    border-color: #475569;
+  }
+  html[data-theme="dark"] .cqb-topic-badge {
+    background: rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+  }
+  html[data-theme="dark"] .cqb-topic-badge.zero {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+  }
+  html[data-theme="dark"] .cqb-preset-btn,
+  html[data-theme="dark"] .cqb-seg-btn,
+  html[data-theme="dark"] .cqb-custom-num-wrap input {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+  }
+  html[data-theme="dark"] .cqb-preset-btn.active,
+  html[data-theme="dark"] .cqb-seg-btn.active {
+    background: #4f46e5;
+    border-color: #6366f1;
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .cqb-print-key-toggle {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .cqb-timed-hint {
+    background: rgba(30, 64, 175, 0.25);
+    border-color: rgba(96, 165, 250, 0.4);
+    color: #bfdbfe;
+  }
+  html[data-theme="dark"] .cqb-footer {
+    background: #0f172a;
+    border-top-color: #334155;
+  }
+  html[data-theme="dark"] #btnOpenCustomQuizBuilderExams {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+  }
+  html[data-theme="dark"] .quiz-topic-pill {
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.4);
+  }
+  html[data-theme="dark"] .quiz-page-pill {
+    background: rgba(14, 165, 233, 0.22);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+  html[data-theme="dark"] .quiz-diff-pill.diff-easy {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+  }
+  html[data-theme="dark"] .quiz-diff-pill.diff-medium {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fcd34d;
+  }
+  html[data-theme="dark"] .quiz-diff-pill.diff-hard {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+  }
+  html[data-theme="dark"] .quiz-topic-breakdown {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .quiz-topic-breakdown-head,
+  html[data-theme="dark"] .quiz-topic-row-title {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .quiz-topic-row {
+    background: #1e293b;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .quiz-topic-bar-track {
+    background: #334155;
+  }
+  html[data-theme="dark"] .study-chapter-quiz-banner {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%) !important;
+    border-color: #6366f1 !important;
+  }
+  html[data-theme="dark"] .study-chapter-quiz-banner > div > div > div:first-child {
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .study-chapter-quiz-banner > div > div > div:last-child {
+    color: #c7d2fe !important;
+  }
+}
+
+/* استجابة الجوال */
+@media (max-width: 768px) {
+  .cqb-modal-box {
+    width: 97vw;
+    max-height: 92vh;
+  }
+  .cqb-header {
+    padding: 0.75rem 0.9rem;
+  }
+  .cqb-author-chip {
+    display: none;
+  }
+  .cqb-body {
+    padding: 0.75rem 0.85rem;
+  }
+  .cqb-options-grid {
+    grid-template-columns: 1fr;
+  }
+  .cqb-topics-list {
+    max-height: 190px;
+  }
+  .cqb-footer {
+    padding: 0.7rem 0.85rem;
+  }
+  .cqb-footer .btn {
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .cqb-print-student-strip,
+  .cqb-print-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* تباين عالٍ */
+html[data-contrast="high"] .cqb-topic-item,
+html[data-contrast="high"] .cqb-option-card,
+html[data-contrast="high"] .quiz-topic-row {
+  border-width: 2px;
+}
+
+/* إصلاح التمدد الأفقي على الجوال لشريط السياق ومنظومة الاختبار التفاعلي */
+.context-nav-bar,
+.context-nav-start,
+.context-nav-end,
+.context-breadcrumb,
+.context-cross-links,
+.context-switcher-wrap,
+.context-subject-switcher,
+#tab-exams,
+.focused-section-bar,
+.focused-section-tools,
+#interactiveQuizViewContainer,
+#interactiveQuizViewContainer .card,
+.quiz-selector-grid,
+.quiz-selector-grid .form-group,
+.quiz-selector-grid .form-control,
+.past-exams-subnav,
+.quiz-question,
+.quiz-option {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.quiz-selector-grid .form-control {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+
+.quiz-question,
+.quiz-option {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .context-nav-start {
+    flex: 1 1 100%;
+  }
+  .context-nav-end {
+    width: 100%;
+  }
+  .past-exams-subnav {
+    width: 100%;
+  }
+  .past-exams-subnav-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.6rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .quiz-question {
+    padding: 0.9rem;
+  }
+  .quiz-option {
+    white-space: normal;
+  }
+}
+
+@media print {
+  .cqb-print-student-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+  }
+  .cqb-print-options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .cqb-print-q-card {
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

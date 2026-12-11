@@ -1154,6 +1154,19 @@ window.ReportManager = (() => {
       });
       const pct = Math.round((score / qs.length) * 100);
 
+      const topicMap = new Map();
+      qs.forEach(q => {
+        const tName = q.lessonTitle || q.topic || '';
+        if (!tName) return;
+        const tKey = q.lessonId !== undefined && q.lessonId !== null ? String(q.lessonId) : tName;
+        if (!topicMap.has(tKey)) topicMap.set(tKey, { title: tName, total: 0, correct: 0 });
+        const item = topicMap.get(tKey);
+        item.total++;
+        const correctIdx = q.correct !== undefined ? q.correct : q.answer;
+        if (ans[q.id] === correctIdx) item.correct++;
+      });
+      const topicRows = Array.from(topicMap.values());
+
       return `
         <div class="report-doc-header">
           <div>
@@ -1166,6 +1179,34 @@ window.ReportManager = (() => {
             <small>${SIGNATURE_TEXT}</small>
           </div>
         </div>
+
+        ${topicRows.length > 0 ? `
+          <h3 class="report-sec-title">📊 ملخص الأداء والإتقان حسب الموضوع</h3>
+          <table class="report-table report-table-compact">
+            <thead>
+              <tr>
+                <th>الموضوع / الدرس</th>
+                <th>الإجابات الصحيحة</th>
+                <th>الأخطاء</th>
+                <th>نسبة الإتقان</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${topicRows.map(tr => {
+                const tPct = tr.total > 0 ? Math.round((tr.correct / tr.total) * 100) : 0;
+                const pillCls = tPct >= 85 ? 'ok' : (tPct >= 60 ? 'warn' : 'bad');
+                return `
+                  <tr>
+                    <td><strong>${getEscaped(tr.title)}</strong></td>
+                    <td>${tr.correct} / ${tr.total}</td>
+                    <td>${tr.total - tr.correct}</td>
+                    <td><span class="report-pill ${pillCls}">${tPct}%</span></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        ` : ''}
 
         <table class="report-table">
           <thead>
@@ -1188,6 +1229,7 @@ window.ReportManager = (() => {
               const isOk = userIdx === correctIdx;
               const userText = (userIdx !== undefined && q.options[userIdx]) ? `${letters[userIdx] || ''}) ${q.options[userIdx]}` : 'لم يُجب';
               const corrText = q.options[correctIdx] ? `${letters[correctIdx] || ''}) ${q.options[correctIdx]}` : '—';
+              const qTopic = q.lessonTitle || q.topic || '';
 
               let quizSvgHtml = '';
               if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(meta.currId)) {
@@ -1209,6 +1251,7 @@ window.ReportManager = (() => {
                 <tr>
                   <td>${idx + 1}</td>
                   <td>
+                    ${(qTopic || q.page) ? `<div style="font-size:0.72rem;color:#4338ca;font-weight:700;margin-bottom:0.2rem;">${qTopic ? `📌 ${getEscaped(qTopic)}` : ''}${q.page ? ` • ص ${getEscaped(q.page)}` : ''}</div>` : ''}
                     <div dir="${qDirAttr}" style="${qAlignStyle}"><strong>${formatRichText(q.question, useQuizMath)}</strong></div>
                     ${q.explanation ? `<div dir="${qDirAttr}" style="font-size:0.78rem;color:#475569;margin-top:0.2rem;${qAlignStyle}"><strong dir="rtl">التفسير:</strong> ${formatRichText(q.explanation, useQuizMath)}</div>` : ''}
                     ${quizSvgHtml}
@@ -1561,6 +1604,143 @@ window.ReportManager = (() => {
         }
       }
     );
+  }
+
+  function buildCustomQuizPaperHTML(payload = {}) {
+    const currId = Number(payload.currId || 3);
+    const questions = Array.isArray(payload.questions) ? payload.questions : [];
+    const includeKey = Boolean(payload.includeAnswerKey);
+    const isEnCurr = currId === 3;
+    const useMath = (typeof isScientificFormulaCurriculum === 'function')
+      ? isScientificFormulaCurriculum(currId)
+      : (currId === 7 || currId === 8 || currId === 10 || currId === 11);
+    const p = getStudentProfile();
+    const seenStaticDiags = new Set();
+
+    const topicNames = Array.isArray(payload.topicStats)
+      ? payload.topicStats.filter(t => t.available > 0).map(t => t.lessonTitle)
+      : [];
+
+    const keyItems = [];
+    const questionsHtml = questions.map((q, idx) => {
+      const isArabicQ = !isEnCurr || /[\u0600-\u06FF]/.test(q.question || '');
+      const letters = isArabicQ ? ['أ', 'ب', 'ج', 'د', 'هـ', 'و'] : ['A', 'B', 'C', 'D', 'E', 'F'];
+      const qDirAttr = isArabicQ ? 'rtl' : 'ltr';
+      const qAlignStyle = isArabicQ ? 'text-align:right;' : 'text-align:left;';
+      const correctIdx = q.correct !== undefined ? Number(q.correct) : Number(q.answer ?? 0);
+      const diffLabel = q.difficulty === 'easy' ? 'سهل' : (q.difficulty === 'hard' ? 'متقدم' : 'متوسط');
+      const topicLabel = q.lessonTitle || q.topic || '';
+
+      keyItems.push({ num: idx + 1, letter: letters[correctIdx] || String(correctIdx + 1) });
+
+      let svgHtml = '';
+      if (includeKey && window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(currId)) {
+        const d = window.InlineDiagramEngine.resolveForAnswer({
+          currId,
+          lessonId: q.lessonId || null,
+          questionText: q.question || '',
+          answerText: q.explanation || '',
+          explicitDiagramId: q.diagram_id || null,
+          context: 'quiz'
+        });
+        if (d && (d.isDynamic || !seenStaticDiags.has(d.id))) {
+          if (!d.isDynamic) seenStaticDiags.add(d.id);
+          svgHtml = window.InlineDiagramEngine.renderCardHTML(d, { mode: 'report' });
+        }
+      }
+
+      return `
+        <div class="cqb-print-q-card">
+          <div class="cqb-print-q-head">
+            <span class="cqb-print-q-num">سؤال ${idx + 1}</span>
+            <div class="cqb-print-q-tags">
+              ${topicLabel ? `<span class="cqb-print-tag">📌 ${getEscaped(topicLabel)}</span>` : ''}
+              ${q.page ? `<span class="cqb-print-tag">📖 ص ${getEscaped(q.page)}</span>` : ''}
+              <span class="cqb-print-tag">${diffLabel}</span>
+            </div>
+          </div>
+          <div class="cqb-print-q-text" dir="${qDirAttr}" style="${qAlignStyle}">${formatRichText(q.question || '', useMath)}</div>
+          <div class="cqb-print-options-grid" dir="${qDirAttr}">
+            ${(q.options || []).map((opt, oIdx) => {
+              const isCorrectOpt = includeKey && oIdx === correctIdx;
+              return `
+                <div class="cqb-print-opt ${isCorrectOpt ? 'is-answer' : ''}" style="${qAlignStyle}">
+                  <span class="cqb-print-opt-letter">${letters[oIdx] || String.fromCharCode(65 + oIdx)}</span>
+                  <span>${formatRichText(opt, useMath)}</span>
+                  ${isCorrectOpt ? '<span class="cqb-print-opt-check">✓</span>' : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${includeKey && q.explanation ? `
+            <div class="report-q-ans" dir="${qDirAttr}" style="margin-top:0.45rem;${qAlignStyle}">
+              <strong dir="rtl">التفسير النموذجي:</strong> ${formatRichText(q.explanation, useMath)}
+              ${svgHtml}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="cqb-print-sheet">
+        <div class="report-doc-header">
+          <div>
+            <div class="report-doc-kicker">جمهورية العراق - وزارة التربية • الصف الثاني المتوسط • ورقة اختبار مخصصة</div>
+            <h2>${getEscaped(payload.subjectName || '')} — ${getEscaped(payload.chapterTitle || '')}</h2>
+            <div class="report-doc-meta">
+              <span>عدد الأسئلة: ${questions.length}</span>
+              <span>•</span>
+              <span>المستوى: ${getEscaped(payload.difficultyLabel || 'جميع المستويات')}</span>
+              <span>•</span>
+              <span>التاريخ: ${formatDateAr(new Date().toISOString())}</span>
+            </div>
+          </div>
+          <div class="report-doc-brand">
+            <div>${includeKey ? 'ورقة اختبار مع مفتاح الحل' : 'ورقة اختبار تدريبية (بدون حلول)'}</div>
+            <small>${SIGNATURE_TEXT}</small>
+          </div>
+        </div>
+
+        <div class="cqb-print-student-strip">
+          <div><strong>اسم الطالب:</strong> ${p.name ? getEscaped(p.name) : '........................................'}</div>
+          <div><strong>الصف/الشعبة:</strong> ${p.section ? getEscaped(p.section) : '....................'}</div>
+          <div><strong>المدرسة:</strong> ${p.school ? getEscaped(p.school) : '..............................'}</div>
+          <div><strong>الدرجة:</strong> ....... / ${questions.length}</div>
+        </div>
+
+        ${topicNames.length > 0 ? `
+          <div class="report-words-box" style="margin-bottom:0.85rem;">
+            <strong>المواضيع المشمولة:</strong> ${topicNames.map(n => getEscaped(n)).join('  •  ')}
+          </div>
+        ` : ''}
+
+        ${questionsHtml}
+
+        ${includeKey ? `
+          <div class="cqb-print-key-box">
+            <h3 class="report-sec-title">🔑 مفتاح الحل السريع</h3>
+            <div class="cqb-print-key-grid">
+              ${keyItems.map(k => `<div class="cqb-print-key-cell"><strong>س${k.num}:</strong> <span>${getEscaped(k.letter)}</span></div>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="report-doc-footer">
+          <span>ورقة اختبار فصل مخصصة مولّدة أوفلاين • النظام التعليمي التفاعلي الشامل</span>
+          <strong>${SIGNATURE_TEXT}</strong>
+        </div>
+      </div>
+    `;
+  }
+
+  async function printCustomQuizPaper(payload = {}) {
+    const currId = Number(payload.currId || 3);
+    if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureDiagramsLoaded === 'function') {
+      await window.CurriculumLoader.ensureDiagramsLoaded(currId, { silent: true });
+    }
+    const html = buildCustomQuizPaperHTML(payload);
+    printPrintableReportDocument(html);
   }
 
   function printPrintableReportDocument(html) {
@@ -2022,6 +2202,8 @@ window.ReportManager = (() => {
     triggerPrint,
     printExamPaper,
     printInteractiveQuiz,
+    printCustomQuizPaper,
+    buildCustomQuizPaperHTML,
     printCurrentLesson,
     printCurrentChapterReview,
     printActiveReport,

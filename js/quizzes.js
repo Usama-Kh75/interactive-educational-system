@@ -10,7 +10,8 @@
 // currentQuizQuestions معرف في النطاق العام
 // selectedQuizAnswers معرف في النطاق العام
 let quizTimerInterval = null;
-let quizTimerSecondsRemaining = 900; // 15 دقيقة
+let currentQuizTimerDurationSeconds = 900; // 15 دقيقة افتراضياً
+let quizTimerSecondsRemaining = 900;
 let quizTimerActive = false;
 let instantFeedbackMode = true;
 let quizLoadToken = 0;
@@ -18,7 +19,11 @@ var currentQuizMeta = {
   currId: 3,
   chapterId: null,
   title: '',
-  subjectName: ''
+  subjectName: '',
+  isCustom: false,
+  difficulty: 'all',
+  mode: 'instant',
+  selectedTopics: null
 };
 
 // أسماء المواد المعتمدة بالنظام
@@ -179,6 +184,10 @@ async function loadChapterQuiz(currId, chapterId) {
     await CurriculumLoader.ensureDiagramsLoaded(quizDiagMetaLoad[cId], { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
+  if (window.CurriculumLoader && typeof window.CurriculumLoader.isCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(cId)) {
+    await CurriculumLoader.ensureCurriculumLoaded(cId, { includeDiagrams: false, silent: true });
+    if (reqToken !== quizLoadToken) return;
+  }
 
   const quizData = (typeof getChapterQuiz === 'function') ? getChapterQuiz(cId, chId) : null;
   if (!quizData) {
@@ -186,8 +195,12 @@ async function loadChapterQuiz(currId, chapterId) {
     return;
   }
 
+  const enrichedQuestions = (window.CustomQuizBuilder && typeof window.CustomQuizBuilder.enrichBankQuestions === 'function')
+    ? window.CustomQuizBuilder.enrichBankQuestions(cId, chId, quizData.questions)
+    : quizData.questions;
+
   const subjName = QUIZ_SUBJECT_NAMES[cId] || 'المادة الدراسية';
-  setupQuizData(quizData.questions, quizData.title, subjName, cId, chId);
+  setupQuizData(enrichedQuestions, quizData.title, subjName, cId, chId);
 }
 
 // خلط ترتيب خيارات كل سؤال مع تحديث فهرس الإجابة الصحيحة دون المساس بالبيانات الأصلية
@@ -211,25 +224,65 @@ function prepareShuffledQuizQuestions(rawQuestions) {
 }
 
 // تهيئة بيانات الاختبار وتحديث الواجهة
-function setupQuizData(questions, title, subjectName, currId = 3, chapterId = null) {
+function setupQuizData(questions, title, subjectName, currId = 3, chapterId = null, options = {}) {
   currentQuizQuestions = prepareShuffledQuizQuestions(questions);
   selectedQuizAnswers = {};
+  const quizMode = options.mode === 'timed' ? 'timed' : 'instant';
+  const customTimerSecs = Number(options.timerSeconds) > 0 ? Number(options.timerSeconds) : 900;
+
   currentQuizMeta = {
     currId: Number(currId),
     chapterId: chapterId ? Number(chapterId) : null,
     title: title || 'اختبار تفاعلي منهجي',
-    subjectName: subjectName || QUIZ_SUBJECT_NAMES[currId] || ''
+    subjectName: subjectName || QUIZ_SUBJECT_NAMES[currId] || '',
+    isCustom: Boolean(options.isCustom),
+    difficulty: options.difficulty || 'all',
+    mode: quizMode,
+    selectedTopics: options.selectedTopics || null
   };
+
+  currentQuizTimerDurationSeconds = customTimerSecs;
+  if (options.mode === 'timed') {
+    instantFeedbackMode = false;
+    quizTimerActive = true;
+  } else if (options.mode === 'instant') {
+    instantFeedbackMode = true;
+    quizTimerActive = false;
+  }
+
+  const fbTxt = document.getElementById('instantFeedbackStatusText');
+  if (fbTxt) {
+    fbTxt.textContent = instantFeedbackMode ? 'مفعّل' : 'معطّل';
+    fbTxt.style.color = instantFeedbackMode ? '#059669' : '#dc2626';
+  }
+
+  const timerDisplay = document.getElementById('quizTimerDisplay');
+  const timerBtn = document.getElementById('btnToggleQuizTimer');
+  if (quizTimerActive) {
+    if (timerDisplay) timerDisplay.classList.remove('hidden');
+    if (timerBtn) timerBtn.innerHTML = '⏸️ إيقاف المؤقت';
+  } else {
+    if (timerDisplay) timerDisplay.classList.add('hidden');
+    if (timerBtn) {
+      const mins = Math.max(1, Math.round(currentQuizTimerDurationSeconds / 60));
+      timerBtn.innerHTML = `⏱️ تشغيل المؤقت (${mins} دقيقة)`;
+    }
+  }
 
   // تحديث العناوين
   const subtitle = document.getElementById('examSubtitle');
   if (subtitle) {
-    subtitle.innerHTML = `<strong>${currentQuizMeta.subjectName}:</strong> ${currentQuizMeta.title} (${currentQuizQuestions.length} أسئلة منهجية معتمدة)`;
+    subtitle.innerHTML = `<strong>${escapeHtml(currentQuizMeta.subjectName)}:</strong> ${escapeHtml(currentQuizMeta.title)} (${currentQuizQuestions.length} أسئلة منهجية معتمدة)`;
   }
 
-  // إخفاء بطاقة النتيجة وإظهار زر الإرسال
+  // إخفاء بطاقة النتيجة وتحليل المواضيع وإظهار زر الإرسال
   const banner = document.getElementById('quizResultBanner');
   if (banner) banner.classList.add('hidden');
+  const breakdownBox = document.getElementById('quizTopicBreakdownContainer');
+  if (breakdownBox) {
+    breakdownBox.classList.add('hidden');
+    breakdownBox.innerHTML = '';
+  }
   const filterMistakesBtn = document.getElementById('btnFilterMistakes');
   if (filterMistakesBtn) filterMistakesBtn.style.display = '';
   const submitBtn = document.getElementById('submitQuizBtn');
@@ -274,12 +327,18 @@ function renderQuizQuestions() {
     qDiv.id = `quiz-q-${q.id}`;
     qDiv.style.position = 'relative';
 
+    const diffKey = q.difficulty === 'easy' ? 'easy' : (q.difficulty === 'hard' ? 'hard' : 'medium');
+    const diffLabel = diffKey === 'easy' ? 'سهل' : (diffKey === 'hard' ? 'متقدم' : 'متوسط');
+    const topicLabel = q.lessonTitle || q.topic || '';
+    const pageNumLabel = q.page ? `ص ${escapeHtml(q.page)}` : '';
+
     qDiv.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.35rem;">
+        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
           <span style="font-size: 0.75rem; font-weight: 800; background: var(--primary-light); color: var(--primary); padding: 0.15rem 0.55rem; border-radius: 9999px;">
             سؤال ${idx + 1} من ${currentQuizQuestions.length}
           </span>
+          <span class="quiz-diff-pill diff-${diffKey}">${diffLabel}</span>
           <span id="q-status-badge-${q.id}" style="font-size: 0.72rem; font-weight: 700; color: var(--slate-400);">لم يُجب بعد</span>
         </div>
         ${!isArabicText ? `
@@ -288,6 +347,13 @@ function renderQuizQuestions() {
           </button>
         ` : ''}
       </div>
+
+      ${(topicLabel || pageNumLabel) ? `
+        <div class="quiz-q-meta-pills">
+          ${topicLabel ? `<span class="quiz-topic-pill" title="${escapeHtml(topicLabel)}">📌 ${escapeHtml(topicLabel)}</span>` : ''}
+          ${pageNumLabel ? `<span class="quiz-page-pill">📖 ${pageNumLabel}</span>` : ''}
+        </div>
+      ` : ''}
 
       <div style="font-size: 0.95rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.85rem; direction: ${textDir}; text-align: ${textAlign}; line-height: 1.65;">
         ${fmtQuiz(q.question)}
@@ -502,6 +568,27 @@ function submitQuiz() {
 
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
 
+  // حساب تحليل الأداء حسب الموضوع / الدرس
+  const topicMap = new Map();
+  currentQuizQuestions.forEach((q) => {
+    const tTitle = q.lessonTitle || q.topic || currentQuizMeta.title || 'موضوع عام';
+    const tId = q.lessonId !== undefined && q.lessonId !== null ? q.lessonId : null;
+    const key = tId !== null ? `id_${tId}` : `title_${tTitle}`;
+    if (!topicMap.has(key)) {
+      topicMap.set(key, { lessonId: tId, lessonTitle: tTitle, total: 0, correct: 0, wrong: 0 });
+    }
+    const entry = topicMap.get(key);
+    entry.total++;
+    const userAns = selectedQuizAnswers[q.id];
+    const correctTarget = (q.correct !== undefined) ? q.correct : q.answer;
+    if (userAns === correctTarget) entry.correct++;
+    else entry.wrong++;
+  });
+  const topicBreakdown = Array.from(topicMap.values()).map((item) => ({
+    ...item,
+    pct: item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0
+  }));
+
   if (window.ReportManager && typeof window.ReportManager.recordQuizResult === 'function') {
     window.ReportManager.recordQuizResult({
       currId: currentQuizMeta.currId,
@@ -511,8 +598,52 @@ function submitQuiz() {
       score,
       total,
       pct,
-      wrongCount: wrongQuestions.length
+      wrongCount: wrongQuestions.length,
+      topicBreakdown
     });
+  }
+
+  // عرض تحليل الأداء حسب الموضوع داخل بطاقة النتيجة
+  const breakdownBox = document.getElementById('quizTopicBreakdownContainer');
+  if (breakdownBox) {
+    if (topicBreakdown.length > 0 && (topicBreakdown.some(t => t.lessonId !== null) || topicBreakdown.length > 1)) {
+      breakdownBox.innerHTML = `
+        <div class="quiz-topic-breakdown-head">
+          <span>📊 تحليل النتيجة والإتقان حسب الموضوع</span>
+          <small>${topicBreakdown.length} موضوع</small>
+        </div>
+        <div class="quiz-topic-breakdown-list">
+          ${topicBreakdown.map((t) => {
+            const tier = t.pct >= 85 ? 'high' : (t.pct >= 60 ? 'mid' : 'low');
+            const statusText = t.pct >= 85 ? 'متقن' : (t.pct >= 60 ? 'جيد' : 'يحتاج تقوية');
+            const lessonIdLiteral = typeof t.lessonId === 'number' ? t.lessonId : `'${escapeHtml(String(t.lessonId))}'`;
+            const reviewBtn = t.lessonId !== null
+              ? `<button type="button" class="btn btn-secondary btn-sm quiz-topic-review-btn" onclick="openLessonForReview(${currentQuizMeta.currId}, ${lessonIdLiteral})">📖 مراجعة الدرس</button>`
+              : '';
+            return `
+              <div class="quiz-topic-row tier-${tier}">
+                <div class="quiz-topic-row-main">
+                  <div class="quiz-topic-row-title">${escapeHtml(t.lessonTitle)}</div>
+                  <div class="quiz-topic-row-stats">
+                    <span class="quiz-topic-stat-ok">✓ ${t.correct} صح</span>
+                    <span class="quiz-topic-stat-bad">✗ ${t.wrong} خطأ</span>
+                    <span class="quiz-topic-pct-badge tier-${tier}">${t.pct}% (${statusText})</span>
+                  </div>
+                  <div class="quiz-topic-bar-track">
+                    <div class="quiz-topic-bar-fill tier-${tier}" style="width: ${t.pct}%;"></div>
+                  </div>
+                </div>
+                ${reviewBtn}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      breakdownBox.classList.remove('hidden');
+    } else {
+      breakdownBox.classList.add('hidden');
+      breakdownBox.innerHTML = '';
+    }
   }
 
   // إظهار شهادة التميز ولوحة النتيجة
@@ -578,6 +709,11 @@ function resetCurrentQuiz() {
   currentQuizQuestions = prepareShuffledQuizQuestions(currentQuizQuestions);
   const banner = document.getElementById('quizResultBanner');
   if (banner) banner.classList.add('hidden');
+  const breakdownBox = document.getElementById('quizTopicBreakdownContainer');
+  if (breakdownBox) {
+    breakdownBox.classList.add('hidden');
+    breakdownBox.innerHTML = '';
+  }
   const filterMistakesBtn = document.getElementById('btnFilterMistakes');
   if (filterMistakesBtn) filterMistakesBtn.style.display = '';
   const submitBtn = document.getElementById('submitQuizBtn');
@@ -661,12 +797,13 @@ function toggleQuizTimer() {
   quizTimerActive = !quizTimerActive;
   const display = document.getElementById('quizTimerDisplay');
   const btn = document.getElementById('btnToggleQuizTimer');
+  const minsLabel = Math.max(1, Math.round(currentQuizTimerDurationSeconds / 60));
   if (quizTimerActive) {
     if (display) display.classList.remove('hidden');
     if (btn) btn.innerHTML = '⏸️ إيقاف المؤقت';
     startQuizTimer();
   } else {
-    if (btn) btn.innerHTML = '⏱️ تشغيل المؤقت (15 دقيقة)';
+    if (btn) btn.innerHTML = `⏱️ تشغيل المؤقت (${minsLabel} دقيقة)`;
     stopQuizTimer();
   }
 }
@@ -689,7 +826,7 @@ function startQuizTimer() {
       }
     } else {
       stopQuizTimer();
-      alert('⏰ انتهى وقت الاختبار المحدد (15 دقيقة)! سيتم تسليم إجاباتك الآن تلقائياً.');
+      alert('⏰ انتهى وقت الاختبار المحدد! سيتم تسليم إجاباتك الآن تلقائياً.');
       submitQuiz();
     }
   }, 1000);
@@ -704,10 +841,12 @@ function stopQuizTimer() {
 
 function resetQuizTimer() {
   stopQuizTimer();
-  quizTimerSecondsRemaining = 900;
+  quizTimerSecondsRemaining = currentQuizTimerDurationSeconds || 900;
+  const mins = Math.floor(quizTimerSecondsRemaining / 60);
+  const secs = quizTimerSecondsRemaining % 60;
   const display = document.getElementById('quizTimerDisplay');
   if (display) {
-    display.textContent = '⏳ 15:00';
+    display.textContent = `⏳ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     display.style.background = '';
     display.style.color = '';
     display.style.borderColor = '';

@@ -35,7 +35,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The 'Jokes' section in the school magazine contains short, funny stories and humour (Page 4).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 261,
+          "topic": "Lesson 1: A School Magazine (مجلة المدرسة وأقسامها)",
+          "page": 4
         },
         {
           "id": 19002,
@@ -48,7 +51,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We add ('s) to singular nouns to show possession: The teacher's bag, the boy's coat (SB Page 4, AB Page 5).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 261,
+          "topic": "Lesson 1: A School Magazine (مجلة المدرسة وأقسامها)",
+          "page": 4
         },
         {
           "id": 19003,
@@ -61,7 +67,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "For regular plural nouns ending in -s, we only add an apostrophe after the s: girls' school, boys' bags (SB Page 4, AB Page 5).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 261,
+          "topic": "Lesson 1: A School Magazine (مجلة المدرسة وأقسامها)",
+          "page": 4
         },
         {
           "id": 19004,
@@ -74,7 +83,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'for' with a duration or period of time (for ten years, for two hours), whereas 'since' is used with a specific starting point (Page 7).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 264,
+          "topic": "Lesson 4: An Interview - Part B (قواعد for & since و likes)",
+          "page": 7
         },
         {
           "id": 19005,
@@ -87,7 +99,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'since' with a fixed point in time: since 2018, since Monday, since 8 o'clock (Page 7).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 264,
+          "topic": "Lesson 4: An Interview - Part B (قواعد for & since و likes)",
+          "page": 7
         },
         {
           "id": 19006,
@@ -100,7 +115,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'should' and 'shouldn't' followed by a base verb to give advice: 'You should do your homework' (Pages 8 & 17).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 265,
+          "topic": "Lesson 5: Problems - Ask Aunt Sally (المشاكل والنصائح)",
+          "page": 8
         },
         {
           "id": 19007,
@@ -113,7 +131,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Verbs like enjoy, like, love, and hate are followed by a verb with -ing: 'I enjoy writing poetry' (Page 7).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 264,
+          "topic": "Lesson 4: An Interview - Part B (قواعد for & since و likes)",
+          "page": 7
         },
         {
           "id": 19008,
@@ -126,7 +147,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Embarrassed' means feeling self-conscious, shy, or uncomfortable in front of others after an awkward mistake (Page 10).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 267,
+          "topic": "Lesson 7: Embarrassing Moments (مواقف محرجة)",
+          "page": 10
         },
         {
           "id": 19009,
@@ -139,7 +163,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Jad and Johnny visited Big Ben and the Houses of Parliament on their London sightseeing tour (Page 14).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 270,
+          "topic": "Story Time: Jad and Johnny - A Tour of London",
+          "page": 14
         },
         {
           "id": 19010,
@@ -152,7 +179,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "An interview is a meeting where someone is asked questions to gather information for an article or broadcast (Page 6).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 263,
+          "topic": "Lesson 3: An Interview - Part A (المقابلة الصحفية)",
+          "page": 6
         }
       ]
     },
@@ -172,7 +202,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Taking regular exercise keeps the heart strong, helps you stay fit, and prevents becoming breathless easily (Page 17).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 272,
+          "topic": "Lesson 1: Keep Fit! (الحفاظ على اللياقة البدنية)",
+          "page": 17
         },
         {
           "id": 19102,
@@ -185,7 +218,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Fruit and vegetables provide essential vitamins and fibre that keep our body systems healthy (Page 18).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 273,
+          "topic": "Lesson 2: Eat the Right Food (الغذاء الصحي المتوازن)",
+          "page": 18
         },
         {
           "id": 19103,
@@ -198,7 +234,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'too much' with uncountable nouns (sugar, fat, salt) and 'too many' with countable plural nouns (crisps, sweets) (Page 18).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 273,
+          "topic": "Lesson 2: Eat the Right Food (الغذاء الصحي المتوازن)",
+          "page": 18
         },
         {
           "id": 19104,
@@ -211,7 +250,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'a few' with countable plural nouns (apples, biscuits) to express a small number (Page 18).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 273,
+          "topic": "Lesson 2: Eat the Right Food (الغذاء الصحي المتوازن)",
+          "page": 18
         },
         {
           "id": 19105,
@@ -224,7 +266,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Head + ache = headache, a continuous pain in the head (Page 20).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 275,
+          "topic": "Lesson 4: Aches and Pains (الأوجاع والأمراض الشائعة)",
+          "page": 20
         },
         {
           "id": 19106,
@@ -237,7 +282,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "A fever is an abnormally high body temperature that usually accompanies an infection or illness (Page 20).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 275,
+          "topic": "Lesson 4: Aches and Pains (الأوجاع والأمراض الشائعة)",
+          "page": 20
         },
         {
           "id": 19107,
@@ -250,7 +298,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Give up' is a phrasal verb meaning to quit or stop practising an unhealthy habit (Unit 2 Vocabulary).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 275,
+          "topic": "Lesson 4: Aches and Pains (الأوجاع والأمراض الشائعة)",
+          "page": 20
         },
         {
           "id": 19108,
@@ -263,7 +314,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Ibrahim had appendicitis; the doctor warned Jalal that the appendix could have burst without immediate surgery (Page 21).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 276,
+          "topic": "Lesson 5: Jalal's Story (قصة جلال والتصرف السليم)",
+          "page": 21
         },
         {
           "id": 19109,
@@ -276,7 +330,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "A limerick is a humorous five-line poem with a distinctive rhythm and AABBA rhyme pattern (Page 24).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 279,
+          "topic": "Lesson 8: Limericks (القصائد الفكاهية الإنجليزية)",
+          "page": 24
         },
         {
           "id": 19110,
@@ -289,7 +346,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Have to' expresses objective necessity or rules: 'You have to wear a seatbelt' (Page 20).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 275,
+          "topic": "Lesson 4: Aches and Pains (الأوجاع والأمراض الشائعة)",
+          "page": 20
         }
       ]
     },
@@ -309,7 +369,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'play' for games with rules, a ball, or competitive teams: play football, play chess, play basketball (Page 28).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 283,
+          "topic": "Lesson 1: The Sports Centre (المركز الرياضي وأنواع الرياضات)",
+          "page": 28
         },
         {
           "id": 19202,
@@ -322,7 +385,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'do' for martial arts and non-team recreational exercises: do karate, do judo, do athletics (Page 28).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 283,
+          "topic": "Lesson 1: The Sports Centre (المركز الرياضي وأنواع الرياضات)",
+          "page": 28
         },
         {
           "id": 19203,
@@ -335,7 +401,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'go' with activities that end in -ing: go swimming, go fishing, go climbing (Page 28).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 283,
+          "topic": "Lesson 1: The Sports Centre (المركز الرياضي وأنواع الرياضات)",
+          "page": 28
         },
         {
           "id": 19204,
@@ -348,7 +417,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Used to' + infinitive describes actions or states in the past that have changed in the present (Page 34).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 289,
+          "topic": "Lesson 7: Changes (التغيرات الشخصية والبدنية مع قاعدة Used to)",
+          "page": 34
         },
         {
           "id": 19205,
@@ -361,7 +433,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The negative is 'didn't use to' (with 'use' in the base form because of 'didn't'): 'He didn't use to like sports' (Page 34).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 289,
+          "topic": "Lesson 7: Changes (التغيرات الشخصية والبدنية مع قاعدة Used to)",
+          "page": 34
         },
         {
           "id": 19206,
@@ -374,7 +449,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Most adverbs of manner are formed by adding -ly to adjectives: slow -> slowly, quiet -> quietly (Page 114).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 286,
+          "topic": "Lesson 4: The Basketball Game (مباراة كرة السلة ومصطلحات الفوز والخسارة)",
+          "page": 114
         },
         {
           "id": 19207,
@@ -387,7 +465,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The adverb form of 'good' is 'well': 'He speaks English well' (Page 114).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 286,
+          "topic": "Lesson 4: The Basketball Game (مباراة كرة السلة ومصطلحات الفوز والخسارة)",
+          "page": 114
         },
         {
           "id": 19208,
@@ -400,7 +481,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The old Olympic Games took place in ancient Greece around 2,000 years ago (historically 776 BC) (Page 32).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 287,
+          "topic": "Lesson 5: The Olympic Games (الألعاب الأولمبية: التاريخ والميثاق والميداليات)",
+          "page": 32
         },
         {
           "id": 19209,
@@ -413,7 +497,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The Olympic Games are held every four years, bringing together athletes from all nations (Page 32).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 287,
+          "topic": "Lesson 5: The Olympic Games (الألعاب الأولمبية: التاريخ والميثاق والميداليات)",
+          "page": 32
         },
         {
           "id": 19210,
@@ -426,7 +513,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Jad and Johnny attended an exciting football match at the Allianz Arena in Munich (Page 38).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 292,
+          "topic": "Lesson 10: Story Time: Jad and Johnny - The Football Match (قصة جاد وجوني: مباراة ميونيخ)",
+          "page": 38
         }
       ]
     },
@@ -446,7 +536,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Effective note-taking strategy involves capturing key content words, figures, and standard abbreviations (Page 43).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 294,
+          "topic": "Lesson 1: Review - Listening Skills & Strategies (مهارات واستراتيجيات الاستماع الفعال و...",
+          "page": 43
         },
         {
           "id": 19302,
@@ -459,7 +552,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Scanning is reading quickly to search for specific items such as names, dates, numbers, or key facts (Page 44).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 295,
+          "topic": "Lesson 2: Review - Reading Strategies & Vocabulary Building (استراتيجيات القراءة وتنمية...",
+          "page": 44
         },
         {
           "id": 19303,
@@ -472,7 +568,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Skimming involves quickly reading the heading, introductory sentence, and conclusion to identify the main idea (Page 44).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 295,
+          "topic": "Lesson 2: Review - Reading Strategies & Vocabulary Building (استراتيجيات القراءة وتنمية...",
+          "page": 44
         },
         {
           "id": 19304,
@@ -485,7 +584,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The topic sentence introduces the main topic and directs the development of the paragraph (Page 46).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2952,
+          "topic": "Lesson 4: Review - Writing Skills & Paragraph Planning (خطوات كتابة المسودة ومخطط الأفك...",
+          "page": 46
         },
         {
           "id": 19305,
@@ -498,7 +600,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The adjective 'interested' takes the preposition 'in': interested in sports, interested in art (Page 44).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 295,
+          "topic": "Lesson 2: Review - Reading Strategies & Vocabulary Building (استراتيجيات القراءة وتنمية...",
+          "page": 44
         },
         {
           "id": 19306,
@@ -511,7 +616,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Proper nouns (Ali, Baghdad, English) must be capitalized, and the sentence begins with a capital and ends with a full stop (Page 46).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2952,
+          "topic": "Lesson 4: Review - Writing Skills & Paragraph Planning (خطوات كتابة المسودة ومخطط الأفك...",
+          "page": 46
         },
         {
           "id": 19307,
@@ -524,7 +632,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Reading tip 2 advises looking at the title before reading to activate background knowledge (Page 44).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 295,
+          "topic": "Lesson 2: Review - Reading Strategies & Vocabulary Building (استراتيجيات القراءة وتنمية...",
+          "page": 44
         },
         {
           "id": 19308,
@@ -537,7 +648,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Exhausted' means completely worn out or extremely tired after hard physical work or lack of sleep (Page 45).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2951,
+          "topic": "Lesson 3: Review - Speaking Fluency & Question Intonation (مهارات التحدث وطلاقة النطق و...",
+          "page": 45
         },
         {
           "id": 19309,
@@ -550,7 +664,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Plural noun ending in -s takes an apostrophe at the end: boys' bicycles (Pages 4 & 110).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 295,
+          "topic": "Lesson 2: Review - Reading Strategies & Vocabulary Building (استراتيجيات القراءة وتنمية...",
+          "page": 4
         },
         {
           "id": 19310,
@@ -563,7 +680,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Yes/No questions typically have a rising pitch at the end: 'Are you ready? ↗' (Page 45).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 2951,
+          "topic": "Lesson 3: Review - Speaking Fluency & Question Intonation (مهارات التحدث وطلاقة النطق و...",
+          "page": 45
         }
       ]
     },
@@ -583,7 +703,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Ancient methods included carrier pigeons, smoke beacons, drum codes, and horse messengers (Page 47).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2961,
+          "topic": "Lesson 1: Old Ways of Sending Information (تاريخ وسائل الاتصال والوسائل القديمة)",
+          "page": 47
         },
         {
           "id": 19402,
@@ -596,7 +719,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Alexander Bell invented the telephone before Marconi worked on radio waves (Page 52).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2966,
+          "topic": "Lesson 6: Great Inventions & Past Passive (اختراعات عظيمة: التلفزيون والراديو والمبني ل...",
+          "page": 52
         },
         {
           "id": 19403,
@@ -609,7 +735,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Guglielmo Marconi pioneered long-distance wireless radio transmission (Page 52).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2966,
+          "topic": "Lesson 6: Great Inventions & Past Passive (اختراعات عظيمة: التلفزيون والراديو والمبني ل...",
+          "page": 52
         },
         {
           "id": 19404,
@@ -622,7 +751,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Present simple passive: is / are + past participle: 'Newspapers are printed every morning' (Page 51).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 2965,
+          "topic": "Lesson 5: From Cairo to Baghdad - Part B & Present Passive (المبني للمجهول في المضارع و...",
+          "page": 51
         },
         {
           "id": 19405,
@@ -635,7 +767,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Present simple passive: The article (singular) + is + written (past participle) + in Cairo (Pages 50–51).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 2965,
+          "topic": "Lesson 5: From Cairo to Baghdad - Part B & Present Passive (المبني للمجهول في المضارع و...",
+          "page": 50
         },
         {
           "id": 19406,
@@ -648,7 +783,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Past simple passive: was / were + past participle: 'The television was invented by Baird' (Page 52).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 2966,
+          "topic": "Lesson 6: Great Inventions & Past Passive (اختراعات عظيمة: التلفزيون والراديو والمبني ل...",
+          "page": 52
         },
         {
           "id": 19407,
@@ -661,7 +799,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Mobile phones' is plural in the present tense, so we use 'are + used' (Pages 51 & 53).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2967,
+          "topic": "Lesson 7: Telephones: Landlines vs Mobile Phones (الهواتف الأرضية والمحمولة والمبني للم...",
+          "page": 51
         },
         {
           "id": 19408,
@@ -674,7 +815,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Student's Book Page 48 states: 'If you want to know what the capital of Madagascar is, you can look it up in an atlas.' (Page 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2962,
+          "topic": "Lesson 2: Accessing Information (الوصول للمعلومات ومصادر البحث والقراءة النقدية)",
+          "page": 48
         },
         {
           "id": 19409,
@@ -687,7 +831,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The Internet connects millions of digital devices globally to exchange data and websites (Pages 48 & 58).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2962,
+          "topic": "Lesson 2: Accessing Information (الوصول للمعلومات ومصادر البحث والقراءة النقدية)",
+          "page": 48
         },
         {
           "id": 19410,
@@ -700,7 +847,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Spoken' is the irregular past participle of speak (speak - spoke - spoken) (Page 116).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2970,
+          "topic": "Lesson 10: Story Time: Jad and Johnny - The Gondola Trip (وقت القصة: جاد وجوني - رحلة ا...",
+          "page": 116
         }
       ]
     },
@@ -720,7 +870,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "An architect plans, designs, and supervises the construction of buildings and architectural structures (Page 60).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2981,
+          "topic": "Lesson 1: What do they do? (المهن والمسارات الوظيفية وأماكن العمل)",
+          "page": 60
         },
         {
           "id": 19502,
@@ -733,7 +886,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "A vet is an animal doctor who provides medical treatment to sick and hurt animals (Unit 6 Jobs Vocabulary / AB Page 96).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2987,
+          "topic": "Lesson 7: Career Plans - Part A: Sara & Adel (الخطط المهنية والصفات الشخصية والميول)",
+          "page": 96
         },
         {
           "id": 19503,
@@ -746,7 +902,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'who' for people: 'A pilot is a person who flies planes' (Page 60).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2981,
+          "topic": "Lesson 1: What do they do? (المهن والمسارات الوظيفية وأماكن العمل)",
+          "page": 60
         },
         {
           "id": 19504,
@@ -759,7 +918,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'which' or 'that' for things and animals: 'The tools which the carpenter used' (Unit 6 Grammar).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2986,
+          "topic": "Lesson 6: What are they going to be? (التخطيط المستقبلي مع be going to - فراس وهالة)",
+          "page": 65
         },
         {
           "id": 19505,
@@ -772,7 +934,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "We use 'where' for places: 'A laboratory is a place where scientists do experiments' (Unit 6 Grammar).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2991,
+          "topic": "Lesson 11: Story Time: Jad & Johnny in the Alps - Part 2 (وقت القصة: مغامرة جوني وفوزه...",
+          "page": 70
         },
         {
           "id": 19506,
@@ -785,7 +950,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Be going to' expresses prior intentions and planned future actions (Pages 65 & 117).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 2986,
+          "topic": "Lesson 6: What are they going to be? (التخطيط المستقبلي مع be going to - فراس وهالة)",
+          "page": 65
         },
         {
           "id": 19507,
@@ -798,7 +966,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Will' is used for spontaneous decisions ('The phone is ringing, I'll answer it') and promises (Pages 65 & 72).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 2986,
+          "topic": "Lesson 6: What are they going to be? (التخطيط المستقبلي مع be going to - فراس وهالة)",
+          "page": 65
         },
         {
           "id": 19508,
@@ -811,7 +982,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "A mechanic diagnoses and repairs vehicles and mechanical equipment (Page 60).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2981,
+          "topic": "Lesson 1: What do they do? (المهن والمسارات الوظيفية وأماكن العمل)",
+          "page": 60
         },
         {
           "id": 19509,
@@ -824,7 +998,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Firefighting demands physical stamina, courage, teamwork, and quick decision-making (Pages 60 & 62).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2981,
+          "topic": "Lesson 1: What do they do? (المهن والمسارات الوظيفية وأماكن العمل)",
+          "page": 60
         },
         {
           "id": 19510,
@@ -837,7 +1014,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "A journalist is a person, so we connect the relative clause with 'who' (Page 60).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 2981,
+          "topic": "Lesson 1: What do they do? (المهن والمسارات الوظيفية وأماكن العمل)",
+          "page": 60
         }
       ]
     },
@@ -857,7 +1037,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Endangered species face high threats of dying out completely due to hunting, pollution, and habitat loss (Page 73).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3003,
+          "topic": "Lesson 3: Animals in Danger - Part A (حيوانات في خطر الانقراض وأسباب التهديد البيئي)",
+          "page": 73
         },
         {
           "id": 19602,
@@ -870,7 +1053,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Student's Book Page 73 states that people are draining water from the places where golden toads live; when the water goes completely, the golden toad will disappear (Page 73).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3003,
+          "topic": "Lesson 3: Animals in Danger - Part A (حيوانات في خطر الانقراض وأسباب التهديد البيئي)",
+          "page": 73
         },
         {
           "id": 19603,
@@ -883,7 +1069,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "First conditional expresses real and probable future conditions: 'If it rains tomorrow, we will stay at home' (Page 76).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3006,
+          "topic": "Lesson 6: A warmer world (عالم أكثر دفئاً: الاحتباس الحراري وقاعدة may و might)",
+          "page": 76
         },
         {
           "id": 19604,
@@ -896,7 +1085,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "First conditional requires will + base verb in the main result clause: will rise (Page 76).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3006,
+          "topic": "Lesson 6: A warmer world (عالم أكثر دفئاً: الاحتباس الحراري وقاعدة may و might)",
+          "page": 76
         },
         {
           "id": 19605,
@@ -909,7 +1101,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "While I was walking in the park (long action), I found a lost wallet (short interruption) (Pages 10 & 89).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 3005,
+          "topic": "Lesson 5: Please keep the rivers clean! (حماية مياه الأنهار في العراق: دجلة والفرات)",
+          "page": 10
         },
         {
           "id": 19606,
@@ -922,7 +1117,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'While' is followed by the Past Continuous (was cooking) for the background action in progress (Pages 10 & 89).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3005,
+          "topic": "Lesson 5: Please keep the rivers clean! (حماية مياه الأنهار في العراق: دجلة والفرات)",
+          "page": 10
         },
         {
           "id": 19607,
@@ -935,7 +1133,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Deforestation destroys animal habitats and increases atmospheric CO2, causing severe global warming (Page 71).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3001,
+          "topic": "Lesson 1: World Problems & Headlines (مشاكل العالم البيئية وعناوين الصحف العالمية)",
+          "page": 71
         },
         {
           "id": 19608,
@@ -948,7 +1149,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Polar bears have thick insulative fat and fur that keep them warm and camouflage them against white ice (Page 73).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3003,
+          "topic": "Lesson 3: Animals in Danger - Part A (حيوانات في خطر الانقراض وأسباب التهديد البيئي)",
+          "page": 73
         },
         {
           "id": 19609,
@@ -961,7 +1165,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Recycling reduces waste, saves raw resources, and protects the environment from toxic pollution (Pages 82–85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3011,
+          "topic": "Lesson 11: Project 4: Recycling at home (المشروع الرابع: إعادة التدوير المنزلي وصناعة ح...",
+          "page": 82
         },
         {
           "id": 19610,
@@ -974,7 +1181,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "In the if-clause of the First Conditional, we use the Present Simple (study) without 'will' (Page 76).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3006,
+          "topic": "Lesson 6: A warmer world (عالم أكثر دفئاً: الاحتباس الحراري وقاعدة may و might)",
+          "page": 76
         }
       ]
     },
@@ -994,7 +1204,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Good oral reading involves phrasing words in natural thought chunks and looking ahead to maintain flow (Page 87).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3022,
+          "topic": "Lesson 2: Review - Speaking Fluency, Expression & Telephone Skills (طلاقة التحدث والقرا...",
+          "page": 87
         },
         {
           "id": 19702,
@@ -1007,7 +1220,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Polite telephone etiquette requires greeting the listener, stating your full name, and clearly explaining the purpose of your call (Page 87).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3022,
+          "topic": "Lesson 2: Review - Speaking Fluency, Expression & Telephone Skills (طلاقة التحدث والقرا...",
+          "page": 87
         },
         {
           "id": 19703,
@@ -1020,7 +1236,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Susan had noted down the wrong telephone number, so a stranger answered the call (Page 86).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3021,
+          "topic": "Lesson 1: Review - Listening Skills & Accurate Note-Taking (مهارات الاستماع الدقيق والت...",
+          "page": 86
         },
         {
           "id": 19704,
@@ -1033,7 +1252,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Jalal had written down the wrong street address, so he was stranded outside a dark house (Page 86).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3021,
+          "topic": "Lesson 1: Review - Listening Skills & Accurate Note-Taking (مهارات الاستماع الدقيق والت...",
+          "page": 86
         },
         {
           "id": 19705,
@@ -1046,7 +1268,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Jane had noted the interview on the wrong calendar day, missing her appointment completely (Page 86).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3021,
+          "topic": "Lesson 1: Review - Listening Skills & Accurate Note-Taking (مهارات الاستماع الدقيق والت...",
+          "page": 86
         },
         {
           "id": 19706,
@@ -1059,7 +1284,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "'Arabic and English' is a compound plural subject, requiring 'are + taught (past participle)' (AB Page 127 / Unit 5).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3025,
+          "topic": "Unit 8 Extra Activities (أنشطة إضافية - كراس النشاط ص 127)",
+          "page": 127
         },
         {
           "id": 19707,
@@ -1072,7 +1300,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Dr. Aisha is a human being, so the defining relative pronoun must be 'who' (Unit 6, Page 60).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3024,
+          "topic": "Lesson 4: Review - Writing Mastery & Editing Strategies: The 5 Golden Writing Tips (إتق...",
+          "page": 60
         },
         {
           "id": 19708,
@@ -1085,7 +1316,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The if-clause of the first conditional takes the present simple (take) (Unit 7, Page 76).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3024,
+          "topic": "Lesson 4: Review - Writing Mastery & Editing Strategies: The 5 Golden Writing Tips (إتق...",
+          "page": 76
         },
         {
           "id": 19709,
@@ -1098,7 +1332,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "Plural object 'Three novels' takes 'were + written' in the past simple passive (AB Page 127 / Unit 5).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 3025,
+          "topic": "Unit 8 Extra Activities (أنشطة إضافية - كراس النشاط ص 127)",
+          "page": 127
         },
         {
           "id": 19710,
@@ -1111,7 +1348,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "The game tests listening, memory, correct list intonation, and spontaneous vocabulary recall (Page 87).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 3022,
+          "topic": "Lesson 2: Review - Speaking Fluency, Expression & Telephone Skills (طلاقة التحدث والقرا...",
+          "page": 87
         }
       ]
     }
@@ -1133,7 +1373,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "علامات الإعراب الأصلية هي الحركات الأربع: الضمة (رفع)، الفتحة (نصب)، الكسرة (جر في الأسماء)، والسكون (جزم في الأفعال المضارعة) (الصفحة 8).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4012,
+          "topic": "الدرس الأول: المطالعة والنصوص (سورة القصص - قصة موسى عليه السلام)",
+          "page": 8
         },
         {
           "id": 40102,
@@ -1146,7 +1389,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ترفع الأسماء الخمسة بالواو (مثل: جاء أبوك)، وتنصب بالألف (رأيت أباك)، وتجر بالياء (مررت بأبيك) (الصفحة 9).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (علامات الإعراب الأصلية والفرعية)",
+          "page": 9
         },
         {
           "id": 40103,
@@ -1159,7 +1405,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جمع المذكر السالم ينصب ويجر بالياء وتفتح نونه للتمييز عن المثنى: المهندسينَ مفعول به منصوب بالياء (الصفحة 10).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (علامات الإعراب الأصلية والفرعية)",
+          "page": 10
         },
         {
           "id": 40104,
@@ -1172,7 +1421,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ينفرد جمع المؤنث السالم بعلامة فرعية في حالة النصب فقط، حيث ينصب بالكسرة نيابة عن الفتحة: المعلماتِ (الصفحة 11).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (علامات الإعراب الأصلية والفرعية)",
+          "page": 11
         },
         {
           "id": 40105,
@@ -1185,7 +1437,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الممنوع من الصرف لا ينون، ويجر بالفتحة نيابة عن الكسرة ما لم يعرف بأل أو يضاف (الصفحة 12).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (علامات الإعراب الأصلية والفرعية)",
+          "page": 12
         },
         {
           "id": 40106,
@@ -1198,7 +1453,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يجزم الفعل المضارع معتل الآخر بحذف حرف العلة والتعويض عنه بحركة مجانسة: الضمة للواو، الكسرة للياء، والفتحة للألف (الصفحة 13).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (علامات الإعراب الأصلية والفرعية)",
+          "page": 13
         },
         {
           "id": 40107,
@@ -1211,7 +1469,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ترفع الأفعال الخمسة بثبوت النون (الطلاب يدرسونَ)، وتجزم وتنصب بحذف النون (لن يهملوا / لم يهملوا) (الصفحة 14).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (علامات الإعراب الأصلية والفرعية)",
+          "page": 14
         },
         {
           "id": 40108,
@@ -1224,7 +1485,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كي حرف نصب يفيد الاستقبال، و(تقرَّ) فعل مضارع منصوب بالفتحة الظاهرة على آخره (الصفحة 7).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4012,
+          "topic": "الدرس الأول: المطالعة والنصوص (سورة القصص - قصة موسى عليه السلام)",
+          "page": 7
         },
         {
           "id": 40109,
@@ -1237,7 +1501,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الخط القياسي يتبع قواعد الإملاء الحديثة، بينما خط المصحف (الرسم العثماني) سنة متبعة توقيفية فيه حذف وزيادة وبدل (الصفحة 18).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4014,
+          "topic": "الدرس الثالث: الإملاء والخط (الخط القياسي وغير القياسي)",
+          "page": 18
         },
         {
           "id": 40110,
@@ -1250,7 +1517,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "من قواعد الرسم العثماني: البدل (كرسم الألف واواً في الصلوة والزكوة، أو ياءً في الضحى) وحذف الألف في الرحمن (الصفحة 19).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4014,
+          "topic": "الدرس الثالث: الإملاء والخط (الخط القياسي وغير القياسي)",
+          "page": 19
         }
       ]
     },
@@ -1270,7 +1540,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الأسماء الخمسة المشهورة هي: أبو، أخو، حمو (قريب الزوج/الزوجة)، فو (الفم خالي من الميم)، ذو (بمعنى صاحب) (الصفحة 25).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4022,
+          "topic": "الدرس الأول: المطالعة والنصوص (الأخوة في الإسلام - حديث شريف)",
+          "page": 25
         },
         {
           "id": 40202,
@@ -1283,7 +1556,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "شروط إعرابها بالحروف: أن تكون مفردة ومضافة إلى اسم ظاهر أو ضمير كاف الخطاب أو هاء الغيبة، بشرط ألا تضاف لياء المتكلم (الصفحة 26).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الأسماء الخمسة)",
+          "page": 26
         },
         {
           "id": 40203,
@@ -1296,7 +1572,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عند إضافتها لياء المتكلم تفقد الإعراب بالحروف وتعرب بحركات مقدرة على ما قبل الياء (ففي «هذا أخي»: أخي خبر مرفوع بضمة مقدرة، وفي «أحترمُ أبي»: أبي مفعول به منصوب بفتحة مقدرة على ما قبل الياء) (الصفحة 27).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الأسماء الخمسة)",
+          "page": 27
         },
         {
           "id": 40204,
@@ -1309,7 +1588,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا تجردت من الإضافة نونت وأعربت بالحركات الأصلية: أبٌ خبر مرفوع بالضمة الظاهرة (الصفحة 26).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الأسماء الخمسة)",
+          "page": 26
         },
         {
           "id": 40205,
@@ -1322,7 +1604,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إنَّ تنصب المبتدأ اسماً لها، والأسماء الخمسة تنصب بالألف: أباك اسم إن منصوب بالألف والكاف ضمير متصل مبني في محل جر مضاف إليه (الصفحة 27).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الأسماء الخمسة)",
+          "page": 27
         },
         {
           "id": 40206,
@@ -1335,7 +1620,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نصيحة اسم مضاف، و(ذي) مضاف إليه مجرور بالياء لأنه من الأسماء الخمسة وهو مضاف و(العلم) مضاف إليه (الصفحة 28).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الأسماء الخمسة)",
+          "page": 28
         },
         {
           "id": 40207,
@@ -1348,7 +1636,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يقال: هذا فوك (بالواو)، أما إذا لحقتها الميم: هذا فمُك، فتعرب بالضمة الظاهرة لزوال شرط الحذف (الصفحة 26).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الأسماء الخمسة)",
+          "page": 26
         },
         {
           "id": 40208,
@@ -1361,7 +1652,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المسلم مبتدأ مرفوع بالضمة، وأخو خبر المبتدأ مرفوع بالواو لأنه من الأسماء الخمسة وهو مضاف والمسلم مضاف إليه (الصفحة 24).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4022,
+          "topic": "الدرس الأول: المطالعة والنصوص (الأخوة في الإسلام - حديث شريف)",
+          "page": 24
         },
         {
           "id": 40209,
@@ -1374,7 +1668,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحمو في لغة العرب هو كل قريب للزوج من جهة أبيه وإخوته أو والد الزوجة (الصفحة 25).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4022,
+          "topic": "الدرس الأول: المطالعة والنصوص (الأخوة في الإسلام - حديث شريف)",
+          "page": 25
         },
         {
           "id": 40210,
@@ -1387,7 +1684,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "فوك فاعل مرفوع بالواو، أباك مفعول به منصوب بالألف، حميك اسم مجرور بالياء لتطابق قواعد الإعراب (الصفحة 28).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الأسماء الخمسة)",
+          "page": 28
         }
       ]
     },
@@ -1407,7 +1707,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اختار علماء الصرف أحرف كلمة (فَعَلَ) ميزاناً عاماً يقابل فاء الكلمة وعينها ولامها بحركاتها الأصلية (الصفحة 38).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 38
         },
         {
           "id": 40302,
@@ -1420,7 +1723,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كَتَبَ ثلاثي مفتوح الأول والثاني والثالث يقابل (فَعَلَ) بنفس الحركات (الصفحة 38).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 38
         },
         {
           "id": 40303,
@@ -1433,7 +1739,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا كانت الزيادة بتضعيف الحرف الأصلي يُضعَّف ما يقابله في الميزان الصرفي: حَطَّمَ على وزن فَعَّلَ (الصفحة 39).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 39
         },
         {
           "id": 40304,
@@ -1446,7 +1755,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا زادت الكلمة على ثلاثة أحرف وكانت أصلية مثل (دَحْرَجَ) زيدت لام في نهاية الوزن: فَعْلَلَ (الصفحة 39).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 39
         },
         {
           "id": 40305,
@@ -1459,7 +1771,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أحرف الزيادة غير الأصلية يُزاد ما يماثلها في الميزان الصرفي، فـ (انْتِصَار) وزنها (افْتِعَال) (الصفحة 39).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 39
         },
         {
           "id": 40306,
@@ -1472,7 +1787,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "وزن (سَفَرْجَلٌ) هو (فَعَلَّلٌ) بزيادة لامين في نهاية الميزان فتجتمع ثلاث لامات فتُدغم الأولى في الثانية (الصفحة 39).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 39
         },
         {
           "id": 40307,
@@ -1485,7 +1803,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "توزن بالميزان الصرفي الأسماء المعربة والأفعال المتصرفة فقط، أما المبنيات والجامدات والحروف ومنها (الـ) التعريف فلا توزن (الصفحة 38 و40).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 38
         },
         {
           "id": 40308,
@@ -1498,7 +1819,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تُكتب الهمزة المتوسطة على الألف في ثلاث حالات: مفتوحة بعد مفتوح (سَأَلَ)، مفتوحة بعد ساكن (يَنْأَى)، ساكنة بعد مفتوح (رَأْيَ) (الصفحة 45).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4034,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على الألف) والنص التقويمي",
+          "page": 45
         },
         {
           "id": 40309,
@@ -1511,7 +1835,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا كانت الهمزة مفتوحة بعد مفتوح أو ساكن وجاء بعدها ألف المد أو ألف التثنية أو علامة جمع المؤنث السالم كُتبت مدةً (آ) (الصفحة 45).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4034,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على الألف) والنص التقويمي",
+          "page": 45
         },
         {
           "id": 40310,
@@ -1524,7 +1851,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في قصيدة المتنبي الاسم (دَهْرٌ) وزنه (فَعْلٌ) بتسكين العين، والأسماء (سُفُنٌ، جُبُنٌ) وزنها (فُعُلٌ) بضم الفاء والعين (الصفحة 38).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الميزان الصرفي)",
+          "page": 38
         }
       ]
     },
@@ -1544,7 +1874,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفعل اللازم يكتفي برفع الفاعل ويكون معه جملة تامة مفيدة مثل: نامَ الطفلُ، وجلسَ الطالبُ (الصفحة 55).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الفعل اللازم والمتعدي)",
+          "page": 55
         },
         {
           "id": 40402,
@@ -1557,7 +1890,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفعل المتعدي لا يتم معناه بالفاعل وحده بل يحتاج لمفعول به مثل: كَتَبَ الطالبُ الدرسَ (الصفحة 56).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الفعل اللازم والمتعدي)",
+          "page": 56
         },
         {
           "id": 40403,
@@ -1570,7 +1906,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفعل انتصر لازم، اكتفى برفع فاعله (الجيشُ) ولا يقبل مفعولاً به مباشراً (الصفحة 56).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الفعل اللازم والمتعدي)",
+          "page": 56
         },
         {
           "id": 40404,
@@ -1583,7 +1922,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفعل كرّم متعدٍ يحتاج لمفعول به، والمتفوقينَ مفعول به منصوب وعلامة نصبه الياء (الصفحة 57).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الفعل اللازم والمتعدي)",
+          "page": 57
         },
         {
           "id": 40405,
@@ -1596,7 +1938,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفعل المتعدي يقبل هاء الغيبة وكاف الخطاب (سمعته، رأيتك)، بينما الفعل اللازم لا يقبلها فلا يصح القول: جلسَه أو نامَك (الصفحة 58).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الفعل اللازم والمتعدي)",
+          "page": 58
         },
         {
           "id": 40406,
@@ -1609,7 +1954,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يتعدى الفعل اللازم إما بزيادة همزة التعدية: خرجَ زيدٌ (لازم) -> أخْرجَ زيدٌ الكتابَ (متعدٍ)، أو بالتضعيف: فرِحَ -> فرَّحَ (الصفحة 59).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الفعل اللازم والمتعدي)",
+          "page": 59
         },
         {
           "id": 40407,
@@ -1622,7 +1970,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ظن وأخواتها أفعال متعدية لمفعولين كانا في الأصل جملة اسمية: ظننتُ الامتحانَ سهلاً (الصفحة 60).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4044,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (جسر بيتشوجين)",
+          "page": 60
         },
         {
           "id": 40408,
@@ -1635,7 +1986,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أفعال المنح تنصب مفعولين لا يصلحان أن يكونا مبتدأ وخبراً بذاتهما: منحَ المعلمُ الطالبَ جائزةً (الصفحة 61).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4044,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (جسر بيتشوجين)",
+          "page": 61
         },
         {
           "id": 40409,
@@ -1648,7 +2002,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفعل منح ينصب مفعولين: الإنسانَ مفعول به أول، وعقلاً مفعول به ثانٍ، ومفكراً صفة (الصفحة 61).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4044,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (جسر بيتشوجين)",
+          "page": 61
         },
         {
           "id": 40410,
@@ -1661,7 +2018,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "فعل فرِحَ لازم يكتفي بفاعله ولا يقبل المفعول به، بينما قرأ ورسم وأكل أفعال متعدية تقبل المفعول به (الصفحة 55).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الفعل اللازم والمتعدي)",
+          "page": 55
         }
       ]
     },
@@ -1681,7 +2041,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نائب الفاعل هو المفعول به في الأصل الذي ينوب عن الفاعل المحذوف ويتحول إعرابه من النصب إلى الرفع (الصفحة 68).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4052,
+          "topic": "الدرس الأول: المطالعة والنصوص (من ذكريات الطفولة)",
+          "page": 68
         },
         {
           "id": 40502,
@@ -1694,7 +2057,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القاعدة في بناء الماضي للمجهول: ضم الحرف الأول وكسر ما قبل الآخر: كَسَرَ -> كُـسِـرَ القلمُ (الصفحة 69).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (نائب الفاعل)",
+          "page": 69
         },
         {
           "id": 40503,
@@ -1707,7 +2073,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يبنى الفعل المضارع للمجهول بضم حرف المضارعة وفتح ما قبل الآخر: يَشْرَبُ -> يُـشْـرَبُ الماءُ (الصفحة 69).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (نائب الفاعل)",
+          "page": 69
         },
         {
           "id": 40504,
@@ -1720,7 +2089,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قُرِئَ فعل ماض مبني للمجهول، والقرآنُ نائب فاعل مرفوع بالضمة الظاهرة (الصفحة 70).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (نائب الفاعل)",
+          "page": 70
         },
         {
           "id": 40505,
@@ -1733,7 +2105,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفعل الماضي الأجوف (معتل الوسط بالألف) تكسر فاؤه وتقلب ألفه ياءً عند بنائه للمجهول: شَادَ -> شِيدَ الصرحُ، قَالَ -> قِيلَ (الصفحة 71).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (نائب الفاعل)",
+          "page": 71
         },
         {
           "id": 40506,
@@ -1746,7 +2121,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يحذف الفاعل (الشاعران) وينوب المفعول به (القصيدةُ) مكانه مرفوعاً وتؤنث تاء المضارعة لمطابقة نائب الفاعل (الصفحة 71).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (نائب الفاعل)",
+          "page": 71
         },
         {
           "id": 40507,
@@ -1759,7 +2137,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تكتب الهمزة المتوسطة على الواو حين تناسبها الضمة بكونها أقوى الحركتين مثل: فُؤَاد، مُؤْمِن، يَؤُول، رَؤُوف (الصفحة 75).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4054,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على الواو والياء)",
+          "page": 75
         },
         {
           "id": 40508,
@@ -1772,7 +2153,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الكسرة أقوى الحركات وتناسبها الياء، فمتى انكسرت الهمزة أو ما قبلها كتبت على نبرة مثل: سُئِلَ، فِئَة، رَئِيس، بِيئَة (الصفحة 76).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4054,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على الواو والياء)",
+          "page": 76
         },
         {
           "id": 40509,
@@ -1785,7 +2169,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في سُئِلَ: الهمزة مكسورة وما قبلها مضموم، وبما أن الكسرة أقوى الحركات فإنها تفرض كتابة الهمزة على نبرة (الصفحة 76).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4054,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على الواو والياء)",
+          "page": 76
         },
         {
           "id": 40510,
@@ -1798,7 +2185,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في مُؤْمِن: الهمزة ساكنة بعد ميم مضمومة، والضمة أقوى من السكون فتكتب على واو تجانساً مع الضمة (الصفحة 75).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4054,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على الواو والياء)",
+          "page": 75
         }
       ]
     },
@@ -1818,7 +2208,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المفعول فيه هو اسم منصوب يقع الفعل متضمناً معناه (في) زمانياً (ظرف زمان) أو مكانياً (ظرف مكان) (الصفحة 85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول فيه: ظرفا الزمان والمكان)",
+          "page": 85
         },
         {
           "id": 40602,
@@ -1831,7 +2224,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ظروف الزمان تدل على وقت حدوث الفعل مثل: سافرتُ صباحاً، وحضرتُ ليلاً (الصفحة 86).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول فيه: ظرفا الزمان والمكان)",
+          "page": 86
         },
         {
           "id": 40603,
@@ -1844,7 +2240,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ظروف المكان تدل على موقع ومكان حدوث الفعل مثل: وقف العصفورُ فوقَ الشجرةِ (الصفحة 86).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول فيه: ظرفا الزمان والمكان)",
+          "page": 86
         },
         {
           "id": 40604,
@@ -1857,7 +2256,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "صيفاً بينت زمن السفر متضمنة معنى (في الصيف) فتعرب مفعولاً فيه ظرف زمان منصوباً بالفتحة (الصفحة 87).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول فيه: ظرفا الزمان والمكان)",
+          "page": 87
         },
         {
           "id": 40605,
@@ -1870,7 +2272,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أمام ظرف مكان منصوب متضمن معنى في (أي في المكان المقابل له) وهو مضاف وما بعده مضاف إليه (الصفحة 87).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول فيه: ظرفا الزمان والمكان)",
+          "page": 87
         },
         {
           "id": 40606,
@@ -1883,7 +2288,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الظرف المتصرف مثل (يوم، شهر، مكان) يستعمل ظرفاً: صمتُ يوماً، وغير ظرف: يومُ الجمعةِ مباركٌ (مبتدأ) (الصفحة 88).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول فيه: ظرفا الزمان والمكان)",
+          "page": 88
         },
         {
           "id": 40607,
@@ -1896,7 +2304,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كلمة (يوم) هنا متصرفة لم تتضمن معنى (في)، فتعرب حسب موقعها في الجملة مبتدأ مرفوعاً بالضمة (الصفحة 88).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول فيه: ظرفا الزمان والمكان)",
+          "page": 88
         },
         {
           "id": 40608,
@@ -1909,7 +2320,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "غير المتصرف يلزم الظرفية ولا يعرب فاعلاً أو مبتدأ مثل (قطُّ، بعدَ، قبلَ، لدن) (الصفحة 89).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4064,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (فضل العرب على العالم)",
+          "page": 89
         },
         {
           "id": 40609,
@@ -1922,7 +2336,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قَطُّ ظرف لاستغراق ما مضى من الزمان ويجب أن يسبق بنفي: ما فعلتُ هذا قطُّ (الصفحة 89).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4064,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (فضل العرب على العالم)",
+          "page": 89
         },
         {
           "id": 40610,
@@ -1935,7 +2352,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أبداً ظرف زمان منصوب يستغرق الزمن المستقبل ويستخدم مع النفي أو الإثبات المستقبلي (الصفحة 89).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4064,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (فضل العرب على العالم)",
+          "page": 89
         }
       ]
     },
@@ -1955,7 +2375,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المفعول المطلق مصدر منصوب من نفس أحرف الفعل (كلم الله موسى تكليماً) ويؤدي ثلاثة أغراض دلالية (الصفحة 97).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4072,
+          "topic": "الدرس الأول: المطالعة والنصوص (الحيوان طبيب نفسه)",
+          "page": 97
         },
         {
           "id": 40702,
@@ -1968,7 +2391,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جاء المصدر (تكليماً) غير موصوف ولا مضاف لتوكيد الفعل ونفي المجاز (الصفحة 98).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول المطلق)",
+          "page": 98
         },
         {
           "id": 40703,
@@ -1981,7 +2407,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا جاء المصدر موصوفاً بنعت أو مضافاً لم يقتصر على التوكيد بل بين نوع الفعل وهيئته (الصفحة 98).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول المطلق)",
+          "page": 98
         },
         {
           "id": 40704,
@@ -1994,7 +2423,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "دَقَّتَيْنِ مصدر يحدد عدد مرات حدوث الدق وهو منصوب بالياء لأنه مثنى (الصفحة 99).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول المطلق)",
+          "page": 99
         },
         {
           "id": 40705,
@@ -2007,7 +2439,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تنوب كلمتا (كل) و (بعض) عن المفعول المطلق عند إضافتهما إلى المصدر: كُلَّ الاحترامِ نائب مفعول مطلق (الصفحة 100).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول المطلق)",
+          "page": 100
         },
         {
           "id": 40706,
@@ -2020,7 +2455,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا حذف المصدر ونابت عنه صفته عُربت الصفة نائباً عن المفعول المطلق مثل: سرت طويلاً (أي سيراً طويلاً) (الصفحة 100).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول المطلق)",
+          "page": 100
         },
         {
           "id": 40707,
@@ -2033,7 +2471,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ينوب العدد الدال على المصدر عن المفعول المطلق مثل ثمانين جلدة، وأربعين ضربة (الصفحة 101).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول المطلق)",
+          "page": 101
         },
         {
           "id": 40708,
@@ -2046,7 +2487,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "صَبْرَ الكرامِ أضيف المصدر إلى معرفة (الكرام) فبين نوع الصبر المطلوب (الصفحة 98).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المفعول المطلق)",
+          "page": 98
         },
         {
           "id": 40709,
@@ -2059,7 +2503,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المفعول المطلق يرفع توهم المجاز ويؤكد دقة حدوث الفعل ويبين صفته وأعداده بأسلوب بليغ رصين (الصفحة 97).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4072,
+          "topic": "الدرس الأول: المطالعة والنصوص (الحيوان طبيب نفسه)",
+          "page": 97
         },
         {
           "id": 40710,
@@ -2072,7 +2519,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يجوز حذف عامل المفعول المطلق (الفعل) في التراكيب السماعية المشهورة كقولنا: حمداً لله، وسقياً لك، وصبراً جميلاً (الصفحة 102).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4074,
+          "topic": "الدرس الثالث: النص التقويمي (هجرة الحيوانات والطيور)",
+          "page": 102
         }
       ]
     },
@@ -2092,7 +2542,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحال وصف نكرة فضلة منصوب يوضح هيئة صاحب الحال وقت صدور الفعل ويصلح جواباً لأداة الاستفهام (كيف؟) (الصفحة 109).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4082,
+          "topic": "الدرس الأول: المطالعة والنصوص (القرية والنهر)",
+          "page": 109
         },
         {
           "id": 40802,
@@ -2105,7 +2558,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مستبشراً اسم نكرة منصوب يبين هيئة الطالب حين مجيئه، وإذا سألت: كيف جاء الطالب؟ كان الجواب: مستبشراً (الصفحة 110).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 110
         },
         {
           "id": 40803,
@@ -2118,7 +2574,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الأصل في صاحب الحال أن يكون اسماً معرفة (كالعلم أو المعرف بأل أو الضمير) لكي توصف هيئته بالحال النكرة (الصفحة 111).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 111
         },
         {
           "id": 40804,
@@ -2131,7 +2590,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحال (مسرعاً) بيّنت هيئة المفعول به المعرفة (القطار) عند رؤيته؛ لأن القطار هو المسرع في هذه الجملة (الصفحة 111).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 111
         },
         {
           "id": 40805,
@@ -2144,7 +2606,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جملة الحال تحتاج إلى رابط يربطها بصاحب الحال، وأشهر الروابط هي (واو الحال) مثل: وصلتُ والليلُ مقبلٌ (الصفحة 112).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 112
         },
         {
           "id": 40806,
@@ -2157,7 +2622,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القاعدة الذهبية: الجمل وأشباه الجمل بعد النكرات صفات، وبعد المعارف أحوال (الصفحة 113).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 113
         },
         {
           "id": 40807,
@@ -2170,7 +2638,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مسروراتٍ حال منصوبة، ولأنها جمع مؤنث سالم فعلامة نصبها الكسرة نيابة عن الفتحة (الصفحة 110).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 110
         },
         {
           "id": 40808,
@@ -2183,7 +2654,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المثنى ينصب بالياء وتكسر نونه: فصيحَيْنِ حال منصوبة بالياء (الصفحة 110).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 110
         },
         {
           "id": 40809,
@@ -2196,7 +2670,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحال الجامدة تدل على تشبيه أو ترتيب أو سعر وتؤول بمشتق: قاتل أسداً = مشابهاً للأسد في الشجاعة (الصفحة 114).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الحال)",
+          "page": 114
         },
         {
           "id": 40810,
@@ -2209,7 +2686,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "هادئاً بيّنت هيئة النهر وقت جريانه فتصلح جواباً لـ (كيف يجري النهر؟) وتعرب حالاً منصوبة وعلامة نصبها الفتحة الظاهرة (الوحدة الثامنة).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4081,
+          "topic": "المدخل والتمهيد: النهر والحياة ودجلة والفرات",
+          "page": 105
         }
       ]
     },
@@ -2229,7 +2709,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أركان الاستثناء الثلاثة: المستثنى منه (الكل المطروح منه يقع قبل إلا)، أداة الاستثناء (إلا)، والمستثنى (الجزء المخرج يقع بعد إلا) (الصفحة 123).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 123
         },
         {
           "id": 40902,
@@ -2242,7 +2725,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا كان الاستثناء تاماً مثبتاً (حضر الطلابُ إلا زيداً) وجب نصب المستثنى (زيداً) مستثنى منصوباً وجوباً وعلامة نصبه الفتحة (الصفحة 124).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 124
         },
         {
           "id": 40903,
@@ -2255,7 +2741,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في التام المنفي (ما حضر الطلابُ إلا زيداً / زيدٌ) يجوز نصب زيداً على الاستثناء، أو إعرابه بدلاً من الطلاب (مرفوع) (الصفحة 125).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 125
         },
         {
           "id": 40904,
@@ -2268,7 +2757,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في الاستثناء المفرغ (ما محمدٌ إلا رسولٌ) يحذف المستثنى منه وتلغى إلا كأداة حصر ويعرب (رسول) خبراً للمبتدأ بحسب موقعه (الصفحة 126).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 126
         },
         {
           "id": 40905,
@@ -2281,7 +2773,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الاستثناء مفرغ؛ بحذف (ما) و (إلا) يكتمل المعنى الإعرابي: محمدٌ رسولٌ (مبتدأ وخبر) (الصفحة 126).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 126
         },
         {
           "id": 40906,
@@ -2294,7 +2789,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الاستثناء المتصل يكون فيه المستثنى بعضاً حقيقياً من المستثنى منه كإخراج طالب من الطلاب (الصفحة 123).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 123
         },
         {
           "id": 40907,
@@ -2307,7 +2805,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في الاستثناء المنقطع لا ينتمي المستثنى للكل، فالأمتعة ليست من جنس البشر (المسافرين)، وحكمه وجوب النصب دائماً (الصفحة 124).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 124
         },
         {
           "id": 40908,
@@ -2320,7 +2821,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الاستثناء المنقطع حكم المستثنى فيه دائماً وجوب النصب سواء كانت الجملة مثبتة أو منفية (الصفحة 124).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 124
         },
         {
           "id": 40909,
@@ -2333,7 +2837,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الاستثناء مفرغ لأن الكلام منفي والمستثنى منه محذوف، بحذف ما وإلا: نجح المجتهدُ (المجتهد فاعل مرفوع بالضمة) (الصفحة 126).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 126
         },
         {
           "id": 40910,
@@ -2346,7 +2853,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إبليس مستثنى منصوب وجوباً بالفتحة في هذا الاستثناء التام (الصفحة 124).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 4093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
+          "page": 124
         }
       ]
     }
@@ -2368,7 +2878,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النداء أسلوب طلبي يراد به تنبيه المخاطب وإقباله باستخدام حرف نداء مثل (يا، أيا، هيا، أي، الهمزة) (الصفحة 8).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 8
         },
         {
           "id": 50102,
@@ -2381,7 +2894,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أداة النداء (يا) هي أم الباب وأكثرها استعمالاً وتنادي القريب والبعيد (الصفحة 8).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 8
         },
         {
           "id": 50103,
@@ -2394,7 +2910,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المنادى يبنى على الضم (أو الألف في المثنى والواو في الجمع) في محل نصب إذا كان علماً مفرداً أو نكرة مقصودة بالخطاب (الصفحة 9).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 9
         },
         {
           "id": 50104,
@@ -2407,7 +2926,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المنادى المضاف معرب منصوب دائماً، وطالبَ مضاف والعلمِ مضاف إليه مجرور (الصفحة 10).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 10
         },
         {
           "id": 50105,
@@ -2420,7 +2942,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الشبيه بالمضاف يحتاج لمعمول يتمم معناه ويكون منوناً منصوباً: يا قارئاً كتاباً (الصفحة 11).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 11
         },
         {
           "id": 50106,
@@ -2433,7 +2958,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النكرة غير المقصودة تعني شمول النداء لأي فرد دون تعيين كقول الأعمى: يا رجلاً خذ بيدي، وحكمه النصب (الصفحة 10).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 10
         },
         {
           "id": 50107,
@@ -2446,7 +2974,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "لا يجمع حرف النداء مع أل إلا في لفظ الجلالة (يا الله)، وما عداه يتوسط بـ (أيها) أو (أيتها) أو اسم الإشارة (الصفحة 12).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 12
         },
         {
           "id": 50108,
@@ -2459,7 +2990,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قولنا (اللهمَّ) أصله: يا الله، فحُذفت أداة النداء (يا) وعُوِّض عنها بالميم المشددة في الآخر تعظيماً (الصفحة 13).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5014,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على السطر)",
+          "page": 13
         },
         {
           "id": 50109,
@@ -2472,7 +3006,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النكرة المقصودة تبنى على ما ترفع به، وجمع المذكر السالم يرفع بالواو فيبنى على الواو في محل نصب (الصفحة 9).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5013,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (النداء وأنواع المنادى)",
+          "page": 9
         },
         {
           "id": 50110,
@@ -2485,7 +3022,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "موطني منادى مضاف لياء المتكلم، فينصب بفتحة مقدرة منع من ظهورها اشتغال المحل بحركة الكسرة المناسبة للياء (الصفحة 7).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5012,
+          "topic": "الدرس الأول: المطالعة والنصوص (يا مدرك الثارات - تميم البرغوثي)",
+          "page": 7
         }
       ]
     },
@@ -2505,7 +3045,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الاستفهام هو طلب العلم بشيء لم يكن معلوماً من قبل بواسطة حرف أو اسم استفهام (الصفحة 22).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5022,
+          "topic": "الدرس الأول: المطالعة والنصوص (أيهما أوفى؟!)",
+          "page": 22
         },
         {
           "id": 50202,
@@ -2518,7 +3061,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أدوات الاستفهام تنقسم لحرفين هما الهمزة وهل (حرفان مبنيان لا محل لهما من الإعراب)، والبقية كلها أسماء مبنية (الصفحة 23).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 23
         },
         {
           "id": 50203,
@@ -2531,7 +3077,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "استفهام التصديق يطلب به إثبات النسبة أو نفيها ويجاب عنه بنعم أو لا، ويكون بـ (هل) أو بالهمزة الخالية من أم العاطفة (الصفحة 24).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 24
         },
         {
           "id": 50204,
@@ -2544,7 +3093,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "استفهام التصور يطلب به إدراك المفرد وتعيينه ويكون بأسماء الاستفهام جميعاً، أو بالهمزة المقترنة بـ (أم المعادلة) (الصفحة 24).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 24
         },
         {
           "id": 50205,
@@ -2557,7 +3109,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "وجود أم المعادلة العاطفة بعد همزة الاستفهام يحول الاستفهام إلى تصوري يلزم فيه التعيين ولا يجوز فيه نعم ولا (الصفحة 25).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 25
         },
         {
           "id": 50206,
@@ -2570,7 +3125,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "خصائص الهمزة: لها الصدارة على أحرف العطف (أفلا، أوَلم)، وتدخل على الكلام المنفي، وتأتي للتصور، بينما (هل) موجبة للتصديق فقط (الصفحة 26).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 26
         },
         {
           "id": 50207,
@@ -2583,7 +3141,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا كان السؤال منفياً وأردت الإثبات تجيب بـ (بَلَى) لتقول: بلى سافرتُ، ولو قلت: نعم لأكدت النفي (أي نعم لم أسافر) (الصفحة 26).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 26
         },
         {
           "id": 50208,
@@ -2596,7 +3157,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اسم الاستفهام (مَن) يختص بالسؤال عن العاقل، بينما (ما) لغير العاقل (الصفحة 27).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 27
         },
         {
           "id": 50209,
@@ -2609,7 +3173,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "متى تستفهم عن الزمان (متى السفر؟)، وأين تستفهم عن المكان (أين تقع بغداد؟) (الصفحة 28).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 28
         },
         {
           "id": 50210,
@@ -2622,7 +3189,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جميع أسماء الاستفهام مبنية على السكون أو الفتح، إلا (أيُّ) فإنها معربة بحسب موقعها ترفع وتنصب وتجر (الصفحة 29).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5023,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الاستفهام وأدواته)",
+          "page": 29
         }
       ]
     },
@@ -2642,7 +3212,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يبنى الفعل المضارع على السكون إذا اتصلت به نون النسوة: يَكْتُبْنَ فعل مضارع مبني على السكون لاتصاله بنون النسوة (الصفحة 39).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (بناء الفعل المضارع)",
+          "page": 39
         },
         {
           "id": 50302,
@@ -2655,7 +3228,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يبنى المضارع على الفتح مع نون التوكيد المباشرة: واللهِ لأَجْتَهِدَنَّ في دراستي (الصفحة 40).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (بناء الفعل المضارع)",
+          "page": 40
         },
         {
           "id": 50303,
@@ -2668,7 +3244,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يرضعن فعل مضارع مبني على السكون لاتصاله بنون النسوة ونون النسوة فاعل (الصفحة 41).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (بناء الفعل المضارع)",
+          "page": 41
         },
         {
           "id": 50304,
@@ -2681,7 +3260,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أنصرنَّ مبني على الفتح لاتصاله بنون التوكيد الثقيلة التي لا محل لها من الإعراب (الصفحة 42).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (بناء الفعل المضارع)",
+          "page": 42
         },
         {
           "id": 50305,
@@ -2694,7 +3276,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يجب توكيد المضارع بالنون إذا وقع جواباً لقسم، متصلاً بلام القسم، مثبتاً غير منفي، ودالاً على الاستقبال (الصفحة 43).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5033,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (بناء الفعل المضارع)",
+          "page": 43
         },
         {
           "id": 50306,
@@ -2707,7 +3292,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يجوز التوكيد بعد أساليب الطلب كالأمر والنهي: لا تهملَنَّ / لا تهملْ واجبك (الصفحة 44).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5034,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتطرفة بعد ساكن أو متحرك)",
+          "page": 44
         },
         {
           "id": 50307,
@@ -2720,7 +3308,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تُكتب الهمزة المتطرفة منفردة على السطر إذا كانت آخر حرف في الكلمة وكان الحرف الذي قبلها ساكناً (الصفحة 44).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5034,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتطرفة بعد ساكن أو متحرك)",
+          "page": 44
         },
         {
           "id": 50308,
@@ -2733,7 +3324,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا جاءت الهمزة المتطرفة بعد حرف متحرك فإنها تُكتب على الحرف الذي يناسب حركة ما قبلها (الصفحة 44).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5034,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتطرفة بعد ساكن أو متحرك)",
+          "page": 44
         },
         {
           "id": 50309,
@@ -2746,7 +3340,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تُكتب الهمزة المتطرفة على الواو إذا كان ما قبلها مضموماً مثل (يَجْرُؤُ، التَّبَاطُؤُ، لُؤْلُؤ) (الصفحة 44–45).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5034,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتطرفة بعد ساكن أو متحرك)",
+          "page": 44
         },
         {
           "id": 50310,
@@ -2759,7 +3356,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا كان ما قبل الهمزة المتطرفة مكسوراً فإنها تُكتب على كرسي الياء غير المنقوطة (الصفحة 44–45).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5034,
+          "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتطرفة بعد ساكن أو متحرك)",
+          "page": 44
         }
       ]
     },
@@ -2779,7 +3379,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المثنى اسم معرب يدل على اثنين بزيادة صالحة للتجريد وله مفرد يطابقه في اللفظ: كتاب -> كتابانِ / كتابَيْنِ (الصفحة 53).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 53
         },
         {
           "id": 50402,
@@ -2792,7 +3395,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إعراب المثنى بالحروف الفرعية: الألف رفعاً (حضر الطالبانِ)، والياء نصباً وجراً (أكرمت الطالبَيْنِ / مررت بالطالبَيْنِ) (الصفحة 54).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 54
         },
         {
           "id": 50403,
@@ -2805,7 +3411,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الملحق بالمثنى يفقد شرط المفرد المطابق للفظه ويعامل إعرابياً كالمثنى وأشهره: اثنان واثنتان، وكلا وكلتا المضافتان لضمير (الصفحة 55).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 55
         },
         {
           "id": 50404,
@@ -2818,7 +3427,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اثنان واثنتان ملحقان بالمثنى دائماً: حضر اثنانِ، ورأيت اثنينِ، واثنا عشر رجلاً (الصفحة 55).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 55
         },
         {
           "id": 50405,
@@ -2831,7 +3443,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "شرط إعراب كلا وكلتا بالحروف أن تضافا لضمير: نجح الطالبان كلاهما، أما مع الاسم الظاهر فتعربان بالحركات المقدرة كالمقصور (الصفحة 56).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 56
         },
         {
           "id": 50406,
@@ -2844,7 +3459,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عند إضافة (كلا) لاسم ظاهر تعرب بالحركات المقدرة على الألف رفعاً ونصباً وجراً كأي اسم مقصور، وما بعدها مضاف إليه (الصفحة 56).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 56
         },
         {
           "id": 50407,
@@ -2857,7 +3475,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كلا اتصلت بضمير وتتبع المؤكد (الطالبين) المنصوب، فتعرب توكيداً معنوياً منصوباً بالياء لأنه ملحق بالمثنى (الصفحة 57).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 57
         },
         {
           "id": 50408,
@@ -2870,7 +3491,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قاعدة مطردة: تحذف نون المثنى ونون جمع المذكر السالم عند الإضافة: جاء طالبا العلمِ، وغسلتُ يَدَيَّ (الصفحة 58).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5044,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (خواطر مرسلة في الربيع الأزرق)",
+          "page": 58
         },
         {
           "id": 50409,
@@ -2883,7 +3507,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أسماء الإشارة والأسماء الموصولة مبنية جميعها، إلا صيغ التثنية منها (هذان، هاتان، اللذان، اللتان) فإنها تعرب إعراب المثنى (الصفحة 55).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5043,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المثنى والملحق به)",
+          "page": 55
         },
         {
           "id": 50410,
@@ -2896,7 +3523,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تثنية الاسم المفرد الصحيح بزيادة ألف ونون مكسورة رفعاً: الربيعُ -> الربيعانِ (الصفحة 51).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5042,
+          "topic": "الدرس الأول: المطالعة والنصوص (وصف الربيع لأبي تمام)",
+          "page": 51
         }
       ]
     },
@@ -2916,7 +3546,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "سمي سالماً لأن بنية الكلمة المفردة تسلم من التغيير عند الجمع، وتزاد الواو والنون (معلم -> معلّمونَ) وتفتح نونه (الصفحة 65).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5052,
+          "topic": "الدرس الأول: المطالعة والنصوص (رائد الكيمياء جابر بن حيان)",
+          "page": 65
         },
         {
           "id": 50502,
@@ -2929,7 +3562,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يعرب جمع المذكر السالم بالحروف: يرفع بالواو (أفلحَ المؤمنونَ)، وينصب ويجر بالياء (كرّم المعلمُ المجدِّينَ) (الصفحة 66).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المذكر السالم والملحق به)",
+          "page": 66
         },
         {
           "id": 50503,
@@ -2942,7 +3578,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "شروط جمعه سالماً: أن يكون لمذكر عاقل خالياً من التأنيث والتركيب، أو صفة مذكر عاقل خالية من التاء (الصفحة 67).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المذكر السالم والملحق به)",
+          "page": 67
         },
         {
           "id": 50504,
@@ -2955,7 +3594,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الأعلام المذكرة المختومة بالتاء كحمزة وطلحة ومعاوية تجمع بالألف والتاء (طلحات وحمزات) ولا تجمع بالواو والنون (الصفحة 67).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المذكر السالم والملحق به)",
+          "page": 67
         },
         {
           "id": 50505,
@@ -2968,7 +3610,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الملحق بجمع المذكر السالم كلمات تعرب إعرابه وتفقد شروط مفرده وأهمها ألفاظ العقود (عشرون-تسعون) وأولو وبنون (الصفحة 68).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المذكر السالم والملحق به)",
+          "page": 68
         },
         {
           "id": 50506,
@@ -2981,7 +3626,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أولو بمعنى أصحاب، ملحقة بجمع المذكر السالم وتعرب بالواو رفعاً وبالياء نصباً وجراً (الصفحة 69).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المذكر السالم والملحق به)",
+          "page": 69
         },
         {
           "id": 50507,
@@ -2994,7 +3642,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تحذف النون للإضافة كالمثنى، ولا توضع ألف فارقة بعد واو الجمع المضاف لأنها واو إعراب وليست واو جماعة (الصفحة 70).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5053,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المذكر السالم والملحق به)",
+          "page": 70
         },
         {
           "id": 50508,
@@ -3007,7 +3658,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حرف الضاد يخرج من إحدى حافتي اللسان مما يلي الأضراس ويُرسم شبيهاً بحرف الصاد (ولذلك يُقال الضاد أخت الصاد) (الصفحة 74).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5054,
+          "topic": "الدرس الثالث: الإملاء والخط (الضاد والظاء)",
+          "page": 74
         },
         {
           "id": 50509,
@@ -3020,7 +3674,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حرف الظاء يخرج من مقدمة اللسان مع أطراف الثنايا العليا قرب اللثة، ويُرسم شبيهاً بحرف الطاء (الظاء أخت الطاء) (الصفحة 74).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5054,
+          "topic": "الدرس الثالث: الإملاء والخط (الضاد والظاء)",
+          "page": 74
         },
         {
           "id": 50510,
@@ -3033,7 +3690,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الكلمات (الوَظِيفَة، اللَّحْظَة، المُوَاظَبَة، الظُّلْم) من مجموعة الكلمات الشائعة التي تُكتب بحرف الظاء (الصفحة 74–75).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5054,
+          "topic": "الدرس الثالث: الإملاء والخط (الضاد والظاء)",
+          "page": 74
         }
       ]
     },
@@ -3053,7 +3713,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جمع المؤنث السالم يصاغ بزيادة ألف وتاء على المفرد السالم: معلمة -> معلمات، فاطمة -> فاطمات (الصفحة 84).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 84
         },
         {
           "id": 50602,
@@ -3066,7 +3729,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ينفرد جمع المؤنث السالم بأن علامة نصبه الكسرة نيابة عن الفتحة، بينما يرفع بالضمة ويجر بالكسرة كالمعتاد (الصفحة 85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 85
         },
         {
           "id": 50603,
@@ -3079,7 +3745,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المهندساتِ مفعول به منصوب بالكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم، والمخلصاتِ نعت منصوب بالكسرة أيضاً (الصفحة 85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 85
         },
         {
           "id": 50604,
@@ -3092,7 +3761,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الملحق بجمع المؤنث السالم يعامل معاملته الإعرابية وأشهره كلمة (أُولات) بمعنى صاحبات، والأعلام المنتهية بألف وتاء كـ (أذرِعات، عَرَفات، بركات) (الصفحة 86).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 86
         },
         {
           "id": 50605,
@@ -3105,7 +3777,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أُولات ملحقة بجمع المؤنث السالم لأنها لا مفرد لها من لفظها وتعرب بالكسرة نصباً وجراً وبالضمة رفعاً (الصفحة 86).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 86
         },
         {
           "id": 50606,
@@ -3118,7 +3793,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الأعلام المنتهية بألف وتاء تلحق بجمع المؤنث السالم وتعرب بالحركات: هذا عرفاتٌ، وزرتُ عرفاتٍ (الصفحة 87).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 87
         },
         {
           "id": 50607,
@@ -3131,7 +3809,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يجمع بالألف والتاء: الأعلام المؤنثة، والمختوم بالتاء، ومصغر غير العاقل، والمختوم بألف التأنيث المقصورة أو الممدودة (الصفحة 88).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 88
         },
         {
           "id": 50608,
@@ -3144,7 +3825,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "همزة التأنيث الممدودة كصحراء وحمراء تقلب واواً وجوباً عند التثنية والجمع: صحراوات وحمراوات (الصفحة 89).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5064,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (الشمس والغبار)",
+          "page": 89
         },
         {
           "id": 50609,
@@ -3157,7 +3841,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الألف اللينة إذا زادت عن ثلاثة أحرف تقلب ياءً عند جمع المؤنث السالم: مستشفى -> مستشفيات، وذكرى -> ذكريات (الصفحة 89).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5064,
+          "topic": "الدرس الثالث: التعبير والنص التقويمي (الشمس والغبار)",
+          "page": 89
         },
         {
           "id": 50610,
@@ -3170,7 +3857,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إن تنصب الاسم وترفع الخبر؛ الصالحاتِ اسم إن منصوب بالكسرة بدل الفتحة لأنه جمع مؤنث سالم، وقانتاتٌ خبر إن مرفوع بالضمة (الصفحة 85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5063,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع المؤنث السالم والملحق به)",
+          "page": 85
         }
       ]
     },
@@ -3190,7 +3880,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "سمي جمع تكسير لتغير صورة المفرد وكسر ترتيب حروفه كتحويل (كتاب -> كُتُب) بالنقصان و(قلم -> أقلام) بالزيادة و(أسد -> أُسْد) بتغير الحركات (الصفحة 97).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5072,
+          "topic": "الدرس الأول: المطالعة والنصوص (جمال بلادي - باكزه أمين خاكي)",
+          "page": 97
         },
         {
           "id": 50702,
@@ -3203,7 +3896,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جمع التكسير المصروف يعامل معاملة المفرد في الإعراب بالحركات الأصلية مع التنوين (الصفحة 98).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 98
         },
         {
           "id": 50703,
@@ -3216,7 +3912,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يقسم جمع التكسير قياسياً إلى: جمع قلة (أوزانه أربعة) وجمع كثرة (أوزانه كثيرة وصيغ منتهى الجموع) (الصفحة 98).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 98
         },
         {
           "id": 50704,
@@ -3229,7 +3928,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أوزان جموع القلة الأربعة المشهورة: أَفْعُل، أَفْعَال، أَفْعِلَة، وفِعْلَة (الصفحة 99).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 99
         },
         {
           "id": 50705,
@@ -3242,7 +3944,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "وزن أَفْعِلَاء وفُعَلَاء من جموع الكثرة وهو ممنوع من الصرف لانتهاء ألفه بألف التأنيث الممدودة (الصفحة 100).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 100
         },
         {
           "id": 50706,
@@ -3255,7 +3960,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "صيغة منتهى الجموع تمنع من الصرف لعلة واحدة (هي كونها على صيغة منتهى الجموع)، وتأتي على أوزان مفاعل ومفاعيل وفواعل وفواعيل (الصفحة 101).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 101
         },
         {
           "id": 50707,
@@ -3268,7 +3976,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مصابيح على وزن مفاعيل بعد ألف تكسيره ثلاثة أحرف أوسطها ياء ساكنة، فيجر بالفتحة لمنعه من الصرف (الصفحة 101).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 101
         },
         {
           "id": 50708,
@@ -3281,7 +3992,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عصافير وقناديل على وزن فَعَالِيل وهي من صيغ منتهى الجموع (ومثلها على مَفَاعِيل: مَصَابِيح) (الصفحة 101).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 101
         },
         {
           "id": 50709,
@@ -3294,7 +4008,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النجومُ جمع تكسير مفرده نجم وهو فاعل مرفوع بالضمة الظاهرة كالمفرد (الصفحة 98).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 98
         },
         {
           "id": 50710,
@@ -3307,7 +4024,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البساتين والمساكين والشياطين جموع تكسير نونها أصلية وليست جمع مذكر سالماً، وتعرب بالحركات الظاهرة: مضاف إليه مجرور بالكسرة (الصفحة 102).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5073,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (جمع التكسير)",
+          "page": 102
         }
       ]
     },
@@ -3327,7 +4047,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المقصور اسم معرب آخره ألف ثابتة ترسم قائمة (العصا) أو على صورة ياء (الهدى) وتكون حركاته مقدرة للتعذر (الصفحة 110).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5082,
+          "topic": "الدرس الأول: المطالعة والنصوص (نور محمد - فاروق جويدة)",
+          "page": 110
         },
         {
           "id": 50802,
@@ -3340,7 +4063,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الألف حرف مد لا يقبل أي حركة مطلقاً، فتقدر عليه الحركات الثلاث للتعذر (جاء الفتى، رأيت الفتى، مررت بالفتى) (الصفحة 111).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 111
         },
         {
           "id": 50803,
@@ -3353,7 +4079,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المنقوص اسم معرب آخره ياء غير مشددة مكسور ما قبلها مثل المحامي والداعي (الصفحة 112).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 112
         },
         {
           "id": 50804,
@@ -3366,7 +4095,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في المنقوص تقدر الضمة والكسرة للثقل (حضر القاضي، مررت بالقاضي) وتظهر الفتحة لخفتها على الياء: رأيت القاضيَ (الصفحة 112).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 112
         },
         {
           "id": 50805,
@@ -3379,7 +4111,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تحذف ياء المنقوص نكرةً في الرفع والجر: هو قاضٍ (خبر مرفوع بضمة مقدرة على الياء المحذوفة)، وتثبت في النصب: رأيتُ قاضياً (الصفحة 113).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 113
         },
         {
           "id": 50806,
@@ -3392,7 +4127,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الممدود اسم معرب آخره همزة تسبقها ألف مد زائدة وتكون همزته أصلية أو منقلبة أو للتأنيث (الصفحة 114).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 114
         },
         {
           "id": 50807,
@@ -3405,7 +4143,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الهمزة الأصلية تبقى في تصاريف الكلمة: أنشأ يُنشئ إنشاءً، وبدأ يبدأ ابتداءً (الصفحة 115).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 115
         },
         {
           "id": 50808,
@@ -3418,7 +4159,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في سماء أصلها سماو (من يسمو)، وفي بناء أصلها بناي (من يبني) فانقلبتِ الواو والياء همزة بعد ألف المد (الصفحة 115).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 115
         },
         {
           "id": 50809,
@@ -3431,7 +4175,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الممدود المختوم بهمزة تأنيث زائدة يمنع من الصرف: سرتُ في صحراءَ واسعةٍ (الصفحة 115).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 115
         },
         {
           "id": 50810,
@@ -3444,7 +4191,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القاضي اسم منقوص معرف بأل يعرب فاعلاً مرفوعاً بضمة مقدرة على الياء للثقل (الصفحة 112).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5083,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (المنقوص والمقصور والممدود)",
+          "page": 112
         }
       ]
     },
@@ -3464,7 +4214,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الصرف هو التنوين، والاسم الممنوع من الصرف لا ينون، ويجر بالفتحة نيابة عن الكسرة في حالتي التجريد من أل والإضافة (الصفحة 124).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5092,
+          "topic": "الدرس الأول: المطالعة والنصوص (المنطق السليم)",
+          "page": 124
         },
         {
           "id": 50902,
@@ -3477,7 +4230,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يمنع العلم من الصرف إذا كان علماً لمؤنث منتهياً بتاء التأنيث لفظاً ومعنى (الصفحة 125).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 125
         },
         {
           "id": 50903,
@@ -3490,7 +4246,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "هذا العلم مذكر المعنى لكنه مؤنث اللفظ بالتاء فيمنع من الصرف للتأنيث اللفظي (الصفحة 125).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 125
         },
         {
           "id": 50904,
@@ -3503,7 +4262,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جميع أسماء الأنبياء ممنوعة من الصرف للعلمية والعجمة إلا ستة أنبياء مصروفين: محمد وصالح وشعيب (عربية)، ونوح وهود ولوط (ثلاثية ساكنة الوسط) (الصفحة 126).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 126
         },
         {
           "id": 50905,
@@ -3516,7 +4278,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "العلم المركب مزجياً يمنع من الصرف ما لم يختم بـ (ويه) فإنه يبنى على الكسر كسيبويه (الصفحة 126).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 126
         },
         {
           "id": 50906,
@@ -3529,7 +4294,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يمنع العلم إذا جاء على وزن خاص أو غالب في الأفعال مثل: أحمد (أحمدُ الله / جاء أحمدُ) (الصفحة 127).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 127
         },
         {
           "id": 50907,
@@ -3542,7 +4310,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الصفة على وزن فعلان فعلى تمنع من الصرف: رأيت رجلاً عطشانَ، ومررت بغضبانَ (الصفحة 128).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 128
         },
         {
           "id": 50908,
@@ -3555,7 +4326,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كل صفة على وزن أفعل فعلاء تمنع من الصرف وتجر بالفتحة: ثوب أحمرُ، ومررت بفرسٍ أشهبَ (الصفحة 128).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 128
         },
         {
           "id": 50909,
@@ -3568,7 +4342,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يصرف الممنوع من الصرف ويجر بالكسرة في حالتين: إذا دخله أل التعريف، أو أضيف إلى اسم بعده (الصفحة 129).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 129
         },
         {
           "id": 50910,
@@ -3581,7 +4358,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "علماء ممنوع من الصرف لانتهاء ألفه بألف التأنيث الممدودة، ومساجد صيغة منتهى الجموع فكلاهما مجرور بالفتحة لتجردهما من أل والإضافة (الصفحة 129).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 5093,
+          "topic": "الدرس الثاني: قواعد اللغة العربية (الممنوع من الصرف)",
+          "page": 129
         }
       ]
     }
@@ -3603,7 +4383,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المد العارض للسكون يحدث عندما نقف بالسكون على الحرف الأخير من الكلمة وكان الحرف الذي يسبقه حرف مد طبيعي (الصفحة 4).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 4
         },
         {
           "id": 60002,
@@ -3616,7 +4399,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يجوز في المد العارض للسكون ثلاثة أوجه للقارئ: القصر (حركتان)، التوسط (4 حركات)، والإشباع أو الطول (6 حركات) (الصفحة 5).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 5
         },
         {
           "id": 60003,
@@ -3629,7 +4415,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الوقف على كلمة (الْعَالَمِينَ) يسكن النون وقبلها ياء ساكنة مكسور ما قبلها، فيكون مداً عارضاً للسكون مقداره 2 أو 4 أو 6 حركات (الصفحة 5).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 5
         },
         {
           "id": 60004,
@@ -3642,7 +4431,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المد العارض للسكون يثبت وقفاً فقط، أما عند الوصل فيزول السكون وتتحرك النون بالضم فيعود المد طبيعياً بمقدار حركتين (الصفحة 5).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 5
         },
         {
           "id": 60005,
@@ -3655,7 +4447,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الوقف على الكلمتين يحول الميم والنون إلى ساكنتين بعد ياء المد، فينشأ مد عارض للسكون (الصفحة 5).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 5
         },
         {
           "id": 60006,
@@ -3668,7 +4463,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حروف المد الثلاثة بشروط سكونها ومجانسة حركة ما قبلها تجمعها كلمة ﴿نُوحِيهَا﴾ (الصفحة 4).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 4
         },
         {
           "id": 60007,
@@ -3681,7 +4479,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حرفا اللين هما الواو والياء الساكنتان المفتوح ما قبلهما، ويمدان عند الوقف كالعارض للسكون (الصفحة 6).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 6
         },
         {
           "id": 60008,
@@ -3694,7 +4495,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يقدر علماء التجويد زمن الحركة الواحدة بالزمن الذي يستغرقه نطق حرف متحرك (كبسط الإصبع أو ثنيه باعتدال) (الصفحة 4).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 4
         },
         {
           "id": 60009,
@@ -3707,7 +4511,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في ﴿يَعْلَمُونَ﴾ تسبق الواو الساكنة الميم المضمومة، وعند الوقف تسكن النون فيمد حرف الواو مداً عارضاً للسكون (الصفحة 5).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 5
         },
         {
           "id": 60010,
@@ -3720,7 +4527,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "علامة ﴿قلى﴾ تفيد بأن الوقف أرجح وأولى مع صحة الوصل، وعلامة ﴿صلى﴾ تفيد بأن الوصل أولى (الصفحة 6).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6001,
+          "topic": "الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف",
+          "page": 6
         }
       ]
     },
@@ -3740,7 +4550,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النبأ العظيم هو أمر البعث والحساب والجزاء الذي كذب به مشركو قريش واستنكروه وجادلوا فيه النبي ﷺ (الصفحة 9).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6011,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة النبأ",
+          "page": 9
         },
         {
           "id": 60102,
@@ -3753,7 +4566,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "السبات يعني انقطاع الحركة والنشاط ليستريح الجسم ويهدأ الدماغ بعد عناء العمل بالنهار (الصفحة 10).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6011,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة النبأ",
+          "page": 10
         },
         {
           "id": 60103,
@@ -3766,7 +4582,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الجبال كالأوتاد لها جذور غائرة في طبقات الأرض تحفظ توازن قشرة الأرض وتثبتها (الصفحة 10).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6011,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة النبأ",
+          "page": 10
         },
         {
           "id": 60104,
@@ -3779,7 +4598,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المعجزة أمر خارج عن القوانين الطبيعية يجريه الله ليكون برهاناً ساطعاً على صدق نبوة الرسول مع عجز المنكرين عن الإتيان بمثله (الصفحة 14).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6013,
+          "topic": "الدرس الثالث: من الحديث النبوي الشريف - في علامات المنافق",
+          "page": 14
         },
         {
           "id": 60105,
@@ -3792,7 +4614,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يشترط في المعجزة خرق العادة، ومطابقة دعوى النبي، والتحدي مع عجز الأقوام عن معارضتها، وألا تكون بالتعلم كالسحر (الصفحة 15).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6013,
+          "topic": "الدرس الثالث: من الحديث النبوي الشريف - في علامات المنافق",
+          "page": 15
         },
         {
           "id": 60106,
@@ -3805,7 +4630,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القرآن الكريم هو المعجزة الكبرى الخالدة لرسول الله ﷺ الباقية إلى قيام الساعة حجة على العالمين (الصفحة 16).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6014,
+          "topic": "الدرس الرابع: العبادات - الصلاة",
+          "page": 16
         },
         {
           "id": 60107,
@@ -3818,7 +4646,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال رسول الله ﷺ: 'آية المنافق ثلاث: إذا حدّث كذب، وإذا وعد أخلف، وإذا اؤتمن خان' متفق عليه (الصفحة 18).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6014,
+          "topic": "الدرس الرابع: العبادات - الصلاة",
+          "page": 18
         },
         {
           "id": 60108,
@@ -3831,7 +4662,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أركان الصلاة هي الأجزاء الجوهرية (كالنية، وتكبيرة الإحرام، والركوع، والسجود، والقيام مع القدرة) وتبطل الصلاة بنقصانها (الصفحة 21).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6015,
+          "topic": "الدرس الخامس: من السيرة النبوية - فتح مكة ووفاة الرسول (ص)",
+          "page": 21
         },
         {
           "id": 60109,
@@ -3844,7 +4678,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "صلاة الجماعة تفضل صلاة الفذ بـ 27 درجة كما صح في الحديث، وفيها إشاعة للمحبة والتعارف والمساواة (الصفحة 23).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6015,
+          "topic": "الدرس الخامس: من السيرة النبوية - فتح مكة ووفاة الرسول (ص)",
+          "page": 23
         },
         {
           "id": 60110,
@@ -3857,7 +4694,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ضرب النبي ﷺ أروع أمثلة العفو عند المقدرة والرحمة المهداة حين أطلق سراحهم جميعاً دون انتقام، فدخل الناس في دين الله أفواجاً (الصفحة 25).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6016,
+          "topic": "الدرس السادس: التهذيب - آداب عامة",
+          "page": 25
         }
       ]
     },
@@ -3877,7 +4717,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النفس اللوامة نفس شريفة يقظة تلوم صاحبها على الخير لِمَ لم يستكثر منه، وعلى الشر لمَ فعله وتدفعه للتوبة (الصفحة 32).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6021,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة القيامة",
+          "page": 32
         },
         {
           "id": 60202,
@@ -3890,7 +4733,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البنان أطراف الأصابع بما تحمله من بصمات فريدة اكتشف العلم الحديث استحالة تطابقها بين شخصين حتى التوائم المتماثلة (الصفحة 33).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6021,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة القيامة",
+          "page": 33
         },
         {
           "id": 60203,
@@ -3903,7 +4749,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ناضرة بالضاد من النضارة والحسن والبهجة، ناظرة بالظاء من النظر والرؤية، وهو أعظم نعيم أهل الجنة (الصفحة 34).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6021,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة القيامة",
+          "page": 34
         },
         {
           "id": 60204,
@@ -3916,7 +4765,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "انشق القمر للنبي في مكة حتى رأى الناس جبل حراء بين فلقتي القمر فكانت معجزة حسية باهرة شهدها أهل مكة والقوافل (الصفحة 38).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6023,
+          "topic": "الدرس الثالث: من الحديث النبوي الشريف - في الأمر بالمعروف والنهي عن المنكر",
+          "page": 38
         },
         {
           "id": 60205,
@@ -3929,7 +4781,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال تعالى: ﴿كُنْتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ تَأْمُرُونَ بِالْمَعْرُوفِ وَتَنْهَوْنَ عَنِ الْمُنْكَرِ﴾ وهو حماية للأخلاق العامة (الصفحة 41).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6024,
+          "topic": "الدرس الرابع: العبادات - 1. صلاة الجماعة 2. صلاة الليل",
+          "page": 41
         },
         {
           "id": 60206,
@@ -3942,7 +4797,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "درجات إنكار المنكر تكون بالحكمة والقدرة والمسؤولية: باليد لولي الأمر، وباللسان بالحوار والنصح، وبالقلب بكراهية المعصية (الصفحة 42).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6024,
+          "topic": "الدرس الرابع: العبادات - 1. صلاة الجماعة 2. صلاة الليل",
+          "page": 42
         },
         {
           "id": 60207,
@@ -3955,7 +4813,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "صلاة الليل دأب الصالحين وقربة إلى الله ومطردة للداء عن الجسد ونور في القبر ومقام محمود للمؤمن (الصفحة 45).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6025,
+          "topic": "الدرس الخامس: من السيرة النبوية - أخلاق رسول الله (صلى الله عليه وآله وسلم)",
+          "page": 45
         },
         {
           "id": 60208,
@@ -3968,7 +4829,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في سورة القلم وصف الله نبيه الكريم بالخلق العظيم، وسئلت عائشة رضي الله عنها عن خلقه فقالت: 'كان خلقه القرآن' (الصفحة 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6025,
+          "topic": "الدرس الخامس: من السيرة النبوية - أخلاق رسول الله (صلى الله عليه وآله وسلم)",
+          "page": 48
         },
         {
           "id": 60209,
@@ -3981,7 +4845,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كان النبي ﷺ في غاية التواضع والبشر، يحلب شاته ويخدم أهله ويمازح الأطفال ويعود المساكين ويقبل عذر المعتذر (الصفحة 49).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6025,
+          "topic": "الدرس الخامس: من السيرة النبوية - أخلاق رسول الله (صلى الله عليه وآله وسلم)",
+          "page": 49
         },
         {
           "id": 60210,
@@ -3994,7 +4861,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "علمنا الإسلام آداب المجلس والاستئذان، والابتسامة صدقة، وخفض الصوت أدب قرآني ﴿وَاغْضُضْ مِنْ صَوْتِكَ﴾ (الصفحة 51).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6026,
+          "topic": "الدرس السادس: التهذيب - آداب شخصية",
+          "page": 51
         }
       ]
     },
@@ -4014,7 +4884,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المزمل هو الملتف بثيابه حين نزل عليه الوحي في أول الأمر فقال: زملوني زملوني دثروني دثروني (الصفحة 54).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6031,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة المزمل",
+          "page": 54
         },
         {
           "id": 60302,
@@ -4027,7 +4900,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الترتيل هو الترسل في القراءة والتأني وإخراج الحروف من مخارجها وتدبر الآيات للاتعاظ والخشوع (الصفحة 55).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6031,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة المزمل",
+          "page": 55
         },
         {
           "id": 60303,
@@ -4040,7 +4916,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أيد الله كليمه موسى (ع) بالآيات التسع البينات وأعظمها العصا واليد البيضاء وانفلاق البحر لنجاة بني إسرائيل (الصفحة 59).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6032,
+          "topic": "الدرس الثاني: معجزات سيدنا موسى (عليه السلام)",
+          "page": 59
         },
         {
           "id": 60304,
@@ -4053,7 +4932,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال رسول الله ﷺ: 'كل المسلم على المسلم حرام: دمه، وماله، وعرضه'، فحرم الاعتداء على حياة الإنسان وكرامته وممتلكاته (الصفحة 62).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6033,
+          "topic": "الدرس الثالث: من الحديث النبوي الشريف - حرمة المسلم",
+          "page": 62
         },
         {
           "id": 60305,
@@ -4066,7 +4948,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تشرع صلاة الآيات (الكسوف والخسوف) لترسيخ أن الشمس والقمر آيتان من آيات الله لا ينكسفان لموت أحد ولا لحياته بل للتذكير والتضرع (الصفحة 65).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6034,
+          "topic": "الدرس الرابع: العبادات - صلاة الآيات (الكسوف والخسوف)",
+          "page": 65
         },
         {
           "id": 60306,
@@ -4079,7 +4964,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تتميز صلاة الكسوف والآيات بتكرار الركوع في الركعة الواحدة وتطويل القراءة والتسبيح استشعاراً لعظمة الله وقدرته (الصفحة 66).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 6034,
+          "topic": "الدرس الرابع: العبادات - صلاة الآيات (الكسوف والخسوف)",
+          "page": 66
         },
         {
           "id": 60307,
@@ -4092,7 +4980,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "خديجة رضي الله عنها هي سيدة نساء قريش وفضليات أهل الجنة، ناصرت النبي ﷺ ودعمته بقلبها وثروتها وبشرها جبريل ببيت في الجنة من قصب (الصفحة 69).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6035,
+          "topic": "الدرس الخامس: من السيرة والتراجم - 1. أمهات المؤمنين (رض) 2. عمر بن الخطاب (رض)",
+          "page": 69
         },
         {
           "id": 60308,
@@ -4105,7 +4996,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفاروق عمر بن الخطاب (رض) كان عنواناً للعدل والزهد وإقامة الحق وتوسعت في عهده الفتوحات وأرسى الدواوين (الصفحة 71).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6035,
+          "topic": "الدرس الخامس: من السيرة والتراجم - 1. أمهات المؤمنين (رض) 2. عمر بن الخطاب (رض)",
+          "page": 71
         },
         {
           "id": 60309,
@@ -4118,7 +5012,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال تعالى في مدح الأنصار: ﴿وَيُؤْثِرُونَ عَلَى أَنْفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ﴾ وهو ذروة الكرم والتضحية والتكافل (الصفحة 74).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6035,
+          "topic": "الدرس الخامس: من السيرة والتراجم - 1. أمهات المؤمنين (رض) 2. عمر بن الخطاب (رض)",
+          "page": 74
         },
         {
           "id": 60310,
@@ -4131,7 +5028,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قيام الليل بعد النوم يجمع القلب ويزيل شواغل النهار فيكون اللسان والقلب متواطئين خاشعين متدبرين للذكر (الصفحة 55).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 6031,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة المزمل",
+          "page": 55
         }
       ]
     },
@@ -4151,7 +5051,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "صلاة الجمعة فريضة وسماع خطبتيها واجب، ويحرم البيع والشراء بعد الأذان الثاني لتفرغ المسلمين للذكر والموعظة (الصفحة 80).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6041,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة الجمعة",
+          "page": 80
         },
         {
           "id": 60402,
@@ -4164,7 +5067,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "السفر هو الكتاب الكبير، والمثل تصوير شنيع لمن يحمل العلم الشريف ولا يفهمه ولا يعمل بمقتضاه كالحمار يحمل كتباً ولا يدري ما فيها (الصفحة 81).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6041,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة الجمعة",
+          "page": 81
         },
         {
           "id": 60403,
@@ -4177,7 +5083,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أيد الله المسيح عيسى (ع) بمعجزات باهرة في الطب وإحياء الموتى وإبراء العاهات المستعصية كلها مقترنة بقوله (بإذن الله) دلالة على عبوديته لله (الصفحة 84).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6042,
+          "topic": "الدرس الثاني: معجزات سيدنا عيسى (عليه السلام)",
+          "page": 84
         },
         {
           "id": 60404,
@@ -4190,7 +5099,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الصيام ركن من أركان الإسلام وهو إمساك تعبدي عن المفطرات من الفجر للمغرب بنية خالصة لله تعالى (الصفحة 87).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6044,
+          "topic": "الدرس الرابع: العبادات - الصوم",
+          "page": 87
         },
         {
           "id": 60405,
@@ -4203,7 +5115,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يبطل الصوم بما يدخل الجوف عمداً من طعام وشراب، أما من أكل أو شرب ناسياً فإنما أطعمه الله وسقاه وصومه صحيح (الصفحة 89).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6044,
+          "topic": "الدرس الرابع: العبادات - الصوم",
+          "page": 89
         },
         {
           "id": 60406,
@@ -4216,7 +5131,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عثمان بن عفان (رض) استحق لقب ذي النورين لزواجه من ابنتي النبي رقية وأم كلثوم، وكان جواداً حييّاً تستحيي منه الملائكة (الصفحة 91).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6045,
+          "topic": "الدرس الخامس: من السيرة والتراجم - 1. عثمان بن عفان (رض) 2. جعفر بن أبي طالب (رض)",
+          "page": 91
         },
         {
           "id": 60407,
@@ -4229,7 +5147,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جعفر الطيار ابن عم النبي دافع عن الإسلام أمام النجاشي واستشهد بطلاً في مؤتة وبشره النبي بجناحين يطير بهما مع الملائكة في الجنة (الصفحة 93).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6045,
+          "topic": "الدرس الخامس: من السيرة والتراجم - 1. عثمان بن عفان (رض) 2. جعفر بن أبي طالب (رض)",
+          "page": 93
         },
         {
           "id": 60408,
@@ -4242,7 +5163,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الإسراف زيادة في المباح كالطعام واللباس، والتبذير إنفاق في غير وجه حق كالمحرمات والرياء والمبذرون إخوان الشياطين (الصفحة 96).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 6045,
+          "topic": "الدرس الخامس: من السيرة والتراجم - 1. عثمان بن عفان (رض) 2. جعفر بن أبي طالب (رض)",
+          "page": 96
         },
         {
           "id": 60409,
@@ -4255,7 +5179,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حسن الخلق ولين الجانب وسماحة النفس هي أثقل ما يوضع في ميزان العبد المؤمن وأقرب الطرق لمرافقة النبي ﷺ (الصفحة 97).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6046,
+          "topic": "الدرس السادس: التهذيب - الإسراف والتبذير",
+          "page": 97
         },
         {
           "id": 60410,
@@ -4268,7 +5195,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "دين الإسلام يسر ورفع للحرج، فمن كان مريضاً أو على سفر فله الفطر وعليه قضاء الأيام التي أفطرها حين يصح ويقيم (الصفحة 88).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6044,
+          "topic": "الدرس الرابع: العبادات - الصوم",
+          "page": 88
         }
       ]
     },
@@ -4288,7 +5218,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المقت هو أشد البغض، والله يبغض من يدعي الاستعداد للتضحية والعمل الصالح ثم يخالف فعله قوله عند الامتحان (الصفحة 102).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6051,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة الصف",
+          "page": 102
         },
         {
           "id": 60502,
@@ -4301,7 +5234,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التجارة الرابحة الخالدة هي الإيمان بالله ورسوله وبذل المال والنفس في نصرة دين الله ونيل مغفرة الذنوب وجنات عدن (الصفحة 104).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6051,
+          "topic": "الدرس الأول: من القرآن الكريم - سورة الصف",
+          "page": 104
         },
         {
           "id": 60503,
@@ -4314,7 +5250,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أقسم أبناء صاحب البستان أن يصرمنها مصبحين دون أن يستثنوا حق الفقراء، فطاف عليها طائف من ربك فأصبحت كالصريم عقاباً لبخلهم (الصفحة 106).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6052,
+          "topic": "الدرس الثاني: قصة أصحاب البستان",
+          "page": 106
         },
         {
           "id": 60504,
@@ -4327,7 +5266,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قاعدة فقهية كلية: الضرر يزال، ويحرم على المسلم الإضرار بغيره أو مقابلة الإساءة بالعدوان والجور (الصفحة 108).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6053,
+          "topic": "الدرس الثالث: من الحديث النبوي الشريف - في منع الضرر",
+          "page": 108
         },
         {
           "id": 60505,
@@ -4340,7 +5282,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "سجود التلاوة سنة مؤكدة يخر فيها القارئ والسامع ساجداً لله خضوعاً عند المرور بآيات السجود (الصفحة 110).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6053,
+          "topic": "الدرس الثالث: من الحديث النبوي الشريف - في منع الضرر",
+          "page": 110
         },
         {
           "id": 60506,
@@ -4353,7 +5298,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "سجود الشكر مستحب عند حدوث ما يسر العبد كشفاء مريض أو نجاح أو سلامة من حادث اعترافاً بفضل الله (الصفحة 111).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6054,
+          "topic": "الدرس الرابع: العبادات - السجود لله تعالى",
+          "page": 111
         },
         {
           "id": 60507,
@@ -4366,7 +5314,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "شقت أسماء رضي الله عنها نطاقها نصفين لتربط بهما سفرة الطعام وقربة الماء فدعا لها النبي ﷺ بنطاقين في الجنة (الصفحة 113).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6055,
+          "topic": "الدرس الخامس: من السير والتراجم - 1. أسماء بنت أبي بكر (رض) 2. جليبيب الأنصاري (رض)",
+          "page": 113
         },
         {
           "id": 60508,
@@ -4379,7 +5330,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كان جليبيب فقيراً لا نسب عريض له في الجاهلية، لكن رسول الله ﷺ احتضنه ورفع شأنه وأعلن أنه منه دلالة على قدسية كرامة الإنسان بالإيمان (الصفحة 115).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 6055,
+          "topic": "الدرس الخامس: من السير والتراجم - 1. أسماء بنت أبي بكر (رض) 2. جليبيب الأنصاري (رض)",
+          "page": 115
         },
         {
           "id": 60509,
@@ -4392,7 +5346,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال رسول الله ﷺ: 'من أحب أن يبسط له في رزقه ويُنسأ له في أثره فليصل رحمه' فقطيعة الرحم من كبائر الذنوب (الصفحة 117).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 6056,
+          "topic": "الدرس السادس: التهذيب - صلة الرحم",
+          "page": 117
         },
         {
           "id": 60510,
@@ -4405,7 +5362,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المكافئ يرد الزيارة بالزيارة، أما قمة الفضل أن تصل من قطعك وتعفو عمن ظلمك وتبادر بالإحسان لوجه الله تعالى (الصفحة 118).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 6056,
+          "topic": "الدرس السادس: التهذيب - صلة الرحم",
+          "page": 118
         }
       ]
     }
@@ -4427,7 +5387,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحركة هي تغير مستمر في موقع الجسم بالنسبة إلى نقطة ثابتة تُعرف بنقطة الإسناد (الصفحة 11).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7012,
+          "topic": "الدرس الثاني: الحركة وأنواعها ومسار الحركة",
+          "page": 11
         },
         {
           "id": 70102,
@@ -4440,7 +5403,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الإزاحة كمية اتجاهية تعبر عن أقصر مسار مستقيم بين نقطتي البداية والنهاية باتجاه محدد، بينما المسافة والانطلاق والكتلة كميات مقدارية (الصفحة 15).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7013,
+          "topic": "الدرس الثالث: وصف الحركة (المسافة، الإزاحة، السرعة، الانطلاق، والتعجيل)",
+          "page": 15
         },
         {
           "id": 70103,
@@ -4453,7 +5419,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "معدل الانطلاق = المسافة الكلية / الزمن الكلي = 180 km / 3 h = 60 km/h (الصفحة 17).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7013,
+          "topic": "الدرس الثالث: وصف الحركة (المسافة، الإزاحة، السرعة، الانطلاق، والتعجيل)",
+          "page": 17
         },
         {
           "id": 70104,
@@ -4466,7 +5435,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التعجيل (a) هو المعدل الزمني لتغير السرعة: a = Δv / t ويقاس بوحدة m/s² (الصفحة 18).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7013,
+          "topic": "الدرس الثالث: وصف الحركة (المسافة، الإزاحة، السرعة، الانطلاق، والتعجيل)",
+          "page": 18
         },
         {
           "id": 70105,
@@ -4479,7 +5451,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحركة الدورانية هي حركة الجسم حول محور ثابت يمر في داخله كدوران المروحة أو دوران الأرض حول محورها (الصفحة 13).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7012,
+          "topic": "الدرس الثاني: الحركة وأنواعها ومسار الحركة",
+          "page": 13
         },
         {
           "id": 70106,
@@ -4492,7 +5467,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "بما أن الجسم عاد إلى نقطة بدايته، فإن نقطة البداية ونقطة النهاية متطابقتان فتكون الإزاحة الكلية صفراً (بينما المسافة الكلية 80 m) (الصفحة 15).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7013,
+          "topic": "الدرس الثالث: وصف الحركة (المسافة، الإزاحة، السرعة، الانطلاق، والتعجيل)",
+          "page": 15
         },
         {
           "id": 70107,
@@ -4505,7 +5483,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القدمة ذات الورنية والمايكروميتر تستخدم لقياس الأبعاد الدقيقة والصغيرة والقطر الداخلي والخارجي بدقة (الصفحة 8).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7011,
+          "topic": "الدرس الأول: القياس وأدواته والنظام الدولي للوحدات",
+          "page": 8
         },
         {
           "id": 70108,
@@ -4518,7 +5499,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الوحدة الأساسية للزمن في النظام الدولي (SI) هي الثانية (s) (الصفحة 9).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7011,
+          "topic": "الدرس الأول: القياس وأدواته والنظام الدولي للوحدات",
+          "page": 9
         },
         {
           "id": 70109,
@@ -4531,7 +5515,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البادئة مايكرو (µ) تساوي 10⁻⁶، بينما الملي 10⁻³ والنانو 10⁻⁹ والكيلو 10³ (الصفحة 10).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7011,
+          "topic": "الدرس الأول: القياس وأدواته والنظام الدولي للوحدات",
+          "page": 10
         },
         {
           "id": 70110,
@@ -4544,7 +5531,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حركة البندول حركة دورية اهتزازية تتكرر في فترات زمنية متساوية على جانبي موضع استقراره (الصفحة 13).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7012,
+          "topic": "الدرس الثاني: الحركة وأنواعها ومسار الحركة",
+          "page": 13
         }
       ]
     },
@@ -4564,7 +5554,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قانون نيوتن الأول يسمى قانون القصور الذاتي، ويعني عجز الجسم الذاتي عن تغيير حالته الحركية بمفرده (الصفحة 25).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7021,
+          "topic": "الدرس الأول: قوانين الحركة لنيوتن (القانون الأول، الثاني، والثالث)",
+          "page": 25
         },
         {
           "id": 70202,
@@ -4577,7 +5570,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القوة المحصلة المؤثرة في جسم تساوي حاصل ضرب كتلته في تعجيله الخطي: F = m · a (الصفحة 26).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7021,
+          "topic": "الدرس الأول: قوانين الحركة لنيوتن (القانون الأول، الثاني، والثالث)",
+          "page": 26
         },
         {
           "id": 70203,
@@ -4590,7 +5586,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "F = m · a = 5 kg × 4 m/s² = 20 N (نيوتن) (الصفحة 26).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7021,
+          "topic": "الدرس الأول: قوانين الحركة لنيوتن (القانون الأول، الثاني، والثالث)",
+          "page": 26
         },
         {
           "id": 70204,
@@ -4603,7 +5602,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يقاوم الراكب التوقف المفاجئ بفعل قصوره الذاتي واستمرار جسمه في الحركة للأمام بالسرعة السابقة للحافلة (الصفحة 25).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7021,
+          "topic": "الدرس الأول: قوانين الحركة لنيوتن (القانون الأول، الثاني، والثالث)",
+          "page": 25
         },
         {
           "id": 70205,
@@ -4616,7 +5618,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قانون نيوتن الثالث: لكل فعل رد فعل يساويه في المقدار ويعاكسه في الاتجاه ويقعان على خط فعل واحد ويؤثران في جسمين مختلفين (الصفحة 27).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7022,
+          "topic": "الدرس الثاني: الجاذبية والحركة (الجاذبية، الوزن، والسقوط الحر)",
+          "page": 27
         },
         {
           "id": 70206,
@@ -4629,7 +5634,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اندفاع الغازات للأسفل (فعل) يولد رد فعل مساوٍ له يدفع الصاروخ بقوة نحو الأعلى (الصفحة 27).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7022,
+          "topic": "الدرس الثاني: الجاذبية والحركة (الجاذبية، الوزن، والسقوط الحر)",
+          "page": 27
         },
         {
           "id": 70207,
@@ -4642,7 +5650,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الكتلة مقدار ما يحتويه الجسم من مادة وهي ثابتة بوحدة kg، بينما الوزن قوة جذب الأرض للجسم w = m·g متغيرة وتقاس بالنيوتن N (الصفحة 28).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7022,
+          "topic": "الدرس الثاني: الجاذبية والحركة (الجاذبية، الوزن، والسقوط الحر)",
+          "page": 28
         },
         {
           "id": 70208,
@@ -4655,7 +5666,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الوزن w = m · g = 10 kg × 9.8 m/s² = 98 N (الصفحة 28).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7022,
+          "topic": "الدرس الثاني: الجاذبية والحركة (الجاذبية، الوزن، والسقوط الحر)",
+          "page": 28
         },
         {
           "id": 70209,
@@ -4668,7 +5682,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يقاس وزن الجسم (قوة الجاذبية) باستخدام القبان الحلزوني بوحدة النيوتن (الصفحة 28).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7022,
+          "topic": "الدرس الثاني: الجاذبية والحركة (الجاذبية، الوزن، والسقوط الحر)",
+          "page": 28
         },
         {
           "id": 70210,
@@ -4681,7 +5698,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قانون الجذب العام: F = G · (m₁ · m₂) / d² تتناسب طردياً مع الكتلتين وعكسياً مع مربع البعد (الصفحة 29).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7022,
+          "topic": "الدرس الثاني: الجاذبية والحركة (الجاذبية، الوزن، والسقوط الحر)",
+          "page": 29
         }
       ]
     },
@@ -4701,7 +5721,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الشغل الفيزيائي يتطلب قوة وإزاحة تؤثر في اتجاه تلك القوة: W = F · x (الصفحة 35).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7031,
+          "topic": "الدرس الأول: الشغل والقدرة وحساباتهما",
+          "page": 35
         },
         {
           "id": 70302,
@@ -4714,7 +5737,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الشغل والطاقة يقاسان بوحدة الجول (J)، والجول الواحد يكافئ N · m (الصفحة 35).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7031,
+          "topic": "الدرس الأول: الشغل والقدرة وحساباتهما",
+          "page": 35
         },
         {
           "id": 70303,
@@ -4727,7 +5753,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الشغل W = F · x = 40 N × 2 m = 80 J (الصفحة 36).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7031,
+          "topic": "الدرس الأول: الشغل والقدرة وحساباتهما",
+          "page": 36
         },
         {
           "id": 70304,
@@ -4740,7 +5769,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القدرة هي المعدل الزمني لإنجاز الشغل وتقاس بوحدة الواط (Watt = J/s) (الصفحة 37).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7031,
+          "topic": "الدرس الأول: الشغل والقدرة وحساباتهما",
+          "page": 37
         },
         {
           "id": 70305,
@@ -4753,7 +5785,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القدرة P = W / t = 36000 J / 120 s = 300 Watt (الصفحة 37).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7031,
+          "topic": "الدرس الأول: الشغل والقدرة وحساباتهما",
+          "page": 37
         },
         {
           "id": 70306,
@@ -4766,7 +5801,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القدرة الحصانية الواحدة (1 hp) تعادل 746 واط (الصفحة 38).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7031,
+          "topic": "الدرس الأول: الشغل والقدرة وحساباتهما",
+          "page": 38
         },
         {
           "id": 70307,
@@ -4779,7 +5817,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الطاقة الحركية تساوي نصف الكتلة في مربع السرعة: KE = ½ m v² (الصفحة 40).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7032,
+          "topic": "الدرس الثاني: الطاقة وأشكالها وتحولاتها وقانون حفظ الطاقة",
+          "page": 40
         },
         {
           "id": 70308,
@@ -4792,7 +5833,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "KE = ½ · 1000 · (10)² = 500 · 100 = 50,000 J (الصفحة 40).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7032,
+          "topic": "الدرس الثاني: الطاقة وأشكالها وتحولاتها وقانون حفظ الطاقة",
+          "page": 40
         },
         {
           "id": 70309,
@@ -4805,7 +5849,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الطاقة الكامنة التثاقلية PE = m · g · h تعتمد على الكتلة والتعجيل الأرضي والارتفاع الرأسي (الصفحة 41).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7032,
+          "topic": "الدرس الثاني: الطاقة وأشكالها وتحولاتها وقانون حفظ الطاقة",
+          "page": 41
         },
         {
           "id": 70310,
@@ -4818,7 +5865,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قانون حفظ الطاقة نص أساسي يؤكد أن الطاقة لا تفنى ولا تستحدث وإنما تتحول من صورة إلى أخرى ويبقى المجموع ثابتاً (الصفحة 42).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7032,
+          "topic": "الدرس الثاني: الطاقة وأشكالها وتحولاتها وقانون حفظ الطاقة",
+          "page": 42
         }
       ]
     },
@@ -4838,7 +5888,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الآلة البسيطة أداة تساعد على إنجاز الشغل بسهولة إما بربح قوة أو ربح سرعة أو تغيير اتجاه القوة (الصفحة 47).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7041,
+          "topic": "الدرس الأول: العتلات وأنواعها الثلاث وقانون العتلات",
+          "page": 47
         },
         {
           "id": 70402,
@@ -4851,7 +5904,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قانون العتلات الأساسي: القوة × ذراع القوة = المقاومة × ذراع المقاومة (F₁ · d₁ = F₂ · d₂) (الصفحة 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7041,
+          "topic": "الدرس الأول: العتلات وأنواعها الثلاث وقانون العتلات",
+          "page": 48
         },
         {
           "id": 70403,
@@ -4864,7 +5920,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفائدة الميكانيكية = الحمل (المقاومة) / الجهد (القوة) = F₂ / F₁ (الصفحة 48).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7041,
+          "topic": "الدرس الأول: العتلات وأنواعها الثلاث وقانون العتلات",
+          "page": 48
         },
         {
           "id": 70404,
@@ -4877,7 +5936,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عتلة النوع الأول يقع فيها المرتكز في الوسط بين نقطة تأثير القوة ونقطة تأثير المقاومة كالمقص والميزان ذي الكفتين (الصفحة 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7041,
+          "topic": "الدرس الأول: العتلات وأنواعها الثلاث وقانون العتلات",
+          "page": 48
         },
         {
           "id": 70405,
@@ -4890,7 +5952,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في عتلة النوع الثاني تقع المقاومة في الوسط، فيكون ذراع القوة دائماً أطول من ذراع المقاومة مما يعطي ربح قوة دائماً أكبر من 1 (الصفحة 49).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7042,
+          "topic": "الدرس الثاني: السطح المائل، البريمة، الإسفين، العجلة والمحور، البكرة، وكفاءة الآلة",
+          "page": 49
         },
         {
           "id": 70406,
@@ -4903,7 +5968,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عتلة النوع الثالث تقع فيها القوة بين المرتكز والمقاومة، ويكون ذراع المقاومة أطول من ذراع القوة فتعطي ربح سرعة (الصفحة 50).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7042,
+          "topic": "الدرس الثاني: السطح المائل، البريمة، الإسفين، العجلة والمحور، البكرة، وكفاءة الآلة",
+          "page": 50
         },
         {
           "id": 70407,
@@ -4916,7 +5984,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البكرة الثابتة فائدتها الميكانيكية MA = 1، وتستخدم فقط لتغيير اتجاه القوة وجعل السحب للأسفل أسهل (الصفحة 52).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7042,
+          "topic": "الدرس الثاني: السطح المائل، البريمة، الإسفين، العجلة والمحور، البكرة، وكفاءة الآلة",
+          "page": 52
         },
         {
           "id": 70408,
@@ -4929,7 +6000,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البريمة سطح مائل ملفوف لولبياً حول أسطوانة، والمسافة بين سنين متتاليين تسمى خطوة البريمة (الصفحة 51).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7042,
+          "topic": "الدرس الثاني: السطح المائل، البريمة، الإسفين، العجلة والمحور، البكرة، وكفاءة الآلة",
+          "page": 51
         },
         {
           "id": 70409,
@@ -4942,7 +6016,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الإسفين آلة بسيطة تتكون من سطحين مائلين ملتقيين يُستخدمان لفصل الأجسام أو شقها (الصفحة 51).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7042,
+          "topic": "الدرس الثاني: السطح المائل، البريمة، الإسفين، العجلة والمحور، البكرة، وكفاءة الآلة",
+          "page": 51
         },
         {
           "id": 70410,
@@ -4955,7 +6032,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كفاءة أي آلة حقيقية أقل من 100% لتحول جزء من الطاقة الداخلة إلى طاقة حرارية غير مفيدة بفعل الاحتكاك بين أجزائها (الصفحة 54).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7043,
+          "topic": "مراجعة الفصل الرابع: الآلات البسيطة ومسائل الفائدة الميكانيكية والكفاءة",
+          "page": 54
         }
       ]
     },
@@ -4975,7 +6055,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الموجات المستعرضة تهتز فيها جزيئات الوسط باتجاه عمودي على خط انتشار الموجة وتتألف من قمم وقيعان كموجات الحبل والماء (الصفحة 58).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7051,
+          "topic": "الدرس الأول: الحركة الموجية وخواص وأنواع الموجات",
+          "page": 58
         },
         {
           "id": 70502,
@@ -4988,7 +6071,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الصوت موجة ميكانيكية طولية تهتز فيها جزيئات الهواء موازية لخط انتشارها مكونة مناطق تضاغط وتخلخل (الصفحة 59).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7051,
+          "topic": "الدرس الأول: الحركة الموجية وخواص وأنواع الموجات",
+          "page": 59
         },
         {
           "id": 70503,
@@ -5001,7 +6087,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "سرعة انتشار الموجة تساوي الطول الموجي مضروباً في التردد: v = λ · f (الصفحة 60).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7051,
+          "topic": "الدرس الأول: الحركة الموجية وخواص وأنواع الموجات",
+          "page": 60
         },
         {
           "id": 70504,
@@ -5014,7 +6103,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "السرعة v = λ · f = 1.7 m × 200 s⁻¹ = 340 m/s (الصفحة 60).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7051,
+          "topic": "الدرس الأول: الحركة الموجية وخواص وأنواع الموجات",
+          "page": 60
         },
         {
           "id": 70505,
@@ -5027,7 +6119,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ينتقل الصوت أسرع ما يمكن في المواد الصلبة لتقارب جزيئاتها وقوة الترابط بينها، ثم السوائل، وأبطأ في الغازات، ولا ينتقل في الفراغ (الصفحة 62).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7052,
+          "topic": "الدرس الثاني: الصوت وخصائصه وسرعته والصدى وتطبيقاته",
+          "page": 62
         },
         {
           "id": 70506,
@@ -5040,7 +6135,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "درجة الصوت خاصية تعتمد على تردد الموجة، فالتردد العالي يعطي صوتاً حاداً كصوت المرأة والبلبل، والتردد المنخفض يعطي صوتاً غليظاً كصوت الرجل (الصفحة 63).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7052,
+          "topic": "الدرس الثاني: الصوت وخصائصه وسرعته والصدى وتطبيقاته",
+          "page": 63
         },
         {
           "id": 70507,
@@ -5053,7 +6151,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "لكي تميز الأذن البشرية بين الصوت الأصلي والصوت المرتد يلزم فاصل زمني 0.1 s على الأقل، مما يتطلب مسافة عاكسة لا تقل عن 17 m تقريباً في الهواء (الصفحة 65).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7052,
+          "topic": "الدرس الثاني: الصوت وخصائصه وسرعته والصدى وتطبيقاته",
+          "page": 65
         },
         {
           "id": 70508,
@@ -5066,7 +6167,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الموجات فوق الصوتية هي موجات ميكانيكية بترددات تفوق حد السمع البشري (أعلى من 20 kHz) وتستخدم بالطب والسونار وحساب الأعماق (الصفحة 66).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7052,
+          "topic": "الدرس الثاني: الصوت وخصائصه وسرعته والصدى وتطبيقاته",
+          "page": 66
         },
         {
           "id": 70509,
@@ -5079,7 +6183,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المسافة (العمق) = (v · t) / 2 = (1500 × 3) / 2 = 4500 / 2 = 2250 متراً (الصفحة 66).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7052,
+          "topic": "الدرس الثاني: الصوت وخصائصه وسرعته والصدى وتطبيقاته",
+          "page": 66
         },
         {
           "id": 70510,
@@ -5092,7 +6199,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يقاس مستوى شدة الصوت بوحدة الديسيبل (dB)، حيث يعد صوت 120 dB عتبة الألم للأذن البشرية (الصفحة 64).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7052,
+          "topic": "الدرس الثاني: الصوت وخصائصه وسرعته والصدى وتطبيقاته",
+          "page": 64
         }
       ]
     },
@@ -5112,7 +6222,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القانون الأول للانعكاس ينص على أن الشعاع الساقط والشعاع المنعكس والعمود المقام على السطح العاكس من نقطة السقوط تقع في مستوى واحد (الصفحة 74).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7061,
+          "topic": "الدرس الأول: الضوء وخصائصه وسلوكه وتكون الظلال",
+          "page": 74
         },
         {
           "id": 70602,
@@ -5125,7 +6238,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القانون الثاني لانعكاس الضوء ينص على أن زاوية السقوط تساوي زاوية الانعكاس دائماً (الصفحة 74).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 7061,
+          "topic": "الدرس الأول: الضوء وخصائصه وسلوكه وتكون الظلال",
+          "page": 74
         },
         {
           "id": 70603,
@@ -5138,7 +6254,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الصورة في المرآة المستوية خيالية لأنها تتكون من تلاقي امتدادات الأشعة المنعكسة، وتكون معتدلة ومساوية للجسم في الأبعاد ومعكوسة الجوانب (الصفحة 75).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7062,
+          "topic": "الدرس الثاني: انعكاس الضوء والمرايا المستوية والكروية",
+          "page": 75
         },
         {
           "id": 70604,
@@ -5151,7 +6270,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المرآة المحدبة يكون سطحها العاكس للخارج وتفرق الأشعة المنعكسة وتكون صورة خيالية مصغرة ومعتدلة ومجال رؤيتها واسع (الصفحة 77).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7062,
+          "topic": "الدرس الثاني: انعكاس الضوء والمرايا المستوية والكروية",
+          "page": 77
         },
         {
           "id": 70605,
@@ -5164,7 +6286,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "توفر المرآة المحدبة للسائق مجال رؤية واسعاً وشاملاً خلفه لأنها تصغر الصور وتظهر مساحة شاسعة من الطريق (الصفحة 77).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7062,
+          "topic": "الدرس الثاني: انعكاس الضوء والمرايا المستوية والكروية",
+          "page": 77
         },
         {
           "id": 70606,
@@ -5177,7 +6302,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الانكسار هو تغير في اتجاه سير الشعاع الضوئي عند اجتيازه الحد الفاصل بين وسطين شفافين مختلفين في الكثافة الضوئية لتغير سرعته (الصفحة 80).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7063,
+          "topic": "الدرس الثالث: انكسار الضوء والعدسات وتطبيقاتها البصرية",
+          "page": 80
         },
         {
           "id": 70607,
@@ -5190,7 +6318,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تستخدم العدسة المحدبة لتجميع الأشعة وتصحيح طول النظر، حيث تجعل الصورة تتجمع على شبكية العين بدلاً من خلفها (الصفحة 83).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7063,
+          "topic": "الدرس الثالث: انكسار الضوء والعدسات وتطبيقاتها البصرية",
+          "page": 83
         },
         {
           "id": 70608,
@@ -5203,7 +6334,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المصاب بقصر النظر تتكون الصورة أمامه قبل الشبكية، فتعمل العدسة المقعرة المفرقة على تفريق الأشعة قليلاً لتسقط بدقة على الشبكية (الصفحة 83).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 7063,
+          "topic": "الدرس الثالث: انكسار الضوء والعدسات وتطبيقاتها البصرية",
+          "page": 83
         },
         {
           "id": 70609,
@@ -5216,7 +6350,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تسري الإشارات الضوئية داخل الليف البصري عبر انعكاسات كلية داخلية متتالية بزاوية سقوط أكبر من الزاوية الحرجة دون فقد يذكر (الصفحة 82).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7063,
+          "topic": "الدرس الثالث: انكسار الضوء والعدسات وتطبيقاتها البصرية",
+          "page": 82
         },
         {
           "id": 70610,
@@ -5229,7 +6366,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الضوء الأحمر هو الأطول موجياً والأسرع في الزجاج لذلك يكون الأقل انحرافاً في المنشور، بينما البنفسجي هو الأكثر انحرافاً (الصفحة 84).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 7063,
+          "topic": "الدرس الثالث: انكسار الضوء والعدسات وتطبيقاتها البصرية",
+          "page": 84
         }
       ]
     }
@@ -5251,7 +6391,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "توحيد المقامات على 15: (1 × 5)/(3 × 5) + (2 × 3)/(5 × 3) = 5/15 + 6/15 = 11/15 (الصفحة 8).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8011,
+          "topic": "الدرس [1-1]: ترتيب العمليات على الأعداد النسبية",
+          "page": 8
         },
         {
           "id": 80102,
@@ -5264,7 +6407,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حسب قاعدة الأس السالب: a⁻ⁿ = 1 / aⁿ، إذن 3⁻² = 1 / (3²) = 1/9 (الصفحة 12).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8012,
+          "topic": "الدرس [1-2]: القوى (الأسس) السالبة والصورة العلمية للعدد",
+          "page": 12
         },
         {
           "id": 80103,
@@ -5277,7 +6423,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قاعدة الأس الصفري: أي عدد حقيقي أو نسبي غير صفري مرفوع للأس صفر يساوي 1 دائماً (الصفحة 12).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8012,
+          "topic": "الدرس [1-2]: القوى (الأسس) السالبة والصورة العلمية للعدد",
+          "page": 12
         },
         {
           "id": 80104,
@@ -5290,7 +6439,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عند الضرب تجمع الأسس للأساسات المتشابهة: 2^(4 + (-6) + 3) = 2^(1) = 2 (الصفحة 16).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8013,
+          "topic": "الدرس [1-3]: خصائص القوى (الأسس)",
+          "page": 16
         },
         {
           "id": 80105,
@@ -5303,7 +6455,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عند القسمة تطرح الأسس: 5^(7 - 4) = 5³ = 125 (الصفحة 16).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8013,
+          "topic": "الدرس [1-3]: خصائص القوى (الأسس)",
+          "page": 16
         },
         {
           "id": 80106,
@@ -5316,7 +6471,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الصورة العلمية تتطلب عدداً بين 1 و 10 مضروباً في قوى 10، فنحرك الفارزة 4 مراتب لليسار: 7.3 × 10⁴ (الصفحة 20).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8014,
+          "topic": "الدرس [1-4]: الكسور العشرية الدورية والصورة العلمية باستعمال الحاسبة",
+          "page": 20
         },
         {
           "id": 80107,
@@ -5329,7 +6487,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نحرك الفارزة 4 مراتب إلى اليمين: 4.5 × 10⁻⁴ (الصفحة 20).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8014,
+          "topic": "الدرس [1-4]: الكسور العشرية الدورية والصورة العلمية باستعمال الحاسبة",
+          "page": 20
         },
         {
           "id": 80108,
@@ -5342,7 +6503,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الكسر الدوري 0.3̄ = 3/9 = 1/3 (الصفحة 24).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 8016,
+          "topic": "الدرس [1-5]: تبسيط الجمل العددية الكسرية",
+          "page": 24
         },
         {
           "id": 80109,
@@ -5355,7 +6519,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عند الرفع تضرب الأسس: (aᵐ)ⁿ = a^(m·n) => 3^(2 × 3) = 3⁶ = 729 (الصفحة 17).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8013,
+          "topic": "الدرس [1-3]: خصائص القوى (الأسس)",
+          "page": 17
         },
         {
           "id": 80110,
@@ -5368,7 +6535,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النظير الضربي هو مقلوب العدد بحيث يكون حاصل ضربهما = 1: (-4/7) × (-7/4) = 1 (الصفحة 9).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8011,
+          "topic": "الدرس [1-1]: ترتيب العمليات على الأعداد النسبية",
+          "page": 9
         }
       ]
     },
@@ -5388,7 +6558,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الأعداد غير النسبية هي الجذور الصماء التي لا تخرج من الجذر بقيمة منتهية مثل √5 و √2 و π، بينما √16 = 4 نسبي (الصفحة 36).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8022,
+          "topic": "الدرس [2-2]: خصائص الأعداد الحقيقية",
+          "page": 36
         },
         {
           "id": 80202,
@@ -5401,7 +6574,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الأعداد الحقيقية R = Q ∪ H وهي تشمل جميع الأعداد النسبية وغير النسبية (الصفحة 37).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8023,
+          "topic": "الدرس [2-3]: تبسيط الجمل العددية التي تحتوي على جذور تربيعية",
+          "page": 37
         },
         {
           "id": 80203,
@@ -5414,7 +6590,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النظير الجمعي هو نفس المقدار بعكس إشارات جميع حدوده، بحيث يكون مجموعهما صفراً: -(3 - √5) = -3 + √5 (الصفحة 40).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8023,
+          "topic": "الدرس [2-3]: تبسيط الجمل العددية التي تحتوي على جذور تربيعية",
+          "page": 40
         },
         {
           "id": 80204,
@@ -5427,7 +6606,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "√12 = √(4 × 3) = 2√3، و √27 = √(9 × 3) = 3√3، إذن المجموع = 2√3 + 3√3 = 5√3 (الصفحة 44).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8024,
+          "topic": "الدرس [2-4]: تطبيقات على نظرية فيثاغورس وعكسها",
+          "page": 44
         },
         {
           "id": 80205,
@@ -5440,7 +6622,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حسب خاصية ضرب الجذور: √a × √a = a لكل a ≥ 0، إذن √5 × √5 = 5 (الصفحة 44).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8024,
+          "topic": "الدرس [2-4]: تطبيقات على نظرية فيثاغورس وعكسها",
+          "page": 44
         },
         {
           "id": 80206,
@@ -5453,7 +6638,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نضرب البسط والمقام في مرافق المقام (√3 / √3): (7 × √3) / (√3 × √3) = (7√3) / 3 (الصفحة 45).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8026,
+          "topic": "الدرس [2-5]: المستوي الإحداثي وقانون المسافة وخطة حل المسألة",
+          "page": 45
         },
         {
           "id": 80207,
@@ -5466,7 +6654,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مبرهنة فيثاغورس: c² = a² + b² = 6² + 8² = 36 + 64 = 100 => c = √100 = 10 cm (الصفحة 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8026,
+          "topic": "الدرس [2-5]: المستوي الإحداثي وقانون المسافة وخطة حل المسألة",
+          "page": 48
         },
         {
           "id": 80208,
@@ -5479,7 +6670,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "بما أن مربع أطول الأضلاع (13² = 169) يساوي مجموع مربعي الضلعين الآخرين (25 + 144 = 169)، فإن المثلث قائم الزاوية حتماً (الصفحة 49).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8025,
+          "topic": "مراجعة الفصل الثاني واختبار الفصل الثاني (الحلول النموذجية الشاملة)",
+          "page": 49
         },
         {
           "id": 80209,
@@ -5492,7 +6686,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قانون المسافة d = √((x₂ - x₁)² + (y₂ - y₁)²) = √((3-0)² + (4-0)²) = √(9 + 16) = √25 = 5 (الصفحة 52).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8025,
+          "topic": "مراجعة الفصل الثاني واختبار الفصل الثاني (الحلول النموذجية الشاملة)",
+          "page": 52
         },
         {
           "id": 80210,
@@ -5505,7 +6702,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "(4 - 9 + 7)√2 = (-5 + 7)√2 = 2√2 (الصفحة 44).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8024,
+          "topic": "الدرس [2-4]: تطبيقات على نظرية فيثاغورس وعكسها",
+          "page": 44
         }
       ]
     },
@@ -5525,7 +6725,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نجمع الحدود المتشابهة: (3x² + 5x²) + (4y - 2y) = 8x² + 2y (الصفحة 68).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8034,
+          "topic": "الدرس [3-5]: تحليل المقادير الجبرية (G.C.F والفرق بين مربعين والتجميع)",
+          "page": 68
         },
         {
           "id": 80302,
@@ -5538,7 +6741,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نضرب بالتوزيع: 3x² × 2x - 3x² × 5 = 6x³ - 15x² (الصفحة 72).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8035,
+          "topic": "خطة حل المسألة (البحث عن نمط) ومراجعة واختبار الفصل الثالث",
+          "page": 72
         },
         {
           "id": 80303,
@@ -5551,7 +6757,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6 (الصفحة 76).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8032,
+          "topic": "الدرس [3-2]: ضرب حد جبري في مقدار جبري",
+          "page": 76
         },
         {
           "id": 80304,
@@ -5564,7 +6773,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مفكوك (a - b)² = a² - 2ab + b²، إذن (x - 4)² = x² - 2(x)(4) + 4² = x² - 8x + 16 (الصفحة 77).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8036,
+          "topic": "الدرس [3-3]: ضرب المقادير الجبرية",
+          "page": 77
         },
         {
           "id": 80305,
@@ -5577,7 +6789,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "(12x⁴ / 4x²) - (8x³ / 4x²) = 3x² - 2x (الصفحة 80).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8033,
+          "topic": "الدرس [3-4]: قسمة مقدار جبري على حد جبري",
+          "page": 80
         },
         {
           "id": 80306,
@@ -5590,7 +6805,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "G.C.F بين 6 و 9 هو 3، وبين x³ و x² هو x²، فنستخرج 3x² كعامل مشترك: 3x²(2x + 3) (الصفحة 84).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8034,
+          "topic": "الدرس [3-5]: تحليل المقادير الجبرية (G.C.F والفرق بين مربعين والتجميع)",
+          "page": 84
         },
         {
           "id": 80307,
@@ -5603,7 +6821,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفرق بين مربعين: a² - b² = (a - b)(a + b)، إذن x² - 25 = (x - 5)(x + 5) (الصفحة 88).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8034,
+          "topic": "الدرس [3-5]: تحليل المقادير الجبرية (G.C.F والفرق بين مربعين والتجميع)",
+          "page": 88
         },
         {
           "id": 80308,
@@ -5616,7 +6837,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "(2x)² - 7² = (2x - 7)(2x + 7) (الصفحة 88).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8034,
+          "topic": "الدرس [3-5]: تحليل المقادير الجبرية (G.C.F والفرق بين مربعين والتجميع)",
+          "page": 88
         },
         {
           "id": 80309,
@@ -5629,7 +6853,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "درجة الحد الجبري هي مجموع أسس جميع المتغيرات المكونة له: 3 + 2 + 1 = 6 (الصفحة 66).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8033,
+          "topic": "الدرس [3-4]: قسمة مقدار جبري على حد جبري",
+          "page": 66
         },
         {
           "id": 80310,
@@ -5642,7 +6869,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المعامل العددي هو الرقم المضروب في الرموز الجبرية وإشارته معه: -7 (الصفحة 66).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8033,
+          "topic": "الدرس [3-4]: قسمة مقدار جبري على حد جبري",
+          "page": 66
         }
       ]
     },
@@ -5662,7 +6892,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "2x = 15 - 5 => 2x = 10 => x = 10 / 2 = 5 (الصفحة 96).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8045,
+          "topic": "مراجعة الفصل الرابع واختبار الفصل الرابع (الحلول النموذجية الشاملة)",
+          "page": 96
         },
         {
           "id": 80402,
@@ -5675,7 +6908,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "3x - 6 = x + 6 => 3x - x = 6 + 6 => 2x = 12 => x = 6 (الصفحة 98).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8045,
+          "topic": "مراجعة الفصل الرابع واختبار الفصل الرابع (الحلول النموذجية الشاملة)",
+          "page": 98
         },
         {
           "id": 80403,
@@ -5688,7 +6924,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "بما أن 9 عدد موجب، فإن حل |x| = 9 هو إما x = 9 أو x = -9 فتكون مجموعة الحل {9, -9} (الصفحة 102).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8042,
+          "topic": "الدرس [4-2]: حل المعادلات من الدرجة الأولى بعدة خطوات والقيمة المطلقة في R",
+          "page": 102
         },
         {
           "id": 80404,
@@ -5701,7 +6940,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القيمة المطلقة لأي تعبير حقيقي تكون دائماً موجبة أو صفراً ولا يمكن أن تساوي عدداً سالباً، لذا الحل هو المجموعة الخالية ∅ (الصفحة 103).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8042,
+          "topic": "الدرس [4-2]: حل المعادلات من الدرجة الأولى بعدة خطوات والقيمة المطلقة في R",
+          "page": 103
         },
         {
           "id": 80405,
@@ -5714,7 +6956,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حسب خاصية الضرب الصفري: إما x - 4 = 0 ومنها x = 4، أو x + 7 = 0 ومنها x = -7 (الدرس 4-3، الصفحة 84).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8043,
+          "topic": "الدرس [4-3]: حل المعادلات من الدرجة الثانية بمتغير واحد في R",
+          "page": 84
         },
         {
           "id": 80406,
@@ -5727,7 +6972,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "بأخذ الجذر التربيعي للطرفين: x = ±√49 = ±7 (الصفحة 108).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8043,
+          "topic": "الدرس [4-3]: حل المعادلات من الدرجة الثانية بمتغير واحد في R",
+          "page": 108
         },
         {
           "id": 80407,
@@ -5740,7 +6988,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نضيف 4 للطرفين: x > 6 + 4 => x > 10 (الصفحة 112).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8046,
+          "topic": "الدرس [4-5]: حلّ المتباينات الجبرية متعددة الخطوات في R",
+          "page": 112
         },
         {
           "id": 80408,
@@ -5753,7 +7004,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قاعدة أساسية في المتباينات: عند الضرب أو القسمة على عدد سالب يقلب رمز التباين (من < إلى > أو العكس) (الصفحة 114).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 8044,
+          "topic": "الدرس [4-4]: حل المتباينات الجبرية في R وتمثيلها على مستقيم الأعداد",
+          "page": 114
         },
         {
           "id": 80409,
@@ -5766,7 +7020,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نقسم الطرفين على -3 ونعكس رمز التباين: x ≥ 15 / -3 => x ≥ -5 (الصفحة 114).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8044,
+          "topic": "الدرس [4-4]: حل المتباينات الجبرية في R وتمثيلها على مستقيم الأعداد",
+          "page": 114
         },
         {
           "id": 80410,
@@ -5779,7 +7036,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نطرح 1 من جميع الأطراف: 2 - 1 < x ≤ 5 - 1 => 1 < x ≤ 4 (الصفحة 116).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 8046,
+          "topic": "الدرس [4-5]: حلّ المتباينات الجبرية متعددة الخطوات في R",
+          "page": 116
         }
       ]
     },
@@ -5799,7 +7059,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إذا قطع قاطع مستقيمين وكانت زاويتان متناظرتان متساويتين بالقياس فإن المستقيمين متوازيان (الدرس 5-1، الصفحة 98).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8051,
+          "topic": "الدرس [5-1]: علاقة الزوايا والمستقيمات (النظريات وعكسها)",
+          "page": 98
         },
         {
           "id": 80502,
@@ -5812,7 +7075,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عكس مبرهنة الزوايا الداخلية: إذا تساوى مجموع زاويتين داخليتين على جهة واحدة من القاطع 180° فإن المستقيمين متوازيان (الدرس 5-1، الصفحة 99).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8051,
+          "topic": "الدرس [5-1]: علاقة الزوايا والمستقيمات (النظريات وعكسها)",
+          "page": 99
         },
         {
           "id": 80503,
@@ -5825,7 +7091,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حالة التطابق الأولى (ض.ض.ض - SSS) تعني تطابق الأضلاع الثلاثة لمثلث مع نظائرها في المثلث الآخر (الدرس 5-2، الصفحة 102).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8052,
+          "topic": "الدرس [5-2]: تطابق المثلثات",
+          "page": 102
         },
         {
           "id": 80504,
@@ -5838,7 +7107,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يتطابق المثلثان إذا تطابق ضلعان والزاوية المحددة (المحصورة) بينهما في أحدهما مع نظائرها في الآخر (الدرس 5-2، الصفحة 103).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8052,
+          "topic": "الدرس [5-2]: تطابق المثلثات",
+          "page": 103
         },
         {
           "id": 80505,
@@ -5851,7 +7123,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مجموع زوايا المثلث 180°، زوايا القاعدة = (180° - 40°) / 2 = 140° / 2 = 70° (الدرس 5-3، الصفحة 106).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8053,
+          "topic": "الدرس [5-3]: خواص المثلثات (متساوي الساقين، متساوي الأضلاع، قائم الزاوية)",
+          "page": 106
         },
         {
           "id": 80506,
@@ -5864,7 +7139,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جميع زوايا المثلث المتساوي الأضلاع متساوية: 180° / 3 = 60° (الدرس 5-3، الصفحة 107).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8053,
+          "topic": "الدرس [5-3]: خواص المثلثات (متساوي الساقين، متساوي الأضلاع، قائم الزاوية)",
+          "page": 107
         },
         {
           "id": 80507,
@@ -5877,7 +7155,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مساحة المعين تساوي نصف حاصل ضرب طول قطريه: A = (1/2) × 8 × 10 = 40 cm² (الدرس 5-4، الصفحة 111).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8054,
+          "topic": "الدرس [5-4]: متوازي الأضلاع والمُعَيَّن وشبهُ المنحرف",
+          "page": 111
         },
         {
           "id": 80508,
@@ -5890,7 +7171,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مساحة شبه المنحرف = (1/2) × (a + b) × h = (1/2) × (6 + 10) × 5 = 8 × 5 = 40 cm² (الدرس 5-4، الصفحة 111).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8054,
+          "topic": "الدرس [5-4]: متوازي الأضلاع والمُعَيَّن وشبهُ المنحرف",
+          "page": 111
         },
         {
           "id": 80509,
@@ -5903,7 +7187,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حجم الأسطوانة الدائرية القائمة يساوي مساحة القاعدة الدائرية (πr²) مضروبة في الارتفاع (h): V = πr²h (الدرس 5-5، الصفحة 114).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8056,
+          "topic": "الدرس [5-5]: الاسطوانة والكرة ( الخصائص ، المساحة السطحية ، الحجم )",
+          "page": 114
         },
         {
           "id": 80510,
@@ -5916,7 +7203,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حجم الكرة يساوي (4π / 3) r³، بينما مساحتها السطحية SA = 4πr² (الدرس 5-5، الصفحة 115).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 8056,
+          "topic": "الدرس [5-5]: الاسطوانة والكرة ( الخصائص ، المساحة السطحية ، الحجم )",
+          "page": 115
         }
       ]
     },
@@ -5936,7 +7226,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في الربع الثاني تكون قيم الإحداثي السيني x سالبة وقيم الإحداثي الصادي y موجبة (الدرس 6-1، الصفحة 125).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8061,
+          "topic": "الدرس [6-1]: تمثيل جدول دالة محددة في المستوي الإحداثي",
+          "page": 125
         },
         {
           "id": 80602,
@@ -5949,7 +7242,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نعوض قيمة المدخلة x = 3 في قاعدة الدالة: y = 2(3) + 1 = 6 + 1 = 7 (الدرس 6-2، الصفحة 129).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8062,
+          "topic": "الدرس [6-2]: مقدمة في الدوال",
+          "page": 129
         },
         {
           "id": 80603,
@@ -5962,7 +7258,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الدالة هي علاقة تحدد لكل قيمة مدخلة (عنصر في المجال) قيمة مخرجة واحدة فقط (صورة) (الدرس 6-2، الصفحة 129).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8062,
+          "topic": "الدرس [6-2]: مقدمة في الدوال",
+          "page": 129
         },
         {
           "id": 80604,
@@ -5975,7 +7274,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تمثل الدالة الخطية بمعادلة المستقيم y = mx + t حيث m و t عددان ثابتان، ويكون مخططها البياني خطاً مستقيماً (الدرس 6-3، الصفحة 133).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8063,
+          "topic": "الدرس [6-3]: الدوال الخطية",
+          "page": 133
         },
         {
           "id": 80605,
@@ -5988,7 +7290,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الدوران بزاوية 90° عكس اتجاه عقارب الساعة حول نقطة الأصل يحوّل (x, y) إلى (-y, x)، فتصبح (2, 5) هي (-5, 2) (الدرس 6-4، الصفحة 138).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8064,
+          "topic": "الدرس [6-4]: الانعكاس والدوران في المستوي الإحداثي",
+          "page": 138
         },
         {
           "id": 80606,
@@ -6001,7 +7306,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الدوران بزاوية 180° حول نقطة الأصل يغير إشارة كل من x و y: (x, y) -> (-x, -y)، فتصبح (-3, 4) هي (3, -4) (الدرس 6-4، الصفحة 138).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8064,
+          "topic": "الدرس [6-4]: الانعكاس والدوران في المستوي الإحداثي",
+          "page": 138
         },
         {
           "id": 80607,
@@ -6014,7 +7322,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الانعكاس حول محور السينات يثبت x ويغير إشارة y: Rₓ(3, -5) = (3, -(-5)) = (3, 5) (الدرس 6-4، الصفحة 137).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8064,
+          "topic": "الدرس [6-4]: الانعكاس والدوران في المستوي الإحداثي",
+          "page": 137
         },
         {
           "id": 80608,
@@ -6027,7 +7338,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الانعكاس حول محور الصادات يغير إشارة x ويثبت y: Rᵧ(-4, 7) = (-(-4), 7) = (4, 7) (الدرس 6-4، الصفحة 137).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8064,
+          "topic": "الدرس [6-4]: الانعكاس والدوران في المستوي الإحداثي",
+          "page": 137
         },
         {
           "id": 80609,
@@ -6040,7 +7354,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الانسحاب: (2 + 3, 3 + 2) = (5, 5) (الدرس 6-5، الصفحة 141).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8066,
+          "topic": "الدرس [6-5]: الانسحاب في المستوي الإحداثي",
+          "page": 141
         },
         {
           "id": 80610,
@@ -6053,7 +7370,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الانسحاب لليسار يطرح 2 من x والانسحاب للأسفل يطرح 5 من y: (4 - 2, -1 - 5) = (2, -6) (الدرس 6-5، الصفحة 142).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8066,
+          "topic": "الدرس [6-5]: الانسحاب في المستوي الإحداثي",
+          "page": 142
         }
       ]
     },
@@ -6073,7 +7393,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في بيان الشاربين يمتد الصندوق من الربيع الأدنى إلى الربيع الأعلى، ويمثل الخط الذي يقسم الصندوق قيمة الوسيط (الدرس 7-2، الصفحة 152).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8072,
+          "topic": "الدرس [7-2]: تمثيل البيانات ببيان الشاربين",
+          "page": 152
         },
         {
           "id": 80702,
@@ -6086,7 +7409,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المدى = أكبر قيمة - أصغر قيمة (الدرس 7-1، الصفحة 148).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8071,
+          "topic": "الدرس [7-1]: مقياس النزعة المركزية والمدى",
+          "page": 148
         },
         {
           "id": 80703,
@@ -6099,7 +7425,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المنوال هو القيمة الأكثر تكراراً وشيوعاً بين البيانات، وهو هنا 8 (الدرس 7-1، الصفحة 148).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8071,
+          "topic": "الدرس [7-1]: مقياس النزعة المركزية والمدى",
+          "page": 148
         },
         {
           "id": 80704,
@@ -6112,7 +7441,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الوسيط هو القيمة الوسطى في البيانات المرتبة تصاعدياً (أو تنازلياً)، وهو هنا 7 (الدرس 7-1، الصفحة 148).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8071,
+          "topic": "الدرس [7-1]: مقياس النزعة المركزية والمدى",
+          "page": 148
         },
         {
           "id": 80705,
@@ -6125,7 +7457,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الوسط الحسابي = مجموع القيم / عددها = (10 + 20 + 30) / 3 = 60 / 3 = 20 (الدرس 7-1، الصفحة 148).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8071,
+          "topic": "الدرس [7-1]: مقياس النزعة المركزية والمدى",
+          "page": 148
         },
         {
           "id": 80706,
@@ -6138,7 +7473,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مجموع احتمال الحدث واحتمال متممه يساوي 1 دائماً: P(E') = 1 - P(E) = 1 - 0.35 = 0.65 (الدرس 7-5، الصفحة 164).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8076,
+          "topic": "الدرس [7-5]: الاحتمالات (قانون الاحتمال وخصائصه والحدث المتمم)",
+          "page": 164
         },
         {
           "id": 80707,
@@ -6151,7 +7489,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "فضاء العينة {1, 2, 3, 4, 5, 6} عدده 6، والأعداد الفردية هي {1, 3, 5} وعددها 3، فالاحتمال = 3/6 = 1/2 (الدرس 7-5، الصفحة 164).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8076,
+          "topic": "الدرس [7-5]: الاحتمالات (قانون الاحتمال وخصائصه والحدث المتمم)",
+          "page": 164
         },
         {
           "id": 80708,
@@ -6164,7 +7505,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "احتمال أي حدث يقع بين 0 و 1، والحدث المؤكد احتماله 1 دائماً والحدث المستحيل احتماله صفر (الدرس 7-5، الصفحة 165).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 8076,
+          "topic": "الدرس [7-5]: الاحتمالات (قانون الاحتمال وخصائصه والحدث المتمم)",
+          "page": 165
         },
         {
           "id": 80709,
@@ -6177,7 +7521,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قانون العد الأساسي: عدد النتائج الممكنة = m × n = 3 × 4 = 12 طريقة مختلفة (الدرس 7-3، الصفحة 157).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 8073,
+          "topic": "الدرس [7-3]: التجربة العشوائية (وفضاء العينة ومبدأ العد الأساسي)",
+          "page": 157
         },
         {
           "id": 80710,
@@ -6190,7 +7537,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الاحتمال النظري يقاس بالحساب العقلي لفضاء الإمكانات، بينما الاحتمال التجريبي يقاس بعدد مرات نجاح الحدث في تجارب فعلية مكررة (الدرس 7-6، الصفحة 168).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 8077,
+          "topic": "الدرس [7-6] و [7-7]: الاحتمال التجريبي والاحتمال النظري وخطة حل المسألة",
+          "page": 168
         }
       ]
     }
@@ -6212,7 +7562,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تبلغ مساحة العالم العربي حوالي 13.53 مليون كم² موزعة بين قارتي آسيا (29.2%) وإفريقيا (70.8%) (الصفحة 5).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9011,
+          "topic": "الدرس 1: الموقع الفلكي والجغرافي وأهمية موقع العالم العربي ومساحته",
+          "page": 5
         },
         {
           "id": 90102,
@@ -6225,7 +7578,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يمتد العالم العربي فلكياً بين دائرتي عرض 2° جنوب خط الاستواء إلى 37° شمالاً (بمجموع 39 دائرة عرض)، وبين خطي طول 17° غرباً إلى 60° شرقاً (الصفحة 5).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9011,
+          "topic": "الدرس 1: الموقع الفلكي والجغرافي وأهمية موقع العالم العربي ومساحته",
+          "page": 5
         },
         {
           "id": 90103,
@@ -6238,7 +7594,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مضيق باب المندب يشرف عليه اليمن وجيبوتي ويربط البحر الأحمر بخليج عدن والمحيط الهندي (الصفحة 6).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9011,
+          "topic": "الدرس 1: الموقع الفلكي والجغرافي وأهمية موقع العالم العربي ومساحته",
+          "page": 6
         },
         {
           "id": 90104,
@@ -6251,7 +7610,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مضيق هرمز تشرف عليه سلطنة عمان وإيران ويربط الخليج العربي بالمحيط الهندي (الصفحة 6).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9011,
+          "topic": "الدرس 1: الموقع الفلكي والجغرافي وأهمية موقع العالم العربي ومساحته",
+          "page": 6
         },
         {
           "id": 90105,
@@ -6264,7 +7626,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قمة جبل طوبقال في جبال الأطلس الكبير بالمغرب هي الأعلى في الوطن العربي بارتفاع 4165 متراً فوق مستوى سطح البحر (الصفحة 13).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9013,
+          "topic": "الدرس 3: السلاسل الجبلية في العالم العربي",
+          "page": 13
         },
         {
           "id": 90106,
@@ -6277,7 +7642,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قمة هلكرد في سلسلة جبال حصاروست شمال العراق هي الأعلى في العراق بارتفاع 3600 متر (الصفحة 10).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9013,
+          "topic": "الدرس 3: السلاسل الجبلية في العالم العربي",
+          "page": 10
         },
         {
           "id": 90107,
@@ -6290,7 +7658,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نهر النيل أطول أنهار الكرة الأرضية بطول نحو 6700 كم، ينبع من هضبة البحيرات الأفريقية الاستوائية وهضبة الحبشة ويصب بالبحر المتوسط (الصفحة 28).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9017,
+          "topic": "الدرس 7: الموارد المائية: الأنهار الطويلة (دجلة، الفرات، النيل)",
+          "page": 28
         },
         {
           "id": 90108,
@@ -6303,7 +7674,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يلتقي الفرات مع دجلة عند مدينة القرنة لتكوين شط العرب الذي يجري لمسافة 190 كم حتى يصب في الخليج العربي (الصفحة 25).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9017,
+          "topic": "الدرس 7: الموارد المائية: الأنهار الطويلة (دجلة، الفرات، النيل)",
+          "page": 25
         },
         {
           "id": 90109,
@@ -6316,7 +7690,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يسود الإقليم المناخي الصحراوي وشبه الصحراوي نحو 80% من مساحة العالم العربي ويمتد من المحيط الأطلسي غرباً إلى الخليج شرقاً (الصفحة 19).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9014,
+          "topic": "الدرس 4: الهضاب والسهول الساحلية والفيضية وأهمية التضاريس الاقتصادية",
+          "page": 19
         },
         {
           "id": 90110,
@@ -6329,7 +7706,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نهر الليطاني ينبع في البقاع ويصب بالمتوسط، ونهر العاصي ينبع من لبنان ويجري شمالاً بسوريا ويصب بالمتوسط (الصفحة 29).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 9017,
+          "topic": "الدرس 7: الموارد المائية: الأنهار الطويلة (دجلة، الفرات، النيل)",
+          "page": 29
         }
       ]
     },
@@ -6349,7 +7729,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تؤكد الدراسات التاريخية أن شبه الجزيرة العربية هي المهد الأول للهجرات السامية القديمة (الآكاديون والبابليون والآراميون والكنعانيون) (الصفحة 40).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9021,
+          "topic": "الدرس 1: المستقر الأول للهجرات العربية وأصل السكان والتوزيع الجغرافي",
+          "page": 40
         },
         {
           "id": 90202,
@@ -6362,7 +7745,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إقليم وادي النيل والقرن الإفريقي وجزر القمر يستوعب الحصة الأكبر من سكان العالم العربي بنسبة 36% لخصوبة التربة ووفرة مياه نهر النيل (الصفحة 42).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9022,
+          "topic": "الدرس 2: الأقاليم السكانية الأربعة والكثافة السكانية والعوامل المؤثرة",
+          "page": 42
         },
         {
           "id": 90203,
@@ -6375,7 +7761,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تعد الزراعة الحرفة والنشاط الاقتصادي الأقدم والأكبر حيث يعمل بها قطاع واسع وتسهم بالأمن الغذائي (الصفحة 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9023,
+          "topic": "الدرس 3: النشاط الاقتصادي: الزراعة في العالم العربي ومقوماتها وأقاليمها وأهم المحاصيل",
+          "page": 48
         },
         {
           "id": 90204,
@@ -6388,7 +7777,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يستحوذ العالم العربي على النسبة الكبرى من نخيل العالم وإنتاج التمور وتصديرها للأسواق الدولية (الصفحة 50).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9024,
+          "topic": "الدرس 4: الثروة الحيوانية والسمكية ومشكلاتها وسبل تنميتها",
+          "page": 50
         },
         {
           "id": 90205,
@@ -6401,7 +7793,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يمتلك العالم العربي أكثر من نصف الاحتياطي العالمي للنفط المؤكد وينتج ثلث إنتاج النفط العالمي (الصفحة 56).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9025,
+          "topic": "الدرس 5: الثروة المعدنية والصناعة: النفط، الغاز، المعادن، والصناعات العربية",
+          "page": 56
         },
         {
           "id": 90206,
@@ -6414,7 +7809,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يأتي المغرب في صدارة الدول العربية والعالمية في احتياطي وتصدير الفوسفات المستخدم بالأسمدة (الصفحة 58).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9025,
+          "topic": "الدرس 5: الثروة المعدنية والصناعة: النفط، الغاز، المعادن، والصناعات العربية",
+          "page": 58
         },
         {
           "id": 90207,
@@ -6427,7 +7825,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حقل المشراق في نينوى هو أكبر حقل كبريت رسوبي في الوطن العربي والعالم ويدخل في صناعة حامض الكبريتيك والأسمدة (الصفحة 59).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9025,
+          "topic": "الدرس 5: الثروة المعدنية والصناعة: النفط، الغاز، المعادن، والصناعات العربية",
+          "page": 59
         },
         {
           "id": 90208,
@@ -6440,7 +7841,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "سيرت قريش رحلة الشتاء إلى اليمن طلباً لدفء الطقس وتجارة البخور، ورحلة الصيف لبلاد الشام طلباً لاعتدال الطقس وبضائع الروم (الصفحة 62).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9026,
+          "topic": "الدرس 6: التجارة العربية، تاريخها، طرق القوافل، الميزان التجاري، والسياحة والاصطياف",
+          "page": 62
         },
         {
           "id": 90209,
@@ -6453,7 +7857,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "سوق عكاظ كان أعظم أسواق العرب للتجارة والمفاخرة بالشعر والخطابة وتداول العملات (الصفحة 63).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9026,
+          "topic": "الدرس 6: التجارة العربية، تاريخها، طرق القوافل، الميزان التجاري، والسياحة والاصطياف",
+          "page": 63
         },
         {
           "id": 90210,
@@ -6466,7 +7873,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الميزان التجاري هو الفرق بين الصادرات والواردات، ويكون موجباً (فائضاً) إذا زادت الصادرات على الواردات (الصفحة 64).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 9026,
+          "topic": "الدرس 6: التجارة العربية، تاريخها، طرق القوافل، الميزان التجاري، والسياحة والاصطياف",
+          "page": 64
         }
       ]
     },
@@ -6486,7 +7896,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تغلب البيئة الصحراوية والجافة وهضبة نجد مع سلاسل جبال الحجاز واليمن وعسير على شبه الجزيرة العربية (الصفحة 71).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9031,
+          "topic": "الدرس 1: الموقع الجغرافي والمناخ في شبه الجزيرة العربية وأثرهما",
+          "page": 71
         },
         {
           "id": 90302,
@@ -6499,7 +7912,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كانت القبيلة القائمة على رابطة الدم والعصبية هي الوحدة السياسية والاجتماعية التي تنظم حياة العرب وحمايتهم (الصفحة 74).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9032,
+          "topic": "الدرس 2: المجتمع القبلي، بنية الأسرة، الفرد، الحلفاء والموالي، ومكانة المرأة",
+          "page": 74
         },
         {
           "id": 90303,
@@ -6512,7 +7928,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تميز العرب بصفات نبيلة كإكرام الضيف والفروسية وحماية الجار وإغاثة الملهوف وصدق الوعد (الصفحة 76).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9033,
+          "topic": "الدرس 3: الحياة الاقتصادية: الرعي، الزراعة، التجارة، ورحلتا الشتاء والصيف",
+          "page": 76
         },
         {
           "id": 90304,
@@ -6525,7 +7944,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحنيفية هي اتباع ملة إبراهيم (ع) في عبادة الله وحده واجتناب الأوثان وأكل الميتة ورجس الجاهلية (الصفحة 82).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9034,
+          "topic": "الدرس 4: الأديان والمعتقدات والحياة الثقافية والفكرية والقيم الأخلاقية قبل الإسلام",
+          "page": 82
         },
         {
           "id": 90305,
@@ -6538,7 +7960,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "شيد السبئيون سد مأرب العظيم في اليمن لحجز مياه السيول والزراعة، وانهياره أدى لتشتت قبائل الأزد والغساسنة والمناذرة (الصفحة 78).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9033,
+          "topic": "الدرس 3: الحياة الاقتصادية: الرعي، الزراعة، التجارة، ورحلتا الشتاء والصيف",
+          "page": 78
         },
         {
           "id": 90306,
@@ -6551,7 +7976,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قامت مملكة الغساسنة من قبائل الأزد المهاجرة في بلاد الشام وعاصمتها الجابية، وتحالفوا مع الروم (الصفحة 80).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9034,
+          "topic": "الدرس 4: الأديان والمعتقدات والحياة الثقافية والفكرية والقيم الأخلاقية قبل الإسلام",
+          "page": 80
         },
         {
           "id": 90307,
@@ -6564,7 +7992,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أسس بنو لخم مملكة الحيرة في العراق على أطراف البادية وكانت عاصمة الثقافة والأدب والفروسية (الصفحة 80).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9034,
+          "topic": "الدرس 4: الأديان والمعتقدات والحياة الثقافية والفكرية والقيم الأخلاقية قبل الإسلام",
+          "page": 80
         },
         {
           "id": 90308,
@@ -6577,7 +8008,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أيام العرب هي وقائعهم ومعاركهم المشهورة التي تناقلها الرواة وحفظوها في أشعارهم الحماسية (الصفحة 75).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9032,
+          "topic": "الدرس 2: المجتمع القبلي، بنية الأسرة، الفرد، الحلفاء والموالي، ومكانة المرأة",
+          "page": 75
         },
         {
           "id": 90309,
@@ -6590,7 +8024,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المعلقات عيون الشعر العربي لامرئ القيس وطرفة وزهير وعنترة ولبيد، تميزت بالجزالة والتصوير البارع (الصفحة 77).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9033,
+          "topic": "الدرس 3: الحياة الاقتصادية: الرعي، الزراعة، التجارة، ورحلتا الشتاء والصيف",
+          "page": 77
         },
         {
           "id": 90310,
@@ -6603,7 +8040,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عرفت الجاهلية ظلماً للمرأة كوأد البنات والظلم في الإرث، رغم وجود مكانة سامية للحرائر، حتى جاء الإسلام فأنصفها وكرمها بالكامل (الصفحة 75).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 9032,
+          "topic": "الدرس 2: المجتمع القبلي، بنية الأسرة، الفرد، الحلفاء والموالي، ومكانة المرأة",
+          "page": 75
         }
       ]
     },
@@ -6623,7 +8063,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تفجرت بئر زمزم تحت قدمي إسماعيل (ع) فأقبلت قبيلة جرهم اليمنية واستأذنت أمه هاجر بالسكن بجوار الماء فنشأت مكة (الصفحة 89).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9041,
+          "topic": "الدرس 1: موقع مكة، مناخها، تسميتها، نشأتها وبناء الكعبة",
+          "page": 89
         },
         {
           "id": 90402,
@@ -6636,7 +8079,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال تعالى: ﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ﴾ فبنيا الكعبة وأذنا في الناس بالحج (الصفحة 90).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9041,
+          "topic": "الدرس 1: موقع مكة، مناخها، تسميتها، نشأتها وبناء الكعبة",
+          "page": 90
         },
         {
           "id": 90403,
@@ -6649,7 +8095,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قصي بن كلاب هو مجمع قريش، وحد قبيلته وأسكن بطاح مكة، وأسس دار الندوة ونظم وظائف الكعبة (الصفحة 91).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9042,
+          "topic": "الدرس 2: قبائل مكة، زعامة قصي بن كلاب، وتنظيم الإدارة والوظائف",
+          "page": 91
         },
         {
           "id": 90404,
@@ -6662,7 +8111,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "دار الندوة كانت أول مجلس نيابي استشاري لقريش يجتمع فيه شيوخ القبيلة للتشاور في الأمور الجسام (الصفحة 92).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9042,
+          "topic": "الدرس 2: قبائل مكة، زعامة قصي بن كلاب، وتنظيم الإدارة والوظائف",
+          "page": 92
         },
         {
           "id": 90405,
@@ -6675,7 +8127,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الرفادة خرج يجمعه القرشيون من أموالهم لشراء الأطعمة والخبز لإطعام حجاج بيت الله الحرام منقطعي السبيل (الصفحة 93).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9042,
+          "topic": "الدرس 2: قبائل مكة، زعامة قصي بن كلاب، وتنظيم الإدارة والوظائف",
+          "page": 93
         },
         {
           "id": 90406,
@@ -6688,7 +8143,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "السقاية مسؤولية توفير مياه الشرب النظيفة لجموع الحجاج في أودية مكة الجافة ومشاعر منى وعرفة (الصفحة 93).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9042,
+          "topic": "الدرس 2: قبائل مكة، زعامة قصي بن كلاب، وتنظيم الإدارة والوظائف",
+          "page": 93
         },
         {
           "id": 90407,
@@ -6701,7 +8159,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحجابة شرف حمل مفتاح الكعبة المشرفة وسدانتها وكانت في بني عبد الدار (الصفحة 94).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9043,
+          "topic": "الدرس 3: أوضاع مكة الاقتصادية، رحلة الشتاء والصيف، الأسواق الموسمية، ومناسك الحج",
+          "page": 94
         },
         {
           "id": 90408,
@@ -6714,7 +8175,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اللواء راية الحرب والقتال لا يعقد إلا في دار الندوة ولا يحمله إلا رئيس الحرب (الصفحة 94).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9043,
+          "topic": "الدرس 3: أوضاع مكة الاقتصادية، رحلة الشتاء والصيف، الأسواق الموسمية، ومناسك الحج",
+          "page": 94
         },
         {
           "id": 90409,
@@ -6727,7 +8191,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قريش البطاح هم أبناء قصي وعشائرهم الأقرب الذين نزلوا في بطاح مكة حول الكعبة، بينما سكنت قريش الظواهر في أطرافها (الصفحة 92).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 9042,
+          "topic": "الدرس 2: قبائل مكة، زعامة قصي بن كلاب، وتنظيم الإدارة والوظائف",
+          "page": 92
         },
         {
           "id": 90410,
@@ -6740,7 +8207,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الإيلاف عهود أمان تجارية أبرمتها قريش مع ملوك وأمراء القبائل على طرق القوافل مما ضمن ازدهار تجارتها الموسمي (الصفحة 95).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 9043,
+          "topic": "الدرس 3: أوضاع مكة الاقتصادية، رحلة الشتاء والصيف، الأسواق الموسمية، ومناسك الحج",
+          "page": 95
         }
       ]
     },
@@ -6760,7 +8230,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ولد الرسول ﷺ في عام الفيل حين حمى الله بيته الحرام من جيش أبرهة الحبشي وأهلكهم بحجارة من سجيل (الصفحة 99).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9051,
+          "topic": "الدرس 1: نسب الرسول ﷺ ومولده الشريف ورضاعته وكفالته ونشأته",
+          "page": 99
         },
         {
           "id": 90502,
@@ -6773,7 +8246,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أرضعته حليمة بنت أبي ذؤيب السعدية ونال أهلها البركة والخير بنشأته بينهم في البادية (الصفحة 100).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9051,
+          "topic": "الدرس 1: نسب الرسول ﷺ ومولده الشريف ورضاعته وكفالته ونشأته",
+          "page": 100
         },
         {
           "id": 90503,
@@ -6786,7 +8262,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كفله عمه أبو طالب شقيق أبيه وأحبه وقدمه على أولاده وظل يدافع عنه وينصره حتى وفاته (الصفحة 101).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9051,
+          "topic": "الدرس 1: نسب الرسول ﷺ ومولده الشريف ورضاعته وكفالته ونشأته",
+          "page": 101
         },
         {
           "id": 90504,
@@ -6799,7 +8278,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال ﷺ عن حلف الفضول: 'لقد شهدتُ في دار عبد الله بن جدعان حلفاً ما أحب أن لي به حُمر النعم، ولو دُعيتُ به في الإسلام لأجبت' (الصفحة 102).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9052,
+          "topic": "الدرس 2: شبابه وأخلاقه، حرب الفجار، حلف الفضول، تجارته وزواجه، وبناء الكعبة",
+          "page": 102
         },
         {
           "id": 90505,
@@ -6812,7 +8294,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أنهت حكمة الصادق الأمين نزاعاً كاد يشعل حرباً دامية بأن جعل جميع رؤساء القبائل يشتركون في حمله ثم ثبته بيده الشريفة (الصفحة 103).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9052,
+          "topic": "الدرس 2: شبابه وأخلاقه، حرب الفجار، حلف الفضول، تجارته وزواجه، وبناء الكعبة",
+          "page": 103
         },
         {
           "id": 90506,
@@ -6825,7 +8310,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كان النبي يتعبد الليالي ذوات العدد في غار حراء، وهناك نزل عليه جبريل بقوله تعالى: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ وكان عمره أربعين سنة (الصفحة 105).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9053,
+          "topic": "الدرس 3: البعثة النبوية في غار حراء ومرحلة الدعوة السرية ودار الأرقم",
+          "page": 105
         },
         {
           "id": 90507,
@@ -6838,7 +8326,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "استمرت الدعوة سراً 3 سنوات اتخذ فيها النبي دار الأرقم بن أبي الأرقم مركزاً لتعليم المسلمين الأوائل حتى نزل ﴿فَاصْدَعْ بِمَا تُؤْمَرُ﴾ (الصفحة 107).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9054,
+          "topic": "الدرس 4: مرحلة الدعوة العلنية واضطهاد قريش والهجرة إلى الحبشة",
+          "page": 107
         },
         {
           "id": 90508,
@@ -6851,7 +8342,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أمرهم النبي بالهجرة إلى الحبشة لوجود النجاشي العادل وأقاموا فيها آمنين (الصفحة 110).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9055,
+          "topic": "الدرس 5: مقاطعة قريش وحصار شعب أبي طالب، عام الحزن، الطائف، والإسراء والمعراج",
+          "page": 110
         },
         {
           "id": 90509,
@@ -6864,7 +8358,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "علقت قريش الصحيفة الظالمة في جوف الكعبة وقاطعت بني هاشم في شِعب أبي طالب حتى أكلوا أوراق الشجر وأرسل الله الأرضة فأكلت الصحيفة (الصفحة 111).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9055,
+          "topic": "الدرس 5: مقاطعة قريش وحصار شعب أبي طالب، عام الحزن، الطائف، والإسراء والمعراج",
+          "page": 111
         },
         {
           "id": 90510,
@@ -6877,7 +8374,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "بايع وفد يثرب من الأوس والخزرج النبي ﷺ في العقبة بموسم الحج على نصرته وحمايته مما فتح الباب للهجرة وتأسيس الدولة الإسلامية (الصفحة 114).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9056,
+          "topic": "الدرس 6: دعوة القبائل، بيعتا العقبة، مؤامرة دار الندوة، والهجرة النبوية المباركة",
+          "page": 114
         }
       ]
     },
@@ -6897,7 +8397,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أسس النبي المسجد النبوي ليكون مقراً للدولة ومكاناً للصلوات وتوحيد الأمة وتعليم المبادئ (الصفحة 119).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9061,
+          "topic": "الدرس 1: يثرب، موقعها وسكانها، وصول النبي وتسميتها بالمدينة المنورة",
+          "page": 119
         },
         {
           "id": 90602,
@@ -6910,7 +8413,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "آخى النبي بين كل مهاجر ترك ماله ودياره بمكة وأخيه الأنصاري صاحب الأرض والدار بالمدينة ليذيب الفوارق العصبية والقبلية (الصفحة 120).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9061,
+          "topic": "الدرس 1: يثرب، موقعها وسكانها، وصول النبي وتسميتها بالمدينة المنورة",
+          "page": 120
         },
         {
           "id": 90603,
@@ -6923,7 +8429,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أرست وثيقة المدينة مبدأ المواطنة والتعايش السلمي وحرية الأديان وجعلت سكان المدينة أمة واحدة يدافعون عنها جميعاً (الصفحة 121).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9061,
+          "topic": "الدرس 1: يثرب، موقعها وسكانها، وصول النبي وتسميتها بالمدينة المنورة",
+          "page": 121
         },
         {
           "id": 90604,
@@ -6936,7 +8445,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في 17 رمضان 2 هـ وقعت بدر الكبرى وانتصر المسلمون بقوة إيمانهم وحنكة قيادتهم فكانت فرقاناً بين الحق والباطل (الصفحة 124).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9062,
+          "topic": "الدرس 2: بناء الدولة الإسلامية: المسجد النبوي، المؤاخاة، ووثيقة المدينة الدستورية",
+          "page": 124
         },
         {
           "id": 90605,
@@ -6949,7 +8461,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نبه النبي الرماة بعدم مغادرة الجبل مهما حدث، لكن مخالفتهم لطلب الغنائم مكنت فرسان قريش من الالتفاف وتطويق المسلمين (الصفحة 126).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9063,
+          "topic": "الدرس 3: معارك الإسلام الكبرى: غزوة بدر الكبرى وغزوة أحد والدروس التأريخية",
+          "page": 126
         },
         {
           "id": 90606,
@@ -6962,7 +8477,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قال سلمان الفارسي: 'يا رسول الله، إنا كنا بفارس إذا حوصرنا خندقنا علينا'، فاستحسن النبي المشورة وحفر المسلمون الخندق (الصفحة 128).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9063,
+          "topic": "الدرس 3: معارك الإسلام الكبرى: غزوة بدر الكبرى وغزوة أحد والدروس التأريخية",
+          "page": 128
         },
         {
           "id": 90607,
@@ -6975,7 +8493,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كان صلح الحديبية فتحاً مبيناً أتاح للمسلمين نشر الإسلام في أرجاء الجزيرة ومراسلة ملوك الفرس والروم والحبشة بحرية وأمان (الصفحة 131).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 9064,
+          "topic": "الدرس 4: غزوة الخندق (الأحزاب) وصلح الحديبية ونتائجهما",
+          "page": 131
         },
         {
           "id": 90608,
@@ -6988,7 +8509,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في رمضان 8 هـ دخل النبي مكة فاتحاً مطهراً الكعبة من 360 صنماً، وضرب أروع أمثلة العفو والرحمة بقريش (الصفحة 134).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9066,
+          "topic": "الدرس 6: غزوة حنين، غزوة تبوك، حجة الوداع، ووفاة الرسول ومواقفه الأخلاقية",
+          "page": 134
         },
         {
           "id": 90609,
@@ -7001,7 +8525,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في حجة الوداع قال ﷺ: 'أيها الناس إن دماءكم وأموالكم عليكم حرام كحرمة يومكم هذا في شهركم هذا في بلدكم هذا... ألا هل بلغت؟' (الصفحة 136).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9066,
+          "topic": "الدرس 6: غزوة حنين، غزوة تبوك، حجة الوداع، ووفاة الرسول ومواقفه الأخلاقية",
+          "page": 136
         },
         {
           "id": 90610,
@@ -7014,7 +8541,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "انتقل النبي ﷺ إلى الرفيق الأعلى في 12 ربيع الأول 11 هـ ودفن في حجرته الشريفة بالمدينة المنورة بعد أن أتم الله به النعمة (الصفحة 138).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 9067,
+          "topic": "الدرس 7: المراجعة الشاملة والحلول النموذجية لأسئلة الفصل السادس",
+          "page": 138
         }
       ]
     }
@@ -7036,7 +8566,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "إلكترونات التكافؤ هي إلكترونات الغلاف الخارجي الأخير للذرة وهي المسؤولة عن الترابط والتفاعلات الكيميائية (الصفحة 8).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10011,
+          "topic": "الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)",
+          "page": 8
         },
         {
           "id": 100102,
@@ -7049,7 +8582,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التوزيع الإلكتروني للصوديوم (11) هو: الغلاف الأول 2، الغلاف الثاني 8، والغلاف الخارجي الثالث 1 (إلكترون تكافؤ واحد) (الصفحة 10).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10011,
+          "topic": "الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)",
+          "page": 10
         },
         {
           "id": 100103,
@@ -7062,7 +8598,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عندما تفقد الذرة إلكترونات يصبح عدد البروتونات الموجبة أكثر من الإلكترونات فتتحول إلى أيون موجب (كاتيون) مثل Na⁺ و Mg²⁺ (الصفحة 11).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10011,
+          "topic": "الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)",
+          "page": 11
         },
         {
           "id": 100104,
@@ -7075,7 +8614,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عدد تأكسد الأكسجين هو -2 في معظم مركباته لأنه يكتسب إلكترونين للوصول إلى الترتيب الثماني المستقر (الصفحة 13).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10011,
+          "topic": "الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)",
+          "page": 13
         },
         {
           "id": 100105,
@@ -7088,7 +8630,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الرابطة الأيونية تنشأ بين ذرة فلز تفقد إلكترونات فتصبح أيوناً موجباً، وذرة لافلز تكتسبها فتصبح أيوناً سالباً مثل كلوريد الصوديوم NaCl (الصفحة 15).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10012,
+          "topic": "الدرس 2: الروابط الكيميائية (الرابطة الأيونية والرابطة التساهمية)",
+          "page": 15
         },
         {
           "id": 100106,
@@ -7101,7 +8646,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الرابطة التساهمية تنشأ بمشاركة الإلكترونات بين ذرات لافلزية متقاربة في الكهروسلبية كجزيء الماء H₂O وجزيء الهيدروجين H₂ (الصفحة 16).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10012,
+          "topic": "الدرس 2: الروابط الكيميائية (الرابطة الأيونية والرابطة التساهمية)",
+          "page": 16
         },
         {
           "id": 100107,
@@ -7114,7 +8662,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جزيء النيتروجين N₂ يرتبط برابطة تساهمية ثلاثية (N≡N) حيث تساهم كل ذرة بـ 3 إلكترونات لتكمل الغلاف الخارجي بـ 8 إلكترونات (الصفحة 17).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10012,
+          "topic": "الدرس 2: الروابط الكيميائية (الرابطة الأيونية والرابطة التساهمية)",
+          "page": 17
         },
         {
           "id": 100108,
@@ -7127,7 +8678,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تميل الذرات لفقد أو كسب أو مشاركة الإلكترونات ليكون غلافها الخارجي مشبعاً بثمانية إلكترونات كترتيب الغازات النبيلة المستقرة (الصفحة 9).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10011,
+          "topic": "الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)",
+          "page": 9
         },
         {
           "id": 100109,
@@ -7140,7 +8694,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مجموع أعداد التأكسد في المركب المتعادل = صفر: N + 3(+1) = 0 => N = -3 (الصفحة 14).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10011,
+          "topic": "الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)",
+          "page": 14
         },
         {
           "id": 100110,
@@ -7153,7 +8710,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النيون (Ne - عدده الذري 10) غاز نبيل توزيعه (2, 8) مستقر كيميائياً ولا يميل للتفاعل (الصفحة 9).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10011,
+          "topic": "الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)",
+          "page": 9
         }
       ]
     },
@@ -7173,7 +8733,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المركبات الأيونية ترتبط بقوى تجاذب كهروستاتيكية قوية داخل شبكة بلورية، فتكون درجات انصهارها وغليانها عالية ومحاليلها توصل التيار (الصفحة 23).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10021,
+          "topic": "الدرس 1: المركبات الأيونية والتساهمية وخواصها الفيزيائية",
+          "page": 23
         },
         {
           "id": 100202,
@@ -7186,7 +8749,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عند ذوبان المركب الأيوني في الماء تتفكك شبكته البلورية إلى أيونات موجبة وأيونات سالبة حرة الحركة تنقل التيار الكهربائي (الصفحة 24).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10021,
+          "topic": "الدرس 1: المركبات الأيونية والتساهمية وخواصها الفيزيائية",
+          "page": 24
         },
         {
           "id": 100203,
@@ -7199,7 +8765,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قوى التجاذب بين جزيئات المركبات التساهمية أضعف بكثير من الروابط الأيونية، لذا تكون درجات انصهارها منخفضة ولا تتأين في الماء (الصفحة 25).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10021,
+          "topic": "الدرس 1: المركبات الأيونية والتساهمية وخواصها الفيزيائية",
+          "page": 25
         },
         {
           "id": 100204,
@@ -7212,7 +8781,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قوى فان در فال هي قوى تجاذب جزيئية ضعيفة تنشأ من الاستقطاب المؤقت أو اللحظي للسحابة الإلكترونية في الجزيئات غير القطبية والقطبية (الصفحة 28).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10021,
+          "topic": "الدرس 1: المركبات الأيونية والتساهمية وخواصها الفيزيائية",
+          "page": 28
         },
         {
           "id": 100205,
@@ -7225,7 +8797,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تنشأ الرابطة الهيدروجينية عندما يقع الهيدروجين بين ذرتين ذات كهروسلبية عالية وحجم صغير (F, O, N) مثل الترابط بين جزيئات الماء (الصفحة 29).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10022,
+          "topic": "الدرس 2: قوى الترابط بين الجزيئات (فان در فال والرابطة الهيدروجينية)",
+          "page": 29
         },
         {
           "id": 100206,
@@ -7238,7 +8813,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تشكل الروابط الهيدروجينية بين جزيئات الماء شبكة متماسكة تحتاج إلى طاقة حرارية عالية لتفكيكها، مما يرفع درجة غليان الماء وشذوذ خواصه (الصفحة 30).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10022,
+          "topic": "الدرس 2: قوى الترابط بين الجزيئات (فان در فال والرابطة الهيدروجينية)",
+          "page": 30
         },
         {
           "id": 100207,
@@ -7251,7 +8829,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عند تجمد الماء دون 4°C ترتب الروابط الهيدروجينية الجزيئات في بلورات ثلجية سداسية تحبس فراغات بينية، فيزداد حجمه وتقل كثافته ويطفو، حامياً الحياة المائية (الصفحة 30).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10022,
+          "topic": "الدرس 2: قوى الترابط بين الجزيئات (فان در فال والرابطة الهيدروجينية)",
+          "page": 30
         },
         {
           "id": 100208,
@@ -7264,7 +8845,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التوتر السطحي للماء ناتج عن قوى التماسك والترابط الهيدروجيني بين جزيئات السطح مما يجعله كغشاء مرن مشدود (الصفحة 29).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10022,
+          "topic": "الدرس 2: قوى الترابط بين الجزيئات (فان در فال والرابطة الهيدروجينية)",
+          "page": 29
         },
         {
           "id": 100209,
@@ -7277,7 +8861,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الجزيئات غير القطبية مثل غاز الميثان والغازات النبيلة ترتبط بقوى فان در فال (التشتتية) الضعيفة فقط، لذلك تكون غازات سهلة التطاير (الصفحة 28).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10021,
+          "topic": "الدرس 1: المركبات الأيونية والتساهمية وخواصها الفيزيائية",
+          "page": 28
         },
         {
           "id": 100210,
@@ -7290,7 +8877,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "السكر مركب تساهمي يذوب في الماء لتكوينه روابط هيدروجينية مع جزيئات الماء، ولكنه لا يتأين إلى أيونات لذلك محلوله غير موصل للكهرباء (الصفحة 26).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10021,
+          "topic": "الدرس 1: المركبات الأيونية والتساهمية وخواصها الفيزيائية",
+          "page": 26
         }
       ]
     },
@@ -7310,7 +8900,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تكافؤ الكالسيوم Ca هو +2 وتكافؤ مجموعة الهيدروكسيد OH هو -1، وبالمقاصة تكون الصيغة Ca(OH)₂ (الصفحة 35).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10031,
+          "topic": "الدرس 1: الصيغ الكيميائية وكتابتها وحساب عدد الذرات",
+          "page": 35
         },
         {
           "id": 100302,
@@ -7323,7 +8916,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تكافؤ الألمنيوم Al هو +3 وتكافؤ جذر الكبريتات SO₄ هو -2، بالتبادل تكون الصيغة Al₂(SO₄)₃ (الصفحة 36).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10031,
+          "topic": "الدرس 1: الصيغ الكيميائية وكتابتها وحساب عدد الذرات",
+          "page": 36
         },
         {
           "id": 100303,
@@ -7336,7 +8932,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تفاعل الاتحاد يتحد فيه عنصران أو مركبان لتكوين مركب واحد جديد مثل اتحاد المغنيسيوم مع الأكسجين لتكوين أكسيد المغنيسيوم (الصفحة 40).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10031,
+          "topic": "الدرس 1: الصيغ الكيميائية وكتابتها وحساب عدد الذرات",
+          "page": 40
         },
         {
           "id": 100304,
@@ -7349,7 +8948,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تفاعل التفكك ينحل فيه مركب معقد إلى مادتين أو أكثر أبسط منه بفعل الحرارة أو الكهرباء (الصفحة 41).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10031,
+          "topic": "الدرس 1: الصيغ الكيميائية وكتابتها وحساب عدد الذرات",
+          "page": 41
         },
         {
           "id": 100305,
@@ -7362,7 +8964,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تفاعل الاستبدال الأحادي يحل فيه عنصر أكثر نشاطاً كيميائياً (Zn) محل عنصر أقل نشاطاً (H) في مركبه (الصفحة 42).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10032,
+          "topic": "الدرس 2: المعادلة الكيميائية وموازنتها وقانون حفظ الكتلة",
+          "page": 42
         },
         {
           "id": 100306,
@@ -7375,7 +8980,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تفاعل الاستبدال الثنائي يتبادل فيه المركبان المتفاعلان أيوناتهما لإنتاج مركبين جديدين أحدهما راسب (الصفحة 43).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10032,
+          "topic": "الدرس 2: المعادلة الكيميائية وموازنتها وقانون حفظ الكتلة",
+          "page": 43
         },
         {
           "id": 100307,
@@ -7388,7 +8996,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "موازنة المعادلة الكيميائية تطبيق لقانون حفظ الكتلة؛ فالكتلة لا تفنى ولا تستحدث أثناء التفاعل الكيميائي ويجب تساوي أعداد الذرات لكل طرف (الصفحة 38).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10031,
+          "topic": "الدرس 1: الصيغ الكيميائية وكتابتها وحساب عدد الذرات",
+          "page": 38
         },
         {
           "id": 100308,
@@ -7401,7 +9012,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النواتج تحتوي على 6 ذرات هيدروجين (2 × 3)، لذا يلزم 3 جزيئات هيدروجين في المتفاعلات (3 × 2 = 6): N₂ + 3H₂ -> 2NH₃ (الصفحة 39).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10031,
+          "topic": "الدرس 1: الصيغ الكيميائية وكتابتها وحساب عدد الذرات",
+          "page": 39
         },
         {
           "id": 100309,
@@ -7414,7 +9028,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التفاعل الباعث للحرارة يحرر طاقة حرارية كاحتراق الوقود وتفاعل الأحماض مع القواعد، وتكتب الطاقة مع النواتج (الصفحة 44).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10032,
+          "topic": "الدرس 2: المعادلة الكيميائية وموازنتها وقانون حفظ الكتلة",
+          "page": 44
         },
         {
           "id": 100310,
@@ -7427,7 +9044,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البناء الضوئي وتفكك المركبات بالحرارة تفاعلات ماصة للطاقة حيث تمتص طاقة من المحيط وتكتب الطاقة في طرف المتفاعلات (الصفحة 45).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10032,
+          "topic": "الدرس 2: المعادلة الكيميائية وموازنتها وقانون حفظ الكتلة",
+          "page": 45
         }
       ]
     },
@@ -7447,7 +9067,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المحلول مخلوط متجانس التركيب والخواص يتكون من مادة مذابة (بكمية أقل) ومادة مذيبة (بكمية أكبر) مثل محلول السكر في الماء (الصفحة 50).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 50
         },
         {
           "id": 100402,
@@ -7460,7 +9083,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المادة الموجودة بوفرة في المحلول هي المذيب (الماء)، والمادة الأقل كمية هي المذاب (الملح) (الصفحة 51).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10042,
+          "topic": "الدرس 2: المحاليل والعوامل المؤثرة في الذوبان والكيمياء في الطبيعة",
+          "page": 51
         },
         {
           "id": 100403,
@@ -7473,7 +9099,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المحلول المشبع يحتوي على أقصى كمية من المذاب ولا يقبل زيادة في الظروف القياسية ويكون في حالة اتزان ديناميكي (الصفحة 52).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 52
         },
         {
           "id": 100404,
@@ -7486,7 +9115,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المحلول فوق المشبع يلفظ الفائض من المذاب على شكل بلورات بمجرد إضافة حبة بلورية صغيرة أو رجه لعدم استقراره (الصفحة 52).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 52
         },
         {
           "id": 100405,
@@ -7499,7 +9131,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "زيادة تفتيت المذاب تزيد مساحة السطح الملامسة للمذيب، فتصطدم جزيئات المذيب بجزيئات المذاب أكثر مما يسرع الذوبان (الصفحة 54).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 54
         },
         {
           "id": 100406,
@@ -7512,7 +9147,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الرج والتقليب يساعدان على ملامسة سطوح جديدة من المذاب بجزيئات مذيب غير مشبعة باستمرار مما يعجل بالذوبان (الصفحة 54).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 54
         },
         {
           "id": 100407,
@@ -7525,7 +9163,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "رفع درجة الحرارة يزود جزيئات المذيب بطاقة حركية أكبر تكسر الروابط بين جزيئات المذاب، فتزداد ذوبانية معظم الأملاح الصلبة (الصفحة 55).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 55
         },
         {
           "id": 100408,
@@ -7538,7 +9179,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تسخين السائل يرفع الطاقة الحركية لجزيئات الغاز المذابة فتهرب من السائل، لذلك تقل ذوبانية الغازات برفع درجة الحرارة كفوران المشروب الغازي الدافئ (الصفحة 56).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 56
         },
         {
           "id": 100409,
@@ -7551,7 +9195,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تنص قاعدة هنري على أن ذوبان الغاز يزداد بزيادة الضغط المسلط فوقه، وعند فتح العلبة يقل الضغط فتقل الذوبانية ويفور الغاز (الصفحة 56).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 56
         },
         {
           "id": 100410,
@@ -7564,7 +9211,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كتلة المحلول الكلية = 20 + 80 = 100 g. النسبة المئوية بالكتلة = (20 / 100) × 100 = 20% (الصفحة 58).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10041,
+          "topic": "الدرس 1: أنواع المخاليط وطرائق الفصل الفيزيائية",
+          "page": 58
         }
       ]
     },
@@ -7584,7 +9234,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حسب نظرية أرهينيوس الحامض مادة تعطي عند ذوبانها في الماء أيون هيدروجين موجب H⁺ مثل HCl و HNO₃ (الصفحة 65).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 65
         },
         {
           "id": 100502,
@@ -7597,7 +9250,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القاعدة عند أرهينيوس مادة تعطي أيونات هيدروكسيد OH⁻ في المحلول المائي مثل NaOH و KOH و Ca(OH)₂ (الصفحة 66).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 66
         },
         {
           "id": 100503,
@@ -7610,7 +9266,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحوامض تتميز بطعمها الحامضي اللاذع، وتحويل لون صبغة زهرة الشمس للأحمر، وتآكل الفلزات مع تحرير غاز H₂ (الصفحة 67).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 67
         },
         {
           "id": 100504,
@@ -7623,7 +9282,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المحاليل القاعدية كالصابون ومحلول الصودا الكاوية طعمها مر ملمسها زلق وتحول لون ورقة زهرة الشمس إلى اللون الأزرق (الصفحة 68).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 68
         },
         {
           "id": 100505,
@@ -7636,7 +9298,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "HCl و H₂SO₄ و HNO₃ حوامض قوية تتأين كلياً في الماء، بينما حامض الخليك يتأين جزئياً وهو حامض ضعيف (الصفحة 70).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 70
         },
         {
           "id": 100506,
@@ -7649,7 +9314,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "هيدروكسيد الصوديوم NaOH قاعدة قوية شديدة الكي للجلد وتسمى الصودا الكاوية (الصفحة 71).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 71
         },
         {
           "id": 100507,
@@ -7662,7 +9330,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تفرز خلايا جدار المعدة حامض الهيدروكلوريك بتركيز يقارب 0.1 M لتنشيط إنزيم الببسين وهضم الطعام (الصفحة 69).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 69
         },
         {
           "id": 100508,
@@ -7675,7 +9346,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القاعدة المختبرية الذهبية: يضاف الحامض ببطء شديد وبحذر إلى كمية وفيرة من الماء مع التحريك المستمر، وليس العكس لتجنب التناثر الخطر (الصفحة 72).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 72
         },
         {
           "id": 100509,
@@ -7688,7 +9362,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "حامض الكبريتيك هو سائل بطاريات السيارات ويستخدم في صناعة الأسمدة الفوسفاتية والمنظفات (الصفحة 73).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 73
         },
         {
           "id": 100510,
@@ -7701,7 +9378,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "محلول هيدروكسيد الكالسيوم Ca(OH)₂ يسمى ماء الكلس الصافي ويستخدم للكشف عن غاز CO₂ حيث يتعكر بتمريره فيه (الصفحة 71).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10051,
+          "topic": "الدرس 1: الحوامض وخواصها ونظرية أرهينيوس وتصنيفها",
+          "page": 71
         }
       ]
     },
@@ -7721,7 +9401,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الدلائل هي حوامض أو قواعد عضوية ضعيفة يتغير لون جزيئاتها باختلاف درجة حامضية وقاعدية المحلول مثل الفينولفثالين والمثيل البرتقالي (الصفحة 80).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 80
         },
         {
           "id": 100602,
@@ -7734,7 +9417,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "دليل الفينولفثالين يكون عديم اللون في الأوساط الحامضية والمتعادلة، بينما يتحول إلى اللون الوردي في الأوساط القاعدية (pH > 8.3) (الصفحة 81).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 81
         },
         {
           "id": 100603,
@@ -7747,7 +9433,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مقياس pH يتدرج من 0 إلى 14؛ القيمة 7 تعبر عن التعادل (كالماء النقي)، أقل من 7 حامضي وتزداد الحامضية بالاقتراب من 0، وأكبر من 7 قاعدي (الصفحة 83).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 83
         },
         {
           "id": 100604,
@@ -7760,7 +9449,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قيمة pH = 7 تشير إلى محلول متعادل يتساوى فيه تركيز أيونات الهيدروجين وأيونات الهيدروكسيد كالماء المقطر النقي (الصفحة 83).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 83
         },
         {
           "id": 100605,
@@ -7773,7 +9465,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مقياس pH مقياس لوغاريتمي، فكل درجة تعني تغيراً بمقدار 10 أضعاف، والفرق بين 2 و 5 هو 3 درجات، أي 10³ = 1000 ضعف حامضية (الصفحة 84).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 84
         },
         {
           "id": 100606,
@@ -7786,7 +9481,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تفاعل التعادل يتفاعل فيه أيون H⁺ من الحامض مع أيون OH⁻ من القاعدة لتكوين جزيء الماء H₂O والملح الأيوني مثل: HCl + NaOH -> NaCl + H₂O (الصفحة 86).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 86
         },
         {
           "id": 100607,
@@ -7799,7 +9497,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الملح ناتج استبدال هيدروجين الحامض بفلز، فيتكون من شق موجب (كاتيون) مصدره القاعدة وشق سالب (أنيون) مصدره الحامض (الصفحة 86).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 86
         },
         {
           "id": 100608,
@@ -7812,7 +9513,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "NaHCO₃ هو بيكربونات الصوديوم أو مسحوق الخبيز وتطلق غاز CO₂ بالحرارة مما يرفع العجين (الصفحة 89).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10062,
+          "topic": "الدرس 2: الأملاح وتفاعلات التعادل وتسميتها وأصنافها",
+          "page": 89
         },
         {
           "id": 100609,
@@ -7825,7 +9529,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جبس باريس هو كبريتات الكالسيوم نصف المائية ويتحول لكتلة صلبة بالماء ويستخدم في تجبير العظام والديكور (الصفحة 90).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 10062,
+          "topic": "الدرس 2: الأملاح وتفاعلات التعادل وتسميتها وأصنافها",
+          "page": 90
         },
         {
           "id": 100610,
@@ -7838,7 +9545,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "جهاز pH meter الرقمي يقيس فرق الجهد الكهربائي عبر قطب زجاجي خاص ويعطي قراءة رقمية دقيقة جداً لدرجة الحموضة (الصفحة 85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 10061,
+          "topic": "الدرس 1: الدلائل الكيميائية ومقياس الرقم الهيدروجيني (pH)",
+          "page": 85
         }
       ]
     }
@@ -7860,7 +9570,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أرسطو وتلميذه ثيوفراستس وضعا أول تصنيف اصطناعي حيث صنف النباتات إلى أشجار وشجيرات وأعشاب، والحيوانات حسب معيشتها (الصفحة 6).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11011,
+          "topic": "الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)",
+          "page": 6
         },
         {
           "id": 110102,
@@ -7873,7 +9586,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "العالم جون راي عام 1686 هو أول من وضع مفهوماً علمياً دقيقاً للنوع كأساس للبناء التصنيفي (الصفحة 7).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11011,
+          "topic": "الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)",
+          "page": 7
         },
         {
           "id": 110103,
@@ -7886,7 +9602,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "كارلوس لينيوس (1707-1778) وضع كتاب (النظام الطبيعي) ونظام التسمية الثنائية والمراتب التصنيفية المعتمدة عالمياً (الصفحة 7).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11011,
+          "topic": "الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)",
+          "page": 7
         },
         {
           "id": 110104,
@@ -7899,7 +9618,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النوع هو الوحدة الأساسية للتصنيف ويمثل أفراداً متشابهين يتزاوجون طبيعياً وينتجون نسلاً خصباً (الصفحة 8).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11011,
+          "topic": "الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)",
+          "page": 8
         },
         {
           "id": 110105,
@@ -7912,7 +9634,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المراتب التصنيفية السبع تصاعدياً هي: النوع (Species)، الجنس (Genus)، العائلة (Family)، الرتبة (Order)، الصنف (Class)، الشعبة (Phylum)، المملكة (Kingdom) (الصفحة 9).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11012,
+          "topic": "الدرس 2: أهمية تصنيف الكائنات الحية ومراتبه وأنظمته",
+          "page": 9
         },
         {
           "id": 110106,
@@ -7925,7 +9650,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النظام الاصطناعي أقدم الأنظمة ويعتمد على صفات ظاهرية معزولة كتقسيم أرسطو للحيوانات إلى برية ومائية وهوائية (الصفحة 10).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11012,
+          "topic": "الدرس 2: أهمية تصنيف الكائنات الحية ومراتبه وأنظمته",
+          "page": 10
         },
         {
           "id": 110107,
@@ -7938,7 +9666,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النظام الطبيعي يعتمد على التركيب الداخلي الشامل والأنسجة والوظائف الفسيولوجية والتكوين الجنيني وليس مجرد الشكل الخارجي (الصفحة 10).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11012,
+          "topic": "الدرس 2: أهمية تصنيف الكائنات الحية ومراتبه وأنظمته",
+          "page": 10
         },
         {
           "id": 110108,
@@ -7951,7 +9682,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النظام التطوري يبنى على التطور السلالي وعلاقات القرابة الوراثية وتاريخ النشوء من أسلاف مشتركة (الصفحة 11).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11012,
+          "topic": "الدرس 2: أهمية تصنيف الكائنات الحية ومراتبه وأنظمته",
+          "page": 11
         },
         {
           "id": 110109,
@@ -7964,7 +9698,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "علم البيولوجيا الجزيئية وتسلسل الأحماض النووية (DNA) يوفر أدلة قطعية على درجات القرابة والتصنيف الحديث (الصفحة 11).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11012,
+          "topic": "الدرس 2: أهمية تصنيف الكائنات الحية ومراتبه وأنظمته",
+          "page": 11
         },
         {
           "id": 110110,
@@ -7977,7 +9714,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يسهل علم التصنيف دراسة الكائنات الحية، والتعرف على خصائصها الطبية والزراعية والبيئية وتتبع انقراضها وحمايتها (الصفحة 12).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11012,
+          "topic": "الدرس 2: أهمية تصنيف الكائنات الحية ومراتبه وأنظمته",
+          "page": 12
         }
       ]
     },
@@ -7997,7 +9737,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يتكون الاسم العلمي اللاتيني من كلمتين: الأولى اسم الجنس (Genus) بحرف كبير، والثانية اسم النوع (Species) بحرف صغير ويكتبان بخط مائل أو تحتهما خط مثل Homo sapiens (الصفحة 16).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11021,
+          "topic": "الدرس 1: الاسم العلمي وأسس التصنيف الحديثة (التسمية الثنائية والتماثل)",
+          "page": 16
         },
         {
           "id": 110202,
@@ -8010,7 +9753,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اللغة اللاتينية لغة علمية ثابتة لا تتغير معاني كلماتها بمرور الزمن وليست لغة محلية حية لأمة معينة، فتوحد لغة العلماء (الصفحة 16).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11021,
+          "topic": "الدرس 1: الاسم العلمي وأسس التصنيف الحديثة (التسمية الثنائية والتماثل)",
+          "page": 16
         },
         {
           "id": 110203,
@@ -8023,7 +9769,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "العالم روبرت وايتكر صنف الأحياء إلى 5 ممالك رئيسية: البدائيات، الطليعيات، الفطريات، النباتات، والحيوانات (الصفحة 18).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11021,
+          "topic": "الدرس 1: الاسم العلمي وأسس التصنيف الحديثة (التسمية الثنائية والتماثل)",
+          "page": 18
         },
         {
           "id": 110204,
@@ -8036,7 +9785,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ممالك الأحياء الخمس هي: البدائيات (Monera)، الطليعيات (Protista)، الفطريات (Fungi)، النباتات (Plantae)، الحيوانات (Animalia) (الصفحة 18).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11021,
+          "topic": "الدرس 1: الاسم العلمي وأسس التصنيف الحديثة (التسمية الثنائية والتماثل)",
+          "page": 18
         },
         {
           "id": 110205,
@@ -8049,7 +9801,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البدائيات كالبكتيريا والبكتيريا الخضراء المزرقة تفتقر للغشاء النووي والميتوكوندريا، فتكون المادة النووية طافية مباشرة في السايتوبلازم (الصفحة 19).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11022,
+          "topic": "الدرس 2: ممالك الكائنات الحية الخمس وموقع الفايروسات",
+          "page": 19
         },
         {
           "id": 110206,
@@ -8062,7 +9817,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفايروسات تتبلور وتفقد مظاهر الحياة تماماً خارج خلايا الكائنات الحية ولا تمتلك سيتوبلازم أو عضيات خلوية، فلا تصنف كخلية حية مستقلة (الصفحة 20).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11022,
+          "topic": "الدرس 2: ممالك الكائنات الحية الخمس وموقع الفايروسات",
+          "page": 20
         },
         {
           "id": 110207,
@@ -8075,7 +9833,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التماثل يدل على قرابة نشوئية وتركيب هيكلي متطابق كالطرف الأمامي للإنسان وجناح الطائر وزعنفة الحوت، عكس المضاهاة (الصفحة 17).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11021,
+          "topic": "الدرس 1: الاسم العلمي وأسس التصنيف الحديثة (التسمية الثنائية والتماثل)",
+          "page": 17
         },
         {
           "id": 110208,
@@ -8088,7 +9849,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المضاهاة تشابه ظاهري وظيفي فقط (كلاهما يطير بهما) دون أي صلة تشريحية أو تكوينية جنينية مشتركة (الصفحة 17).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11021,
+          "topic": "الدرس 1: الاسم العلمي وأسس التصنيف الحديثة (التسمية الثنائية والتماثل)",
+          "page": 17
         },
         {
           "id": 110209,
@@ -8101,7 +9865,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المشروم وخميرة الخبز وعفن الخبز فطريات حقيقية النواة تمتص الغذاء بالمعيشة الرمية أو التطفلية (الصفحة 21).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11022,
+          "topic": "الدرس 2: ممالك الكائنات الحية الخمس وموقع الفايروسات",
+          "page": 21
         },
         {
           "id": 110210,
@@ -8114,7 +9881,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القاعدة: اسم الجنس يبدأ بحرف كبير (H) واسم النوع بحرف صغير (s) بخط مائل: Homo sapiens (الصفحة 16).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11021,
+          "topic": "الدرس 1: الاسم العلمي وأسس التصنيف الحديثة (التسمية الثنائية والتماثل)",
+          "page": 16
         }
       ]
     },
@@ -8134,7 +9904,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تتحرك الأميبا وتلتهم غذائها عبر بروزات سايتوبلازمية مؤقتة تدعى الأقدام الكاذبة (الصفحة 28).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11031,
+          "topic": "الدرس 1: مملكة الطليعيات (اللحميات والهدبيات والسوطيات)",
+          "page": 28
         },
         {
           "id": 110302,
@@ -8147,7 +9920,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البراميسيوم من الهدبيات وتغطيه آلاف الأهداب الدقيقة المتناسقة التي تدفعه للأمام بحركة دورانية لولبية سريعة (الصفحة 29).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11031,
+          "topic": "الدرس 1: مملكة الطليعيات (اللحميات والهدبيات والسوطيات)",
+          "page": 29
         },
         {
           "id": 110303,
@@ -8160,7 +9936,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في البراميسيوم: النواة الكبيرة مسؤولة عن الفعاليات الحيوية والغذائية، والنواة الصغيرة مسؤولة حصراً عن التكاثر (الصفحة 29).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11031,
+          "topic": "الدرس 1: مملكة الطليعيات (اللحميات والهدبيات والسوطيات)",
+          "page": 29
         },
         {
           "id": 110304,
@@ -8173,7 +9952,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اليوغلينا كائن طليعي سوطي يتحرك بسوط طويل يبرز من مقدمة جسمه عبر قاعدة السوط (الصفحة 30).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11031,
+          "topic": "الدرس 1: مملكة الطليعيات (اللحميات والهدبيات والسوطيات)",
+          "page": 30
         },
         {
           "id": 110305,
@@ -8186,7 +9968,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تحتوي اليوغلينا على بلاستيدات خضراء تصنع الغذاء بالبناء الضوئي في وجود الضوء، وتتغذى غير ذاتياً في الظلام على الأوليات أو بامتصاص المواد العضوية (الصفحة 30).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11031,
+          "topic": "الدرس 1: مملكة الطليعيات (اللحميات والهدبيات والسوطيات)",
+          "page": 30
         },
         {
           "id": 110306,
@@ -8199,7 +9984,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الفجوة المتقلصة تحافظ على ثبات الضغط الأسموزي وتمنع انفجار الخلية بطرد الماء الزائد عن حاجتها باستمرار (الصفحة 31).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11031,
+          "topic": "الدرس 1: مملكة الطليعيات (اللحميات والهدبيات والسوطيات)",
+          "page": 31
         },
         {
           "id": 110307,
@@ -8212,7 +10000,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الأشنات تمثل تكافلاً متكاملاً؛ يصنع الطحلب الغذاء بعملية البناء الضوئي، ويوفر الفطر الماء والأملاح المعدنية والحماية للجسم المشترك (الصفحة 35).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11032,
+          "topic": "الدرس 2: مملكة الفطريات ومجموعاتها ودورها البيئي والصناعي",
+          "page": 35
         },
         {
           "id": 110308,
@@ -8225,7 +10016,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اكتشف ألكسندر فلمنج عقار البنسلين المشتق من فطر البنسيليوم، وهو أول وأشهر مضاد حيوي أنقذ حياة الملايين من البكتيريا (الصفحة 36).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11032,
+          "topic": "الدرس 2: مملكة الفطريات ومجموعاتها ودورها البيئي والصناعي",
+          "page": 36
         },
         {
           "id": 110309,
@@ -8238,7 +10032,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الخميرة تتكاثر لا جنسياً ببروز برعم صغير من الخلية الأم ينمو تدريجياً ثم ينفصل عنها أو يكون مستعمرة (الصفحة 34).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11032,
+          "topic": "الدرس 2: مملكة الفطريات ومجموعاتها ودورها البيئي والصناعي",
+          "page": 34
         },
         {
           "id": 110310,
@@ -8251,7 +10048,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "يتكون جسم الفطر من شبكة خيوط فطرية تدعى الهايفات، ومجموعها يشكل الغزل الفطري المسؤول عن إفراز الإنزيمات وامتصاص الغذاء (الصفحة 33).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11031,
+          "topic": "الدرس 1: مملكة الطليعيات (اللحميات والهدبيات والسوطيات)",
+          "page": 33
         }
       ]
     },
@@ -8271,7 +10071,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الحزازيات نباتات لاوعائية بدائية تفتقر لأنسجة نقل الماء والغذاء (الخشب واللحاء) وتمتص الماء مباشرة عبر سطوحها في الأماكن الرطبة (الصفحة 43).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11041,
+          "topic": "الدرس 1: الطحالب والنباتات اللا بذرية (الحزازيات والسرخسيات)",
+          "page": 43
         },
         {
           "id": 110402,
@@ -8284,7 +10087,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "السرخسيات نباتات وعائية تحتوي أوعية خشب ولحاء ولكنها لا تكون بذوراً بل تتكاثر بالأبواغ المحمولة في أكياس بوغية أسفل الأوراق (الصفحة 45).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11041,
+          "topic": "الدرس 1: الطحالب والنباتات اللا بذرية (الحزازيات والسرخسيات)",
+          "page": 45
         },
         {
           "id": 110403,
@@ -8297,7 +10103,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تعاقب الأجيال ظاهرة يتناوب فيها طوران: الطور البوغي اللاجنسي (2n) والطور المشيجي الجنسي (1n) لضمان استمرار النوع (الصفحة 44).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11041,
+          "topic": "الدرس 1: الطحالب والنباتات اللا بذرية (الحزازيات والسرخسيات)",
+          "page": 44
         },
         {
           "id": 110404,
@@ -8310,7 +10119,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "معراة البذور لا تنتج أزهاراً ولا ثماراً حقيقية وتكون بذورها عارية فوق أسطح حراشف المخاريط الأنثوية كالصنوبر والسرو (الصفحة 47).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11041,
+          "topic": "الدرس 1: الطحالب والنباتات اللا بذرية (الحزازيات والسرخسيات)",
+          "page": 47
         },
         {
           "id": 110405,
@@ -8323,7 +10135,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "مغطاة البذور هي أرقى النباتات وتكون أزهاراً مبيضها يحمي البويضات وبعد الإخصاب يتحول المبيض لثمرة ناضجة تضم البذور (الصفحة 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11042,
+          "topic": "الدرس 2: النباتات البذرية (معرات ومغطات البذور وذوات الفلقة والفلقتين)",
+          "page": 48
         },
         {
           "id": 110406,
@@ -8336,7 +10151,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "نباتات الفلقة الواحدة جنينها فلقة واحدة، عروق أوراقها متوازية طولياً، وجذورها ليفية سطحية كالأرز والذرة والنخيل (الصفحة 49).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11042,
+          "topic": "الدرس 2: النباتات البذرية (معرات ومغطات البذور وذوات الفلقة والفلقتين)",
+          "page": 49
         },
         {
           "id": 110407,
@@ -8349,7 +10167,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "ذوات الفلقتين جنينها ينقسم لفلقتين، تعرق الأوراق شبكي متفرع، ولها جذر وتدي رئيسي وتضم البقوليات وأشجار الفاكهة (الصفحة 50).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11042,
+          "topic": "الدرس 2: النباتات البذرية (معرات ومغطات البذور وذوات الفلقة والفلقتين)",
+          "page": 50
         },
         {
           "id": 110408,
@@ -8362,7 +10183,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "أوعية الخشب تنقل الماء والأملاح صعوداً من الجذر للساق والأوراق، واللحاء ينقل المواد الغذائية العضوية لجميع أجزاء النبات (الصفحة 46).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11041,
+          "topic": "الدرس 1: الطحالب والنباتات اللا بذرية (الحزازيات والسرخسيات)",
+          "page": 46
         },
         {
           "id": 110409,
@@ -8375,7 +10199,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اللحاء يتكون من أنابيب غربالية وخلايا مرافقة تنقل السكريات والغذاء المصنوع في الأوراق إلى الجذور والثمار والبراعم (الصفحة 46).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11041,
+          "topic": "الدرس 1: الطحالب والنباتات اللا بذرية (الحزازيات والسرخسيات)",
+          "page": 46
         },
         {
           "id": 110410,
@@ -8388,7 +10215,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الزهرة هي العضو المسؤول عن التكاثر الجنسي في مغطاة البذور وتحتوي على الأعضاء الذكرية (الأسدية) والأنثوية (المدقة) (الصفحة 48).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11042,
+          "topic": "الدرس 2: النباتات البذرية (معرات ومغطات البذور وذوات الفلقة والفلقتين)",
+          "page": 48
         }
       ]
     },
@@ -8408,7 +10238,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الإسفنجيات حيوانات بدائية لا تمتلك أعضاء ولا عضلات وتعيش ملتصقة بالصخور في المياه وتمرر الماء عبر ثقوب جسمها لترشيح الغذاء (الصفحة 56).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11051,
+          "topic": "الدرس 1: الحيوانات اللافقارية (شعبها الثماني وتكيفاتها)",
+          "page": 56
         },
         {
           "id": 110502,
@@ -8421,7 +10254,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "اللاسعات تتميز بتناظرها الشعاعي ولوامسها المزودة بخلايا لاسعة تصطاد الفرائس وتدافع بها عن نفسها (الصفحة 57).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11051,
+          "topic": "الدرس 1: الحيوانات اللافقارية (شعبها الثماني وتكيفاتها)",
+          "page": 57
         },
         {
           "id": 110503,
@@ -8434,7 +10270,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الديدان المسطحة مفلطحة من الظهر والبطن ومعظمها متطفل كالشريطية وبعضها حر كالبلاناريا في الماء العذب (الصفحة 58).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11051,
+          "topic": "الدرس 1: الحيوانات اللافقارية (شعبها الثماني وتكيفاتها)",
+          "page": 58
         },
         {
           "id": 110504,
@@ -8447,7 +10286,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الديدان الحلقية تمتلك تجويفاً سيلومياً حقيقياً وجسماً مقسماً لحلقات وجهاز دوران مغلق يضخ الدم عبر أوعية مقفلة (الصفحة 60).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11051,
+          "topic": "الدرس 1: الحيوانات اللافقارية (شعبها الثماني وتكيفاتها)",
+          "page": 60
         },
         {
           "id": 110505,
@@ -8460,7 +10302,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المفصليات تضم الحشرات والعناكب والقشريات ولها هيكل كيتيني يحميها وزوائد مفصلية وتنسلخ دورياً لكي تنمو (الصفحة 62).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11052,
+          "topic": "الدرس 2: الحيوانات الفقارية (شعبة الحبليات وأصنافها الخمسة)",
+          "page": 62
         },
         {
           "id": 110506,
@@ -8473,7 +10318,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تمتلك الأسماك خياشيم رقيقة غنية بالشعيرات الدموية تمتص الأكسجين الذائب من تيار الماء المار عبر الفم والغطاء الخيشومي (الصفحة 64).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11052,
+          "topic": "الدرس 2: الحيوانات الفقارية (شعبة الحبليات وأصنافها الخمسة)",
+          "page": 64
         },
         {
           "id": 110507,
@@ -8486,7 +10334,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الضفدع البالغ يتنفس برئتين بسيطتين ويعتمد بنسبة كبيرة على جلده الرطب لتبادل الغازات، بينما تتنفس يرقاته المائية (أبو ذنيبة) بالخياشيم (الصفحة 65).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11052,
+          "topic": "الدرس 2: الحيوانات الفقارية (شعبة الحبليات وأصنافها الخمسة)",
+          "page": 65
         },
         {
           "id": 110508,
@@ -8499,7 +10350,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "بيوض الزواحف أمنيونية مغلفة بقشرة كلسية أو جلدية تقاوم الجفاف وبداخلها مح وكيس سلوي يحفظ الجنين في بيئة مائية خاصة (الصفحة 66).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11052,
+          "topic": "الدرس 2: الحيوانات الفقارية (شعبة الحبليات وأصنافها الخمسة)",
+          "page": 66
         },
         {
           "id": 110509,
@@ -8512,7 +10366,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "عظام الطيور خفيفة ومجوفة ولديها أكياس هوائية تنفسية تمدها بالأكسجين وتخفف وزنها وتفتقر للأسنان والمثانة البولية لتخفيف الوزن (الصفحة 67).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11052,
+          "topic": "الدرس 2: الحيوانات الفقارية (شعبة الحبليات وأصنافها الخمسة)",
+          "page": 67
         },
         {
           "id": 110510,
@@ -8525,7 +10382,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الثدييات تولد حية (غالباً) وتغذي صغارها من غدد لبنية، ويغطي أجسامها الشعر أو الفرو، وتتميز بحجاب حاجز وقلب رباعي الحجرات كامل (الصفحة 68).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11053,
+          "topic": "الدرس 3: مراجعة الفصل الخامس وحلول الأسئلة النموذجية",
+          "page": 68
         }
       ]
     },
@@ -8545,7 +10405,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النظام البيئي هو التفاعل الديناميكي الشامل بين العوامل الحية (المنتجات والمستهلكات والمحللات) والعوامل غير الحية (الماء والتربة والضوء) (الصفحة 72).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11061,
+          "topic": "الدرس 1: النظام البيئي ومكوناته الحية وغير الحية وهرم الطاقة",
+          "page": 72
         },
         {
           "id": 110602,
@@ -8558,7 +10421,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المنتجات (كائنات ذاتية التغذية) تحول الطاقة الضوئية إلى طاقة كيميائية مخزونة في السكريات وتمثل قاعدة الهرم الغذائي (الصفحة 73).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11061,
+          "topic": "الدرس 1: النظام البيئي ومكوناته الحية وغير الحية وهرم الطاقة",
+          "page": 73
         },
         {
           "id": 110603,
@@ -8571,7 +10437,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المحللات هي عمال النظافة للبيئة وتفكك الجثث والمركبات العضوية إلى مواد أولية تمتصها النباتات من جديد، مغلقة دورات العناصر (الصفحة 74).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11061,
+          "topic": "الدرس 1: النظام البيئي ومكوناته الحية وغير الحية وهرم الطاقة",
+          "page": 74
         },
         {
           "id": 110604,
@@ -8584,7 +10453,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "السلسلة الغذائية تبين تتابع تحول الطاقة من المنتج إلى المستهلك الأول (العاشب) ثم المستهلك الثاني (اللاحم) فالمستهلك الثالث (الصفحة 75).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11061,
+          "topic": "الدرس 1: النظام البيئي ومكوناته الحية وغير الحية وهرم الطاقة",
+          "page": 75
         },
         {
           "id": 110605,
@@ -8597,7 +10469,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "في الطبيعة لا يتغذى الحيوان على صنف واحد فقط، بل تتداخل السلاسل الغذائية معاً مكونة شبكة غذائية معقدة تحقق التوازن البيئي (الصفحة 76).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11062,
+          "topic": "الدرس 2: دورات العناصر في الطبيعة (الكربون، الأكسجين، النيتروجين، والماء)",
+          "page": 76
         },
         {
           "id": 110606,
@@ -8610,7 +10485,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "قاعدة هرم الطاقة البيئي: تستهلك الكائنات الحية 90% من طاقتها في فعالياتها الحيوية وحرارة جسمها وتمرر 10% فقط للحيوان الذي يأكلها (الصفحة 77).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11062,
+          "topic": "الدرس 2: دورات العناصر في الطبيعة (الكربون، الأكسجين، النيتروجين، والماء)",
+          "page": 77
         },
         {
           "id": 110607,
@@ -8623,7 +10501,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "البناء الضوئي هو الآلية البيولوجية الوحيدة الكبرى التي تمتص غاز ثنائي أكسيد الكربون من الجو وتثبته في جزيئات الجلوكوز (الصفحة 78).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11062,
+          "topic": "الدرس 2: دورات العناصر في الطبيعة (الكربون، الأكسجين، النيتروجين، والماء)",
+          "page": 78
         },
         {
           "id": 110608,
@@ -8636,7 +10517,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "لا تستطيع معظم الكائنات امتصاص النيتروجين الغازي مباشرة، بل تثبته بكتيريا العقد الجذرية المتكافلة مع البقوليات وصواعق البرق بتحويله إلى نترات (الصفحة 79).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11062,
+          "topic": "الدرس 2: دورات العناصر في الطبيعة (الكربون، الأكسجين، النيتروجين، والماء)",
+          "page": 79
         },
         {
           "id": 110609,
@@ -8649,7 +10533,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "النتح هو خروج بخار الماء الزائد من النبات عبر الثغور في الأوراق، ويسهم بقوة في دورة الماء وتلطيف حرارة الجو (الصفحة 80).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11063,
+          "topic": "الدرس 3: مراجعة الفصل السادس وحلول الأسئلة النموذجية",
+          "page": 80
         },
         {
           "id": 110610,
@@ -8662,7 +10549,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "هرم الطاقة قاعدته منتجات تملك أقصى طاقة، ودائماً تتناقص الطاقة بالصعود للأعلى (10% فقط تنتقل)، فلا يمكن أن ينقلب هرم الطاقة أبداً (الصفحة 77).",
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "lessonId": 11062,
+          "topic": "الدرس 2: دورات العناصر في الطبيعة (الكربون، الأكسجين، النيتروجين، والماء)",
+          "page": 77
         }
       ]
     },
@@ -8682,7 +10572,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التوازن البيئي هو قدرة النظام البيئي على المحافظة على استقرار العلاقات الغذائية ودورات المواد عبر الزمن (الصفحة 84).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11071,
+          "topic": "الدرس 1: مشكلات بيئية (التلوث، الأمطار الحامضية، الاحتباس الحراري، وثقب الأوزون)",
+          "page": 84
         },
         {
           "id": 110702,
@@ -8695,7 +10588,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "غازات الدفيئة كـ CO₂ تحبس الأشعة تحت الحمراء المنبعثة من الأرض وتمنع تسربها للفضاء مما يرفع حرارة كوكب الأرض (الصفحة 85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11071,
+          "topic": "الدرس 1: مشكلات بيئية (التلوث، الأمطار الحامضية، الاحتباس الحراري، وثقب الأوزون)",
+          "page": 85
         },
         {
           "id": 110703,
@@ -8708,7 +10604,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تتفاعل غازات SO₂ و NO₂ مع بخار الماء وأكسجين الهواء لتكوين حامض الكبريتيك والنتريك فيسقط مطراً حامضياً يتلف الغابات ويقتل الأسماك ويدمر المباني (الصفحة 86).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11071,
+          "topic": "الدرس 1: مشكلات بيئية (التلوث، الأمطار الحامضية، الاحتباس الحراري، وثقب الأوزون)",
+          "page": 86
         },
         {
           "id": 110704,
@@ -8721,7 +10620,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تمتص طبقة الأوزون في طبقة الستراتوسفير الأشعة فوق البنفسجية القصيرة والمتوسطة الضارة بالبشر والكائنات الحية (الصفحة 87).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11072,
+          "topic": "الدرس 2: المحافظة على موارد البيئة وحماية التنوع الأحيائي",
+          "page": 87
         },
         {
           "id": 110705,
@@ -8734,7 +10636,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "تطلق مركبات الفريون (CFCs) ذرات كلور نشطة في الستراتوسفير تفكك جزيئات الأوزون O₃ إلى أكسجين عادي O₂ (الصفحة 87).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11072,
+          "topic": "الدرس 2: المحافظة على موارد البيئة وحماية التنوع الأحيائي",
+          "page": 87
         },
         {
           "id": 110706,
@@ -8747,7 +10652,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القواعد الثلاث العالمية للاستدامة: ترشيد الاستهلاك لتقليل النفايات، إعادة استخدام الأدوات، وتدوير المواد كالبلاستيك والزجاج والورق (الصفحة 88).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11072,
+          "topic": "الدرس 2: المحافظة على موارد البيئة وحماية التنوع الأحيائي",
+          "page": 88
         },
         {
           "id": 110707,
@@ -8760,7 +10668,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "المحميات مناطق تمنع فيها أنشطة الصيد والقطع والتحطيب الجائر للحفاظ على التنوع الأحيائي كأهوار العراق ومحميات الغابات (الصفحة 89).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11072,
+          "topic": "الدرس 2: المحافظة على موارد البيئة وحماية التنوع الأحيائي",
+          "page": 89
         },
         {
           "id": 110708,
@@ -8773,7 +10684,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "القائمة الحمراء هي السجل العلمي العالمي الموثق للأنواع المعرضة لخطر الانقراض وسبل حمايتها عالمياً (الصفحة 90).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "lessonId": 11072,
+          "topic": "الدرس 2: المحافظة على موارد البيئة وحماية التنوع الأحيائي",
+          "page": 90
         },
         {
           "id": 110709,
@@ -8786,7 +10700,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "الصيد الجائر وتجريف الغابات والتلوث يقضون على الموائل الطبيعية ويتسببون في انقراض آلاف الأنواع واختلال السلاسل الغذائية (الصفحة 85).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11071,
+          "topic": "الدرس 1: مشكلات بيئية (التلوث، الأمطار الحامضية، الاحتباس الحراري، وثقب الأوزون)",
+          "page": 85
         },
         {
           "id": 110710,
@@ -8799,7 +10716,10 @@ window.CHAPTER_QUIZZES = {
           ],
           "correct": 0,
           "explanation": "التنوع الأحيائي يعبر عن ثراء الحياة وتنوع جيناتها وأنواعها ونظمها البيئية، وهو صمام الأمان لاستمرار الحياة والتوازن الطبيعي (الصفحة 88).",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lessonId": 11072,
+          "topic": "الدرس 2: المحافظة على موارد البيئة وحماية التنوع الأحيائي",
+          "page": 88
         }
       ]
     }

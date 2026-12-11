@@ -834,13 +834,22 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       featuresVersion: (typeof CURRENT_FEATURES_VERSION !== 'undefined' ? CURRENT_FEATURES_VERSION : CURRENT_VERSION),
       date: '2026-12-11',
       author: SYSTEM_AUTHOR,
-      title: 'تحسين واجهة عرض الدروس وتوحيد الشريط السياقي لقاعة المذاكرة — v7.3.0',
+      title: 'منشئ اختبار الفصل المخصص مع التوزيع المتوازن وتحليل الأداء وطباعة A4 — v7.4.0',
       whatsNew: [
-        'توحيد أشرطة قاعة المذاكرة وترويسة الدرس في شريط سياقي نحيف يمنح نصوص وتمارين الدرس مساحة عرض أوسع وأكثر وضوحاً فوق الطية.',
-        'إضافة زر طيّ وتوسيع سريع لفهرس المنهج (☰) على الحاسوب مع فتح قاعة المذاكرة افتراضياً بوضع القراءة الواسع.',
-        'تطوير عرض لوحة المعلم الذكي كدرج جانبي أنيق مع تثبيت حقل السؤال والأسئلة المقترحة أسفل اللوحة دائماً، وإصلاح عرض جميع بوابات الشريط العلوي دون اقتطاع.'
+        'إضافة أداة «منشئ اختبار الفصل المخصص» في فهرس المنهج بقاعة المذاكرة ومركز الامتحانات لاختيار دروس الفصل ومستوى الصعوبة وعدد الأسئلة (5 / 10 / 15 / 20 أو مخصص) ونمط الاختبار (تصحيح فوري أو امتحان بوقت محدد).',
+        'دعم التوزيع المتوازن للأسئلة عبر المواضيع المختارة مع الاستخلاص التكميلي الذكي من تمارين ومفاهيم الدروس عند طلب عدد أسئلة أكبر، وعرض وسم الموضوع ورقم الصفحة أعلى كل سؤال.',
+        'إضافة تحليل النتيجة التفصيلي حسب الموضوع مع نسبة الإتقان وزر الانتقال المباشر لمراجعة الدرس، وخيار طباعة ورقة اختبار مخصصة (A4) مع إمكانية إظهار أو إخفاء مفتاح الحل.'
       ],
       history: [
+        {
+          version: '7.3.0',
+          versionLabel: 'v7.3.0',
+          date: '2026-12-11',
+          title: 'تحسين واجهة عرض الدروس وتوحيد الشريط السياقي لقاعة المذاكرة',
+          notes: [
+            'توحيد أشرطة قاعة المذاكرة وترويسة الدرس في شريط سياقي نحيف، وإضافة زر طيّ وتوسيع سريع لفهرس المنهج مع تطوير لوحة المعلم الذكي كدرج جانبي.'
+          ]
+        },
         {
           version: '7.2.0',
           versionLabel: 'v7.2.0',
@@ -1211,6 +1220,7 @@ window.addEventListener('keydown', (e) => {
 
   if (e.key !== 'Escape') return;
   const modalCloseMap = [
+    ['customQuizBuilderModal', () => typeof closeCustomQuizBuilder === 'function' && closeCustomQuizBuilder()],
     ['globalSearchModal', () => typeof closeGlobalSearchModal === 'function' && closeGlobalSearchModal()],
     ['reportsCenterModal', () => typeof closeReportsCenterModal === 'function' && closeReportsCenterModal()],
     ['bookPageModal', () => closeBookPageModal()],
