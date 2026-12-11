@@ -1411,7 +1411,11 @@ async function openDiagramsGalleryModal(subjectKey, filterCat = 'all') {
   }
 
   if (tabsEl) {
-    tabsEl.innerHTML = cfg.categories.map(([cat, label]) => `
+    const anatomyListForSub = window.InteractiveAnatomyEngine ? window.InteractiveAnatomyEngine.getForSubject(subjectKey) : [];
+    const catsWithAnatomy = anatomyListForSub.length > 0
+      ? [...cfg.categories, ['__anatomy__', `🧩 المنظومات التفاعلية (${anatomyListForSub.length})`]]
+      : cfg.categories;
+    tabsEl.innerHTML = catsWithAnatomy.map(([cat, label]) => `
       <button type="button" aria-pressed="${activeDiagramsFilter === cat ? 'true' : 'false'}" class="btn ${activeDiagramsFilter === cat ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterUnifiedDiagrams('${cat}', this)">${label}</button>
     `).join('');
   }
@@ -1455,6 +1459,33 @@ function renderUnifiedDiagramsGrid() {
   const grid = document.getElementById('diagramsGalleryGrid');
   if (!cfg || !grid) return;
 
+  const anatomyList = window.InteractiveAnatomyEngine ? window.InteractiveAnatomyEngine.getForSubject(activeDiagramsSubjectKey) : [];
+  if (activeDiagramsFilter === '__anatomy__') {
+    if (anatomyList.length === 0) {
+      grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--slate-400); padding: 3rem;">لا توجد منظومات تشريحية تفاعلية لهذه المادة حالياً.</div>';
+      return;
+    }
+    grid.innerHTML = anatomyList.map(anat => `
+      <div class="anatomy-gallery-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;gap:0.4rem;">
+            <span class="badge" style="background:#eef2ff;color:#4338ca;font-size:0.7rem;font-weight:800;">🧩 تشريح تفاعلي (3 أوضاع)</span>
+            <span style="font-size:1.3rem;" aria-hidden="true">${anat.icon}</span>
+          </div>
+          <h4 style="margin:0 0 0.4rem 0;font-size:0.96rem;font-weight:800;line-height:1.4;">${escapeHtml(anat.title)}</h4>
+          <p style="margin:0 0 0.6rem 0;font-size:0.79rem;color:var(--slate-500);line-height:1.55;">${escapeHtml(anat.subtitle)}</p>
+          <div style="font-size:0.74rem;color:var(--slate-600);margin-bottom:0.65rem;">
+            ✨ يضم وضع الاستكشاف بالنقر + محاكاة آلية العمل والخطوات + اختبار تحديد الأجزاء.
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openInteractiveAnatomyModal('${anat.id}')" style="width:100%;font-weight:800;">
+          🧩 تشغيل التشريح التفاعلي الكامل
+        </button>
+      </div>
+    `).join('');
+    return;
+  }
+
   const fullList = cfg.getList();
   const list = fullList.filter(d => {
     if (activeDiagramsFilter === 'all') return true;
@@ -1465,13 +1496,29 @@ function renderUnifiedDiagramsGrid() {
     return d.category.includes(activeDiagramsFilter);
   });
 
-  if (list.length === 0) {
+  if (list.length === 0 && anatomyList.length === 0) {
     grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--slate-400); padding: 3rem;">لا توجد رسوم في هذا القسم.</div>';
     return;
   }
 
+  const featuredAnatomyHtml = (activeDiagramsFilter === 'all' && anatomyList.length > 0) ? `
+    <div class="anatomy-gallery-featured-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+        <div style="font-weight:800;font-size:0.9rem;color:var(--primary);">🧩 المنظومات التشريحية التفاعلية (Interactive Anatomy)</div>
+        <span style="font-size:0.74rem;color:var(--slate-600);font-weight:700;">انقر لتجربة النماذج الحية والاختبار المباشر</span>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        ${anatomyList.map(anat => `
+          <button type="button" class="btn btn-primary btn-sm" onclick="openInteractiveAnatomyModal('${anat.id}')" style="font-size:0.78rem;font-weight:700;">
+            ${anat.icon} ${escapeHtml(anat.title)}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+
   const useGridMathFmt = (cfg.key === 'math' || cfg.key === 'physics' || cfg.key === 'chemistry' || cfg.key === 'biology') && typeof formatPhysicsMath === 'function';
-  grid.innerHTML = list.map(diag => `
+  grid.innerHTML = featuredAnatomyHtml + list.map(diag => `
     <div class="diagram-gallery-card" style="background: white; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
@@ -1533,3 +1580,30 @@ function openEnglishDiagramModal(diagId) { return openDiagramViewerModal('englis
 function closeEnglishDiagramModal() { closeDiagramViewerModal(); }
 function openAllEnglishDiagramsGallery(filterCat) { return openDiagramsGalleryModal('english', filterCat); }
 function closeAllEnglishDiagramsGallery() { closeDiagramsGalleryModal(); }
+
+function openInteractiveAnatomyModal(anatomyId, lessonId) {
+  const modal = document.getElementById('anatomyLabModal');
+  const titleEl = document.getElementById('anatomyLabModalTitle');
+  const bodyEl = document.getElementById('anatomyLabModalBody');
+  if (!modal || !bodyEl || !window.InteractiveAnatomyEngine) return;
+
+  const model = window.InteractiveAnatomyEngine.getById(anatomyId);
+  if (!model) return;
+  if (titleEl) titleEl.innerText = `${model.icon} ${model.title}`;
+  modal.classList.remove('hidden');
+  window.InteractiveAnatomyEngine.mount(bodyEl, anatomyId, {
+    compact: false,
+    showFullscreenBtn: false,
+    lessonId: lessonId || null
+  });
+}
+
+function closeInteractiveAnatomyModal() {
+  const modal = document.getElementById('anatomyLabModal');
+  const bodyEl = document.getElementById('anatomyLabModalBody');
+  if (window.InteractiveAnatomyEngine && bodyEl) {
+    window.InteractiveAnatomyEngine.cleanupContainerTimers(bodyEl);
+    bodyEl.innerHTML = '';
+  }
+  if (modal) modal.classList.add('hidden');
+}

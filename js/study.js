@@ -928,6 +928,11 @@ async function renderCurrentLessonContent(currId, chapters) {
             🧬 الرسم التوضيحي للدرس
           </button>
         ` : ''}
+        ${(window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) ? `
+          <button type="button" class="btn btn-sm" id="scrollToLessonAnatomyBtn" onclick="(function(){ var host=document.getElementById('lessonAnatomyContainer'); var body=document.getElementById('lessonAnatomyMountBody'); var btn=document.getElementById('lessonAnatomyToggleBtn'); if(body && body.classList.contains('hidden')){ body.classList.remove('hidden'); if(btn){ btn.setAttribute('aria-expanded','true'); btn.innerHTML='🔽 طي المختبر'; } } if(host){ host.scrollIntoView({behavior:'smooth', block:'start'}); } })()" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: linear-gradient(135deg, #4338ca, #0284c7); color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 4px rgba(67,56,202,0.35);">
+            🧩 التشريح التفاعلي
+          </button>
+        ` : ''}
         ${(chunks || []).filter(ch => ch.exercises && ch.exercises.length > 0).length > 1 ? `
           <button class="btn btn-sm" id="toggleAllChunkReviewSolsBtn" onclick="toggleAllReviewSolutionsInPage()" style="font-size: 0.72rem; padding: 0.2rem 0.65rem; background: #0284c7; color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 3px rgba(2,132,199,0.3); border-radius: 6px;">
             🎯 إظهار كافة الحلول النموذجية
@@ -939,6 +944,15 @@ async function renderCurrentLessonContent(currId, chapters) {
 
   // تحديث المعرض البصري والرسوم التوضيحية لصفحات الكتاب والبطاقات المصممة
   renderLessonMediaGallery(activeLesson, activeChapter, chunks);
+
+  // تحديث مختبر التشريح التفاعلي للمنظومات المرتبطة بالدرس (Interactive Anatomy)
+  const anatomyHostEl = document.getElementById('lessonAnatomyContainer');
+  if (anatomyHostEl && window.InteractiveAnatomyEngine) {
+    window.InteractiveAnatomyEngine.renderLessonPanel(anatomyHostEl, appData.currentCurriculumId, activeLesson.id);
+  } else if (anatomyHostEl) {
+    anatomyHostEl.innerHTML = '';
+    anatomyHostEl.classList.add('hidden');
+  }
 
   if (countBadge) countBadge.innerText = `${chunks.length} مقاطع معتمدة`;
   chunksContainer.innerHTML = '';

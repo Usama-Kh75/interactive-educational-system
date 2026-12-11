@@ -771,11 +771,31 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     botDiv.appendChild(qzWrap);
   }
 
-  // إلحاق الرسوم والخرائط والمخططات التوضيحية المتجهية (SVG) داخل رد المعلم الذكي لجميع المواد المدعومة
+  // إلحاق مختبر التشريح التفاعلي (Interactive Anatomy) أو الرسوم التوضيحية الثابتة داخل رد المعلم الذكي
   const currIdNum = Number(appData.currentCurriculumId || 3);
+  let matchedAnatomy = null;
+  if (window.InteractiveAnatomyEngine && !meta.skipAutoDiagram) {
+    matchedAnatomy = window.InteractiveAnatomyEngine.resolveForTutor({
+      currId: currIdNum,
+      lessonId: appData.currentLessonId,
+      query: originalQuery || '',
+      content: content || ''
+    });
+    if (matchedAnatomy) {
+      const anatomyHolder = document.createElement('div');
+      anatomyHolder.className = 'tutor-anatomy-container';
+      botDiv.appendChild(anatomyHolder);
+      window.InteractiveAnatomyEngine.mount(anatomyHolder, matchedAnatomy.id, {
+        compact: true,
+        showFullscreenBtn: true,
+        lessonId: appData.currentLessonId
+      });
+    }
+  }
+
   if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport && window.InlineDiagramEngine.hasSubjectSupport(currIdNum)) {
     let resolvedDiags = Array.isArray(explicitDiagrams) ? explicitDiagrams.filter(Boolean) : [];
-    if (resolvedDiags.length === 0 && !meta.skipAutoDiagram) {
+    if (resolvedDiags.length === 0 && !meta.skipAutoDiagram && !matchedAnatomy) {
       resolvedDiags = window.InlineDiagramEngine.resolveForTutor({
         currId: currIdNum,
         lessonId: appData.currentLessonId,

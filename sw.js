@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v6.9.0';
+const CACHE_NAME = 'interactive-edu-pwa-v7.0.0';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
 const ASSETS_TO_CACHE = [
   './',
@@ -8,6 +8,7 @@ const ASSETS_TO_CACHE = [
   './js/config.js',
   './js/loader.js',
   './js/inline_diagrams.js',
+  './js/interactive_anatomy.js',
   './js/theme.js',
   './js/audio.js',
   './js/navigation.js',
@@ -83,6 +84,7 @@ self.addEventListener('message', (event) => {
           './js/config.js',
           './js/loader.js',
           './js/inline_diagrams.js',
+          './js/interactive_anatomy.js',
           './js/theme.js',
           './js/audio.js',
           './js/navigation.js',

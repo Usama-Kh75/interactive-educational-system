@@ -829,15 +829,24 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       version: CURRENT_VERSION,
       versionLabel: CURRENT_VERSION_LABEL,
       featuresVersion: (typeof CURRENT_FEATURES_VERSION !== 'undefined' ? CURRENT_FEATURES_VERSION : CURRENT_VERSION),
-      date: '2026-12-08',
+      date: '2026-12-11',
       author: SYSTEM_AUTHOR,
-      title: 'المعلم الذكي التفاعلي السياقي — أزرار ومزايا مساعدة مباشرة (v6.9.0)',
+      title: 'مختبر التشريح التفاعلي للمنظومات (Interactive Anatomy) — v7.0.0',
       whatsNew: [
-        'أزرار مساعدة فورية بجانب كل تمرين وفقرة: إضافة أزرار «💡 تلميح» و«🤖 بسّط الحل» لكل تمرين، وزر «🪜 فكّك الخطوات مع المعلم» داخل الحل النموذجي، وزر «🤖 بسّط الفقرة» في فقرات الشرح.',
-        'الشرح الفوري بتظليل النص: تحديد أي كلمة أو عبارة داخل الدرس يُظهر زراً عائماً «🤖 اشرح للمعلم الذكي» لشرحها مباشرة ضمن سياق الدرس الحالي.',
-        'التحكم بمستوى الشرح والتدرج التفاعلي: اختيار أسلوب الشرح (مبسط، متعمق، أو خطوات متدرجة بزر «الخطوة التالية»)، مع أزرار متابعة بعد كل رد (بسّط أكثر، مثال مشابه، واختبار سريع) وإمكانية حل مسائل الطالب بأرقامه خطوة بخطوة.'
+        'مختبر التشريح التفاعلي للمنظومات داخل قاعة المذاكرة بـ 3 أوضاع: استكشاف الأجزاء بالنقر مع القراءة الصوتية، محاكاة آلية العمل بالخطوات والمنزلقات الحية، واختبار تحديد الأجزاء على الرسم.',
+        'إطلاق 6 منظومات تفاعلية في 4 مواد: العتلات الثلاث والفائدة الميكانيكية، العين وعلاج عيوب البصر بالعدسات (الفيزياء)، تشريح اليوغلينا بوضعَي النهار والليل (الأحياء)، تشريح الذرة والرابطة الأيونية ومختبر مقياس pH والدلائل (الكيمياء)، وتشريح الميزان الصرفي والجملة الإعرابية (اللغة العربية).',
+        'دمج المنظومات التفاعلية مباشرة داخل ردود المعلم الذكي ومعرض الرسوم التوضيحية مع وضع العرض الموسّع للعمل أوفلاين بالكامل.'
       ],
       history: [
+        {
+          version: '6.9.0',
+          versionLabel: 'v6.9.0',
+          date: '2026-12-08',
+          title: 'المعلم الذكي التفاعلي السياقي — أزرار ومزايا مساعدة مباشرة',
+          notes: [
+            'أزرار «💡 تلميح» و«🤖 بسّط الحل» و«🪜 فكّك الخطوات» والشرح الفوري بتظليل النص والتحكم بمستوى الشرح وأزرار المتابعة.'
+          ]
+        },
         {
           version: '6.6.0',
           versionLabel: 'v6.6.0',
@@ -1156,6 +1165,7 @@ window.addEventListener('keydown', (e) => {
     ['reportsCenterModal', () => typeof closeReportsCenterModal === 'function' && closeReportsCenterModal()],
     ['bookPageModal', () => closeBookPageModal()],
     ['diagramViewerModal', () => closeDiagramViewerModal()],
+    ['anatomyLabModal', () => closeInteractiveAnatomyModal()],
     ['diagramsGalleryModal', () => closeDiagramsGalleryModal()],
     ['chapterReviewsModal', () => closeChapterReviewsModal()],
     ['voiceStudioModal', () => closeVoiceStudioModal()],

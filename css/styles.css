@@ -8442,14 +8442,700 @@ html[data-reduced-motion="true"] .portal-wave-card {
   }
 }
 
+/* =========================================================================
+   مختبر التشريح التفاعلي للمنظومات (Interactive Anatomy Lab) - v7.0.0
+   ========================================================================= */
+.lesson-anatomy-host {
+  margin: 0.25rem 0;
+}
+
+.lesson-anatomy-shell {
+  background: #ffffff;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 14px;
+  padding: 0.85rem;
+  box-shadow: 0 4px 16px rgba(67, 56, 202, 0.08);
+}
+
+.lesson-anatomy-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.lesson-anatomy-switcher {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.anatomy-card {
+  --anat-accent: #4338ca;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.anatomy-card-compact {
+  padding: 0.7rem;
+  margin-top: 0.65rem;
+}
+
+.anatomy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.anatomy-header-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.anatomy-header-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.anatomy-header-badges {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.anatomy-subject-badge,
+.anatomy-type-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+}
+
+.anatomy-subject-badge {
+  background: color-mix(in srgb, var(--anat-accent) 14%, #ffffff);
+  color: var(--anat-accent);
+  border: 1px solid color-mix(in srgb, var(--anat-accent) 30%, #ffffff);
+}
+
+.anatomy-type-badge {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
+}
+
+.anatomy-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.anatomy-subtitle {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.anatomy-mode-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  background: #e2e8f0;
+  padding: 0.28rem;
+  border-radius: 10px;
+}
+
+.anatomy-mode-btn {
+  flex: 1 1 auto;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.anatomy-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.75);
+  color: #0f172a;
+}
+
+.anatomy-mode-btn.active {
+  background: #ffffff;
+  color: var(--anat-accent);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.anatomy-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.anatomy-stage-compact {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 860px) {
+  .anatomy-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.anatomy-svg-wrap {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.4rem;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.anatomy-inspector-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.anatomy-part-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.anatomy-part-icon {
+  font-size: 1.35rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.anatomy-part-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.anatomy-part-en {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.anatomy-part-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #1e293b;
+  white-space: pre-line;
+}
+
+.anatomy-exam-note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-right: 4px solid #d97706;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #78350f;
+}
+
+.anatomy-pills-section {
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 0.55rem;
+}
+
+.anatomy-pills-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #64748b;
+  margin-bottom: 0.4rem;
+}
+
+.anatomy-part-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.anatomy-part-pill,
+.anatomy-chip-btn,
+.anatomy-toggle-btn,
+.anatomy-step-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.anatomy-part-pill:hover,
+.anatomy-chip-btn:hover,
+.anatomy-toggle-btn:hover,
+.anatomy-step-btn:hover:not(:disabled) {
+  border-color: var(--anat-accent, #4338ca);
+  background: #eef2ff;
+  color: #1e1b4b;
+}
+
+.anatomy-part-pill.active,
+.anatomy-chip-btn.active,
+.anatomy-toggle-btn.active {
+  background: var(--anat-accent, #4338ca);
+  border-color: var(--anat-accent, #4338ca);
+  color: #ffffff;
+}
+
+.anatomy-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.anatomy-controls-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.anatomy-ctrl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.anatomy-ctrl-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.anatomy-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.anatomy-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.55rem;
+}
+
+.anatomy-slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.77rem;
+  color: #334155;
+  font-weight: 700;
+}
+
+.anatomy-slider-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--anat-accent, #4338ca);
+  cursor: pointer;
+}
+
+.anatomy-live-readout {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: #0f172a;
+}
+
+.anatomy-readout-badge {
+  font-weight: 800;
+  margin-top: 0.15rem;
+}
+
+.anatomy-steps-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.anatomy-steps-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.anatomy-step-counter {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--anat-accent, #4338ca);
+}
+
+.anatomy-step-nav {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.anatomy-step-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.anatomy-step-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.anatomy-quiz-banner {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.anatomy-quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4338ca;
+}
+
+.anatomy-quiz-prompt {
+  font-size: 0.88rem;
+  color: #0f172a;
+  line-height: 1.55;
+}
+
+.anatomy-quiz-hint {
+  font-size: 0.77rem;
+  color: #475569;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+}
+
+.anatomy-quiz-feedback {
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.anatomy-quiz-feedback.is-ok {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.anatomy-quiz-feedback.is-err {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.anatomy-quiz-done {
+  text-align: center;
+  padding: 0.6rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.anatomy-quiz-trophy {
+  font-size: 2.2rem;
+}
+
+.anatomy-quiz-score {
+  font-size: 0.95rem;
+  color: #059669;
+}
+
+/* SVG Hotspots & Quiz Labels */
+.anat-hotspot {
+  cursor: pointer;
+  transition: filter 0.16s ease, opacity 0.16s ease;
+  outline: none;
+}
+
+.anat-hotspot:hover,
+.anat-hotspot:focus-visible {
+  filter: drop-shadow(0 0 6px rgba(79, 70, 229, 0.55));
+}
+
+.anat-hotspot.is-selected {
+  filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.85));
+}
+
+.anat-hotspot.is-quiz-correct {
+  filter: drop-shadow(0 0 9px rgba(22, 163, 74, 0.9));
+}
+
+.anat-hotspot.is-quiz-wrong {
+  filter: drop-shadow(0 0 9px rgba(220, 38, 38, 0.95));
+}
+
+.anat-quiz-hide-labels .anat-label {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+@keyframes anatWiggle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.anat-wiggle {
+  animation: anatWiggle 2.4s ease-in-out infinite;
+}
+
+html[data-reduced-motion="true"] .anat-wiggle {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anat-wiggle {
+    animation: none !important;
+  }
+}
+
+.tutor-anatomy-container {
+  margin-top: 0.65rem;
+}
+
+.anatomy-gallery-featured-box {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+  border: 1.5px solid #a5b4fc;
+  border-radius: 12px;
+  padding: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.anatomy-gallery-card {
+  background: #ffffff;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  box-shadow: 0 2px 8px rgba(67, 56, 202, 0.06);
+}
+
+@media screen {
+  html[data-theme="dark"] .lesson-anatomy-shell {
+    background: #111827;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .lesson-anatomy-topbar {
+    border-bottom-color: #334155;
+  }
+  html[data-theme="dark"] .lesson-anatomy-topbar strong {
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .anatomy-card {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .anatomy-header-icon {
+    background: #1e293b;
+    border-color: #475569;
+  }
+  html[data-theme="dark"] .anatomy-title,
+  html[data-theme="dark"] .anatomy-part-title,
+  html[data-theme="dark"] .anatomy-step-title,
+  html[data-theme="dark"] .anatomy-quiz-prompt {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .anatomy-subtitle,
+  html[data-theme="dark"] .anatomy-part-en,
+  html[data-theme="dark"] .anatomy-pills-label {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .anatomy-type-badge {
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.4);
+  }
+  html[data-theme="dark"] .anatomy-subject-badge {
+    background: rgba(14, 165, 233, 0.2);
+    color: #bae6fd;
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+  html[data-theme="dark"] .anatomy-mode-tabs {
+    background: #1e293b;
+  }
+  html[data-theme="dark"] .anatomy-mode-btn {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .anatomy-mode-btn:hover {
+    background: #334155;
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .anatomy-mode-btn.active {
+    background: #0f172a;
+    color: #93c5fd;
+  }
+  html[data-theme="dark"] .anatomy-svg-wrap,
+  html[data-theme="dark"] .anatomy-inspector-card,
+  html[data-theme="dark"] .anatomy-live-readout {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .anatomy-part-icon {
+    background: #0f172a;
+  }
+  html[data-theme="dark"] .anatomy-part-desc,
+  html[data-theme="dark"] .anatomy-step-desc,
+  html[data-theme="dark"] .anatomy-ctrl-label,
+  html[data-theme="dark"] .anatomy-slider-item {
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .anatomy-controls-box,
+  html[data-theme="dark"] .anatomy-steps-box {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .anatomy-exam-note {
+    background: rgba(217, 119, 6, 0.16);
+    border-color: #b45309;
+    color: #fde68a;
+  }
+  html[data-theme="dark"] .anatomy-part-pill,
+  html[data-theme="dark"] .anatomy-chip-btn,
+  html[data-theme="dark"] .anatomy-toggle-btn,
+  html[data-theme="dark"] .anatomy-step-btn {
+    background: #0f172a;
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .anatomy-part-pill:hover,
+  html[data-theme="dark"] .anatomy-chip-btn:hover,
+  html[data-theme="dark"] .anatomy-toggle-btn:hover,
+  html[data-theme="dark"] .anatomy-step-btn:hover:not(:disabled) {
+    background: #334155;
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .anatomy-part-pill.active,
+  html[data-theme="dark"] .anatomy-chip-btn.active,
+  html[data-theme="dark"] .anatomy-toggle-btn.active {
+    background: #4f46e5;
+    border-color: #818cf8;
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .anatomy-quiz-banner {
+    background: rgba(67, 56, 202, 0.22);
+    border-color: #6366f1;
+  }
+  html[data-theme="dark"] .anatomy-quiz-meta {
+    color: #c7d2fe;
+  }
+  html[data-theme="dark"] .anatomy-quiz-hint {
+    background: #0f172a;
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .anatomy-quiz-feedback.is-ok {
+    background: rgba(22, 163, 74, 0.22);
+    color: #bbf7d0;
+    border-color: #22c55e;
+  }
+  html[data-theme="dark"] .anatomy-quiz-feedback.is-err {
+    background: rgba(220, 38, 38, 0.22);
+    color: #fecaca;
+    border-color: #f87171;
+  }
+  html[data-theme="dark"] .anatomy-gallery-featured-box {
+    background: #1e293b;
+    border-color: #4f46e5;
+  }
+  html[data-theme="dark"] .anatomy-gallery-card {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+}
+
 @media print {
   .inline-svg-card,
-  .inline-svg-canvas {
+  .inline-svg-canvas,
+  .anatomy-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
   .inline-svg-actions,
-  .inline-svg-pill-wrap {
+  .inline-svg-pill-wrap,
+  .anatomy-mode-tabs,
+  .anatomy-header-actions,
+  .anatomy-controls-box,
+  .anatomy-step-nav,
+  .anatomy-part-actions {
     display: none !important;
   }
   .inline-svg-canvas svg {
