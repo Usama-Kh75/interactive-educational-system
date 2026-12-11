@@ -1495,7 +1495,11 @@ function updateGlobalSubjectContextBars(curr) {
   else if (sLower.includes('bio') || sLower.includes('أحياء') || sLower.includes('احياء')) icon = '🧬';
 
   const currIdNum = Number(curr.id);
-  const titleText = `${curr.name} (${curr.grade || 'مرحلة دراسية'})`;
+  const rawName = String(curr.name || '').trim();
+  const rawGrade = String(curr.grade || '').trim();
+  const titleText = (rawGrade && !rawName.includes(rawGrade))
+    ? `${rawName} (${rawGrade})`
+    : rawName;
 
   if (typeof syncHeroPrimaryAction === 'function') {
     syncHeroPrimaryAction();
@@ -1872,7 +1876,7 @@ function renderStudySubjectTools(currId) {
     a && a.onclick && !a.onclick.includes("switchTab('grammar')") && !a.onclick.includes("switchTab('exams')")
   );
   strip.innerHTML = relevant.map(act => `
-    <button type="button" class="btn btn-secondary btn-sm study-tool-pill" onclick="${act.onclick}" title="${escapeHtml(act.title || act.label)}">
+    <button type="button" class="btn btn-ghost btn-sm study-tool-pill" onclick="${act.onclick}" title="${escapeHtml(act.title || act.label)}">
       <span>${act.icon}</span>
       <span>${escapeHtml(act.label)}</span>
     </button>

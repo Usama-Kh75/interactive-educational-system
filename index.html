@@ -55,7 +55,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.2.0 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.3.0 ✨</span></h1>
           <p class="brand-author" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -319,21 +319,20 @@
     <!-- 2. تبويب قاعة المذاكرة التفاعلية -->
     <section id="tab-study" class="hidden" role="tabpanel" aria-labelledby="tabBtn-study" aria-label="قاعة المذاكرة والدروس">
       
-      <!-- شريط المادة وقاعة المذاكرة الموحد والأنيق (شريط مضغوط يتيح التركيز 100% على الدرس) -->
-      <div class="subject-context-bar" style="margin-bottom: 1rem; padding: 0.75rem 1.25rem; border-radius: 14px; background: #ffffff; border: 1px solid var(--slate-200); box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-          <span style="font-size: 1.5rem;" id="studyActiveSubjectIcon">📘</span>
-          <div>
-            <span style="font-size: 0.7rem; color: var(--slate-500); display: block; font-weight: 700;">المادة الدراسية قيد المذاكرة:</span>
-            <strong style="color: var(--slate-900); font-size: 1.05rem;" id="studyActiveSubjectTitle">اللغة الإنجليزية (English for Iraq - الثاني متوسط)</strong>
-          </div>
-          <span style="background: #ecfdf5; color: #065f46; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 6px; border: 1px solid #a7f3d0;">
-            ✅ المنهج الوزاري المعتمد
-          </span>
+      <!-- شريط المادة وقاعة المذاكرة الموحد والأنيق (شريط نحيف يجمع المسار ومبدل المادة وأدواتها في سطر واحد) -->
+      <div class="subject-context-bar study-unified-bar">
+        <div class="study-unified-start">
+          <button type="button" class="ctx-crumb-link" onclick="openVisualPortal('study')" title="العودة إلى بوابة المناهج">🎓 بيئة تعليمية</button>
+          <span class="ctx-crumb-sep" aria-hidden="true">‹</span>
+          <span id="studyActiveSubjectIcon" class="hidden" aria-hidden="true">📘</span>
+          <span id="studyActiveSubjectTitle" class="sr-only">اللغة الإنجليزية</span>
+          <select id="studyCurrSelect" class="study-unified-subject-select" aria-label="اختيار المادة الدراسية في قاعة المذاكرة" onchange="onCurriculumSelectChange(this.value)">
+          </select>
+          <span class="study-approved-tag">✅ وزاري معتمد</span>
         </div>
-        <div style="display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;">
+        <div class="study-unified-end">
           <div id="studySubjectToolsStrip" class="study-subject-tools-strip"></div>
-          <button type="button" class="btn btn-secondary btn-sm" id="studyQuickFontBtn" onclick="cycleQuickFontScale()" aria-label="تبديل حجم خط القراءة" title="تبديل حجم خط القراءة (100% / 112% / 125%)" style="font-size: 0.8rem; font-weight: 800;">
+          <button type="button" class="btn btn-ghost btn-sm study-tool-pill" id="studyQuickFontBtn" onclick="cycleQuickFontScale()" aria-label="تبديل حجم خط القراءة" title="تبديل حجم خط القراءة (100% / 112% / 125%)">
             <span>🔎</span> أ±
           </button>
         </div>
@@ -358,9 +357,8 @@
         <div class="panel study-chapters-panel" id="studyChaptersPanel">
           <div class="panel-header study-sidebar-header">
             <span>فهرس المنهج</span>
-            <div style="display: flex; align-items: center; gap: 0.35rem; min-width: 0; flex: 1; justify-content: flex-end;">
-              <select id="studyCurrSelect" aria-label="اختيار المادة الدراسية في قاعة المذاكرة" onchange="onCurriculumSelectChange(this.value)" style="font-size: 0.75rem; padding: 0.22rem 0.4rem; border-radius: 6px; border: 1px solid var(--slate-300); max-width: 175px; min-width: 0; width: 100%;">
-              </select>
+            <div style="display: flex; align-items: center; gap: 0.35rem; min-width: 0;">
+              <span id="studySidebarSummaryBadge" class="study-sidebar-summary-badge"></span>
               <button type="button" class="mobile-drawer-close-btn" onclick="closeMobileStudyDrawers()" aria-label="إغلاق فهرس الفصول" title="إغلاق">✕</button>
             </div>
           </div>
@@ -378,7 +376,7 @@
           <div id="studyTreeSearchBar" class="study-tree-search-bar">
             <div class="study-tree-search-wrap">
               <span class="study-tree-search-icon" aria-hidden="true">🔎</span>
-              <input type="search" id="studyTreeSearchInput" class="study-tree-search-input" autocomplete="off" aria-label="ابحث بفصل أو درس أو رقم صفحة ضمن المنهج" placeholder="ابحث بدرس، فصل، أو صفحة (45 / AB 12)" oninput="onStudyTreeSearchInput(this.value)">
+              <input type="search" id="studyTreeSearchInput" class="study-tree-search-input" autocomplete="off" aria-label="ابحث بفصل أو درس أو رقم صفحة ضمن المنهج" placeholder="ابحث بدرس أو فصل أو صفحة..." oninput="onStudyTreeSearchInput(this.value)">
               <button type="button" id="studyTreeSearchClearBtn" class="study-tree-clear-btn hidden" onclick="clearStudyTreeSearch()" aria-label="مسح بحث الفهرس" title="مسح">✕</button>
             </div>
             <div id="studyEnglishBookFilter" class="study-en-book-filter" style="display: none;" role="group" aria-label="تصفية كتب اللغة الإنجليزية">
@@ -406,24 +404,23 @@
         <div class="panel study-content-panel">
           <div class="panel-header study-lesson-header">
             <div class="study-lesson-title-group">
-              <span id="currentLessonHeader" style="font-weight: 800; font-size: 0.95rem;">محتوى الدرس المعتمد</span>
-              <span id="lessonChunksCountBadge" style="font-size: 0.72rem; background: var(--slate-200); padding: 0.15rem 0.55rem; border-radius: 9999px; white-space: nowrap;">
-                0 مقاطع
-              </span>
+              <button type="button" class="btn btn-ghost btn-sm study-icon-btn" id="toggleChaptersPanelBtn" onclick="toggleChaptersPanel()" aria-expanded="true" title="إظهار أو إخفاء فهرس المنهج" aria-label="إظهار أو إخفاء فهرس المنهج">☰</button>
+              <h2 id="currentLessonHeader" class="study-lesson-main-title">محتوى الدرس المعتمد</h2>
+              <span id="lessonChunksCountBadge" class="study-chunks-badge">0 مقاطع</span>
             </div>
             <div class="study-header-actions">
-              <button type="button" class="btn btn-secondary btn-sm study-action-btn" onclick="toggleAiChatPanel()" id="toggleAiPanelBtn" aria-expanded="false" title="إظهار أو إخفاء لوحة المعلم الذكي">
-                <span>💬</span> المعلم الذكي
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm study-action-btn" onclick="toggleFocusMode()" id="focusModeBtn" aria-pressed="false" title="وضع التركيز (ملء الشاشة)">
-                <span>⛶</span> تركيز
+              <button type="button" class="btn btn-sm study-action-btn study-ai-toggle-btn" onclick="toggleAiChatPanel()" id="toggleAiPanelBtn" aria-expanded="false" title="فتح أو إغلاق المعلم الذكي">
+                <span>🤖</span><span>المعلم الذكي</span>
               </button>
               <span class="study-header-divider" aria-hidden="true"></span>
-              <button type="button" class="btn btn-secondary btn-sm study-action-btn" onclick="printCurrentLesson(true)" title="طباعة ملخص الدرس والتمارين بصيغة A4">
-                <span>🖨️</span> طباعة
+              <button type="button" class="btn btn-ghost btn-sm study-icon-btn" onclick="toggleFocusMode()" id="focusModeBtn" aria-pressed="false" aria-label="وضع التركيز" title="وضع التركيز (ملء الشاشة)">
+                <span>⛶</span>
               </button>
-              <button type="button" class="btn btn-secondary btn-sm study-action-btn" onclick="openReportsCenterModal('lesson')" title="تصدير ملخص الدرس بصيغة HTML أو CSV أو JSON">
-                <span>📄</span> تصدير
+              <button type="button" class="btn btn-ghost btn-sm study-icon-btn" onclick="printCurrentLesson(true)" aria-label="طباعة ملخص الدرس" title="طباعة ملخص الدرس والتمارين بصيغة A4">
+                <span>🖨️</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm study-icon-btn" onclick="openReportsCenterModal('lesson')" aria-label="تصدير ملخص الدرس" title="تصدير ملخص الدرس بصيغة HTML أو CSV أو JSON">
+                <span>📄</span>
               </button>
             </div>
           </div>
@@ -464,7 +461,7 @@
           </div>
 
           <!-- منطقة التمرير الكاملة لمحتوى ونصوص الدرس (Scrollable Body) -->
-          <div class="panel-body" id="lessonChunksContainerWrapper" style="padding: 0.85rem 1rem; overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+          <div class="panel-body study-lesson-scroll-body" id="lessonChunksContainerWrapper">
             
             <!-- بطاقة موقع الدرس والوحدة والصفحة في الكتاب (Breadcrumb Banner) -->
             <div id="lessonBreadcrumbBanner" class="lesson-breadcrumb-banner">
@@ -514,29 +511,29 @@
         <!-- اللوحة اليسرى: المعلم والمساعد الذكي الموثق -->
         <div class="panel ai-chat-panel" id="aiChatPanel">
           <div class="panel-header ai-panel-header">
-            <div style="display: flex; align-items: center; gap: 0.4rem;">
+            <div class="ai-panel-title-wrap">
               <span class="ai-panel-title">🤖 المعلم الذكي الموثق</span>
-              <span class="ai-panel-badge">أسئلة وشروحات</span>
+              <span class="ai-panel-badge">موثق بالصفحة</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.4rem;">
-              <label for="allowExternalCheck" class="ai-external-label" title="إثراء الإجابة بمعلومات إضافية مفيدة">
-                <input type="checkbox" id="allowExternalCheck" aria-label="تفعيل الإثراء الخارجي">
-                <span>إثراء خارجي</span>
-              </label>
-              <button type="button" class="btn btn-sm ai-panel-hide-btn" onclick="toggleAiChatPanel(false)" aria-label="إخفاء لوحة المعلم الذكي" title="إخفاء لوحة المعلم الذكي لتوسيع مساحة المذاكرة والقراءة">
-                ✖️ إخفاء
-              </button>
-            </div>
+            <button type="button" class="btn btn-ghost btn-sm ai-panel-hide-btn" onclick="toggleAiChatPanel(false)" aria-label="إغلاق لوحة المعلم الذكي" title="إغلاق">
+              ✕
+            </button>
           </div>
 
           <div class="ai-level-bar">
-            <label for="explanationLevelSelect">مستوى الشرح:</label>
-            <select id="explanationLevelSelect" class="ai-level-select" aria-label="اختيار مستوى الشرح" onchange="if(typeof onExplanationLevelChanged==='function') onExplanationLevelChanged();">
-              <option value="standard">قياسي (نص المنهج)</option>
-              <option value="simple">مبسط للطلاب</option>
-              <option value="deep">متعمق ومفصل</option>
-              <option value="step_by_step">خطوات متدرجة</option>
-            </select>
+            <div class="ai-level-select-wrap">
+              <label for="explanationLevelSelect">الشرح:</label>
+              <select id="explanationLevelSelect" class="ai-level-select" aria-label="اختيار مستوى الشرح" onchange="if(typeof onExplanationLevelChanged==='function') onExplanationLevelChanged();">
+                <option value="standard">قياسي (نص المنهج)</option>
+                <option value="simple">مبسط للطلاب</option>
+                <option value="deep">متعمق ومفصل</option>
+                <option value="step_by_step">خطوات متدرجة</option>
+              </select>
+            </div>
+            <label for="allowExternalCheck" class="ai-external-label" title="إثراء الإجابة بمعلومات إضافية مفيدة">
+              <input type="checkbox" id="allowExternalCheck" aria-label="تفعيل الإثراء الخارجي">
+              <span>إثراء خارجي</span>
+            </label>
           </div>
 
           <div id="tutorContextStrip" class="tutor-context-strip hidden" aria-live="polite">
@@ -1042,7 +1039,7 @@
                 <div style="font-size: 0.75rem; color: var(--slate-500);">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
               </div>
             </div>
-            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.2.0</span>
+            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.3.0</span>
           </div>
           
           <p style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.6; margin-bottom: 1rem;">
@@ -1067,7 +1064,7 @@
         <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem; font-size: 0.8rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
             <span style="font-weight: 700; color: var(--slate-800);">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.2.0</span>
+            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.3.0</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; color: var(--slate-600);">
             <span>المهندس المعد للنظام:</span>
@@ -1097,7 +1094,7 @@
       <div style="font-weight: 700; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
         <span style="display: inline-block; width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v7.2.0</span>
+        <span class="version-badge" id="footerVersionBadge">v7.3.0</span>
       </div>
       <div style="font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 0.35rem 1rem; border-radius: 9999px; border: 1px solid rgba(79, 70, 229, 0.2);">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1624,7 +1621,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.2.0</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.3.0</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" onclick="dismissUpdateBanner()" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1652,13 +1649,13 @@
         <button type="button" onclick="closeWhatsNewModal()" aria-label="إغلاق نافذة ما الجديد" style="position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(255,255,255,0.18); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.2.0؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.3.0؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.2.0</span>
+          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.3.0</span>
         </div>
       </div>
 
