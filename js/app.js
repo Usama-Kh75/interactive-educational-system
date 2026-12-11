@@ -655,6 +655,7 @@ function showUpdateBanner(updateData) {
 }
 
 function dismissUpdateBanner() {
+  _updateBannerPausedByWhatsNew = false;
   const banner = document.getElementById('pwaUpdateNotification');
   if (banner) banner.classList.add('hidden');
   if (pendingUpdateData && pendingUpdateData.version) {
@@ -665,10 +666,12 @@ function dismissUpdateBanner() {
 let _isApplyingSystemUpdate = false;
 let _updateCheckInFlight = null;
 let _whatsNewStartupScheduled = false;
+let _updateBannerPausedByWhatsNew = false;
 
 async function applySystemUpdate() {
   if (_isApplyingSystemUpdate) return;
   _isApplyingSystemUpdate = true;
+  _updateBannerPausedByWhatsNew = false;
 
   const banner = document.getElementById('pwaUpdateNotification');
   if (banner) {
@@ -831,13 +834,22 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       featuresVersion: (typeof CURRENT_FEATURES_VERSION !== 'undefined' ? CURRENT_FEATURES_VERSION : CURRENT_VERSION),
       date: '2026-12-11',
       author: SYSTEM_AUTHOR,
-      title: 'مختبر المنظومات التفاعلية الشامل (12 منظومة عبر المواد الثماني) — v7.1.0',
+      title: 'توسعة مختبر المنظومات التفاعلية الشامل (14 منظومة تغطي الكتب التسعة والمواد الثماني) — v7.2.0',
       whatsNew: [
-        'استكمال مختبر التشريح التفاعلي للمنظومات بإضافة 6 منظومات جديدة للمواد الأربع المتبقية: المستوي الإحداثي والتحويلات والميل والمجسمات وفرد الشبكة (الرياضيات)، تشريح الجملة والمبني للمعلوم والمجهول والأزمنة (الإنجليزية)، خريطة المضائق والأنهار والمخطط التكتيكي للغزوات الكبرى (الاجتماعيات)، ومختبر المد العارض للسكون وأركان الصلاة ومبطلات الصوم (التربية الإسلامية).',
-        'إضافة مدخل موحّد «🧩 مختبر المنظومات التفاعلية» في الشريط العلوي والصفحة الرئيسية يجمع المنظومات الـ 12 مع الفلترة السريعة حسب المادة والفتح الفوري في نافذة العرض الموسّع.',
-        'دعم القراءة الصوتية المدمجة ثنائية اللغة لأجزاء المنظومات في الوضعين النهاري والليلي مع الربط بالدروس والمعلم الذكي ومعارض الرسوم التوضيحية.'
+        'إضافة منظومة التشريح التفاعلي المخصصة لمنهج اللغة العربية — الجزء الثاني (أسلوب النداء وأنواع المنادى، الاستفهام، المثنى والجموع، والممنوع من الصرف) مع التفكيك الإعرابي الفوري وربطها المباشر بدروسها داخل قاعة المذاكرة والمعلم الذكي والمدخل الموحّد.',
+        'إضافة منظومة تكميلية جديدة في علم الأحياء: مختبر هرم الطاقة التفاعلي (قاعدة 10% مع منزلق حي لحساب طاقة المستويات الغذائية) ودورات العناصر في الطبيعة (الكربون والأكسجين، النيتروجين، والماء).',
+        'ارتفاع إجمالي مختبر المنظومات التفاعلية الشامل إلى 14 منظومة تغطي الكتب التسعة والمواد الثماني كاملةً مع دعم الاستماع الصوتي (TTS) والوضعين النهاري والليلي.'
       ],
       history: [
+        {
+          version: '7.1.0',
+          versionLabel: 'v7.1.0',
+          date: '2026-12-11',
+          title: 'مختبر المنظومات التفاعلية الشامل (12 منظومة عبر المواد الثماني)',
+          notes: [
+            'إضافة 6 منظومات تفاعلية للرياضيات والإنجليزية والاجتماعيات والتربية الإسلامية وإطلاق المدخل الموحّد «🧩 مختبر المنظومات التفاعلية» مع القراءة الصوتية ثنائية اللغة.'
+          ]
+        },
         {
           version: '7.0.0',
           versionLabel: 'v7.0.0',
@@ -1028,6 +1040,12 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
     }
   }
 
+  const banner = document.getElementById('pwaUpdateNotification');
+  if (banner && !banner.classList.contains('hidden')) {
+    banner.classList.add('hidden');
+    _updateBannerPausedByWhatsNew = true;
+  }
+
   const modal = document.getElementById('whatsNewModal');
   if (modal) modal.classList.remove('hidden');
 }
@@ -1036,6 +1054,20 @@ function closeWhatsNewModal() {
   const modal = document.getElementById('whatsNewModal');
   if (modal) modal.classList.add('hidden');
   localStorage.setItem(LAST_SEEN_VERSION_KEY, CURRENT_VERSION);
+
+  if (_updateBannerPausedByWhatsNew) {
+    _updateBannerPausedByWhatsNew = false;
+    const banner = document.getElementById('pwaUpdateNotification');
+    const dismissedVer = localStorage.getItem(DISMISSED_UPDATE_KEY);
+    if (
+      banner &&
+      !_isApplyingSystemUpdate &&
+      pendingUpdateData &&
+      dismissedVer !== String(pendingUpdateData.version)
+    ) {
+      banner.classList.remove('hidden');
+    }
+  }
 }
 
 function toggleWhatsNewHistory() {

@@ -465,7 +465,8 @@ window.InlineDiagramEngine = (() => {
     }
     if (points.length < 2) return null;
 
-    const maxAbs = Math.max(5, ...points.map(p => Math.max(Math.abs(p.x), Math.abs(p.y))) + [0]) + 1;
+    const rawMaxAbs = Math.max(5, ...points.map(p => Math.max(Math.abs(p.x), Math.abs(p.y))));
+    const maxAbs = Number.isFinite(rawMaxAbs) ? rawMaxAbs + 1 : 6;
     const range = Math.min(14, Math.ceil(maxAbs));
     const W = 640, H = 305;
     const cx = 210, cy = 166, halfSize = 104;

@@ -116,6 +116,13 @@ header {
   white-space: nowrap;
 }
 
+.brand-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .version-badge {
   display: inline-flex;
   align-items: center;
@@ -2451,11 +2458,16 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  flex-shrink: 0;
 }
 
 #headerVersionBadge:hover {
   transform: scale(1.06);
   box-shadow: 0 0 10px rgba(79, 70, 229, 0.45);
+}
+
+#whatsNewModal {
+  z-index: 140;
 }
 
 /* شريط إشعار التحديث الفوري PWA Update Notification */
@@ -2471,7 +2483,7 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
   border-radius: 16px;
   padding: 1.1rem 1.25rem;
   box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.25);
-  z-index: 99999;
+  z-index: 95;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -4409,6 +4421,11 @@ mark.search-hit {
   #lessonChunksContainerWrapper {
     overflow-y: visible !important;
   }
+
+  .lesson-anatomy-host,
+  #lessonAnatomyContainer {
+    scroll-margin-top: 132px;
+  }
 }
 
 /* 5. شريط التنقل السفلي وتنسيقات الهواتف الذكية (<= 768px) */
@@ -4464,9 +4481,15 @@ svg {
 
   .brand h1 {
     font-size: 0.9rem;
+    min-width: 0;
+    max-width: 100%;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow: visible;
+  }
+
+  .lesson-anatomy-host,
+  #lessonAnatomyContainer {
+    scroll-margin-top: 124px;
   }
 
   .brand-author {
@@ -4781,6 +4804,12 @@ svg {
   .quiz-jump-btn {
     width: 38px;
     height: 38px;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-search-label {
+    display: none;
   }
 }
 
@@ -8447,6 +8476,7 @@ html[data-reduced-motion="true"] .portal-wave-card {
    ========================================================================= */
 .lesson-anatomy-host {
   margin: 0.25rem 0;
+  scroll-margin-top: 0.75rem;
 }
 
 .lesson-anatomy-shell {
