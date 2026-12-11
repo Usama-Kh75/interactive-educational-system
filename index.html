@@ -55,7 +55,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>النظام التعليمي التفاعلي الشامل <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.0.0 ✨</span></h1>
+          <h1>النظام التعليمي التفاعلي الشامل <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.1.0 ✨</span></h1>
           <p class="brand-author" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -95,6 +95,12 @@
           <kbd class="kbd-hint" dir="ltr">Ctrl+K</kbd>
         </button>
 
+        <!-- زر مختبر المنظومات التفاعلية الموحّد -->
+        <button type="button" class="btn btn-secondary btn-sm header-anatomy-btn" id="headerAnatomyHubBtn" onclick="openAnatomyHubModal()" aria-label="مختبر المنظومات التفاعلية الشامل" title="مختبر المنظومات التفاعلية للمواد الثماني">
+          <span aria-hidden="true">🧩</span>
+          <span>المنظومات</span>
+        </button>
+
         <!-- زر التبديل السريع للوضع الليلي والنهاري -->
         <button type="button" class="btn btn-secondary btn-sm header-theme-btn" id="headerThemeToggleBtn" onclick="toggleThemeQuick()" aria-pressed="false" aria-label="تفعيل الوضع الليلي" title="التبديل إلى الوضع الليلي (Alt+Shift+D)">
           <span aria-hidden="true">🌙</span><span class="header-theme-label">ليلي</span>
@@ -112,6 +118,7 @@
 
         <!-- أزرار سريعة مصغرة للجوال -->
         <div class="mobile-header-actions">
+          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" onclick="openAnatomyHubModal()" aria-label="مختبر المنظومات التفاعلية" title="مختبر المنظومات التفاعلية">🧩</button>
           <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" id="mobileThemeToggleBtn" onclick="toggleThemeQuick()" aria-pressed="false" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي / النهاري">🌙</button>
           <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" onclick="openReportsCenterModal('progress')" aria-label="مركز التقارير" title="التقارير">📊</button>
           <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" onclick="NavManager.navigate({ view: 'settings' })" aria-label="الإعدادات وإمكانية الوصول" title="الإعدادات">⚙️</button>
@@ -166,6 +173,9 @@
           <p>انقر على أي صورة أدناه لتنساب أمامك المناهج والمواد بحركة متناغمة، ثم اختر مادتك للتركيز الكامل دون تشتيت.</p>
         </div>
         <div class="portal-home-header-actions">
+          <button type="button" class="btn btn-sm portal-anatomy-hub-btn" onclick="openAnatomyHubModal()">
+            <span>🧩</span> مختبر المنظومات التفاعلية (12)
+          </button>
           <button type="button" class="btn btn-secondary btn-sm portal-reports-btn" onclick="openReportsCenterModal('progress')">
             <span>📊</span> مركز التقارير والتصدير
           </button>
@@ -1032,7 +1042,7 @@
                 <div style="font-size: 0.75rem; color: var(--slate-500);">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
               </div>
             </div>
-            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.0.0</span>
+            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.1.0</span>
           </div>
           
           <p style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.6; margin-bottom: 1rem;">
@@ -1057,7 +1067,7 @@
         <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem; font-size: 0.8rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
             <span style="font-weight: 700; color: var(--slate-800);">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.0.0</span>
+            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.1.0</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; color: var(--slate-600);">
             <span>المهندس المعد للنظام:</span>
@@ -1066,7 +1076,7 @@
           
           <div style="background: #ffffff; border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.55rem;">
             <div style="font-size: 0.78rem; color: var(--slate-700); line-height: 1.6;">
-              <strong style="color: var(--primary);">آخر تحديث (v7.0.0):</strong> إطلاق مختبر التشريح التفاعلي للمنظومات (Interactive Anatomy) داخل قاعة المذاكرة والمعلم الذكي ومعرض الرسوم لـ 6 منظومات تفاعلية في الفيزياء والأحياء والكيمياء واللغة العربية بأوضاع الاستكشاف والآلية والاختبار الذاتي.
+              <strong style="color: var(--primary);">آخر تحديث (v7.1.0):</strong> استكمال مختبر التشريح التفاعلي للمنظومات ليصل إلى 12 منظومة عبر المواد الثماني (بإضافة الرياضيات والإنجليزية والاجتماعيات والإسلامية)، وإطلاق المدخل الموحّد «🧩 مختبر المنظومات التفاعلية» مع القراءة الصوتية والوضع الليلي.
             </div>
             <div>
               <button type="button" class="btn btn-secondary btn-sm" onclick="showWhatsNewModal()" style="font-size: 0.78rem; font-weight: 800;">
@@ -1087,7 +1097,7 @@
       <div style="font-weight: 700; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
         <span style="display: inline-block; width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v7.0.0</span>
+        <span class="version-badge" id="footerVersionBadge">v7.1.0</span>
       </div>
       <div style="font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 0.35rem 1rem; border-radius: 9999px; border: 1px solid rgba(79, 70, 229, 0.2);">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1321,6 +1331,32 @@
     </div>
   </div>
 
+  <!-- نافذة مودال: المدخل الموحّد لمختبر المنظومات التفاعلية الشامل -->
+  <div class="modal-overlay hidden" id="anatomyHubModal" role="dialog" aria-modal="true" aria-label="مختبر المنظومات التفاعلية الشامل" onclick="if(event.target === this) closeAnatomyHubModal()">
+    <div class="modal-box modal-flex-shell" style="max-width: 1080px; width: 96vw; max-height: 92vh; display: flex; flex-direction: column; padding: 1.15rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; border-bottom: 1px solid var(--slate-200); padding-bottom: 0.55rem; flex-wrap: wrap; gap: 0.5rem; flex-shrink: 0;">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span style="font-size: 1.5rem;" aria-hidden="true">🧩</span>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--slate-900); margin: 0;">مختبر المنظومات التفاعلية الشامل</h3>
+              <span class="badge" id="anatomyHubCountBadge" style="background: #eef2ff; color: #4338ca; font-size: 0.72rem; font-weight: 800;">12 منظومة • 8 مواد</span>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">إعداد المهندس أسامة خليل هاشم • للمراجعة المركّزة قبل الامتحان</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeAnatomyHubModal()" aria-label="إغلاق مختبر المنظومات التفاعلية" title="إغلاق النافذة (Esc)" class="modal-close-circle">✕</button>
+      </div>
+
+      <div class="anatomy-hub-toolbar">
+        <div id="anatomyHubFilterTabs" class="modal-nav-pills-bar" role="tablist" aria-label="تصفية المنظومات حسب المادة"></div>
+        <input type="search" id="anatomyHubSearchInput" class="form-control anatomy-hub-search" aria-label="بحث عن منظومة تفاعلية" placeholder="ابحث عن منظومة أو مفهوم (مثلاً: عتلات، مستوي، passive، بدر، المد)..." oninput="onAnatomyHubSearchInput(this.value)">
+      </div>
+
+      <div id="anatomyHubGrid" class="anatomy-hub-grid" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.2rem;"></div>
+    </div>
+  </div>
+
   <!-- نافذة مودال: مختبر التشريح التفاعلي للمنظومات (العرض الكامل) -->
   <div class="modal-overlay hidden" id="anatomyLabModal" role="dialog" aria-modal="true" aria-label="مختبر التشريح التفاعلي للمنظومات" onclick="if(event.target === this) closeInteractiveAnatomyModal()">
     <div class="modal-box modal-flex-shell" style="max-width: 1080px; width: 96vw; max-height: 94vh; display: flex; flex-direction: column; padding: 1.15rem;">
@@ -1332,7 +1368,12 @@
             <span style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">إعداد المهندس أسامة خليل هاشم • الصف الثاني المتوسط</span>
           </div>
         </div>
-        <button type="button" onclick="closeInteractiveAnatomyModal()" aria-label="إغلاق مختبر التشريح التفاعلي" title="إغلاق النافذة (Esc)" class="modal-close-circle">✕</button>
+        <div style="display: flex; align-items: center; gap: 0.45rem;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openAnatomyHubModal()" style="font-size: 0.76rem; font-weight: 800;">
+            🧩 كل المنظومات
+          </button>
+          <button type="button" onclick="closeInteractiveAnatomyModal()" aria-label="إغلاق مختبر التشريح التفاعلي" title="إغلاق النافذة (Esc)" class="modal-close-circle">✕</button>
+        </div>
       </div>
       <div id="anatomyLabModalBody" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.2rem;"></div>
     </div>
@@ -1583,7 +1624,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.0.0</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.1.0</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" onclick="dismissUpdateBanner()" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1611,13 +1652,13 @@
         <button type="button" onclick="closeWhatsNewModal()" aria-label="إغلاق نافذة ما الجديد" style="position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(255,255,255,0.18); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.0.0؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.1.0؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.0.0</span>
+          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.1.0</span>
         </div>
       </div>
 
@@ -1626,7 +1667,7 @@
         <div class="whatsnew-card" style="background: #eef2ff; border-color: #c7d2fe;">
           <div style="font-weight: 800; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
             <span>🚀</span>
-            <span id="whatsNewReleaseSummaryTitle">مختبر التشريح التفاعلي للمنظومات (Interactive Anatomy) — v7.0.0</span>
+            <span id="whatsNewReleaseSummaryTitle">مختبر المنظومات التفاعلية الشامل (12 منظومة عبر المواد الثماني) — v7.1.0</span>
           </div>
           <div id="whatsNewFeatureList">
             <!-- تتولد ديناميكياً من version.json أو القائمة الافتراضية -->

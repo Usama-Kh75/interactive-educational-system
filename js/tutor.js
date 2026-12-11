@@ -788,7 +788,8 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
       window.InteractiveAnatomyEngine.mount(anatomyHolder, matchedAnatomy.id, {
         compact: true,
         showFullscreenBtn: true,
-        lessonId: appData.currentLessonId
+        lessonId: appData.currentLessonId,
+        query: originalQuery || ''
       });
     }
   }

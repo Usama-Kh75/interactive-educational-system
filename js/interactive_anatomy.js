@@ -92,8 +92,34 @@ window.InteractiveAnatomyEngine = (() => {
     instances.forEach((inst) => clearInstanceTimer(inst));
   }
 
+  function speakAnatomyText(text, lang = 'ar') {
+    const cleanText = String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!cleanText) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      return;
+    }
+    try {
+      if (typeof audioPlayer !== 'undefined' && audioPlayer && typeof audioPlayer.stop === 'function') {
+        audioPlayer.stop();
+      }
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(cleanText);
+      const isEn = lang === 'en';
+      utt.lang = isEn ? 'en-US' : 'ar-SA';
+      utt.rate = isEn ? 0.88 : 0.95;
+      utt.pitch = 1.0;
+      const voices = typeof window.speechSynthesis.getVoices === 'function' ? window.speechSynthesis.getVoices() : [];
+      if (voices && voices.length > 0) {
+        const prefix = isEn ? 'en' : 'ar';
+        const matched = voices.find(v => v && v.lang && v.lang.toLowerCase().startsWith(prefix));
+        if (matched) utt.voice = matched;
+      }
+      window.speechSynthesis.speak(utt);
+    } catch (_) {}
+  }
+
   // =======================================================================
-  // تعريفات المنظومات التشريحية الست (Interactive Anatomy Models)
+  // تعريفات المنظومات التشريحية التفاعلية الـ 12 (Interactive Anatomy Models)
   // =======================================================================
 
   const ARABIC_MORPH_WORDS = {
@@ -1666,6 +1692,2088 @@ window.InteractiveAnatomyEngine = (() => {
           </svg>
         `;
       }
+    },
+
+    // =====================================================================
+    // 7. الرياضيات (أ): المستوي الإحداثي والتحويلات الهندسية والدالة الخطية
+    // =====================================================================
+    {
+      id: 'anatomy_math_coord_transforms',
+      currId: 8,
+      subjectKey: 'math',
+      subjectLabel: 'الرياضيات',
+      icon: '📐',
+      accent: '#7e22ce',
+      lessonIds: [8026, 8061, 8062, 8063, 8064, 8066, 8065],
+      title: 'مختبر المستوي الإحداثي والتحويلات الهندسية والدالة الخطية',
+      subtitle: 'حرّك المثلث وشاهد الانعكاس والدوران والانسحاب لحظياً، أو استكشف ميل المستقيم y = mx + b',
+      keywords: [
+        'المستوي الاحداثي', 'المستوي الإحداثي', 'الانعكاس', 'الدوران', 'الانسحاب',
+        'التحويلات الهندسية', 'التحويلات الهندسيه', 'ميل المستقيم', 'الدالة الخطية',
+        'الداله الخطيه', 'y = mx + b', 'معادلة المستقيم', 'محور السينات', 'محور الصادات', 'الربع'
+      ],
+      parts: [
+        {
+          id: 'origin',
+          name: 'نقطة الأصل (0, 0)',
+          en: 'Origin (0, 0)',
+          icon: '🎯',
+          short: 'نقطة تقاطع المحورين السيني والصادي وهي مركز الإحداثيات.',
+          desc: 'النقطة التي إحداثياها (0, 0)، عندها يتعامد محور السينات الأفقي مع محور الصادات العمودي، وتُعد مركز الدوران في التحويلات الهندسية.',
+          examNote: 'الدوران حول نقطة الأصل (0, 0) بزاوية 90° أو 180° أو 270° يغيّر إشارات ومواقع (x, y) وفق قاعدة ثابتة.',
+          hint: 'نقطة تقاطع المحورين في منتصف الشبكة الإحداثية.'
+        },
+        {
+          id: 'x_axis',
+          name: 'محور السينات (X-axis)',
+          en: 'Horizontal X-Axis',
+          icon: '↔️',
+          short: 'المحور الأفقي الذي يحدّد الإحداثي السيني (x) ويمينُه موجب ويسارُه سالب.',
+          desc: 'يمثل المحور الأفقي في المستوي الإحداثي. عند الانعكاس حول محور السينات يثبت الإحداثي السيني وتُعكس إشارة الصادي: Rx(x, y) = (x, -y).',
+          examNote: 'قاعدة مهمة: الانعكاس حول محور السينات يغيّر إشارة y فقط، أما الانعكاس حول الصادات فيغيّر إشارة x فقط.',
+          hint: 'المحور الأفقي المرقّم يميناً ويساراً.'
+        },
+        {
+          id: 'y_axis',
+          name: 'محور الصادات (Y-axis)',
+          en: 'Vertical Y-Axis',
+          icon: '↕️',
+          short: 'المحور العمودي الذي يحدّد الإحداثي الصادي (y) وأعلاه موجب وأسفله سالب.',
+          desc: 'يتعامد مع محور السينات في نقطة الأصل. عند الانعكاس حول محور الصادات تتحول النقطة (x, y) إلى (-x, y)، وتقع عليه نقطة المقطع الصادي (0, b).',
+          examNote: 'أي نقطة تقع على محور الصادات يكون إحداثيها السيني x = 0، مثل (0, b).',
+          hint: 'المحور العمودي المرقّم صعوداً وهبوطاً.'
+        },
+        {
+          id: 'quadrants',
+          name: 'الأرباع الأربعة في المستوي',
+          en: 'Four Quadrants (I–IV)',
+          icon: '🧭',
+          short: 'تقسيم المستوي الإحداثي إلى 4 أرباع تبعاً لإشارتي (x, y).',
+          desc: 'الربع الأول (+, +)، الربع الثاني (-, +)، الربع الثالث (-, -)، والربع الرابع (+, -). معرفة إشارات الأرباع تساعدك على التحقق السريع من صحة التحويل الهندسي.',
+          examNote: 'إذا كانت النقطة في الربع الأول (x>0, y>0)، فإن انعكاسها حول محور السينات ينقلها إلى الربع الرابع (+, -).',
+          hint: 'تسميات الأرباع I, II, III, IV في زوايا الشبكة.'
+        },
+        {
+          id: 'original_shape',
+          name: 'الشكل الأصلي △ABC',
+          en: 'Original Triangle (Pre-image)',
+          icon: '🔷',
+          short: 'المثلث الأصلي قبل إجراء الانعكاس أو الدوران أو الانسحاب.',
+          desc: 'يمثل الشكل الأساسي المرسوم بالأزرق برؤوسه الثلاثة A, B, C. جميع التحويلات الهندسية المدروسة هي تحويلات تطابق تحافظ على الأطوال والزوايا.',
+          examNote: 'الانعكاس والدوران والانسحاب تحافظ على المسافات وقياسات الزوايا؛ لذا الصورة تطابق الأصل دائماً.',
+          hint: 'المثلث الأزرق الصلب ذو الرؤوس A, B, C.'
+        },
+        {
+          id: 'transformed_shape',
+          name: "الصورة الناتجة △A'B'C'",
+          en: 'Transformed Image',
+          icon: '🟣',
+          short: 'موقع الشكل الجديد بعد تطبيق قاعدة التحويل الهندسي.',
+          desc: "تُحسب إحداثيات كل رأس جديد (A', B', C') بتطبيق قاعدة التحويل المختارة على كل نقطة (x, y) من الشكل الأصلي.",
+          examNote: 'تأكّد من كتابة التسمية بالشرطة (A\', B\', C\') عند تمثيل الصورة في المستوي الإحداثي.',
+          hint: "المثلث البنفسجي/الزمردي المرسوم بحد متقطع وبرؤوس A', B', C'."
+        }
+      ],
+      linearParts: [
+        {
+          id: 'origin',
+          name: 'نقطة الأصل (0, 0)',
+          en: 'Origin (0, 0)',
+          icon: '🎯',
+          short: 'نقطة تقاطع المحورين؛ يمر بها المستقيم عندما يكون b = 0.',
+          desc: 'إذا كانت الدالة من الصورة y = mx (أي المقطع الصادي b = 0) فإن المستقيم يمر بنقطة الأصل مباشرة (تناسب طردي).',
+          examNote: 'كل مستقيم معادلته y = mx يمر بالنقطة (0, 0).',
+          hint: 'نقطة تقاطع المحورين (0, 0).'
+        },
+        {
+          id: 'x_axis',
+          name: 'محور السينات (X-axis)',
+          en: 'Horizontal X-Axis',
+          icon: '↔️',
+          short: 'يمثل قيم المدخلات x في جدول الدالة الخطية.',
+          desc: 'المحور الأفقي للمتغير المستقل x. المستقيم الموازي لمحور السينات يكون ميله صفراً (m = 0) ومعادلته y = b.',
+          examNote: 'الميل الصفر (m = 0) يعني دالة ثابتة أفقية موازية لمحور السينات.',
+          hint: 'المحور الأفقي X.'
+        },
+        {
+          id: 'y_axis',
+          name: 'محور الصادات (Y-axis)',
+          en: 'Vertical Y-Axis',
+          icon: '↕️',
+          short: 'يمثل قيم المخرجات y = mx + b.',
+          desc: 'المحور العمودي للمتغير التابع y. يتقاطع معه المستقيم عند نقطة المقطع الصادي (0, b).',
+          examNote: 'المستقيم الموازي لمحور الصادات يكون ميله غير معرّف لأن المقام (x₂ - x₁) = 0.',
+          hint: 'المحور العمودي Y.'
+        },
+        {
+          id: 'line_graph',
+          name: 'المستقيم الممثِّل للدالة (y = mx + b)',
+          en: 'Linear Function Line',
+          icon: '📈',
+          short: 'الخط المستقيم الذي يضم جميع الأزواج المرتبة (x, y) المحققة للمعادلة.',
+          desc: 'كل دالة من الدرجة الأولى تُرسم على شكل خط مستقيم. يكون صاعداً لليمين إذا كان الميل موجباً (m > 0)، ونازلاً إذا كان سالباً (m < 0).',
+          examNote: 'يكفي تعيين نقطتين فقط (مثل المقطع الصادي ونقطة ثانية) لرسم أي مستقيم في المستوي الإحداثي.',
+          hint: 'الخط المستقيم الملوّن المرسوم عبر الشبكة.'
+        },
+        {
+          id: 'y_intercept',
+          name: 'نقطة المقطع الصادي (0, b)',
+          en: 'Y-Intercept (0, b)',
+          icon: '📍',
+          short: 'النقطة التي يقطع فيها المستقيم محور الصادات عندما x = 0.',
+          desc: 'بتعويض x = 0 في المعادلة y = mx + b نحصل على y = b، وهي نقطة الانطلاق الأسهل لرسم المستقيم.',
+          examNote: 'في المعادلة y = 2x - 3، الميل m = 2 والمقطع الصادي هو -3 عند النقطة (0, -3).',
+          hint: 'النقطة البرتقالية البارزة على محور الصادات.'
+        },
+        {
+          id: 'slope_tri',
+          name: 'مثلث الميل (m = Δy / Δx)',
+          en: 'Slope Triangle (Rise / Run)',
+          icon: '📐',
+          short: 'التغير العمودي (Δy) مقسوماً على التغير الأفقي (Δx) بين نقطتين.',
+          desc: 'يقيس انحدار المستقيم واتجاهه: m = (y₂ - y₁) / (x₂ - x₁). عند التقدم وحدة واحدة يميناً (Δx = 1) يتغير y بمقدار m.',
+          examNote: 'أنواع الميل الأربعة: موجب (يصعد)، سالب (ينزل)، صفر (أفقي)، غير معرّف (عمودي).',
+          hint: 'المثلث القائم المتقطع المرسوم تحت/فوق المستقيم لإيضاح Δx وΔy.'
+        }
+      ],
+      getQuizParts(inst) {
+        return (inst.state.subTab === 'linear') ? this.linearParts : this.parts;
+      },
+      findPartInfo(inst, partId) {
+        const list = (inst.state.subTab === 'linear') ? this.linearParts : this.parts;
+        return list.find(p => p.id === partId) || this.parts.find(p => p.id === partId) || null;
+      },
+      steps: [
+        { title: '1. الانعكاس حول محور السينات Rx', desc: 'يثبت الإحداثي السيني وتُعكس إشارة الإحداثي الصادي: (x, y) ← (x, -y).', focusPart: 'transformed_shape', state: { subTab: 'transforms', transformType: 'reflect_x', px: 1, py: 1 } },
+        { title: '2. الانعكاس حول محور الصادات Ry', desc: 'يثبت الإحداثي الصادي وتُعكس إشارة الإحداثي السيني: (x, y) ← (-x, y).', focusPart: 'y_axis', state: { subTab: 'transforms', transformType: 'reflect_y', px: 1, py: 1 } },
+        { title: '3. الدوران 90° والانسحاب في المستوي', desc: 'الدوران 90° عكس عقارب الساعة يحوّل (x, y) إلى (-y, x) مع الحفاظ على التطابق.', focusPart: 'origin', state: { subTab: 'transforms', transformType: 'rotate_90', px: 1, py: 1 } },
+        { title: '4. الدالة الخطية والميل (y = mx + b)', desc: 'نبدأ بتعيين المقطع الصادي (0, b) ثم نتحرك خطوة أفقية Δx=1 وصعوداً/نزولاً بمقدار الميل m.', focusPart: 'slope_tri', state: { subTab: 'linear', m: 2, b: -1 } }
+      ],
+      initialState: (opts) => {
+        const lid = Number(opts && opts.lessonId);
+        const q = normAr((opts && opts.query) || '');
+        const startLinear = [8061, 8062, 8063].includes(lid) || q.includes('ميل') || q.includes('خطيه') || q.includes('داله') || q.includes('mx');
+        return {
+          subTab: startLinear ? 'linear' : 'transforms',
+          transformType: 'reflect_x',
+          px: 1,
+          py: 1,
+          dx: 2,
+          dy: -2,
+          m: 1,
+          b: 1
+        };
+      },
+      renderControls(inst) {
+        const st = inst.state;
+        const isLinear = st.subTab === 'linear';
+        if (!isLinear) {
+          const pts = [
+            { lbl: 'A', x: st.px, y: st.py },
+            { lbl: 'B', x: st.px + 2, y: st.py },
+            { lbl: 'C', x: st.px, y: st.py + 2 }
+          ];
+          const applyT = (x, y) => {
+            if (st.transformType === 'reflect_x') return [x, -y];
+            if (st.transformType === 'reflect_y') return [-x, y];
+            if (st.transformType === 'rotate_90') return [-y, x];
+            if (st.transformType === 'rotate_180') return [-x, -y];
+            if (st.transformType === 'rotate_270') return [y, -x];
+            return [x + st.dx, y + st.dy];
+          };
+          const ruleMap = {
+            reflect_x: 'Rx(x, y) = (x, -y)',
+            reflect_y: 'Ry(x, y) = (-x, y)',
+            rotate_90: 'R(90°)(x, y) = (-y, x)',
+            rotate_180: 'R(180°)(x, y) = (-x, -y)',
+            rotate_270: 'R(270°)(x, y) = (y, -x)',
+            translate: `T(x, y) = (x ${st.dx >= 0 ? '+ ' + st.dx : '- ' + Math.abs(st.dx)}, y ${st.dy >= 0 ? '+ ' + st.dy : '- ' + Math.abs(st.dy)})`
+          };
+          const mappedText = pts.map(p => {
+            const [nx, ny] = applyT(p.x, p.y);
+            return `${p.lbl}(${p.x},${p.y}) → ${p.lbl}'(${nx},${ny})`;
+          }).join('  |  ');
+          return `
+            <div class="anatomy-controls-box">
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">المختبر:</span>
+                <div class="anatomy-btn-group">
+                  <button type="button" class="anatomy-chip-btn active" data-act="setSubTab" data-val="transforms">🔄 التحويلات الهندسية</button>
+                  <button type="button" class="anatomy-chip-btn" data-act="setSubTab" data-val="linear">📈 الميل والدالة الخطية</button>
+                </div>
+              </div>
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">نوع التحويل:</span>
+                <div class="anatomy-btn-group">
+                  <button type="button" class="anatomy-chip-btn ${st.transformType === 'reflect_x' ? 'active' : ''}" data-act="setTransform" data-val="reflect_x">انعكاس X</button>
+                  <button type="button" class="anatomy-chip-btn ${st.transformType === 'reflect_y' ? 'active' : ''}" data-act="setTransform" data-val="reflect_y">انعكاس Y</button>
+                  <button type="button" class="anatomy-chip-btn ${st.transformType === 'rotate_90' ? 'active' : ''}" data-act="setTransform" data-val="rotate_90">دوران 90°</button>
+                  <button type="button" class="anatomy-chip-btn ${st.transformType === 'rotate_180' ? 'active' : ''}" data-act="setTransform" data-val="rotate_180">دوران 180°</button>
+                  <button type="button" class="anatomy-chip-btn ${st.transformType === 'rotate_270' ? 'active' : ''}" data-act="setTransform" data-val="rotate_270">دوران 270°</button>
+                  <button type="button" class="anatomy-chip-btn ${st.transformType === 'translate' ? 'active' : ''}" data-act="setTransform" data-val="translate">انسحاب</button>
+                </div>
+              </div>
+              <div class="anatomy-sliders-grid">
+                <label class="anatomy-slider-item">
+                  <span>إحداثي الرأس A (x): <strong dir="ltr">${st.px}</strong></span>
+                  <input type="range" min="-3" max="3" step="1" value="${st.px}" data-slider="px">
+                </label>
+                <label class="anatomy-slider-item">
+                  <span>إحداثي الرأس A (y): <strong dir="ltr">${st.py}</strong></span>
+                  <input type="range" min="-3" max="3" step="1" value="${st.py}" data-slider="py">
+                </label>
+                ${st.transformType === 'translate' ? `
+                  <label class="anatomy-slider-item">
+                    <span>إزاحة أفقية (dx): <strong dir="ltr">${st.dx}</strong></span>
+                    <input type="range" min="-3" max="3" step="1" value="${st.dx}" data-slider="dx">
+                  </label>
+                  <label class="anatomy-slider-item">
+                    <span>إزاحة عمودية (dy): <strong dir="ltr">${st.dy}</strong></span>
+                    <input type="range" min="-3" max="3" step="1" value="${st.dy}" data-slider="dy">
+                  </label>
+                ` : ''}
+              </div>
+              <div class="anatomy-live-readout" style="border-color:#7e22ce;">
+                <div><strong>القاعدة:</strong> <span dir="ltr"><b>${ruleMap[st.transformType]}</b></span></div>
+                <div class="anatomy-readout-badge" style="color:#6b21a8;" dir="ltr">${mappedText}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const mVal = Number(st.m);
+        const bVal = Number(st.b);
+        const bText = bVal === 0 ? '' : (bVal > 0 ? ` + ${bVal}` : ` - ${Math.abs(bVal)}`);
+        const mText = mVal === 0 ? `${bVal}` : (mVal === 1 ? `x${bText}` : (mVal === -1 ? `-x${bText}` : `${mVal}x${bText}`));
+        const slopeType = mVal > 0 ? 'موجب (المستقيم صاعد نحو الأعلى يميناً)' : (mVal < 0 ? 'سالب (المستقيم نازل نحو الأسفل يميناً)' : 'صفري (مستقيم أفقي يوازي محور السينات)');
+        return `
+          <div class="anatomy-controls-box">
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">المختبر:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn" data-act="setSubTab" data-val="transforms">🔄 التحويلات الهندسية</button>
+                <button type="button" class="anatomy-chip-btn active" data-act="setSubTab" data-val="linear">📈 الميل والدالة الخطية</button>
+              </div>
+            </div>
+            <div class="anatomy-sliders-grid">
+              <label class="anatomy-slider-item">
+                <span>الميل (m): <strong dir="ltr">${mVal}</strong></span>
+                <input type="range" min="-3" max="3" step="0.5" value="${mVal}" data-slider="m">
+              </label>
+              <label class="anatomy-slider-item">
+                <span>المقطع الصادي (b): <strong dir="ltr">${bVal}</strong></span>
+                <input type="range" min="-4" max="4" step="1" value="${bVal}" data-slider="b">
+              </label>
+            </div>
+            <div class="anatomy-live-readout" style="border-color:#7e22ce;">
+              <div><strong>معادلة المستقيم:</strong> <span dir="ltr"><b>y = ${mText}</b></span> | المقطع الصادي: <span dir="ltr">(0, ${bVal})</span></div>
+              <div class="anatomy-readout-badge" style="color:#6b21a8;">نوع الميل: ${slopeType}</div>
+            </div>
+          </div>
+        `;
+      },
+      handleControl(inst, act, val) {
+        if (act === 'setSubTab') {
+          inst.state.subTab = val;
+          inst.selectedPartId = null;
+          if (inst.mode === 'quiz') inst.quiz = null;
+        } else if (act === 'setTransform') {
+          inst.state.transformType = val;
+        } else if (act === 'px' || act === 'py' || act === 'dx' || act === 'dy' || act === 'm' || act === 'b') {
+          inst.state[act] = Number(val);
+        }
+      },
+      renderSvg(inst, pfx) {
+        const st = inst.state;
+        const ox = 230;
+        const oy = 212;
+        const stepPx = 25;
+        const gx = (x) => ox + x * stepPx;
+        const gy = (y) => oy - y * stepPx;
+
+        // Grid lines [-6..6]
+        const gridLines = [];
+        for (let i = -6; i <= 6; i++) {
+          const xp = gx(i);
+          const yp = gy(i);
+          gridLines.push(`<line x1="${xp}" y1="${gy(6)}" x2="${xp}" y2="${gy(-6)}" stroke="${i === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${i === 0 ? 2 : 1}"/>`);
+          gridLines.push(`<line x1="${gx(-6)}" y1="${yp}" x2="${gx(6)}" y2="${yp}" stroke="${i === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${i === 0 ? 2 : 1}"/>`);
+          if (i !== 0 && i % 2 === 0) {
+            gridLines.push(`<text x="${xp}" y="${oy + 14}" fill="#64748b" font-size="9.5" font-weight="700" text-anchor="middle">${i}</text>`);
+            gridLines.push(`<text x="${ox - 12}" y="${yp + 3}" fill="#64748b" font-size="9.5" font-weight="700" text-anchor="end">${i}</text>`);
+          }
+        }
+
+        if (st.subTab === 'linear') {
+          const m = Number(st.m);
+          const b = Number(st.b);
+          const x1 = -6;
+          const y1 = m * x1 + b;
+          const x2 = 6;
+          const y2 = m * x2 + b;
+          const bStr = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+          const eqStr = `y = ${m === 0 ? b : (m === 1 ? 'x' + bStr : (m === -1 ? '-x' + bStr : m + 'x' + bStr))}`;
+          const p0x = gx(0), p0y = gy(b);
+          const p1x = gx(1), p1y = gy(m + b);
+          const pCornerX = gx(1), pCornerY = gy(b);
+
+          return `
+            <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+              <defs>
+                <clipPath id="${pfx}_plotClip"><rect x="${gx(-6)}" y="${gy(6)}" width="${stepPx * 12}" height="${stepPx * 12}" rx="6"/></clipPath>
+              </defs>
+              <rect width="680" height="390" rx="10" fill="#faf5ff"/>
+              <rect x="20" y="12" width="640" height="34" rx="8" fill="#6b21a8"/>
+              <text x="340" y="34" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">مختبر الدالة الخطية وميل المستقيم: ${eqStr}</text>
+
+              <rect x="${gx(-6)}" y="${gy(6)}" width="${stepPx * 12}" height="${stepPx * 12}" rx="6" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+              <g pointer-events="none">${gridLines.join('')}</g>
+
+              <g data-anatomy-part="x_axis" class="anat-hotspot" tabindex="0" role="button" aria-label="محور السينات X">
+                <line x1="${gx(-6)}" y1="${oy}" x2="${gx(6)}" y2="${oy}" stroke="#0284c7" stroke-width="3"/>
+                <rect x="${gx(5.2)}" y="${oy - 22}" width="22" height="16" rx="4" fill="#e0f2fe"/>
+                <text class="anat-label" x="${gx(5.2) + 11}" y="${oy - 10}" fill="#0369a1" font-size="10.5" font-weight="900" text-anchor="middle">X</text>
+              </g>
+              <g data-anatomy-part="y_axis" class="anat-hotspot" tabindex="0" role="button" aria-label="محور الصادات Y">
+                <line x1="${ox}" y1="${gy(6)}" x2="${ox}" y2="${gy(-6)}" stroke="#059669" stroke-width="3"/>
+                <rect x="${ox + 6}" y="${gy(5.8)}" width="22" height="16" rx="4" fill="#dcfce7"/>
+                <text class="anat-label" x="${ox + 17}" y="${gy(5.8) + 12}" fill="#047857" font-size="10.5" font-weight="900" text-anchor="middle">Y</text>
+              </g>
+
+              <g clip-path="url(#${pfx}_plotClip)">
+                <g data-anatomy-part="line_graph" class="anat-hotspot" tabindex="0" role="button" aria-label="المستقيم الممثل للدالة">
+                  <line x1="${gx(x1)}" y1="${gy(y1)}" x2="${gx(x2)}" y2="${gy(y2)}" stroke="transparent" stroke-width="16"/>
+                  <line x1="${gx(x1)}" y1="${gy(y1)}" x2="${gx(x2)}" y2="${gy(y2)}" stroke="#7e22ce" stroke-width="3.5"/>
+                </g>
+
+                <g data-anatomy-part="slope_tri" class="anat-hotspot" tabindex="0" role="button" aria-label="مثلث الميل">
+                  <polygon points="${p0x},${p0y} ${pCornerX},${pCornerY} ${p1x},${p1y}" fill="rgba(217,119,6,0.22)" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+                  <circle cx="${p1x}" cy="${p1y}" r="5" fill="#d97706"/>
+                  <text class="anat-label" x="${(p0x + pCornerX) / 2}" y="${pCornerY + (m >= 0 ? 14 : -6)}" fill="#b45309" font-size="10" font-weight="800" text-anchor="middle">Δx=1</text>
+                  <text class="anat-label" x="${p1x + 18}" y="${(pCornerY + p1y) / 2 + 3}" fill="#b45309" font-size="10" font-weight="800" text-anchor="middle">Δy=${m}</text>
+                </g>
+              </g>
+
+              <g data-anatomy-part="y_intercept" class="anat-hotspot" tabindex="0" role="button" aria-label="نقطة المقطع الصادي">
+                <circle cx="${p0x}" cy="${p0y}" r="7.5" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+                <rect x="${p0x - 42}" y="${p0y - 24}" width="42" height="16" rx="4" fill="#ffedd5" stroke="#ea580c"/>
+                <text class="anat-label" x="${p0x - 21}" y="${p0y - 12}" fill="#9a3412" font-size="9.5" font-weight="800" text-anchor="middle">(0,${b})</text>
+              </g>
+
+              <g data-anatomy-part="origin" class="anat-hotspot" tabindex="0" role="button" aria-label="نقطة الأصل">
+                <circle cx="${ox}" cy="${oy}" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+                <text class="anat-label" x="${ox - 16}" y="${oy + 15}" fill="#0f172a" font-size="9.5" font-weight="800" text-anchor="middle">(0,0)</text>
+              </g>
+
+              <!-- Side Formula & Value Table -->
+              <rect x="430" y="56" width="230" height="314" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+              <rect x="430" y="56" width="230" height="34" rx="12" fill="#f3e8ff"/>
+              <text x="545" y="78" fill="#6b21a8" font-size="12.5" font-weight="900" text-anchor="middle">بطاقة تحليل الدالة الخطية</text>
+              <text x="545" y="114" fill="#0f172a" font-size="15" font-weight="900" text-anchor="middle">${eqStr}</text>
+              <text x="545" y="140" fill="#7e22ce" font-size="12" font-weight="800" text-anchor="middle">الميل m = ${m}  |  المقطع b = ${b}</text>
+              <line x1="448" y1="156" x2="642" y2="156" stroke="#e2e8f0"/>
+              <text x="545" y="178" fill="#334155" font-size="11.5" font-weight="800" text-anchor="middle">جدول القيم (x, y)</text>
+              ${[-1, 0, 1, 2].map((xv, idx) => {
+                const yv = m * xv + b;
+                const ry = 194 + idx * 32;
+                return `
+                  <rect x="452" y="${ry}" width="186" height="25" rx="6" fill="${xv === 0 ? '#ffedd5' : '#f8fafc'}" stroke="#e2e8f0"/>
+                  <text x="545" y="${ry + 17}" fill="#1e293b" font-size="11.5" font-weight="800" text-anchor="middle">x = ${xv}  ⟹  y = ${yv}</text>
+                `;
+              }).join('')}
+              <text x="545" y="344" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle">انقر على المستقيم أو مثلث الميل للتفاصيل</text>
+            </svg>
+          `;
+        }
+
+        // Transforms SVG
+        const origPts = [
+          { lbl: 'A', x: st.px, y: st.py },
+          { lbl: 'B', x: st.px + 2, y: st.py },
+          { lbl: 'C', x: st.px, y: st.py + 2 }
+        ];
+        const mapPt = (x, y) => {
+          if (st.transformType === 'reflect_x') return [x, -y];
+          if (st.transformType === 'reflect_y') return [-x, y];
+          if (st.transformType === 'rotate_90') return [-y, x];
+          if (st.transformType === 'rotate_180') return [-x, -y];
+          if (st.transformType === 'rotate_270') return [y, -x];
+          return [x + st.dx, y + st.dy];
+        };
+        const imgPts = origPts.map(p => {
+          const [nx, ny] = mapPt(p.x, p.y);
+          return { lbl: p.lbl + "'", x: nx, y: ny };
+        });
+        const origPoly = origPts.map(p => `${gx(p.x)},${gy(p.y)}`).join(' ');
+        const imgPoly = imgPts.map(p => `${gx(p.x)},${gy(p.y)}`).join(' ');
+
+        const titleByType = {
+          reflect_x: 'الانعكاس حول محور السينات (x, y) ← (x, -y)',
+          reflect_y: 'الانعكاس حول محور الصادات (x, y) ← (-x, y)',
+          rotate_90: 'الدوران 90° عكس عقارب الساعة (x, y) ← (-y, x)',
+          rotate_180: 'الدوران 180° حول نقطة الأصل (x, y) ← (-x, -y)',
+          rotate_270: 'الدوران 270° عكس عقارب الساعة (x, y) ← (y, -x)',
+          translate: `الانسحاب بمقدار (dx=${st.dx}, dy=${st.dy})`
+        };
+
+        return `
+          <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+            <rect width="680" height="390" rx="10" fill="#faf5ff"/>
+            <rect x="20" y="12" width="640" height="34" rx="8" fill="#6b21a8"/>
+            <text x="340" y="34" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">${titleByType[st.transformType] || ''}</text>
+
+            <rect x="${gx(-6)}" y="${gy(6)}" width="${stepPx * 12}" height="${stepPx * 12}" rx="6" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+            <g pointer-events="none">${gridLines.join('')}</g>
+
+            <!-- Quadrants labels -->
+            <g data-anatomy-part="quadrants" class="anat-hotspot" tabindex="0" role="button" aria-label="الأرباع الأربعة">
+              <rect x="${gx(3.7)}" y="${gy(5.6)}" width="54" height="20" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text class="anat-label" x="${gx(3.7) + 27}" y="${gy(5.6) + 14}" fill="#475569" font-size="9.5" font-weight="800" text-anchor="middle">I (+,+)</text>
+              <rect x="${gx(-5.7)}" y="${gy(5.6)}" width="54" height="20" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text class="anat-label" x="${gx(-5.7) + 27}" y="${gy(5.6) + 14}" fill="#475569" font-size="9.5" font-weight="800" text-anchor="middle">II (-,+)</text>
+              <rect x="${gx(-5.7)}" y="${gy(-4.9)}" width="54" height="20" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text class="anat-label" x="${gx(-5.7) + 27}" y="${gy(-4.9) + 14}" fill="#475569" font-size="9.5" font-weight="800" text-anchor="middle">III (-,-)</text>
+              <rect x="${gx(3.7)}" y="${gy(-4.9)}" width="54" height="20" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text class="anat-label" x="${gx(3.7) + 27}" y="${gy(-4.9) + 14}" fill="#475569" font-size="9.5" font-weight="800" text-anchor="middle">IV (+,-)</text>
+            </g>
+
+            <!-- Axes -->
+            <g data-anatomy-part="x_axis" class="anat-hotspot" tabindex="0" role="button" aria-label="محور السينات X">
+              <line x1="${gx(-6)}" y1="${oy}" x2="${gx(6)}" y2="${oy}" stroke="#0284c7" stroke-width="${st.transformType === 'reflect_x' ? 4 : 2.8}"/>
+              <rect x="${gx(5.2)}" y="${oy - 22}" width="22" height="16" rx="4" fill="#e0f2fe"/>
+              <text class="anat-label" x="${gx(5.2) + 11}" y="${oy - 10}" fill="#0369a1" font-size="10.5" font-weight="900" text-anchor="middle">X</text>
+            </g>
+            <g data-anatomy-part="y_axis" class="anat-hotspot" tabindex="0" role="button" aria-label="محور الصادات Y">
+              <line x1="${ox}" y1="${gy(6)}" x2="${ox}" y2="${gy(-6)}" stroke="#059669" stroke-width="${st.transformType === 'reflect_y' ? 4 : 2.8}"/>
+              <rect x="${ox + 6}" y="${gy(5.8)}" width="22" height="16" rx="4" fill="#dcfce7"/>
+              <text class="anat-label" x="${ox + 17}" y="${gy(5.8) + 12}" fill="#047857" font-size="10.5" font-weight="900" text-anchor="middle">Y</text>
+            </g>
+
+            <!-- Guide connector for vertex A -> A' -->
+            <line x1="${gx(origPts[0].x)}" y1="${gy(origPts[0].y)}" x2="${gx(imgPts[0].x)}" y2="${gy(imgPts[0].y)}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" pointer-events="none"/>
+
+            <!-- Original Shape -->
+            <g data-anatomy-part="original_shape" class="anat-hotspot" tabindex="0" role="button" aria-label="الشكل الأصلي ABC">
+              <polygon points="${origPoly}" fill="rgba(2,132,199,0.24)" stroke="#0284c7" stroke-width="3"/>
+              ${origPts.map(p => `
+                <circle cx="${gx(p.x)}" cy="${gy(p.y)}" r="4.5" fill="#0284c7"/>
+                <text class="anat-label" x="${gx(p.x) + 7}" y="${gy(p.y) - 6}" fill="#0369a1" font-size="10.5" font-weight="900">${p.lbl}</text>
+              `).join('')}
+            </g>
+
+            <!-- Transformed Shape -->
+            <g data-anatomy-part="transformed_shape" class="anat-hotspot" tabindex="0" role="button" aria-label="الصورة الناتجة">
+              <polygon points="${imgPoly}" fill="rgba(126,34,206,0.24)" stroke="#7e22ce" stroke-width="3" stroke-dasharray="5 3"/>
+              ${imgPts.map(p => `
+                <circle cx="${gx(p.x)}" cy="${gy(p.y)}" r="4.5" fill="#7e22ce"/>
+                <text class="anat-label" x="${gx(p.x) + 7}" y="${gy(p.y) + 12}" fill="#6b21a8" font-size="10.5" font-weight="900">${p.lbl}</text>
+              `).join('')}
+            </g>
+
+            <g data-anatomy-part="origin" class="anat-hotspot" tabindex="0" role="button" aria-label="نقطة الأصل">
+              <circle cx="${ox}" cy="${oy}" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+              <text class="anat-label" x="${ox - 16}" y="${oy + 15}" fill="#0f172a" font-size="9.5" font-weight="800" text-anchor="middle">(0,0)</text>
+            </g>
+
+            <!-- Coordinates Side Panel -->
+            <rect x="430" y="56" width="230" height="314" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+            <rect x="430" y="56" width="230" height="34" rx="12" fill="#f3e8ff"/>
+            <text x="545" y="78" fill="#6b21a8" font-size="12.5" font-weight="900" text-anchor="middle">مقارنة الرؤوس لحظياً</text>
+            ${origPts.map((op, i) => {
+              const ip = imgPts[i];
+              const yRow = 104 + i * 54;
+              return `
+                <rect x="444" y="${yRow}" width="202" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="545" y="${yRow + 18}" fill="#0369a1" font-size="11.5" font-weight="800" text-anchor="middle">${op.lbl}(${op.x}, ${op.y})</text>
+                <text x="545" y="${yRow + 36}" fill="#7e22ce" font-size="11.5" font-weight="900" text-anchor="middle">⟹  ${ip.lbl}(${ip.x}, ${ip.y})</text>
+              `;
+            }).join('')}
+            <rect x="444" y="274" width="202" height="82" rx="8" fill="#faf5ff" stroke="#e9d5ff"/>
+            <text x="545" y="296" fill="#581c87" font-size="11" font-weight="800" text-anchor="middle">الأزرق: الشكل الأصلي</text>
+            <text x="545" y="316" fill="#7e22ce" font-size="11" font-weight="800" text-anchor="middle">البنفسجي: الصورة بعد التحويل</text>
+            <text x="545" y="340" fill="#475569" font-size="10" font-weight="700" text-anchor="middle">انقر على أي عنصر بالشبكة لاستكشافه</text>
+          </svg>
+        `;
+      }
+    },
+
+    // =====================================================================
+    // 8. الرياضيات (ب): تشريح المجسمات الهندسية وفرد الشبكة (المساحة والحجم)
+    // =====================================================================
+    {
+      id: 'anatomy_math_solids_nets',
+      currId: 8,
+      subjectKey: 'math',
+      subjectLabel: 'الرياضيات',
+      icon: '🧊',
+      accent: '#9333ea',
+      lessonIds: [8056, 8057, 8055],
+      title: 'تشريح المجسمات الهندسية وفرد الشبكة (المساحة والحجم)',
+      subtitle: 'افرد شبكة الأسطوانة والمخروط والهرم المنتظم وشاهد المساحة السطحية والحجم يتحدثان لحظياً',
+      keywords: [
+        'الاسطوانة', 'الأسطوانة', 'المخروط', 'الهرم', 'الهرم المنتظم', 'المجسمات',
+        'فرد الشبكة', 'المساحة السطحية', 'المساحة الجانبية', 'الحجم',
+        'نصف القطر', 'الارتفاع الجانبي', 'حجم الاسطوانة', 'حجم المخروط', 'حجم الهرم'
+      ],
+      parts: [
+        {
+          id: 'base',
+          name: 'قاعدة المجسم',
+          en: 'Solid Base (B)',
+          icon: '⭕',
+          short: 'الوجه السفلي الذي يرتكز عليه المجسم (دائرة أو مربع منتظم).',
+          desc: 'في الأسطوانة والمخروط تكون القاعدة دائرية مساحتها πr²، وفي الهرم الرباعي المنتظم تكون مربعة مساحتها a². تُضاف مساحة القاعدة للمساحة الجانبية لحساب المساحة السطحية الكلية.',
+          examNote: 'الأسطوانة لها قاعدتان متطابقتان (2πr²)، بينما المخروط والهرم لهما قاعدة واحدة فقط.',
+          hint: 'الدائرة السفلية في الأسطوانة والمخروط، أو المربع المركزي في الهرم.'
+        },
+        {
+          id: 'lateral_face',
+          name: 'السطح الجانبي / الأوجه الجانبية',
+          en: 'Lateral Surface / Faces',
+          icon: '📐',
+          short: 'السطح المحيط بالمجسم والذي يتكوّن عند الفرد كمستطيل أو قطاع دائري أو 4 مثلثات.',
+          desc: 'عند فرد السطح الجانبي للأسطوانة ينتج مستطيل عرضه يساوي محيط القاعدة (2πr) وارتفاعه h، وعند فرد المخروط ينتج قطاع دائري، وعند فرد الهرم الرباعي تنتج 4 مثلثات متطابقة.',
+          examNote: 'المساحة الجانبية: للأسطوانة L.A = 2πrh | للمخروط L.A = πrl | للهرم المنتظم L.A = ½ × محيط القاعدة × l.',
+          hint: 'السطح الوسطي الملوّن (أو المستطيل/المثلثات/القطاع عند الفرد).'
+        },
+        {
+          id: 'height_h',
+          name: 'الارتفاع العمودي (h)',
+          en: 'Vertical Height (h)',
+          icon: '📏',
+          short: 'البعد العمودي من مركز القاعدة إلى القاعدة العليا أو الرأس.',
+          desc: 'يدخل الارتفاع العمودي (h) في حساب حجم المجسمات الثلاثة، وكذلك في المساحة الجانبية للأسطوانة. أما في المخروط والهرم فنستعمله مع فيثاغورس لإيجاد الارتفاع الجانبي l.',
+          examNote: 'الحجم: V = πr²h للأسطوانة | V = ⅓πr²h للمخروط | V = ⅓a²h للهرم.',
+          hint: 'الخط المتقطع العمودي داخل المجسم أو شارة الارتفاع h.'
+        },
+        {
+          id: 'dim_r',
+          name: 'نصف القطر (r) / طول ضلع القاعدة (a)',
+          en: 'Radius (r) / Base Edge (a)',
+          icon: '📐',
+          short: 'البعد الأساسي للقاعدة الذي يحدد مساحتها ومحيطها.',
+          desc: 'نصف القطر (r) في الأسطوانة والمخروط يحدد محيط القاعدة (2πr) ومساحتها (πr²). وفي الهرم الرباعي المنتظم يحدد ضلع القاعدة (a) المحيط (4a) والمساحة (a²).',
+          examNote: 'مضاعفة نصف القطر r تجعل الحجم يتضاعف 4 مرات لأن r مربع في قانون الحجم!',
+          hint: 'القطعة الممتدة من مركز القاعدة إلى حافتها (أو ضلع القاعدة المربعة).'
+        },
+        {
+          id: 'apex_top',
+          name: 'القمة / القاعدة العليا والارتفاع الجانبي (l)',
+          en: 'Top Base / Apex & Slant Height (l)',
+          icon: '🔺',
+          short: 'القاعدة الدائرية العليا للأسطوانة أو رأس المخروط والهرم مع الارتفاع الجانبي (l).',
+          desc: 'في المخروط والهرم، الارتفاع الجانبي (l) هو طول المائل على السطح الخارجي ويُحسب من فيثاغورس: l = √(r² + h²) للمخروط و l = √((a/2)² + h²) للهرم، ويُستعمل في المساحة الجانبية.',
+          examNote: 'احذر الخلط: نستخدم h للحجم و l (الارتفاع الجانبي) للمساحة الجانبية في المخروط والهرم.',
+          hint: 'الدائرة العليا للأسطوانة أو الرأس العلوي والضلع المائل في المخروط والهرم.'
+        }
+      ],
+      steps: [
+        { title: '1. الأسطوانة الدائرية القائمة (3D)', desc: 'مجسم له قاعدتان دائريتان متوازيتان متطابقتان، حجمه V = πr²h.', focusPart: 'dim_r', state: { solidType: 'cylinder', unfold: 0, r: 4, h: 6 } },
+        { title: '2. فرد شبكة الأسطوانة (2D Net)', desc: 'تُفرد الأسطوانة إلى مستطيل أبعاده (2πr × h) ودائرتين متطابقتين.', focusPart: 'lateral_face', state: { solidType: 'cylinder', unfold: 100, r: 4, h: 6 } },
+        { title: '3. المخروط الدائري القائم وفرده', desc: 'حجمه ثلث حجم الأسطوانة المشتركة معه بالقاعدة والارتفاع، وشبكته قطاع دائري + دائرة.', focusPart: 'apex_top', state: { solidType: 'cone', unfold: 100, r: 4, h: 6 } },
+        { title: '4. الهرم الرباعي المنتظم وشبكته', desc: 'قاعدته مربع (a²) وأوجهه الجانبية 4 مثلثات متطابقة ارتفاعها الجانبي l.', focusPart: 'base', state: { solidType: 'pyramid', unfold: 100, r: 4, h: 6 } }
+      ],
+      initialState: () => ({ solidType: 'cylinder', unfold: 0, r: 4, h: 6 }),
+      renderControls(inst) {
+        const { solidType, unfold, r, h } = inst.state;
+        const pi = 3.14;
+        let formulas = '';
+        let nums = '';
+        if (solidType === 'cylinder') {
+          const la = (2 * pi * r * h).toFixed(1);
+          const ta = (2 * pi * r * h + 2 * pi * r * r).toFixed(1);
+          const vol = (pi * r * r * h).toFixed(1);
+          formulas = 'L.A = 2πrh | T.A = 2πrh + 2πr² | V = πr²h';
+          nums = `المساحة الجانبية ≈ ${la} | الكلية ≈ ${ta} | الحجم ≈ ${vol}`;
+        } else if (solidType === 'cone') {
+          const l = Math.sqrt(r * r + h * h);
+          const la = (pi * r * l).toFixed(1);
+          const ta = (pi * r * l + pi * r * r).toFixed(1);
+          const vol = ((pi * r * r * h) / 3).toFixed(1);
+          formulas = `l = √(r²+h²) ≈ ${l.toFixed(2)} | L.A = πrl | T.A = πrl + πr² | V = ⅓πr²h`;
+          nums = `الجانبية ≈ ${la} | الكلية ≈ ${ta} | الحجم ≈ ${vol}`;
+        } else {
+          const a = r;
+          const l = Math.sqrt((a / 2) * (a / 2) + h * h);
+          const la = (2 * a * l).toFixed(1);
+          const ta = (2 * a * l + a * a).toFixed(1);
+          const vol = ((a * a * h) / 3).toFixed(1);
+          formulas = `l = √((a/2)²+h²) ≈ ${l.toFixed(2)} | L.A = 2al | T.A = 2al + a² | V = ⅓a²h`;
+          nums = `الجانبية ≈ ${la} | الكلية ≈ ${ta} | الحجم ≈ ${vol}`;
+        }
+
+        return `
+          <div class="anatomy-controls-box">
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">اختر المجسم:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${solidType === 'cylinder' ? 'active' : ''}" data-act="setSolid" data-val="cylinder">🛢️ الأسطوانة</button>
+                <button type="button" class="anatomy-chip-btn ${solidType === 'cone' ? 'active' : ''}" data-act="setSolid" data-val="cone">🔺 المخروط</button>
+                <button type="button" class="anatomy-chip-btn ${solidType === 'pyramid' ? 'active' : ''}" data-act="setSolid" data-val="pyramid">🏜️ الهرم المنتظم</button>
+              </div>
+            </div>
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">وضع العرض:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${unfold < 50 ? 'active' : ''}" data-act="setUnfold" data-val="0">🧊 مجسم 3D</button>
+                <button type="button" class="anatomy-chip-btn ${unfold >= 50 ? 'active' : ''}" data-act="setUnfold" data-val="100">🗺️ شبكة مفرودة 2D</button>
+              </div>
+            </div>
+            <div class="anatomy-sliders-grid">
+              <label class="anatomy-slider-item">
+                <span>نسبة الفرد: <strong>${unfold}%</strong></span>
+                <input type="range" min="0" max="100" step="25" value="${unfold}" data-slider="unfold">
+              </label>
+              <label class="anatomy-slider-item">
+                <span>${solidType === 'pyramid' ? 'طول ضلع القاعدة (a)' : 'نصف القطر (r)'}: <strong>${r} cm</strong></span>
+                <input type="range" min="2" max="8" step="1" value="${r}" data-slider="r">
+              </label>
+              <label class="anatomy-slider-item">
+                <span>الارتفاع (h): <strong>${h} cm</strong></span>
+                <input type="range" min="3" max="10" step="1" value="${h}" data-slider="h">
+              </label>
+            </div>
+            <div class="anatomy-live-readout" style="border-color:#9333ea;">
+              <div dir="ltr" style="font-weight:800;">${formulas}</div>
+              <div class="anatomy-readout-badge" style="color:#6b21a8;">${nums}</div>
+            </div>
+          </div>
+        `;
+      },
+      handleControl(inst, act, val) {
+        if (act === 'setSolid') inst.state.solidType = val;
+        else if (act === 'setUnfold') inst.state.unfold = Number(val);
+        else if (act === 'unfold' || act === 'r' || act === 'h') inst.state[act] = Number(val);
+      },
+      renderSvg(inst, pfx) {
+        const { solidType, unfold, r, h } = inst.state;
+        const isNet = unfold >= 50;
+        const pi = 3.14;
+        const solidTitles = {
+          cylinder: isNet ? 'شبكة الأسطوانة المفرودة: مستطيل (2πr × h) + دائرتان' : 'تشريح الأسطوانة الدائرية القائمة (3D)',
+          cone: isNet ? 'شبكة المخروط المفرودة: قطاع دائري + قاعدة دائرية' : 'تشريح المخروط الدائري القائم (3D)',
+          pyramid: isNet ? 'شبكة الهرم الرباعي المنتظم: مربع + 4 مثلثات' : 'تشريح الهرم الرباعي المنتظم (3D)'
+        };
+
+        let mainGraphic = '';
+        if (solidType === 'cylinder') {
+          if (!isNet) {
+            const rx = 52 + r * 7;
+            const cyTop = 100 - Math.min(20, (h - 6) * 4);
+            const cyBot = 248 + Math.min(24, (h - 6) * 4);
+            const spread = unfold * 0.6;
+            mainGraphic = `
+              <g data-anatomy-part="lateral_face" class="anat-hotspot" tabindex="0" role="button" aria-label="السطح الجانبي للأسطوانة">
+                <path d="M ${340 - rx} ${cyTop} L ${340 - rx} ${cyBot} A ${rx} 24 0 0 0 ${340 + rx} ${cyBot} L ${340 + rx} ${cyTop} Z" fill="rgba(147,51,234,0.18)" stroke="#7e22ce" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${(cyTop + cyBot) / 2 + 4}" fill="#581c87" font-size="12.5" font-weight="800" text-anchor="middle">السطح الجانبي (2πrh)</text>
+              </g>
+              <g data-anatomy-part="base" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة السفلية">
+                <ellipse cx="340" cy="${cyBot + spread * 0.25}" rx="${rx}" ry="24" fill="#ddd6fe" stroke="#6b21a8" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${cyBot + spread * 0.25 + 4}" fill="#4c1d95" font-size="11" font-weight="800" text-anchor="middle">القاعدة (πr²)</text>
+              </g>
+              <g data-anatomy-part="apex_top" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة العليا">
+                <ellipse cx="340" cy="${cyTop - spread * 0.35}" rx="${rx}" ry="24" fill="#ede9fe" stroke="#7e22ce" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${cyTop - spread * 0.35 + 4}" fill="#5b21b6" font-size="11" font-weight="800" text-anchor="middle">القاعدة العليا</text>
+              </g>
+              <g data-anatomy-part="height_h" class="anat-hotspot" tabindex="0" role="button" aria-label="الارتفاع h">
+                <line x1="${340 + rx + 24}" y1="${cyTop}" x2="${340 + rx + 24}" y2="${cyBot}" stroke="#0284c7" stroke-width="3" stroke-dasharray="5 3"/>
+                <rect x="${340 + rx + 32}" y="${(cyTop + cyBot) / 2 - 12}" width="66" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text class="anat-label" x="${340 + rx + 65}" y="${(cyTop + cyBot) / 2 + 4}" fill="#0369a1" font-size="11.5" font-weight="800" text-anchor="middle">h = ${h}cm</text>
+              </g>
+              <g data-anatomy-part="dim_r" class="anat-hotspot" tabindex="0" role="button" aria-label="نصف القطر r">
+                <line x1="340" y1="${cyBot + spread * 0.25}" x2="${340 + rx}" y2="${cyBot + spread * 0.25}" stroke="#dc2626" stroke-width="3"/>
+                <circle cx="340" cy="${cyBot + spread * 0.25}" r="4.5" fill="#dc2626"/>
+                <rect x="${340 + rx / 2 - 28}" y="${cyBot + spread * 0.25 + 26}" width="62" height="20" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+                <text class="anat-label" x="${340 + rx / 2 + 3}" y="${cyBot + spread * 0.25 + 40}" fill="#991b1b" font-size="10.5" font-weight="800" text-anchor="middle">r = ${r}cm</text>
+              </g>
+            `;
+          } else {
+            const rectW = 190 + r * 12;
+            const rectH = 85 + h * 5;
+            const rectX = 340 - rectW / 2;
+            const rectY = 148;
+            const rad = 26 + r * 3;
+            mainGraphic = `
+              <g data-anatomy-part="lateral_face" class="anat-hotspot" tabindex="0" role="button" aria-label="المستطيل الجانبي في الشبكة">
+                <rect x="${rectX}" y="${rectY}" width="${rectW}" height="${rectH}" rx="4" fill="#ede9fe" stroke="#7e22ce" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${rectY + rectH / 2 - 6}" fill="#581c87" font-size="13" font-weight="900" text-anchor="middle">مستطيل السطح الجانبي</text>
+                <text class="anat-label" x="340" y="${rectY + rectH / 2 + 14}" fill="#6b21a8" font-size="11.5" font-weight="800" text-anchor="middle">العرض = 2πr ≈ ${(2 * pi * r).toFixed(1)} cm</text>
+              </g>
+              <g data-anatomy-part="apex_top" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة العليا المفرودة">
+                <circle cx="340" cy="${rectY - rad - 6}" r="${rad}" fill="#ddd6fe" stroke="#7e22ce" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${rectY - rad - 2}" fill="#4c1d95" font-size="10.5" font-weight="800" text-anchor="middle">قاعدة عليا (πr²)</text>
+              </g>
+              <g data-anatomy-part="base" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة السفلية المفرودة">
+                <circle cx="340" cy="${rectY + rectH + rad + 6}" r="${rad}" fill="#ddd6fe" stroke="#6b21a8" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${rectY + rectH + rad + 10}" fill="#4c1d95" font-size="10.5" font-weight="800" text-anchor="middle">قاعدة سفلية (πr²)</text>
+              </g>
+              <g data-anatomy-part="height_h" class="anat-hotspot" tabindex="0" role="button" aria-label="ارتفاع المستطيل h">
+                <line x1="${rectX + rectW + 14}" y1="${rectY}" x2="${rectX + rectW + 14}" y2="${rectY + rectH}" stroke="#0284c7" stroke-width="3"/>
+                <rect x="${rectX + rectW + 22}" y="${rectY + rectH / 2 - 11}" width="58" height="22" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+                <text class="anat-label" x="${rectX + rectW + 51}" y="${rectY + rectH / 2 + 4}" fill="#0369a1" font-size="10.5" font-weight="800" text-anchor="middle">h=${h}cm</text>
+              </g>
+              <g data-anatomy-part="dim_r" class="anat-hotspot" tabindex="0" role="button" aria-label="نصف القطر r">
+                <line x1="340" y1="${rectY + rectH + rad + 6}" x2="${340 + rad}" y2="${rectY + rectH + rad + 6}" stroke="#dc2626" stroke-width="3"/>
+                <text class="anat-label" x="${340 + rad + 34}" y="${rectY + rectH + rad + 10}" fill="#991b1b" font-size="10.5" font-weight="800" text-anchor="middle">r=${r}cm</text>
+              </g>
+            `;
+          }
+        } else if (solidType === 'cone') {
+          if (!isNet) {
+            const rx = 56 + r * 7;
+            const apexY = 92 - Math.min(18, (h - 6) * 4);
+            const baseY = 258 + Math.min(18, (h - 6) * 3);
+            const lVal = Math.sqrt(r * r + h * h).toFixed(2);
+            mainGraphic = `
+              <g data-anatomy-part="lateral_face" class="anat-hotspot" tabindex="0" role="button" aria-label="السطح الجانبي للمخروط">
+                <path d="M 340 ${apexY} L ${340 - rx} ${baseY} A ${rx} 24 0 0 0 ${340 + rx} ${baseY} Z" fill="rgba(147,51,234,0.18)" stroke="#7e22ce" stroke-width="2.5"/>
+                <text class="anat-label" x="305" y="${(apexY + baseY) / 2 + 12}" fill="#581c87" font-size="12" font-weight="800" text-anchor="middle">سطح جانبي (πrl)</text>
+              </g>
+              <g data-anatomy-part="base" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة الدائرية للمخروط">
+                <ellipse cx="340" cy="${baseY}" rx="${rx}" ry="24" fill="#ddd6fe" stroke="#6b21a8" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${baseY + 4}" fill="#4c1d95" font-size="11" font-weight="800" text-anchor="middle">قاعدة دائرية (πr²)</text>
+              </g>
+              <g data-anatomy-part="height_h" class="anat-hotspot" tabindex="0" role="button" aria-label="الارتفاع العمودي h">
+                <line x1="340" y1="${apexY}" x2="340" y2="${baseY}" stroke="#0284c7" stroke-width="3" stroke-dasharray="5 3"/>
+                <rect x="346" y="${(apexY + baseY) / 2 - 12}" width="64" height="22" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+                <text class="anat-label" x="378" y="${(apexY + baseY) / 2 + 3}" fill="#0369a1" font-size="10.5" font-weight="800" text-anchor="middle">h=${h}cm</text>
+              </g>
+              <g data-anatomy-part="dim_r" class="anat-hotspot" tabindex="0" role="button" aria-label="نصف القطر r">
+                <line x1="340" y1="${baseY}" x2="${340 + rx}" y2="${baseY}" stroke="#dc2626" stroke-width="3"/>
+                <text class="anat-label" x="${340 + rx / 2}" y="${baseY + 38}" fill="#991b1b" font-size="11" font-weight="800" text-anchor="middle">r = ${r}cm</text>
+              </g>
+              <g data-anatomy-part="apex_top" class="anat-hotspot" tabindex="0" role="button" aria-label="رأس المخروط والارتفاع الجانبي l">
+                <line x1="340" y1="${apexY}" x2="${340 + rx}" y2="${baseY}" stroke="#d97706" stroke-width="3.5"/>
+                <circle cx="340" cy="${apexY}" r="6" fill="#d97706"/>
+                <rect x="${340 + rx / 2 + 12}" y="${(apexY + baseY) / 2 - 20}" width="78" height="22" rx="5" fill="#fef3c7" stroke="#d97706"/>
+                <text class="anat-label" x="${340 + rx / 2 + 51}" y="${(apexY + baseY) / 2 - 5}" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle">l ≈ ${lVal}</text>
+              </g>
+            `;
+          } else {
+            const rad = 28 + r * 3;
+            const lVal = Math.sqrt(r * r + h * h).toFixed(2);
+            mainGraphic = `
+              <g data-anatomy-part="lateral_face" class="anat-hotspot" tabindex="0" role="button" aria-label="القطاع الدائري للمخروط">
+                <path d="M 340 76 L 200 202 A 185 185 0 0 0 480 202 Z" fill="#ede9fe" stroke="#7e22ce" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="168" fill="#581c87" font-size="13" font-weight="900" text-anchor="middle">قطاع دائري (L.A = πrl)</text>
+              </g>
+              <g data-anatomy-part="base" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة الدائرية المفرودة">
+                <circle cx="340" cy="${226 + rad + 18}" r="${rad}" fill="#ddd6fe" stroke="#6b21a8" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="${226 + rad + 22}" fill="#4c1d95" font-size="10.5" font-weight="800" text-anchor="middle">قاعدة (πr²)</text>
+              </g>
+              <g data-anatomy-part="apex_top" class="anat-hotspot" tabindex="0" role="button" aria-label="القمة والارتفاع الجانبي l">
+                <line x1="340" y1="76" x2="480" y2="202" stroke="#d97706" stroke-width="3.5"/>
+                <circle cx="340" cy="76" r="6" fill="#d97706"/>
+                <rect x="424" y="112" width="84" height="22" rx="5" fill="#fef3c7" stroke="#d97706"/>
+                <text class="anat-label" x="466" y="127" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle">l ≈ ${lVal}cm</text>
+              </g>
+              <g data-anatomy-part="height_h" class="anat-hotspot" tabindex="0" role="button" aria-label="الارتفاع العمودي h">
+                <rect x="135" y="112" width="90" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text class="anat-label" x="180" y="128" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">h = ${h} cm</text>
+              </g>
+              <g data-anatomy-part="dim_r" class="anat-hotspot" tabindex="0" role="button" aria-label="نصف القطر r">
+                <line x1="340" y1="${226 + rad + 18}" x2="${340 + rad}" y2="${226 + rad + 18}" stroke="#dc2626" stroke-width="3"/>
+                <text class="anat-label" x="${340 + rad + 36}" y="${226 + rad + 22}" fill="#991b1b" font-size="10.5" font-weight="800" text-anchor="middle">r=${r}cm</text>
+              </g>
+            `;
+          }
+        } else {
+          // Regular square pyramid
+          const lVal = Math.sqrt((r / 2) * (r / 2) + h * h).toFixed(2);
+          if (!isNet) {
+            const halfW = 54 + r * 6;
+            const apexY = 82 - Math.min(16, (h - 6) * 3);
+            mainGraphic = `
+              <g data-anatomy-part="base" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة المربعة للهرم">
+                <polygon points="${340 - halfW},252 ${340 + halfW - 22},252 ${340 + halfW + 22},218 ${340 - halfW + 44},218" fill="#ddd6fe" stroke="#6b21a8" stroke-width="2.5"/>
+                <text class="anat-label" x="340" y="242" fill="#4c1d95" font-size="10.5" font-weight="800" text-anchor="middle">قاعدة مربعة (a²)</text>
+              </g>
+              <g data-anatomy-part="lateral_face" class="anat-hotspot" tabindex="0" role="button" aria-label="الأوجه المثلثية الجانبية">
+                <polygon points="340,${apexY} ${340 - halfW},252 ${340 + halfW - 22},252" fill="rgba(147,51,234,0.22)" stroke="#7e22ce" stroke-width="2.5"/>
+                <polygon points="340,${apexY} ${340 + halfW - 22},252 ${340 + halfW + 22},218" fill="rgba(126,34,206,0.32)" stroke="#7e22ce" stroke-width="2"/>
+                <text class="anat-label" x="305" y="${(apexY + 252) / 2 + 18}" fill="#581c87" font-size="11" font-weight="800" text-anchor="middle">4 أوجه مثلثية</text>
+              </g>
+              <g data-anatomy-part="height_h" class="anat-hotspot" tabindex="0" role="button" aria-label="الارتفاع العمودي h">
+                <line x1="340" y1="${apexY}" x2="340" y2="236" stroke="#0284c7" stroke-width="3" stroke-dasharray="5 3"/>
+                <rect x="348" y="${(apexY + 236) / 2 - 12}" width="64" height="22" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+                <text class="anat-label" x="380" y="${(apexY + 236) / 2 + 3}" fill="#0369a1" font-size="10.5" font-weight="800" text-anchor="middle">h=${h}cm</text>
+              </g>
+              <g data-anatomy-part="dim_r" class="anat-hotspot" tabindex="0" role="button" aria-label="طول ضلع القاعدة a">
+                <line x1="${340 - halfW}" y1="258" x2="${340 + halfW - 22}" y2="258" stroke="#dc2626" stroke-width="3.5"/>
+                <text class="anat-label" x="330" y="276" fill="#991b1b" font-size="11" font-weight="800" text-anchor="middle">ضلع القاعدة a = ${r}cm</text>
+              </g>
+              <g data-anatomy-part="apex_top" class="anat-hotspot" tabindex="0" role="button" aria-label="رأس الهرم والارتفاع الجانبي l">
+                <line x1="340" y1="${apexY}" x2="${330}" y2="252" stroke="#d97706" stroke-width="3"/>
+                <circle cx="340" cy="${apexY}" r="6" fill="#d97706"/>
+                <rect x="200" y="136" width="82" height="22" rx="5" fill="#fef3c7" stroke="#d97706"/>
+                <text class="anat-label" x="241" y="151" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle">l ≈ ${lVal}</text>
+              </g>
+            `;
+          } else {
+            const s = 54 + r * 4;
+            const cx = 340, cy = 192;
+            const x0 = cx - s / 2, y0 = cy - s / 2;
+            const wing = 52 + h * 3;
+            mainGraphic = `
+              <g data-anatomy-part="base" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة المربعة في الشبكة">
+                <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#ddd6fe" stroke="#6b21a8" stroke-width="2.5"/>
+                <text class="anat-label" x="${cx}" y="${cy + 4}" fill="#4c1d95" font-size="11" font-weight="800" text-anchor="middle">القاعدة a²</text>
+              </g>
+              <g data-anatomy-part="lateral_face" class="anat-hotspot" tabindex="0" role="button" aria-label="الأوجه المثلثية الأربع">
+                <polygon points="${x0},${y0} ${x0 + s},${y0} ${cx},${y0 - wing}" fill="#ede9fe" stroke="#7e22ce" stroke-width="2"/>
+                <polygon points="${x0},${y0 + s} ${x0 + s},${y0 + s} ${cx},${y0 + s + wing}" fill="#ede9fe" stroke="#7e22ce" stroke-width="2"/>
+                <polygon points="${x0},${y0} ${x0},${y0 + s} ${x0 - wing},${cy}" fill="#ede9fe" stroke="#7e22ce" stroke-width="2"/>
+                <polygon points="${x0 + s},${y0} ${x0 + s},${y0 + s} ${x0 + s + wing},${cy}" fill="#ede9fe" stroke="#7e22ce" stroke-width="2"/>
+                <text class="anat-label" x="${cx}" y="${y0 - 16}" fill="#581c87" font-size="10" font-weight="800" text-anchor="middle">مثلث 1</text>
+                <text class="anat-label" x="${cx}" y="${y0 + s + 24}" fill="#581c87" font-size="10" font-weight="800" text-anchor="middle">مثلث 2</text>
+              </g>
+              <g data-anatomy-part="apex_top" class="anat-hotspot" tabindex="0" role="button" aria-label="الارتفاع الجانبي l">
+                <line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0 - wing}" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
+                <rect x="${cx + 12}" y="${y0 - wing / 2 - 10}" width="78" height="20" rx="5" fill="#fef3c7" stroke="#d97706"/>
+                <text class="anat-label" x="${cx + 51}" y="${y0 - wing / 2 + 4}" fill="#92400e" font-size="10" font-weight="800" text-anchor="middle">l ≈ ${lVal}cm</text>
+              </g>
+              <g data-anatomy-part="dim_r" class="anat-hotspot" tabindex="0" role="button" aria-label="ضلع القاعدة a">
+                <line x1="${x0}" y1="${y0 + s}" x2="${x0 + s}" y2="${y0 + s}" stroke="#dc2626" stroke-width="4"/>
+                <text class="anat-label" x="${cx + s / 2 + 44}" y="${y0 + s + 12}" fill="#991b1b" font-size="10.5" font-weight="800" text-anchor="middle">a=${r}cm</text>
+              </g>
+              <g data-anatomy-part="height_h" class="anat-hotspot" tabindex="0" role="button" aria-label="الارتفاع العمودي h">
+                <rect x="86" y="88" width="94" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text class="anat-label" x="133" y="104" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">h = ${h} cm</text>
+              </g>
+            `;
+          }
+        }
+
+        return `
+          <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+            <rect width="680" height="390" rx="10" fill="#faf5ff"/>
+            <rect x="20" y="12" width="640" height="34" rx="8" fill="#7e22ce"/>
+            <text x="340" y="34" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">${solidTitles[solidType]}</text>
+            ${mainGraphic}
+            <rect x="40" y="330" width="600" height="44" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+            <text x="340" y="350" fill="#581c87" font-size="12" font-weight="800" text-anchor="middle">اسحب «نسبة الفرد» لملاحظة تحول المجسم ثلاثي الأبعاد إلى شبكة مستوية 2D</text>
+            <text x="340" y="366" fill="#475569" font-size="10.5" font-weight="700" text-anchor="middle">انقر على القاعدة أو السطح الجانبي أو الارتفاع لاستعراض القوانين والملاحظات</text>
+          </svg>
+        `;
+      }
+    },
+
+    // =====================================================================
+    // 9. اللغة الإنجليزية: تشريح الجملة والتحويل القواعدي (Grammar & Passive Anatomy)
+    // =====================================================================
+    {
+      id: 'anatomy_english_grammar_passive',
+      currId: 3,
+      subjectKey: 'english',
+      subjectLabel: 'اللغة الإنجليزية',
+      icon: '📘',
+      accent: '#4f46e5',
+      lessonIds: [2965, 2966, 2967, 2969, 316, 267, 276, 313, 315],
+      title: 'تشريح الجملة والتحويل القواعدي (Grammar & Passive Anatomy)',
+      subtitle: 'تحويل الجملة خطوة بخطوة بين Active و Passive وتكوين السؤال والنفي ومقارنة Past Simple و Past Continuous',
+      keywords: [
+        'passive', 'active', 'المبني للمجهول', 'المبني للمعلوم', 'present passive',
+        'past passive', 'passive with can', 'past simple', 'past continuous',
+        'الماضي البسيط', 'الماضي المستمر', 'تكوين السؤال', 'النفي', 'question', 'negative'
+      ],
+      parts: [
+        {
+          id: 'subj_slot',
+          name: 'الفاعل / نائب الفاعل (Subject Slot)',
+          en: 'Subject / Passive Subject',
+          icon: '👤',
+          short: 'يبدأ الجملة الإنجليزية؛ في المبني للمعلوم هو من قام بالفعل، وفي المجهول هو المفعول به المنقول.',
+          desc: 'عند التحويل من Active إلى Passive، نضع المفعول به في أول الجملة ليصبح الفاعل الجديد (Passive Subject)، ويتحدد الفعل المساعد (is/are أو was/were) وفق عدده (مفرد/جمع).',
+          examNote: 'انتبه: إذا كان المفعول به جمعاً مثل (articles / messages) نستخدم are أو were وليس is أو was.',
+          hint: 'البطاقة الأولى في بداية الجملة الخبرية.'
+        },
+        {
+          id: 'aux_slot',
+          name: 'الفعل المساعد (Auxiliary Verb)',
+          en: 'Auxiliary (is/are/was/were/can)',
+          icon: '🔧',
+          short: 'العنصر المسؤول عن تحديد الزمن، والنفي بإضافة not، وتكوين السؤال بتقديمه.',
+          desc: 'في المبني للمجهول يظهر فعل الكينونة (is/are للمضارع، was/were للماضي، أو can be). لنفي الجملة نضع not بعد المساعد، ولتكوين السؤال نقدّم الفعل المساعد قبل الفاعل.',
+          examNote: 'في المبني للمجهول مع can تبقى القاعدة: Object + can + be + P.P.',
+          hint: 'بطاقة الفعل المساعد (is / are / was / were / can / do).'
+        },
+        {
+          id: 'verb_slot',
+          name: 'الفعل الأساسي / التصريف الثالث (Main Verb / P.P.)',
+          en: 'Base Verb vs Past Participle (P.P.)',
+          icon: '⚡',
+          short: 'يتحول في المبني للمجهول دائماً إلى التصريف الثالث (Past Participle).',
+          desc: 'في المبني للمعلوم يتغير شكل الفعل مع الزمن، أما في المبني للمجهول فيبقى الفعل الأساسي ثابتاً في صيغة التصريف الثالث (P.P. مثل written, invented, sent) دائماً حتى في النفي والسؤال.',
+          examNote: 'احفظ التصاريف الشاذة: write → written | send → sent | make → made | see → seen.',
+          hint: 'بطاقة الفعل الرئيسي الملوّنة بالأخضر.'
+        },
+        {
+          id: 'obj_slot',
+          name: 'المفعول به / الفاعل الأصلي (Object / Agent)',
+          en: 'Object ↔ by + Agent',
+          icon: '🎯',
+          short: 'ينتقل من نهاية جملة المعلوم إلى بداية جملة المجهول.',
+          desc: 'في جملة المعلوم يأتي المفعول به بعد الفعل. عند التحويل للمجهول يتحول إلى بداية الجملة، ويمكن ذكر الفاعل الأصلي في النهاية مسبوقاً بكلمة (by) عند الحاجة.',
+          examNote: 'غالباً ما يُحذف (by + الفاعل) في المبني للمجهول إذا كان الفاعل عاماً مثل people أو someone.',
+          hint: 'البطاقة الأخيرة الخاصة بالمفعول به أو عبارة (by ...).'
+        },
+        {
+          id: 'formula_bar',
+          name: 'القاعدة البنيوية للجملة (Grammar Formula)',
+          en: 'Sentence Structure Formula',
+          icon: '📐',
+          short: 'الصيغة القياسية التي تلخص ترتيب عناصر الجملة حسب الزمن والحالة.',
+          desc: 'توضح التركيب الصحيح للإثبات والنفي والاستفهام في كل زمن من أزمنة الوحدة الخامسة في المنهج.',
+          examNote: 'Present Passive: O + is/are + P.P. | Past Passive: O + was/were + P.P. | Can Passive: O + can be + P.P.',
+          hint: 'الشريط السفلي الذي يعرض القاعدة الرمزية.'
+        }
+      ],
+      tenseParts: [
+        {
+          id: 'timeline_cont',
+          name: 'الماضي المستمر (Past Continuous)',
+          en: 'was / were + V-ing (Long Action)',
+          icon: '🌊',
+          short: 'حدث طويل مستمر في الماضي كان يقع عندما قطعه حدث آخر.',
+          desc: 'يُصاغ من (was/were + verb-ing) ويمثّل على خط الزمن بموجة ممتدة لأنه يستغرق وقتاً في الماضي (مثل: was walking / were watching).',
+          examNote: 'مع I, he, she, it نستخدم was، ومع you, we, they نستخدم were.',
+          hint: 'الشريط الموجي الممتد على خط الزمن العلوي.'
+        },
+        {
+          id: 'timeline_simple',
+          name: 'الماضي البسيط (Past Simple)',
+          en: 'V2 / V-ed (Short Interrupting Action)',
+          icon: '⚡',
+          short: 'حدث قصير ومكتمل في الماضي وقع فجأة أو انتهى في وقت محدد.',
+          desc: 'يُصاغ بالتصريف الثاني للفعل (V-ed أو شاذ مثل played / started)، وفي النفي والسؤال نستخدم الفعل المساعد (did) مع إعادة الفعل إلى مصدره المجرد.',
+          examNote: 'انتبه: بعد didn\'t وفي السؤال بـ Did يعود الفعل إلى المصدر المجرد بدون -ed!',
+          hint: 'نقطة الحدث القاطع باللون الأحمر على خط الزمن.'
+        },
+        {
+          id: 'connector_slot',
+          name: 'أداة الربط الزمنية (when / while)',
+          en: 'Time Connectors: when / while',
+          icon: '🔗',
+          short: 'تربط الحدث الطويل المستمر بالحدث القصير القاطع.',
+          desc: 'تأتي (when) غالباً قبل الماضي البسيط (الحدث القاطع)، بينما تأتي (while) قبل الماضي المستمر (الحدث الطويل).',
+          examNote: 'القاعدة الذهبية: Past Continuous + when + Past Simple | while + Past Continuous, Past Simple.',
+          hint: 'الشارة الرابطة بين الجزأين أو مؤشر الزمن.'
+        },
+        {
+          id: 'tense_form_box',
+          name: 'تركيب الجملة في الحالة المختارة',
+          en: 'Affirmative / Negative / Question Structure',
+          icon: '🧩',
+          short: 'يعرض كيف تتغير أركان الجملة بين الإثبات والنفي والسؤال.',
+          desc: 'في Past Continuous ننفي بـ wasn\'t/weren\'t ونسأل بتقديم Was/Were. أما في Past Simple فننفي بـ didn\'t + مصدر ونسأل بـ Did + فاعل + مصدر.',
+          examNote: 'قارن: Was he walking? (يبقى ing) | Did he play? (يُحذف ed).',
+          hint: 'بطاقة تفكيك الجملة الكاملة أسفل خط الزمن.'
+        },
+        {
+          id: 'formula_bar',
+          name: 'القاعدة المقارنة للأزمنة',
+          en: 'Past Simple vs Past Continuous Formula',
+          icon: '📐',
+          short: 'ملخص القاعدة الزمنية واستخدامها في الامتحان.',
+          desc: 'يوضح الفرق البنيوي والدلالي بين الحدث المكتمل والحدث المستمر في الماضي.',
+          examNote: 'استخدم Past Simple للأحداث المتسلسلة المنتهية، وPast Continuous للخلفية المستمرة.',
+          hint: 'شريط القاعدة في أسفل الرسم.'
+        }
+      ],
+      getQuizParts(inst) {
+        return (inst.state.subTab === 'tenses') ? this.tenseParts : this.parts;
+      },
+      findPartInfo(inst, partId) {
+        const list = (inst.state.subTab === 'tenses') ? this.tenseParts : this.parts;
+        return list.find(p => p.id === partId) || this.parts.find(p => p.id === partId) || null;
+      },
+      getPassiveBuilt(st) {
+        const cases = {
+          present: {
+            subj: 'Reporters', auxAct: '(do)', verbAct: 'write', obj: 'the articles',
+            auxPass: 'are', verbPass: 'written', byAgent: 'by reporters',
+            negActAux: "don't", negPassAux: "aren't", qActAux: 'Do', qPassAux: 'Are',
+            formulaAct: 'Subject + Verb (present) + Object',
+            formulaPass: 'Object + is / are + P.P. (+ by Agent)'
+          },
+          past: {
+            subj: 'Marconi', auxAct: '(did)', verbAct: 'invent', verbActPast: 'invented', obj: 'the radio',
+            auxPass: 'was', verbPass: 'invented', byAgent: 'by Marconi',
+            negActAux: "didn't", negPassAux: "wasn't", qActAux: 'Did', qPassAux: 'Was',
+            formulaAct: 'Subject + V2 (past) + Object',
+            formulaPass: 'Object + was / were + P.P. (+ by Agent)'
+          },
+          can: {
+            subj: 'People', auxAct: 'can', verbAct: 'send', obj: 'messages',
+            auxPass: 'can be', verbPass: 'sent', byAgent: 'quickly',
+            negActAux: "can't", negPassAux: "can't be", qActAux: 'Can', qPassAux: 'Can',
+            formulaAct: 'Subject + can + Base Verb + Object',
+            formulaPass: 'Object + can + be + P.P.'
+          }
+        };
+        const c = cases[st.passiveTense] || cases.present;
+        const isPass = st.voice === 'passive';
+        const form = st.form || 'affirmative';
+
+        if (!isPass) {
+          if (form === 'affirmative') {
+            const vDisp = (st.passiveTense === 'past') ? c.verbActPast : c.verbAct;
+            const sentence = st.passiveTense === 'can'
+              ? `${c.subj} ${c.auxAct} ${vDisp} ${c.obj}.`
+              : `${c.subj} ${vDisp} ${c.obj}.`;
+            return { slots: [c.subj, c.auxAct, vDisp, c.obj], formula: c.formulaAct, sentence, isPass: false };
+          }
+          if (form === 'negative') {
+            const sentence = `${c.subj} ${c.negActAux} ${c.verbAct} ${c.obj}.`;
+            return { slots: [c.subj, c.negActAux, c.verbAct, c.obj], formula: 'Negative: Subject + Aux + not + Base Verb + Object', sentence, isPass: false };
+          }
+          const sentence = `${c.qActAux} ${c.subj.toLowerCase()} ${c.verbAct} ${c.obj}?`;
+          return { slots: [c.qActAux, c.subj.toLowerCase(), c.verbAct, c.obj + '?'], formula: 'Question: Aux + Subject + Base Verb + Object?', sentence, isPass: false };
+        }
+
+        const capObj = c.obj.charAt(0).toUpperCase() + c.obj.slice(1);
+        if (form === 'affirmative') {
+          const sentence = `${capObj} ${c.auxPass} ${c.verbPass} ${c.byAgent}.`;
+          return { slots: [capObj, c.auxPass, c.verbPass, c.byAgent], formula: c.formulaPass, sentence, isPass: true };
+        }
+        if (form === 'negative') {
+          const sentence = `${capObj} ${c.negPassAux} ${c.verbPass} ${c.byAgent}.`;
+          return { slots: [capObj, c.negPassAux, c.verbPass, c.byAgent], formula: 'Passive Negative: Object + Aux + not + (be) + P.P.', sentence, isPass: true };
+        }
+        if (st.passiveTense === 'can') {
+          const sentence = `${c.qPassAux} ${c.obj} be ${c.verbPass} ${c.byAgent}?`;
+          return { slots: [c.qPassAux, c.obj, 'be ' + c.verbPass, c.byAgent + '?'], formula: 'Passive Question: Can + Object + be + P.P.?', sentence, isPass: true };
+        }
+        const sentence = `${c.qPassAux} ${c.obj} ${c.verbPass} ${c.byAgent}?`;
+        return { slots: [c.qPassAux, c.obj, c.verbPass, c.byAgent + '?'], formula: 'Passive Question: Is/Are/Was/Were + Object + P.P.?', sentence, isPass: true };
+      },
+      getTenseBuilt(st) {
+        const form = st.form || 'affirmative';
+        const tc = st.tenseCase || 'interrupted';
+        if (tc === 'simple') {
+          if (form === 'affirmative') return { sentence: 'Jalal played football yesterday.', connector: 'yesterday (منتهٍ)', formula: 'Past Simple: Subject + V2 / V-ed', label: 'ماضٍ بسيط — حدث مكتمل' };
+          if (form === 'negative') return { sentence: "Jalal didn't play football yesterday.", connector: "didn't + Base Verb", formula: "Past Simple Negative: Subject + didn't + Base Verb", label: 'نفي الماضي البسيط' };
+          return { sentence: 'Did Jalal play football yesterday?', connector: 'Did + Subject + Base', formula: 'Past Simple Question: Did + Subject + Base Verb?', label: 'سؤال الماضي البسيط' };
+        }
+        if (tc === 'continuous') {
+          if (form === 'affirmative') return { sentence: 'They were watching TV at 8 p.m.', connector: 'at 8 p.m. (مستمر)', formula: 'Past Continuous: Subject + was/were + V-ing', label: 'ماضٍ مستمر — حدث ممتد' };
+          if (form === 'negative') return { sentence: "They weren't watching TV at 8 p.m.", connector: "weren't + V-ing", formula: "Past Continuous Negative: Subject + wasn't/weren't + V-ing", label: 'نفي الماضي المستمر' };
+          return { sentence: 'Were they watching TV at 8 p.m.?', connector: 'Were + Subject + V-ing', formula: 'Past Continuous Question: Was/Were + Subject + V-ing?', label: 'سؤال الماضي المستمر' };
+        }
+        if (form === 'affirmative') return { sentence: 'I was walking to school when it started to rain.', connector: 'when (نقطة التقاطع)', formula: 'Past Continuous (was/were + V-ing) + when + Past Simple (V2)', label: 'حدث مستمر قطعه حدث بسيط' };
+        if (form === 'negative') return { sentence: "I wasn't walking to school when it started to rain.", connector: "wasn't + V-ing ... when", formula: "Negative: Subject + wasn't/weren't + V-ing + when + Past Simple", label: 'نفي الحدث المستمر المتقاطع' };
+        return { sentence: 'Were you walking to school when it started to rain?', connector: 'Were you ... when', formula: 'Question: Was/Were + Subject + V-ing + when + Past Simple?', label: 'سؤال الحدث المستمر المتقاطع' };
+      },
+      getSpeakEnglishText(inst) {
+        if (inst.state.subTab === 'tenses') return this.getTenseBuilt(inst.state).sentence;
+        return this.getPassiveBuilt(inst.state).sentence;
+      },
+      steps: [
+        { title: '1. الجملة في المبني للمعلوم (Active)', desc: 'نبدأ بالفاعل الحقيقي (Marconi) ثم الفعل (invented) ثم المفعول به (the radio).', focusPart: 'subj_slot', state: { subTab: 'passive', passiveTense: 'past', voice: 'active', form: 'affirmative' } },
+        { title: '2. التحويل إلى المبني للمجهول (Passive)', desc: 'ننقل المفعول به إلى المقدمة ونضيف (was) متبوعاً بالتصريف الثالث (invented).', focusPart: 'obj_slot', state: { subTab: 'passive', passiveTense: 'past', voice: 'passive', form: 'affirmative' } },
+        { title: '3. تكوين السؤال والنفي في المجهول', desc: 'نقدّم الفعل المساعد (Was / Are / Can) لبداية الجملة لصياغة السؤال، أو نضع not بعده للنفي.', focusPart: 'aux_slot', state: { subTab: 'passive', passiveTense: 'past', voice: 'passive', form: 'question' } },
+        { title: '4. مقارنة Past Simple و Past Continuous', desc: 'يمتد الماضي المستمر (was walking) كخلفية طويلة حتى يقطعه الماضي البسيط (started) بعد when.', focusPart: 'connector_slot', state: { subTab: 'tenses', tenseCase: 'interrupted', form: 'affirmative' } }
+      ],
+      initialState: (opts) => {
+        const lid = Number(opts && opts.lessonId);
+        const q = normAr((opts && opts.query) || '');
+        const startTenses = [267, 276, 313, 315].includes(lid) || q.includes('continuous') || q.includes('مستمر') || q.includes('بسيط') || q.includes('when') || q.includes('while');
+        return {
+          subTab: startTenses ? 'tenses' : 'passive',
+          passiveTense: lid === 2966 ? 'past' : (lid === 2967 ? 'can' : 'present'),
+          voice: 'passive',
+          form: 'affirmative',
+          tenseCase: 'interrupted'
+        };
+      },
+      renderControls(inst) {
+        const st = inst.state;
+        const isTenses = st.subTab === 'tenses';
+        if (!isTenses) {
+          const built = this.getPassiveBuilt(st);
+          return `
+            <div class="anatomy-controls-box">
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">القسم:</span>
+                <div class="anatomy-btn-group">
+                  <button type="button" class="anatomy-chip-btn active" data-act="setSubTab" data-val="passive">🔄 Active ↔ Passive</button>
+                  <button type="button" class="anatomy-chip-btn" data-act="setSubTab" data-val="tenses">⏱️ Past Simple vs Continuous</button>
+                </div>
+              </div>
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">الزمن (Unit 5):</span>
+                <div class="anatomy-btn-group">
+                  <button type="button" class="anatomy-chip-btn ${st.passiveTense === 'present' ? 'active' : ''}" data-act="setPassiveTense" data-val="present">Present (is/are)</button>
+                  <button type="button" class="anatomy-chip-btn ${st.passiveTense === 'past' ? 'active' : ''}" data-act="setPassiveTense" data-val="past">Past (was/were)</button>
+                  <button type="button" class="anatomy-chip-btn ${st.passiveTense === 'can' ? 'active' : ''}" data-act="setPassiveTense" data-val="can">Modal (can be)</button>
+                </div>
+              </div>
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">البناء والحالة:</span>
+                <div class="anatomy-btn-group">
+                  <button type="button" class="anatomy-chip-btn ${st.voice === 'active' ? 'active' : ''}" data-act="setVoice" data-val="active">Active معلوم</button>
+                  <button type="button" class="anatomy-chip-btn ${st.voice === 'passive' ? 'active' : ''}" data-act="setVoice" data-val="passive">Passive مجهول</button>
+                  <button type="button" class="anatomy-chip-btn ${st.form === 'affirmative' ? 'active' : ''}" data-act="setForm" data-val="affirmative">إثبات (+)</button>
+                  <button type="button" class="anatomy-chip-btn ${st.form === 'negative' ? 'active' : ''}" data-act="setForm" data-val="negative">نفي (-)</button>
+                  <button type="button" class="anatomy-chip-btn ${st.form === 'question' ? 'active' : ''}" data-act="setForm" data-val="question">سؤال (?)</button>
+                </div>
+              </div>
+              <div class="anatomy-live-readout" style="border-color:#4f46e5;">
+                <div dir="ltr" style="font-weight:800;font-size:0.88rem;">${escHtml(built.sentence)}</div>
+                <div style="margin-top:0.35rem;display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                  <span class="anatomy-readout-badge" style="color:#4338ca;" dir="ltr">${escHtml(built.formula)}</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-act="speakEnglish">🔊 نطق الجملة</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const tb = this.getTenseBuilt(st);
+        return `
+          <div class="anatomy-controls-box">
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">القسم:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn" data-act="setSubTab" data-val="passive">🔄 Active ↔ Passive</button>
+                <button type="button" class="anatomy-chip-btn active" data-act="setSubTab" data-val="tenses">⏱️ Past Simple vs Continuous</button>
+              </div>
+            </div>
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">اختر الحالة:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${st.tenseCase === 'interrupted' ? 'active' : ''}" data-act="setTenseCase" data-val="interrupted">تقاطع الحدثين (when)</button>
+                <button type="button" class="anatomy-chip-btn ${st.tenseCase === 'simple' ? 'active' : ''}" data-act="setTenseCase" data-val="simple">Past Simple فقط</button>
+                <button type="button" class="anatomy-chip-btn ${st.tenseCase === 'continuous' ? 'active' : ''}" data-act="setTenseCase" data-val="continuous">Past Continuous فقط</button>
+              </div>
+            </div>
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">الصيغة:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${st.form === 'affirmative' ? 'active' : ''}" data-act="setForm" data-val="affirmative">إثبات (+)</button>
+                <button type="button" class="anatomy-chip-btn ${st.form === 'negative' ? 'active' : ''}" data-act="setForm" data-val="negative">نفي (-)</button>
+                <button type="button" class="anatomy-chip-btn ${st.form === 'question' ? 'active' : ''}" data-act="setForm" data-val="question">سؤال (?)</button>
+              </div>
+            </div>
+            <div class="anatomy-live-readout" style="border-color:#4f46e5;">
+              <div dir="ltr" style="font-weight:800;font-size:0.88rem;">${escHtml(tb.sentence)}</div>
+              <div style="margin-top:0.35rem;display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                <span class="anatomy-readout-badge" style="color:#4338ca;" dir="ltr">${escHtml(tb.formula)}</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-act="speakEnglish">🔊 نطق الجملة</button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+      handleControl(inst, act, val) {
+        if (act === 'setSubTab') {
+          inst.state.subTab = val;
+          inst.selectedPartId = null;
+          if (inst.mode === 'quiz') inst.quiz = null;
+        } else if (act === 'setPassiveTense') inst.state.passiveTense = val;
+        else if (act === 'setVoice') inst.state.voice = val;
+        else if (act === 'setForm') inst.state.form = val;
+        else if (act === 'setTenseCase') inst.state.tenseCase = val;
+      },
+      renderSvg(inst, pfx) {
+        const st = inst.state;
+        if (st.subTab === 'tenses') {
+          const tb = this.getTenseBuilt(st);
+          const showContWave = st.tenseCase !== 'simple';
+          const showSimpleDot = st.tenseCase !== 'continuous';
+          return `
+            <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+              <defs>
+                <marker id="${pfx}_arrEnT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+                </marker>
+              </defs>
+              <rect width="680" height="390" rx="10" fill="#eef2ff"/>
+              <rect x="20" y="12" width="640" height="36" rx="8" fill="#4338ca"/>
+              <text x="340" y="35" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">خط الزمن والمقارنة: Past Continuous vs Past Simple</text>
+
+              <!-- Timeline Base -->
+              <rect x="36" y="62" width="608" height="144" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+              <line x1="65" y1="148" x2="615" y2="148" stroke="#64748b" stroke-width="3" marker-end="url(#${pfx}_arrEnT)"/>
+              <line x1="485" y1="80" x2="485" y2="192" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="110" y="176" fill="#475569" font-size="11.5" font-weight="800" text-anchor="middle">PAST (الماضي)</text>
+              <text x="485" y="198" fill="#0f172a" font-size="11.5" font-weight="900" text-anchor="middle">NOW (الآن)</text>
+              <text x="580" y="176" fill="#64748b" font-size="11" font-weight="700" text-anchor="middle">FUTURE</text>
+
+              <!-- Past Continuous Wave -->
+              <g data-anatomy-part="timeline_cont" class="anat-hotspot" tabindex="0" role="button" aria-label="الماضي المستمر">
+                <rect x="82" y="88" width="265" height="44" rx="10" fill="${showContWave ? '#dbeafe' : '#f1f5f9'}" stroke="${showContWave ? '#0284c7' : '#cbd5e1'}" stroke-width="2" opacity="${showContWave ? 1 : 0.45}"/>
+                <path d="M 96 110 Q 116 96 136 110 T 176 110 T 216 110 T 256 110 T 296 110 T 334 110" fill="none" stroke="#0284c7" stroke-width="3"/>
+                <text class="anat-label" x="214" y="83" fill="#0369a1" font-size="11" font-weight="900" text-anchor="middle">Past Continuous (was/were + V-ing)</text>
+              </g>
+
+              <!-- Past Simple Interrupting Point -->
+              <g data-anatomy-part="timeline_simple" class="anat-hotspot" tabindex="0" role="button" aria-label="الماضي البسيط">
+                <circle cx="315" cy="148" r="14" fill="${showSimpleDot ? '#fee2e2' : '#f1f5f9'}" stroke="${showSimpleDot ? '#dc2626' : '#cbd5e1'}" stroke-width="3" opacity="${showSimpleDot ? 1 : 0.45}"/>
+                <circle cx="315" cy="148" r="6" fill="${showSimpleDot ? '#dc2626' : '#94a3b8'}"/>
+                <text class="anat-label" x="380" y="138" fill="#991b1b" font-size="11" font-weight="900" text-anchor="start">Past Simple (V2)</text>
+              </g>
+
+              <!-- Connector -->
+              <g data-anatomy-part="connector_slot" class="anat-hotspot" tabindex="0" role="button" aria-label="أداة الربط والمؤشر الزمني">
+                <rect x="242" y="164" width="146" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text class="anat-label" x="315" y="182" fill="#92400e" font-size="11" font-weight="900" text-anchor="middle">${escHtml(tb.connector)}</text>
+              </g>
+
+              <!-- Full Sentence Box -->
+              <g data-anatomy-part="tense_form_box" class="anat-hotspot" tabindex="0" role="button" aria-label="تركيب الجملة الكاملة">
+                <rect x="36" y="220" width="608" height="74" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                <text class="anat-label" x="340" y="242" fill="#4338ca" font-size="11.5" font-weight="800" text-anchor="middle">${escHtml(tb.label)}</text>
+                <text x="340" y="272" fill="#0f172a" font-size="17" font-weight="900" text-anchor="middle">${escHtml(tb.sentence)}</text>
+              </g>
+
+              <!-- Formula Bar -->
+              <g data-anatomy-part="formula_bar" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة الزمنية">
+                <rect x="36" y="308" width="608" height="62" rx="10" fill="#f8fafc" stroke="#c7d2fe" stroke-width="1.5"/>
+                <text class="anat-label" x="340" y="334" fill="#312e81" font-size="12.5" font-weight="900" text-anchor="middle">${escHtml(tb.formula)}</text>
+                <text x="340" y="356" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">انقر على الموجة أو نقطة الماضي البسيط أو أداة الربط لاستعراض القاعدة الامتحانية</text>
+              </g>
+            </svg>
+          `;
+        }
+
+        const built = this.getPassiveBuilt(st);
+        const isQ = st.form === 'question';
+        const labels = built.isPass
+          ? (isQ ? ['Aux (تقديم)', 'Passive Subject', 'P.P. (التصريف 3)', 'Agent / Time'] : ['Passive Subject', 'Aux (be/can)', 'P.P. (التصريف 3)', 'by + Agent'])
+          : (isQ ? ['Aux (تقديم)', 'Subject', 'Base Verb', 'Object'] : ['Subject (الفاعل)', 'Aux (المساعد)', 'Main Verb', 'Object (المفعول)']);
+        const slotIds = isQ ? ['aux_slot', 'subj_slot', 'verb_slot', 'obj_slot'] : ['subj_slot', 'aux_slot', 'verb_slot', 'obj_slot'];
+        const colors = [
+          { bg: '#dbeafe', br: '#0284c7', tx: '#0369a1' },
+          { bg: '#fef3c7', br: '#d97706', tx: '#92400e' },
+          { bg: '#dcfce7', br: '#16a34a', tx: '#166534' },
+          { bg: '#f3e8ff', br: '#7e22ce', tx: '#6b21a8' }
+        ];
+
+        return `
+          <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+            <defs>
+              <marker id="${pfx}_arrEn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7e22ce"/>
+              </marker>
+            </defs>
+            <rect width="680" height="390" rx="10" fill="#eef2ff"/>
+            <rect x="20" y="12" width="640" height="36" rx="8" fill="#4f46e5"/>
+            <text x="340" y="35" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">${built.isPass ? 'Passive Voice (المبني للمجهول)' : 'Active Voice (المبني للمعلوم)'} — ${st.form.toUpperCase()}</text>
+
+            <!-- Swap arrow illustrating transformation -->
+            <path d="M 555 112 Q 340 52 125 112" fill="none" stroke="#7e22ce" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#${pfx}_arrEn)" pointer-events="none"/>
+            <rect x="242" y="64" width="196" height="22" rx="6" fill="#f3e8ff" stroke="#c084fc" pointer-events="none"/>
+            <text x="340" y="79" fill="#6b21a8" font-size="10.5" font-weight="800" text-anchor="middle">${built.isPass ? 'Object ← Subject + be + P.P.' : 'Subject + Verb + Object'}</text>
+
+            ${built.slots.map((word, idx) => {
+              const x = 36 + idx * 156;
+              const y = 118;
+              const col = colors[idx];
+              const isImplicitAux = !built.isPass && st.form === 'affirmative' && idx === 1 && st.passiveTense !== 'can';
+              return `
+                <g data-anatomy-part="${slotIds[idx]}" class="anat-hotspot" tabindex="0" role="button" aria-label="${escAttr(labels[idx])}">
+                  <rect x="${x}" y="${y}" width="142" height="106" rx="12" fill="#ffffff" stroke="${col.br}" stroke-width="2.5" stroke-dasharray="${isImplicitAux ? '5 4' : 'none'}"/>
+                  <rect x="${x}" y="${y}" width="142" height="30" rx="12" fill="${col.bg}"/>
+                  <text class="anat-label" x="${x + 71}" y="${y + 19}" fill="${col.tx}" font-size="10.5" font-weight="800" text-anchor="middle">${escHtml(labels[idx])}</text>
+                  <text x="${x + 71}" y="${y + 72}" fill="${isImplicitAux ? '#94a3b8' : '#0f172a'}" font-size="${word.length > 10 ? 15 : 18.5}" font-weight="900" text-anchor="middle">${escHtml(word)}</text>
+                </g>
+              `;
+            }).join('')}
+
+            <!-- Assembled Sentence -->
+            <rect x="36" y="240" width="608" height="48" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+            <text x="340" y="270" fill="#1e1b4b" font-size="17" font-weight="900" text-anchor="middle">${escHtml(built.sentence)}</text>
+
+            <!-- Formula Bar -->
+            <g data-anatomy-part="formula_bar" class="anat-hotspot" tabindex="0" role="button" aria-label="القاعدة البنيوية">
+              <rect x="36" y="302" width="608" height="68" rx="10" fill="#f8fafc" stroke="#a5b4fc" stroke-width="2"/>
+              <text class="anat-label" x="340" y="330" fill="#4338ca" font-size="13" font-weight="900" text-anchor="middle">${escHtml(built.formula)}</text>
+              <text x="340" y="354" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">انقر على أي ركن من أركان الجملة لفهم دوره القواعدي عند التحويل والنفي والسؤال</text>
+            </g>
+          </svg>
+        `;
+      }
+    },
+
+    // =====================================================================
+    // 10. الاجتماعيات (أ): الخريطة التشريحية لمضائق وأنهار العالم العربي
+    // =====================================================================
+    {
+      id: 'anatomy_social_arab_waterways',
+      currId: 9,
+      subjectKey: 'social',
+      subjectLabel: 'الاجتماعيات',
+      icon: '🗺️',
+      accent: '#0f766e',
+      lessonIds: [9011, 9017, 9018, 9019],
+      title: 'الخريطة التشريحية التفاعلية لمضائق وأنهار العالم العربي',
+      subtitle: 'استكشف المضائق والممرات البحرية الأربع والأنهار الطويلة الكبرى (دجلة، الفرات، النيل) على الخريطة',
+      keywords: [
+        'مضيق هرمز', 'باب المندب', 'مضيق جبل طارق', 'قناة السويس', 'المضائق',
+        'نهر دجلة', 'نهر الفرات', 'نهر النيل', 'الانهار الطويلة', 'الأنهار الطويلة',
+        'شط العرب', 'خريطة العالم العربي', 'الموارد المائية'
+      ],
+      parts: [
+        {
+          id: 'strait_hormuz',
+          name: 'مضيق هرمز',
+          en: 'Strait of Hormuz',
+          icon: '⚓',
+          short: 'يربط الخليج العربي بخليج عُمان فالمحيط الهندي.',
+          desc: 'من أهم الممرات المائية الاستراتيجية في الجناح الآسيوي للعالم العربي؛ تتحكم عبره صادرات النفط من الخليج العربي إلى خليج عُمان وبحر العرب.',
+          examNote: 'يصل مضيق هرمز بين الخليج العربي وخليج عُمان.',
+          hint: 'الممر المائي الواقع عند مدخل الخليج العربي في الشرق.'
+        },
+        {
+          id: 'strait_mandeb',
+          name: 'مضيق باب المندب',
+          en: 'Bab el-Mandeb Strait',
+          icon: '🚢',
+          short: 'يربط البحر الأحمر بخليج عدن فبحر العرب والمحيط الهندي.',
+          desc: 'مضيق استراتيجي يقع بين اليمن (الجناح الآسيوي) وجيبوتي والصومال (الجناح الإفريقي)، ويمثل البوابة الجنوبية للتجارة المارة عبر البحر الأحمر وقناة السويس.',
+          examNote: 'يصل باب المندب بين البحر الأحمر وخليج عدن.',
+          hint: 'الممر الواقع عند الطرف الجنوبي للبحر الأحمر.'
+        },
+        {
+          id: 'suez_canal',
+          name: 'قناة السويس',
+          en: 'Suez Canal',
+          icon: '🛳️',
+          short: 'ممر مائي اصطناعي في مصر يربط البحر المتوسط بالبحر الأحمر.',
+          desc: 'تختصر المسافة البحرية بين أوروبا وآسيا عبر أراضي جمهورية مصر العربية دون الحاجة للدوران حول إفريقيا، وهي شريان رئيسي للتجارة العالمية.',
+          examNote: 'تربط قناة السويس بين البحر المتوسط والبحر الأحمر داخل الأراضي المصرية.',
+          hint: 'الممر الواصل بين البحر الأحمر والبحر المتوسط في مصر.'
+        },
+        {
+          id: 'strait_gibraltar',
+          name: 'مضيق جبل طارق',
+          en: 'Strait of Gibraltar',
+          icon: '🌊',
+          short: 'يربط البحر المتوسط بالمحيط الأطلسي بين المغرب وإسبانيا.',
+          desc: 'يمثل البوابة الغربية للعالم العربي ويفصل بين المملكة المغربية في شمال إفريقيا وشبه الجزيرة الأيبيرية في أوروبا.',
+          examNote: 'يصل مضيق جبل طارق بين البحر المتوسط والمحيط الأطلسي.',
+          hint: 'الممر الواقع في أقصى غرب البحر المتوسط.'
+        },
+        {
+          id: 'river_tigris',
+          name: 'نهر دجلة',
+          en: 'Tigris River',
+          icon: '🏞️',
+          short: 'ينبع من المرتفعات التركية ويدخل العراق عند فيشخابور ويلتقي بالفرات ليكوّنا شط العرب.',
+          desc: 'من الأنهار الطويلة في العالم العربي؛ تصب فيه في العراق خمسة روافد رئيسية (الخابور، الزاب الكبير، الزاب الصغير، العظيم، وديالى) قبل التقائه بالفرات عند كرمة علي.',
+          examNote: 'روافد نهر دجلة الخمسة تقع جميعها على الجانب الأيسر (الشرقي) داخل الأراضي العراقية.',
+          hint: 'المجرى الشرقي في بلاد الرافدين المتجه نحو شط العرب.'
+        },
+        {
+          id: 'river_euphrates',
+          name: 'نهر الفرات',
+          en: 'Euphrates River',
+          icon: '💧',
+          short: 'ينبع من تركيا ويمر بسوريا (جرابلس) ويدخل العراق عند القائم ليلتقي بدجلة في شط العرب.',
+          desc: 'يمر عبر ثلاث دول (تركيا وسوريا والعراق)، ويصب فيه بسوريا نهرا البليخ والخابور، وأُقيم عليه في العراق سد حديثة وسد الرمادي والفلوجة والهندية.',
+          examNote: 'يدخل نهر الفرات الأراضي السورية عند جرابلس، ويدخل الأراضي العراقية عند مدينة القائم.',
+          hint: 'المجرى الغربي في بلاد الرافدين المار بسوريا ثم العراق.'
+        },
+        {
+          id: 'river_nile',
+          name: 'نهر النيل',
+          en: 'Nile River',
+          icon: '🌾',
+          short: 'أطول أنهار العالم العربي، ينبع من هضبة البحيرات والحبشة ويصب في البحر المتوسط.',
+          desc: 'يتكون من النيل الأبيض والنيل الأزرق اللذين يلتقيان عند الخرطوم في السودان، ثم يتجه شمالاً عبر مصر ليصب في البحر المتوسط مكوناً دلتا خصبة.',
+          examNote: 'يلتقي النيل الأبيض والنيل الأزرق في مدينة الخرطوم عاصمة السودان.',
+          hint: 'المجرى الطويل الممتد من الجنوب إلى الشمال عبر السودان ومصر.'
+        }
+      ],
+      getQuizParts(inst) {
+        const layer = inst.state.layer || 'all';
+        if (layer === 'straits') return this.parts.filter(p => p.id.startsWith('strait_') || p.id === 'suez_canal');
+        if (layer === 'rivers') return this.parts.filter(p => p.id.startsWith('river_'));
+        return this.parts;
+      },
+      steps: [
+        { title: '1. الموقع الاستراتيجي الشامل', desc: 'يشرف العالم العربي على مسطحات مائية كبرى ويتحكم بأهم 4 ممرات بحرية في العالم مع 3 أنهار طويلة.', focusPart: 'suez_canal', state: { layer: 'all', highlightRoute: 'none' } },
+        { title: '2. البوابة الشرقية والجنوبية (هرمز وباب المندب)', desc: 'يمر النفط والتجارة عبر مضيق هرمز (الخليج العربي) وباب المندب (البحر الأحمر).', focusPart: 'strait_hormuz', state: { layer: 'straits', highlightRoute: 'trade' } },
+        { title: '3. البوابة الغربية (السويس وجبل طارق)', desc: 'تكمل قناة السويس ومضيق جبل طارق أقصر طريق ملاحي بين المحيط الهندي والأطلسي.', focusPart: 'strait_gibraltar', state: { layer: 'straits', highlightRoute: 'trade' } },
+        { title: '4. الأنهار الطويلة (دجلة والفرات والنيل)', desc: 'كوّنت الأنهار الثلاثة السهول الفيضية والرسوبية الخصبة ومهد الحضارات في الرافدين ووادي النيل.', focusPart: 'river_tigris', state: { layer: 'rivers', highlightRoute: 'mesopotamia' } }
+      ],
+      initialState: (opts) => {
+        const lid = Number(opts && opts.lessonId);
+        const q = normAr((opts && opts.query) || '');
+        const startRivers = (lid === 9017 || lid === 9018) || q.includes('نهر') || q.includes('دجله') || q.includes('فرات') || q.includes('نيل');
+        return {
+          layer: startRivers ? 'rivers' : 'all',
+          highlightRoute: startRivers ? 'mesopotamia' : 'trade'
+        };
+      },
+      renderControls(inst) {
+        const { layer, highlightRoute } = inst.state;
+        return `
+          <div class="anatomy-controls-box">
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">طبقة الخريطة:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${layer === 'all' ? 'active' : ''}" data-act="setLayer" data-val="all">🗺️ الكل (7 معالم)</button>
+                <button type="button" class="anatomy-chip-btn ${layer === 'straits' ? 'active' : ''}" data-act="setLayer" data-val="straits">⚓ المضائق الأربعة</button>
+                <button type="button" class="anatomy-chip-btn ${layer === 'rivers' ? 'active' : ''}" data-act="setLayer" data-val="rivers">🏞️ الأنهار الطويلة</button>
+              </div>
+            </div>
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">إبراز المسار:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${highlightRoute === 'trade' ? 'active' : ''}" data-act="setRoute" data-val="trade">🚢 الملاحة العالمية</button>
+                <button type="button" class="anatomy-chip-btn ${highlightRoute === 'mesopotamia' ? 'active' : ''}" data-act="setRoute" data-val="mesopotamia">🇮🇶 حوض الرافدين</button>
+                <button type="button" class="anatomy-chip-btn ${highlightRoute === 'nile' ? 'active' : ''}" data-act="setRoute" data-val="nile">🇪🇬 حوض النيل</button>
+              </div>
+            </div>
+            <div class="anatomy-live-readout" style="border-color:#0f766e;">
+              <div class="anatomy-readout-badge" style="color:#0f766e;">
+                ${highlightRoute === 'trade' ? 'مسار الملاحة: المحيط الهندي ⟵ باب المندب ⟵ البحر الأحمر ⟵ السويس ⟵ المتوسط ⟵ جبل طارق.' : (highlightRoute === 'mesopotamia' ? 'حوض الرافدين: ينبع دجلة والفرات من المرتفعات التركية ويلتقيان في شط العرب.' : 'حوض النيل: يلتقي النيل الأبيض والأزرق في الخرطوم ويصب النيل في البحر المتوسط.')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+      handleControl(inst, act, val) {
+        if (act === 'setLayer') {
+          inst.state.layer = val;
+          inst.selectedPartId = null;
+          if (inst.mode === 'quiz') inst.quiz = null;
+        } else if (act === 'setRoute') {
+          inst.state.highlightRoute = val;
+        }
+      },
+      renderSvg(inst, pfx) {
+        const { layer, highlightRoute } = inst.state;
+        const showStraits = layer === 'all' || layer === 'straits';
+        const showRivers = layer === 'all' || layer === 'rivers';
+
+        return `
+          <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+            <defs>
+              <linearGradient id="${pfx}_sea" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="100%" stop-color="#e0f2fe"/>
+              </linearGradient>
+              <marker id="${pfx}_arrShip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- Seas Background -->
+            <rect width="680" height="390" rx="10" fill="url(#${pfx}_sea)"/>
+            <rect x="20" y="12" width="640" height="34" rx="8" fill="#0f766e"/>
+            <text x="340" y="34" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">الخريطة التشريحية التفاعلية للعالم العربي: المضائق والأنهار الطويلة</text>
+
+            <!-- Stylized Arab World Landmasses (North Africa + Levant/Iraq + Arabian Peninsula) -->
+            <!-- North Africa -->
+            <path d="M 88 122 L 152 108 L 240 120 L 325 130 L 388 134 L 408 214 L 434 275 L 408 328 L 296 312 L 188 296 L 86 276 L 74 202 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <!-- Arabian Peninsula & Fertile Crescent -->
+            <path d="M 412 130 L 462 96 L 548 86 L 574 134 L 545 162 L 605 200 L 600 248 L 545 288 L 466 296 L 444 268 L 416 184 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+            <!-- Arabian Gulf Cutout -->
+            <path d="M 544 150 Q 575 166 594 192 L 560 198 Q 536 176 534 156 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/>
+
+            <!-- Sea Labels -->
+            <text x="235" y="96" fill="#0369a1" font-size="11.5" font-weight="800" text-anchor="middle">البحر المتوسط</text>
+            <text x="52" y="210" fill="#0369a1" font-size="10.5" font-weight="800" text-anchor="middle">المحيط</text>
+            <text x="52" y="224" fill="#0369a1" font-size="10.5" font-weight="800" text-anchor="middle">الأطلسي</text>
+            <text x="430" y="226" fill="#0284c7" font-size="10" font-weight="800" text-anchor="middle" transform="rotate(66,430,226)">البحر الأحمر</text>
+            <text x="568" y="182" fill="#0369a1" font-size="9.5" font-weight="800" text-anchor="middle">الخليج العربي</text>
+            <text x="574" y="320" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">بحر العرب والمحيط الهندي</text>
+
+            <!-- Maritime Trade Route Highlight -->
+            ${highlightRoute === 'trade' ? `
+              <path d="M 608 212 L 588 192 M 574 304 L 464 294 L 448 268 L 410 140 L 240 112 L 92 118" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#${pfx}_arrShip)" pointer-events="none"/>
+            ` : ''}
+
+            <!-- Rivers Layer -->
+            ${showRivers ? `
+              <g data-anatomy-part="river_nile" class="anat-hotspot" tabindex="0" role="button" aria-label="نهر النيل">
+                <path d="M 358 320 Q 374 265 368 220 Q 362 175 378 134" fill="none" stroke="${highlightRoute === 'nile' ? '#2563eb' : '#0284c7'}" stroke-width="${highlightRoute === 'nile' ? 6.5 : 4.5}" stroke-linecap="round"/>
+                <path d="M 398 280 Q 380 264 368 250" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="272" y="218" width="84" height="22" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text class="anat-label" x="314" y="233" fill="#0369a1" font-size="11" font-weight="900" text-anchor="middle">نهر النيل</text>
+              </g>
+              <g data-anatomy-part="river_euphrates" class="anat-hotspot" tabindex="0" role="button" aria-label="نهر الفرات">
+                <path d="M 484 82 Q 486 112 504 128 Q 524 142 540 154" fill="none" stroke="${highlightRoute === 'mesopotamia' ? '#1d4ed8' : '#0284c7'}" stroke-width="${highlightRoute === 'mesopotamia' ? 5.5 : 4}" stroke-linecap="round"/>
+                <rect x="424" y="106" width="76" height="20" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+                <text class="anat-label" x="462" y="120" fill="#1e40af" font-size="10.5" font-weight="900" text-anchor="middle">نهر الفرات</text>
+              </g>
+              <g data-anatomy-part="river_tigris" class="anat-hotspot" tabindex="0" role="button" aria-label="نهر دجلة">
+                <path d="M 522 76 Q 532 108 538 132 L 542 154" fill="none" stroke="${highlightRoute === 'mesopotamia' ? '#0f766e' : '#0d9488'}" stroke-width="${highlightRoute === 'mesopotamia' ? 5.5 : 4}" stroke-linecap="round"/>
+                <rect x="536" y="88" width="74" height="20" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+                <text class="anat-label" x="573" y="102" fill="#115e59" font-size="10.5" font-weight="900" text-anchor="middle">نهر دجلة</text>
+              </g>
+            ` : `
+              <path d="M 358 320 Q 374 265 368 220 Q 362 175 378 134" fill="none" stroke="#93c5fd" stroke-width="3" pointer-events="none"/>
+              <path d="M 484 82 Q 486 112 504 128 Q 524 142 540 154" fill="none" stroke="#93c5fd" stroke-width="3" pointer-events="none"/>
+              <path d="M 522 76 Q 532 108 538 132 L 542 154" fill="none" stroke="#93c5fd" stroke-width="3" pointer-events="none"/>
+            `}
+
+            <!-- Straits Layer -->
+            ${showStraits ? `
+              <g data-anatomy-part="strait_gibraltar" class="anat-hotspot" tabindex="0" role="button" aria-label="مضيق جبل طارق">
+                <circle cx="96" cy="116" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="96" y="121" font-size="13" text-anchor="middle">⚓</text>
+                <rect x="44" y="76" width="104" height="22" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+                <text class="anat-label" x="96" y="91" fill="#991b1b" font-size="10.5" font-weight="900" text-anchor="middle">مضيق جبل طارق</text>
+              </g>
+              <g data-anatomy-part="suez_canal" class="anat-hotspot" tabindex="0" role="button" aria-label="قناة السويس">
+                <circle cx="406" cy="144" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="406" y="149" font-size="13" text-anchor="middle">🛳️</text>
+                <rect x="330" y="106" width="84" height="22" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+                <text class="anat-label" x="372" y="121" fill="#991b1b" font-size="10.5" font-weight="900" text-anchor="middle">قناة السويس</text>
+              </g>
+              <g data-anatomy-part="strait_mandeb" class="anat-hotspot" tabindex="0" role="button" aria-label="مضيق باب المندب">
+                <circle cx="452" cy="284" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="452" y="289" font-size="13" text-anchor="middle">⚓</text>
+                <rect x="394" y="302" width="108" height="22" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+                <text class="anat-label" x="448" y="317" fill="#991b1b" font-size="10.5" font-weight="900" text-anchor="middle">مضيق باب المندب</text>
+              </g>
+              <g data-anatomy-part="strait_hormuz" class="anat-hotspot" tabindex="0" role="button" aria-label="مضيق هرمز">
+                <circle cx="596" cy="196" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="596" y="201" font-size="13" text-anchor="middle">⚓</text>
+                <rect x="556" y="216" width="90" height="22" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+                <text class="anat-label" x="601" y="231" fill="#991b1b" font-size="10.5" font-weight="900" text-anchor="middle">مضيق هرمز</text>
+              </g>
+            ` : ''}
+
+            <!-- Footer Bar -->
+            <rect x="36" y="340" width="608" height="36" rx="8" fill="rgba(255,255,255,0.92)" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="340" y="363" fill="#134e4a" font-size="11.5" font-weight="800" text-anchor="middle">انقر على أي مضيق أو نهر على الخريطة لاستعراض امتداده وأهميته الاستراتيجية والامتحانية</text>
+          </svg>
+        `;
+      }
+    },
+
+    // =====================================================================
+    // 11. الاجتماعيات (ب): المخطط التكتيكي التفاعلي للغزوات الكبرى (بدر، أحد، الخندق)
+    // =====================================================================
+    {
+      id: 'anatomy_social_battles_tactics',
+      currId: 9,
+      subjectKey: 'social',
+      subjectLabel: 'الاجتماعيات',
+      icon: '⚔️',
+      accent: '#b45309',
+      lessonIds: [9063, 9064, 9067],
+      title: 'المخطط التكتيكي التفاعلي للغزوات الكبرى (بدر، أحد، الخندق)',
+      subtitle: 'تتبّع خطط الجيوش وتضاريس الميدان والتحول التكتيكي في غزوات بدر الكبرى وأحد والخندق خطوة بخطوة',
+      keywords: [
+        'غزوة بدر', 'بدر الكبرى', 'يوم الفرقان', 'غزوة احد', 'غزوة أحد',
+        'جبل الرماة', 'جبل احد', 'غزوة الخندق', 'الأحزاب', 'الاحزاب',
+        'سلمان الفارسي', 'حفر الخندق', 'الغزوات الكبرى', 'المعارك'
+      ],
+      parts: [
+        { id: 'muslim_army', name: 'جيش المسلمين وقيادة النبي ﷺ', en: 'Muslim Forces', icon: '🕌', short: 'تموضع جيش المسلمين وتنظيم الصفوف.', desc: 'تغيّر عدد المسلمين وخطة قيادتهم في كل غزوة مع الالتزام بالشورى والثبات الميداني.', examNote: 'في بدر 313 مقاتلاً، وفي أحد ~700، وفي الخندق نحو 3000 مقاتل.', hint: 'التشكيل الأخضر الخاص بجيش المسلمين.' },
+        { id: 'quraish_army', name: 'جيش قريش وحلفاؤها', en: 'Quraish & Allies', icon: '🛡️', short: 'القوة المهاجمة وتشكيلاتها الميدانية.', desc: 'خرجت قريش في بدر بألف مقاتل، وفي أحد بثلاثة آلاف، وفي الخندق جمعت الأحزاب بعشرة آلاف مقاتل.', examNote: 'سمّيت غزوة الخندق بغزوة الأحزاب لتجمّع قريش وغطفان وغيرهم لحصار المدينة.', hint: 'التشكيل الأحمر الخاص بجيش قريش والأحزاب.' },
+        { id: 'key_terrain', name: 'المعالم الجغرافية الحاسمة في الميدان', en: 'Decisive Terrain', icon: '⛰️', short: 'الآبار أو الجبال أو الخندق الذي حسم طبيعة المعركة.', desc: 'استثمر المسلمون التضاريس بذكاء: آبار بدر للسيطرة على الماء، جبل أحد وجبل الرماة لحماية الظهر، وحفر الخندق في الجهة الشمالية المكشوفة للمدينة.', examNote: 'المشير بآبار بدر هو الحباب بن المنذر، والمشير بالخندق هو سلمان الفارسي (رض).', hint: 'المعلَم التضاريسي المرسوم في الوسط (الآبار / جبل الرماة / الخندق).' },
+        { id: 'tactical_move', name: 'الحركة التكتيكية والتحول الميداني', en: 'Tactical Maneuver', icon: '🧭', short: 'مسار الالتفاف أو الصد أو الهجوم وفق المرحلة الزمنية.', desc: 'تُظهر الأسهم التكتيكية كيف جرت المناورة في اللحظة الحاسمة لكل غزوة.', examNote: 'مخالفة الرماة لأمر النبي ﷺ بالنزول من جبل الرماة في غزوة أحد كانت سبب التحول المفاجئ.', hint: 'أسهم الحركة والمناورة داخل الميدان.' },
+        { id: 'battle_outcome', name: 'النتيجة والدروس التاريخية', en: 'Outcome & Lessons', icon: '📜', short: 'خلاصة المعركة وأثرها في بناء الدولة الإسلامية.', desc: 'لكل غزوة نتائج عسكرية وسياسية وتربوية غيّرت موازين القوى في شبه الجزيرة العربية.', examNote: 'سُمّيت غزوة بدر بيوم الفرقان لأن الله فرّق فيها بين الحق والباطل.', hint: 'بطاقة النتيجة والدرس التاريخي في أسفل المخطط.' }
+      ],
+      battleDetails: {
+        badr: {
+          title: 'غزوة بدر الكبرى (17 رمضان 2 هـ / 624 م) — يوم الفرقان',
+          muslim_army: { name: 'جيش المسلمين (313 مقاتلاً)', desc: 'قاد النبي ﷺ 313 من المهاجرين والأنصار، ونظّمهم في صفوف متراصة ورفع روحهم المعنوية.', examNote: 'أُخذ بمشورة الحباب بن المنذر للنزول عند أقرب بئر إلى العدو.' },
+          quraish_army: { name: 'جيش قريش (نحو 1000 مقاتل)', desc: 'أصرت قريش على القتال بعد نجاة قافلتها لتأكيد هيبتها فواجهت جيش المسلمين عند بدر.', examNote: 'عدد المشركين كان قرابة ثلاثة أضعاف عدد المسلمين.' },
+          key_terrain: { name: 'آبار بدر (السيطرة على المياه)', desc: 'بمقترح الحباب بن المنذر، عسكر المسلمون عند أدنى بئر من ماء بدر وبنوا حوضاً للشرب وغوّروا الآبار الأخرى.', examNote: 'السيطرة على مورد الماء منحت المسلمين تفوقاً معنوياً وتكتيكياً.' },
+          tactical_move: { name: 'القتال المنظم والمبارزة ثم الهجوم', desc: 'بعد المبارزة الأولى ثبت المسلمون في صفوفهم ثم شنّوا الهجوم الموحّد الذي أربك صفوف قريش.', examNote: 'أطلق القرآن الكريم على بدر اسم (يوم الفرقان).' },
+          battle_outcome: { name: 'انتصار حاسم للمسلمين في يوم الفرقان', desc: 'انتصر المسلمون انتصاراً باهراً وقُتل كبار قادة قريش وأُسر نحو سبعين منهم، فعظم شأن الدولة الإسلامية.', examNote: 'أسس النبي ﷺ مبدأ فداء الأسرى بتعليم عشرة من أبناء المسلمين القراءة والكتابة.' }
+        },
+        uhud: {
+          title: 'غزوة أحد (3 هـ / 624 م) — جبل أحد وجبل الرماة',
+          muslim_army: { name: 'جيش المسلمين (~700 مقاتل و50 رامياً)', desc: 'وزّع النبي ﷺ الجيش عند سفح جبل أحد وجعل ظهورهم إلى الجبل، وأقام 50 رامياً على تل جبل الرماة.', examNote: 'أمر النبي ﷺ الرماة ألا يبرحوا أماكنهم في حالتي النصر أو الهزيمة.' },
+          quraish_army: { name: 'جيش قريش وحلفاؤها (3000 مقاتل)', desc: 'جاءت قريش للثأر من هزيمة بدر بقيادة أبي سفيان، مع كتيبة فرسان يقودها خالد بن الوليد.', examNote: 'التف خالد بن الوليد بفرسانه خلف جبل الرماة بعد نزول أغلب الرماة.' },
+          key_terrain: { name: 'جبل أحد وجبل الرماة', desc: 'شكّل جبل أحد درعاً طبيعياً خلف المسلمين، وجبل الرماة نقطة مرتفعة تمنع التفاف فرسان العدو.', examNote: 'تقع ساحة المعركة شمال غرب المدينة المنورة.' },
+          tactical_move: { name: 'نزول الرماة والتفاف الفرسان', desc: 'تقدّم المسلمون أولاً، لكن نزول الرماة لجمع الغنائم فتح الثغرة فالتف فرسان قريش من خلف الجبل.', examNote: 'الدرس التربوي الأعظم: وجوب طاعة القيادة العسكرية وعدم الانشغال بالمغانم.' },
+          battle_outcome: { name: 'درس في الطاعة والثبات بعد التمحيص', desc: 'استشهد سبعون من الصحابة ومنهم حمزة بن عبد المطلب، وأثبت المسلمون ثباتهم حول النبي ﷺ.', examNote: 'تعلّم المسلمون أن النصر مقترن بالانضباط والطاعة.' }
+        },
+        khandaq: {
+          title: 'غزوة الخندق / الأحزاب (5 هـ / 627 م) — الدفاع الاستراتيجي',
+          muslim_army: { name: 'جيش المسلمين (نحو 3000 مقاتل)', desc: 'رابط المسلمون خلف الخندق شمال المدينة المنورة للدفاع عن عاصمة الدولة الإسلامية.', examNote: 'شارك النبي ﷺ بنفسه في حفر الخندق مع الصحابة.' },
+          quraish_army: { name: 'تحالف الأحزاب (10,000 مقاتل)', desc: 'اجتمعت قريش وغطفان وحلفاؤها لحصار المدينة والقضاء على الدعوة، لكنهم فوجئوا بالخندق.', examNote: 'استمر الحصار قرابة شهر دون قدرة الأحزاب على اقتحام المدينة.' },
+          key_terrain: { name: 'الخندق والحرّتان وجبل سلع', desc: 'كانت المدينة محصنة طبيعياً بالحرتين البركانيتين شرقاً وغرباً وبالبنيان جنوباً، فحُفر الخندق في الجبهة الشمالية المكشوفة.', examNote: 'صاحب فكرة حفر الخندق هو الصحابي سلمان الفارسي (رض).' },
+          tactical_move: { name: 'الدفاع عبر الخندق وتفكيك التحالف', desc: 'أعاق الخندق خيول الأحزاب ومنع الاقتحام، ثم أرسل الله ريحاً باردة فرّقت شملهم وشتّت خيامهم.', examNote: 'لم تعرف العرب أسلوب الخنادق في حروبها قبل هذه الغزوة.' },
+          battle_outcome: { name: 'انسحاب الأحزاب وانتقال المسلمين للمبادرة', desc: 'انتهت الغزوة بانسحاب قريش وحلفائها خائبين، وقال النبي ﷺ: الآن نغزوهم ولا يغزوننا.', examNote: 'مثّلت غزوة الخندق نقطة التحول من الدفاع إلى فتح مكة.' }
+        }
+      },
+      findPartInfo(inst, partId) {
+        const base = this.parts.find(p => p.id === partId);
+        const bd = this.battleDetails[inst.state.battle] || this.battleDetails.badr;
+        const custom = bd[partId];
+        if (!base) return null;
+        if (!custom) return base;
+        return {
+          ...base,
+          name: custom.name || base.name,
+          desc: custom.desc || base.desc,
+          examNote: custom.examNote || base.examNote
+        };
+      },
+      steps: [
+        { title: '1. غزوة بدر الكبرى (2 هـ)', desc: 'السيطرة على آبار بدر وتراصّ الصفوف في يوم الفرقان.', focusPart: 'key_terrain', state: { battle: 'badr', phase: 2 } },
+        { title: '2. غزوة أحد — الخطة الأولية', desc: 'توزيع 50 رامياً على جبل الرماة لحماية ظهر الجيش.', focusPart: 'muslim_army', state: { battle: 'uhud', phase: 1 } },
+        { title: '3. غزوة أحد — لحظة الالتفاف', desc: 'نزول الرماة مكّن فرسان قريش من الالتفاف حول جبل الرماة.', focusPart: 'tactical_move', state: { battle: 'uhud', phase: 2 } },
+        { title: '4. غزوة الخندق / الأحزاب (5 هـ)', desc: 'حفر الخندق شمال المدينة بمشورة سلمان الفارسي وتفرّق الأحزاب.', focusPart: 'key_terrain', state: { battle: 'khandaq', phase: 3 } }
+      ],
+      initialState: (opts) => {
+        const lid = Number(opts && opts.lessonId);
+        const q = normAr((opts && opts.query) || '');
+        let battle = 'badr';
+        if (lid === 9064 || q.includes('خندق') || q.includes('احزاب') || q.includes('سلمان')) battle = 'khandaq';
+        else if (q.includes('احد') || q.includes('رماه')) battle = 'uhud';
+        return { battle, phase: 2 };
+      },
+      renderControls(inst) {
+        const { battle, phase } = inst.state;
+        const bd = this.battleDetails[battle] || this.battleDetails.badr;
+        const phaseLabels = {
+          1: 'المرحلة 1: الانتشار والتموضع الأولي',
+          2: 'المرحلة 2: اللحظة الحاسمة والتحول التكتيكي',
+          3: 'المرحلة 3: النتيجة والدروس المستفادة'
+        };
+        return `
+          <div class="anatomy-controls-box">
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">اختر الغزوة الكبرى:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${battle === 'badr' ? 'active' : ''}" data-act="setBattle" data-val="badr">⚔️ بدر الكبرى (2 هـ)</button>
+                <button type="button" class="anatomy-chip-btn ${battle === 'uhud' ? 'active' : ''}" data-act="setBattle" data-val="uhud">⛰️ غزوة أحد (3 هـ)</button>
+                <button type="button" class="anatomy-chip-btn ${battle === 'khandaq' ? 'active' : ''}" data-act="setBattle" data-val="khandaq">🛡️ الخندق (5 هـ)</button>
+              </div>
+            </div>
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">المرحلة الزمنية:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${phase === 1 ? 'active' : ''}" data-act="setPhase" data-val="1">1. التموضع</button>
+                <button type="button" class="anatomy-chip-btn ${phase === 2 ? 'active' : ''}" data-act="setPhase" data-val="2">2. التحول الحاسم</button>
+                <button type="button" class="anatomy-chip-btn ${phase === 3 ? 'active' : ''}" data-act="setPhase" data-val="3">3. النتيجة</button>
+              </div>
+            </div>
+            <div class="anatomy-live-readout" style="border-color:#b45309;">
+              <div><strong>${bd.title}</strong></div>
+              <div class="anatomy-readout-badge" style="color:#92400e;">${phaseLabels[phase]}</div>
+            </div>
+          </div>
+        `;
+      },
+      handleControl(inst, act, val) {
+        if (act === 'setBattle') {
+          inst.state.battle = val;
+          inst.selectedPartId = null;
+        } else if (act === 'setPhase') {
+          inst.state.phase = Number(val);
+        }
+      },
+      renderSvg(inst, pfx) {
+        const { battle, phase } = inst.state;
+        const bd = this.battleDetails[battle] || this.battleDetails.badr;
+
+        let terrainSvg = '';
+        let moveSvg = '';
+        let outcomeText = 'النتيجة: انتصار المسلمين وتثبيت أركان الدولة الإسلامية';
+        let muslimLabel = 'جيش المسلمين (313)';
+        let quraishLabel = 'جيش قريش (1000)';
+
+        if (battle === 'badr') {
+          terrainSvg = `
+            <ellipse cx="340" cy="186" rx="58" ry="30" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+            <circle cx="318" cy="184" r="7" fill="#0369a1"/>
+            <circle cx="362" cy="188" r="7" fill="#0369a1"/>
+            <text class="anat-label" x="340" y="180" fill="#0c4a6e" font-size="11.5" font-weight="900" text-anchor="middle">آبار بدر</text>
+            <text class="anat-label" x="340" y="198" fill="#0369a1" font-size="9.5" font-weight="800" text-anchor="middle">(مشورة الحباب بن المنذر)</text>
+          `;
+          moveSvg = phase === 1
+            ? `<line x1="218" y1="186" x2="278" y2="186" stroke="#059669" stroke-width="3.5" marker-end="url(#${pfx}_arrSocG)"/><text class="anat-label" x="248" y="172" fill="#065f46" font-size="10" font-weight="800" text-anchor="middle">السبق للبئر</text>`
+            : `<line x1="218" y1="186" x2="430" y2="186" stroke="#059669" stroke-width="4" marker-end="url(#${pfx}_arrSocG)"/><text class="anat-label" x="340" y="138" fill="#065f46" font-size="11" font-weight="900" text-anchor="middle">${phase === 2 ? 'تقدم موحد منظم وكسر صفوف قريش' : 'تراجع قريش وانتصار يوم الفرقان'}</text>`;
+          outcomeText = 'يوم الفرقان (17 رمضان 2 هـ): نصر حاسم للمسلمين وأسر 70 من قريش';
+        } else if (battle === 'uhud') {
+          muslimLabel = 'جيش المسلمين (~700)';
+          quraishLabel = 'قريش وحلفاؤها (3000)';
+          terrainSvg = `
+            <polygon points="95,94 148,66 206,94" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+            <text class="anat-label" x="150" y="88" fill="#292524" font-size="10.5" font-weight="900" text-anchor="middle">جبل أحد</text>
+            <polygon points="274,262 332,226 390,262" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+            <text class="anat-label" x="332" y="253" fill="#78350f" font-size="10.5" font-weight="900" text-anchor="middle">جبل الرماة (50 رامياً)</text>
+          `;
+          if (phase === 1) {
+            moveSvg = `<line x1="220" y1="176" x2="365" y2="176" stroke="#059669" stroke-width="3.5" marker-end="url(#${pfx}_arrSocG)"/><text class="anat-label" x="332" y="162" fill="#065f46" font-size="10.5" font-weight="800" text-anchor="middle">تقدم المسلمين وحماية الرماة للظهر</text>`;
+          } else {
+            moveSvg = `<path d="M 480 226 Q 368 296 232 210" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 3" marker-end="url(#${pfx}_arrSocR)"/><text class="anat-label" x="355" y="286" fill="#991b1b" font-size="10.5" font-weight="900" text-anchor="middle">التفاف الفرسان بعد نزول الرماة</text>`;
+          }
+          outcomeText = 'درس أحد (3 هـ): وجوب طاعة القيادة والثبات حول النبي ﷺ في الشدائد';
+        } else {
+          muslimLabel = 'المدافعون (3000)';
+          quraishLabel = 'الأحزاب (10,000)';
+          terrainSvg = `
+            <rect x="314" y="96" width="50" height="176" rx="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 3"/>
+            <text class="anat-label" x="339" y="188" fill="#1e3a8a" font-size="11.5" font-weight="900" text-anchor="middle" transform="rotate(-90,339,188)">الخندق الدفاعي (سلمان الفارسي)</text>
+          `;
+          moveSvg = phase === 1
+            ? `<line x1="468" y1="184" x2="380" y2="184" stroke="#dc2626" stroke-width="3.5" marker-end="url(#${pfx}_arrSocR)"/><text class="anat-label" x="424" y="166" fill="#991b1b" font-size="10" font-weight="800" text-anchor="middle">تقدم الأحزاب</text>`
+            : `<path d="M 382 146 Q 430 120 470 142" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="4 3" marker-end="url(#${pfx}_arrSocR)"/><text class="anat-label" x="430" y="114" fill="#1e40af" font-size="10.5" font-weight="900" text-anchor="middle">${phase === 2 ? 'عجز الخيل عن العبور' : 'ريح باردة وتفرق الأحزاب'}</text>`;
+          outcomeText = 'غزوة الخندق (5 هـ): فشل الحصار وانسحاب الأحزاب وبداية مرحلة المبادرة';
+        }
+
+        return `
+          <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+            <defs>
+              <marker id="${pfx}_arrSocG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+              <marker id="${pfx}_arrSocR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+            <rect width="680" height="390" rx="10" fill="#fffbeb"/>
+            <rect x="20" y="12" width="640" height="36" rx="8" fill="#b45309"/>
+            <text x="340" y="35" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">${escHtml(bd.title)}</text>
+
+            <!-- Battlefield Arena -->
+            <rect x="36" y="60" width="608" height="236" rx="12" fill="#fefce8" stroke="#fde68a" stroke-width="2"/>
+
+            <!-- Muslim Army -->
+            <g data-anatomy-part="muslim_army" class="anat-hotspot" tabindex="0" role="button" aria-label="جيش المسلمين">
+              <rect x="54" y="128" width="164" height="106" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+              <text x="136" y="166" font-size="24" text-anchor="middle">🕌</text>
+              <text class="anat-label" x="136" y="196" fill="#166534" font-size="12" font-weight="900" text-anchor="middle">${muslimLabel}</text>
+              <text class="anat-label" x="136" y="216" fill="#15803d" font-size="10" font-weight="700" text-anchor="middle">قيادة النبي ﷺ</text>
+            </g>
+
+            <!-- Key Terrain -->
+            <g data-anatomy-part="key_terrain" class="anat-hotspot" tabindex="0" role="button" aria-label="التضاريس الحاسمة">
+              ${terrainSvg}
+            </g>
+
+            <!-- Quraish Army -->
+            <g data-anatomy-part="quraish_army" class="anat-hotspot" tabindex="0" role="button" aria-label="جيش قريش والأحزاب">
+              <rect x="462" y="128" width="164" height="106" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="544" y="166" font-size="24" text-anchor="middle">🛡️</text>
+              <text class="anat-label" x="544" y="196" fill="#991b1b" font-size="12" font-weight="900" text-anchor="middle">${quraishLabel}</text>
+              <text class="anat-label" x="544" y="216" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">القوة المهاجمة</text>
+            </g>
+
+            <!-- Tactical Maneuver -->
+            <g data-anatomy-part="tactical_move" class="anat-hotspot" tabindex="0" role="button" aria-label="الحركة التكتيكية">
+              <rect x="234" y="96" width="212" height="48" rx="8" fill="rgba(255,255,255,0.72)" stroke="#f59e0b" stroke-dasharray="4 3"/>
+              ${moveSvg}
+            </g>
+
+            <!-- Outcome Banner -->
+            <g data-anatomy-part="battle_outcome" class="anat-hotspot" tabindex="0" role="button" aria-label="نتيجة الغزوة ودروسها">
+              <rect x="36" y="310" width="608" height="62" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+              <text class="anat-label" x="340" y="336" fill="#92400e" font-size="12.5" font-weight="900" text-anchor="middle">${outcomeText}</text>
+              <text x="340" y="358" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">انقر على أي قوة أو تضاريس في الميدان لمعرفة الدور التكتيكي والأسئلة الامتحانية</text>
+            </g>
+          </svg>
+        `;
+      }
+    },
+
+    // =====================================================================
+    // 12. التربية الإسلامية: تشريح أحكام التلاوة (المد العارض) ومنظومة الصلاة والصوم
+    // =====================================================================
+    {
+      id: 'anatomy_islamic_tajweed_worship',
+      currId: 6,
+      subjectKey: 'islamic',
+      subjectLabel: 'التربية الإسلامية',
+      icon: '🕌',
+      accent: '#047857',
+      lessonIds: [6001, 6014, 6044],
+      title: 'مختبر تشريح أحكام التلاوة (المد العارض) ومنظومة الصلاة والصوم',
+      subtitle: 'فكّك شروط المد العارض للسكون وقارن أزمنة المد (2 / 4 / 6 حركات) واستكشف أركان الصلاة ومبطلات الصوم',
+      keywords: [
+        'المد العارض للسكون', 'المد العارض', 'مد اللين', 'احكام التلاوة', 'أحكام التلاوة',
+        'حركتان', 'اربع حركات', 'ست حركات', 'علامات الوقف', 'اركان الصلاة', 'أركان الصلاة',
+        'مبطلات الصلاة', 'الصلاة', 'مبطلات الصوم', 'مفسدات الصوم', 'الصوم', 'الأعذار المبيحة'
+      ],
+      tajweedWords: {
+        alameen: { id: 'alameen', full: 'الْعَالَمِينَ', prefix: 'الْعَالَـ', prev: 'مِـ', madd: 'يـ', last: 'نَ ⇠ نْ', prevTitle: 'ميم مكسورة (ـِ)', maddChar: 'الياء الساكنة', verse: '﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾' },
+        khalidoon: { id: 'khalidoon', full: 'خَالِدُونَ', prefix: 'خَالِـ', prev: 'دُ', madd: 'و', last: 'نَ ⇠ نْ', prevTitle: 'دال مضمومة (ـُ)', maddChar: 'الواو الساكنة', verse: '﴿وَكُلٌّ فِيهَا خَالِدُونَ﴾ (الأنبياء: 99)' },
+        amthal: { id: 'amthal', full: 'الْأَمْثَالَ', prefix: 'الْأَمْـ', prev: 'ثَـ', madd: 'ا', last: 'لَ ⇠ لْ', prevTitle: 'ثاء مفتوحة (ـَ)', maddChar: 'الألف الساكنة', verse: '﴿يَضْرِبُ اللَّهُ الْأَمْثَالَ﴾ (الرعد: 17)' },
+        rahim: { id: 'rahim', full: 'الرَّحِيمِ', prefix: 'الرَّ', prev: 'حِـ', madd: 'يـ', last: 'مِ ⇠ مْ', prevTitle: 'حاء مكسورة (ـِ)', maddChar: 'الياء الساكنة', verse: '﴿الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ﴾' }
+      },
+      parts: [
+        { id: 'prev_vowel', name: 'الحرف الممدود وحركته المجانسة', en: 'Preceding Vowelized Letter', icon: '🔤', short: 'الحرف الذي يسبق حرف المد مباشرة وتجانس حركته حرف المد.', desc: 'يشترط في حروف المد أن يسبق الألفَ فتحٌ، والواوَ ضمٌ، والياءَ كسرٌ؛ فالحرف السابق هنا هو الممدود.', examNote: 'إذا فُتح ما قبل الواو أو الياء الساكنتين (مثل: قُرَيْشٍ، خَوْفٍ) سُمّي مدّاً باللين عند الوقف.', hint: 'البطاقة الخضراء السابقة لحرف المد مباشرة.' },
+        { id: 'madd_letter', name: 'حرف المد (الألف، الواو، الياء)', en: 'Madd Letter (ا / و / ي)', icon: '〰️', short: 'أحد حروف المد الثلاثة (ا، و، ي) الساكنة المجانس لما قبلها.', desc: 'يمتد الصوت بحرف المد بمقدار 4 حركات عند الوقف على الحرف الأخير الذي يليه، وبمقدار حركتين فقط عند الوصل.', examNote: 'حروف المد الثلاثة هي: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها.', hint: 'البطاقة الوسطى الذهبية لحرف المد.' },
+        { id: 'last_letter', name: 'الحرف الأخير (السكون العارض)', en: 'Final Consonant (Temporary Sukoon)', icon: '🛑', short: 'الحرف الأخير الذي يلي حرف المد ويسكن عرضاً بسبب الوقف.', desc: 'في الأصل يكون هذا الحرف متحركاً (بالفتح أو الضم أو الكسر)، وعند الوقف عليه بالسكون العارض يتحقق شرط المد العارض للسكون.', examNote: 'سبب التسمية: لأن سكون الحرف الأخير عارضٌ بسبب الوقف لا أصلي، ويزول بالوصل.', hint: 'البطاقة اليسرى ذات علامة السكون العارض عند الوقف.' },
+        { id: 'duration_meter', name: 'مقياس زمن المد (2 / 4 / 6 حركات)', en: 'Duration Meter (2 / 4 / 6 Beats)', icon: '⏱️', short: 'الفرق الزمني بين المد الطبيعي (حركتان) والمد العارض (4 حركات وسطاً، أو 2 أو 6).', desc: 'عند الوصل يُمد حركتين فقط (مد طبيعي). وعند الوقف يُمد في المنهج المعتمد بمقدار أربع حركات توسطاً (ويجوز فيه القصر حركتان والإشباع ست حركات).', examNote: 'مثال الكتاب ص 4: في «الرحمنِ الرحيمِ مالكِ يومِ الدين» إذا وصلت «الرحيمِ» فمد طبيعي (2)، وإذا وقفت عندها فمد عارض للسكون (4).', hint: 'شريط النبضات الزمنية الأخضر/الذهبي في أسفل الرسم.' },
+        { id: 'waqf_rule', name: 'حكم القراءة وعلامات الوقف', en: 'Stopping vs Continuing Rule', icon: '📖', short: 'الربط بين علامات الوقف في المصحف وتحقق المد العارض.', desc: 'تُطبق أحكام المد العارض عند التوقف عند رؤوس الآيات أو عند علامات الوقف (مـ الوقف اللازم، قلى الوقف أولى، ج جواز الوقف).', examNote: 'علامة (لا) تفيد النهي عن الوقف، وعلامة (صلى) تفيد أن الوصل أولى مع جواز الوقف.', hint: 'بطاقة الخلاصة الشرعية في أسفل المختبر.' }
+      ],
+      prayerData: {
+        pillars: [
+          { id: 'pr_1', name: '1. النية وتكبيرة الإحرام', icon: '🤲', short: 'القصد القلبي للطاعة ثم قول «الله أكبر» للدخول في الصلاة.', desc: 'النية محلها القلب وهي شرط قبول العبادة، وتكبيرة الإحرام هي أول ركن فعلي قولي يفتتح به المصلي صلاته.', examNote: 'من مبطلات الصلاة: ترك ركن من أركانها عمداً دون عذر.' },
+          { id: 'pr_2', name: '2. القيام وقراءة الفاتحة', icon: '📖', short: 'الوقوف معتدلاً وقراءة سورة الفاتحة وسورة قصيرة في الأوليين.', desc: 'القيام مع القدرة ركن في الفريضة، وقراءة الفاتحة في الركعتين الأوليين واجبة لصحة الصلاة.', examNote: 'في الركعة الثانية يُستحب القنوت قبل الركوع بدعاء قرآني مثل ﴿ربنا آتنا في الدنيا حسنة...﴾.' },
+          { id: 'pr_3', name: '3. الركوع والاعتدال منه', icon: '🙇', short: 'الانحناء حتى تصل الكفان إلى الركبتين مع الذكر والطمأنينة.', desc: 'الركوع ركن أساسي يسبح فيه المصلي (سبحان ربي العظيم وبحمده)، ثم يرفع معتدلاً مطمئناً.', examNote: 'الطُمأنينة (استقرار البدن لحظة في كل ركن) واجبة في الركوع والسجود.' },
+          { id: 'pr_4', name: '4. السجود على الأعضاء السبعة', icon: '🕌', short: 'السجود مرتين في كل ركعة على الجبهة والكفين والركبتين وأطراف القدمين.', desc: 'أقرب ما يكون العبد من ربه وهو ساجد، ويجب استقرار الجبهة والسبعة أعضاء على الأرض.', examNote: 'تكبيرتان وسجدتان في كل ركعة مع الذكر: سبحان ربي الأعلى وبحمده.' },
+          { id: 'pr_5', name: '5. التشهد والتسليم', icon: '🕊️', short: 'الجلوس للتشهد الأخير والصلاة على النبي ﷺ ثم التسليم للخروج من الصلاة.', desc: 'يُختم بالتشهد والتسليم «السلام عليكم ورحمة الله وبركاته»، وبه تكتمل أركان الصلاة.', examNote: 'الصلاة عمود الدين؛ إن قُبلت قُبل ما سواها وإن رُدت رُد ما سواها (الحديث ص16).' }
+        ],
+        invalidators: [
+          { id: 'pr_1', name: '1. ترك ركن أو شرط عمداً', icon: '⚠️', short: 'الإخلال بأحد أركان الصلاة أو شروطها كالوضوء أو استقبال القبلة عمداً.', desc: 'من ترك ركناً كالركوع أو السجود أو شرطاً كالطهارة عمداً ومن دون عذر بطلت صلاته.', examNote: 'السؤال الوزاري: اذكر 5 من مبطلات الصلاة (ص17).' },
+          { id: 'pr_2', name: '2. الأكل والشرب عمداً', icon: '🚫', short: 'تناول أي طعام أو شراب عمداً أثناء أداء الصلاة.', desc: 'ينافي الخشوع وهيئة الصلاة، فيبطلها فوراً إذا وقع عمداً.', examNote: 'من مبطلات الصلاة المشتركة مع مبطلات الصوم.' },
+          { id: 'pr_3', name: '3. الكلام عمداً', icon: '🗣️', short: 'التلفظ بكلام الناس غير الأذكار والأدعية المشروعة عمداً.', desc: 'الصلاة مناجاة لله تعالى، فلا يجوز فيها مخاطبة البشر أو الكلام المتعمد.', examNote: 'الكلام عمداً يبطل الصلاة حتى لو كان كلمة واحدة مفهمة.' },
+          { id: 'pr_4', name: '4. الالتفات بكامل البدن', icon: '↩️', short: 'الاستدارة بالبدن عن جهة القبلة أثناء الصلاة عمداً.', desc: 'استقبال القبلة شرط في الصلاة؛ فإذا التفت المصلي ببدنه كله انحرف عن القبلة وبطلت صلاته.', examNote: 'أما الالتفات بالرأس فقط بغير عذر فمكروه وقد يُنقص أجر الصلاة.' },
+          { id: 'pr_5', name: '5. الضحك في الصلاة', icon: '🔇', short: 'القهقهة أو الضحك بصوت أثناء الصلاة.', desc: 'الضحك ينافي وقار الصلاة وخشوعها فيبطلها، بخلاف التبسم الخفيف.', examNote: 'التقرب إلى الله في الصلاة يتطلب الوقار والسكينة.' }
+        ]
+      },
+      fastingData: {
+        invalidators: [
+          { id: 'fs_1', name: '1. تعمد الأكل والشرب', icon: '🍽️', short: 'إدخال الطعام أو الشراب إلى الجوف عمداً في نهار رمضان.', desc: 'يفسد الصوم ويوجب القضاء والكفارة إذا كان متعمداً، أما الناسي فلا يبطل صومه ويتمه.', examNote: 'من أكل أو شرب ناسياً فليُتمّ صومه فإنما أطعمه الله وسقاه.' },
+          { id: 'fs_2', name: '2. تعمد الكذب على الله ورسوله', icon: '📜', short: 'نسبة قول أو حكم كذباً إلى الله تعالى أو رسوله ﷺ أو الأئمة.', desc: 'من مفسدات الصوم المعنوية الخطيرة الواردة في المنهج المعتمد.', examNote: 'الصوم ليس ترك الطعام فحسب، بل صيانة اللسان عن الكذب والزور.' },
+          { id: 'fs_3', name: '3. تعمد القيء', icon: '🤢', short: 'إخراج ما في المعدة عمداً في نهار الصوم.', desc: 'يُبطل الصوم إذا استدعاه الصائم عمداً، أما من ذرعه القيء غصباً عنه فلا يبطل صومه.', examNote: 'ميّز في الامتحان بين المتعمّد والمغلوب غير المتعمد.' },
+          { id: 'fs_4', name: '4. وصول الدخان والغبار الغليظ', icon: '💨', short: 'تعمد استنشاق الدخان أو الغبار الكثيف حتى يصل إلى الحلق والجوف.', desc: 'يمثل كل ما يُدخل جرماً أو مادة كثيفة إلى الجوف عبر الحلق عمداً.', examNote: 'بخلاف الغبار الخفيف الذي لا يمكن التحرز منه في الطريق.' },
+          { id: 'fs_5', name: '5. البقاء على الجنابة عمداً', icon: '🚿', short: 'تعمد البقاء دون غسل إلى طلوع الفجر في شهر رمضان.', desc: 'يجب الاغتسال قبل طلوع الفجر الصادق للدخول في الصوم على طهارة.', examNote: 'الصوم إمساك بنية عن المفطرات من طلوع الفجر الصادق إلى غروب الشمس.' }
+        ],
+        excuses: [
+          { id: 'fs_1', name: '1. المرض والشيخوخة', icon: '🩺', short: 'المريض الذي يتضرر بالصوم وكبير السن العاجز عنه.', desc: 'رخّص الله للمريض أن يفطر ويقضي بعد شفائه، وللشيخ الكبير العاجز الفدية.', examNote: 'قال تعالى: ﴿فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ﴾.' },
+          { id: 'fs_2', name: '2. السفر الشرعي', icon: '✈️', short: 'المسافر مسافة القصر الشرعية تيسيراً ورفعاً للمشقة.', desc: 'يُباح للمسافر الإفطار ثم يقضي ما فاته من أيام بعد شهر رمضان.', examNote: 'تُشترط مسافة السفر المعتبرة شرعاً ومغادرة حد الترخص.' },
+          { id: 'fs_3', name: '3. الحامل والمرضع الخائفتان', icon: '🤱', short: 'إذا خافت المرأة الحامل أو المرضع على نفسها أو على جنينها/رضيعها.', desc: 'يُباح لها الإفطار رعايةً لصحتها وصحة الطفل مع القضاء والفدية وفق الحكم.', examNote: 'دليل على يسر الشريعة الإسلامية ومراعاة الأحوال الإنسانية.' },
+          { id: 'fs_4', name: '4. العطش الشديد المُهلك', icon: '💧', short: 'من غلبه عطش شديد خاف معه على نفسه الهلاك أو الضرر البالغ.', desc: 'يشرب بقدر الضرورة للحفاظ على حياته ثم يقضي ذلك اليوم لاحقاً.', examNote: 'حفظ النفس مقصد شرعي عظيم مقدم عند الضرورة.' },
+          { id: 'fs_5', name: '5. الصغر (غير البالغ)', icon: '🧒', short: 'الصغير قبل بلوغ سن التكليف الشرعي.', desc: 'لا يجب الصوم على غير البالغ، لكن يُعوّد عليه تدريجياً متى ما أطاق.', examNote: 'أركان الإسلام الخمسة: الشهادتان، الصلاة، الزكاة، الصوم، الحج.' }
+        ]
+      },
+      getQuizParts(inst) {
+        const sub = inst.state.subTab || 'tajweed';
+        if (sub === 'prayer') return this.prayerData[inst.state.prayerView || 'pillars'];
+        if (sub === 'fasting') return this.fastingData[inst.state.fastingView || 'invalidators'];
+        return this.parts;
+      },
+      findPartInfo(inst, partId) {
+        const sub = inst.state.subTab || 'tajweed';
+        if (sub === 'prayer') return this.prayerData[inst.state.prayerView || 'pillars'].find(p => p.id === partId) || null;
+        if (sub === 'fasting') return this.fastingData[inst.state.fastingView || 'invalidators'].find(p => p.id === partId) || null;
+        return this.parts.find(p => p.id === partId) || null;
+      },
+      steps: [
+        { title: '1. المد العارض للسكون عند الوقف (4 حركات)', desc: 'عند الوقف على «العالمين» يسكن الحرف الأخير عارضاً فيُمد حرف المد (الياء) 4 حركات.', focusPart: 'madd_letter', state: { subTab: 'tajweed', wordId: 'alameen', stopMode: 'stop', beats: 4 } },
+        { title: '2. مقارنة الوصل (حركتان) بالوقف (2 / 4 / 6)', desc: 'عند وصل «الرحيمِ مالكِ» يزول السكون العارض فيعود مدّاً طبيعياً بمقدار حركتين فقط.', focusPart: 'duration_meter', state: { subTab: 'tajweed', wordId: 'rahim', stopMode: 'continue', beats: 2 } },
+        { title: '3. منظومة أركان الصلاة ومبطلاتها', desc: 'تعرّف على الأركان الخمسة الأساسية ومبطلات الصلاة الخمس من الدرس الرابع بالوحدة الأولى.', focusPart: 'pr_4', state: { subTab: 'prayer', prayerView: 'pillars' } },
+        { title: '4. منظومة مبطلات الصوم والأعذار المبيحة', desc: 'ميّز بين مفسدات الصوم المتعمّدة والأعذار الشرعية المبيحة للإفطار.', focusPart: 'fs_1', state: { subTab: 'fasting', fastingView: 'invalidators' } }
+      ],
+      initialState: (opts) => {
+        const lid = Number(opts && opts.lessonId);
+        const q = normAr((opts && opts.query) || '');
+        let subTab = 'tajweed';
+        if (lid === 6014 || q.includes('صلاه') || q.includes('ركوع') || q.includes('سجود')) subTab = 'prayer';
+        else if (lid === 6044 || q.includes('صوم') || q.includes('افطار') || q.includes('مفطرات')) subTab = 'fasting';
+        return {
+          subTab,
+          wordId: 'alameen',
+          stopMode: 'stop',
+          beats: 4,
+          prayerView: 'pillars',
+          fastingView: 'invalidators'
+        };
+      },
+      renderControls(inst) {
+        const st = inst.state;
+        const sub = st.subTab || 'tajweed';
+        const headerTabs = `
+          <div class="anatomy-ctrl-row">
+            <span class="anatomy-ctrl-label">القسم:</span>
+            <div class="anatomy-btn-group">
+              <button type="button" class="anatomy-chip-btn ${sub === 'tajweed' ? 'active' : ''}" data-act="setSubTab" data-val="tajweed">📖 المد العارض للسكون</button>
+              <button type="button" class="anatomy-chip-btn ${sub === 'prayer' ? 'active' : ''}" data-act="setSubTab" data-val="prayer">🕌 أركان ومبطلات الصلاة</button>
+              <button type="button" class="anatomy-chip-btn ${sub === 'fasting' ? 'active' : ''}" data-act="setSubTab" data-val="fasting">🌙 أحكام الصوم</button>
+            </div>
+          </div>
+        `;
+
+        if (sub === 'tajweed') {
+          const wObj = this.tajweedWords[st.wordId] || this.tajweedWords.alameen;
+          const isStop = st.stopMode !== 'continue';
+          const effBeats = isStop ? st.beats : 2;
+          return `
+            <div class="anatomy-controls-box">
+              ${headerTabs}
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">الكلمة القرآنية:</span>
+                <div class="anatomy-btn-group">
+                  ${Object.values(this.tajweedWords).map(w => `
+                    <button type="button" class="anatomy-chip-btn ${st.wordId === w.id ? 'active' : ''}" data-act="setTajWord" data-val="${w.id}">${w.full}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">حالة القراءة وزمن المد:</span>
+                <div class="anatomy-btn-group">
+                  <button type="button" class="anatomy-chip-btn ${isStop ? 'active' : ''}" data-act="setStopMode" data-val="stop">🛑 عند الوقف (مد عارض)</button>
+                  <button type="button" class="anatomy-chip-btn ${!isStop ? 'active' : ''}" data-act="setStopMode" data-val="continue">🔗 عند الوصل (مد طبيعي)</button>
+                  ${isStop ? [2, 4, 6].map(b => `
+                    <button type="button" class="anatomy-chip-btn ${st.beats === b ? 'active' : ''}" data-act="setBeats" data-val="${b}">${b} حركات${b === 4 ? ' (معتمد)' : ''}</button>
+                  `).join('') : ''}
+                </div>
+              </div>
+              <div class="anatomy-live-readout" style="border-color:#047857;">
+                <div><strong>${wObj.verse}</strong></div>
+                <div class="anatomy-readout-badge" style="color:#065f46;">
+                  الحكم: ${isStop ? `مد عارض للسكون بمقدار ${effBeats} حركات (${effBeats === 4 ? 'التوسط المعتمد بالمنهج' : (effBeats === 2 ? 'القصر' : 'الإشباع')})` : 'مد طبيعي بمقدار حركتين (لعدم الوقف وزوال السكون العارض)'}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (sub === 'prayer') {
+          const pv = st.prayerView || 'pillars';
+          return `
+            <div class="anatomy-controls-box">
+              ${headerTabs}
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">الوضع:</span>
+                <div class="anatomy-btn-group">
+                  <button type="button" class="anatomy-chip-btn ${pv === 'pillars' ? 'active' : ''}" data-act="setPrayerView" data-val="pillars">🕌 أركان الصلاة الأساسية (5)</button>
+                  <button type="button" class="anatomy-chip-btn ${pv === 'invalidators' ? 'active' : ''}" data-act="setPrayerView" data-val="invalidators">⚠️ مبطلات الصلاة (5)</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const fv = st.fastingView || 'invalidators';
+        return `
+          <div class="anatomy-controls-box">
+            ${headerTabs}
+            <div class="anatomy-ctrl-row">
+              <span class="anatomy-ctrl-label">الوضع:</span>
+              <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn ${fv === 'invalidators' ? 'active' : ''}" data-act="setFastingView" data-val="invalidators">🚫 مفسدات ومبطلات الصوم (5)</button>
+                <button type="button" class="anatomy-chip-btn ${fv === 'excuses' ? 'active' : ''}" data-act="setFastingView" data-val="excuses">🩺 الأعذار المبيحة للإفطار (5)</button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+      handleControl(inst, act, val) {
+        if (act === 'setSubTab') {
+          inst.state.subTab = val;
+          inst.selectedPartId = null;
+          if (inst.mode === 'quiz') inst.quiz = null;
+        } else if (act === 'setTajWord') {
+          inst.state.wordId = val;
+        } else if (act === 'setStopMode') {
+          inst.state.stopMode = val;
+        } else if (act === 'setBeats') {
+          inst.state.beats = Number(val);
+        } else if (act === 'setPrayerView') {
+          inst.state.prayerView = val;
+          inst.selectedPartId = null;
+          if (inst.mode === 'quiz') inst.quiz = null;
+        } else if (act === 'setFastingView') {
+          inst.state.fastingView = val;
+          inst.selectedPartId = null;
+          if (inst.mode === 'quiz') inst.quiz = null;
+        }
+      },
+      renderSvg(inst, pfx) {
+        const st = inst.state;
+        const sub = st.subTab || 'tajweed';
+        if (sub === 'prayer' || sub === 'fasting') {
+          const isPrayer = sub === 'prayer';
+          const list = isPrayer ? this.prayerData[st.prayerView || 'pillars'] : this.fastingData[st.fastingView || 'invalidators'];
+          const isWarn = (isPrayer && st.prayerView === 'invalidators') || (!isPrayer && st.fastingView === 'invalidators');
+          const title = isPrayer
+            ? (st.prayerView === 'pillars' ? 'منظومة أركان الصلاة الأساسية (الترتيب والأداء)' : 'منظومة مبطلات الصلاة (صفحة 17)')
+            : (st.fastingView === 'invalidators' ? 'منظومة مفسدات ومبطلات الصوم (صفحة 88)' : 'الأعذار الشرعية المبيحة للإفطار (صفحة 88)');
+          const accentFill = isWarn ? '#dc2626' : '#047857';
+          const cardBg = isWarn ? '#fef2f2' : '#ecfdf5';
+
+          // 5 interactive cards arranged cleanly in 2 rows (3 top RTL, 2 bottom centered)
+          const coords = [
+            { x: 454, y: 74, w: 190, h: 112 },
+            { x: 245, y: 74, w: 190, h: 112 },
+            { x: 36, y: 74, w: 190, h: 112 },
+            { x: 350, y: 210, w: 230, h: 112 },
+            { x: 100, y: 210, w: 230, h: 112 }
+          ];
+          return `
+            <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+              <rect width="680" height="390" rx="10" fill="#f0fdf4"/>
+              <rect x="20" y="12" width="640" height="36" rx="8" fill="${accentFill}"/>
+              <text x="340" y="35" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">${title}</text>
+              ${list.map((item, idx) => {
+                const c = coords[idx];
+                return `
+                  <g data-anatomy-part="${item.id}" class="anat-hotspot" tabindex="0" role="button" aria-label="${escAttr(item.name)}">
+                    <rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="12" fill="#ffffff" stroke="${accentFill}" stroke-width="2.5"/>
+                    <rect x="${c.x}" y="${c.y}" width="${c.w}" height="30" rx="12" fill="${cardBg}"/>
+                    <text x="${c.x + c.w / 2}" y="${c.y + 58}" font-size="22" text-anchor="middle">${item.icon}</text>
+                    <text class="anat-label" x="${c.x + c.w / 2}" y="${c.y + 20}" fill="${accentFill}" font-size="11" font-weight="900" text-anchor="middle">${escHtml(item.name)}</text>
+                    <text class="anat-label" x="${c.x + c.w / 2}" y="${c.y + 92}" fill="#334155" font-size="10" font-weight="700" text-anchor="middle">${escHtml(item.short.slice(0, 38))}${item.short.length > 38 ? '...' : ''}</text>
+                  </g>
+                `;
+              }).join('')}
+              <rect x="36" y="336" width="608" height="38" rx="8" fill="#ffffff" stroke="${accentFill}" stroke-width="1.5"/>
+              <text x="340" y="360" fill="#0f172a" font-size="11.5" font-weight="800" text-anchor="middle">انقر على أي بطاقة لعرض الحكم الشرعي التفصيلي والملاحظة الامتحانية (أو اختبر نفسك!)</text>
+            </svg>
+          `;
+        }
+
+        // Tajweed SVG
+        const wObj = this.tajweedWords[st.wordId] || this.tajweedWords.alameen;
+        const isStop = st.stopMode !== 'continue';
+        const effBeats = isStop ? st.beats : 2;
+        const meterW = Math.round((effBeats / 6) * 440);
+        const meterColor = isStop ? (effBeats === 4 ? '#059669' : (effBeats === 6 ? '#0284c7' : '#d97706')) : '#64748b';
+
+        return `
+          <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+            <rect width="680" height="390" rx="10" fill="#f0fdf4"/>
+            <rect x="20" y="12" width="640" height="36" rx="8" fill="#047857"/>
+            <text x="340" y="35" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">تشريح المد العارض للسكون: ${wObj.full} (${isStop ? 'عند الوقف' : 'عند الوصل'})</text>
+
+            <!-- Prefix Context Box (rightmost in RTL word flow) -->
+            <rect x="526" y="76" width="118" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" pointer-events="none"/>
+            <text x="585" y="102" fill="#64748b" font-size="10.5" font-weight="800" text-anchor="middle">بداية الكلمة</text>
+            <text x="585" y="146" fill="#334155" font-size="24" font-weight="900" text-anchor="middle">${wObj.prefix}</text>
+
+            <!-- Preceding Vowelized Letter -->
+            <g data-anatomy-part="prev_vowel" class="anat-hotspot" tabindex="0" role="button" aria-label="الحرف الممدود وحركته">
+              <rect x="366" y="76" width="144" height="106" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+              <text class="anat-label" x="438" y="100" fill="#166534" font-size="10.5" font-weight="800" text-anchor="middle">1. الحرف الممدود</text>
+              <text x="438" y="144" fill="#064e3b" font-size="28" font-weight="900" text-anchor="middle">${wObj.prev}</text>
+              <text class="anat-label" x="438" y="170" fill="#15803d" font-size="10" font-weight="800" text-anchor="middle">${wObj.prevTitle}</text>
+            </g>
+
+            <!-- Madd Letter -->
+            <g data-anatomy-part="madd_letter" class="anat-hotspot" tabindex="0" role="button" aria-label="حرف المد">
+              <rect x="206" y="76" width="144" height="106" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <text class="anat-label" x="278" y="100" fill="#92400e" font-size="10.5" font-weight="900" text-anchor="middle">2. حرف المد</text>
+              <text x="278" y="144" fill="#b45309" font-size="30" font-weight="900" text-anchor="middle">${wObj.madd}</text>
+              <text class="anat-label" x="278" y="170" fill="#92400e" font-size="10" font-weight="800" text-anchor="middle">${wObj.maddChar}</text>
+            </g>
+
+            <!-- Final Letter (Temporary Sukoon) -->
+            <g data-anatomy-part="last_letter" class="anat-hotspot" tabindex="0" role="button" aria-label="الحرف الأخير الساكن عرضاً">
+              <rect x="36" y="76" width="154" height="106" rx="12" fill="${isStop ? '#fee2e2' : '#e0f2fe'}" stroke="${isStop ? '#dc2626' : '#0284c7'}" stroke-width="2.5" stroke-dasharray="${isStop ? '5 3' : 'none'}"/>
+              <text class="anat-label" x="113" y="100" fill="${isStop ? '#991b1b' : '#0369a1'}" font-size="10.5" font-weight="900" text-anchor="middle">3. الحرف الأخير</text>
+              <text x="113" y="144" fill="${isStop ? '#7f1d1d' : '#0c4a6e'}" font-size="22" font-weight="900" text-anchor="middle">${wObj.last}</text>
+              <text class="anat-label" x="113" y="170" fill="${isStop ? '#991b1b' : '#0369a1'}" font-size="10" font-weight="800" text-anchor="middle">${isStop ? 'سكون عارض بالوقف' : 'متحرك عند الوصل'}</text>
+            </g>
+
+            <!-- Duration Meter -->
+            <g data-anatomy-part="duration_meter" class="anat-hotspot" tabindex="0" role="button" aria-label="مقياس زمن المد">
+              <rect x="36" y="202" width="608" height="84" rx="12" fill="#ffffff" stroke="${meterColor}" stroke-width="2"/>
+              <text class="anat-label" x="340" y="226" fill="#0f172a" font-size="12.5" font-weight="900" text-anchor="middle">مقياس زمن المد: ${effBeats} حركات ${isStop ? '(مد عارض للسكون)' : '(مد طبيعي عند الوصل)'}</text>
+              <rect x="120" y="238" width="440" height="18" rx="9" fill="#e2e8f0"/>
+              <rect x="120" y="238" width="${meterW}" height="18" rx="9" fill="${meterColor}"/>
+              ${[1, 2, 3, 4, 5, 6].map(b => {
+                const bx = 120 + (b / 6) * 440 - 36;
+                return `<text x="${bx}" y="274" fill="${b <= effBeats ? meterColor : '#94a3b8'}" font-size="10.5" font-weight="800" text-anchor="middle">${b}</text>`;
+              }).join('')}
+            </g>
+
+            <!-- Waqf Rule Summary -->
+            <g data-anatomy-part="waqf_rule" class="anat-hotspot" tabindex="0" role="button" aria-label="حكم القراءة وعلامات الوقف">
+              <rect x="36" y="302" width="608" height="70" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+              <text class="anat-label" x="340" y="328" fill="#065f46" font-size="12.5" font-weight="900" text-anchor="middle">${isStop ? 'الوقف يسكن الحرف الأخير عارضاً ← يُمدّ حرف المد 4 حركات (أو 2 أو 6)' : 'الوصل يُبقي حركة الحرف الأخير ← يُمدّ حرف المد حركتين فقط (مد طبيعي)'}</text>
+              <text x="340" y="354" fill="#334155" font-size="11" font-weight="700" text-anchor="middle">انقر على الحرف الممدود أو حرف المد أو الحرف الأخير أو مقياس الزمن لاستكشاف التفاصيل</text>
+            </g>
+          </svg>
+        `;
+      }
     }
   ];
 
@@ -2031,9 +4139,16 @@ window.InteractiveAnatomyEngine = (() => {
         }
         if (act === 'speakPart') {
           const part = getPartDetails(inst, inst.selectedPartId || (getActivePartsList(inst)[0] && getActivePartsList(inst)[0].id));
-          if (part && typeof speakSnippet === 'function') {
+          if (part) {
             const textToSpeak = `${part.name}. ${part.desc || part.short || ''} ${part.examNote || ''}`;
-            speakSnippet(textToSpeak, 'ar');
+            speakAnatomyText(textToSpeak, 'ar');
+          }
+          return;
+        }
+        if (act === 'speakEnglish') {
+          const customText = val || (typeof inst.model.getSpeakEnglishText === 'function' ? inst.model.getSpeakEnglishText(inst) : '');
+          if (customText) {
+            speakAnatomyText(customText, 'en');
           }
           return;
         }

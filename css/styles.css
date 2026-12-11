@@ -9122,6 +9122,176 @@ html[data-reduced-motion="true"] .anat-wiggle {
   }
 }
 
+/* =========================================================================
+   المدخل الموحّد لمختبر المنظومات التفاعلية الشامل (#anatomyHubModal) - v7.1.0
+   ========================================================================= */
+.header-anatomy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 800;
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
+.header-anatomy-btn:hover {
+  background: #e0e7ff;
+  border-color: #6366f1;
+}
+
+@media (max-width: 768px) {
+  .header-anatomy-btn {
+    display: none !important;
+  }
+}
+
+.portal-home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.portal-anatomy-hub-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  font-weight: 900 !important;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+}
+
+.portal-anatomy-hub-btn:hover {
+  filter: brightness(1.06);
+}
+
+.anatomy-hub-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.anatomy-hub-search {
+  width: 100%;
+  font-size: 0.86rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--slate-300);
+}
+
+.anatomy-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.anatomy-hub-card {
+  --hub-accent: #4f46e5;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid var(--hub-accent);
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.anatomy-hub-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+}
+
+.anatomy-hub-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.anatomy-hub-sub-pill {
+  background: color-mix(in srgb, var(--hub-accent) 14%, #ffffff);
+  color: var(--hub-accent);
+  border: 1px solid color-mix(in srgb, var(--hub-accent) 30%, #ffffff);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+}
+
+.anatomy-hub-card-title {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.42;
+}
+
+.anatomy-hub-card-desc {
+  margin: 0 0 0.55rem 0;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.anatomy-hub-modes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.anatomy-hub-modes-row span {
+  background: #f1f5f9;
+  padding: 0.14rem 0.45rem;
+  border-radius: 6px;
+}
+
+@media screen {
+  html[data-theme="dark"] .header-anatomy-btn {
+    background: rgba(99, 102, 241, 0.2);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.45);
+  }
+  html[data-theme="dark"] .header-anatomy-btn:hover {
+    background: rgba(99, 102, 241, 0.34);
+  }
+  html[data-theme="dark"] .anatomy-hub-search {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .anatomy-hub-card {
+    background: #0f172a;
+    border-color: #334155;
+    border-top-color: var(--hub-accent);
+  }
+  html[data-theme="dark"] .anatomy-hub-sub-pill {
+    background: rgba(99, 102, 241, 0.22);
+    color: #e0e7ff;
+    border-color: rgba(165, 180, 252, 0.4);
+  }
+  html[data-theme="dark"] .anatomy-hub-card-title {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .anatomy-hub-card-desc {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .anatomy-hub-modes-row span {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+}
+
 @media print {
   .inline-svg-card,
   .inline-svg-canvas,
