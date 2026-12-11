@@ -1610,7 +1610,7 @@ function renderDigitalLibraryPage(lessonTitle = '') {
       missingNotice.classList.remove('hidden');
     }
   };
-  img.src = `book_images/${folder}page_${pageNum}.jpeg`;
+  img.src = `book_images/${folder}page_${pageNum}.webp`;
   resetBookPageZoom();
 
   if (currSelect) currSelect.value = currId;
@@ -2147,7 +2147,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
     html += `
       <div ${idx === 0 ? 'id="bookPagesSec"' : ''} class="book-pages-media-card" style="background: white; border: 1px solid var(--slate-200); border-radius: 10px; padding: 0.6rem; display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
         <div class="lesson-thumb-clickable" role="button" tabindex="0" onclick="openBookPageModal(${p}, \`${escapeForAttribute(lesson.title)}\`, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookPageModal(${p}, \`${escapeForAttribute(lesson.title)}\`, 'student');}" title="انقر لتكبير صفحة ${p}" aria-label="تكبير صفحة ${p}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid var(--slate-300);">
-          <img src="book_images/${imgFolder}page_${p}.jpeg" alt="صفحة ${p}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
+          <img src="book_images/${imgFolder}page_${p}.webp" alt="صفحة ${p}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
         </div>
         <div style="flex: 1;">
           <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
@@ -2169,7 +2169,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       html += `
         <div ${abIdx === 0 ? 'id="activityBookPagesSec"' : ''} class="activity-book-media-card" style="background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.6rem; display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 1px 3px rgba(13,148,136,0.06);">
           <div class="lesson-thumb-clickable" role="button" tabindex="0" onclick="openBookPageModal(${abP}, \`${escapeForAttribute(lesson.title)}\`, 'activity')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookPageModal(${abP}, \`${escapeForAttribute(lesson.title)}\`, 'activity');}" title="انقر لتكبير كراس النشاط ص ${abP}" aria-label="تكبير كراس النشاط صفحة ${abP}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid #5eead4;">
-            <img src="book_images/english_activity/page_${abP}.jpeg" alt="كراس النشاط ص ${abP}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
+            <img src="book_images/english_activity/page_${abP}.webp" alt="كراس النشاط ص ${abP}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
           </div>
           <div style="flex: 1;">
             <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">

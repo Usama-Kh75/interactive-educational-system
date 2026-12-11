@@ -39,7 +39,7 @@
 
 # 6. مجلد صور الكتاب المدرسي (حصر التتبع بالصور المستخدمة فعلياً)
 !book_images/
-!book_images/atmosphere_*.jpeg
-!book_images/page_*.jpeg
+!book_images/atmosphere_*.webp
+!book_images/page_*.webp
 !book_images/*/
-!book_images/*/page_*.jpeg
+!book_images/*/page_*.webp

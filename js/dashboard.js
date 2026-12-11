@@ -389,7 +389,7 @@ function renderCurriculumsList() {
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: stretch; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); flex-wrap: wrap;">
         <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${engCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${engCurr.id}, 1, 'student');}" title="انقر لتصفح صفحات كتاب اللغة الإنجليزية" aria-label="تصفح صفحات ${escapeHtml(engCurr.name)}" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #1e1b4b;">
-          <img src="./book_images/page_1.jpeg" alt="${escapeHtml(engCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+          <img src="./book_images/page_1.webp" alt="${escapeHtml(engCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
         </div>
         <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
@@ -491,7 +491,7 @@ function renderCurriculumsList() {
           <div class="arabic-branch-card ${appData.currentCurriculumId === 4 ? 'active-card' : ''}">
             <div style="display: flex; gap: 1rem; align-items: stretch;">
               <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(4, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(4, 1, 'student');}" title="انقر لتصفح كتاب اللغة العربية - الجزء الأول" aria-label="تصفح كتاب اللغة العربية الجزء الأول" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(5,150,105,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
-                <img src="./book_images/arabic_p1/page_1.jpeg" alt="غلاف الجزء الأول" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+                <img src="./book_images/arabic_p1/page_1.webp" alt="غلاف الجزء الأول" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
               </div>
               <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
@@ -534,7 +534,7 @@ function renderCurriculumsList() {
           <div class="arabic-branch-card ${appData.currentCurriculumId === 5 ? 'active-card' : ''}">
             <div style="display: flex; gap: 1rem; align-items: stretch;">
               <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(5, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(5, 1, 'student');}" title="انقر لتصفح كتاب اللغة العربية - الجزء الثاني" aria-label="تصفح كتاب اللغة العربية الجزء الثاني" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(4,120,87,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
-                <img src="./book_images/arabic_p2/page_1.jpeg" alt="غلاف الجزء الثاني" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+                <img src="./book_images/arabic_p2/page_1.webp" alt="غلاف الجزء الثاني" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
               </div>
               <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
@@ -650,7 +650,7 @@ function renderCurriculumsList() {
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
           <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(6, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(6, 1, 'student');}" title="انقر لتصفح كتاب التربية الإسلامية" aria-label="تصفح كتاب التربية الإسلامية" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(13,148,136,0.2); background: #134e4a;">
-            <img src="./book_images/islamic/page_1.jpeg" alt="كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+            <img src="./book_images/islamic/page_1.webp" alt="كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #0f766e; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
@@ -720,7 +720,7 @@ function renderCurriculumsList() {
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
           <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${phyCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${phyCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الفيزياء" aria-label="تصفح كتاب الفيزياء" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(2,132,199,0.2); background: #0c4a6e;">
-            <img src="./book_images/physics/page_1.jpeg" alt="كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+            <img src="./book_images/physics/page_1.webp" alt="كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #0369a1; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
@@ -789,7 +789,7 @@ function renderCurriculumsList() {
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
           <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${mathCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${mathCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الرياضيات" aria-label="تصفح كتاب الرياضيات" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(126,34,206,0.2); background: #581c87;">
-            <img src="./book_images/math/page_1.jpeg" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+            <img src="./book_images/math/page_1.webp" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #581c87; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد (كتاب موحد • 196 صفحة • 7 فصول)</div>
@@ -834,7 +834,7 @@ function renderCurriculumsList() {
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.75rem; align-items: stretch; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); flex-wrap: wrap;">
         <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${socCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${socCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الاجتماعيات" aria-label="تصفح كتاب الاجتماعيات" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(180,83,9,0.3); background: #78350f; position: relative;">
-          <img src="./book_images/social/page_1.jpeg" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+          <img src="./book_images/social/page_1.webp" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(120,53,15,0.95), transparent); padding: 0.5rem; text-align: center;">
             <span style="color: white; font-size: 0.72rem; font-weight: 800;">140 صفحة أصلية</span>
           </div>
@@ -922,7 +922,7 @@ function renderCurriculumsList() {
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.75rem; align-items: stretch; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); flex-wrap: wrap;">
         <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${chemCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${chemCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الكيمياء" aria-label="تصفح كتاب الكيمياء" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(5,150,105,0.3); background: #064e3b; position: relative;">
-          <img src="./book_images/chemistry/page_1.jpeg" alt="غلاف كتاب الكيمياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+          <img src="./book_images/chemistry/page_1.webp" alt="غلاف كتاب الكيمياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(6,78,59,0.95), transparent); padding: 0.5rem; text-align: center;">
             <span style="color: white; font-size: 0.72rem; font-weight: 800;">96 صفحة أصلية</span>
           </div>
@@ -1014,7 +1014,7 @@ function renderCurriculumsList() {
       div.innerHTML = `
         <div style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: stretch; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); flex-wrap: wrap;">
           <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(11, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(11, 1, 'student');}" title="انقر لتصفح كتاب علم الأحياء" aria-label="تصفح كتاب علم الأحياء" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #14532d;">
-            <img src="./book_images/biology/page_1.jpeg" alt="${escapeHtml(bioCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+            <img src="./book_images/biology/page_1.webp" alt="${escapeHtml(bioCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
           </div>
           <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
@@ -1089,7 +1089,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'اللغة الإنجليزية - الثاني متوسط (English for Iraq)',
     gradeBadge: 'الصف الثاني متوسط • English for Iraq',
     metaBadge: '10 وحدات • 84 درساً • 120+127 ص',
-    coverSrc: './book_images/page_1.jpeg',
+    coverSrc: './book_images/page_1.webp',
     coverAlt: 'غلاف كتاب اللغة الإنجليزية',
     coverPagesText: '120 + 127 صفحة',
     accent: '#4f46e5',
@@ -1118,7 +1118,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'كتاب اللغة العربية (الجزء الأول)',
     gradeBadge: 'الصف الثاني متوسط • الكورس الأول',
     metaBadge: '10 وحدات • 40 درساً • 136 ص',
-    coverSrc: './book_images/arabic_p1/page_1.jpeg',
+    coverSrc: './book_images/arabic_p1/page_1.webp',
     coverAlt: 'غلاف كتاب اللغة العربية - الجزء الأول',
     coverPagesText: '136 صفحة أصلية',
     accent: '#059669',
@@ -1148,7 +1148,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'كتاب اللغة العربية (الجزء الثاني)',
     gradeBadge: 'الصف الثاني متوسط • الكورس الثاني',
     metaBadge: '10 وحدات • 40 درساً • 136 ص',
-    coverSrc: './book_images/arabic_p2/page_1.jpeg',
+    coverSrc: './book_images/arabic_p2/page_1.webp',
     coverAlt: 'غلاف كتاب اللغة العربية - الجزء الثاني',
     coverPagesText: '136 صفحة أصلية',
     accent: '#16a34a',
@@ -1178,7 +1178,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'التربية الإسلامية والقرآن الكريم - الثاني متوسط',
     gradeBadge: 'الصف الثاني متوسط • المنهج المعتمد',
     metaBadge: '6 وحدات • 31 درساً • 120 ص',
-    coverSrc: './book_images/islamic/page_1.jpeg',
+    coverSrc: './book_images/islamic/page_1.webp',
     coverAlt: 'غلاف كتاب التربية الإسلامية',
     coverPagesText: '120 صفحة أصلية',
     accent: '#0d9488',
@@ -1206,7 +1206,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'الفيزياء - الصف الثاني المتوسط',
     gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
     metaBadge: '6 فصول • 20 درساً • 88 ص',
-    coverSrc: './book_images/physics/page_1.jpeg',
+    coverSrc: './book_images/physics/page_1.webp',
     coverAlt: 'غلاف كتاب الفيزياء',
     coverPagesText: '88 صفحة أصلية',
     accent: '#0284c7',
@@ -1234,7 +1234,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'الرياضيات - الصف الثاني المتوسط',
     gradeBadge: 'الصف الثاني متوسط • كتاب موحد',
     metaBadge: '7 فصول • 51 درساً • 17 لوحة SVG',
-    coverSrc: './book_images/math/page_1.jpeg',
+    coverSrc: './book_images/math/page_1.webp',
     coverAlt: 'غلاف كتاب الرياضيات',
     coverPagesText: '196 صفحة أصلية',
     accent: '#7e22ce',
@@ -1262,7 +1262,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'الاجتماعيات - الصف الثاني المتوسط',
     gradeBadge: 'الصف الثاني متوسط • بابان معتمدان',
     metaBadge: '6 فصول • 39 درساً • 140 ص',
-    coverSrc: './book_images/social/page_1.jpeg',
+    coverSrc: './book_images/social/page_1.webp',
     coverAlt: 'غلاف كتاب الاجتماعيات',
     coverPagesText: '140 صفحة أصلية',
     accent: '#b45309',
@@ -1290,7 +1290,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'الكيمياء - الصف الثاني المتوسط',
     gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
     metaBadge: '6 فصول • 21 درساً • 96 ص',
-    coverSrc: './book_images/chemistry/page_1.jpeg',
+    coverSrc: './book_images/chemistry/page_1.webp',
     coverAlt: 'غلاف كتاب الكيمياء',
     coverPagesText: '96 صفحة أصلية',
     accent: '#059669',
@@ -1318,7 +1318,7 @@ const SUBJECT_SHOWCASE_CONFIG = {
     title: 'علم الأحياء - الصف الثاني المتوسط',
     gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
     metaBadge: '7 فصول • 21 درساً • 92 ص',
-    coverSrc: './book_images/biology/page_1.jpeg',
+    coverSrc: './book_images/biology/page_1.webp',
     coverAlt: 'غلاف كتاب علم الأحياء',
     coverPagesText: '92 صفحة أصلية',
     accent: '#16a34a',

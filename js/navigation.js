@@ -13,7 +13,7 @@
       title: 'بيئة تعليمية',
       shortTitle: 'المناهج والدروس',
       badge: '9 كتب • 347 درساً',
-      img: './book_images/atmosphere_classroom.jpeg',
+      img: './book_images/atmosphere_classroom.webp',
       accent: '#4f46e5',
       icon: '🎓',
       instruction: 'اختر الكتاب أو المادة الدراسية للدخول في وضع المذاكرة المركّزة'
@@ -23,7 +23,7 @@
       title: 'بنك القواعد',
       shortTitle: 'القواعد والمفاهيم',
       badge: '181 قاعدة • 8 مواد',
-      img: './book_images/atmosphere_library.jpeg',
+      img: './book_images/atmosphere_library.webp',
       accent: '#059669',
       icon: '💡',
       instruction: 'اختر المادة لاستعراض قواعدها وقوانينها ومفاهيمها في وضع تركيز صافٍ'
@@ -33,7 +33,7 @@
       title: 'مركز الامتحانات',
       shortTitle: 'الامتحانات والتدريب',
       badge: '26 نموذجاً • 640 سؤالاً',
-      img: './book_images/atmosphere_exam.jpeg',
+      img: './book_images/atmosphere_exam.webp',
       accent: '#d97706',
       icon: '📝',
       instruction: 'اختر المادة للتدرب على نماذجها الوزارية والشهرية واختباراتها التفاعلية'
@@ -43,7 +43,7 @@
       title: 'المكتبة الرقمية',
       shortTitle: 'المكتبة المصوّرة',
       badge: '9 كتب • 1,251 صفحة',
-      img: './book_images/atmosphere_digital_library.jpeg',
+      img: './book_images/atmosphere_digital_library.webp',
       accent: '#0284c7',
       icon: '📖',
       instruction: 'اختر الكتاب المدرسي لفتح صفحاته الأصلية عالية الدقة مع التكبير والاستماع'

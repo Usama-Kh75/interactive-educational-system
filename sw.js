@@ -1,5 +1,5 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.4.0';
-const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v1';
+const CACHE_NAME = 'interactive-edu-pwa-v7.4.1';
+const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -46,10 +46,10 @@ const ASSETS_TO_CACHE = [
   './icons/icon-512.png',
   './icons/maskable-icon-512.png',
   './icons/icon.svg',
-  './book_images/atmosphere_classroom.jpeg',
-  './book_images/atmosphere_library.jpeg',
-  './book_images/atmosphere_exam.jpeg',
-  './book_images/atmosphere_digital_library.jpeg'
+  './book_images/atmosphere_classroom.webp',
+  './book_images/atmosphere_library.webp',
+  './book_images/atmosphere_exam.webp',
+  './book_images/atmosphere_digital_library.webp'
 ];
 
 // تثبيت Service Worker وتخزين الموارد الأساسية فوراً مع فرض جلب أحدث نسخة بدون كاش
