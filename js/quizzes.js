@@ -897,6 +897,13 @@ async function generateQuizForCurrentLesson() {
     }
   }
 
+  if (targetChapterId && typeof openCustomQuizBuilder === 'function') {
+    await openCustomQuizBuilder(currId, targetChapterId, {
+      lessonIds: lessonId ? [lessonId] : null
+    });
+    return;
+  }
+
   if (targetChapterId) {
     await startChapterQuiz(currId, targetChapterId);
   } else {

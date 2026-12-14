@@ -611,11 +611,11 @@ async function renderStudyView() {
     chapterQuizItem.type = 'button';
     chapterQuizItem.className = 'chapter-quiz-tree-item';
     chapterQuizItem.innerHTML = `
-      <div style="display: flex; align-items: center; gap: 0.4rem;">
-        <span>📝</span>
-        <span style="font-weight: 800;">اختبار ${chap.title}</span>
+      <div style="display: flex; align-items: center; gap: 0.4rem; min-width: 0; flex: 1; line-height: 1.35;">
+        <span style="flex-shrink: 0;">📝</span>
+        <span style="font-weight: 800; min-width: 0; overflow-wrap: anywhere;">اختبار ${chap.title}</span>
       </div>
-      <span class="badge" style="background: #4f46e5; color: #ffffff; font-weight: 800; font-size: 0.65rem; padding: 0.15rem 0.45rem; border-radius: 9999px;">تخصيص 🛠️</span>
+      <span class="badge chapter-quiz-tree-badge">تخصيص 🛠️</span>
     `;
     chapterQuizItem.onclick = (e) => {
       e.stopPropagation();
@@ -1179,11 +1179,16 @@ async function renderCurrentLessonContent(currId, chapters) {
               }
             }
 
+            const qTrimmed = String(qObj.q || '').trim();
+            const qNumMatch = (qDir === 'rtl') ? qTrimmed.match(/^(\d+|[\u0660-\u0669]+)\s*[).\-–]\s+([\s\S]+)$/) : null;
+            const qPromptHtml = qNumMatch
+              ? `<div class="ex-q-prompt-row"><span class="ex-q-num-badge">${qNumMatch[1]}</span><span class="ex-q-body">${useMathFmt ? formatPhysicsMath(qNumMatch[2].trim()) : qNumMatch[2].trim()}</span></div>`
+              : `<div class="ex-q-body">${useMathFmt ? formatPhysicsMath(qTrimmed) : qTrimmed}</div>`;
+            const aTrimmed = String(qObj.a || '').trim();
+
             return `
-              <div style="margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid #f1f5f9;">
-                <div style="font-weight: 700; color: var(--slate-900); font-size: 0.9rem; direction: ${qDir}; text-align: ${qAlign}; line-height: 1.6; white-space: pre-wrap;">
-                  ${useMathFmt ? formatPhysicsMath(qObj.q) : qObj.q}
-                </div>
+              <div class="ex-question-item">
+                <div class="ex-question-prompt" style="direction: ${qDir}; text-align: ${qAlign};">${qPromptHtml}</div>
                 ${(qObj.options && qObj.options.length > 0) ? `
                   <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0 0.2rem; font-size: 0.8rem; direction: ${qDir};">
                     ${qObj.options.map(opt => `<span style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px; color: var(--slate-700); font-weight: 600;">${useMathFmt ? formatPhysicsMath(opt) : opt}</span>`).join('')}
@@ -1199,7 +1204,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                     <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span>✅</span> الحل النموذجي المعتمد والشرح:</span>
                     <button type="button" class="sol-tutor-simplify-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'step_by_step')">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
-                  <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${useMathFmt ? formatPhysicsMath(qObj.a) : qObj.a}</div>
+                  <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed}</div>
                   ${inlineSvgHtml}
                 </div>
               </div>

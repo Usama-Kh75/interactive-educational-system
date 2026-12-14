@@ -6,10 +6,10 @@
 const LEGACY_STORAGE_KEY = 'interactive_educational_system_v2';
 const STORAGE_KEY = 'interactive_edu_state_v1';
 const BUILTIN_CURRICULUM_IDS = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11]);
-const CURRENT_VERSION = '7.4.1';
-const CURRENT_VERSION_LABEL = 'v7.4.1';
-const CURRENT_FEATURES_VERSION = '7.4.0';
-const SYSTEM_VERSION = 'v7.4.1';
+const CURRENT_VERSION = '7.5.0';
+const CURRENT_VERSION_LABEL = 'v7.5.0';
+const CURRENT_FEATURES_VERSION = '7.5.0';
+const SYSTEM_VERSION = 'v7.5.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -298,6 +298,7 @@ function isolateInlineMathHTML(htmlText) {
 
   function stripTrailingPunct(s) {
     while (s.length > 0) {
+      if (/(?:[=<>≤≥≈±×÷+−\-]\s*)(?:\.{3,}|_{3,})$/.test(s)) break;
       if (/[ \t.,:!?'"—–•●▪◆،؛؟]$/.test(s)) {
         if (s.endsWith(';') && /&(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);$/.test(s)) break;
         s = s.slice(0, -1);

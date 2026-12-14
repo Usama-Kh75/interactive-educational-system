@@ -1474,13 +1474,22 @@ img, .atmosphere-img, .atmosphere-visual, .feature-showcase-visual, .feature-sho
 }
 
 .study-icon-btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   padding: 0 !important;
-  font-size: 0.88rem !important;
+  font-size: 0.92rem !important;
   font-weight: 700 !important;
   flex-shrink: 0;
-  border-radius: 7px;
+  border-radius: 8px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+}
+
+.study-icon-btn:hover {
+  background: var(--primary-light);
+  border-color: #c7d2fe;
+  color: var(--primary);
 }
 
 .study-icon-btn.active {
@@ -3930,11 +3939,27 @@ button.chapter-quiz-tree-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   padding: 0.55rem 0.75rem;
   border-top: 1px solid #ddd6fe;
   background: #f5f3ff;
   color: #4338ca;
   font-size: 0.78rem;
+}
+
+.chapter-quiz-tree-badge {
+  background: #4f46e5;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.68rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  line-height: 1.2;
 }
 
 /* 2. الترويسة وأزرار البحث السريع */
@@ -9546,6 +9571,7 @@ body[data-nav-view="study"] #globalContextNavBar {
 }
 
 @media (min-width: 1101px) {
+  html:has(body[data-nav-view="study"]),
   body[data-nav-view="study"] {
     height: 100dvh;
     max-height: 100dvh;
@@ -10682,4 +10708,162 @@ html[data-contrast="high"] .quiz-topic-row {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
+}
+
+/* =========================================================================
+   تحسينات الواجهة وتجربة التمارين وكبسولة الأدوات (v7.5.0)
+   ========================================================================= */
+.header-utility-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+
+.header-utility-capsule .header-theme-btn,
+.header-utility-capsule .header-tool-icon-btn {
+  min-height: 30px;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  color: var(--slate-800);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.header-utility-capsule .header-theme-btn:hover,
+.header-utility-capsule .header-tool-icon-btn:hover {
+  background: var(--primary-light);
+  border-color: #c7d2fe;
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .header-utility-capsule {
+    display: none !important;
+  }
+}
+
+.study-sidebar-footer-actions {
+  padding: 0.55rem 0.65rem;
+  border-top: 1px solid var(--slate-200);
+  background: var(--slate-50);
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.study-sidebar-footer-actions .btn {
+  flex: 1;
+  white-space: nowrap;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0.48rem 0.55rem;
+}
+
+.ex-question-item {
+  margin-bottom: 0.62rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ex-question-item:last-child {
+  margin-bottom: 0.2rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ex-question-prompt {
+  font-weight: 700;
+  color: var(--slate-900);
+  font-size: 0.91rem;
+  line-height: 1.65;
+}
+
+.ex-q-prompt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.ex-q-num-badge {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 0.42rem;
+  margin-top: 0.14rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ex-q-body {
+  white-space: pre-wrap;
+  min-width: 0;
+  flex: 1;
+}
+
+html[data-theme="dark"] .header-utility-capsule {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .header-utility-capsule .header-theme-btn,
+html[data-theme="dark"] .header-utility-capsule .header-tool-icon-btn {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .header-utility-capsule .header-theme-btn:hover,
+html[data-theme="dark"] .header-utility-capsule .header-tool-icon-btn:hover {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: #6366f1;
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .study-icon-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .study-icon-btn:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: #6366f1;
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .study-sidebar-footer-actions {
+  background: #0f172a;
+  border-top-color: #334155;
+}
+
+html[data-theme="dark"] .chapter-quiz-tree-badge {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ex-question-item {
+  border-bottom-color: #1e293b;
+}
+
+html[data-theme="dark"] .ex-question-prompt {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .ex-q-num-badge {
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+  border-color: #4f46e5;
 }

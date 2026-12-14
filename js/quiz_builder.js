@@ -1309,10 +1309,23 @@ window.CustomQuizBuilder = (() => {
     const extracted = extractChapterPools(cId, state.chapterId);
     state.lessons = extracted.lessons;
     state.poolsByLesson = extracted.poolsByLesson;
-    state.selectedLessonIds = new Set(extracted.lessons.map(l => String(l.id)));
 
-    const avail = getSelectedAvailableTotal();
-    state.count = avail > 0 ? Math.min(10, avail) : 0;
+    const validIds = new Set(extracted.lessons.map(l => String(l.id)));
+    if (Array.isArray(options.lessonIds) && options.lessonIds.length > 0) {
+      const matchedIds = options.lessonIds.map(id => String(id)).filter(id => validIds.has(id));
+      state.selectedLessonIds = matchedIds.length > 0 ? new Set(matchedIds) : new Set(validIds);
+    } else {
+      state.selectedLessonIds = new Set(validIds);
+    }
+
+    let avail = getSelectedAvailableTotal();
+    if (avail === 0 && state.selectedLessonIds.size < validIds.size) {
+      // احتياط تلقائي: إذا خلا الدرس المحدد (كمقدمة) من الأسئلة، نُحدّد كامل الفصل
+      state.selectedLessonIds = new Set(validIds);
+      avail = getSelectedAvailableTotal();
+    }
+    const requestedCount = Number(options.count) || 10;
+    state.count = avail > 0 ? Math.min(requestedCount, avail) : 0;
     state.isLoading = false;
     renderBuilderModalUI();
   }

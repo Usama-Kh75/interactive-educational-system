@@ -55,7 +55,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.4.1 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.5.0 ✨</span></h1>
           <p class="brand-author" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -101,20 +101,22 @@
           <span>المنظومات</span>
         </button>
 
-        <!-- زر التبديل السريع للوضع الليلي والنهاري -->
-        <button type="button" class="btn btn-secondary btn-sm header-theme-btn" id="headerThemeToggleBtn" onclick="toggleThemeQuick()" aria-pressed="false" aria-label="تفعيل الوضع الليلي" title="التبديل إلى الوضع الليلي (Alt+Shift+D)">
-          <span aria-hidden="true">🌙</span><span class="header-theme-label">ليلي</span>
-        </button>
+        <div class="header-utility-capsule" role="group" aria-label="أدوات سريعة">
+          <!-- زر التبديل السريع للوضع الليلي والنهاري -->
+          <button type="button" class="btn btn-secondary btn-sm header-theme-btn" id="headerThemeToggleBtn" onclick="toggleThemeQuick()" aria-pressed="false" aria-label="تفعيل الوضع الليلي" title="التبديل إلى الوضع الليلي (Alt+Shift+D)">
+            <span aria-hidden="true">🌙</span><span class="header-theme-label">ليلي</span>
+          </button>
 
-        <!-- زر مركز التقارير السريع -->
-        <button type="button" class="btn btn-secondary btn-sm header-tool-icon-btn" onclick="openReportsCenterModal('progress')" aria-label="مركز التقارير والتصدير" title="مركز التقارير والتصدير">
-          <span aria-hidden="true">📊</span>
-        </button>
+          <!-- زر مركز التقارير السريع -->
+          <button type="button" class="btn btn-secondary btn-sm header-tool-icon-btn" onclick="openReportsCenterModal('progress')" aria-label="مركز التقارير والتصدير" title="مركز التقارير والتصدير">
+            <span aria-hidden="true">📊</span>
+          </button>
 
-        <!-- زر الإعدادات -->
-        <button type="button" class="btn btn-secondary btn-sm header-tool-icon-btn" id="tabBtn-settings" onclick="NavManager.navigate({ view: 'settings' })" aria-label="الإعدادات" title="الإعدادات وإمكانية الوصول">
-          <span aria-hidden="true">⚙️</span>
-        </button>
+          <!-- زر الإعدادات -->
+          <button type="button" class="btn btn-secondary btn-sm header-tool-icon-btn" id="tabBtn-settings" onclick="NavManager.navigate({ view: 'settings' })" aria-label="الإعدادات" title="الإعدادات وإمكانية الوصول">
+            <span aria-hidden="true">⚙️</span>
+          </button>
+        </div>
 
         <!-- أزرار سريعة مصغرة للجوال -->
         <div class="mobile-header-actions">
@@ -390,12 +392,12 @@
           <div class="panel-body" id="chaptersTreeContainer">
             <!-- فصول ودروس المنهج -->
           </div>
-          <div style="padding: 0.75rem; border-top: 1px solid var(--slate-200); background: var(--slate-50); display: flex; flex-direction: column; gap: 0.4rem;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="closeMobileStudyDrawers(false); generateQuizForCurrentLesson();" style="width: 100%;">
-              ⚡ اختبار فوري على هذا الدرس
+          <div class="study-sidebar-footer-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="closeMobileStudyDrawers(false); generateQuizForCurrentLesson();" title="إنشاء اختبار مخصص لهذا الدرس أو الفصل (حل تفاعلي أو طباعة A4)">
+              📝 اختبار هذا الدرس
             </button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="closeMobileStudyDrawers(false); switchTab('grammar');" style="width: 100%;">
-              💡 استعراض القواعد المهمة
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeMobileStudyDrawers(false); switchTab('grammar');" title="استعراض القواعد والقوانين المهمة">
+              💡 القواعد
             </button>
           </div>
         </div>
@@ -651,7 +653,7 @@
                 <span>📑</span> نماذج الامتحانات السابقة وحلولها
               </button>
               <button type="button" class="past-exams-subnav-btn" id="btnSubtabInteractive" onclick="switchExamSubtab('interactive')">
-                <span>⚡</span> الاختبار التدريبي الفوري
+                <span>📝</span> اختبارات الفصول (تفاعلي وورقي)
               </button>
             </div>
           </div>
@@ -667,7 +669,7 @@
       <div id="examsFocusedHeader" class="focused-section-bar">
         <div class="focused-section-title-col">
           <h2 id="examsFocusedTitle">📝 مركز امتحانات المادة</h2>
-          <p id="examsFocusedSubtitle">نماذج وزارية وشهرية بالحلول النموذجية واختبار تدريبي فوري</p>
+          <p id="examsFocusedSubtitle">نماذج وزارية وشهرية بالحلول النموذجية واختبارات الفصول (تفاعلي وورقي A4)</p>
         </div>
         <div class="focused-section-tools">
           <button type="button" class="btn btn-secondary btn-sm" id="examsFocusedVoiceStudioBtn" onclick="openVoiceStudioModal()" style="display: none; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.78rem; font-weight: 700;">
@@ -678,7 +680,7 @@
               <span>📑</span> نماذج الامتحانات السابقة
             </button>
             <button type="button" class="past-exams-subnav-btn" id="btnSubtabInteractiveFocused" onclick="switchExamSubtab('interactive')">
-              <span>⚡</span> الاختبار التدريبي الفوري
+              <span>📝</span> اختبارات الفصول (تفاعلي وورقي)
             </button>
           </div>
         </div>
@@ -756,9 +758,9 @@
               <div style="display: inline-flex; align-items: center; gap: 0.35rem; background: var(--primary-light); color: var(--primary); padding: 0.15rem 0.55rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; margin-bottom: 0.25rem;">
                 <span>🎯</span> بنك الاختبارات التفاعلية المنهجية (10+ أسئلة لكل فصل)
               </div>
-              <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--slate-900); margin: 0;">الاختبار التفاعلي المنهجي الشامل</h2>
+              <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--slate-900); margin: 0;">اختبارات الفصول التفاعلية والورقية</h2>
               <p style="font-size: 0.8rem; color: var(--slate-500); margin: 0.15rem 0 0;" id="examSubtitle">
-                اختر المادة والفصل لمباشرة الاختبار الذكي مع التصحيح الفوري والمؤقت
+                اختر المادة والفصل للحل المباشر على الشاشة أو تخصيص الصعوبة وطباعة ورقة (A4)
               </p>
             </div>
             <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
@@ -1048,7 +1050,7 @@
                 <div style="font-size: 0.75rem; color: var(--slate-500);">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
               </div>
             </div>
-            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.4.1</span>
+            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.5.0</span>
           </div>
           
           <p style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.6; margin-bottom: 1rem;">
@@ -1073,7 +1075,7 @@
         <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem; font-size: 0.8rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
             <span style="font-weight: 700; color: var(--slate-800);">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.4.1</span>
+            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.5.0</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; color: var(--slate-600);">
             <span>المهندس المعد للنظام:</span>
@@ -1103,7 +1105,7 @@
       <div style="font-weight: 700; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
         <span style="display: inline-block; width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v7.4.1</span>
+        <span class="version-badge" id="footerVersionBadge">v7.5.0</span>
       </div>
       <div style="font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 0.35rem 1rem; border-radius: 9999px; border: 1px solid rgba(79, 70, 229, 0.2);">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1630,7 +1632,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.4.1</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.5.0</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" onclick="dismissUpdateBanner()" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1658,13 +1660,13 @@
         <button type="button" onclick="closeWhatsNewModal()" aria-label="إغلاق نافذة ما الجديد" style="position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(255,255,255,0.18); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.4.1؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.5.0؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.4.1</span>
+          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.5.0</span>
         </div>
       </div>
 
