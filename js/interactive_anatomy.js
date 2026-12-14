@@ -40,20 +40,14 @@ window.InteractiveAnatomyEngine = (() => {
   }
 
   function subjectKeyFromInput(currIdOrKey) {
+    if (typeof SubjectRegistry !== 'undefined') {
+      return SubjectRegistry.resolveKey(currIdOrKey, null);
+    }
     if (typeof currIdOrKey === 'string') {
       const k = currIdOrKey.toLowerCase().trim();
       if (k === 'arabic_p1' || k === 'arabic_p2') return 'arabic';
       return k;
     }
-    const id = Number(currIdOrKey);
-    if (id === 7) return 'physics';
-    if (id === 11) return 'biology';
-    if (id === 10) return 'chemistry';
-    if (id === 4 || id === 5) return 'arabic';
-    if (id === 3) return 'english';
-    if (id === 6) return 'islamic';
-    if (id === 8) return 'math';
-    if (id === 9) return 'social';
     return null;
   }
 

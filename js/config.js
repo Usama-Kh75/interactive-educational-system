@@ -5,11 +5,1025 @@
 
 const LEGACY_STORAGE_KEY = 'interactive_educational_system_v2';
 const STORAGE_KEY = 'interactive_edu_state_v1';
-const BUILTIN_CURRICULUM_IDS = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11]);
-const CURRENT_VERSION = '7.8.2';
-const CURRENT_VERSION_LABEL = 'v7.8.2';
+// سجل المواد التسعة الموحّد (المصدر الوحيد للحقيقة - المرحلة 3)
+const SUBJECT_REGISTRY = Object.freeze([
+  {
+    id: 3,
+    key: 'english',
+    aliases: ['3', 'en', 'english'],
+    grammarMode: 'en',
+    examMode: 'en',
+    examBtnId: 'btnExamSubjectEn',
+    navBtnClass: 'eng-btn',
+    curriculaTabId: 3,
+    curriculaTabClass: 'eng',
+    isPrimaryGroup: true,
+    isEnglish: true,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'اللغة الإنجليزية - الثاني متوسط (English for Iraq)',
+    subject: 'English',
+    shortName: 'اللغة الإنجليزية',
+    compactLabel: 'الإنجليزية',
+    navLabel: 'اللغة الإنجليزية',
+    tabLabel: 'اللغة الإنجليزية',
+    quizLabel: 'اللغة الإنجليزية (English for Iraq)',
+    quizOptionLabel: '📘 اللغة الإنجليزية (English for Iraq)',
+    searchOptionLabel: '📘 اللغة الإنجليزية',
+    studyOptionLabel: '📘 اللغة الإنجليزية',
+    libraryOptionLabel: '📘 اللغة الإنجليزية (English for Iraq)',
+    auditName: 'اللغة الإنجليزية (English for Iraq)',
+    auditShortName: 'اللغة الإنجليزية',
+    flashcardsName: 'اللغة الإنجليزية',
+    showcaseTitle: 'اللغة الإنجليزية - الثاني متوسط (English for Iraq)',
+    bookName: "كتاب اللغة الإنجليزية (Student's Book)",
+    activityBookName: 'كراس النشاط (Activity Book)',
+    studyBookLabel: 'كتاب الطالب المعتمد',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '📘',
+    groupIcon: '📘',
+    diagramIcon: '📘',
+    quickBadge: 'English',
+    tabBadge: 'English',
+    quickSummary: '10 وحدات • 84 درساً • 120+127 ص',
+    gradeBadge: 'الصف الثاني متوسط • English for Iraq',
+    metaBadge: '10 وحدات • 84 درساً • 120+127 ص',
+    coverSrc: './book_images/page_1.webp',
+    coverAlt: 'غلاف كتاب اللغة الإنجليزية',
+    coverPagesText: '120 + 127 صفحة',
+    colors: {
+      accent: '#4f46e5',
+      accentText: '#4338ca',
+      accentDark: '#3730a3',
+      soft: '#eef2ff',
+      border: '#c7d2fe',
+      tabBadgeBg: '#e0e7ff',
+      tabBadgeText: '#4338ca'
+    },
+    image_folder: '',
+    defaultBookPage: 4,
+    defaultBookType: 'student',
+    pagesCount: 120,
+    activityPagesCount: 127,
+    actualDiskImages: 247,
+    description: 'المنهج الرسمي المعتمد لوزارة التربية متضمناً كافة الوحدات والقصص والقواعد والنصوص مع القراءة الصوتية.',
+    showcaseDescription: 'منهاج تفاعلي متكامل لكتاب الطالب وكراس النشاط بالصوت البشري الفصيح، مع التتبع المتزامن جملةً بجملة، وبنك القواعد النحوية الشامل (43 قاعدة)، ونماذج الامتحانات الوزارية والشهرية وحلولها النموذجية.',
+    scripts: ['curriculum_data.js'],
+    globalKey: 'CURRICULUM_DATA',
+    rulesKey: 'GRAMMAR_RULES',
+    examsGlobalKey: 'PAST_EXAMS_DATABASE',
+    diagramsScript: 'curriculum_diagrams_english.js',
+    diagramsGlobalKey: 'ENGLISH_DIAGRAMS',
+    diagramsLabel: 'المخططات والبطاقات المتجهية للغة الإنجليزية',
+    topicCardsKey: 'TOPIC_CARDS',
+    metaChaptersCount: 10,
+    metaLessonsCount: 84,
+    metaRulesCount: 43,
+    grammar: {
+      btnLabel: '📘 الإنجليزية (43)',
+      switcherLabel: '📘 اللغة الإنجليزية (43)',
+      cardBadge: '43 قاعدة',
+      cardMeta: 'الأزمنة والوظائف اللغوية',
+      cardTitle: 'اللغة الإنجليزية',
+      sectionTitle: '💡 المرجع الشامل لقواعد اللغة الإنجليزية والوظائف اللغوية',
+      sectionSubtitle: 'شرح وافٍ لكافة القواعد المقررة بالمنهج مع الصيغ النحوية، الأمثلة المنطوقة، وتدريبات الفهم الفورية.',
+      searchPlaceholder: 'ابحث في القواعد والأزمنة (مثلاً: Past, Present, Future, since, passive)...'
+    },
+    exams: {
+      btnLabel: '📘 مادة اللغة الإنجليزية (5 نماذج)',
+      switcherLabel: '📘 اللغة الإنجليزية (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: 'وزاري وفصلي + اختبار تفاعلي',
+      cardTitle: 'اللغة الإنجليزية',
+      focusedTitle: '📘 مركز امتحانات اللغة الإنجليزية',
+      modelsCount: 5
+    },
+    flashcards: { promptStyle: 'english', approxCards: '1,240+' }
+  },
+  {
+    id: 4,
+    key: 'arabic',
+    aliases: ['4', 'ar', 'arabic', 'arabic_p1'],
+    grammarMode: 'ar',
+    examMode: 'ar',
+    examBtnId: 'btnExamSubjectAr',
+    navBtnClass: 'ar1-btn',
+    curriculaTabId: 'arabic',
+    curriculaTabClass: 'arab',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: true,
+    activePartNum: 1,
+    isScientificFormula: false,
+    name: 'اللغة العربية (الجزء الأول) - الثاني متوسط',
+    subject: 'اللغة العربية',
+    shortName: 'العربية (الجزء 1)',
+    compactLabel: 'العربية ج1',
+    navLabel: 'اللغة العربية (الجزء 1)',
+    tabLabel: 'اللغة العربية',
+    quizLabel: 'اللغة العربية - الجزء الأول',
+    quizOptionLabel: '📙 اللغة العربية - الجزء الأول',
+    searchOptionLabel: '📙 اللغة العربية - ج1',
+    studyOptionLabel: '📙 العربية — الجزء الأول',
+    libraryOptionLabel: '📙 اللغة العربية - الجزء الأول (136 صفحة)',
+    auditName: 'اللغة العربية (الجزء الأول)',
+    auditShortName: 'العربية ج1',
+    flashcardsName: 'اللغة العربية (ج1)',
+    showcaseTitle: 'كتاب اللغة العربية (الجزء الأول)',
+    bookName: 'كتاب اللغة العربية (الجزء الأول)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب العربية (الجزء الأول)',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '📙',
+    groupIcon: '📚',
+    diagramIcon: '🖋️',
+    quickBadge: 'كتاب 1',
+    tabBadge: 'كتابان',
+    quickSummary: '10 وحدات • 40 درساً • 136 ص',
+    gradeBadge: 'الصف الثاني متوسط • الكورس الأول',
+    metaBadge: '10 وحدات • 40 درساً • 136 ص',
+    coverSrc: './book_images/arabic_p1/page_1.webp',
+    coverAlt: 'غلاف كتاب اللغة العربية - الجزء الأول',
+    coverPagesText: '136 صفحة أصلية',
+    colors: {
+      accent: '#059669',
+      accentText: '#059669',
+      accentDark: '#064e3b',
+      soft: '#ecfdf5',
+      border: '#a7f3d0',
+      tabBadgeBg: '#d1fae5',
+      tabBadgeText: '#065f46'
+    },
+    image_folder: 'arabic_p1',
+    defaultBookPage: 1,
+    defaultBookType: 'student',
+    pagesCount: 136,
+    activityPagesCount: null,
+    actualDiskImages: 136,
+    description: 'المنهج الرسمي المعتمد لكتاب اللغة العربية (الجزء الأول): المطالعة والنصوص القرآنية والأدبية، قواعد اللغة العربية، الإملاء، والخط والتعبير مع القراءة الصوتية وعارض الصفحات الأصلية.',
+    showcaseDescription: 'المطالعة والنصوص القرآنية والأدبية، علامات الإعراب الأصلية والفرعية، الأسماء الخمسة، الميزان الصرفي، اللازم والمتعدي، نائب الفاعل، المفعول فيه، المفعول المطلق، الحال، والاستثناء بـ إلا مع 70 بطاقة تمارين و255 سؤالاً محلولاً.',
+    scripts: ['curriculum_data_arabic.js'],
+    globalKey: 'ARABIC_CURRICULUM_P1',
+    rulesKey: 'ARABIC_GRAMMAR_RULES',
+    examsGlobalKey: 'ARABIC_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_arabic.js',
+    diagramsGlobalKey: 'ARABIC_DIAGRAMS',
+    diagramsLabel: 'المخططات النحوية والإملائية للغة العربية',
+    topicCardsKey: 'ARABIC_TOPIC_CARDS',
+    metaChaptersCount: 10,
+    metaLessonsCount: 40,
+    metaRulesCount: 18,
+    grammar: {
+      btnLabel: '📙 العربية (18)',
+      switcherLabel: '📙 اللغة العربية (18)',
+      cardBadge: '18 قاعدة',
+      cardMeta: 'النحو والصرف والإملاء (الجزآن)',
+      cardTitle: 'اللغة العربية',
+      sectionTitle: '💡 المرجع الشامل لقواعد اللغة العربية (الجزء الأول والثاني)',
+      sectionSubtitle: 'شرح وافٍ لكافة القواعد النحوية والصرفية المقررة مع الضوابط والشواهد الإعرابية المعتمدة.',
+      searchPlaceholder: 'ابحث في القواعد النحوية والصرفية (مثلاً: الميزان الصرفي، الأسماء الخمسة، النداء، الفاعل)...'
+    },
+    exams: {
+      btnLabel: '📙 مادة اللغة العربية (4 نماذج)',
+      switcherLabel: '📙 اللغة العربية (4 نماذج)',
+      cardBadge: '4 نماذج',
+      cardMeta: 'القواعد والمطالعة والإملاء',
+      cardTitle: 'اللغة العربية',
+      focusedTitle: '📚 مركز امتحانات اللغة العربية',
+      modelsCount: 4
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '490+' }
+  },
+  {
+    id: 5,
+    key: 'arabic',
+    aliases: ['5', 'arabic_p2'],
+    grammarMode: 'ar',
+    examMode: 'ar',
+    examBtnId: 'btnExamSubjectAr',
+    navBtnClass: 'ar2-btn',
+    curriculaTabId: 'arabic',
+    curriculaTabClass: 'arab',
+    isPrimaryGroup: false,
+    isEnglish: false,
+    isArabic: true,
+    activePartNum: 2,
+    isScientificFormula: false,
+    name: 'اللغة العربية (الجزء الثاني) - الثاني متوسط',
+    subject: 'اللغة العربية',
+    shortName: 'العربية (الجزء 2)',
+    compactLabel: 'العربية ج2',
+    navLabel: 'اللغة العربية (الجزء 2)',
+    tabLabel: 'العربية (الجزء 2)',
+    quizLabel: 'اللغة العربية - الجزء الثاني',
+    quizOptionLabel: '📙 اللغة العربية - الجزء الثاني',
+    searchOptionLabel: '📗 اللغة العربية - ج2',
+    studyOptionLabel: '📗 العربية — الجزء الثاني',
+    libraryOptionLabel: '📙 اللغة العربية - الجزء الثاني (136 صفحة)',
+    auditName: 'اللغة العربية (الجزء الثاني)',
+    auditShortName: 'العربية ج2',
+    flashcardsName: 'اللغة العربية (ج2)',
+    showcaseTitle: 'كتاب اللغة العربية (الجزء الثاني)',
+    bookName: 'كتاب اللغة العربية (الجزء الثاني)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب العربية (الجزء الثاني)',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '📗',
+    groupIcon: '📚',
+    diagramIcon: '🖋️',
+    quickBadge: 'كتاب 2',
+    tabBadge: 'كتابان',
+    quickSummary: '10 وحدات • 40 درساً • 136 ص',
+    gradeBadge: 'الصف الثاني متوسط • الكورس الثاني',
+    metaBadge: '10 وحدات • 40 درساً • 136 ص',
+    coverSrc: './book_images/arabic_p2/page_1.webp',
+    coverAlt: 'غلاف كتاب اللغة العربية - الجزء الثاني',
+    coverPagesText: '136 صفحة أصلية',
+    colors: {
+      accent: '#16a34a',
+      accentText: '#16a34a',
+      accentDark: '#064e3b',
+      soft: '#f0fdf4',
+      border: '#bbf7d0',
+      tabBadgeBg: '#dcfce7',
+      tabBadgeText: '#15803d'
+    },
+    image_folder: 'arabic_p2',
+    defaultBookPage: 1,
+    defaultBookType: 'student',
+    pagesCount: 136,
+    activityPagesCount: null,
+    actualDiskImages: 136,
+    description: 'المنهج الرسمي المعتمد لكتاب اللغة العربية (الجزء الثاني): نصوص الفداء والإحسان والربيع وإرادة الحياة، وقواعد النداء والاستفهام والمضارع والمثنى والجموع والمقصور والمنقوص والممدود والممنوع من الصرف.',
+    showcaseDescription: 'نصوص الفداء، سورة الرحمن، نساء في القمة، الربيع، إرادة الحياة، النداء، الاستفهام، بناء المضارع، المثنى، جمع المذكر والمؤنث والتكسير، المقصور والمنقوص والممدود، والممنوع من الصرف مع 70 بطاقة تمارين و142 سؤالاً محلولاً.',
+    scripts: ['curriculum_data_arabic.js'],
+    globalKey: 'ARABIC_CURRICULUM_P2',
+    rulesKey: 'ARABIC_GRAMMAR_RULES',
+    examsGlobalKey: 'ARABIC_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_arabic.js',
+    diagramsGlobalKey: 'ARABIC_DIAGRAMS',
+    diagramsLabel: 'المخططات النحوية والإملائية للغة العربية',
+    topicCardsKey: 'ARABIC_TOPIC_CARDS',
+    metaChaptersCount: 10,
+    metaLessonsCount: 40,
+    metaRulesCount: 0,
+    grammar: {
+      btnLabel: '📙 العربية (18)',
+      switcherLabel: '📙 اللغة العربية (18)',
+      cardBadge: '18 قاعدة',
+      cardMeta: 'النحو والصرف والإملاء (الجزآن)',
+      cardTitle: 'اللغة العربية',
+      sectionTitle: '💡 المرجع الشامل لقواعد اللغة العربية (الجزء الأول والثاني)',
+      sectionSubtitle: 'شرح وافٍ لكافة القواعد النحوية والصرفية المقررة مع الضوابط والشواهد الإعرابية المعتمدة.',
+      searchPlaceholder: 'ابحث في القواعد النحوية والصرفية (مثلاً: الميزان الصرفي، الأسماء الخمسة، النداء، الفاعل)...'
+    },
+    exams: {
+      btnLabel: '📙 مادة اللغة العربية (4 نماذج)',
+      switcherLabel: '📙 اللغة العربية (4 نماذج)',
+      cardBadge: '4 نماذج',
+      cardMeta: 'القواعد والمطالعة والإملاء',
+      cardTitle: 'اللغة العربية',
+      focusedTitle: '📚 مركز امتحانات اللغة العربية',
+      modelsCount: 4
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '380+' }
+  },
+  {
+    id: 6,
+    key: 'islamic',
+    aliases: ['6', 'is', 'islamic'],
+    grammarMode: 'is',
+    examMode: 'is',
+    examBtnId: 'btnExamSubjectIs',
+    navBtnClass: 'is-btn',
+    curriculaTabId: 6,
+    curriculaTabClass: 'islamic',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'التربية الإسلامية - الثاني متوسط',
+    subject: 'التربية الإسلامية',
+    shortName: 'التربية الإسلامية',
+    compactLabel: 'الإسلامية',
+    navLabel: 'التربية الإسلامية',
+    tabLabel: 'التربية الإسلامية',
+    quizLabel: 'التربية الإسلامية وأحكام التلاوة',
+    quizOptionLabel: '🕌 التربية الإسلامية وأحكام التلاوة',
+    searchOptionLabel: '🕌 التربية الإسلامية',
+    studyOptionLabel: '🕌 التربية الإسلامية',
+    libraryOptionLabel: '🕌 التربية الإسلامية (120 صفحة)',
+    auditName: 'التربية الإسلامية والقرآن الكريم',
+    auditShortName: 'التربية الإسلامية',
+    flashcardsName: 'التربية الإسلامية',
+    showcaseTitle: 'التربية الإسلامية والقرآن الكريم - الثاني متوسط',
+    bookName: 'كتاب التربية الإسلامية',
+    activityBookName: null,
+    studyBookLabel: 'كتاب التربية الإسلامية',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '🕌',
+    groupIcon: '🕌',
+    diagramIcon: '🕌',
+    quickBadge: 'معتمد',
+    tabBadge: '120 ص',
+    quickSummary: '6 وحدات • 31 درساً • 120 ص',
+    gradeBadge: 'الصف الثاني متوسط • المنهج المعتمد',
+    metaBadge: '6 وحدات • 31 درساً • 120 ص',
+    coverSrc: './book_images/islamic/page_1.webp',
+    coverAlt: 'غلاف كتاب التربية الإسلامية',
+    coverPagesText: '120 صفحة أصلية',
+    colors: {
+      accent: '#0d9488',
+      accentText: '#0d9488',
+      accentDark: '#115e59',
+      soft: '#f0fdfa',
+      border: '#99f6e4',
+      tabBadgeBg: '#ccfbf1',
+      tabBadgeText: '#0f766e'
+    },
+    image_folder: 'islamic',
+    defaultBookPage: 4,
+    defaultBookType: 'student',
+    pagesCount: 120,
+    activityPagesCount: null,
+    actualDiskImages: 120,
+    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب التربية الإسلامية: أحكام التلاوة والمد العارض للسكون، السور الكريمة (النبأ، القيامة، المزمل، الجمعة، والصف)، الأحاديث النبوية، العقيدة والمعجزات، فقه الصلاة والجماعة والليل والآيات والصوم والسجود، السيرة النبوية والتراجم، ومكارم الأخلاق والتهذيب.',
+    showcaseDescription: 'أحكام التلاوة والمد العارض للسكون، السور الكريمة (النبأ، القيامة، المزمل، الجمعة، الصف)، الأحاديث النبوية الشريفة، العقيدة والمعجزات، فقه الصلاة والصوم، السيرة النبوية والتراجم، ومكارم الأخلاق والتهذيب.',
+    scripts: ['curriculum_data_islamic.js'],
+    globalKey: 'ISLAMIC_CURRICULUM',
+    rulesKey: 'ISLAMIC_RULES',
+    examsGlobalKey: 'ISLAMIC_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_islamic.js',
+    diagramsGlobalKey: 'ISLAMIC_DIAGRAMS',
+    diagramsLabel: 'المخططات التوضيحية للتربية الإسلامية',
+    topicCardsKey: 'ISLAMIC_TOPIC_CARDS',
+    metaChaptersCount: 6,
+    metaLessonsCount: 31,
+    metaRulesCount: 15,
+    grammar: {
+      btnLabel: '🕌 الإسلامية (15)',
+      switcherLabel: '🕌 التربية الإسلامية (15)',
+      cardBadge: '15 حكماً',
+      cardMeta: 'التلاوة والعقيدة والفقه والآداب',
+      cardTitle: 'التربية الإسلامية',
+      sectionTitle: '🕌 المرجع الشامل لأحكام التلاوة والضوابط الشرعية',
+      sectionSubtitle: 'المرجع الوافي لأحكام التلاوة والتجويد، العقيدة، الحديث الشريف، الفقه، والآداب المقررة في منهج التربية الإسلامية.',
+      searchPlaceholder: 'ابحث في أحكام التلاوة والآداب والقواعد الفقهية (مثلاً: المد العارض، الصلاة، المعجزة)...'
+    },
+    exams: {
+      btnLabel: '🕌 مادة التربية الإسلامية (4 نماذج)',
+      switcherLabel: '🕌 التربية الإسلامية (4 نماذج)',
+      cardBadge: '4 نماذج',
+      cardMeta: 'القرآن والحديث والفقه والسيرة',
+      cardTitle: 'التربية الإسلامية',
+      focusedTitle: '🕌 مركز امتحانات التربية الإسلامية',
+      modelsCount: 4
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '240+' }
+  },
+  {
+    id: 7,
+    key: 'physics',
+    aliases: ['7', 'phy', 'physics'],
+    grammarMode: 'phy',
+    examMode: 'phy',
+    examBtnId: 'btnExamSubjectPhy',
+    navBtnClass: 'phy-btn',
+    curriculaTabId: 7,
+    curriculaTabClass: 'physics',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: true,
+    name: 'الفيزياء - الثاني متوسط',
+    subject: 'الفيزياء',
+    shortName: 'الفيزياء',
+    compactLabel: 'الفيزياء',
+    navLabel: 'الفيزياء',
+    tabLabel: 'الفيزياء',
+    quizLabel: 'مادة الفيزياء',
+    quizOptionLabel: '⚛️ مادة الفيزياء (6 فصول)',
+    searchOptionLabel: '⚛️ الفيزياء',
+    studyOptionLabel: '⚛️ الفيزياء',
+    libraryOptionLabel: '⚛️ الفيزياء (88 صفحة)',
+    auditName: 'الفيزياء - الثاني متوسط',
+    auditShortName: 'الفيزياء',
+    flashcardsName: 'الفيزياء',
+    showcaseTitle: 'الفيزياء - الصف الثاني المتوسط',
+    bookName: 'كتاب الفيزياء (الصف الثاني المتوسط)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب الفيزياء',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '⚛️',
+    groupIcon: '⚛️',
+    diagramIcon: '⚛️',
+    quickBadge: 'معتمد',
+    tabBadge: '88 ص',
+    quickSummary: '3 وحدات • 6 فصول • 88 ص',
+    gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
+    metaBadge: '6 فصول • 20 درساً • 88 ص',
+    coverSrc: './book_images/physics/page_1.webp',
+    coverAlt: 'غلاف كتاب الفيزياء',
+    coverPagesText: '88 صفحة أصلية',
+    colors: {
+      accent: '#0284c7',
+      accentText: '#0284c7',
+      accentDark: '#075985',
+      soft: '#f0f9ff',
+      border: '#7dd3fc',
+      tabBadgeBg: '#e0f2fe',
+      tabBadgeText: '#0369a1'
+    },
+    image_folder: 'physics',
+    defaultBookPage: 5,
+    defaultBookType: 'student',
+    pagesCount: 88,
+    activityPagesCount: null,
+    actualDiskImages: 88,
+    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الفيزياء: الحركة والقوة، قوانين الحركة لنيوتن والجاذبية، الشغل والقدرة والطاقة، الآلات البسيطة والعتلات، الحركة الموجية والصوت، والضوء والمرايا والعدسات مع القراءة الصوتية وعارض الصفحات الأصلية.',
+    showcaseDescription: 'الحركة والقوة، قوانين نيوتن والجاذبية، الشغل والقدرة والطاقة، الآلات البسيطة والعتلات، الحركة الموجية والصوت والصدى، والضوء والمرايا والعدسات مع 60 بطاقة تمارين و259 مسألة محلولة و15 لوحة علمية متجهة.',
+    scripts: ['curriculum_data_physics.js'],
+    globalKey: 'PHYSICS_CURRICULUM',
+    rulesKey: 'PHYSICS_RULES',
+    examsGlobalKey: 'PHYSICS_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_physics.js',
+    diagramsGlobalKey: 'PHYSICS_DIAGRAMS',
+    diagramsLabel: 'رسوم الفيزياء التوضيحية',
+    topicCardsKey: 'PHYSICS_TOPIC_CARDS',
+    metaChaptersCount: 6,
+    metaLessonsCount: 20,
+    metaRulesCount: 18,
+    grammar: {
+      btnLabel: '⚛️ الفيزياء (18)',
+      switcherLabel: '⚛️ الفيزياء (18)',
+      cardBadge: '18 قانوناً',
+      cardMeta: 'الحركة، الشغل، الآلات، الصوت والضوء',
+      cardTitle: 'الفيزياء',
+      sectionTitle: '⚛️ المرجع الشامل لقوانين ومفاهيم الفيزياء (الصف الثاني المتوسط)',
+      sectionSubtitle: 'المرجع الأساسي لقوانين الحركة والقوة، الشغل والقدرة والطاقة، الآلات البسيطة، الموجات والصوت، والضوء والمرايا والعدسات.',
+      searchPlaceholder: 'ابحث في قوانين ومفاهيم الفيزياء (مثلاً: نيوتن، الشغل، القدرة، العتلات، الصدى، الانكسار)...'
+    },
+    exams: {
+      btnLabel: '⚛️ مادة الفيزياء (5 نماذج معتمدة)',
+      switcherLabel: '⚛️ الفيزياء (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: 'مسائل وتعاليل وقوانين الحركة والضوء',
+      cardTitle: 'الفيزياء',
+      focusedTitle: '⚛️ مركز امتحانات الفيزياء',
+      modelsCount: 5
+    },
+    flashcards: { promptStyle: 'formula', approxCards: '400+' }
+  },
+  {
+    id: 8,
+    key: 'math',
+    aliases: ['8', 'math'],
+    grammarMode: 'math',
+    examMode: 'math',
+    examBtnId: 'btnExamSubjectMath',
+    navBtnClass: 'math-btn',
+    curriculaTabId: 8,
+    curriculaTabClass: 'math',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: true,
+    name: 'الرياضيات - الثاني متوسط',
+    subject: 'الرياضيات',
+    shortName: 'الرياضيات',
+    compactLabel: 'الرياضيات',
+    navLabel: 'الرياضيات',
+    tabLabel: 'الرياضيات',
+    quizLabel: 'مادة الرياضيات',
+    quizOptionLabel: '📐 مادة الرياضيات (7 فصول)',
+    searchOptionLabel: '📐 الرياضيات',
+    studyOptionLabel: '📐 الرياضيات',
+    libraryOptionLabel: '📐 الرياضيات (كتاب موحد - 196 صفحة)',
+    auditName: 'الرياضيات - الثاني متوسط',
+    auditShortName: 'الرياضيات',
+    flashcardsName: 'الرياضيات',
+    showcaseTitle: 'الرياضيات - الصف الثاني المتوسط',
+    bookName: 'كتاب الرياضيات الموحد (الصف الثاني المتوسط)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب الرياضيات المعتمد',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '📐',
+    groupIcon: '📐',
+    diagramIcon: '📐',
+    quickBadge: 'معتمد',
+    tabBadge: '7 فصول',
+    quickSummary: '7 فصول • 51 درساً • 17 رسماً SVG',
+    gradeBadge: 'الصف الثاني متوسط • كتاب موحد',
+    metaBadge: '7 فصول • 51 درساً • 17 لوحة SVG',
+    coverSrc: './book_images/math/page_1.webp',
+    coverAlt: 'غلاف كتاب الرياضيات',
+    coverPagesText: '196 صفحة أصلية',
+    colors: {
+      accent: '#7e22ce',
+      accentText: '#7e22ce',
+      accentDark: '#581c87',
+      soft: '#faf5ff',
+      border: '#d8b4fe',
+      tabBadgeBg: '#f3e8ff',
+      tabBadgeText: '#7e22ce'
+    },
+    image_folder: 'math',
+    defaultBookPage: 4,
+    defaultBookType: 'student',
+    pagesCount: 196,
+    activityPagesCount: null,
+    actualDiskImages: 196,
+    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الرياضيات الموحد (7 فصول كاملة • 196 صفحة أصلية): الأعداد النسبية، الأعداد الحقيقية، الحدوديات والمقادير الجبرية، المعادلات والمتباينات، الهندسة والقياس، الهندسة الإحداثية، والإحصاء والاحتمالات مع 17 لوحة هندسية وبيانية SVG وبنك القوانين والنظريات ونماذج الامتحانات والحلول النموذجية الشاملة.',
+    showcaseDescription: 'الأعداد النسبية والحقيقية، الحدوديات والمقادير الجبرية، المعادلات والمتباينات، الهندسة والقياس، الهندسة الإحداثية، والإحصاء والاحتمالات مع 218 بطاقة تمارين و635 سؤالاً محلولاً و17 لوحة هندسية وبيانية SVG.',
+    scripts: ['curriculum_data_math.js'],
+    globalKey: 'MATH_CURRICULUM',
+    rulesKey: 'MATH_RULES',
+    examsGlobalKey: 'MATH_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_math.js',
+    diagramsGlobalKey: 'MATH_DIAGRAMS',
+    diagramsLabel: 'الرسوم الهندسية والبيانية للرياضيات',
+    topicCardsKey: null,
+    metaChaptersCount: 7,
+    metaLessonsCount: 51,
+    metaRulesCount: 22,
+    grammar: {
+      btnLabel: '📐 الرياضيات (22)',
+      switcherLabel: '📐 الرياضيات (22)',
+      cardBadge: '22 نظرية',
+      cardMeta: 'الجبر، الهندسة، الإحداثيات، الإحصاء',
+      cardTitle: 'الرياضيات',
+      sectionTitle: '📐 المرجع الشامل لقوانين ونظريات الرياضيات (الصف الثاني المتوسط)',
+      sectionSubtitle: 'المرجع الأساسي لقوانين الأعداد والعمليات، الجبر والتحليل، حل المعادلات والمتباينات، نظريات الهندسة والمثلثات والمجسمات، الهندسة الإحداثية، والإحصاء والاحتمالات.',
+      searchPlaceholder: 'ابحث في قوانين ونظريات ومفاهيم الرياضيات (مثلاً: فيثاغورس، الميل، العامل المشترك، المتباينة، متوازي الأضلاع، الوسيط)...'
+    },
+    exams: {
+      btnLabel: '📐 مادة الرياضيات (نموذجان وزاري وفصلي)',
+      switcherLabel: '📐 الرياضيات (نموذجان)',
+      cardBadge: 'نموذجان',
+      cardMeta: 'وزاري وفصلي + مسائل شاملة',
+      cardTitle: 'الرياضيات',
+      focusedTitle: '📐 مركز امتحانات الرياضيات',
+      modelsCount: 2
+    },
+    flashcards: { promptStyle: 'formula', approxCards: '1,600+' }
+  },
+  {
+    id: 9,
+    key: 'social',
+    aliases: ['9', 'soc', 'social'],
+    grammarMode: 'social',
+    examMode: 'soc',
+    examBtnId: 'btnExamSubjectSoc',
+    navBtnClass: 'soc-btn',
+    curriculaTabId: 9,
+    curriculaTabClass: 'social',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'الاجتماعيات - الثاني متوسط',
+    subject: 'الاجتماعيات',
+    shortName: 'الاجتماعيات',
+    compactLabel: 'الاجتماعيات',
+    navLabel: 'الاجتماعيات',
+    tabLabel: 'الاجتماعيات',
+    quizLabel: 'مادة الاجتماعيات',
+    quizOptionLabel: '🌍 مادة الاجتماعيات (6 فصول)',
+    searchOptionLabel: '🌍 الاجتماعيات',
+    studyOptionLabel: '🌍 الاجتماعيات',
+    libraryOptionLabel: '🌍 الاجتماعيات (140 صفحة)',
+    auditName: 'الاجتماعيات - الثاني متوسط',
+    auditShortName: 'الاجتماعيات',
+    flashcardsName: 'الاجتماعيات',
+    showcaseTitle: 'الاجتماعيات - الصف الثاني المتوسط',
+    bookName: 'كتاب الاجتماعيات (الصف الثاني المتوسط)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب الاجتماعيات',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '🌍',
+    groupIcon: '🌍',
+    diagramIcon: '🌍',
+    quickBadge: 'معتمد',
+    tabBadge: '6 فصول',
+    quickSummary: '6 فصول • 39 درساً • 140 ص',
+    gradeBadge: 'الصف الثاني متوسط • بابان معتمدان',
+    metaBadge: '6 فصول • 39 درساً • 140 ص',
+    coverSrc: './book_images/social/page_1.webp',
+    coverAlt: 'غلاف كتاب الاجتماعيات',
+    coverPagesText: '140 صفحة أصلية',
+    colors: {
+      accent: '#b45309',
+      accentText: '#b45309',
+      accentDark: '#78350f',
+      soft: '#fffbeb',
+      border: '#fde68a',
+      tabBadgeBg: '#fef3c7',
+      tabBadgeText: '#92400e'
+    },
+    image_folder: 'social',
+    defaultBookPage: 4,
+    defaultBookType: 'student',
+    pagesCount: 140,
+    activityPagesCount: null,
+    actualDiskImages: 140,
+    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الاجتماعيات (الباب الأول: جغرافية العالم العربي وتضاريسه ومناخه وموارده وسكانه ونشاطه الاقتصادي، والباب الثاني: تاريخ العالم العربي وشبه الجزيرة ومكة المكرمة والسيرة النبوية الشريفة في مكة والمدينة) مع ربط كافة صفحات المحتوى (4–139) و 71 بطاقة تمارين و 164 سؤالاً محلولاً والقراءة الصوتية.',
+    showcaseDescription: 'جغرافية العالم العربي الطبيعية والبشرية والاقتصادية، وأحوال شبه الجزيرة العربية قبل الإسلام، وتاريخ مكة المكرمة، والسيرة النبوية الشريفة بمكة والمدينة المنورة مع 71 بطاقة تمارين و164 سؤالاً محلولاً.',
+    scripts: ['curriculum_data_social.js'],
+    globalKey: 'SOCIAL_CURRICULUM',
+    rulesKey: 'SOCIAL_TERMS_BANK',
+    examsGlobalKey: 'SOCIAL_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_social.js',
+    diagramsGlobalKey: 'SOCIAL_DIAGRAMS',
+    diagramsLabel: 'الخرائط والمخططات التفاعلية للاجتماعيات',
+    topicCardsKey: 'SOCIAL_TOPIC_CARDS',
+    metaChaptersCount: 6,
+    metaLessonsCount: 39,
+    metaRulesCount: 13,
+    grammar: {
+      btnLabel: '🌍 الاجتماعيات (13)',
+      switcherLabel: '🌍 الاجتماعيات (13)',
+      cardBadge: '13 مفهوماً',
+      cardMeta: 'الجغرافية الطبيعية والسيرة النبوية',
+      cardTitle: 'الاجتماعيات',
+      sectionTitle: '🌍 المرجع الشامل لمفاهيم ومصطلحات الاجتماعيات (الصف الثاني المتوسط)',
+      sectionSubtitle: 'المرجع الأساسي للمفاهيم الجغرافية، الأقاليم والمناخ، الثروات والاقتصاد، أحوال العرب والجاهلية، وتاريخ وسيرة النبي ﷺ بمكة والمدينة المنورة.',
+      searchPlaceholder: 'ابحث في المفاهيم والمصطلحات والوقائع (مثلاً: طوبقال، الهلال الخصيب، حلف الفضول، دار الندوة، وثيقة المدينة)...'
+    },
+    exams: {
+      btnLabel: '🌍 مادة الاجتماعيات (نموذجان وزاري وفصلي)',
+      switcherLabel: '🌍 الاجتماعيات (نموذجان)',
+      cardBadge: 'نموذجان',
+      cardMeta: 'الجغرافية والتاريخ والسيرة النبوية',
+      cardTitle: 'الاجتماعيات',
+      focusedTitle: '🌍 مركز امتحانات الاجتماعيات',
+      modelsCount: 2
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '390+' }
+  },
+  {
+    id: 10,
+    key: 'chemistry',
+    aliases: ['10', 'chem', 'chemistry'],
+    grammarMode: 'chem',
+    examMode: 'chem',
+    examBtnId: 'btnExamSubjectChem',
+    navBtnClass: 'chem-btn',
+    curriculaTabId: 10,
+    curriculaTabClass: 'chemistry',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: true,
+    name: 'الكيمياء - الثاني متوسط',
+    subject: 'الكيمياء',
+    shortName: 'الكيمياء',
+    compactLabel: 'الكيمياء',
+    navLabel: 'الكيمياء',
+    tabLabel: 'الكيمياء',
+    quizLabel: 'مادة الكيمياء',
+    quizOptionLabel: '🧪 مادة الكيمياء (6 فصول)',
+    searchOptionLabel: '🧪 الكيمياء',
+    studyOptionLabel: '🧪 الكيمياء',
+    libraryOptionLabel: '🧪 الكيمياء (96 صفحة)',
+    auditName: 'الكيمياء - الثاني متوسط',
+    auditShortName: 'الكيمياء',
+    flashcardsName: 'الكيمياء',
+    showcaseTitle: 'الكيمياء - الصف الثاني المتوسط',
+    bookName: 'كتاب الكيمياء (الصف الثاني المتوسط)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب الكيمياء',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '🧪',
+    groupIcon: '🧪',
+    diagramIcon: '🧪',
+    quickBadge: 'معتمد',
+    tabBadge: '6 فصول',
+    quickSummary: '3 وحدات • 6 فصول • 96 ص',
+    gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
+    metaBadge: '6 فصول • 21 درساً • 96 ص',
+    coverSrc: './book_images/chemistry/page_1.webp',
+    coverAlt: 'غلاف كتاب الكيمياء',
+    coverPagesText: '96 صفحة أصلية',
+    colors: {
+      accent: '#059669',
+      accentText: '#059669',
+      accentDark: '#064e3b',
+      soft: '#ecfdf5',
+      border: '#a7f3d0',
+      tabBadgeBg: '#d1fae5',
+      tabBadgeText: '#065f46'
+    },
+    image_folder: 'chemistry',
+    defaultBookPage: 5,
+    defaultBookType: 'student',
+    pagesCount: 96,
+    activityPagesCount: null,
+    actualDiskImages: 96,
+    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الكيمياء: العناصر والترابط الكيميائي، المركبات الأيونية والتساهمية وقوى الترابط، الصيغ والتفاعلات الكيميائية وموازنة المعادلات، المحاليل والذوبان وطرائق الفصل، الحوامض والقواعد، والدلائل ومقياس الرقم الهيدروجيني والأملاح مع الرسوم التوضيحية المتجهية وعارض الصفحات الأصلية والحلول النموذجية الشاملة.',
+    showcaseDescription: 'العناصر والترابط الكيميائي، المركبات الأيونية والتساهمية وقوى الجذب، الصيغ وموازنة المعادلات والتفاعلات، المحاليل والذوبان، الحوامض والقواعد، والدلائل ومقياس pH والأملاح مع 203 سؤالاً محلولاً و16 لوحة متجهة.',
+    scripts: ['curriculum_data_chemistry.js'],
+    globalKey: 'CHEMISTRY_CURRICULUM',
+    rulesKey: 'CHEMISTRY_RULES',
+    examsGlobalKey: 'CHEMISTRY_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_chemistry.js',
+    diagramsGlobalKey: 'CHEMISTRY_DIAGRAMS',
+    diagramsLabel: 'رسوم الكيمياء التوضيحية',
+    topicCardsKey: null,
+    metaChaptersCount: 6,
+    metaLessonsCount: 21,
+    metaRulesCount: 24,
+    grammar: {
+      btnLabel: '🧪 الكيمياء (24)',
+      switcherLabel: '🧪 الكيمياء (24)',
+      cardBadge: '24 مفهوماً',
+      cardMeta: 'الروابط، المعادلات، المحاليل، الحوامض',
+      cardTitle: 'الكيمياء',
+      sectionTitle: '🧪 المرجع الشامل لقواعد ومفاهيم الكيمياء (الصف الثاني المتوسط)',
+      sectionSubtitle: 'المرجع الأساسي للبناء الذري، إلكترونات التكافؤ، الروابط الكيميائية، المعادلات وتفاعلاتها، المحاليل، والحوامض والقواعد والأملاح.',
+      searchPlaceholder: 'ابحث في مفاهيم وقواعد الكيمياء (مثلاً: إلكترونات التكافؤ، الرابطة التساهمية، موازنة المعادلة، الهيدروجيني، أرهينيوس)...'
+    },
+    exams: {
+      btnLabel: '🧪 مادة الكيمياء (نموذجان وزاري وفصلي)',
+      switcherLabel: '🧪 الكيمياء (نموذجان)',
+      cardBadge: 'نموذجان',
+      cardMeta: 'المعادلات والروابط والمحاليل',
+      cardTitle: 'الكيمياء',
+      focusedTitle: '🧪 مركز امتحانات الكيمياء',
+      modelsCount: 2
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '310+' }
+  },
+  {
+    id: 11,
+    key: 'biology',
+    aliases: ['11', 'bio', 'biology'],
+    grammarMode: 'bio',
+    examMode: 'bio',
+    examBtnId: 'btnExamSubjectBio',
+    navBtnClass: 'bio-btn',
+    curriculaTabId: 11,
+    curriculaTabClass: 'bio',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: true,
+    name: 'علم الأحياء - الثاني متوسط',
+    subject: 'علم الأحياء',
+    shortName: 'علم الأحياء',
+    compactLabel: 'علم الأحياء',
+    navLabel: 'علم الأحياء',
+    tabLabel: 'علم الأحياء',
+    quizLabel: 'مادة علم الأحياء',
+    quizOptionLabel: '🧬 مادة علم الأحياء (7 فصول)',
+    searchOptionLabel: '🧬 علم الأحياء',
+    studyOptionLabel: '🧬 علم الأحياء',
+    libraryOptionLabel: '🧬 علم الأحياء (92 صفحة)',
+    auditName: 'علم الأحياء - الثاني متوسط',
+    auditShortName: 'علم الأحياء',
+    flashcardsName: 'علم الأحياء',
+    showcaseTitle: 'علم الأحياء - الصف الثاني المتوسط',
+    bookName: 'كتاب علم الأحياء (الصف الثاني المتوسط)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب علم الأحياء المعتمد (الصور والرسوم الأصلية)',
+    grade: 'الثاني متوسط',
+    status: 'approved',
+    icon: '🧬',
+    groupIcon: '🧬',
+    diagramIcon: '🧬',
+    quickBadge: 'معتمد',
+    tabBadge: '7 فصول',
+    quickSummary: '3 وحدات • 7 فصول • 92 ص',
+    gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
+    metaBadge: '7 فصول • 21 درساً • 92 ص',
+    coverSrc: './book_images/biology/page_1.webp',
+    coverAlt: 'غلاف كتاب علم الأحياء',
+    coverPagesText: '92 صفحة أصلية',
+    colors: {
+      accent: '#16a34a',
+      accentText: '#16a34a',
+      accentDark: '#14532d',
+      soft: '#f0fdf4',
+      border: '#86efac',
+      tabBadgeBg: '#dcfce7',
+      tabBadgeText: '#15803d'
+    },
+    image_folder: 'biology',
+    defaultBookPage: 4,
+    defaultBookType: 'student',
+    pagesCount: 92,
+    activityPagesCount: null,
+    actualDiskImages: 92,
+    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب علم الأحياء: علم التصنيف وممالك الكائنات الحية الخمس، الكائنات الحية البسيطة (الطليعيات والفطريات والأشنات)، مملكة النباتات (الحزازيات والسرخسيات والبذرية)، مملكة الحيوانات (اللافقريات والفقريات)، والبيئة ومكوناتها وتوازنها ودورات العناصر في الطبيعة مع الرسوم التوضيحية المتجهية وعارض الصفحات الأصلية والحلول النموذجية الشاملة.',
+    showcaseDescription: 'علم التصنيف وممالك الكائنات الحية الخمس، الكائنات البسيطة (الطليعيات والفطريات)، المملكة النباتية، المملكة الحيوانية، والنظام البيئي ودورات العناصر والاستدامة مع 260 سؤالاً محلولاً و17 لوحة حيوية تشريحية متجهة.',
+    scripts: ['curriculum_data_biology.js'],
+    globalKey: 'BIOLOGY_CURRICULUM',
+    rulesKey: 'BIOLOGY_RULES',
+    examsGlobalKey: 'BIOLOGY_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_biology.js',
+    diagramsGlobalKey: 'BIOLOGY_DIAGRAMS',
+    diagramsLabel: 'رسوم علم الأحياء التوضيحية',
+    topicCardsKey: null,
+    metaChaptersCount: 7,
+    metaLessonsCount: 21,
+    metaRulesCount: 28,
+    grammar: {
+      btnLabel: '🧬 علم الأحياء (28)',
+      switcherLabel: '🧬 علم الأحياء (28)',
+      cardBadge: '28 مفهوماً',
+      cardMeta: 'التصنيف والممالك والتوازن البيئي',
+      cardTitle: 'علم الأحياء',
+      sectionTitle: '🧬 بنك المفاهيم والقواعد البيولوجية الشامل',
+      sectionSubtitle: 'المرجع العلمي المعتمد لمفاهيم علم التصنيف، خصائص الطليعيات والفطريات، النباتات والحيوانات، ودورات النظام البيئي والتوازن.',
+      searchPlaceholder: 'ابحث في المفاهيم البيولوجية (مثلاً: لينيوس، النوع، الأميبا، البراميسيوم، تعاقب الأجيال، الطيور، النيتروجين)...'
+    },
+    exams: {
+      btnLabel: '🧬 مادة علم الأحياء (نموذجان وزاري وفصلي)',
+      switcherLabel: '🧬 علم الأحياء (نموذجان)',
+      cardBadge: 'نموذجان',
+      cardMeta: 'التصنيف والممالك والبيئة',
+      cardTitle: 'علم الأحياء',
+      focusedTitle: '🧬 مركز امتحانات علم الأحياء',
+      modelsCount: 2
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '440+' }
+  }
+]);
+
+const SUBJECT_REGISTRY_BY_ID = Object.freeze(
+  Object.fromEntries(SUBJECT_REGISTRY.map(s => [s.id, s]))
+);
+
+const SUBJECT_PRIMARY_GROUPS = Object.freeze(
+  SUBJECT_REGISTRY.filter(s => s.isPrimaryGroup)
+);
+
+const SUBJECT_REGISTRY_BY_KEY = Object.freeze(
+  Object.fromEntries(SUBJECT_PRIMARY_GROUPS.map(s => [s.key, s]))
+);
+
+const SUBJECT_ALIAS_TO_ENTRY = (() => {
+  const map = new Map();
+  SUBJECT_REGISTRY.forEach(s => {
+    map.set(String(s.id), s);
+    map.set(String(s.key || '').toLowerCase(), SUBJECT_REGISTRY_BY_KEY[s.key] || s);
+    if (s.grammarMode) map.set(String(s.grammarMode).toLowerCase(), SUBJECT_REGISTRY_BY_KEY[s.key] || s);
+    if (s.examMode) map.set(String(s.examMode).toLowerCase(), SUBJECT_REGISTRY_BY_KEY[s.key] || s);
+    (s.aliases || []).forEach(a => {
+      const k = String(a).toLowerCase().trim();
+      if (k && !map.has(k)) map.set(k, s);
+    });
+  });
+  return map;
+})();
+
+const BUILTIN_CURRICULUM_IDS = new Set(SUBJECT_REGISTRY.map(s => s.id));
+
+// سجل البيانات التعريفية الخفيف للمناهج التسعة المعتمدة (مشتق تلقائياً من SUBJECT_REGISTRY)
+const BUILTIN_CURRICULA_META = SUBJECT_REGISTRY.map(s => ({
+  id: s.id,
+  name: s.name,
+  subject: s.subject,
+  grade: s.grade,
+  status: s.status,
+  image_folder: s.image_folder,
+  description: s.description,
+  scripts: [...s.scripts],
+  diagramsScript: s.diagramsScript,
+  diagramsGlobalKey: s.diagramsGlobalKey,
+  globalKey: s.globalKey,
+  metaChaptersCount: s.metaChaptersCount,
+  metaLessonsCount: s.metaLessonsCount,
+  metaRulesCount: s.metaRulesCount
+}));
+
+const SubjectRegistry = {
+  all() {
+    return SUBJECT_REGISTRY;
+  },
+  primaryGroups() {
+    return SUBJECT_PRIMARY_GROUPS;
+  },
+  getById(currId) {
+    return SUBJECT_REGISTRY_BY_ID[Number(currId)] || null;
+  },
+  getByKey(keyOrAlias) {
+    if (keyOrAlias === null || keyOrAlias === undefined) return null;
+    if (typeof keyOrAlias === 'number') return SUBJECT_REGISTRY_BY_ID[keyOrAlias] || null;
+    const raw = String(keyOrAlias).trim().toLowerCase();
+    if (!raw) return null;
+    if (/^\d+$/.test(raw)) return SUBJECT_REGISTRY_BY_ID[Number(raw)] || null;
+    return SUBJECT_ALIAS_TO_ENTRY.get(raw) || null;
+  },
+  resolveId(currOrAlias, fallbackId = 3) {
+    if (typeof currOrAlias === 'number' && !Number.isNaN(currOrAlias)) {
+      return SUBJECT_REGISTRY_BY_ID[currOrAlias] ? currOrAlias : fallbackId;
+    }
+    const entry = this.getByKey(currOrAlias);
+    return entry ? entry.id : fallbackId;
+  },
+  resolveKey(currOrAlias, fallbackKey = '') {
+    const entry = this.getByKey(currOrAlias);
+    return entry ? entry.key : fallbackKey;
+  },
+  resolveGrammarMode(currOrAlias, fallbackMode = 'en') {
+    const entry = this.getByKey(currOrAlias);
+    return entry ? entry.grammarMode : fallbackMode;
+  },
+  resolveExamMode(currOrAlias, fallbackMode = 'en') {
+    const entry = this.getByKey(currOrAlias);
+    return entry ? entry.examMode : fallbackMode;
+  },
+  getColors(currOrAlias) {
+    const entry = this.getByKey(currOrAlias) || SUBJECT_REGISTRY[0];
+    return entry.colors;
+  },
+  populateDerivedUI() {
+    if (typeof document === 'undefined') return;
+
+    const grammarBar = document.getElementById('grammarBankSelectorBar');
+    if (grammarBar) {
+      grammarBar.innerHTML =
+        '<span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.35rem;">اختر المادة:</span>' +
+        SUBJECT_PRIMARY_GROUPS.map(s =>
+          `<button type="button" id="btnGrammarSubject_${s.grammarMode}" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('${s.grammarMode}')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">${s.grammar.btnLabel}</button>`
+        ).join('');
+    }
+
+    const examsBar = document.getElementById('examsSubjectSelectorBar');
+    if (examsBar) {
+      examsBar.innerHTML =
+        '<span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.5rem;">اختر المادة الامتحانية:</span>' +
+        SUBJECT_PRIMARY_GROUPS.map(s =>
+          `<button type="button" id="${s.examBtnId}" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('${s.examMode}')" style="font-weight: 800; font-size: 0.78rem;">${s.exams.btnLabel}</button>`
+        ).join('');
+    }
+
+    const quizSelect = document.getElementById('quizSubjectSelect');
+    if (quizSelect) {
+      const prevVal = quizSelect.value;
+      quizSelect.innerHTML = SUBJECT_REGISTRY.map(s =>
+        `<option value="${s.id}">${s.quizOptionLabel}</option>`
+      ).join('');
+      if (prevVal && SUBJECT_REGISTRY_BY_ID[Number(prevVal)]) {
+        quizSelect.value = prevVal;
+      }
+    }
+
+    const searchSelect = document.getElementById('globalSearchSubjectSelect');
+    if (searchSelect) {
+      const prevVal = searchSelect.value;
+      searchSelect.innerHTML =
+        `<option value="all">🌐 كافة المواد (${SUBJECT_REGISTRY.length} كتب)</option>` +
+        SUBJECT_REGISTRY.map(s =>
+          `<option value="${s.id}">${s.searchOptionLabel}</option>`
+        ).join('');
+      if (prevVal && (prevVal === 'all' || SUBJECT_REGISTRY_BY_ID[Number(prevVal)])) {
+        searchSelect.value = prevVal;
+      }
+    }
+
+    const bookSelect = document.getElementById('modalBookCurrSelect');
+    if (bookSelect) {
+      const prevVal = bookSelect.value;
+      bookSelect.innerHTML = SUBJECT_REGISTRY.map(s =>
+        `<option value="${s.id}">${s.libraryOptionLabel}</option>`
+      ).join('');
+      if (prevVal && SUBJECT_REGISTRY_BY_ID[Number(prevVal)]) {
+        bookSelect.value = prevVal;
+      }
+    }
+  }
+};
+
+function populateSubjectDerivedUI() {
+  return SubjectRegistry.populateDerivedUI();
+}
+
+window.SUBJECT_REGISTRY = SUBJECT_REGISTRY;
+window.SUBJECT_REGISTRY_BY_ID = SUBJECT_REGISTRY_BY_ID;
+window.SUBJECT_REGISTRY_BY_KEY = SUBJECT_REGISTRY_BY_KEY;
+window.SUBJECT_PRIMARY_GROUPS = SUBJECT_PRIMARY_GROUPS;
+window.SubjectRegistry = SubjectRegistry;
+window.populateSubjectDerivedUI = populateSubjectDerivedUI;
+const CURRENT_VERSION = '7.8.3';
+const CURRENT_VERSION_LABEL = 'v7.8.3';
 const CURRENT_FEATURES_VERSION = '7.8.0';
-const SYSTEM_VERSION = 'v7.8.2';
+const SYSTEM_VERSION = 'v7.8.3';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -21,153 +1035,7 @@ const IS_LOCAL_SERVER = (
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
 );
 
-// سجل البيانات التعريفية الخفيف للمناهج التسعة المعتمدة (للإقلاع الفوري والتحميل الكسول)
-const BUILTIN_CURRICULA_META = [
-  {
-    id: 3,
-    name: 'اللغة الإنجليزية - الثاني متوسط (English for Iraq)',
-    subject: 'English',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: '',
-    description: 'المنهج الرسمي المعتمد لوزارة التربية متضمناً كافة الوحدات والقصص والقواعد والنصوص مع القراءة الصوتية.',
-    scripts: ['curriculum_data.js'],
-    diagramsScript: 'curriculum_diagrams_english.js',
-    diagramsGlobalKey: 'ENGLISH_DIAGRAMS',
-    globalKey: 'CURRICULUM_DATA',
-    metaChaptersCount: 10,
-    metaLessonsCount: 84,
-    metaRulesCount: 43
-  },
-  {
-    id: 4,
-    name: 'اللغة العربية (الجزء الأول) - الثاني متوسط',
-    subject: 'اللغة العربية',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'arabic_p1',
-    description: 'المنهج الرسمي المعتمد لكتاب اللغة العربية (الجزء الأول): المطالعة والنصوص القرآنية والأدبية، قواعد اللغة العربية، الإملاء، والخط والتعبير مع القراءة الصوتية وعارض الصفحات الأصلية.',
-    scripts: ['curriculum_data_arabic.js'],
-    diagramsScript: 'curriculum_diagrams_arabic.js',
-    diagramsGlobalKey: 'ARABIC_DIAGRAMS',
-    globalKey: 'ARABIC_CURRICULUM_P1',
-    metaChaptersCount: 10,
-    metaLessonsCount: 40,
-    metaRulesCount: 18
-  },
-  {
-    id: 5,
-    name: 'اللغة العربية (الجزء الثاني) - الثاني متوسط',
-    subject: 'اللغة العربية',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'arabic_p2',
-    description: 'المنهج الرسمي المعتمد لكتاب اللغة العربية (الجزء الثاني): نصوص الفداء والإحسان والربيع وإرادة الحياة، وقواعد النداء والاستفهام والمضارع والمثنى والجموع والمقصور والمنقوص والممدود والممنوع من الصرف.',
-    scripts: ['curriculum_data_arabic.js'],
-    diagramsScript: 'curriculum_diagrams_arabic.js',
-    diagramsGlobalKey: 'ARABIC_DIAGRAMS',
-    globalKey: 'ARABIC_CURRICULUM_P2',
-    metaChaptersCount: 10,
-    metaLessonsCount: 40,
-    metaRulesCount: 0
-  },
-  {
-    id: 6,
-    name: 'التربية الإسلامية - الثاني متوسط',
-    subject: 'التربية الإسلامية',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'islamic',
-    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب التربية الإسلامية: أحكام التلاوة والمد العارض للسكون، السور الكريمة (النبأ، القيامة، المزمل، الجمعة، والصف)، الأحاديث النبوية، العقيدة والمعجزات، فقه الصلاة والجماعة والليل والآيات والصوم والسجود، السيرة النبوية والتراجم، ومكارم الأخلاق والتهذيب.',
-    scripts: ['curriculum_data_islamic.js'],
-    diagramsScript: 'curriculum_diagrams_islamic.js',
-    diagramsGlobalKey: 'ISLAMIC_DIAGRAMS',
-    globalKey: 'ISLAMIC_CURRICULUM',
-    metaChaptersCount: 6,
-    metaLessonsCount: 31,
-    metaRulesCount: 15
-  },
-  {
-    id: 7,
-    name: 'الفيزياء - الثاني متوسط',
-    subject: 'الفيزياء',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'physics',
-    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الفيزياء: الحركة والقوة، قوانين الحركة لنيوتن والجاذبية، الشغل والقدرة والطاقة، الآلات البسيطة والعتلات، الحركة الموجية والصوت، والضوء والمرايا والعدسات مع القراءة الصوتية وعارض الصفحات الأصلية.',
-    scripts: ['curriculum_data_physics.js'],
-    diagramsScript: 'curriculum_diagrams_physics.js',
-    globalKey: 'PHYSICS_CURRICULUM',
-    diagramsGlobalKey: 'PHYSICS_DIAGRAMS',
-    metaChaptersCount: 6,
-    metaLessonsCount: 20,
-    metaRulesCount: 18
-  },
-  {
-    id: 8,
-    name: 'الرياضيات - الثاني متوسط',
-    subject: 'الرياضيات',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'math',
-    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الرياضيات الموحد (7 فصول كاملة • 196 صفحة أصلية): الأعداد النسبية، الأعداد الحقيقية، الحدوديات والمقادير الجبرية، المعادلات والمتباينات، الهندسة والقياس، الهندسة الإحداثية، والإحصاء والاحتمالات مع 17 لوحة هندسية وبيانية SVG وبنك القوانين والنظريات ونماذج الامتحانات والحلول النموذجية الشاملة.',
-    scripts: ['curriculum_data_math.js'],
-    diagramsScript: 'curriculum_diagrams_math.js',
-    globalKey: 'MATH_CURRICULUM',
-    diagramsGlobalKey: 'MATH_DIAGRAMS',
-    metaChaptersCount: 7,
-    metaLessonsCount: 51,
-    metaRulesCount: 22
-  },
-  {
-    id: 9,
-    name: 'الاجتماعيات - الثاني متوسط',
-    subject: 'الاجتماعيات',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'social',
-    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الاجتماعيات (الباب الأول: جغرافية العالم العربي وتضاريسه ومناخه وموارده وسكانه ونشاطه الاقتصادي، والباب الثاني: تاريخ العالم العربي وشبه الجزيرة ومكة المكرمة والسيرة النبوية الشريفة في مكة والمدينة) مع ربط كافة صفحات المحتوى (4–139) و 71 بطاقة تمارين و 164 سؤالاً محلولاً والقراءة الصوتية.',
-    scripts: ['curriculum_data_social.js'],
-    diagramsScript: 'curriculum_diagrams_social.js',
-    diagramsGlobalKey: 'SOCIAL_DIAGRAMS',
-    globalKey: 'SOCIAL_CURRICULUM',
-    metaChaptersCount: 6,
-    metaLessonsCount: 39,
-    metaRulesCount: 13
-  },
-  {
-    id: 10,
-    name: 'الكيمياء - الثاني متوسط',
-    subject: 'الكيمياء',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'chemistry',
-    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الكيمياء: العناصر والترابط الكيميائي، المركبات الأيونية والتساهمية وقوى الترابط، الصيغ والتفاعلات الكيميائية وموازنة المعادلات، المحاليل والذوبان وطرائق الفصل، الحوامض والقواعد، والدلائل ومقياس الرقم الهيدروجيني والأملاح مع الرسوم التوضيحية المتجهية وعارض الصفحات الأصلية والحلول النموذجية الشاملة.',
-    scripts: ['curriculum_data_chemistry.js'],
-    diagramsScript: 'curriculum_diagrams_chemistry.js',
-    globalKey: 'CHEMISTRY_CURRICULUM',
-    diagramsGlobalKey: 'CHEMISTRY_DIAGRAMS',
-    metaChaptersCount: 6,
-    metaLessonsCount: 21,
-    metaRulesCount: 24
-  },
-  {
-    id: 11,
-    name: 'علم الأحياء - الثاني متوسط',
-    subject: 'علم الأحياء',
-    grade: 'الثاني متوسط',
-    status: 'approved',
-    image_folder: 'biology',
-    description: 'المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب علم الأحياء: علم التصنيف وممالك الكائنات الحية الخمس، الكائنات الحية البسيطة (الطليعيات والفطريات والأشنات)، مملكة النباتات (الحزازيات والسرخسيات والبذرية)، مملكة الحيوانات (اللافقريات والفقريات)، والبيئة ومكوناتها وتوازنها ودورات العناصر في الطبيعة مع الرسوم التوضيحية المتجهية وعارض الصفحات الأصلية والحلول النموذجية الشاملة.',
-    scripts: ['curriculum_data_biology.js'],
-    diagramsScript: 'curriculum_diagrams_biology.js',
-    globalKey: 'BIOLOGY_CURRICULUM',
-    diagramsGlobalKey: 'BIOLOGY_DIAGRAMS',
-    metaChaptersCount: 7,
-    metaLessonsCount: 21,
-    metaRulesCount: 28
-  }
-];
+// (تُشتق BUILTIN_CURRICULA_META تلقائياً من SUBJECT_REGISTRY أعلاه)
 
 function escapeHtml(value) {
   if (value === null || value === undefined) return '';
@@ -204,13 +1072,15 @@ function lsSet(name, val) {
 // التحقق مما إذا كان المنهج الحالي هو منهج اللغة الإنجليزية حصراً (المؤهل للقراءة الصوتية)
 function isEnglishCurriculum(currId) {
   const id = Number(currId !== undefined ? currId : (window.appData ? appData.currentCurriculumId : 3));
-  return id === 3;
+  const entry = SUBJECT_REGISTRY_BY_ID[id];
+  return entry ? Boolean(entry.isEnglish) : id === 3;
 }
 
 // التحقق مما إذا كان المنهج من المواد العلمية أو الرياضية التي تتضمن صيغاً كيميائية أو أيونات أو معادلات (فيزياء، رياضيات، كيمياء، أحياء)
 function isScientificFormulaCurriculum(currId) {
   const id = Number(currId !== undefined ? currId : (window.appData ? appData.currentCurriculumId : 3));
-  return id === 7 || id === 8 || id === 10 || id === 11;
+  const entry = SUBJECT_REGISTRY_BY_ID[id];
+  return entry ? Boolean(entry.isScientificFormula) : false;
 }
 
 // دالة مساعدة لتنظيف وتطبيع النص العربي للبحث الذكي

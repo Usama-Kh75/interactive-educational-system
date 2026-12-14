@@ -643,30 +643,23 @@ const PAST_EXAMS_DATABASE = {
   }
 };
 
-// الحصول على قاعدة بيانات الامتحانات للمادة المحددة
+// الحصول على قاعدة بيانات الامتحانات للمادة المحددة من SUBJECT_REGISTRY
 function getSubjectExams(mode) {
   if (!mode || mode === 'auto') {
     mode = resolveCurriculumToExamSubject(appData.currentCurriculumId);
   }
-  if (mode === 'bio' || mode === 'biology') return window.BIOLOGY_PAST_EXAMS || {};
-  if (mode === 'chem' || mode === 'chemistry') return window.CHEMISTRY_PAST_EXAMS || {};
-  if (mode === 'soc' || mode === 'social') return window.SOCIAL_PAST_EXAMS || {};
-  if (mode === 'math') return window.MATH_PAST_EXAMS || {};
-  if (mode === 'phy') return window.PHYSICS_PAST_EXAMS || {};
-  if (mode === 'is') return window.ISLAMIC_PAST_EXAMS || {};
-  if (mode === 'ar') return window.ARABIC_PAST_EXAMS || {};
+  const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getByKey(mode) : null;
+  if (reg && reg.examsGlobalKey && window[reg.examsGlobalKey]) {
+    return window[reg.examsGlobalKey];
+  }
   return PAST_EXAMS_DATABASE || {};
 }
 
 // مطابقة معرّف المنهج مع نمط المادة الامتحانية
 function resolveCurriculumToExamSubject(currId) {
-  if (currId === 11) return 'bio';
-  if (currId === 10) return 'chem';
-  if (currId === 9) return 'soc';
-  if (currId === 8) return 'math';
-  if (currId === 7) return 'phy';
-  if (currId === 6) return 'is';
-  if (currId === 4 || currId === 5) return 'ar';
+  if (typeof SubjectRegistry !== 'undefined') {
+    return SubjectRegistry.resolveExamMode(currId, 'en');
+  }
   return 'en';
 }
 
@@ -697,36 +690,32 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
     return;
   }
 
-  const examSubjectTitles = {
-    en: '📘 مركز امتحانات اللغة الإنجليزية',
-    ar: '📚 مركز امتحانات اللغة العربية',
-    is: '🕌 مركز امتحانات التربية الإسلامية',
-    phy: '⚛️ مركز امتحانات الفيزياء',
-    math: '📐 مركز امتحانات الرياضيات',
-    soc: '🌍 مركز امتحانات الاجتماعيات',
-    chem: '🧪 مركز امتحانات الكيمياء',
-    bio: '🧬 مركز امتحانات علم الأحياء'
-  };
+  // ضمان توليد أزرار المواد من السجل الموحّد عند الحاجة
+  if (!document.getElementById('btnExamSubjectEn') && typeof populateSubjectDerivedUI === 'function') {
+    populateSubjectDerivedUI();
+  }
+
+  const activeReg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getByKey(mode) : null;
   const examsFocusedTitle = document.getElementById('examsFocusedTitle');
-  if (examsFocusedTitle) examsFocusedTitle.innerText = examSubjectTitles[mode] || '📝 مركز الامتحانات والتقييم';
+  if (examsFocusedTitle) {
+    examsFocusedTitle.innerText = (activeReg && activeReg.exams && activeReg.exams.focusedTitle) || '📝 مركز الامتحانات والتقييم';
+  }
   const examsFocusedVoiceBtn = document.getElementById('examsFocusedVoiceStudioBtn');
   if (examsFocusedVoiceBtn) examsFocusedVoiceBtn.style.display = (mode === 'en') ? 'inline-flex' : 'none';
 
-  // تحديث مظهر أزرار المواد فوراً
-  const subjectModes = ['bio', 'chem', 'soc', 'math', 'phy', 'is', 'ar', 'en'];
-  subjectModes.forEach(m => {
-    const btnId = 'btnExamSubject' + m.charAt(0).toUpperCase() + m.slice(1);
-    const btn = document.getElementById(btnId);
+  // تحديث مظهر أزرار المواد فوراً من السجل الموحّد
+  const groups = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
+  groups.forEach((s) => {
+    const btn = s.examBtnId ? document.getElementById(s.examBtnId) : null;
     if (btn) {
-      const isActive = (m === mode);
+      const isActive = (s.examMode === mode);
       btn.className = isActive ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     }
   });
 
   // مزامنة اختيار المادة مع الاختبار التفاعلي المنهجي عند النقر المباشر أثناء فتح تبويب الاختبار الفوري
-  const examModeToCurrId = { en: 3, ar: 4, is: 6, phy: 7, math: 8, soc: 9, chem: 10, bio: 11 };
-  const mappedCurrId = examModeToCurrId[mode] || 3;
+  const mappedCurrId = activeReg ? activeReg.id : (typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.resolveId(mode, 3) : 3);
   appData.currentCurriculumId = mappedCurrId;
   if (typeof saveData === 'function') saveData();
   if (typeof updateGlobalSubjectContextBars === 'function') {
@@ -753,8 +742,9 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
   // التحميل الكسول لنماذج المادة والرسوم التوضيحية عند الحاجة (الإنجليزية مدمجة في PAST_EXAMS_DATABASE)
   const filterContainer = document.getElementById('pastExamFilterButtons');
   const printArea = document.getElementById('printableExamArea');
-  const diagKeyMap = { 3: 'english', 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
-  const diagSubjKey = diagKeyMap[mappedCurrId] || null;
+  const diagSubjKey = typeof SubjectRegistry !== 'undefined'
+    ? SubjectRegistry.resolveKey(mappedCurrId, '')
+    : (activeReg ? activeReg.key : '');
   const needsDiagrams = Boolean(diagSubjKey);
   if (mode === 'en' && needsDiagrams && !CurriculumLoader.isDiagramsLoaded(diagSubjKey)) {
     await CurriculumLoader.ensureDiagramsLoaded(diagSubjKey, { silent: true });

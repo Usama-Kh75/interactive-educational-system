@@ -5,17 +5,10 @@
 // =========================================================================
 
 window.CustomQuizBuilder = (() => {
-  const SUBJECT_LABELS = {
-    3: 'اللغة الإنجليزية (English for Iraq)',
-    4: 'اللغة العربية - الجزء الأول',
-    5: 'اللغة العربية - الجزء الثاني',
-    6: 'التربية الإسلامية وأحكام التلاوة',
-    7: 'مادة الفيزياء',
-    8: 'مادة الرياضيات',
-    9: 'مادة الاجتماعيات',
-    10: 'مادة الكيمياء',
-    11: 'مادة علم الأحياء'
-  };
+  // مشتقة تلقائياً من سجل المواد الموحّد SUBJECT_REGISTRY
+  const SUBJECT_LABELS = Object.fromEntries(
+    (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => [s.id, s.quizLabel || s.shortName])
+  );
 
   const DIFFICULTY_LABELS = {
     all: 'جميع المستويات',

@@ -10,118 +10,27 @@ window.FlashcardsEngine = (() => {
   const SIGNATURE_TEXT = 'إعداد المهندس أسامة خليل هاشم';
   const DAY_MS = 24 * 60 * 60 * 1000;
 
-  const SUBJECT_SPECS = [
-    {
-      id: 3,
-      icon: '📘',
-      name: 'اللغة الإنجليزية',
-      fullName: 'اللغة الإنجليزية - الثاني متوسط (English for Iraq)',
-      globalKey: 'CURRICULUM_DATA',
-      rulesKey: 'GRAMMAR_RULES',
-      accent: '#4f46e5',
-      soft: '#eef2ff',
-      promptStyle: 'english',
-      approxCards: '1,240+'
-    },
-    {
-      id: 4,
-      icon: '📙',
-      name: 'اللغة العربية (ج1)',
-      fullName: 'اللغة العربية (الجزء الأول) - الثاني متوسط',
-      globalKey: 'ARABIC_CURRICULUM_P1',
-      rulesKey: 'ARABIC_GRAMMAR_RULES',
-      ruleFilter: (r) => !String((r && r.category) || '').includes('الجزء الثاني'),
-      accent: '#059669',
-      soft: '#ecfdf5',
-      promptStyle: 'concept',
-      approxCards: '490+'
-    },
-    {
-      id: 5,
-      icon: '📗',
-      name: 'اللغة العربية (ج2)',
-      fullName: 'اللغة العربية (الجزء الثاني) - الثاني متوسط',
-      globalKey: 'ARABIC_CURRICULUM_P2',
-      rulesKey: 'ARABIC_GRAMMAR_RULES',
-      ruleFilter: (r) => String((r && r.category) || '').includes('الجزء الثاني'),
-      accent: '#10b981',
-      soft: '#ecfdf5',
-      promptStyle: 'concept',
-      approxCards: '380+'
-    },
-    {
-      id: 6,
-      icon: '🕌',
-      name: 'التربية الإسلامية',
-      fullName: 'التربية الإسلامية - الثاني متوسط',
-      globalKey: 'ISLAMIC_CURRICULUM',
-      rulesKey: 'ISLAMIC_RULES',
-      accent: '#0d9488',
-      soft: '#f0fdfa',
-      promptStyle: 'concept',
-      approxCards: '240+'
-    },
-    {
-      id: 7,
-      icon: '⚛️',
-      name: 'الفيزياء',
-      fullName: 'الفيزياء - الثاني متوسط',
-      globalKey: 'PHYSICS_CURRICULUM',
-      rulesKey: 'PHYSICS_RULES',
-      accent: '#2563eb',
-      soft: '#eff6ff',
-      promptStyle: 'formula',
-      approxCards: '400+'
-    },
-    {
-      id: 8,
-      icon: '📐',
-      name: 'الرياضيات',
-      fullName: 'الرياضيات - الثاني متوسط',
-      globalKey: 'MATH_CURRICULUM',
-      rulesKey: 'MATH_RULES',
-      accent: '#7c3aed',
-      soft: '#f5f3ff',
-      promptStyle: 'formula',
-      approxCards: '1,600+'
-    },
-    {
-      id: 9,
-      icon: '🌍',
-      name: 'الاجتماعيات',
-      fullName: 'الاجتماعيات - الثاني متوسط',
-      globalKey: 'SOCIAL_CURRICULUM',
-      rulesKey: 'SOCIAL_TERMS_BANK',
-      accent: '#d97706',
-      soft: '#fffbeb',
-      promptStyle: 'concept',
-      approxCards: '390+'
-    },
-    {
-      id: 10,
-      icon: '🧪',
-      name: 'الكيمياء',
-      fullName: 'الكيمياء - الثاني متوسط',
-      globalKey: 'CHEMISTRY_CURRICULUM',
-      rulesKey: 'CHEMISTRY_RULES',
-      accent: '#0891b2',
-      soft: '#ecfeff',
-      promptStyle: 'concept',
-      approxCards: '310+'
-    },
-    {
-      id: 11,
-      icon: '🧬',
-      name: 'علم الأحياء',
-      fullName: 'علم الأحياء - الثاني متوسط',
-      globalKey: 'BIOLOGY_CURRICULUM',
-      rulesKey: 'BIOLOGY_RULES',
-      accent: '#16a34a',
-      soft: '#f0fdf4',
-      promptStyle: 'concept',
-      approxCards: '440+'
+  // مشتقة تلقائياً من سجل المواد الموحّد SUBJECT_REGISTRY
+  const SUBJECT_SPECS = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => {
+    const spec = {
+      id: s.id,
+      icon: s.icon,
+      name: s.flashcardsName || s.shortName,
+      fullName: s.name,
+      globalKey: s.globalKey,
+      rulesKey: s.rulesKey,
+      accent: (s.colors && s.colors.accent) || '#4f46e5',
+      soft: (s.colors && s.colors.soft) || '#eef2ff',
+      promptStyle: (s.flashcards && s.flashcards.promptStyle) || 'concept',
+      approxCards: (s.flashcards && s.flashcards.approxCards) || '300+'
+    };
+    if (s.id === 4) {
+      spec.ruleFilter = (r) => !String((r && r.category) || '').includes('الجزء الثاني');
+    } else if (s.id === 5) {
+      spec.ruleFilter = (r) => String((r && r.category) || '').includes('الجزء الثاني');
     }
-  ];
+    return spec;
+  });
 
   const SPEC_BY_ID = new Map(SUBJECT_SPECS.map((s) => [s.id, s]));
 

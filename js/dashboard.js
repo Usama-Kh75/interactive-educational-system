@@ -75,7 +75,7 @@ function syncHeroPrimaryAction() {
   }
 }
 
-// تصميم واجهة 2: شريط أزرار المناهج والمقررات بالصفحة الرئيسية
+// تصميم واجهة 2: شريط أزرار المناهج والمقررات بالصفحة الرئيسية (مشتق تلقائياً من SUBJECT_REGISTRY)
 function renderDashboardCurriculaQuickBar() {
   const container = document.getElementById('dashboardCurriculaQuickBar');
   if (!container) return;
@@ -83,193 +83,56 @@ function renderDashboardCurriculaQuickBar() {
   const selectedId = window.dashboardSelectedCurrId !== null && window.dashboardSelectedCurrId !== undefined
     ? Number(window.dashboardSelectedCurrId)
     : null;
-  const isEngActive = selectedId === 3;
-  const isAr1Active = selectedId === 4;
-  const isAr2Active = selectedId === 5;
-  const isIsActive = selectedId === 6;
-  const isPhyActive = selectedId === 7;
-  const isMathActive = selectedId === 8;
-  const isSocialActive = selectedId === 9;
-  const isChemActive = selectedId === 10;
-  const isBioActive = selectedId === 11;
 
-  container.innerHTML = `
-    <!-- زر 1: مادة اللغة الإنجليزية -->
-    <button type="button" aria-pressed="${isEngActive ? 'true' : 'false'}" class="curr-nav-btn eng-btn ${isEngActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(3)" title="تحديد منهج اللغة الإنجليزية">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #eef2ff; color: #4338ca; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">📘</div>
+  const registry = typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
+  container.innerHTML = registry.map((s) => {
+    const isActive = selectedId === s.id;
+    const c = s.colors || {};
+    const badgeHtml = isActive
+      ? `<span style="background: ${c.accent}; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>`
+      : `<span style="background: ${c.soft}; color: ${c.accentText}; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">${escapeHtml(s.quickBadge || 'معتمد')}</span>`;
+
+    return `
+    <button type="button" aria-pressed="${isActive ? 'true' : 'false'}" class="curr-nav-btn ${s.navBtnClass} ${isActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(${s.id})" title="تحديد منهج ${escapeHtml(s.shortName)}">
+      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: ${c.soft}; color: ${c.accentText}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${s.icon}</div>
       <div style="flex: 1; min-width: 0;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">اللغة الإنجليزية</strong>
-          ${isEngActive ? '<span style="background: #4f46e5; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #eef2ff; color: #4338ca; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">English</span>'}
+          <strong style="font-size: 0.92rem; color: var(--slate-900);">${escapeHtml(s.shortName)}</strong>
+          ${badgeHtml}
         </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">10 وحدات • 84 درساً • 120+127 ص</div>
+        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">${escapeHtml(s.quickSummary)}</div>
       </div>
-    </button>
-
-    <!-- زر 2: اللغة العربية الجزء الأول -->
-    <button type="button" aria-pressed="${isAr1Active ? 'true' : 'false'}" class="curr-nav-btn ar1-btn ${isAr1Active ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(4)" title="تحديد منهج اللغة العربية الجزء الأول">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">📙</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">العربية (الجزء 1)</strong>
-          ${isAr1Active ? '<span style="background: #059669; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #ecfdf5; color: #059669; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">كتاب 1</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">10 وحدات • 40 درساً • 136 ص</div>
-      </div>
-    </button>
-
-    <!-- زر 3: اللغة العربية الجزء الثاني -->
-    <button type="button" aria-pressed="${isAr2Active ? 'true' : 'false'}" class="curr-nav-btn ar2-btn ${isAr2Active ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(5)" title="تحديد منهج اللغة العربية الجزء الثاني">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #f0fdf4; color: #16a34a; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">📗</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">العربية (الجزء 2)</strong>
-          ${isAr2Active ? '<span style="background: #16a34a; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #f0fdf4; color: #16a34a; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">كتاب 2</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">10 وحدات • 40 درساً • 136 ص</div>
-      </div>
-    </button>
-
-    <!-- زر 4: مادة التربية الإسلامية -->
-    <button type="button" aria-pressed="${isIsActive ? 'true' : 'false'}" class="curr-nav-btn is-btn ${isIsActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(6)" title="تحديد منهج التربية الإسلامية">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #f0fdfa; color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🕌</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">التربية الإسلامية</strong>
-          ${isIsActive ? '<span style="background: #0d9488; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #f0fdfa; color: #0d9488; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">معتمد</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">6 وحدات • 31 درساً • 120 ص</div>
-      </div>
-    </button>
-
-    <!-- زر 5: مادة الفيزياء -->
-    <button type="button" aria-pressed="${isPhyActive ? 'true' : 'false'}" class="curr-nav-btn phy-btn ${isPhyActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(7)" title="تحديد منهج الفيزياء">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #f0f9ff; color: #0284c7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">⚛️</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">الفيزياء</strong>
-          ${isPhyActive ? '<span style="background: #0284c7; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #f0f9ff; color: #0284c7; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">معتمد</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">3 وحدات • 6 فصول • 88 ص</div>
-      </div>
-    </button>
-
-    <!-- زر 6: مادة الرياضيات -->
-    <button type="button" aria-pressed="${isMathActive ? 'true' : 'false'}" class="curr-nav-btn math-btn ${isMathActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(8)" title="تحديد منهج الرياضيات">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #faf5ff; color: #7e22ce; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">📐</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">الرياضيات</strong>
-          ${isMathActive ? '<span style="background: #7e22ce; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #faf5ff; color: #7e22ce; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">معتمد</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">7 فصول • 51 درساً • 17 رسماً SVG</div>
-      </div>
-    </button>
-
-    <!-- زر 7: مادة الاجتماعيات -->
-    <button type="button" aria-pressed="${isSocialActive ? 'true' : 'false'}" class="curr-nav-btn soc-btn ${isSocialActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(9)" title="تحديد منهج الاجتماعيات">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #fffbeb; color: #b45309; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🌍</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">الاجتماعيات</strong>
-          ${isSocialActive ? '<span style="background: #b45309; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #fffbeb; color: #b45309; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">معتمد</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">6 فصول • 39 درساً • 140 ص</div>
-      </div>
-    </button>
-
-    <!-- زر 8: مادة الكيمياء -->
-    <button type="button" aria-pressed="${isChemActive ? 'true' : 'false'}" class="curr-nav-btn chem-btn ${isChemActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(10)" title="تحديد منهج الكيمياء">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🧪</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">الكيمياء</strong>
-          ${isChemActive ? '<span style="background: #059669; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #ecfdf5; color: #059669; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">معتمد</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">3 وحدات • 6 فصول • 96 ص</div>
-      </div>
-    </button>
-
-    <!-- زر 9: مادة علم الأحياء -->
-    <button type="button" aria-pressed="${isBioActive ? 'true' : 'false'}" class="curr-nav-btn bio-btn ${isBioActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(11)" title="تحديد منهج علم الأحياء">
-      <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: #f0fdf4; color: #16a34a; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🧬</div>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
-          <strong style="font-size: 0.92rem; color: var(--slate-900);">علم الأحياء</strong>
-          ${isBioActive ? '<span style="background: #16a34a; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>' : '<span style="background: #f0fdf4; color: #16a34a; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">معتمد</span>'}
-        </div>
-        <div style="font-size: 0.74rem; color: var(--slate-500); font-weight: 600; margin-top: 0.15rem;">3 وحدات • 7 فصول • 92 ص</div>
-      </div>
-    </button>
-  `;
+    </button>`;
+  }).join('');
 }
 
-// شريط تبويبات المناهج الفردية في بوابة المناهج والمواد
+// شريط تبويبات المناهج الفردية في بوابة المناهج والمواد (مشتق تلقائياً من SUBJECT_PRIMARY_GROUPS)
 function renderCurriculaTabsNav() {
   const nav = document.getElementById('curriculaTabsNav');
   if (!nav) return;
 
   if (!currentCurriculumViewTab) {
-    if (appData.currentCurriculumId === 4 || appData.currentCurriculumId === 5) {
-      currentCurriculumViewTab = 'arabic';
-    } else if (appData.currentCurriculumId === 6) {
-      currentCurriculumViewTab = 6;
-    } else if (appData.currentCurriculumId === 7) {
-      currentCurriculumViewTab = 7;
-    } else if (appData.currentCurriculumId === 8) {
-      currentCurriculumViewTab = 8;
-    } else if (appData.currentCurriculumId === 9) {
-      currentCurriculumViewTab = 9;
-    } else if (appData.currentCurriculumId === 10) {
-      currentCurriculumViewTab = 10;
-    } else if (appData.currentCurriculumId === 11) {
-      currentCurriculumViewTab = 11;
-    } else {
-      currentCurriculumViewTab = 3;
-    }
+    const activeReg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(appData.currentCurriculumId) : null;
+    currentCurriculumViewTab = activeReg ? activeReg.curriculaTabId : 3;
   }
 
-  nav.innerHTML = `
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 3 ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 3 ? 'active eng' : ''}" onclick="setCurriculumViewTab(3)">
-      <span>📘</span>
-      <span>اللغة الإنجليزية</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 3 ? 'background: #e0e7ff; color: #4338ca;' : 'background: #e2e8f0; color: #475569;'}">English</span>
-    </button>
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 'arabic' ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 'arabic' ? 'active arab' : ''}" onclick="setCurriculumViewTab('arabic')">
-      <span>📚</span>
-      <span>اللغة العربية</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 'arabic' ? 'background: #d1fae5; color: #065f46;' : 'background: #e2e8f0; color: #475569;'}">كتابان</span>
-    </button>
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 6 ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 6 ? 'active islamic' : ''}" onclick="setCurriculumViewTab(6)">
-      <span>🕌</span>
-      <span>التربية الإسلامية</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 6 ? 'background: #ccfbf1; color: #0f766e;' : 'background: #e2e8f0; color: #475569;'}">120 ص</span>
-    </button>
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 7 ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 7 ? 'active physics' : ''}" onclick="setCurriculumViewTab(7)">
-      <span>⚛️</span>
-      <span>الفيزياء</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 7 ? 'background: #e0f2fe; color: #0369a1;' : 'background: #e2e8f0; color: #475569;'}">88 ص</span>
-    </button>
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 8 ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 8 ? 'active math' : ''}" onclick="setCurriculumViewTab(8)">
-      <span>📐</span>
-      <span>الرياضيات</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 8 ? 'background: #f3e8ff; color: #7e22ce;' : 'background: #e2e8f0; color: #475569;'}">7 فصول</span>
-    </button>
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 9 ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 9 ? 'active social' : ''}" onclick="setCurriculumViewTab(9)">
-      <span>🌍</span>
-      <span>الاجتماعيات</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 9 ? 'background: #fef3c7; color: #92400e;' : 'background: #e2e8f0; color: #475569;'}">6 فصول</span>
-    </button>
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 10 ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 10 ? 'active chemistry' : ''}" onclick="setCurriculumViewTab(10)">
-      <span>🧪</span>
-      <span>الكيمياء</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 10 ? 'background: #d1fae5; color: #065f46;' : 'background: #e2e8f0; color: #475569;'}">6 فصول</span>
-    </button>
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 11 ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 11 ? 'active bio' : ''}" onclick="setCurriculumViewTab(11)">
-      <span>🧬</span>
-      <span>علم الأحياء</span>
-      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${currentCurriculumViewTab === 11 ? 'background: #dcfce7; color: #15803d;' : 'background: #e2e8f0; color: #475569;'}">7 فصول</span>
-    </button>
+  const groups = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
+  const tabsHtml = groups.map((s) => {
+    const isAct = currentCurriculumViewTab === s.curriculaTabId;
+    const c = s.colors || {};
+    const tabArg = typeof s.curriculaTabId === 'string' ? `'${s.curriculaTabId}'` : s.curriculaTabId;
+    const badgeStyle = isAct
+      ? `background: ${c.tabBadgeBg}; color: ${c.tabBadgeText};`
+      : 'background: #e2e8f0; color: #475569;';
+    return `
+    <button type="button" role="tab" aria-selected="${isAct ? 'true' : 'false'}" class="curricula-tab-btn ${isAct ? 'active ' + s.curriculaTabClass : ''}" onclick="setCurriculumViewTab(${tabArg})">
+      <span>${s.groupIcon || s.icon}</span>
+      <span>${escapeHtml(s.tabLabel || s.shortName)}</span>
+      <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${badgeStyle}">${escapeHtml(s.tabBadge)}</span>
+    </button>`;
+  }).join('');
+
+  nav.innerHTML = tabsHtml + `
     <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 'all' ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 'all' ? 'active all' : ''}" onclick="setCurriculumViewTab('all')">
       <span>🌐</span>
       <span>عرض كافة المناهج</span>
@@ -290,27 +153,12 @@ function renderDashboard() {
     !(c.name && (c.name.includes('دليل وثيقة') || c.name.includes('وثيقة النظام'))) && 
     !(c.subject && (c.subject.includes('هندسة النظم') || c.subject.includes('وثيقة')))
   );
-  // حساب عدد المواد والمناهج المعتمدة (الإنجليزية، العربية بجزأيها، الإسلامية، الفيزياء، الرياضيات، الاجتماعيات، الكيمياء، علم الأحياء)
+  // حساب عدد المواد والمناهج المعتمدة تلقائياً عبر SUBJECT_REGISTRY
   const officialSubjects = new Set();
   currs.forEach(c => {
-    const n = (c.name || '').toLowerCase();
-    const s = (c.subject || '').toLowerCase();
-    if (n.includes('أحياء') || s.includes('أحياء') || c.id === 11) {
-      officialSubjects.add('biology');
-    } else if (n.includes('كيمياء') || s.includes('كيمياء') || c.id === 10) {
-      officialSubjects.add('chemistry');
-    } else if (n.includes('اجتماع') || s.includes('اجتماع') || c.id === 9) {
-      officialSubjects.add('social');
-    } else if (n.includes('رياضيات') || s.includes('رياض') || c.id === 8) {
-      officialSubjects.add('math');
-    } else if (n.includes('فيزياء') || s.includes('فيزياء') || c.id === 7) {
-      officialSubjects.add('physics');
-    } else if (n.includes('إسلامية') || s.includes('إسلام') || c.id === 6) {
-      officialSubjects.add('islamic');
-    } else if (n.includes('عربية') || s.includes('عرب') || c.id === 4 || c.id === 5) {
-      officialSubjects.add('arabic');
-    } else if (n.includes('إنجليزية') || n.includes('انجليزية') || s.includes('eng') || c.id === 3) {
-      officialSubjects.add('english');
+    const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(c.id) : null;
+    if (reg) {
+      officialSubjects.add(reg.key);
     } else {
       officialSubjects.add(c.id);
     }
@@ -333,15 +181,15 @@ function renderDashboard() {
     }
   });
 
-  const engGrammarCount = (window.GRAMMAR_RULES || []).length || 43;
-  const arGrammarCount = (window.ARABIC_GRAMMAR_RULES || []).length || 18;
-  const isGrammarCount = (window.ISLAMIC_RULES || []).length || 15;
-  const phyRulesCount = (window.PHYSICS_RULES || []).length || 18;
-  const mathRulesCount = (window.MATH_RULES || []).length || 22;
-  const socRulesCount = (window.SOCIAL_TERMS_BANK || []).length || 13;
-  const chemRulesCount = (window.CHEMISTRY_RULES || []).length || 24;
-  const bioRulesCount = (window.BIOLOGY_RULES || []).length || 28;
-  const totalGrammarCount = engGrammarCount + arGrammarCount + isGrammarCount + phyRulesCount + mathRulesCount + socRulesCount + chemRulesCount + bioRulesCount;
+  const groupsForRules = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
+  let totalGrammarCount = 0;
+  const ruleBreakdownParts = [];
+  groupsForRules.forEach((s) => {
+    const loadedArr = s.rulesKey && Array.isArray(window[s.rulesKey]) ? window[s.rulesKey] : null;
+    const cnt = (loadedArr && loadedArr.length) ? loadedArr.length : (s.metaRulesCount || 0);
+    totalGrammarCount += cnt;
+    ruleBreakdownParts.push(`${cnt} ${s.compactLabel || s.shortName}`);
+  });
 
   document.getElementById('statChapters').innerText = totalChapters || 42;
   document.getElementById('statLessons').innerText = totalLessons || 214;
@@ -349,7 +197,7 @@ function renderDashboard() {
   const statGrammarEl = document.getElementById('statGrammar');
   if (statGrammarEl) {
     statGrammarEl.innerText = totalGrammarCount + ' قاعدة ومفهوماً';
-    statGrammarEl.title = `إجمالي القواعد والمفاهيم الموثقة في المنظومة: ${engGrammarCount} إنجليزية + ${arGrammarCount} عربية + ${isGrammarCount} إسلامية + ${phyRulesCount} فيزياء + ${mathRulesCount} رياضيات + ${socRulesCount} اجتماعيات + ${chemRulesCount} كيمياء + ${bioRulesCount} علم أحياء`;
+    statGrammarEl.title = `إجمالي القواعد والمفاهيم الموثقة في المنظومة: ${ruleBreakdownParts.join(' + ')}`;
   }
 
   renderDashboardCurriculaQuickBar();
@@ -1082,21 +930,8 @@ function selectCurriculumInDashboard(currId) {
   }
 }
 
-const SUBJECT_SHOWCASE_CONFIG = {
+const SUBJECT_SHOWCASE_EXTRAS = {
   3: {
-    icon: '📘',
-    shortName: 'اللغة الإنجليزية',
-    title: 'اللغة الإنجليزية - الثاني متوسط (English for Iraq)',
-    gradeBadge: 'الصف الثاني متوسط • English for Iraq',
-    metaBadge: '10 وحدات • 84 درساً • 120+127 ص',
-    coverSrc: './book_images/page_1.webp',
-    coverAlt: 'غلاف كتاب اللغة الإنجليزية',
-    coverPagesText: '120 + 127 صفحة',
-    accent: '#4f46e5',
-    accentDark: '#3730a3',
-    accentSoft: '#eef2ff',
-    accentBorder: '#c7d2fe',
-    description: 'منهاج تفاعلي متكامل لكتاب الطالب وكراس النشاط بالصوت البشري الفصيح، مع التتبع المتزامن جملةً بجملة، وبنك القواعد النحوية الشامل (43 قاعدة)، ونماذج الامتحانات الوزارية والشهرية وحلولها النموذجية.',
     actions: [
       { icon: '🎯', label: 'المراجعات والكراس (8 وحدات)', onclick: 'openEnglishReviewsModal()', title: 'عرض تمارين كراس النشاط ومراجعات الوحدات' },
       { icon: '📖', label: 'كتاب الطالب (120 ص)', onclick: "openDigitalLibraryReader(3, 4, 'student')", title: 'تصفح صفحات كتاب الطالب الأصلية' },
@@ -1113,21 +948,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   4: {
-    icon: '📙',
-    shortName: 'العربية (الجزء 1)',
-    title: 'كتاب اللغة العربية (الجزء الأول)',
-    gradeBadge: 'الصف الثاني متوسط • الكورس الأول',
-    metaBadge: '10 وحدات • 40 درساً • 136 ص',
-    coverSrc: './book_images/arabic_p1/page_1.webp',
-    coverAlt: 'غلاف كتاب اللغة العربية - الجزء الأول',
-    coverPagesText: '136 صفحة أصلية',
-    accent: '#059669',
-    accentDark: '#064e3b',
-    accentSoft: '#ecfdf5',
-    accentBorder: '#a7f3d0',
-    isArabic: true,
-    activePartNum: 1,
-    description: 'المطالعة والنصوص القرآنية والأدبية، علامات الإعراب الأصلية والفرعية، الأسماء الخمسة، الميزان الصرفي، اللازم والمتعدي، نائب الفاعل، المفعول فيه، المفعول المطلق، الحال، والاستثناء بـ إلا مع 70 بطاقة تمارين و255 سؤالاً محلولاً.',
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', onclick: 'openArabicP1ReviewsModal()', title: 'عرض حلول مراجعات الجزء الأول' },
       { icon: '📖', label: 'تصفح الكتاب (136 ص)', onclick: "openDigitalLibraryReader(4, 1, 'student')", title: 'تصفح صفحات الكتاب الأصلي' },
@@ -1143,21 +963,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   5: {
-    icon: '📗',
-    shortName: 'العربية (الجزء 2)',
-    title: 'كتاب اللغة العربية (الجزء الثاني)',
-    gradeBadge: 'الصف الثاني متوسط • الكورس الثاني',
-    metaBadge: '10 وحدات • 40 درساً • 136 ص',
-    coverSrc: './book_images/arabic_p2/page_1.webp',
-    coverAlt: 'غلاف كتاب اللغة العربية - الجزء الثاني',
-    coverPagesText: '136 صفحة أصلية',
-    accent: '#16a34a',
-    accentDark: '#064e3b',
-    accentSoft: '#f0fdf4',
-    accentBorder: '#bbf7d0',
-    isArabic: true,
-    activePartNum: 2,
-    description: 'نصوص الفداء، سورة الرحمن، نساء في القمة، الربيع، إرادة الحياة، النداء، الاستفهام، بناء المضارع، المثنى، جمع المذكر والمؤنث والتكسير، المقصور والمنقوص والممدود، والممنوع من الصرف مع 70 بطاقة تمارين و142 سؤالاً محلولاً.',
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', onclick: 'openArabicP2ReviewsModal()', title: 'عرض حلول مراجعات الجزء الثاني' },
       { icon: '📖', label: 'تصفح الكتاب (136 ص)', onclick: "openDigitalLibraryReader(5, 1, 'student')", title: 'تصفح صفحات الكتاب الأصلي' },
@@ -1173,19 +978,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   6: {
-    icon: '🕌',
-    shortName: 'التربية الإسلامية',
-    title: 'التربية الإسلامية والقرآن الكريم - الثاني متوسط',
-    gradeBadge: 'الصف الثاني متوسط • المنهج المعتمد',
-    metaBadge: '6 وحدات • 31 درساً • 120 ص',
-    coverSrc: './book_images/islamic/page_1.webp',
-    coverAlt: 'غلاف كتاب التربية الإسلامية',
-    coverPagesText: '120 صفحة أصلية',
-    accent: '#0d9488',
-    accentDark: '#115e59',
-    accentSoft: '#f0fdfa',
-    accentBorder: '#99f6e4',
-    description: 'أحكام التلاوة والمد العارض للسكون، السور الكريمة (النبأ، القيامة، المزمل، الجمعة، الصف)، الأحاديث النبوية الشريفة، العقيدة والمعجزات، فقه الصلاة والصوم، السيرة النبوية والتراجم، ومكارم الأخلاق والتهذيب.',
     actions: [
       { icon: '🎯', label: 'المناقشات والحلول (6 وحدات)', onclick: 'openIslamicReviewsModal()', title: 'عرض حلول مناقشات الوحدات الست' },
       { icon: '📖', label: 'تصفح الكتاب (120 ص)', onclick: "openDigitalLibraryReader(6, 4, 'student')", title: 'تصفح صفحات كتاب التربية الإسلامية' },
@@ -1201,19 +993,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   7: {
-    icon: '⚛️',
-    shortName: 'الفيزياء',
-    title: 'الفيزياء - الصف الثاني المتوسط',
-    gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
-    metaBadge: '6 فصول • 20 درساً • 88 ص',
-    coverSrc: './book_images/physics/page_1.webp',
-    coverAlt: 'غلاف كتاب الفيزياء',
-    coverPagesText: '88 صفحة أصلية',
-    accent: '#0284c7',
-    accentDark: '#075985',
-    accentSoft: '#f0f9ff',
-    accentBorder: '#7dd3fc',
-    description: 'الحركة والقوة، قوانين نيوتن والجاذبية، الشغل والقدرة والطاقة، الآلات البسيطة والعتلات، الحركة الموجية والصوت والصدى، والضوء والمرايا والعدسات مع 60 بطاقة تمارين و259 مسألة محلولة و15 لوحة علمية متجهة.',
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (259 سؤالاً)', onclick: 'openPhysicsReviewsModal()', title: 'عرض حلول مراجعات الفصول الستة' },
       { icon: '📖', label: 'تصفح الكتاب (88 ص)', onclick: "openDigitalLibraryReader(7, 1, 'student')", title: 'تصفح صفحات كتاب الفيزياء' },
@@ -1229,19 +1008,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   8: {
-    icon: '📐',
-    shortName: 'الرياضيات',
-    title: 'الرياضيات - الصف الثاني المتوسط',
-    gradeBadge: 'الصف الثاني متوسط • كتاب موحد',
-    metaBadge: '7 فصول • 51 درساً • 17 لوحة SVG',
-    coverSrc: './book_images/math/page_1.webp',
-    coverAlt: 'غلاف كتاب الرياضيات',
-    coverPagesText: '196 صفحة أصلية',
-    accent: '#7e22ce',
-    accentDark: '#581c87',
-    accentSoft: '#faf5ff',
-    accentBorder: '#d8b4fe',
-    description: 'الأعداد النسبية والحقيقية، الحدوديات والمقادير الجبرية، المعادلات والمتباينات، الهندسة والقياس، الهندسة الإحداثية، والإحصاء والاحتمالات مع 218 بطاقة تمارين و635 سؤالاً محلولاً و17 لوحة هندسية وبيانية SVG.',
     actions: [
       { icon: '🎯', label: 'مراجعات الفصول (7 فصول)', onclick: 'openMathReviewsModal()', title: 'عرض حلول مراجعات فصول الرياضيات' },
       { icon: '📖', label: 'تصفح الكتاب (196 ص)', onclick: "openDigitalLibraryReader(8, 1, 'student')", title: 'تصفح صفحات كتاب الرياضيات' },
@@ -1257,19 +1023,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   9: {
-    icon: '🌍',
-    shortName: 'الاجتماعيات',
-    title: 'الاجتماعيات - الصف الثاني المتوسط',
-    gradeBadge: 'الصف الثاني متوسط • بابان معتمدان',
-    metaBadge: '6 فصول • 39 درساً • 140 ص',
-    coverSrc: './book_images/social/page_1.webp',
-    coverAlt: 'غلاف كتاب الاجتماعيات',
-    coverPagesText: '140 صفحة أصلية',
-    accent: '#b45309',
-    accentDark: '#78350f',
-    accentSoft: '#fffbeb',
-    accentBorder: '#fde68a',
-    description: 'جغرافية العالم العربي الطبيعية والبشرية والاقتصادية، وأحوال شبه الجزيرة العربية قبل الإسلام، وتاريخ مكة المكرمة، والسيرة النبوية الشريفة بمكة والمدينة المنورة مع 71 بطاقة تمارين و164 سؤالاً محلولاً.',
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (164 سؤالاً)', onclick: 'openSocialReviewsModal()', title: 'عرض حلول مراجعات فصول الاجتماعيات' },
       { icon: '📖', label: 'تصفح الكتاب (140 ص)', onclick: "openDigitalLibraryReader(9, 1, 'student')", title: 'تصفح صفحات كتاب الاجتماعيات' },
@@ -1285,19 +1038,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   10: {
-    icon: '🧪',
-    shortName: 'الكيمياء',
-    title: 'الكيمياء - الصف الثاني المتوسط',
-    gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
-    metaBadge: '6 فصول • 21 درساً • 96 ص',
-    coverSrc: './book_images/chemistry/page_1.webp',
-    coverAlt: 'غلاف كتاب الكيمياء',
-    coverPagesText: '96 صفحة أصلية',
-    accent: '#059669',
-    accentDark: '#064e3b',
-    accentSoft: '#ecfdf5',
-    accentBorder: '#a7f3d0',
-    description: 'العناصر والترابط الكيميائي، المركبات الأيونية والتساهمية وقوى الجذب، الصيغ وموازنة المعادلات والتفاعلات، المحاليل والذوبان، الحوامض والقواعد، والدلائل ومقياس pH والأملاح مع 203 سؤالاً محلولاً و16 لوحة متجهة.',
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (203 سؤالاً)', onclick: 'openChemistryReviewsModal()', title: 'عرض حلول مراجعات فصول الكيمياء' },
       { icon: '📖', label: 'تصفح الكتاب (96 ص)', onclick: "openDigitalLibraryReader(10, 4, 'student')", title: 'تصفح صفحات كتاب الكيمياء' },
@@ -1313,19 +1053,6 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   },
   11: {
-    icon: '🧬',
-    shortName: 'علم الأحياء',
-    title: 'علم الأحياء - الصف الثاني المتوسط',
-    gradeBadge: 'الصف الثاني متوسط • 3 وحدات',
-    metaBadge: '7 فصول • 21 درساً • 92 ص',
-    coverSrc: './book_images/biology/page_1.webp',
-    coverAlt: 'غلاف كتاب علم الأحياء',
-    coverPagesText: '92 صفحة أصلية',
-    accent: '#16a34a',
-    accentDark: '#14532d',
-    accentSoft: '#f0fdf4',
-    accentBorder: '#86efac',
-    description: 'علم التصنيف وممالك الكائنات الحية الخمس، الكائنات البسيطة (الطليعيات والفطريات)، المملكة النباتية، المملكة الحيوانية، والنظام البيئي ودورات العناصر والاستدامة مع 260 سؤالاً محلولاً و17 لوحة حيوية تشريحية متجهة.',
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (260 سؤالاً)', onclick: 'openBiologyReviewsModal()', title: 'عرض حلول مراجعات فصول علم الأحياء' },
       { icon: '📖', label: 'تصفح الكتاب (92 ص)', onclick: "openDigitalLibraryReader(11, 4, 'student')", title: 'تصفح صفحات كتاب علم الأحياء' },
@@ -1341,6 +1068,33 @@ const SUBJECT_SHOWCASE_CONFIG = {
     ]
   }
 };
+
+// مشتق تلقائياً من SUBJECT_REGISTRY مع الإجراءات والمقاييس المختصرة لكل مادة
+const SUBJECT_SHOWCASE_CONFIG = Object.fromEntries(
+  (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => {
+    const ext = SUBJECT_SHOWCASE_EXTRAS[s.id] || { actions: [], metrics: [] };
+    const c = s.colors || {};
+    return [s.id, {
+      icon: s.icon,
+      shortName: s.shortName,
+      title: s.showcaseTitle || s.name,
+      gradeBadge: s.gradeBadge,
+      metaBadge: s.metaBadge,
+      coverSrc: s.coverSrc,
+      coverAlt: s.coverAlt,
+      coverPagesText: s.coverPagesText,
+      accent: c.accent,
+      accentDark: c.accentDark,
+      accentSoft: c.soft,
+      accentBorder: c.border,
+      isArabic: Boolean(s.isArabic),
+      activePartNum: s.activePartNum,
+      description: s.showcaseDescription || s.description,
+      actions: ext.actions,
+      metrics: ext.metrics
+    }];
+  })
+);
 
 function renderActiveSubjectShowcase() {
   const container = document.getElementById('activeSubjectShowcase');
@@ -1481,20 +1235,22 @@ function renderActiveSubjectShowcase() {
 
 function updateGlobalSubjectContextBars(curr) {
   if (!curr) return;
-  const sLower = (curr.subject || '').toLowerCase() + ' ' + (curr.name || '').toLowerCase();
-  let icon = '📘';
+  const currIdNum = Number(curr.id);
+  const regEntry = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(currIdNum) : null;
+  let icon = regEntry ? regEntry.icon : '📘';
+  if (!regEntry) {
+    const sLower = (curr.subject || '').toLowerCase() + ' ' + (curr.name || '').toLowerCase();
     if (sLower.includes('eng') || sLower.includes('انجل')) icon = '📘';
     else if (sLower.includes('arab') || sLower.includes('عرب')) icon = '📙';
-  else if (sLower.includes('scien') || sLower.includes('علوم')) icon = '🔬';
-  else if (sLower.includes('math') || sLower.includes('رياض')) icon = '📐';
-  else if (sLower.includes('comp') || sLower.includes('حاسوب')) icon = '💻';
-  else if (sLower.includes('islam') || sLower.includes('إسلام')) icon = '🕌';
-  else if (sLower.includes('physic') || sLower.includes('فيزياء')) icon = '⚛️';
-  else if (sLower.includes('social') || sLower.includes('اجتماع')) icon = '🌍';
-  else if (sLower.includes('chem') || sLower.includes('كيمياء')) icon = '🧪';
-  else if (sLower.includes('bio') || sLower.includes('أحياء') || sLower.includes('احياء')) icon = '🧬';
-
-  const currIdNum = Number(curr.id);
+    else if (sLower.includes('scien') || sLower.includes('علوم')) icon = '🔬';
+    else if (sLower.includes('math') || sLower.includes('رياض')) icon = '📐';
+    else if (sLower.includes('comp') || sLower.includes('حاسوب')) icon = '💻';
+    else if (sLower.includes('islam') || sLower.includes('إسلام')) icon = '🕌';
+    else if (sLower.includes('physic') || sLower.includes('فيزياء')) icon = '⚛️';
+    else if (sLower.includes('social') || sLower.includes('اجتماع')) icon = '🌍';
+    else if (sLower.includes('chem') || sLower.includes('كيمياء')) icon = '🧪';
+    else if (sLower.includes('bio') || sLower.includes('أحياء') || sLower.includes('احياء')) icon = '🧬';
+  }
   const rawName = String(curr.name || '').trim();
   const rawGrade = String(curr.grade || '').trim();
   const titleText = (rawGrade && !rawName.includes(rawGrade))
@@ -1566,29 +1322,30 @@ function updateGlobalSubjectContextBars(curr) {
 // بوابات العرض الصورية والحركة الموجية وشريط المتابعة وأدوات التركيز (v6.1.0)
 // =========================================================================
 
-const PORTAL_GRAMMAR_CARDS = [
-  { mode: 'en', currId: 3, icon: '📘', title: 'اللغة الإنجليزية', badge: '43 قاعدة', meta: 'الأزمنة والوظائف اللغوية', accent: '#4f46e5', soft: '#eef2ff' },
-  { mode: 'ar', currId: 4, icon: '📚', title: 'اللغة العربية', badge: '18 قاعدة', meta: 'النحو والصرف والإملاء (الجزآن)', accent: '#059669', soft: '#ecfdf5' },
-  { mode: 'is', currId: 6, icon: '🕌', title: 'التربية الإسلامية', badge: '15 حكماً', meta: 'التلاوة والعقيدة والفقه والآداب', accent: '#0d9488', soft: '#f0fdfa' },
-  { mode: 'phy', currId: 7, icon: '⚛️', title: 'الفيزياء', badge: '18 قانوناً', meta: 'الحركة، الشغل، الآلات، الصوت والضوء', accent: '#0284c7', soft: '#f0f9ff' },
-  { mode: 'math', currId: 8, icon: '📐', title: 'الرياضيات', badge: '22 نظرية', meta: 'الجبر، الهندسة، الإحداثيات، الإحصاء', accent: '#7e22ce', soft: '#faf5ff' },
-  { mode: 'social', currId: 9, icon: '🌍', title: 'الاجتماعيات', badge: '13 مفهوماً', meta: 'الجغرافية الطبيعية والسيرة النبوية', accent: '#b45309', soft: '#fffbeb' },
-  { mode: 'chem', currId: 10, icon: '🧪', title: 'الكيمياء', badge: '24 مفهوماً', meta: 'الروابط، المعادلات، المحاليل، الحوامض', accent: '#059669', soft: '#ecfdf5' },
-  { mode: 'bio', currId: 11, icon: '🧬', title: 'علم الأحياء', badge: '28 مفهوماً', meta: 'التصنيف والممالك والتوازن البيئي', accent: '#16a34a', soft: '#f0fdf4' }
-];
+// بطاقات بوابات القواعد والامتحانات والكتب مشتقة تلقائياً من SUBJECT_REGISTRY
+const PORTAL_GRAMMAR_CARDS = (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : []).map((s) => ({
+  mode: s.grammarMode,
+  currId: s.id,
+  icon: s.groupIcon || s.icon,
+  title: (s.grammar && s.grammar.cardTitle) || s.shortName,
+  badge: (s.grammar && s.grammar.cardBadge) || '',
+  meta: (s.grammar && s.grammar.cardMeta) || '',
+  accent: (s.colors && s.colors.accent) || '#4f46e5',
+  soft: (s.colors && s.colors.soft) || '#eef2ff'
+}));
 
-const PORTAL_EXAMS_CARDS = [
-  { mode: 'en', currId: 3, icon: '📘', title: 'اللغة الإنجليزية', badge: '5 نماذج', meta: 'وزاري وفصلي + اختبار تفاعلي', accent: '#4f46e5', soft: '#eef2ff' },
-  { mode: 'ar', currId: 4, icon: '📚', title: 'اللغة العربية', badge: '4 نماذج', meta: 'القواعد والمطالعة والإملاء', accent: '#059669', soft: '#ecfdf5' },
-  { mode: 'is', currId: 6, icon: '🕌', title: 'التربية الإسلامية', badge: '4 نماذج', meta: 'القرآن والحديث والفقه والسيرة', accent: '#0d9488', soft: '#f0fdfa' },
-  { mode: 'phy', currId: 7, icon: '⚛️', title: 'الفيزياء', badge: '5 نماذج', meta: 'مسائل وتعاليل وقوانين الحركة والضوء', accent: '#0284c7', soft: '#f0f9ff' },
-  { mode: 'math', currId: 8, icon: '📐', title: 'الرياضيات', badge: 'نموذجان', meta: 'وزاري وفصلي + مسائل شاملة', accent: '#7e22ce', soft: '#faf5ff' },
-  { mode: 'soc', currId: 9, icon: '🌍', title: 'الاجتماعيات', badge: 'نموذجان', meta: 'الجغرافية والتاريخ والسيرة النبوية', accent: '#b45309', soft: '#fffbeb' },
-  { mode: 'chem', currId: 10, icon: '🧪', title: 'الكيمياء', badge: 'نموذجان', meta: 'المعادلات والروابط والمحاليل', accent: '#059669', soft: '#ecfdf5' },
-  { mode: 'bio', currId: 11, icon: '🧬', title: 'علم الأحياء', badge: 'نموذجان', meta: 'التصنيف والممالك والبيئة', accent: '#16a34a', soft: '#f0fdf4' }
-];
+const PORTAL_EXAMS_CARDS = (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : []).map((s) => ({
+  mode: s.examMode,
+  currId: s.id,
+  icon: s.groupIcon || s.icon,
+  title: (s.exams && s.exams.cardTitle) || s.shortName,
+  badge: (s.exams && s.exams.cardBadge) || '',
+  meta: (s.exams && s.exams.cardMeta) || '',
+  accent: (s.colors && s.colors.accent) || '#4f46e5',
+  soft: (s.colors && s.colors.soft) || '#eef2ff'
+}));
 
-const PORTAL_BOOK_IDS = [3, 4, 5, 6, 7, 8, 9, 10, 11];
+const PORTAL_BOOK_IDS = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => s.id);
 
 function clearLastResumeState() {
   try {
@@ -1809,7 +1566,8 @@ function renderPortalStage(activePortalId) {
     cardsHtml = PORTAL_BOOK_IDS.map((id, idx) => {
       const cfg = SUBJECT_SHOWCASE_CONFIG[id];
       const isLast = Number(remembered) === id;
-      const defaultPage = (id === 3 || id === 6 || id === 8 || id === 9 || id === 11) ? 4 : (id === 7 || id === 10 ? 5 : 1);
+      const regEntry = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(id) : null;
+      const defaultPage = (regEntry && regEntry.defaultBookPage) || 1;
       const isEng = (id === 3);
       return `
         <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" onclick="selectLibraryBookFromPortal(${id}, ${defaultPage}, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLibraryBookFromPortal(${id}, ${defaultPage}, 'student');}">

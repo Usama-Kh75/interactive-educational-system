@@ -39,17 +39,11 @@ function hydrateCurriculumChapters(currId) {
 
 // الدالة المساعدة لاسترجاع فصول المنهج النشط بذكاء ودقة
 function getCurriculumChapters(currOrId) {
-  const id = typeof currOrId === 'object' ? (currOrId ? currOrId.id : null) : currOrId;
+  const id = Number(typeof currOrId === 'object' ? (currOrId ? currOrId.id : null) : currOrId);
   const curr = (typeof currOrId === 'object' && currOrId) ? currOrId : (appData.curriculums || []).find(c => c.id === id);
   if (curr && Array.isArray(curr.chapters) && curr.chapters.length > 0) return curr.chapters;
-  if (id === 4) return window.ARABIC_CURRICULUM_P1 || [];
-  if (id === 5) return window.ARABIC_CURRICULUM_P2 || [];
-  if (id === 6) return window.ISLAMIC_CURRICULUM || [];
-  if (id === 7) return window.PHYSICS_CURRICULUM || [];
-  if (id === 8) return window.MATH_CURRICULUM || [];
-  if (id === 9) return window.SOCIAL_CURRICULUM || [];
-  if (id === 10) return window.CHEMISTRY_CURRICULUM || [];
-  if (id === 11) return window.BIOLOGY_CURRICULUM || [];
+  const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(id) : null;
+  if (reg && reg.globalKey) return window[reg.globalKey] || [];
   return window.CURRICULUM_DATA || [];
 }
 
@@ -180,6 +174,7 @@ async function checkBackendConnection() {
           if (filtered.length > 0) {
             appData.curriculums = filtered;
             ensureDefaultEnglishCurriculum();
+  if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI();
             renderDashboard();
             renderCurriculumsList();
             populateStudyCurriculumSelect();
@@ -349,6 +344,7 @@ function initApp() {
   }
 
   ensureDefaultEnglishCurriculum();
+  if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI();
 
   window.dashboardSelectedCurrId = null;
   renderDashboard();

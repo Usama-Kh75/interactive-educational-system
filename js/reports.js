@@ -9,130 +9,29 @@ window.ReportManager = (() => {
   const MAX_QUIZ_HISTORY = 50;
   const SIGNATURE_TEXT = 'إعداد المهندس أسامة خليل هاشم';
 
-  // الأعداد الفعلية لصفحات الكتب المصورة على القرص (book_images/)
-  const ACTUAL_BOOK_IMAGES_COUNT = {
-    3: 247, // 120 كتاب الطالب + 127 كراس النشاط
-    4: 136,
-    5: 136,
-    6: 120,
-    7: 88,
-    8: 196, // كتاب الرياضيات الموحد (196 صفحة)
-    9: 140,
-    10: 96,
-    11: 92
-  };
+  // الأعداد الفعلية لصفحات الكتب المصورة وسجل التدقيق مشتقة تلقائياً من SUBJECT_REGISTRY
+  const ACTUAL_BOOK_IMAGES_COUNT = Object.fromEntries(
+    (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => [s.id, s.actualDiskImages || s.pagesCount || 0])
+  );
 
-  const SUBJECT_AUDIT_SPECS = [
-    {
-      id: 3,
-      name: 'اللغة الإنجليزية (English for Iraq)',
-      shortName: 'اللغة الإنجليزية',
-      icon: '📘',
-      globalKey: 'CURRICULUM_DATA',
-      rulesKey: 'GRAMMAR_RULES',
-      examMode: 'en',
-      diagramsKey: 'ENGLISH_DIAGRAMS',
-      declaredLessons: 84,
-      declaredPages: 120,
-      declaredActivityPages: 127
-    },
-    {
-      id: 4,
-      name: 'اللغة العربية (الجزء الأول)',
-      shortName: 'العربية ج1',
-      icon: '📙',
-      globalKey: 'ARABIC_CURRICULUM_P1',
-      rulesKey: 'ARABIC_GRAMMAR_RULES',
-      examMode: 'ar',
-      diagramsKey: 'ARABIC_DIAGRAMS',
-      declaredLessons: 40,
-      declaredPages: 136
-    },
-    {
-      id: 5,
-      name: 'اللغة العربية (الجزء الثاني)',
-      shortName: 'العربية ج2',
-      icon: '📗',
-      globalKey: 'ARABIC_CURRICULUM_P2',
-      rulesKey: 'ARABIC_GRAMMAR_RULES',
-      examMode: 'ar',
-      diagramsKey: 'ARABIC_DIAGRAMS',
-      declaredLessons: 40,
-      declaredPages: 136
-    },
-    {
-      id: 6,
-      name: 'التربية الإسلامية والقرآن الكريم',
-      shortName: 'التربية الإسلامية',
-      icon: '🕌',
-      globalKey: 'ISLAMIC_CURRICULUM',
-      rulesKey: 'ISLAMIC_RULES',
-      examMode: 'is',
-      diagramsKey: 'ISLAMIC_DIAGRAMS',
-      declaredLessons: 31,
-      declaredPages: 120
-    },
-    {
-      id: 7,
-      name: 'الفيزياء - الثاني متوسط',
-      shortName: 'الفيزياء',
-      icon: '⚛️',
-      globalKey: 'PHYSICS_CURRICULUM',
-      rulesKey: 'PHYSICS_RULES',
-      examMode: 'phy',
-      diagramsKey: 'PHYSICS_DIAGRAMS',
-      declaredLessons: 20,
-      declaredPages: 88
-    },
-    {
-      id: 8,
-      name: 'الرياضيات - الثاني متوسط',
-      shortName: 'الرياضيات',
-      icon: '📐',
-      globalKey: 'MATH_CURRICULUM',
-      rulesKey: 'MATH_RULES',
-      examMode: 'math',
-      diagramsKey: 'MATH_DIAGRAMS',
-      declaredLessons: 51,
-      declaredPages: 196
-    },
-    {
-      id: 9,
-      name: 'الاجتماعيات - الثاني متوسط',
-      shortName: 'الاجتماعيات',
-      icon: '🌍',
-      globalKey: 'SOCIAL_CURRICULUM',
-      rulesKey: 'SOCIAL_TERMS_BANK',
-      examMode: 'soc',
-      diagramsKey: 'SOCIAL_DIAGRAMS',
-      declaredLessons: 39,
-      declaredPages: 140
-    },
-    {
-      id: 10,
-      name: 'الكيمياء - الثاني متوسط',
-      shortName: 'الكيمياء',
-      icon: '🧪',
-      globalKey: 'CHEMISTRY_CURRICULUM',
-      rulesKey: 'CHEMISTRY_RULES',
-      examMode: 'chem',
-      diagramsKey: 'CHEMISTRY_DIAGRAMS',
-      declaredLessons: 21,
-      declaredPages: 96
-    },
-    {
-      id: 11,
-      name: 'علم الأحياء - الثاني متوسط',
-      shortName: 'علم الأحياء',
-      icon: '🧬',
-      globalKey: 'BIOLOGY_CURRICULUM',
-      rulesKey: 'BIOLOGY_RULES',
-      examMode: 'bio',
-      diagramsKey: 'BIOLOGY_DIAGRAMS',
-      declaredLessons: 21,
-      declaredPages: 92
+  const SUBJECT_AUDIT_SPECS = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => {
+    const spec = {
+      id: s.id,
+      name: s.auditName || s.name,
+      shortName: s.auditShortName || s.shortName,
+      icon: s.icon,
+      globalKey: s.globalKey,
+      rulesKey: s.rulesKey,
+      examMode: s.examMode,
+      diagramsKey: s.diagramsGlobalKey,
+      declaredLessons: s.metaLessonsCount,
+      declaredPages: s.pagesCount
+    };
+    if (s.activityPagesCount) {
+      spec.declaredActivityPages = s.activityPagesCount;
     }
-  ];
+    return spec;
+  });
 
   let activeReportTab = 'progress'; // 'progress' | 'audit' | 'lesson' | 'quiz'
   let includeSolutionsInLessonReport = true;

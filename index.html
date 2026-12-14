@@ -55,7 +55,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.2 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.3 ✨</span></h1>
           <p class="brand-author" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -623,14 +623,7 @@
       <!-- شريط اختيار المادة في بنك القواعد والمفاهيم -->
       <div id="grammarBankSelectorBar" role="group" aria-label="اختيار المادة في بنك القواعد والمفاهيم" style="background: white; border: 1px solid var(--slate-200); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow-sm);">
         <span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.35rem;">اختر المادة:</span>
-        <button type="button" id="btnGrammarSubject_en" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('en')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">📘 الإنجليزية (43)</button>
-        <button type="button" id="btnGrammarSubject_ar" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('ar')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">📙 العربية (18)</button>
-        <button type="button" id="btnGrammarSubject_is" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('is')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">🕌 الإسلامية (15)</button>
-        <button type="button" id="btnGrammarSubject_phy" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('phy')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">⚛️ الفيزياء (18)</button>
-        <button type="button" id="btnGrammarSubject_math" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('math')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">📐 الرياضيات (22)</button>
-        <button type="button" id="btnGrammarSubject_social" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('social')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">🌍 الاجتماعيات (13)</button>
-        <button type="button" id="btnGrammarSubject_chem" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('chem')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">🧪 الكيمياء (24)</button>
-        <button type="button" id="btnGrammarSubject_bio" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('bio')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">🧬 علم الأحياء (28)</button>
+        <!-- تُولَّد أزرار المواد تلقائياً من SUBJECT_REGISTRY -->
       </div>
 
       <!-- فلاتر الوحدات والأقسام الديناميكية المخصصة لكل منهج -->
@@ -703,30 +696,7 @@
       <!-- شريط اختيار المادة الامتحانية -->
       <div id="examsSubjectSelectorBar" style="background: white; border: 1px solid var(--slate-200); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow-sm);">
         <span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.5rem;">اختر المادة الامتحانية:</span>
-        <button type="button" id="btnExamSubjectBio" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('bio')" style="font-weight: 800; font-size: 0.78rem;">
-          🧬 مادة علم الأحياء (نموذجان وزاري وفصلي)
-        </button>
-        <button type="button" id="btnExamSubjectChem" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('chem')" style="font-weight: 800; font-size: 0.78rem;">
-          🧪 مادة الكيمياء (نموذجان وزاري وفصلي)
-        </button>
-        <button type="button" id="btnExamSubjectSoc" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('soc')" style="font-weight: 800; font-size: 0.78rem;">
-          🌍 مادة الاجتماعيات (نموذجان وزاري وفصلي)
-        </button>
-        <button type="button" id="btnExamSubjectMath" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('math')" style="font-weight: 800; font-size: 0.78rem;">
-          📐 مادة الرياضيات (نموذجان وزاري وفصلي)
-        </button>
-        <button type="button" id="btnExamSubjectPhy" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('phy')" style="font-weight: 800; font-size: 0.78rem;">
-          ⚛️ مادة الفيزياء (5 نماذج معتمدة)
-        </button>
-        <button type="button" id="btnExamSubjectIs" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('is')" style="font-weight: 800; font-size: 0.78rem;">
-          🕌 مادة التربية الإسلامية (4 نماذج)
-        </button>
-        <button type="button" id="btnExamSubjectAr" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('ar')" style="font-weight: 800; font-size: 0.78rem;">
-          📙 مادة اللغة العربية (4 نماذج)
-        </button>
-        <button type="button" id="btnExamSubjectEn" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('en')" style="font-weight: 800; font-size: 0.78rem;">
-          📘 مادة اللغة الإنجليزية (5 نماذج)
-        </button>
+        <!-- تُولَّد أزرار المواد تلقائياً من SUBJECT_REGISTRY -->
       </div>
 
       <!-- العرض الأول: نماذج الامتحانات الوزارية والشهرية السابقة -->
@@ -793,15 +763,7 @@
             <div class="form-group" style="margin-bottom: 0;">
               <label for="quizSubjectSelect" style="font-size: 0.78rem; font-weight: 800; color: var(--slate-700); margin-bottom: 0.3rem;">المادة الدراسية:</label>
               <select id="quizSubjectSelect" class="form-control" aria-label="اختيار المادة الدراسية للاختبار" onchange="onQuizSubjectChanged()" style="font-weight: 700; font-size: 0.85rem; padding: 0.45rem 0.65rem;">
-                <option value="3">📘 اللغة الإنجليزية (English for Iraq)</option>
-                <option value="4">📙 اللغة العربية - الجزء الأول</option>
-                <option value="5">📙 اللغة العربية - الجزء الثاني</option>
-                <option value="6">🕌 التربية الإسلامية وأحكام التلاوة</option>
-                <option value="7">⚛️ مادة الفيزياء (6 فصول)</option>
-                <option value="8">📐 مادة الرياضيات (7 فصول)</option>
-                <option value="9">🌍 مادة الاجتماعيات (6 فصول)</option>
-                <option value="10">🧪 مادة الكيمياء (6 فصول)</option>
-                <option value="11">🧬 مادة علم الأحياء (7 فصول)</option>
+                <!-- تُولَّد الخيارات تلقائياً من SUBJECT_REGISTRY -->
               </select>
             </div>
 
@@ -1064,7 +1026,7 @@
                 <div style="font-size: 0.75rem; color: var(--slate-500);">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
               </div>
             </div>
-            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.8.2</span>
+            <span class="version-badge" id="settingsVersionBadge2" style="font-size: 0.82rem; padding: 0.25rem 0.75rem;">الإصدار الحالي: v7.8.3</span>
           </div>
           
           <p style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.6; margin-bottom: 1rem;">
@@ -1089,7 +1051,7 @@
         <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem; font-size: 0.8rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
             <span style="font-weight: 700; color: var(--slate-800);">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.8.2</span>
+            <span class="version-badge" id="settingsVersionBadge" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">v7.8.3</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; color: var(--slate-600);">
             <span>المهندس المعد للنظام:</span>
@@ -1119,7 +1081,7 @@
       <div style="font-weight: 700; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
         <span style="display: inline-block; width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v7.8.2</span>
+        <span class="version-badge" id="footerVersionBadge">v7.8.3</span>
       </div>
       <div style="font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 0.35rem 1rem; border-radius: 9999px; border: 1px solid rgba(79, 70, 229, 0.2);">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1179,16 +1141,7 @@
         </div>
 
         <select id="globalSearchSubjectSelect" class="global-search-subject-select" aria-label="تصفية البحث حسب المادة الدراسية" onchange="GlobalSearch.setSubjectFilter(this.value)">
-          <option value="all">🌐 كافة المواد (9 كتب)</option>
-          <option value="3">📘 اللغة الإنجليزية</option>
-          <option value="4">📙 اللغة العربية - ج1</option>
-          <option value="5">📗 اللغة العربية - ج2</option>
-          <option value="6">🕌 التربية الإسلامية</option>
-          <option value="7">⚛️ الفيزياء</option>
-          <option value="8">📐 الرياضيات</option>
-          <option value="9">🌍 الاجتماعيات</option>
-          <option value="10">🧪 الكيمياء</option>
-          <option value="11">🧬 علم الأحياء</option>
+          <!-- تُولَّد الخيارات تلقائياً من SUBJECT_REGISTRY -->
         </select>
       </div>
 
@@ -1442,15 +1395,7 @@
         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <label for="modalBookCurrSelect" style="font-size: 0.8rem; font-weight: 800; color: var(--slate-700);">📚 الكتاب المدرسي:</label>
           <select id="modalBookCurrSelect" aria-label="اختيار الكتاب المدرسي في المكتبة الرقمية" onchange="switchModalBookCurr(Number(this.value))" style="font-size: 0.82rem; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 8px; border: 1px solid var(--slate-300); background: white; color: var(--slate-900); max-width: 100%;">
-            <option value="3">📘 اللغة الإنجليزية (English for Iraq)</option>
-            <option value="4">📙 اللغة العربية - الجزء الأول (136 صفحة)</option>
-            <option value="5">📙 اللغة العربية - الجزء الثاني (136 صفحة)</option>
-            <option value="6">🕌 التربية الإسلامية (120 صفحة)</option>
-            <option value="7">⚛️ الفيزياء (88 صفحة)</option>
-            <option value="8">📐 الرياضيات (كتاب موحد - 196 صفحة)</option>
-            <option value="9">🌍 الاجتماعيات (140 صفحة)</option>
-            <option value="10">🧪 الكيمياء (96 صفحة)</option>
-            <option value="11">🧬 علم الأحياء (92 صفحة)</option>
+            <!-- تُولَّد الخيارات تلقائياً من SUBJECT_REGISTRY -->
           </select>
           <div id="modalEnglishBookTypeWrapper" style="display: inline-flex; align-items: center; gap: 0.35rem; margin-right: 0.4rem;">
             <button type="button" class="btn btn-sm" id="modalBtnStudentBook" onclick="switchEnglishBookType('student')" style="font-size: 0.76rem; font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 6px; cursor: pointer; transition: all 0.2s ease;">
@@ -1653,7 +1598,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.2</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.3</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" onclick="dismissUpdateBanner()" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1681,13 +1626,13 @@
         <button type="button" onclick="closeWhatsNewModal()" aria-label="إغلاق نافذة ما الجديد" style="position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(255,255,255,0.18); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.2؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.3؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.8.2</span>
+          <span class="version-badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-inline-start: 0.5rem;" id="whatsNewModalVersionBadge">v7.8.3</span>
         </div>
       </div>
 
@@ -1893,7 +1838,7 @@
   <!-- مؤشر التحميل الكسول للمناهج -->
   <div id="lazyLoadToast" class="lazy-toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- وحدات الجافاسكريبت المعيارية المنظمة (المرحلة 2: تحميل كسول للوحدات الثقيلة عبر js/loader.js وتخزين كامل أوفلاين في sw.js - v7.8.2) -->
+  <!-- وحدات الجافاسكريبت المعيارية المنظمة (المرحلة 3: توحيد سجل المواد التسعة SUBJECT_REGISTRY - v7.8.3) -->
   <script src="js/config.js"></script>
   <script src="js/loader.js"></script>
   <script src="js/inline_diagrams.js"></script>

@@ -10,17 +10,22 @@ window.InlineDiagramEngine = (() => {
   const customRegistry = new Map();
   const MAX_CUSTOM_REGISTRY = 400;
 
-  const SUBJECT_META = {
-    3: { key: 'english', icon: '📘', label: 'اللغة الإنجليزية', accent: '#4f46e5', bg: '#eef2ff', border: '#c7d2fe', dark: '#3730a3' },
-    4: { key: 'arabic', icon: '🖋️', label: 'اللغة العربية', accent: '#b45309', bg: '#fffbeb', border: '#fde68a', dark: '#92400e' },
-    5: { key: 'arabic', icon: '🖋️', label: 'اللغة العربية', accent: '#b45309', bg: '#fffbeb', border: '#fde68a', dark: '#92400e' },
-    6: { key: 'islamic', icon: '🕌', label: 'التربية الإسلامية', accent: '#047857', bg: '#ecfdf5', border: '#a7f3d0', dark: '#065f46' },
-    7: { key: 'physics', icon: '⚛️', label: 'الفيزياء', accent: '#0284c7', bg: '#f0f9ff', border: '#bae6fd', dark: '#0369a1' },
-    8: { key: 'math', icon: '📐', label: 'الرياضيات', accent: '#7e22ce', bg: '#faf5ff', border: '#d8b4fe', dark: '#581c87' },
-    9: { key: 'social', icon: '🌍', label: 'الاجتماعيات', accent: '#0f766e', bg: '#f0fdfa', border: '#99f6e4', dark: '#115e59' },
-    10: { key: 'chemistry', icon: '🧪', label: 'الكيمياء', accent: '#059669', bg: '#ecfdf5', border: '#a7f3d0', dark: '#065f46' },
-    11: { key: 'biology', icon: '🧬', label: 'علم الأحياء', accent: '#16a34a', bg: '#f0fdf4', border: '#86efac', dark: '#166534' }
-  };
+  // مشتقة تلقائياً من سجل المواد الموحّد SUBJECT_REGISTRY
+  const SUBJECT_META = Object.fromEntries(
+    (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => [
+      s.id,
+      {
+        key: s.key,
+        icon: s.diagramIcon || s.icon,
+        label: s.isArabic ? 'اللغة العربية' : s.shortName,
+        accent: s.colors.accent,
+        bg: s.colors.soft,
+        border: s.colors.border,
+        dark: s.colors.accentDark,
+        diagramsGlobalKey: s.diagramsGlobalKey
+      }
+    ])
+  );
 
   function hasSubjectSupport(currId) {
     return Boolean(SUBJECT_META[Number(currId)]);
@@ -28,7 +33,9 @@ window.InlineDiagramEngine = (() => {
 
   function getSubjectMeta(currIdOrKey) {
     if (typeof currIdOrKey === 'string') {
-      const k = currIdOrKey.toLowerCase();
+      const k = typeof SubjectRegistry !== 'undefined'
+        ? SubjectRegistry.resolveKey(currIdOrKey, currIdOrKey.toLowerCase())
+        : currIdOrKey.toLowerCase();
       const entry = Object.values(SUBJECT_META).find(m => m.key === k);
       if (entry) return entry;
     }
@@ -41,15 +48,12 @@ window.InlineDiagramEngine = (() => {
   }
 
   function getBankList(subjectKey) {
-    if (subjectKey === 'english') return window.ENGLISH_DIAGRAMS || [];
-    if (subjectKey === 'arabic') return window.ARABIC_DIAGRAMS || [];
-    if (subjectKey === 'islamic') return window.ISLAMIC_DIAGRAMS || [];
-    if (subjectKey === 'physics') return window.PHYSICS_DIAGRAMS || [];
-    if (subjectKey === 'math') return window.MATH_DIAGRAMS || [];
-    if (subjectKey === 'social') return window.SOCIAL_DIAGRAMS || [];
-    if (subjectKey === 'chemistry') return window.CHEMISTRY_DIAGRAMS || [];
-    if (subjectKey === 'biology') return window.BIOLOGY_DIAGRAMS || [];
-    return [];
+    const spec = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getByKey(subjectKey) : null;
+    if (spec && spec.diagramsGlobalKey) {
+      return window[spec.diagramsGlobalKey] || [];
+    }
+    const meta = Object.values(SUBJECT_META).find(m => m.key === subjectKey);
+    return (meta && meta.diagramsGlobalKey && window[meta.diagramsGlobalKey]) || [];
   }
 
   function findBankDiagram(subjectKey, id) {

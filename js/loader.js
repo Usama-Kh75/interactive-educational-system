@@ -8,36 +8,35 @@ window.CurriculumLoader = (() => {
   const inFlight = new Map();
   let activeLoads = 0;
 
-  const MODE_TO_CURR_ID = {
-    en: 3,
-    english: 3,
-    ar: 4,
-    arabic: 4,
-    arabic_p1: 4,
-    arabic_p2: 5,
-    is: 6,
-    islamic: 6,
-    phy: 7,
-    physics: 7,
-    math: 8,
-    soc: 9,
-    social: 9,
-    chem: 10,
-    chemistry: 10,
-    bio: 11,
-    biology: 11
-  };
+  // خرائط التحميل والرسوم مشتقة تلقائياً من سجل المواد الموحّد SUBJECT_REGISTRY
+  const MODE_TO_CURR_ID = (() => {
+    const map = {};
+    (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).forEach((s) => {
+      if (s.key && !map[s.key]) map[s.key] = s.id;
+      if (s.grammarMode && !map[s.grammarMode]) map[s.grammarMode] = s.id;
+      if (s.examMode && !map[s.examMode]) map[s.examMode] = s.id;
+      (s.aliases || []).forEach((a) => {
+        const k = String(a).toLowerCase().trim();
+        if (k && !/^\d+$/.test(k) && !map[k]) map[k] = s.id;
+      });
+    });
+    return map;
+  })();
 
-  const DIAGRAM_SPECS = {
-    english: { currId: 3, script: 'curriculum_diagrams_english.js', globalKey: 'ENGLISH_DIAGRAMS', label: 'المخططات والبطاقات المتجهية للغة الإنجليزية' },
-    arabic: { currId: 4, script: 'curriculum_diagrams_arabic.js', globalKey: 'ARABIC_DIAGRAMS', label: 'المخططات النحوية والإملائية للغة العربية' },
-    islamic: { currId: 6, script: 'curriculum_diagrams_islamic.js', globalKey: 'ISLAMIC_DIAGRAMS', label: 'المخططات التوضيحية للتربية الإسلامية' },
-    physics: { currId: 7, script: 'curriculum_diagrams_physics.js', globalKey: 'PHYSICS_DIAGRAMS', label: 'رسوم الفيزياء التوضيحية' },
-    math: { currId: 8, script: 'curriculum_diagrams_math.js', globalKey: 'MATH_DIAGRAMS', label: 'الرسوم الهندسية والبيانية للرياضيات' },
-    social: { currId: 9, script: 'curriculum_diagrams_social.js', globalKey: 'SOCIAL_DIAGRAMS', label: 'الخرائط والمخططات التفاعلية للاجتماعيات' },
-    chemistry: { currId: 10, script: 'curriculum_diagrams_chemistry.js', globalKey: 'CHEMISTRY_DIAGRAMS', label: 'رسوم الكيمياء التوضيحية' },
-    biology: { currId: 11, script: 'curriculum_diagrams_biology.js', globalKey: 'BIOLOGY_DIAGRAMS', label: 'رسوم علم الأحياء التوضيحية' }
-  };
+  const DIAGRAM_SPECS = (() => {
+    const specs = {};
+    (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : []).forEach((s) => {
+      if (s.key && s.diagramsScript && s.diagramsGlobalKey) {
+        specs[s.key] = {
+          currId: s.id,
+          script: s.diagramsScript,
+          globalKey: s.diagramsGlobalKey,
+          label: s.diagramsLabel || s.shortName
+        };
+      }
+    });
+    return specs;
+  })();
 
   // سجل الوحدات الاختيارية الثقيلة المحمّلة كسولاً عند الطلب (المرحلة 2 - v7.8.2)
   const OPTIONAL_MODULES = {
@@ -204,18 +203,13 @@ window.CurriculumLoader = (() => {
   ];
 
   function resolveAnatomySubjectKey(input) {
+    if (typeof SubjectRegistry !== 'undefined') {
+      return SubjectRegistry.resolveKey(input, '');
+    }
     const raw = String(input || '').toLowerCase().trim();
-    const map = {
-      '3': 'english', en: 'english', english: 'english',
-      '4': 'arabic', '5': 'arabic', ar: 'arabic', arabic: 'arabic', arabic_p1: 'arabic', arabic_p2: 'arabic',
-      '6': 'islamic', is: 'islamic', islamic: 'islamic',
-      '7': 'physics', phy: 'physics', physics: 'physics',
-      '8': 'math', math: 'math',
-      '9': 'social', soc: 'social', social: 'social',
-      '10': 'chemistry', chem: 'chemistry', chemistry: 'chemistry',
-      '11': 'biology', bio: 'biology', biology: 'biology'
-    };
-    return map[raw] || '';
+    const currId = MODE_TO_CURR_ID[raw] || (/^\d+$/.test(raw) ? Number(raw) : 0);
+    const spec = Object.entries(DIAGRAM_SPECS).find(([, v]) => v.currId === currId);
+    return spec ? spec[0] : '';
   }
 
   function getAnatomyMetaForSubject(subjectKeyOrCurrId) {
@@ -236,23 +230,16 @@ window.CurriculumLoader = (() => {
   }
 
   function resolveDiagramSpec(subjectKeyOrCurrId) {
-    const raw = String(subjectKeyOrCurrId || '').toLowerCase().trim();
-    if (!raw) return null;
-    if (DIAGRAM_SPECS[raw]) return DIAGRAM_SPECS[raw];
-    const aliases = {
-      '3': 'english', 'en': 'english',
-      '4': 'arabic', '5': 'arabic', 'ar': 'arabic', 'arabic_p1': 'arabic', 'arabic_p2': 'arabic',
-      '6': 'islamic', 'is': 'islamic',
-      '7': 'physics', 'phy': 'physics',
-      '8': 'math',
-      '9': 'social', 'soc': 'social',
-      '10': 'chemistry', 'chem': 'chemistry',
-      '11': 'biology', 'bio': 'biology'
-    };
-    return aliases[raw] ? DIAGRAM_SPECS[aliases[raw]] : null;
+    const key = typeof SubjectRegistry !== 'undefined'
+      ? SubjectRegistry.resolveKey(subjectKeyOrCurrId, '')
+      : resolveAnatomySubjectKey(subjectKeyOrCurrId);
+    return key ? (DIAGRAM_SPECS[key] || null) : null;
   }
 
   function resolveCurrId(currOrMode) {
+    if (typeof SubjectRegistry !== 'undefined') {
+      return SubjectRegistry.resolveId(currOrMode, 3);
+    }
     if (typeof currOrMode === 'number' && !Number.isNaN(currOrMode)) return currOrMode;
     const raw = String(currOrMode || '').trim().toLowerCase();
     if (/^\d+$/.test(raw)) return Number(raw);
@@ -450,9 +437,13 @@ window.CurriculumLoader = (() => {
       try { onProgress(done, total, pending[0] ? pending[0].label : ''); } catch {}
     }
 
+    const primaryIds = (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined'
+      ? SUBJECT_PRIMARY_GROUPS.map(s => s.id)
+      : [3, 4, 6, 7, 8, 9, 10, 11]);
+
     if (pending.length === 0) {
       if (typeof hydrateCurriculumChapters === 'function') {
-        [3, 4, 6, 7, 8, 9, 10, 11].forEach(id => hydrateCurriculumChapters(id));
+        primaryIds.forEach(id => hydrateCurriculumChapters(id));
       }
       return true;
     }
@@ -467,7 +458,7 @@ window.CurriculumLoader = (() => {
     }));
 
     if (typeof hydrateCurriculumChapters === 'function') {
-      [3, 4, 6, 7, 8, 9, 10, 11].forEach(id => hydrateCurriculumChapters(id));
+      primaryIds.forEach(id => hydrateCurriculumChapters(id));
     }
     return results.every(Boolean);
   }
@@ -797,17 +788,11 @@ window.CurriculumLoader = (() => {
   const FC_SRS_KEY = 'flashcards_srs_v1';
   const FC_STATS_KEY = 'flashcards_stats_v1';
   const FC_CUSTOM_KEY = 'flashcards_custom_v1';
-  const FC_SUBJECT_SPECS_LIGHT = [
-    { id: 3, icon: '📘', name: 'اللغة الإنجليزية' },
-    { id: 4, icon: '📙', name: 'اللغة العربية (ج1)' },
-    { id: 5, icon: '📗', name: 'اللغة العربية (ج2)' },
-    { id: 6, icon: '🕌', name: 'التربية الإسلامية' },
-    { id: 7, icon: '⚛️', name: 'الفيزياء' },
-    { id: 8, icon: '📐', name: 'الرياضيات' },
-    { id: 9, icon: '🌍', name: 'الاجتماعيات' },
-    { id: 10, icon: '🧪', name: 'الكيمياء' },
-    { id: 11, icon: '🧬', name: 'علم الأحياء' }
-  ];
+  const FC_SUBJECT_SPECS_LIGHT = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => ({
+    id: s.id,
+    icon: s.icon,
+    name: s.flashcardsName || s.shortName
+  }));
 
   function loadFcSRS() {
     try {

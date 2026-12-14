@@ -26,18 +26,10 @@ var currentQuizMeta = {
   selectedTopics: null
 };
 
-// أسماء المواد المعتمدة بالنظام
-const QUIZ_SUBJECT_NAMES = {
-  3: 'اللغة الإنجليزية (English for Iraq)',
-  4: 'اللغة العربية - الجزء الأول',
-  5: 'اللغة العربية - الجزء الثاني',
-  6: 'التربية الإسلامية وأحكام التلاوة',
-  7: 'مادة الفيزياء',
-  8: 'مادة الرياضيات',
-  9: 'مادة الاجتماعيات',
-  10: 'مادة الكيمياء',
-  11: 'مادة علم الأحياء'
-};
+// أسماء المواد المعتمدة بالنظام (مشتقة تلقائياً من SUBJECT_REGISTRY)
+const QUIZ_SUBJECT_NAMES = Object.fromEntries(
+  (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => [s.id, s.quizLabel || s.shortName])
+);
 
 async function ensureQuizzesReady(reqToken) {
   if (CurriculumLoader.isQuizzesLoaded()) return true;
@@ -150,9 +142,9 @@ async function startRandomSubjectQuiz(specificCurrId = null) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  const quizDiagMeta = { 3: 'english', 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
-  if (quizDiagMeta[currId]) {
-    await CurriculumLoader.ensureDiagramsLoaded(quizDiagMeta[currId], { silent: true });
+  const diagSubjKey = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.resolveKey(currId, '') : '';
+  if (diagSubjKey) {
+    await CurriculumLoader.ensureDiagramsLoaded(diagSubjKey, { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
 
@@ -179,9 +171,9 @@ async function loadChapterQuiz(currId, chapterId) {
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
-  const quizDiagMetaLoad = { 3: 'english', 4: 'arabic', 5: 'arabic', 6: 'islamic', 7: 'physics', 8: 'math', 9: 'social', 10: 'chemistry', 11: 'biology' };
-  if (quizDiagMetaLoad[cId]) {
-    await CurriculumLoader.ensureDiagramsLoaded(quizDiagMetaLoad[cId], { silent: true });
+  const diagSubjKey = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.resolveKey(cId, '') : '';
+  if (diagSubjKey) {
+    await CurriculumLoader.ensureDiagramsLoaded(diagSubjKey, { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
   if (window.CurriculumLoader && typeof window.CurriculumLoader.isCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(cId)) {

@@ -7,12 +7,20 @@
   const LAST_PORTAL_SUBJECTS_KEY = 'interactive_edu_last_portal_subjects';
   const MAX_STACK_LENGTH = 40;
 
+  const _regAll = typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
+  const _regGroups = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
+  const _totalBooks = _regAll.length || 9;
+  const _totalLessons = _regAll.reduce((acc, s) => acc + (s.metaLessonsCount || 0), 0) || 347;
+  const _totalRules = _regAll.reduce((acc, s) => acc + (s.metaRulesCount || 0), 0) || 181;
+  const _totalModels = _regGroups.reduce((acc, s) => acc + ((s.exams && s.exams.modelsCount) || 0), 0) || 26;
+  const _totalBookPages = _regAll.reduce((acc, s) => acc + (s.pagesCount || 0) + (s.activityPagesCount || 0), 0) || 1251;
+
   const PORTAL_CONFIG = {
     study: {
       id: 'study',
       title: 'بيئة تعليمية',
       shortTitle: 'المناهج والدروس',
-      badge: '9 كتب • 347 درساً',
+      badge: `${_totalBooks} كتب • ${_totalLessons} درساً`,
       img: './book_images/atmosphere_classroom.webp',
       accent: '#4f46e5',
       icon: '🎓',
@@ -22,7 +30,7 @@
       id: 'grammar',
       title: 'بنك القواعد',
       shortTitle: 'القواعد والمفاهيم',
-      badge: '181 قاعدة • 8 مواد',
+      badge: `${_totalRules} قاعدة • ${_regGroups.length || 8} مواد`,
       img: './book_images/atmosphere_library.webp',
       accent: '#059669',
       icon: '💡',
@@ -32,7 +40,7 @@
       id: 'exams',
       title: 'مركز الامتحانات',
       shortTitle: 'الامتحانات والتدريب',
-      badge: '26 نموذجاً • 640 سؤالاً',
+      badge: `${_totalModels} نموذجاً • 640 سؤالاً`,
       img: './book_images/atmosphere_exam.webp',
       accent: '#d97706',
       icon: '📝',
@@ -42,7 +50,7 @@
       id: 'library',
       title: 'المكتبة الرقمية',
       shortTitle: 'المكتبة المصوّرة',
-      badge: '9 كتب • 1,251 صفحة',
+      badge: `${_totalBooks} كتب • ${_totalBookPages.toLocaleString('en-US')} صفحة`,
       img: './book_images/atmosphere_digital_library.webp',
       accent: '#0284c7',
       icon: '📖',
@@ -50,53 +58,40 @@
     }
   };
 
-  const SUBJECT_META_BY_ID = {
-    3: { id: 3, icon: '📘', label: 'اللغة الإنجليزية', grammarMode: 'en', examMode: 'en', bookPage: 4, bookType: 'student' },
-    4: { id: 4, icon: '📙', label: 'اللغة العربية (الجزء 1)', grammarMode: 'ar', examMode: 'ar', bookPage: 1, bookType: 'student' },
-    5: { id: 5, icon: '📗', label: 'اللغة العربية (الجزء 2)', grammarMode: 'ar', examMode: 'ar', bookPage: 1, bookType: 'student' },
-    6: { id: 6, icon: '🕌', label: 'التربية الإسلامية', grammarMode: 'is', examMode: 'is', bookPage: 4, bookType: 'student' },
-    7: { id: 7, icon: '⚛️', label: 'الفيزياء', grammarMode: 'phy', examMode: 'phy', bookPage: 5, bookType: 'student' },
-    8: { id: 8, icon: '📐', label: 'الرياضيات', grammarMode: 'math', examMode: 'math', bookPage: 4, bookType: 'student' },
-    9: { id: 9, icon: '🌍', label: 'الاجتماعيات', grammarMode: 'social', examMode: 'soc', bookPage: 4, bookType: 'student' },
-    10: { id: 10, icon: '🧪', label: 'الكيمياء', grammarMode: 'chem', examMode: 'chem', bookPage: 5, bookType: 'student' },
-    11: { id: 11, icon: '🧬', label: 'علم الأحياء', grammarMode: 'bio', examMode: 'bio', bookPage: 4, bookType: 'student' }
-  };
+  // مشتقة تلقائياً من سجل المواد الموحّد SUBJECT_REGISTRY
+  const SUBJECT_META_BY_ID = Object.fromEntries(
+    _regAll.map((s) => [s.id, {
+      id: s.id,
+      icon: s.icon,
+      label: s.navLabel || s.shortName,
+      grammarMode: s.grammarMode,
+      examMode: s.examMode,
+      bookPage: s.defaultBookPage,
+      bookType: s.defaultBookType || 'student'
+    }])
+  );
 
-  const MODE_TO_CURR_ID = {
-    en: 3,
-    ar: 4,
-    is: 6,
-    phy: 7,
-    math: 8,
-    social: 9,
-    soc: 9,
-    chem: 10,
-    chemistry: 10,
-    bio: 11,
-    biology: 11
-  };
+  const MODE_TO_CURR_ID = (() => {
+    const map = {};
+    _regGroups.forEach((s) => {
+      if (s.grammarMode) map[s.grammarMode] = s.id;
+      if (s.examMode) map[s.examMode] = s.id;
+      if (s.key) map[s.key] = s.id;
+    });
+    return map;
+  })();
 
-  const GRAMMAR_SUBJECT_OPTIONS = [
-    { mode: 'en', currId: 3, label: '📘 اللغة الإنجليزية (43)' },
-    { mode: 'ar', currId: 4, label: '📙 اللغة العربية (18)' },
-    { mode: 'is', currId: 6, label: '🕌 التربية الإسلامية (15)' },
-    { mode: 'phy', currId: 7, label: '⚛️ الفيزياء (18)' },
-    { mode: 'math', currId: 8, label: '📐 الرياضيات (22)' },
-    { mode: 'social', currId: 9, label: '🌍 الاجتماعيات (13)' },
-    { mode: 'chem', currId: 10, label: '🧪 الكيمياء (24)' },
-    { mode: 'bio', currId: 11, label: '🧬 علم الأحياء (28)' }
-  ];
+  const GRAMMAR_SUBJECT_OPTIONS = _regGroups.map((s) => ({
+    mode: s.grammarMode,
+    currId: s.id,
+    label: (s.grammar && s.grammar.switcherLabel) || `${s.icon} ${s.shortName}`
+  }));
 
-  const EXAMS_SUBJECT_OPTIONS = [
-    { mode: 'en', currId: 3, label: '📘 اللغة الإنجليزية (5 نماذج)' },
-    { mode: 'ar', currId: 4, label: '📙 اللغة العربية (4 نماذج)' },
-    { mode: 'is', currId: 6, label: '🕌 التربية الإسلامية (4 نماذج)' },
-    { mode: 'phy', currId: 7, label: '⚛️ الفيزياء (5 نماذج)' },
-    { mode: 'math', currId: 8, label: '📐 الرياضيات (نموذجان)' },
-    { mode: 'soc', currId: 9, label: '🌍 الاجتماعيات (نموذجان)' },
-    { mode: 'chem', currId: 10, label: '🧪 الكيمياء (نموذجان)' },
-    { mode: 'bio', currId: 11, label: '🧬 علم الأحياء (نموذجان)' }
-  ];
+  const EXAMS_SUBJECT_OPTIONS = _regGroups.map((s) => ({
+    mode: s.examMode,
+    currId: s.id,
+    label: (s.exams && s.exams.switcherLabel) || `${s.icon} ${s.shortName}`
+  }));
 
   function normalizeRoute(route) {
     const src = (route && typeof route === 'object') ? route : {};
@@ -113,24 +108,30 @@
       let mode = src.mode || null;
       if (!mode) {
         const cid = Number(src.subjectId || (typeof appData === 'object' && appData ? appData.currentCurriculumId : 3)) || 3;
-        mode = (SUBJECT_META_BY_ID[cid] && SUBJECT_META_BY_ID[cid].grammarMode) || 'en';
+        mode = typeof SubjectRegistry !== 'undefined'
+          ? SubjectRegistry.resolveGrammarMode(cid, 'en')
+          : ((SUBJECT_META_BY_ID[cid] && SUBJECT_META_BY_ID[cid].grammarMode) || 'en');
+      } else if (typeof SubjectRegistry !== 'undefined') {
+        mode = SubjectRegistry.resolveGrammarMode(mode, mode);
       }
-      if (mode === 'soc') mode = 'social';
-      if (mode === 'chemistry') mode = 'chem';
-      if (mode === 'biology') mode = 'bio';
-      const mappedCid = MODE_TO_CURR_ID[mode] || 3;
+      const mappedCid = typeof SubjectRegistry !== 'undefined'
+        ? SubjectRegistry.resolveId(mode, 3)
+        : (MODE_TO_CURR_ID[mode] || 3);
       return { view: 'grammar', portal: 'grammar', subjectId: mappedCid, mode, subtab: null, examId: null };
     }
     if (view === 'exams') {
       let mode = src.mode || null;
       if (!mode) {
         const cid = Number(src.subjectId || (typeof appData === 'object' && appData ? appData.currentCurriculumId : 3)) || 3;
-        mode = (SUBJECT_META_BY_ID[cid] && SUBJECT_META_BY_ID[cid].examMode) || 'en';
+        mode = typeof SubjectRegistry !== 'undefined'
+          ? SubjectRegistry.resolveExamMode(cid, 'en')
+          : ((SUBJECT_META_BY_ID[cid] && SUBJECT_META_BY_ID[cid].examMode) || 'en');
+      } else if (typeof SubjectRegistry !== 'undefined') {
+        mode = SubjectRegistry.resolveExamMode(mode, mode);
       }
-      if (mode === 'social') mode = 'soc';
-      if (mode === 'chemistry') mode = 'chem';
-      if (mode === 'biology') mode = 'bio';
-      const mappedCid = MODE_TO_CURR_ID[mode] || 3;
+      const mappedCid = typeof SubjectRegistry !== 'undefined'
+        ? SubjectRegistry.resolveId(mode, 3)
+        : (MODE_TO_CURR_ID[mode] || 3);
       return {
         view: 'exams',
         portal: 'exams',

@@ -8,17 +8,18 @@ window.GlobalSearch = (() => {
   const MAX_RECENT_SEARCHES = 6;
   const MAX_RESULTS = 40;
 
-  const SUBJECT_META = {
-    3: { label: 'الإنجليزية', icon: '📘', color: '#4338ca', bg: '#eef2ff' },
-    4: { label: 'العربية ج1', icon: '📙', color: '#059669', bg: '#ecfdf5' },
-    5: { label: 'العربية ج2', icon: '📗', color: '#047857', bg: '#f0fdf4' },
-    6: { label: 'الإسلامية', icon: '🕌', color: '#0d9488', bg: '#f0fdfa' },
-    7: { label: 'الفيزياء', icon: '⚛️', color: '#0284c7', bg: '#f0f9ff' },
-    8: { label: 'الرياضيات', icon: '📐', color: '#7e22ce', bg: '#faf5ff' },
-    9: { label: 'الاجتماعيات', icon: '🌍', color: '#b45309', bg: '#fffbeb' },
-    10: { label: 'الكيمياء', icon: '🧪', color: '#059669', bg: '#ecfdf5' },
-    11: { label: 'علم الأحياء', icon: '🧬', color: '#16a34a', bg: '#f0fdf4' }
-  };
+  // مشتقة تلقائياً من سجل المواد الموحّد SUBJECT_REGISTRY
+  const SUBJECT_META = Object.fromEntries(
+    (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => [
+      s.id,
+      {
+        label: s.compactLabel || s.shortName,
+        icon: s.icon,
+        color: s.colors.accentText || s.colors.accent,
+        bg: s.colors.soft
+      }
+    ])
+  );
 
   const TYPE_META = {
     chapter: { label: 'فصل / وحدة', icon: '📚', cls: 'type-chapter' },
@@ -393,23 +394,14 @@ window.GlobalSearch = (() => {
   }
 
   function indexAllLoadedSources() {
-    const builtinMap = [
-      [3, 'CURRICULUM_DATA'],
-      [4, 'ARABIC_CURRICULUM_P1'],
-      [5, 'ARABIC_CURRICULUM_P2'],
-      [6, 'ISLAMIC_CURRICULUM'],
-      [7, 'PHYSICS_CURRICULUM'],
-      [8, 'MATH_CURRICULUM'],
-      [9, 'SOCIAL_CURRICULUM'],
-      [10, 'CHEMISTRY_CURRICULUM'],
-      [11, 'BIOLOGY_CURRICULUM']
-    ];
+    const registry = typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
+    const primaryGroups = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
 
-    builtinMap.forEach(([currId, key]) => {
-      const srcKey = `curr_${currId}`;
-      if (!indexedSources.has(srcKey) && Array.isArray(window[key])) {
+    registry.forEach((s) => {
+      const srcKey = `curr_${s.id}`;
+      if (!indexedSources.has(srcKey) && s.globalKey && Array.isArray(window[s.globalKey])) {
         indexedSources.add(srcKey);
-        entries.push(...indexCurriculumArray(currId, window[key]));
+        entries.push(...indexCurriculumArray(s.id, window[s.globalKey]));
       }
     });
 
@@ -423,23 +415,20 @@ window.GlobalSearch = (() => {
       });
     }
 
-    indexRulesList('rules_3', window.GRAMMAR_RULES, 3, 'en');
-    indexRulesList('rules_ar', window.ARABIC_GRAMMAR_RULES, (r) => (r.category && r.category.includes('الجزء الثاني') ? 5 : 4), 'ar');
-    indexRulesList('rules_6', window.ISLAMIC_RULES, 6, 'is');
-    indexRulesList('rules_7', window.PHYSICS_RULES, 7, 'phy');
-    indexRulesList('rules_8', window.MATH_RULES, 8, 'math');
-    indexRulesList('rules_9', window.SOCIAL_TERMS_BANK, 9, 'social');
-    indexRulesList('rules_10', window.CHEMISTRY_RULES, 10, 'chem');
-    indexRulesList('rules_11', window.BIOLOGY_RULES, 11, 'bio');
-
-    indexDiagramsList('diag_3', window.ENGLISH_DIAGRAMS, 3, 'english');
-    indexDiagramsList('diag_4', window.ARABIC_DIAGRAMS, (d) => Number(d && d.currId) || 4, 'arabic');
-    indexDiagramsList('diag_6', window.ISLAMIC_DIAGRAMS, 6, 'islamic');
-    indexDiagramsList('diag_7', window.PHYSICS_DIAGRAMS, 7, 'physics');
-    indexDiagramsList('diag_8', window.MATH_DIAGRAMS, 8, 'math');
-    indexDiagramsList('diag_9', window.SOCIAL_DIAGRAMS, 9, 'social');
-    indexDiagramsList('diag_10', window.CHEMISTRY_DIAGRAMS, 10, 'chemistry');
-    indexDiagramsList('diag_11', window.BIOLOGY_DIAGRAMS, 11, 'biology');
+    primaryGroups.forEach((s) => {
+      if (s.rulesKey) {
+        const resolver = s.isArabic
+          ? (r) => (r.category && r.category.includes('الجزء الثاني') ? 5 : 4)
+          : s.id;
+        indexRulesList(`rules_${s.isArabic ? 'ar' : s.id}`, window[s.rulesKey], resolver, s.grammarMode);
+      }
+      if (s.diagramsGlobalKey) {
+        const diagResolver = s.isArabic
+          ? (d) => Number(d && d.currId) || 4
+          : s.id;
+        indexDiagramsList(`diag_${s.id}`, window[s.diagramsGlobalKey], diagResolver, s.key);
+      }
+    });
 
     if (!indexedSources.has('quizzes') && window.CHAPTER_QUIZZES) {
       indexedSources.add('quizzes');

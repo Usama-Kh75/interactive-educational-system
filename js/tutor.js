@@ -2696,15 +2696,19 @@ function _generateLocalAnswerRaw(query, lessonId) {
 
 function getCurrentTutorSubjectKey() {
   const currIdNum = Number(appData.currentCurriculumId || 0);
+  if (typeof SubjectRegistry !== 'undefined') {
+    const resolved = SubjectRegistry.resolveKey(currIdNum, '');
+    if (resolved) return resolved;
+  }
   const curr = (appData.curriculums || []).find(c => Number(c.id) === currIdNum) || {};
   const subj = curr.subject || '';
-  if (currIdNum === 11 || subj.includes('أحياء')) return 'biology';
-  if (currIdNum === 10 || subj.includes('كيمياء')) return 'chemistry';
-  if (currIdNum === 9 || subj.includes('اجتماع')) return 'social';
-  if (currIdNum === 8 || subj.includes('رياضيات')) return 'math';
-  if (currIdNum === 7 || subj.includes('فيزياء')) return 'physics';
-  if (currIdNum === 6 || subj.includes('إسلام')) return 'islamic';
-  if (currIdNum === 4 || currIdNum === 5 || subj.includes('عرب')) return 'arabic';
+  if (subj.includes('أحياء')) return 'biology';
+  if (subj.includes('كيمياء')) return 'chemistry';
+  if (subj.includes('اجتماع')) return 'social';
+  if (subj.includes('رياضيات')) return 'math';
+  if (subj.includes('فيزياء')) return 'physics';
+  if (subj.includes('إسلام')) return 'islamic';
+  if (subj.includes('عرب')) return 'arabic';
   return 'english';
 }
 

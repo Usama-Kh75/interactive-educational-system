@@ -13,106 +13,36 @@ function populateStudyCurriculumSelect() {
     !(c.subject && (c.subject.includes('هندسة النظم') || c.subject.includes('وثيقة')))
   );
 
-  // 1. اللغة الإنجليزية
-  const eng = currs.find(c => c.id === 3);
-  if (eng) {
+  const registry = typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
+  let arabicGroupEl = null;
+
+  registry.forEach((s) => {
+    const found = currs.find(c => Number(c.id) === s.id);
+    if (!found) return;
+
     const opt = document.createElement('option');
-    opt.value = 3;
-    opt.innerText = '📘 اللغة الإنجليزية';
-    if (appData.currentCurriculumId === 3) opt.selected = true;
-    select.appendChild(opt);
-  }
+    opt.value = s.id;
+    opt.innerText = s.studyOptionLabel || `${s.icon} ${s.shortName}`;
+    if (Number(appData.currentCurriculumId) === s.id) opt.selected = true;
 
-  // 2. تفرع مادة اللغة العربية في مجموعة منظمة
-  const optGroup = document.createElement('optgroup');
-  optGroup.label = '📚 اللغة العربية';
+    if (s.isArabic) {
+      if (!arabicGroupEl) {
+        arabicGroupEl = document.createElement('optgroup');
+        arabicGroupEl.label = '📚 اللغة العربية';
+        select.appendChild(arabicGroupEl);
+      }
+      arabicGroupEl.appendChild(opt);
+    } else {
+      select.appendChild(opt);
+    }
+  });
 
-  const ar1 = currs.find(c => c.id === 4);
-  if (ar1) {
-    const opt = document.createElement('option');
-    opt.value = 4;
-    opt.innerText = '📙 العربية — الجزء الأول';
-    if (appData.currentCurriculumId === 4) opt.selected = true;
-    optGroup.appendChild(opt);
-  }
-
-  const ar2 = currs.find(c => c.id === 5);
-  if (ar2) {
-    const opt = document.createElement('option');
-    opt.value = 5;
-    opt.innerText = '📗 العربية — الجزء الثاني';
-    if (appData.currentCurriculumId === 5) opt.selected = true;
-    optGroup.appendChild(opt);
-  }
-
-  select.appendChild(optGroup);
-
-  // 3. مادة التربية الإسلامية
-  const islamic = currs.find(c => c.id === 6);
-  if (islamic) {
-    const opt = document.createElement('option');
-    opt.value = 6;
-    opt.innerText = '🕌 التربية الإسلامية';
-    if (appData.currentCurriculumId === 6) opt.selected = true;
-    select.appendChild(opt);
-  }
-
-  // 4. مادة الفيزياء
-  const physics = currs.find(c => c.id === 7);
-  if (physics) {
-    const opt = document.createElement('option');
-    opt.value = 7;
-    opt.innerText = '⚛️ الفيزياء';
-    if (appData.currentCurriculumId === 7) opt.selected = true;
-    select.appendChild(opt);
-  }
-
-  // 5. مادة الرياضيات
-  const math = currs.find(c => c.id === 8);
-  if (math) {
-    const opt = document.createElement('option');
-    opt.value = 8;
-    opt.innerText = '📐 الرياضيات';
-    if (appData.currentCurriculumId === 8) opt.selected = true;
-    select.appendChild(opt);
-  }
-
-  // 6. مادة الاجتماعيات
-  const social = currs.find(c => c.id === 9);
-  if (social) {
-    const opt = document.createElement('option');
-    opt.value = 9;
-    opt.innerText = '🌍 الاجتماعيات';
-    if (appData.currentCurriculumId === 9) opt.selected = true;
-    select.appendChild(opt);
-  }
-
-  // 7. مادة الكيمياء
-  const chemistry = currs.find(c => c.id === 10);
-  if (chemistry) {
-    const opt = document.createElement('option');
-    opt.value = 10;
-    opt.innerText = '🧪 الكيمياء';
-    if (appData.currentCurriculumId === 10) opt.selected = true;
-    select.appendChild(opt);
-  }
-
-  // 8. مادة علم الأحياء
-  const biology = currs.find(c => c.id === 11);
-  if (biology) {
-    const opt = document.createElement('option');
-    opt.value = 11;
-    opt.innerText = '🧬 علم الأحياء';
-    if (appData.currentCurriculumId === 11) opt.selected = true;
-    select.appendChild(opt);
-  }
-
-  // 9. أي مناهج أخرى
-  currs.filter(c => ![3, 4, 5, 6, 7, 8, 9, 10, 11].includes(c.id)).forEach(c => {
+  // أي مناهج مخصصة أخرى
+  currs.filter(c => !BUILTIN_CURRICULUM_IDS.has(Number(c.id))).forEach(c => {
     const opt = document.createElement('option');
     opt.value = c.id;
     opt.innerText = c.name;
-    if (c.id === appData.currentCurriculumId) opt.selected = true;
+    if (Number(c.id) === Number(appData.currentCurriculumId)) opt.selected = true;
     select.appendChild(opt);
   });
 }
@@ -1575,14 +1505,13 @@ function bindBookModalSwipe() {
 // دالة مساعدة لتحديد إجمالي صفحات الكتاب المعتمد بدقة
 function getCurriculumMaxPages(currId, bookType = 'student') {
   const id = Number(currId);
-  if (id === 3) return (bookType === 'activity' ? 127 : 120);
-  if (id === 4 || id === 5) return 136;
-  if (id === 6) return 120;
-  if (id === 7) return 88;
-  if (id === 8) return 196;
-  if (id === 9) return 140;
-  if (id === 10) return 96;
-  if (id === 11) return 92;
+  const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(id) : null;
+  if (reg) {
+    if (reg.isEnglish && bookType === 'activity' && reg.activityPagesCount) {
+      return reg.activityPagesCount;
+    }
+    if (reg.pagesCount) return reg.pagesCount;
+  }
   return 100;
 }
 
@@ -1645,55 +1574,19 @@ function renderDigitalLibraryPage(lessonTitle = '') {
 
   const currId = currentModalBookCurrId;
   const pageNum = currentModalBookPage;
-  const isEn = (currId === 3);
+  const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(currId) : null;
+  const isEn = reg ? Boolean(reg.isEnglish) : (currId === 3);
   const isActivity = isEn && (currentModalEnglishBookType === 'activity');
-  const isP1 = currId === 4;
-  const isP2 = currId === 5;
-  const isIslamic = currId === 6;
-  const isPhysics = currId === 7;
-  const isMath = currId === 8;
-  const isSocial = currId === 9;
-  const isChemistry = currId === 10;
-  const isBiology = currId === 11;
 
   let folder = '';
-  let bookName = isActivity ? 'كراس النشاط (Activity Book)' : 'كتاب اللغة الإنجليزية (Student\'s Book)';
-  let maxPages = isActivity ? 127 : 120;
+  let bookName = (reg && reg.bookName) || "كتاب اللغة الإنجليزية (Student's Book)";
+  let maxPages = getCurriculumMaxPages(currId, currentModalEnglishBookType);
 
   if (isActivity) {
     folder = 'english_activity/';
-  } else if (isP1) {
-    folder = 'arabic_p1/';
-    bookName = 'كتاب اللغة العربية (الجزء الأول)';
-    maxPages = 136;
-  } else if (isP2) {
-    folder = 'arabic_p2/';
-    bookName = 'كتاب اللغة العربية (الجزء الثاني)';
-    maxPages = 136;
-  } else if (isIslamic) {
-    folder = 'islamic/';
-    bookName = 'كتاب التربية الإسلامية';
-    maxPages = 120;
-  } else if (isPhysics) {
-    folder = 'physics/';
-    bookName = 'كتاب الفيزياء (الصف الثاني المتوسط)';
-    maxPages = 88;
-  } else if (isMath) {
-    folder = 'math/';
-    bookName = 'كتاب الرياضيات الموحد (الصف الثاني المتوسط)';
-    maxPages = 196;
-  } else if (isSocial) {
-    folder = 'social/';
-    bookName = 'كتاب الاجتماعيات (الصف الثاني المتوسط)';
-    maxPages = 140;
-  } else if (isChemistry) {
-    folder = 'chemistry/';
-    bookName = 'كتاب الكيمياء (الصف الثاني المتوسط)';
-    maxPages = 96;
-  } else if (isBiology) {
-    folder = 'biology/';
-    bookName = 'كتاب علم الأحياء (الصف الثاني المتوسط)';
-    maxPages = 92;
+    bookName = (reg && reg.activityBookName) || 'كراس النشاط (Activity Book)';
+  } else if (reg && reg.image_folder) {
+    folder = reg.image_folder + '/';
   }
 
   // محول نمط الكتاب للمنهج الإنجليزي (كتاب الطالب مقابل كراس النشاط)
@@ -2193,7 +2086,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   if (!container) return;
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
-  const isEnglish = curr.id === 3;
+  const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(curr.id) : null;
+  const isEnglish = reg ? Boolean(reg.isEnglish) : (curr.id === 3);
   const isP1 = curr.id === 4 || curr.image_folder === 'arabic_p1';
   const isP2 = curr.id === 5 || curr.image_folder === 'arabic_p2';
   const isIslamic = curr.id === 6 || curr.image_folder === 'islamic';
@@ -2202,16 +2096,9 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   const isSocial = curr.id === 9 || curr.image_folder === 'social';
   const isChemistry = curr.id === 10 || curr.image_folder === 'chemistry';
   const isBiology = curr.id === 11 || curr.image_folder === 'biology';
-  let imgFolder = '';
-  let bookLabel = 'كتاب الطالب المعتمد';
-  if (isP1) { imgFolder = 'arabic_p1/'; bookLabel = 'كتاب العربية (الجزء الأول)'; }
-  else if (isP2) { imgFolder = 'arabic_p2/'; bookLabel = 'كتاب العربية (الجزء الثاني)'; }
-  else if (isIslamic) { imgFolder = 'islamic/'; bookLabel = 'كتاب التربية الإسلامية'; }
-  else if (isPhysics) { imgFolder = 'physics/'; bookLabel = 'كتاب الفيزياء'; }
-  else if (isMath) { imgFolder = 'math/'; bookLabel = 'كتاب الرياضيات المعتمد'; }
-  else if (isSocial) { imgFolder = 'social/'; bookLabel = 'كتاب الاجتماعيات'; }
-  else if (isChemistry) { imgFolder = 'chemistry/'; bookLabel = 'كتاب الكيمياء'; }
-  else if (isBiology) { imgFolder = 'biology/'; bookLabel = 'كتاب علم الأحياء المعتمد (الصور والرسوم الأصلية)'; }
+  const rawFolder = (reg && reg.image_folder) || curr.image_folder || '';
+  const imgFolder = rawFolder ? (rawFolder.endsWith('/') ? rawFolder : rawFolder + '/') : '';
+  const bookLabel = (reg && reg.studyBookLabel) || 'كتاب الطالب المعتمد';
 
   const rawPages = (chunks || [])
     .filter(ch => !(ch.is_activity_book || ch.activity_book))
@@ -2219,11 +2106,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
     .filter(Boolean);
   const pages = [...new Set(rawPages)];
   const mathDiagramsList = (isMath && window.getMathDiagramsForLesson) ? window.getMathDiagramsForLesson(lesson.id) : [];
-  const cardData = (window.TOPIC_CARDS && window.TOPIC_CARDS[lesson.id]) ? window.TOPIC_CARDS[lesson.id] : 
-                   (window.ARABIC_TOPIC_CARDS && window.ARABIC_TOPIC_CARDS[lesson.id] ? window.ARABIC_TOPIC_CARDS[lesson.id] : 
-                   (window.ISLAMIC_TOPIC_CARDS && window.ISLAMIC_TOPIC_CARDS[lesson.id] ? window.ISLAMIC_TOPIC_CARDS[lesson.id] : 
-                   (window.PHYSICS_TOPIC_CARDS && window.PHYSICS_TOPIC_CARDS[lesson.id] ? window.PHYSICS_TOPIC_CARDS[lesson.id] : 
-                   (window.SOCIAL_TOPIC_CARDS && window.SOCIAL_TOPIC_CARDS[lesson.id] ? window.SOCIAL_TOPIC_CARDS[lesson.id] : null))));
+  const topicCardsDict = (reg && reg.topicCardsKey && window[reg.topicCardsKey]) ? window[reg.topicCardsKey] : null;
+  const cardData = topicCardsDict ? (topicCardsDict[lesson.id] || null) : null;
 
   // توحيد إخفاء المعرض البصري افتراضياً لجميع المواد مع مزامنة نص زر التبديل (الرسوم المربوطة بالمقاطع تظهر داخل الدرس تلقائياً)
   container.style.display = 'none';

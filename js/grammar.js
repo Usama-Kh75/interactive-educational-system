@@ -8,20 +8,15 @@ let activeGrammarSubjectMode = 'auto'; // 'auto', 'en', 'ar', 'is'
 let grammarRenderToken = 0;
 
 function setGrammarSubjectMode(mode, options = {}) {
-  if (mode === 'bio') appData.currentCurriculumId = 11;
-  else if (mode === 'chem' || mode === 'chemistry') appData.currentCurriculumId = 10;
-  else if (mode === 'social' || mode === 'soc') appData.currentCurriculumId = 9;
-  else if (mode === 'math') appData.currentCurriculumId = 8;
-  else if (mode === 'phy') appData.currentCurriculumId = 7;
-  else if (mode === 'is') appData.currentCurriculumId = 6;
-  else if (mode === 'ar') {
+  const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getByKey(mode) : null;
+  if (mode === 'ar') {
     if (options.currId === 4 || options.currId === 5) {
       appData.currentCurriculumId = options.currId;
     } else if (appData.currentCurriculumId !== 4 && appData.currentCurriculumId !== 5) {
       appData.currentCurriculumId = 4;
     }
-  } else if (mode === 'en') {
-    appData.currentCurriculumId = 3;
+  } else if (reg) {
+    appData.currentCurriculumId = reg.id;
   }
   activeGrammarSubjectMode = mode;
   currentActiveGrammarFilter = 'all';
@@ -63,20 +58,20 @@ async function renderGrammarRules() {
   if (!container) return;
   container.innerHTML = '';
 
+  // ضمان توليد أزرار المواد من السجل الموحّد عند الحاجة
+  if (!document.getElementById('btnGrammarSubject_en') && typeof populateSubjectDerivedUI === 'function') {
+    populateSubjectDerivedUI();
+  }
+
   // تحديد نمط المادة حصراً للمنهج النشط حالياً لمنع أي تداخل بين المواد
   const currId = Number(appData.currentCurriculumId || 3);
-  let currentMode = 'en';
-  if (currId === 11) currentMode = 'bio';
-  else if (currId === 10) currentMode = 'chem';
-  else if (currId === 9) currentMode = 'social';
-  else if (currId === 8) currentMode = 'math';
-  else if (currId === 7) currentMode = 'phy';
-  else if (currId === 6) currentMode = 'is';
-  else if (currId === 4 || currId === 5) currentMode = 'ar';
-  else currentMode = 'en';
+  const currentReg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(currId) : null;
+  const currentMode = currentReg ? currentReg.grammarMode : 'en';
 
   // تحديث حالة أزرار اختيار المادة في شريط بنك القواعد والمفاهيم
-  const grammarModes = ['en', 'ar', 'is', 'phy', 'math', 'social', 'chem', 'bio'];
+  const grammarModes = (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined'
+    ? SUBJECT_PRIMARY_GROUPS.map(s => s.grammarMode)
+    : ['en', 'ar', 'is', 'phy', 'math', 'social', 'chem', 'bio']);
   grammarModes.forEach(m => {
     const btn = document.getElementById('btnGrammarSubject_' + m);
     if (btn) {
@@ -86,7 +81,7 @@ async function renderGrammarRules() {
     }
   });
 
-  // تحديث العناوين ونصوص البحث بحسب المنهج المختار
+  // تحديث العناوين ونصوص البحث بحسب المنهج المختار من السجل الموحّد
   const titleEl = document.getElementById('grammarSectionTitle');
   const subTitleEl = document.getElementById('grammarSectionSubtitle');
   const searchInput = document.getElementById('grammarSearchInput');
@@ -105,43 +100,10 @@ async function renderGrammarRules() {
     focusedSearchInput.value = searchInput.value;
   }
 
-  let nextTitle = '';
-  let nextSub = '';
-  let nextPlaceholder = '';
-
-  if (currentMode === 'en') {
-    nextTitle = '💡 المرجع الشامل لقواعد اللغة الإنجليزية والوظائف اللغوية';
-    nextSub = 'شرح وافٍ لكافة القواعد المقررة بالمنهج مع الصيغ النحوية، الأمثلة المنطوقة، وتدريبات الفهم الفورية.';
-    nextPlaceholder = 'ابحث في القواعد والأزمنة (مثلاً: Past, Present, Future, since, passive)...';
-  } else if (currentMode === 'ar') {
-    nextTitle = '💡 المرجع الشامل لقواعد اللغة العربية (الجزء الأول والثاني)';
-    nextSub = 'شرح وافٍ لكافة القواعد النحوية والصرفية المقررة مع الضوابط والشواهد الإعرابية المعتمدة.';
-    nextPlaceholder = 'ابحث في القواعد النحوية والصرفية (مثلاً: الميزان الصرفي، الأسماء الخمسة، النداء، الفاعل)...';
-  } else if (currentMode === 'is') {
-    nextTitle = '🕌 المرجع الشامل لأحكام التلاوة والضوابط الشرعية';
-    nextSub = 'المرجع الوافي لأحكام التلاوة والتجويد، العقيدة، الحديث الشريف، الفقه، والآداب المقررة في منهج التربية الإسلامية.';
-    nextPlaceholder = 'ابحث في أحكام التلاوة والآداب والقواعد الفقهية (مثلاً: المد العارض، الصلاة، المعجزة)...';
-  } else if (currentMode === 'phy') {
-    nextTitle = '⚛️ المرجع الشامل لقوانين ومفاهيم الفيزياء (الصف الثاني المتوسط)';
-    nextSub = 'المرجع الأساسي لقوانين الحركة والقوة، الشغل والقدرة والطاقة، الآلات البسيطة، الموجات والصوت، والضوء والمرايا والعدسات.';
-    nextPlaceholder = 'ابحث في قوانين ومفاهيم الفيزياء (مثلاً: نيوتن، الشغل، القدرة، العتلات، الصدى، الانكسار)...';
-  } else if (currentMode === 'math') {
-    nextTitle = '📐 المرجع الشامل لقوانين ونظريات الرياضيات (الصف الثاني المتوسط)';
-    nextSub = 'المرجع الأساسي لقوانين الأعداد والعمليات، الجبر والتحليل، حل المعادلات والمتباينات، نظريات الهندسة والمثلثات والمجسمات، الهندسة الإحداثية، والإحصاء والاحتمالات.';
-    nextPlaceholder = 'ابحث في قوانين ونظريات ومفاهيم الرياضيات (مثلاً: فيثاغورس، الميل، العامل المشترك، المتباينة، متوازي الأضلاع، الوسيط)...';
-  } else if (currentMode === 'bio') {
-    nextTitle = '🧬 بنك المفاهيم والقواعد البيولوجية الشامل';
-    nextSub = 'المرجع العلمي المعتمد لمفاهيم علم التصنيف، خصائص الطليعيات والفطريات، النباتات والحيوانات، ودورات النظام البيئي والتوازن.';
-    nextPlaceholder = 'ابحث في المفاهيم البيولوجية (مثلاً: لينيوس، النوع، الأميبا، البراميسيوم، تعاقب الأجيال، الطيور، النيتروجين)...';
-  } else if (currentMode === 'chem') {
-    nextTitle = '🧪 المرجع الشامل لقواعد ومفاهيم الكيمياء (الصف الثاني المتوسط)';
-    nextSub = 'المرجع الأساسي للبناء الذري، إلكترونات التكافؤ، الروابط الكيميائية، المعادلات وتفاعلاتها، المحاليل، والحوامض والقواعد والأملاح.';
-    nextPlaceholder = 'ابحث في مفاهيم وقواعد الكيمياء (مثلاً: إلكترونات التكافؤ، الرابطة التساهمية، موازنة المعادلة، الهيدروجيني، أرهينيوس)...';
-  } else if (currentMode === 'social') {
-    nextTitle = '🌍 المرجع الشامل لمفاهيم ومصطلحات الاجتماعيات (الصف الثاني المتوسط)';
-    nextSub = 'المرجع الأساسي للمفاهيم الجغرافية، الأقاليم والمناخ، الثروات والاقتصاد، أحوال العرب والجاهلية، وتاريخ وسيرة النبي ﷺ بمكة والمدينة المنورة.';
-    nextPlaceholder = 'ابحث في المفاهيم والمصطلحات والوقائع (مثلاً: طوبقال، الهلال الخصيب، حلف الفضول، دار الندوة، وثيقة المدينة)...';
-  }
+  const grammarMeta = (currentReg && currentReg.grammar) || {};
+  const nextTitle = grammarMeta.sectionTitle || '';
+  const nextSub = grammarMeta.sectionSubtitle || '';
+  const nextPlaceholder = grammarMeta.searchPlaceholder || '';
 
   if (titleEl && nextTitle) titleEl.innerText = nextTitle;
   if (subTitleEl && nextSub) subTitleEl.innerText = nextSub;
