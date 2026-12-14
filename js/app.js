@@ -654,6 +654,13 @@ function showUpdateBanner(updateData) {
   const modalApplyBtn = document.getElementById('modalApplyUpdateBtn');
   if (modalApplyBtn) modalApplyBtn.classList.remove('hidden');
 
+  const whatsNewModal = document.getElementById('whatsNewModal');
+  if (whatsNewModal && !whatsNewModal.classList.contains('hidden')) {
+    _updateBannerPausedByWhatsNew = true;
+    banner.classList.add('hidden');
+    return;
+  }
+
   banner.classList.remove('hidden');
 }
 
@@ -670,6 +677,26 @@ let _isApplyingSystemUpdate = false;
 let _updateCheckInFlight = null;
 let _whatsNewStartupScheduled = false;
 let _updateBannerPausedByWhatsNew = false;
+
+function requestServiceWorkerShellRefresh(worker, timeoutMs = 12000) {
+  return new Promise((resolve) => {
+    if (!worker || typeof MessageChannel === 'undefined') {
+      resolve(false);
+      return;
+    }
+    try {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => resolve(false), timeoutMs);
+      channel.port1.onmessage = (evt) => {
+        clearTimeout(timer);
+        resolve(Boolean(evt && evt.data));
+      };
+      worker.postMessage('refresh-shell', [channel.port2]);
+    } catch {
+      resolve(false);
+    }
+  });
+}
 
 async function applySystemUpdate() {
   if (_isApplyingSystemUpdate) return;
@@ -700,11 +727,11 @@ async function applySystemUpdate() {
       if (reg) {
         await reg.update().catch(() => {});
 
-        // انتظار اكتمال تثبيت عامل الخدمة الجديد قبل تفعيله وإعادة التحميل (حد أقصى 15 ثانية)
+        // انتظار اكتمال تثبيت عامل الخدمة الجديد قبل تفعيله وإعادة التحميل (حد أقصى 25 ثانية)
         const installing = reg.installing;
         if (installing && installing.state !== 'installed') {
           await new Promise((resolve) => {
-            const timeoutId = setTimeout(resolve, 15000);
+            const timeoutId = setTimeout(resolve, 25000);
             installing.addEventListener('statechange', () => {
               if (installing.state === 'installed' || installing.state === 'redundant') {
                 clearTimeout(timeoutId);
@@ -722,6 +749,11 @@ async function applySystemUpdate() {
             window.location.reload();
           }, 2500);
           return;
+        }
+
+        const activeWorker = navigator.serviceWorker.controller || reg.active;
+        if (activeWorker) {
+          await requestServiceWorkerShellRefresh(activeWorker, 12000);
         }
       }
     }

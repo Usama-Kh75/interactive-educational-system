@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.8.3';
+const CACHE_NAME = 'interactive-edu-pwa-v7.8.4';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -6,7 +6,15 @@ const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './version.json',
-  './css/styles.css',
+  './css/tokens.css',
+  './css/base.css',
+  './css/layout.css',
+  './css/portals.css',
+  './css/study.css',
+  './css/ai-anatomy.css',
+  './css/features.css',
+  './css/themes.css',
+  './css/print.css',
   './js/config.js',
   './js/loader.js',
   './js/inline_diagrams.js',
@@ -66,21 +74,8 @@ function isCurriculumDataPath(pathname) {
   return /\/curriculum_(?:data|diagrams|chapter_quizzes)[^/]*\.js$/i.test(pathname);
 }
 
-// تثبيت Service Worker وتخزين واجهة التطبيق الأساسية مع تدفئة بيانات المناهج في مخزن مستقل
-self.addEventListener('install', (event) => {
-  event.waitUntil((async () => {
-    const shellCache = await caches.open(CACHE_NAME);
-    console.log('[Service Worker] Caching core PWA shell with reload:', CACHE_NAME);
-    await Promise.all(
-      APP_SHELL_ASSETS.map((url) => {
-        const req = new Request(url, { cache: 'reload' });
-        return fetch(req).then((res) => {
-          if (res.ok) return shellCache.put(url, res);
-          throw new Error(`Failed to fetch ${url} (status: ${res.status})`);
-        });
-      })
-    );
-
+async function warmCurriculumDataCache() {
+  try {
     const dataCache = await caches.open(DATA_CACHE_NAME);
     await Promise.allSettled(
       CURRICULUM_DATA_ASSETS.map(async (url) => {
@@ -90,6 +85,26 @@ self.addEventListener('install', (event) => {
         if (res.ok) {
           await dataCache.put(url, res);
         }
+      })
+    );
+  } catch (e) {
+    console.warn('[Service Worker] Data cache warm-up error:', e);
+  }
+}
+
+// تثبيت Service Worker وتخزين واجهة التطبيق الأساسية فوراً مع كسر كاش CDN
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const shellCache = await caches.open(CACHE_NAME);
+    console.log('[Service Worker] Caching core PWA shell with no-store:', CACHE_NAME);
+    await Promise.all(
+      APP_SHELL_ASSETS.map((url) => {
+        const cacheBustUrl = `${url}${url.includes('?') ? '&' : '?'}_sw=${encodeURIComponent(CACHE_NAME)}`;
+        const req = new Request(cacheBustUrl, { cache: 'no-store' });
+        return fetch(req).then((res) => {
+          if (res.ok) return shellCache.put(url, res);
+          throw new Error(`Failed to fetch ${url} (status: ${res.status})`);
+        });
       })
     );
   })());
@@ -105,8 +120,10 @@ self.addEventListener('message', (event) => {
       let ok = false;
       try {
         const c = await caches.open(CACHE_NAME);
+        const ts = Date.now();
         await Promise.all(SHELL_REFRESH_ASSETS.map(async (assetUrl) => {
-          const res = await fetch(assetUrl, { cache: 'reload' });
+          const bustUrl = `${assetUrl}${assetUrl.includes('?') ? '&' : '?'}_sw_refresh=${ts}`;
+          const res = await fetch(bustUrl, { cache: 'no-store' });
           if (!res.ok) throw new Error('Shell refresh failed: ' + assetUrl);
           if (assetUrl === './index.html') {
             await c.put('./index.html', res.clone());
@@ -122,7 +139,7 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// تفعيل وإزالة الكاش القديم فوراً دون انتظار إغلاق التبويبات
+// تفعيل وإزالة الكاش القديم فوراً ثم تدفئة بيانات المناهج في الخلفية دون إبطاء التثبيت
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -140,7 +157,7 @@ self.addEventListener('activate', (event) => {
           }
         })
       );
-    }).then(() => self.clients.claim())
+    }).then(() => self.clients.claim()).then(() => warmCurriculumDataCache())
   );
 });
 

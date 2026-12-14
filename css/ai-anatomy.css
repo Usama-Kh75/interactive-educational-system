@@ -1,0 +1,1274 @@
+/* =========================================================================
+   المعلم الذكي التفاعلي السياقي ومختبر المنظومات التشريحية
+   ========================================================================= */
+
+/* محادثة المساعد الذكي */
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.message {
+  max-width: 92%;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.message.user {
+  align-self: flex-start;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.message.assistant {
+  align-self: flex-end;
+  background: var(--slate-100);
+  color: var(--slate-800);
+  border: 1px solid var(--slate-200);
+  border-bottom-left-radius: 2px;
+}
+
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: white;
+  border: 1px solid var(--slate-300);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 0.4rem;
+  margin-left: 0.3rem;
+}
+
+/* أزرار الأسئلة المقترحة السريعة */
+.suggested-chips {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.4rem 0.75rem;
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+  white-space: nowrap;
+}
+
+.chip-btn {
+  flex-shrink: 0;
+  background: white;
+  border: 1px solid var(--slate-300);
+  color: var(--slate-700);
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chip-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.chat-footer {
+  padding: 0.75rem;
+  border-top: 1px solid var(--slate-200);
+  background: white;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--slate-300);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.chat-input:focus {
+  border-color: var(--primary);
+}
+
+
+/* =========================================================================
+   تنسيقات المعلم الذكي التفاعلي السياقي (v6.9.0) + توافق الوضع الليلي والنهاري
+   ========================================================================= */
+.ai-panel-header {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-bottom: 1px solid var(--slate-200);
+  padding: 0.5rem 0.75rem;
+  gap: 0.4rem;
+  flex-wrap: nowrap;
+}
+
+.ai-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.ai-panel-title {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.ai-panel-badge {
+  font-size: 0.65rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ai-external-label {
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ai-panel-hide-btn {
+  font-size: 0.85rem;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ai-level-bar {
+  padding: 0.36rem 0.75rem;
+  background: var(--slate-100);
+  border-bottom: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-size: 0.73rem;
+  color: var(--slate-700);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ai-level-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.ai-level-select {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--slate-300);
+  background: #ffffff;
+  color: var(--slate-800);
+  font-weight: 600;
+}
+
+.tutor-context-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: #eef2ff;
+  border-bottom: 1px solid #c7d2fe;
+  color: #3730a3;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tutor-context-strip.hidden {
+  display: none;
+}
+
+.tutor-context-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.tutor-context-clear {
+  background: transparent;
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  color: #4338ca;
+  border-radius: 5px;
+  padding: 0.08rem 0.38rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tutor-context-clear:hover {
+  background: rgba(79, 70, 229, 0.12);
+}
+
+/* أزرار التمارين والفقرات للربط المباشر مع المعلم الذكي */
+.ex-tutor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.45rem;
+  align-items: center;
+}
+
+.ex-tutor-btn,
+.sol-tutor-simplify-btn,
+.chunk-tutor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.22rem 0.58rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  font-family: inherit;
+}
+
+.ex-tutor-btn:hover,
+.sol-tutor-simplify-btn:hover,
+.chunk-tutor-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ex-tutor-hint-btn {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+}
+
+.ex-tutor-hint-btn:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.ex-tutor-simplify-btn,
+.chunk-tutor-btn {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+}
+
+.ex-tutor-simplify-btn:hover,
+.chunk-tutor-btn:hover {
+  background: #e0e7ff;
+  border-color: #818cf8;
+}
+
+.sol-tutor-header-row {
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sol-tutor-simplify-btn {
+  background: rgba(79, 70, 229, 0.1);
+  border: 1px solid rgba(79, 70, 229, 0.35);
+  color: #4338ca;
+  font-size: 0.72rem;
+}
+
+.sol-tutor-simplify-btn:hover {
+  background: rgba(79, 70, 229, 0.18);
+}
+
+/* الزر العائم عند تحديد نص داخل الدرس */
+.tutor-selection-popover {
+  position: fixed;
+  z-index: 1200;
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  color: #ffffff;
+  border: 1px solid #6366f1;
+  border-radius: 9999px;
+  padding: 0.36rem 0.82rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-family: inherit;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.tutor-selection-popover:hover {
+  transform: translateY(-2px);
+}
+
+.tutor-selection-popover.hidden {
+  display: none !important;
+}
+
+/* بطاقات ومكونات ردود المعلم الذكي التفاعلية */
+.tutor-box-block {
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  line-height: 1.65;
+}
+
+.tutor-rule-box {
+  background: rgba(79, 70, 229, 0.08);
+  border-right: 3px solid #4f46e5;
+  color: #1e1b4b;
+}
+
+.tutor-hint-box {
+  background: #fffbeb;
+  border-right: 3px solid #d97706;
+  color: #78350f;
+}
+
+.tutor-mistake-box {
+  background: #fef2f2;
+  border-right: 3px solid #dc2626;
+  color: #7f1d1d;
+}
+
+.tutor-stepper {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tutor-step-item {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-right: 3.5px solid #4f46e5;
+  border-radius: 9px;
+  padding: 0.5rem 0.72rem;
+  transition: opacity 0.2s ease;
+}
+
+.tutor-step-item.is-locked {
+  display: none;
+}
+
+.tutor-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.22rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #312e81;
+}
+
+.tutor-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 9999px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.tutor-step-body {
+  font-size: 0.83rem;
+  color: #0f172a;
+  font-weight: 600;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.tutor-step-why {
+  margin-top: 0.28rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.tutor-stepper-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  align-items: center;
+}
+
+.tutor-step-next-btn {
+  background: #4f46e5;
+  color: #ffffff;
+  border: 1px solid #4338ca;
+  border-radius: 7px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tutor-step-next-btn:hover {
+  background: #4338ca;
+}
+
+.tutor-step-all-btn {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 0.28rem 0.62rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tutor-step-all-btn:hover {
+  background: #f1f5f9;
+}
+
+/* أزرار المتابعة السريعة أسفل رد المعلم */
+.tutor-followup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  padding-top: 0.48rem;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.tutor-followup-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.tutor-followup-btn:hover {
+  border-color: #4f46e5;
+  color: #4338ca;
+  background: #eef2ff;
+}
+
+/* الاختبار المصغر داخل الدردشة */
+.tutor-mini-quiz {
+  margin-top: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+
+.tutor-mini-quiz-q {
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.tutor-mini-quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tutor-mini-quiz-opt {
+  text-align: right;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  border-radius: 7px;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.tutor-mini-quiz-opt:hover:not(:disabled) {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+.tutor-mini-quiz-opt.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.tutor-mini-quiz-opt.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.tutor-mini-quiz-reveal {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 7px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #14532d;
+  font-size: 0.79rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================================
+   مختبر التشريح التفاعلي للمنظومات (Interactive Anatomy Lab) - v7.0.0
+   ========================================================================= */
+.lesson-anatomy-host {
+  margin: 0.25rem 0;
+  scroll-margin-top: 0.75rem;
+}
+
+.lesson-anatomy-shell {
+  background: #ffffff;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 14px;
+  padding: 0.85rem;
+  box-shadow: 0 4px 16px rgba(67, 56, 202, 0.08);
+}
+
+.lesson-anatomy-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.lesson-anatomy-switcher {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.anatomy-card {
+  --anat-accent: #4338ca;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.anatomy-card-compact {
+  padding: 0.7rem;
+  margin-top: 0.65rem;
+}
+
+.anatomy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.anatomy-header-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.anatomy-header-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.anatomy-header-badges {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.anatomy-subject-badge,
+.anatomy-type-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+}
+
+.anatomy-subject-badge {
+  background: color-mix(in srgb, var(--anat-accent) 14%, #ffffff);
+  color: var(--anat-accent);
+  border: 1px solid color-mix(in srgb, var(--anat-accent) 30%, #ffffff);
+}
+
+.anatomy-type-badge {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
+}
+
+.anatomy-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.anatomy-subtitle {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.anatomy-mode-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  background: #e2e8f0;
+  padding: 0.28rem;
+  border-radius: 10px;
+}
+
+.anatomy-mode-btn {
+  flex: 1 1 auto;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.anatomy-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.75);
+  color: #0f172a;
+}
+
+.anatomy-mode-btn.active {
+  background: #ffffff;
+  color: var(--anat-accent);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.anatomy-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.anatomy-stage-compact {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 860px) {
+  .anatomy-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.anatomy-svg-wrap {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.4rem;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.anatomy-inspector-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.anatomy-part-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.anatomy-part-icon {
+  font-size: 1.35rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.anatomy-part-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.anatomy-part-en {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.anatomy-part-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #1e293b;
+  white-space: pre-line;
+}
+
+.anatomy-exam-note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-right: 4px solid #d97706;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #78350f;
+}
+
+.anatomy-pills-section {
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 0.55rem;
+}
+
+.anatomy-pills-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #64748b;
+  margin-bottom: 0.4rem;
+}
+
+.anatomy-part-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.anatomy-part-pill,
+.anatomy-chip-btn,
+.anatomy-toggle-btn,
+.anatomy-step-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.anatomy-part-pill:hover,
+.anatomy-chip-btn:hover,
+.anatomy-toggle-btn:hover,
+.anatomy-step-btn:hover:not(:disabled) {
+  border-color: var(--anat-accent, #4338ca);
+  background: #eef2ff;
+  color: #1e1b4b;
+}
+
+.anatomy-part-pill.active,
+.anatomy-chip-btn.active,
+.anatomy-toggle-btn.active {
+  background: var(--anat-accent, #4338ca);
+  border-color: var(--anat-accent, #4338ca);
+  color: #ffffff;
+}
+
+.anatomy-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.anatomy-controls-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.anatomy-ctrl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.anatomy-ctrl-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.anatomy-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.anatomy-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.55rem;
+}
+
+.anatomy-slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.77rem;
+  color: #334155;
+  font-weight: 700;
+}
+
+.anatomy-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.anatomy-num-input {
+  width: 68px;
+  padding: 0.16rem 0.34rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: center;
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+.anatomy-num-input:focus {
+  outline: 2px solid var(--anat-accent, #4338ca);
+  outline-offset: 1px;
+  border-color: var(--anat-accent, #4338ca);
+}
+
+.anatomy-slider-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--anat-accent, #4338ca);
+  cursor: pointer;
+}
+
+.anatomy-live-readout {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: #0f172a;
+}
+
+.anatomy-readout-badge {
+  font-weight: 800;
+  margin-top: 0.15rem;
+}
+
+.anatomy-steps-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.anatomy-steps-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.anatomy-step-counter {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--anat-accent, #4338ca);
+}
+
+.anatomy-step-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.anatomy-step-nav {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.anatomy-step-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.anatomy-step-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.anatomy-quiz-banner {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.anatomy-quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4338ca;
+}
+
+.anatomy-quiz-prompt {
+  font-size: 0.88rem;
+  color: #0f172a;
+  line-height: 1.55;
+}
+
+.anatomy-quiz-hint {
+  font-size: 0.77rem;
+  color: #475569;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+}
+
+.anatomy-quiz-feedback {
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.anatomy-quiz-feedback.is-ok {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.anatomy-quiz-feedback.is-err {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.anatomy-quiz-done {
+  text-align: center;
+  padding: 0.6rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.anatomy-quiz-trophy {
+  font-size: 2.2rem;
+}
+
+.anatomy-quiz-score {
+  font-size: 0.95rem;
+  color: #059669;
+}
+
+/* SVG Hotspots & Quiz Labels */
+.anat-hotspot {
+  cursor: pointer;
+  transition: filter 0.16s ease, opacity 0.16s ease;
+  outline: none;
+}
+
+.anat-hotspot:hover,
+.anat-hotspot:focus-visible {
+  filter: drop-shadow(0 0 6px rgba(79, 70, 229, 0.55));
+}
+
+.anat-hotspot.is-selected {
+  filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.85));
+}
+
+.anat-hotspot.is-quiz-correct {
+  filter: drop-shadow(0 0 9px rgba(22, 163, 74, 0.9));
+}
+
+.anat-hotspot.is-quiz-wrong {
+  filter: drop-shadow(0 0 9px rgba(220, 38, 38, 0.95));
+}
+
+.anat-quiz-hide-labels .anat-label {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+@keyframes anatWiggle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.anat-wiggle {
+  animation: anatWiggle 2.4s ease-in-out infinite;
+}
+
+html[data-reduced-motion="true"] .anat-wiggle {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anat-wiggle {
+    animation: none !important;
+  }
+}
+
+.tutor-anatomy-container {
+  margin-top: 0.65rem;
+}
+
+.anatomy-gallery-featured-box {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+  border: 1.5px solid #a5b4fc;
+  border-radius: 12px;
+  padding: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.anatomy-gallery-card {
+  background: #ffffff;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  box-shadow: 0 2px 8px rgba(67, 56, 202, 0.06);
+}
+
+
+/* =========================================================================
+   المدخل الموحّد لمختبر المنظومات التفاعلية الشامل (#anatomyHubModal) - v7.1.0
+   ========================================================================= */
+.header-anatomy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 800;
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
+.header-anatomy-btn:hover {
+  background: #e0e7ff;
+  border-color: #6366f1;
+}
+
+@media (max-width: 768px) {
+  .header-anatomy-btn {
+    display: none !important;
+  }
+}
+
+.portal-home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.portal-anatomy-hub-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+}
+
+.portal-anatomy-hub-btn:hover {
+  filter: brightness(1.06);
+}
+
+.anatomy-hub-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.anatomy-hub-search {
+  width: 100%;
+  font-size: 0.86rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--slate-300);
+}
+
+.anatomy-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.anatomy-hub-card {
+  --hub-accent: #4f46e5;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid var(--hub-accent);
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.anatomy-hub-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+}
+
+.anatomy-hub-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.anatomy-hub-sub-pill {
+  background: color-mix(in srgb, var(--hub-accent) 14%, #ffffff);
+  color: var(--hub-accent);
+  border: 1px solid color-mix(in srgb, var(--hub-accent) 30%, #ffffff);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+}
+
+.anatomy-hub-card-title {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.42;
+}
+
+.anatomy-hub-card-desc {
+  margin: 0 0 0.55rem 0;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.anatomy-hub-modes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.anatomy-hub-modes-row span {
+  background: #f1f5f9;
+  padding: 0.14rem 0.45rem;
+  border-radius: 6px;
+}
+

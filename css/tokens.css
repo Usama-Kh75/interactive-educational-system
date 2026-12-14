@@ -1,0 +1,155 @@
+/* =========================================================================
+   متغيرات التصميم الموحّدة (Design Tokens) — إعداد المهندس أسامة خليل هاشم
+   CSS نقي ومدمج بالكامل بدون أي روابط خارجية
+   ========================================================================= */
+:root {
+  /* ألوان الهوية والتمييز */
+  --primary: #4338ca;
+  --primary-hover: #3730a3;
+  --primary-deep: #312e81;
+  --primary-dark: #1e1b4b;
+  --primary-light: #eef2ff;
+  --primary-soft: #e0e7ff;
+  --primary-border: #c7d2fe;
+  --primary-glow: rgba(99, 102, 241, 0.28);
+  --secondary: #0284c7;
+  --secondary-light: #e0f2fe;
+  --accent: #8b5cf6;
+  --accent-light: #f3e8ff;
+
+  /* الألوان الدلالية */
+  --success: #059669;
+  --success-hover: #047857;
+  --success-light: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #d97706;
+  --warning-light: #fffbeb;
+  --warning-border: #fde68a;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-light: #fef2f2;
+  --danger-border: #fecaca;
+  --info: #0284c7;
+  --info-light: #f0f9ff;
+  --teal: #0d9488;
+  --teal-light: #f0fdfa;
+  --teal-border: #99f6e4;
+
+  /* تدرجات الرمادي والألوان المحايدة */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* الأسطح والحدود والنصوص */
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: var(--slate-50);
+  --surface-muted: var(--slate-100);
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --border-subtle: var(--slate-100);
+  --border-default: var(--slate-200);
+  --border-strong: var(--slate-300);
+  --text-primary: var(--slate-900);
+  --text-secondary: var(--slate-700);
+  --text-muted: var(--slate-500);
+  --text-inverse: #ffffff;
+
+  /* التدرج الخطي والطباعة */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Cairo', 'Tajawal', 'Almarai', 'Dubai', sans-serif;
+  --text-2xs: 0.72rem;
+  --text-xs: 0.76rem;
+  --text-sm: 0.82rem;
+  --text-base: 0.9rem;
+  --text-md: 0.98rem;
+  --text-lg: 1.1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  /* الحواف والزوايا */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* الظلال */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 32px -6px rgba(0, 0, 0, 0.08), 0 6px 12px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 24px 48px -12px rgba(49, 46, 129, 0.18);
+
+  /* طبقات التكديس (Z-Index) */
+  --z-header: 50;
+  --z-sticky: 60;
+  --z-floating: 90;
+  --z-banner: 95;
+  --z-modal: 120;
+  --z-modal-high: 130;
+  --z-modal-top: 140;
+  --z-toast: 9999;
+
+  /* الحركات والانتقالات */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media screen {
+  html[data-theme="dark"] {
+    --surface: #0f172a;
+    --surface-elevated: #162033;
+    --surface-subtle: #111827;
+    --surface-muted: #1e293b;
+    --surface-glass: rgba(15, 23, 42, 0.92);
+    --border-subtle: #1e293b;
+    --border-default: #293548;
+    --border-strong: #3b4b63;
+    --text-primary: #f8fafc;
+    --text-secondary: #e2e8f0;
+    --text-muted: #94a3b8;
+    --primary-light: rgba(99, 102, 241, 0.2);
+    --primary-soft: rgba(99, 102, 241, 0.25);
+    --primary-border: rgba(129, 140, 248, 0.45);
+    --success-light: rgba(16, 185, 129, 0.18);
+    --success-border: #059669;
+    --warning-light: rgba(217, 119, 6, 0.2);
+    --warning-border: #d97706;
+    --danger-light: rgba(220, 38, 38, 0.2);
+    --danger-border: #dc2626;
+    --teal-light: rgba(13, 148, 136, 0.18);
+    --teal-border: #0d9488;
+  }
+
+  html[data-theme="dark"][data-contrast="high"] {
+    --slate-400: #cbd5e1;
+    --slate-500: #e2e8f0;
+    --slate-600: #f1f5f9;
+    --slate-700: #f8fafc;
+    --slate-800: #ffffff;
+    --slate-900: #ffffff;
+    --primary: #a5b4fc;
+    --primary-hover: #c7d2fe;
+    --border-default: #93c5fd;
+    --border-strong: #93c5fd;
+  }
+}
+
+html[data-contrast="high"]:not([data-theme="dark"]) {
+  --slate-400: #475569;
+  --slate-500: #334155;
+  --slate-600: #0f172a;
+  --primary: #312e81;
+  --primary-hover: #1e1b4b;
+  --border-default: #334155;
+  --border-strong: #334155;
+}
+

@@ -1,0 +1,367 @@
+/* =========================================================================
+   تنسيقات الطباعة الورقية A4 RTL
+   ========================================================================= */
+/* =========================================================================
+   الدفعة الخامسة (v5.4.0): جودة الطباعة الفائقة (Publication-Grade Print)
+   ========================================================================= */
+.printable-report-area {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+}
+
+@media print {
+  html,
+  html[data-theme="dark"],
+  html[data-contrast="high"] {
+    color-scheme: light !important;
+    --primary: #4338ca !important;
+    --primary-light: #eef2ff !important;
+    --slate-50: #f8fafc !important;
+    --slate-100: #f1f5f9 !important;
+    --slate-200: #e2e8f0 !important;
+    --slate-300: #cbd5e1 !important;
+    --slate-400: #64748b !important;
+    --slate-500: #475569 !important;
+    --slate-600: #334155 !important;
+    --slate-700: #1e293b !important;
+    --slate-800: #0f172a !important;
+    --slate-900: #020617 !important;
+    font-size: 13.5px !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  header,
+  footer,
+  .floating-audio-player,
+  .floating-audio-bar,
+  .pwa-update-banner,
+  .lazy-toast,
+  #mobileBottomNav,
+  #studyMobileToolbar,
+  #mobileDrawerBackdrop,
+  .skip-to-content,
+  .modal-overlay,
+  .modal-close-circle,
+  .section-visual-banner,
+  .focused-section-bar,
+  .subject-context-bar,
+  .grammar-unit-filters-bar,
+  #grammarSubjectFilters,
+  .study-header-actions,
+  .study-actions-bar,
+  .lesson-media-toggles,
+  .quiz-controls-no-print,
+  .past-exams-subnav,
+  .exam-toggle-sol-btn,
+  .exam-listen-btn,
+  .mini-listen-btn,
+  .ex-tutor-actions,
+  .sol-tutor-simplify-btn,
+  .chunk-tutor-btn,
+  .tutor-selection-popover,
+  .tutor-followup-bar,
+  .tutor-stepper-controls {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card,
+  .panel,
+  .exam-paper-container,
+  .exam-q-card,
+  .quiz-question,
+  .chunk-box,
+  .chunk-diagram-card,
+  .report-sheet,
+  .report-ex-box,
+  .report-section-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .chunk-diagram-card svg,
+  .inline-svg-card svg,
+  #diagramViewerSvgWrapper svg {
+    filter: none !important;
+    max-width: 100% !important;
+    max-height: 155mm !important;
+    height: auto !important;
+  }
+
+  .inline-svg-card,
+  .inline-svg-canvas {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  h1, h2, h3, h4,
+  .exam-q-header,
+  .report-lesson-chunk-head,
+  .report-ex-title,
+  .report-sec-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .exam-official-header,
+  .report-doc-header,
+  .report-doc-footer,
+  .quiz-question,
+  .report-q-row,
+  .report-gap-card,
+  .report-kpi-card,
+  .report-words-box,
+  .report-section-card,
+  .chunk-diagram-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-table-compact {
+    font-size: 10px !important;
+  }
+
+  .report-table-compact th,
+  .report-table-compact td {
+    padding: 3.5px 4px !important;
+  }
+
+  /* وضع طباعة التقارير والدروس والمراجعات (#printableReportArea) */
+  body[data-print-mode="report"] main {
+    display: none !important;
+  }
+
+  body[data-print-mode="report"] #printableReportArea {
+    display: block !important;
+    width: 100% !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* وضع طباعة ورقة الامتحان (بيضاء أو محلولة) */
+  body[data-print-mode="exam-blank"] main > section:not(#tab-exams),
+  body[data-print-mode="exam-solved"] main > section:not(#tab-exams) {
+    display: none !important;
+  }
+
+  body[data-print-mode="exam-blank"] #tab-exams > *:not(#pastExamsViewContainer),
+  body[data-print-mode="exam-solved"] #tab-exams > *:not(#pastExamsViewContainer) {
+    display: none !important;
+  }
+
+  body[data-print-mode="exam-blank"] #pastExamsViewContainer > *:not(#printableExamArea),
+  body[data-print-mode="exam-solved"] #pastExamsViewContainer > *:not(#printableExamArea) {
+    display: none !important;
+  }
+
+  body[data-print-mode="exam-blank"] #printableExamArea,
+  body[data-print-mode="exam-solved"] #printableExamArea {
+    display: block !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-print-mode="exam-blank"] .exam-model-answer-box {
+    display: none !important;
+  }
+
+  body:not([data-print-mode]) .exam-model-answer-box.hidden {
+    display: none !important;
+  }
+
+  body[data-print-mode="exam-solved"] .exam-model-answer-box,
+  body:not([data-print-mode]) .exam-model-answer-box:not(.hidden) {
+    display: block !important;
+    background: #f0fdf4 !important;
+    border: 1px solid #86efac !important;
+    color: #14532d !important;
+  }
+
+  /* وضع طباعة تقرير ونتيجة الاختبار التفاعلي */
+  body[data-print-mode="quiz-result"] main > section:not(#tab-exams),
+  body.printing-interactive-quiz main > section:not(#tab-exams) {
+    display: none !important;
+  }
+
+  body[data-print-mode="quiz-result"] #tab-exams > *:not(#interactiveQuizViewContainer),
+  body.printing-interactive-quiz #tab-exams > *:not(#interactiveQuizViewContainer) {
+    display: none !important;
+  }
+
+  body[data-print-mode="quiz-result"] #interactiveQuizViewContainer,
+  body.printing-interactive-quiz #interactiveQuizViewContainer {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-print-mode="quiz-result"] #quizJumpGrid,
+  body[data-print-mode="quiz-result"] #btnToggleQuizTimer,
+  body[data-print-mode="quiz-result"] #btnToggleInstantFeedback,
+  body[data-print-mode="quiz-result"] #submitQuizBtn,
+  body[data-print-mode="quiz-result"] #quizResultBanner button,
+  body[data-print-mode="quiz-result"] #interactiveQuizViewContainer select,
+  body[data-print-mode="quiz-result"] #interactiveQuizViewContainer .quiz-controls-no-print,
+  body.printing-interactive-quiz #quizJumpGrid,
+  body.printing-interactive-quiz #btnToggleQuizTimer,
+  body.printing-interactive-quiz #btnToggleInstantFeedback,
+  body.printing-interactive-quiz #submitQuizBtn,
+  body.printing-interactive-quiz #quizResultBanner button,
+  body.printing-interactive-quiz #interactiveQuizViewContainer select,
+  body.printing-interactive-quiz #interactiveQuizViewContainer .quiz-controls-no-print {
+    display: none !important;
+  }
+
+  body[data-print-mode="quiz-result"] .quiz-option,
+  body.printing-interactive-quiz .quiz-option {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  body[data-print-mode="quiz-result"] .quiz-option.correct,
+  body.printing-interactive-quiz .quiz-option.correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+  }
+
+  body[data-print-mode="quiz-result"] .quiz-option.wrong,
+  body.printing-interactive-quiz .quiz-option.wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #991b1b !important;
+  }
+
+  /* طباعة متصفح مباشرة من قاعة المذاكرة */
+  body:not([data-print-mode]) .study-chapters-panel,
+  body:not([data-print-mode]) .ai-chat-panel,
+  body:not([data-print-mode]) .audio-player-bar {
+    display: none !important;
+  }
+
+  body:not([data-print-mode]) .study-layout {
+    display: block !important;
+    height: auto !important;
+  }
+
+  body:not([data-print-mode]) #lessonChunksContainerWrapper {
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
+
+
+@media print {
+  .context-nav-bar,
+  .portal-home-header,
+  .portal-resume-strip {
+    display: none !important;
+  }
+}
+
+
+@media print {
+  .inline-svg-card,
+  .inline-svg-canvas,
+  .anatomy-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .inline-svg-actions,
+  .inline-svg-pill-wrap,
+  .anatomy-mode-tabs,
+  .anatomy-header-actions,
+  .anatomy-controls-box,
+  .anatomy-step-nav,
+  .anatomy-part-actions {
+    display: none !important;
+  }
+  .inline-svg-canvas svg {
+    max-width: 520px;
+  }
+  body[data-nav-view="study"],
+  body[data-nav-view="study"] main,
+  body[data-nav-view="study"] #tab-study {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+}
+
+
+@media print {
+  .cqb-print-student-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+  }
+  .cqb-print-options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .cqb-print-q-card {
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+
+@media print {
+  mark.ans-blank-highlight {
+    background: #fef08a !important;
+    color: #9a3412 !important;
+    border-bottom: 2px solid #d97706 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
