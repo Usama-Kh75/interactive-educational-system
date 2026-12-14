@@ -39,6 +39,202 @@ window.CurriculumLoader = (() => {
     biology: { currId: 11, script: 'curriculum_diagrams_biology.js', globalKey: 'BIOLOGY_DIAGRAMS', label: 'رسوم علم الأحياء التوضيحية' }
   };
 
+  // سجل الوحدات الاختيارية الثقيلة المحمّلة كسولاً عند الطلب (المرحلة 2 - v7.8.2)
+  const OPTIONAL_MODULES = {
+    interactive_anatomy: {
+      key: 'interactive_anatomy',
+      src: 'js/interactive_anatomy.js',
+      readyKey: '__ANATOMY_MODULE_READY__',
+      label: 'مختبر التشريح التفاعلي للمنظومات'
+    },
+    tutor: {
+      key: 'tutor',
+      src: 'js/tutor.js',
+      readyKey: '__TUTOR_MODULE_READY__',
+      label: 'المعلم الذكي التفاعلي'
+    },
+    reports: {
+      key: 'reports',
+      src: 'js/reports.js',
+      readyKey: '__REPORTS_MODULE_READY__',
+      label: 'مركز التقارير والطباعة A4'
+    },
+    flashcards: {
+      key: 'flashcards',
+      src: 'js/flashcards.js',
+      readyKey: '__FLASHCARDS_MODULE_READY__',
+      label: 'بطاقات المراجعة الذكية (SRS)'
+    },
+    quiz_builder: {
+      key: 'quiz_builder',
+      src: 'js/quiz_builder.js',
+      readyKey: '__QUIZ_BUILDER_MODULE_READY__',
+      label: 'منشئ الاختبار المخصص'
+    }
+  };
+
+  // فهرس خفيف للنماذج التفاعلية الـ 14 لتسريع عرض الشارات والتبويبات قبل تحميل interactive_anatomy.js
+  const ANATOMY_MANIFEST = [
+    {
+      id: 'anatomy_phys_levers',
+      currId: 7,
+      subjectKey: 'physics',
+      icon: '⚖️',
+      title: 'منظومة العتلات الثلاث والفائدة الميكانيكية',
+      subtitle: 'تشريح عناصر العتلة (المرتكز، القوة، المقاومة) وتغيّر الفائدة الميكانيكية لحظياً',
+      lessonIds: [7041, 7043]
+    },
+    {
+      id: 'anatomy_phys_eye_lenses',
+      currId: 7,
+      subjectKey: 'physics',
+      icon: '👁️',
+      title: 'التشريح التفاعلي للعين البشرية وعلاج عيوب البصر بالعدسات',
+      subtitle: 'تتبّع مسار الأشعة الضوئية داخل العين واكتشف كيف تصحح العدسة المقعرة والمحدبة البؤرة',
+      lessonIds: [7063, 7064]
+    },
+    {
+      id: 'anatomy_bio_euglena',
+      currId: 11,
+      subjectKey: 'biology',
+      icon: '🦠',
+      title: 'التشريح التفاعلي لكائن اليوغلينا (تغذية نباتية وحيوانية)',
+      subtitle: 'استكشف عضيات السوطيات، وقارن سلوكها بين ضوء النهار والظلام',
+      lessonIds: [11031, 11033]
+    },
+    {
+      id: 'anatomy_chem_ionic_bond',
+      currId: 10,
+      subjectKey: 'chemistry',
+      icon: '⚛️',
+      title: 'تشريح الذرة وتكوين الرابطة الأيونية (ملح الطعام NaCl)',
+      subtitle: 'تتبّع أغلفة الإلكترونات وانتقال إلكترون التكافؤ لتكوين الأيون الموجب والسالب',
+      lessonIds: [10011, 10012, 10013]
+    },
+    {
+      id: 'anatomy_chem_ph_scale',
+      currId: 10,
+      subjectKey: 'chemistry',
+      icon: '🧪',
+      title: 'مختبر مقياس الرقم الهيدروجيني (pH) والدلائل الكيميائية',
+      subtitle: 'حرّك منزلق pH من 0 إلى 14 وشاهد تغيّر لون المحلول وورقة عباد الشمس والفينولفثالين',
+      lessonIds: [10061, 10062, 10065]
+    },
+    {
+      id: 'anatomy_arabic_morphology_syntax',
+      currId: 4,
+      subjectKey: 'arabic',
+      icon: '🖋️',
+      title: 'التشريح التفاعلي للميزان الصرفي والجملة الإعرابية',
+      subtitle: 'تفكيك الكلمة إلى جذرها وحروف الزيادة والحذف، أو تحليل الجملة إعرابياً بالنقر',
+      lessonIds: [4033, 4013, 4023, 4053]
+    },
+    {
+      id: 'anatomy_math_coord_transforms',
+      currId: 8,
+      subjectKey: 'math',
+      icon: '📐',
+      title: 'مختبر المستوي الإحداثي والتحويلات الهندسية والدالة الخطية',
+      subtitle: 'حرّك المثلث وشاهد الانعكاس والدوران والانسحاب لحظياً، أو استكشف ميل المستقيم y = mx + b',
+      lessonIds: [8026, 8061, 8062, 8063, 8064, 8066, 8065]
+    },
+    {
+      id: 'anatomy_math_solids_nets',
+      currId: 8,
+      subjectKey: 'math',
+      icon: '🧊',
+      title: 'تشريح المجسمات الهندسية وفرد الشبكة (المساحة والحجم)',
+      subtitle: 'افرد شبكة الأسطوانة والمخروط والهرم المنتظم وشاهد المساحة السطحية والحجم يتحدثان لحظياً',
+      lessonIds: [8056, 8057, 8055]
+    },
+    {
+      id: 'anatomy_english_grammar_passive',
+      currId: 3,
+      subjectKey: 'english',
+      icon: '📘',
+      title: 'تشريح الجملة والتحويل القواعدي (Grammar & Passive Anatomy)',
+      subtitle: 'تحويل الجملة خطوة بخطوة بين Active و Passive وتكوين السؤال والنفي ومقارنة Past Simple و Past Continuous',
+      lessonIds: [2965, 2966, 2967, 2969, 316, 267, 276, 313, 315]
+    },
+    {
+      id: 'anatomy_social_arab_waterways',
+      currId: 9,
+      subjectKey: 'social',
+      icon: '🗺️',
+      title: 'الخريطة التشريحية التفاعلية لمضائق وأنهار العالم العربي',
+      subtitle: 'استكشف المضائق والممرات البحرية الأربع والأنهار الطويلة الكبرى (دجلة، الفرات، النيل) على الخريطة',
+      lessonIds: [9011, 9017, 9018, 9019]
+    },
+    {
+      id: 'anatomy_social_battles_tactics',
+      currId: 9,
+      subjectKey: 'social',
+      icon: '⚔️',
+      title: 'المخطط التكتيكي التفاعلي للغزوات الكبرى (بدر، أحد، الخندق)',
+      subtitle: 'تتبّع خطط الجيوش وتضاريس الميدان والتحول التكتيكي في غزوات بدر الكبرى وأحد والخندق خطوة بخطوة',
+      lessonIds: [9063, 9064, 9067]
+    },
+    {
+      id: 'anatomy_islamic_tajweed_worship',
+      currId: 6,
+      subjectKey: 'islamic',
+      icon: '🕌',
+      title: 'مختبر تشريح أحكام التلاوة (المد العارض) ومنظومة الصلاة والصوم',
+      subtitle: 'فكّك شروط المد العارض للسكون وقارن أزمنة المد (2 / 4 / 6 حركات) واستكشف أركان الصلاة ومبطلات الصوم',
+      lessonIds: [6001, 6014, 6044]
+    },
+    {
+      id: 'anatomy_arabic_p2_grammar',
+      currId: 5,
+      subjectKey: 'arabic',
+      icon: '📜',
+      title: 'التشريح التفاعلي لقواعد اللغة العربية — الجزء الثاني (النداء، الاستفهام، الجموع، والممنوع من الصرف)',
+      subtitle: 'فكّك جمل النداء والاستفهام وقارن المثنى والجموع والممنوع من الصرف تفاعلياً مع العلامات الإعرابية',
+      lessonIds: [5013, 5023, 5043, 5053, 5063, 5073, 5093]
+    },
+    {
+      id: 'anatomy_bio_energy_cycles',
+      currId: 11,
+      subjectKey: 'biology',
+      icon: '🌿',
+      title: 'مختبر هرم الطاقة (قاعدة 10%) ودورات العناصر في الطبيعة',
+      subtitle: 'تحكم بطاقة المنتجات لحساب المستويات الغذائية لحظياً، واستكشف دورات الكربون والأكسجين والنيتروجين والماء',
+      lessonIds: [11061, 11062, 11063]
+    }
+  ];
+
+  function resolveAnatomySubjectKey(input) {
+    const raw = String(input || '').toLowerCase().trim();
+    const map = {
+      '3': 'english', en: 'english', english: 'english',
+      '4': 'arabic', '5': 'arabic', ar: 'arabic', arabic: 'arabic', arabic_p1: 'arabic', arabic_p2: 'arabic',
+      '6': 'islamic', is: 'islamic', islamic: 'islamic',
+      '7': 'physics', phy: 'physics', physics: 'physics',
+      '8': 'math', math: 'math',
+      '9': 'social', soc: 'social', social: 'social',
+      '10': 'chemistry', chem: 'chemistry', chemistry: 'chemistry',
+      '11': 'biology', bio: 'biology', biology: 'biology'
+    };
+    return map[raw] || '';
+  }
+
+  function getAnatomyMetaForSubject(subjectKeyOrCurrId) {
+    const sk = resolveAnatomySubjectKey(subjectKeyOrCurrId);
+    if (!sk) return [];
+    return ANATOMY_MANIFEST.filter(m => m.subjectKey === sk);
+  }
+
+  function getAnatomyMetaForLesson(currId, lessonId) {
+    const cid = Number(currId);
+    const lid = Number(lessonId);
+    if (!cid || !lid) return [];
+    return ANATOMY_MANIFEST.filter(m => m.currId === cid && m.lessonIds.includes(lid));
+  }
+
+  function hasAnatomyForLesson(currId, lessonId) {
+    return getAnatomyMetaForLesson(currId, lessonId).length > 0;
+  }
+
   function resolveDiagramSpec(subjectKeyOrCurrId) {
     const raw = String(subjectKeyOrCurrId || '').toLowerCase().trim();
     if (!raw) return null;
@@ -276,6 +472,62 @@ window.CurriculumLoader = (() => {
     return results.every(Boolean);
   }
 
+  function getOptionalModules() {
+    const copy = {};
+    Object.keys(OPTIONAL_MODULES).forEach((k) => {
+      copy[k] = { ...OPTIONAL_MODULES[k] };
+    });
+    return copy;
+  }
+
+  function isModuleLoaded(moduleKey) {
+    const spec = OPTIONAL_MODULES[moduleKey];
+    return Boolean(spec && window[spec.readyKey]);
+  }
+
+  async function ensureModuleLoaded(moduleKey, options = {}) {
+    const { silent = false } = options;
+    const spec = OPTIONAL_MODULES[moduleKey];
+    if (!spec) return false;
+    if (window[spec.readyKey]) return true;
+
+    if (!silent) showToast(spec.label);
+    try {
+      const ok = await loadScript(spec.src, spec.readyKey);
+      const ready = Boolean(ok && window[spec.readyKey]);
+      if (ready) {
+        if (moduleKey === 'reports' && window.ReportManager && typeof window.ReportManager.init === 'function') {
+          window.ReportManager.init();
+        } else if (moduleKey === 'flashcards' && window.FlashcardsEngine && typeof window.FlashcardsEngine.init === 'function') {
+          window.FlashcardsEngine.init();
+        }
+      }
+      return ready;
+    } finally {
+      if (!silent) hideToast();
+    }
+  }
+
+  async function ensureTutorReadyForCurrentLesson(options = {}) {
+    const ok = await ensureModuleLoaded('tutor', options);
+    if (!ok) return false;
+
+    const ctx = window.__currentStudyContext;
+    if (ctx && ctx.lesson) {
+      const lessonKey = `${ctx.currId}_${ctx.lesson.id}`;
+      if (window.__tutorSyncedLessonKey !== lessonKey) {
+        if (typeof window.updateSuggestedChips === 'function') {
+          window.updateSuggestedChips(ctx.lesson, ctx.chunks);
+        }
+        if (typeof window.resetAiChatForLesson === 'function') {
+          window.resetAiChatForLesson(ctx.lesson);
+        }
+        window.__tutorSyncedLessonKey = lessonKey;
+      }
+    }
+    return true;
+  }
+
   function renderLoadingHTML(label) {
     return `
       <div class="lazy-loading-card">
@@ -310,7 +562,584 @@ window.CurriculumLoader = (() => {
     ensureDiagramsLoaded,
     ensureQuizzesLoaded,
     ensureAllSearchAssets,
+    getOptionalModules,
+    isModuleLoaded,
+    ensureModuleLoaded,
+    ensureTutorReadyForCurrentLesson,
+    getAnatomyMetaForSubject,
+    getAnatomyMetaForLesson,
+    hasAnatomyForLesson,
     renderLoadingHTML,
     renderErrorHTML
   };
+})();
+
+// =========================================================================
+// واجهات خفيفة (Facades) للوحدات الاختيارية الثقيلة قبل تحميلها كسولاً
+// =========================================================================
+(() => {
+  function safeLsGet(key) {
+    if (typeof lsGet === 'function') return lsGet(key);
+    try { return localStorage.getItem('interactive_edu_' + key); } catch { return null; }
+  }
+
+  function safeLsSet(key, val) {
+    if (typeof lsSet === 'function') return lsSet(key, val);
+    try { localStorage.setItem('interactive_edu_' + key, String(val)); } catch {}
+  }
+
+  // -----------------------------------------------------------------------
+  // 1. واجهة ReportManager الخفيفة (تخزين فوري + تحميل كسول للطباعة والتقارير)
+  // -----------------------------------------------------------------------
+  const PROFILE_KEY = 'student_profile';
+  const PROGRESS_KEY = 'progress_v1';
+  const MAX_QUIZ_HISTORY = 50;
+
+  function getStudentProfileLight() {
+    try {
+      const raw = safeLsGet(PROFILE_KEY);
+      if (!raw) return { name: '', section: '', school: '' };
+      const p = JSON.parse(raw);
+      return {
+        name: String((p && p.name) || '').trim(),
+        section: String((p && p.section) || '').trim(),
+        school: String((p && p.school) || '').trim()
+      };
+    } catch {
+      return { name: '', section: '', school: '' };
+    }
+  }
+
+  function syncStudentProfileInputsLight() {
+    const p = getStudentProfileLight();
+    const pairs = [
+      ['settingsStudentNameInput', p.name],
+      ['settingsStudentSectionInput', p.section],
+      ['settingsStudentSchoolInput', p.school],
+      ['reportStudentNameInput', p.name],
+      ['reportStudentSectionInput', p.section],
+      ['reportStudentSchoolInput', p.school]
+    ];
+    pairs.forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el && el.value !== val) el.value = val;
+    });
+  }
+
+  function saveStudentProfileLight(profile = {}) {
+    const clean = {
+      name: String(profile.name || '').trim().slice(0, 80),
+      section: String(profile.section || '').trim().slice(0, 60),
+      school: String(profile.school || '').trim().slice(0, 80)
+    };
+    safeLsSet(PROFILE_KEY, JSON.stringify(clean));
+    syncStudentProfileInputsLight();
+    return clean;
+  }
+
+  function saveProfileFromInputsLight(source = 'report') {
+    const prefix = source === 'settings' ? 'settings' : 'report';
+    const nameEl = document.getElementById(`${prefix}StudentNameInput`);
+    const secEl = document.getElementById(`${prefix}StudentSectionInput`);
+    const schEl = document.getElementById(`${prefix}StudentSchoolInput`);
+    saveStudentProfileLight({
+      name: nameEl ? nameEl.value : '',
+      section: secEl ? secEl.value : '',
+      school: schEl ? schEl.value : ''
+    });
+    if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+      window.A11yManager.announce('تم حفظ بيانات الطالب للتقارير والطباعة');
+    }
+  }
+
+  function getProgressDataLight() {
+    try {
+      const raw = safeLsGet(PROGRESS_KEY);
+      if (!raw) return { visitedLessons: {}, quizHistory: [], updatedAt: null };
+      const parsed = JSON.parse(raw);
+      return {
+        visitedLessons: (parsed && typeof parsed.visitedLessons === 'object' && parsed.visitedLessons) ? parsed.visitedLessons : {},
+        quizHistory: Array.isArray(parsed && parsed.quizHistory) ? parsed.quizHistory : [],
+        updatedAt: (parsed && parsed.updatedAt) || null
+      };
+    } catch {
+      return { visitedLessons: {}, quizHistory: [], updatedAt: null };
+    }
+  }
+
+  function saveProgressDataLight(data) {
+    try { safeLsSet(PROGRESS_KEY, JSON.stringify(data)); } catch {}
+  }
+
+  function recordLessonVisitLight(currId, lessonId) {
+    const cId = String(Number(currId) || 3);
+    const lId = Number(lessonId);
+    if (!lId) return;
+    const data = getProgressDataLight();
+    if (!Array.isArray(data.visitedLessons[cId])) data.visitedLessons[cId] = [];
+    if (!data.visitedLessons[cId].includes(lId)) data.visitedLessons[cId].push(lId);
+    data.updatedAt = new Date().toISOString();
+    saveProgressDataLight(data);
+  }
+
+  function recordQuizResultLight(entry) {
+    if (!entry) return;
+    const data = getProgressDataLight();
+    const record = {
+      id: Date.now(),
+      currId: Number(entry.currId) || 3,
+      chapterId: entry.chapterId ? Number(entry.chapterId) : null,
+      subjectName: String(entry.subjectName || ''),
+      title: String(entry.title || 'اختبار تفاعلي'),
+      score: Number(entry.score) || 0,
+      total: Number(entry.total) || 10,
+      pct: Number(entry.pct) || 0,
+      wrongCount: Number(entry.wrongCount) || 0,
+      date: new Date().toISOString()
+    };
+    data.quizHistory.unshift(record);
+    if (data.quizHistory.length > MAX_QUIZ_HISTORY) {
+      data.quizHistory = data.quizHistory.slice(0, MAX_QUIZ_HISTORY);
+    }
+    data.updatedAt = record.date;
+    saveProgressDataLight(data);
+  }
+
+  function clearProgressDataLight() {
+    saveProgressDataLight({ visitedLessons: {}, quizHistory: [], updatedAt: null });
+    if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+      window.A11yManager.announce('تم مسح سجل التقدم والاختبارات المحلي');
+    }
+  }
+
+  async function invokeReportMethod(methodName, args = []) {
+    const ok = await window.CurriculumLoader.ensureModuleLoaded('reports');
+    if (!ok || !window.__REPORTS_MODULE_READY__ || !window.ReportManager) return undefined;
+    if (typeof window.ReportManager[methodName] === 'function') {
+      return window.ReportManager[methodName](...args);
+    }
+    return undefined;
+  }
+
+  if (!window.__REPORTS_MODULE_READY__) {
+    window.ReportManager = {
+      init: syncStudentProfileInputsLight,
+      getStudentProfile: getStudentProfileLight,
+      saveStudentProfile: saveStudentProfileLight,
+      saveProfileFromInputs: saveProfileFromInputsLight,
+      getProgressData: getProgressDataLight,
+      recordLessonVisit: recordLessonVisitLight,
+      recordQuizResult: recordQuizResultLight,
+      clearProgressData: clearProgressDataLight,
+      closeModal() {
+        const modal = document.getElementById('reportsCenterModal');
+        if (modal) modal.classList.add('hidden');
+      },
+      async openModal(tab = 'progress') {
+        const modal = document.getElementById('reportsCenterModal');
+        const bodyEl = document.getElementById('reportsModalBody');
+        if (modal) modal.classList.remove('hidden');
+        if (bodyEl) bodyEl.innerHTML = window.CurriculumLoader.renderLoadingHTML('مركز التقارير والطباعة A4');
+        const ok = await window.CurriculumLoader.ensureModuleLoaded('reports');
+        if (!ok || !window.__REPORTS_MODULE_READY__) {
+          if (bodyEl) {
+            const safeTab = String(tab || 'progress').replace(/[^a-z_]/gi, '');
+            bodyEl.innerHTML = window.CurriculumLoader.renderErrorHTML('مركز التقارير والطباعة A4', `openReportsCenterModal('${safeTab}')`);
+          }
+          return;
+        }
+        return window.ReportManager.openModal(tab);
+      },
+      switchTab: (tab) => invokeReportMethod('switchTab', [tab]),
+      printCurrentLesson: (withSolutions = true) => invokeReportMethod('printCurrentLesson', [withSolutions]),
+      printCurrentChapterReview: (withSolutions = true) => invokeReportMethod('printCurrentChapterReview', [withSolutions]),
+      printExamPaper: (withSolutions = false) => invokeReportMethod('printExamPaper', [withSolutions]),
+      printInteractiveQuiz: () => invokeReportMethod('printInteractiveQuiz'),
+      printCustomQuizPaper: (payload) => invokeReportMethod('printCustomQuizPaper', [payload]),
+      printActiveReport: () => invokeReportMethod('printActiveReport'),
+      exportReportHTML: (type, opts) => invokeReportMethod('exportReportHTML', [type, opts]),
+      exportReportCSV: (type) => invokeReportMethod('exportReportCSV', [type]),
+      exportReportJSON: (type) => invokeReportMethod('exportReportJSON', [type]),
+      runCurriculumAudit: (onProgress) => invokeReportMethod('runCurriculumAudit', [onProgress]),
+      setIncludeLessonSolutions: (val) => invokeReportMethod('setIncludeLessonSolutions', [val]),
+      refreshAudit: () => invokeReportMethod('refreshAudit')
+    };
+
+    window.openReportsCenterModal = (tab = 'progress') => window.ReportManager.openModal(tab);
+    window.closeReportsCenterModal = () => window.ReportManager.closeModal();
+    window.switchReportTab = (tab) => window.ReportManager.switchTab(tab);
+    window.printCurrentLesson = (withSolutions = true) => window.ReportManager.printCurrentLesson(withSolutions);
+    window.printCurrentChapterReview = (withSolutions = true) => window.ReportManager.printCurrentChapterReview(withSolutions);
+    window.exportCurrentExamHTML = async (withSolutions) => {
+      const ok = await window.CurriculumLoader.ensureModuleLoaded('reports');
+      if (!ok || !window.__REPORTS_MODULE_READY__ || typeof window.exportCurrentExamHTML !== 'function') return;
+      return window.exportCurrentExamHTML(withSolutions);
+    };
+    window.exportCurrentChapterReviewHTML = () => window.ReportManager.exportReportHTML('review', { withSolutions: true });
+    window.saveStudentProfileFromSettings = () => {
+      saveProfileFromInputsLight('settings');
+      const statusEl = document.getElementById('settingsProfileSavedMsg');
+      if (statusEl) {
+        statusEl.textContent = '✓ تم الحفظ';
+        setTimeout(() => { statusEl.textContent = ''; }, 2500);
+      }
+    };
+    window.clearStudentProgressHistory = () => {
+      if (confirm('هل تريد مسح سجل الدروس المُطالعة ونتائج الاختبارات المحلية من هذا الجهاز؟')) {
+        clearProgressDataLight();
+      }
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // 2. واجهة FlashcardsEngine الخفيفة (الشارات والنسخ الاحتياطي فوري + تحميل كسول عند الفتح)
+  // -----------------------------------------------------------------------
+  const FC_SRS_KEY = 'flashcards_srs_v1';
+  const FC_STATS_KEY = 'flashcards_stats_v1';
+  const FC_CUSTOM_KEY = 'flashcards_custom_v1';
+  const FC_SUBJECT_SPECS_LIGHT = [
+    { id: 3, icon: '📘', name: 'اللغة الإنجليزية' },
+    { id: 4, icon: '📙', name: 'اللغة العربية (ج1)' },
+    { id: 5, icon: '📗', name: 'اللغة العربية (ج2)' },
+    { id: 6, icon: '🕌', name: 'التربية الإسلامية' },
+    { id: 7, icon: '⚛️', name: 'الفيزياء' },
+    { id: 8, icon: '📐', name: 'الرياضيات' },
+    { id: 9, icon: '🌍', name: 'الاجتماعيات' },
+    { id: 10, icon: '🧪', name: 'الكيمياء' },
+    { id: 11, icon: '🧬', name: 'علم الأحياء' }
+  ];
+
+  function loadFcSRS() {
+    try {
+      const raw = safeLsGet(FC_SRS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch { return {}; }
+  }
+
+  function loadFcStats() {
+    try {
+      const d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const raw = safeLsGet(FC_STATS_KEY);
+      const src = raw ? JSON.parse(raw) : {};
+      const sameDay = src && src.todayDate === today;
+      return {
+        dailyGoal: Math.max(5, Math.min(100, Number(src && src.dailyGoal) || 20)),
+        streakDays: Math.max(0, Number(src && src.streakDays) || 0),
+        lastStudyDate: (src && src.lastStudyDate) || null,
+        todayDate: today,
+        todayReviewed: sameDay ? Math.max(0, Number(src && src.todayReviewed) || 0) : 0,
+        totalReviewed: Math.max(0, Number(src && src.totalReviewed) || 0),
+        bookmarks: Array.isArray(src && src.bookmarks) ? [...new Set(src.bookmarks.map(String))] : [],
+        subjectTotals: (src && src.subjectTotals && typeof src.subjectTotals === 'object') ? { ...src.subjectTotals } : {}
+      };
+    } catch {
+      return { dailyGoal: 20, streakDays: 0, lastStudyDate: null, todayDate: '', todayReviewed: 0, totalReviewed: 0, bookmarks: [], subjectTotals: {} };
+    }
+  }
+
+  function loadFcCustom() {
+    try {
+      const raw = safeLsGet(FC_CUSTOM_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter((c) => c && c.id && c.front && c.back) : [];
+    } catch { return []; }
+  }
+
+  function countFcDueLight(nowMs = Date.now()) {
+    const srsMap = loadFcSRS();
+    let totalDue = 0;
+    let totalMastered = 0;
+    let totalActive = 0;
+    const bySubject = {};
+    FC_SUBJECT_SPECS_LIGHT.forEach((s) => {
+      bySubject[s.id] = { due: 0, mastered: 0, learning: 0, review: 0, totalTracked: 0 };
+    });
+
+    Object.entries(srsMap).forEach(([cardId, rec]) => {
+      if (!rec) return;
+      totalActive++;
+      const m = String(cardId || '').match(/^fc_(?:native|rule|quiz|ex|custom)_(\d+)/);
+      const cid = Number(rec.c) || (m ? Number(m[1]) : 3);
+      const bucket = bySubject[cid];
+      const state = rec.s || ((Number(rec.i) || 0) >= 21 ? 'mastered' : 'review');
+      const isDue = (Number(rec.d) || 0) <= nowMs;
+      if (isDue) totalDue++;
+      if (state === 'mastered') totalMastered++;
+      if (bucket) {
+        bucket.totalTracked++;
+        if (isDue) bucket.due++;
+        if (state === 'mastered') bucket.mastered++;
+        else if (state === 'learning') bucket.learning++;
+        else bucket.review++;
+      }
+    });
+    return { totalDue, totalMastered, totalActive, bySubject };
+  }
+
+  function syncFcDueBadgesLight() {
+    const { totalDue } = countFcDueLight();
+    ['headerFlashcardsDueBadge', 'homeFlashcardsDueBadge'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (totalDue > 0) {
+        el.innerText = totalDue > 99 ? '99+' : String(totalDue);
+        el.classList.remove('hidden');
+      } else {
+        el.innerText = '0';
+        el.classList.add('hidden');
+      }
+    });
+  }
+
+  if (!window.__FLASHCARDS_MODULE_READY__) {
+    window.FlashcardsEngine = {
+      SUBJECT_SPECS: FC_SUBJECT_SPECS_LIGHT,
+      init: syncFcDueBadgesLight,
+      syncDueBadges: syncFcDueBadgesLight,
+      exportState() {
+        return {
+          srs: loadFcSRS(),
+          stats: loadFcStats(),
+          customCards: loadFcCustom()
+        };
+      },
+      importState(payload) {
+        if (!payload || typeof payload !== 'object') return false;
+        if (payload.srs && typeof payload.srs === 'object' && !Array.isArray(payload.srs)) {
+          safeLsSet(FC_SRS_KEY, JSON.stringify(payload.srs));
+        }
+        if (payload.stats && typeof payload.stats === 'object') {
+          safeLsSet(FC_STATS_KEY, JSON.stringify(payload.stats));
+        }
+        if (Array.isArray(payload.customCards)) {
+          safeLsSet(FC_CUSTOM_KEY, JSON.stringify(payload.customCards));
+        }
+        syncFcDueBadgesLight();
+        return true;
+      },
+      getSummaryForReport() {
+        const stats = loadFcStats();
+        const { totalDue, totalMastered, totalActive, bySubject } = countFcDueLight();
+        const customCount = loadFcCustom().length;
+        const subjectRows = FC_SUBJECT_SPECS_LIGHT.map((spec) => {
+          const b = bySubject[spec.id] || { due: 0, mastered: 0, learning: 0, review: 0, totalTracked: 0 };
+          const reviewsCount = Number((stats.subjectTotals && stats.subjectTotals[spec.id]) || 0);
+          return {
+            id: spec.id,
+            icon: spec.icon,
+            name: spec.name,
+            totalTracked: b.totalTracked,
+            due: b.due,
+            mastered: b.mastered,
+            learning: b.learning,
+            review: b.review,
+            reviewsCount
+          };
+        });
+        return {
+          totalReviewed: stats.totalReviewed,
+          todayReviewed: stats.todayReviewed,
+          dailyGoal: stats.dailyGoal,
+          streakDays: stats.streakDays,
+          bookmarksCount: (stats.bookmarks || []).length,
+          customCount,
+          totalActive,
+          totalDue,
+          totalMastered,
+          masteryPct: totalActive > 0 ? Math.round((totalMastered / totalActive) * 100) : 0,
+          subjectRows
+        };
+      },
+      close() {
+        const modal = document.getElementById('flashcardsModal');
+        if (modal) modal.classList.add('hidden');
+      },
+      async open(options = {}) {
+        const modal = document.getElementById('flashcardsModal');
+        const body = document.getElementById('flashcardsModalBody');
+        if (modal) modal.classList.remove('hidden');
+        if (body) body.innerHTML = window.CurriculumLoader.renderLoadingHTML('بطاقات المراجعة الذكية (SRS)');
+        const ok = await window.CurriculumLoader.ensureModuleLoaded('flashcards');
+        if (!ok || !window.__FLASHCARDS_MODULE_READY__) {
+          if (body) body.innerHTML = window.CurriculumLoader.renderErrorHTML('بطاقات المراجعة الذكية (SRS)', 'openFlashcardsModal()');
+          return;
+        }
+        return window.FlashcardsEngine.open(options);
+      }
+    };
+
+    window.openFlashcardsModal = (options = {}) => window.FlashcardsEngine.open(options);
+    window.closeFlashcardsModal = () => window.FlashcardsEngine.close();
+    window.openFlashcardsForCurrentLesson = async () => {
+      const modal = document.getElementById('flashcardsModal');
+      const body = document.getElementById('flashcardsModalBody');
+      if (modal) modal.classList.remove('hidden');
+      if (body) body.innerHTML = window.CurriculumLoader.renderLoadingHTML('بطاقات المراجعة الذكية للدرس');
+      const ok = await window.CurriculumLoader.ensureModuleLoaded('flashcards');
+      if (!ok || !window.__FLASHCARDS_MODULE_READY__ || typeof window.openFlashcardsForCurrentLesson !== 'function') {
+        if (body) body.innerHTML = window.CurriculumLoader.renderErrorHTML('بطاقات المراجعة الذكية للدرس', 'openFlashcardsForCurrentLesson()');
+        return;
+      }
+      return window.openFlashcardsForCurrentLesson();
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // 3. أغلفة منشئ الاختبار المخصص (CustomQuizBuilder)
+  // -----------------------------------------------------------------------
+  if (!window.__QUIZ_BUILDER_MODULE_READY__) {
+    window.closeCustomQuizBuilder = () => {
+      const overlay = document.getElementById('customQuizBuilderModal');
+      if (overlay) overlay.classList.add('hidden');
+    };
+
+    window.openCustomQuizBuilder = async (currId, chapterId, options = {}) => {
+      const overlay = document.getElementById('customQuizBuilderModal');
+      const loadingEl = document.getElementById('cqbLoadingState');
+      const bodyEl = document.getElementById('cqbBodyContent');
+      if (overlay) overlay.classList.remove('hidden');
+      if (loadingEl) loadingEl.classList.remove('hidden');
+      if (bodyEl) bodyEl.classList.add('hidden');
+
+      const ok = await window.CurriculumLoader.ensureModuleLoaded('quiz_builder');
+      if (!ok || !window.__QUIZ_BUILDER_MODULE_READY__ || !window.CustomQuizBuilder) {
+        window.closeCustomQuizBuilder();
+        alert('تعذر تحميل منشئ الاختبار المخصص. تحقق من اتصالك ثم أعد المحاولة.');
+        return;
+      }
+      return window.CustomQuizBuilder.open(currId, chapterId, options);
+    };
+
+    window.openCustomQuizBuilderFromExams = async () => {
+      const overlay = document.getElementById('customQuizBuilderModal');
+      const loadingEl = document.getElementById('cqbLoadingState');
+      const bodyEl = document.getElementById('cqbBodyContent');
+      if (overlay) overlay.classList.remove('hidden');
+      if (loadingEl) loadingEl.classList.remove('hidden');
+      if (bodyEl) bodyEl.classList.add('hidden');
+
+      const ok = await window.CurriculumLoader.ensureModuleLoaded('quiz_builder');
+      if (!ok || !window.__QUIZ_BUILDER_MODULE_READY__ || !window.CustomQuizBuilder) {
+        window.closeCustomQuizBuilder();
+        alert('تعذر تحميل منشئ الاختبار المخصص. تحقق من اتصالك ثم أعد المحاولة.');
+        return;
+      }
+      return window.CustomQuizBuilder.openFromExams();
+    };
+
+    window.openLessonForReview = async (currId, lessonId) => {
+      const cId = Number(currId) || 3;
+      if (window.appData) {
+        window.appData.currentCurriculumId = cId;
+        window.appData.currentLessonId = lessonId;
+        if (typeof saveData === 'function') saveData();
+      }
+      if (window.NavManager && !window.NavManager.isApplyingRoute && typeof window.NavManager.navigate === 'function') {
+        await window.NavManager.navigate({ view: 'study', subjectId: cId }, { force: true });
+      } else if (typeof switchTab === 'function') {
+        switchTab('study');
+      }
+      const contentEl = document.getElementById('studyContentArea');
+      if (contentEl) contentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // 4. أغلفة المعلم الذكي التفاعلي (Tutor Lazy Wrappers)
+  // -----------------------------------------------------------------------
+  function ensureTutorPanelShownLight() {
+    if (window.innerWidth <= 1100 && typeof toggleMobileStudyDrawer === 'function') {
+      toggleMobileStudyDrawer('ai', true);
+      return;
+    }
+    const studyLayout = document.querySelector('.study-layout');
+    const panel = document.getElementById('aiChatPanel');
+    if (!studyLayout || !panel) return;
+    const isHidden = studyLayout.classList.contains('hide-ai-panel') || panel.style.display === 'none';
+    if (isHidden && typeof toggleAiChatPanel === 'function') {
+      toggleAiChatPanel(true);
+    }
+  }
+
+  async function ensureTutorBeforeInvoke() {
+    ensureTutorPanelShownLight();
+    const chatMessages = document.getElementById('chatMessages');
+    let tempLoader = null;
+    if (chatMessages && !window.__TUTOR_MODULE_READY__) {
+      tempLoader = document.createElement('div');
+      tempLoader.className = 'message assistant tutor-lazy-placeholder';
+      tempLoader.innerHTML = window.CurriculumLoader.renderLoadingHTML('المعلم الذكي التفاعلي');
+      chatMessages.appendChild(tempLoader);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    const ok = await window.CurriculumLoader.ensureTutorReadyForCurrentLesson({ silent: true });
+    if (tempLoader && tempLoader.parentNode) tempLoader.remove();
+    if (!ok || !window.__TUTOR_MODULE_READY__) {
+      if (chatMessages) {
+        const errDiv = document.createElement('div');
+        errDiv.className = 'message assistant';
+        errDiv.innerHTML = '<span style="color:#b91c1c;font-weight:700;">تعذر تحميل وحدة المعلم الذكي. تحقق من الاتصال ثم أعد المحاولة.</span>';
+        chatMessages.appendChild(errDiv);
+      }
+      return false;
+    }
+    return true;
+  }
+
+  if (!window.__TUTOR_MODULE_READY__) {
+    window.__tutorSessionState = window.__tutorSessionState || {
+      lastContext: null,
+      activeRef: null,
+      msgSeq: 0,
+      contextsById: {},
+      quizSeq: 0,
+      quizzesById: {}
+    };
+
+    window.onExplanationLevelChanged = () => {
+      const sel = document.getElementById('explanationLevelSelect');
+      if (!sel) return;
+      const val = sel.value || 'standard';
+      safeLsSet('tutor_explanation_level', val);
+      if (window.__tutorSessionState) {
+        window.__tutorSessionState.preferredLevel = val;
+      }
+    };
+
+    window.clearTutorActiveContext = () => {
+      if (window.__tutorSessionState) {
+        window.__tutorSessionState.activeRef = null;
+      }
+      const strip = document.getElementById('tutorContextStrip');
+      const lbl = document.getElementById('tutorContextLabel');
+      if (lbl) lbl.textContent = '';
+      if (strip) strip.classList.add('hidden');
+    };
+
+    window.sendChatMessage = async (customQuery = null) => {
+      const ok = await ensureTutorBeforeInvoke();
+      if (!ok || typeof window.sendChatMessage !== 'function') return;
+      return window.sendChatMessage(customQuery);
+    };
+
+    window.askTutorForExercise = async (chunkIdx, exIdx, qIdx, mode = 'simplify') => {
+      const ok = await ensureTutorBeforeInvoke();
+      if (!ok || typeof window.askTutorForExercise !== 'function') return;
+      return window.askTutorForExercise(chunkIdx, exIdx, qIdx, mode);
+    };
+
+    window.askTutorForChunk = async (chunkIdx, mode = 'simplify') => {
+      const ok = await ensureTutorBeforeInvoke();
+      if (!ok || typeof window.askTutorForChunk !== 'function') return;
+      return window.askTutorForChunk(chunkIdx, mode);
+    };
+
+    window.askTutorAboutSelection = async (selectedText, chunkIdx = 0) => {
+      const ok = await ensureTutorBeforeInvoke();
+      if (!ok || typeof window.askTutorAboutSelection !== 'function') return;
+      return window.askTutorAboutSelection(selectedText, chunkIdx);
+    };
+  }
 })();

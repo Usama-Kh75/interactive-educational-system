@@ -62,16 +62,7 @@ window.InlineDiagramEngine = (() => {
     if (typeof normalizeArabicSearchText === 'function') {
       return normalizeArabicSearchText(String(str));
     }
-    return String(str)
-      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-      .replace(/[إأآٱ]/g, 'ا')
-      .replace(/ة/g, 'ه')
-      .replace(/ى/g, 'ي')
-      .replace(/ؤ/g, 'و')
-      .replace(/ئ/g, 'ي')
-      .toLowerCase()
-      .replace(/\s+/g, ' ')
-      .trim();
+    return String(str).toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
   function toAsciiDigits(str) {

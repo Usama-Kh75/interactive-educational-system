@@ -1,6 +1,8 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.8.0';
+const CACHE_NAME = 'interactive-edu-pwa-v7.8.2';
+const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
-const ASSETS_TO_CACHE = [
+
+const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './version.json',
@@ -25,6 +27,18 @@ const ASSETS_TO_CACHE = [
   './js/search.js',
   './js/reports.js',
   './js/app.js',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/maskable-icon-512.png',
+  './icons/icon.svg',
+  './book_images/atmosphere_classroom.webp',
+  './book_images/atmosphere_library.webp',
+  './book_images/atmosphere_exam.webp',
+  './book_images/atmosphere_digital_library.webp'
+];
+
+const CURRICULUM_DATA_ASSETS = [
   './curriculum_chapter_quizzes.js',
   './curriculum_data.js',
   './curriculum_diagrams_english.js',
@@ -41,34 +55,44 @@ const ASSETS_TO_CACHE = [
   './curriculum_diagrams_chemistry.js',
   './curriculum_data_chemistry.js',
   './curriculum_diagrams_biology.js',
-  './curriculum_data_biology.js',
-  './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/maskable-icon-512.png',
-  './icons/icon.svg',
-  './book_images/atmosphere_classroom.webp',
-  './book_images/atmosphere_library.webp',
-  './book_images/atmosphere_exam.webp',
-  './book_images/atmosphere_digital_library.webp'
+  './curriculum_data_biology.js'
 ];
 
-// تثبيت Service Worker وتخزين الموارد الأساسية فوراً مع فرض جلب أحدث نسخة بدون كاش
+const SHELL_REFRESH_ASSETS = APP_SHELL_ASSETS.filter(
+  (u) => u === './index.html' || u.startsWith('./css/') || u.startsWith('./js/')
+);
+
+function isCurriculumDataPath(pathname) {
+  return /\/curriculum_(?:data|diagrams|chapter_quizzes)[^/]*\.js$/i.test(pathname);
+}
+
+// تثبيت Service Worker وتخزين واجهة التطبيق الأساسية مع تدفئة بيانات المناهج في مخزن مستقل
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Service Worker] Caching core PWA assets with reload:', CACHE_NAME);
-      return Promise.all(
-        ASSETS_TO_CACHE.map((url) => {
-          const req = new Request(url, { cache: 'reload' });
-          return fetch(req).then((res) => {
-            if (res.ok) return cache.put(url, res);
-            throw new Error(`Failed to fetch ${url} (status: ${res.status})`);
-          });
-        })
-      );
-    })
-  );
+  event.waitUntil((async () => {
+    const shellCache = await caches.open(CACHE_NAME);
+    console.log('[Service Worker] Caching core PWA shell with reload:', CACHE_NAME);
+    await Promise.all(
+      APP_SHELL_ASSETS.map((url) => {
+        const req = new Request(url, { cache: 'reload' });
+        return fetch(req).then((res) => {
+          if (res.ok) return shellCache.put(url, res);
+          throw new Error(`Failed to fetch ${url} (status: ${res.status})`);
+        });
+      })
+    );
+
+    const dataCache = await caches.open(DATA_CACHE_NAME);
+    await Promise.allSettled(
+      CURRICULUM_DATA_ASSETS.map(async (url) => {
+        const existing = await dataCache.match(url);
+        if (existing) return;
+        const res = await fetch(new Request(url, { cache: 'no-cache' }));
+        if (res.ok) {
+          await dataCache.put(url, res);
+        }
+      })
+    );
+  })());
 });
 
 // رسائل الصفحة لعامل الخدمة: التحديث اللحظي وتجاوز الانتظار
@@ -80,31 +104,8 @@ self.addEventListener('message', (event) => {
     event.waitUntil((async () => {
       let ok = false;
       try {
-        const shellAssets = [
-          './index.html',
-          './css/styles.css',
-          './js/config.js',
-          './js/loader.js',
-          './js/inline_diagrams.js',
-          './js/interactive_anatomy.js',
-          './js/theme.js',
-          './js/audio.js',
-          './js/navigation.js',
-          './js/dashboard.js',
-          './js/study.js',
-          './js/tutor.js',
-          './js/grammar.js',
-          './js/quizzes.js',
-          './js/quiz_builder.js',
-          './js/exams.js',
-          './js/modals.js',
-          './js/a11y.js',
-          './js/search.js',
-          './js/reports.js',
-          './js/app.js'
-        ];
         const c = await caches.open(CACHE_NAME);
-        await Promise.all(shellAssets.map(async (assetUrl) => {
+        await Promise.all(SHELL_REFRESH_ASSETS.map(async (assetUrl) => {
           const res = await fetch(assetUrl, { cache: 'reload' });
           if (!res.ok) throw new Error('Shell refresh failed: ' + assetUrl);
           if (assetUrl === './index.html') {
@@ -127,8 +128,13 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cache) => {
-          // المخازن مشتركة بين كل تطبيقات usama-kh75.github.io: يُحذف القديم من مخازن هذا التطبيق وحده مع الحفاظ على مخزن الصور الثابت
-          if (cache.startsWith('interactive-edu-pwa-') && cache !== CACHE_NAME && cache !== IMAGES_CACHE_NAME) {
+          // المخازن مشتركة بين كل تطبيقات usama-kh75.github.io: يُحذف القديم من مخازن هذا التطبيق وحده مع الحفاظ على مخزني البيانات والصور الثابتين
+          if (
+            cache.startsWith('interactive-edu-pwa-') &&
+            cache !== CACHE_NAME &&
+            cache !== DATA_CACHE_NAME &&
+            cache !== IMAGES_CACHE_NAME
+          ) {
             console.log('[Service Worker] Removing old cache:', cache);
             return caches.delete(cache);
           }
@@ -210,7 +216,35 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // لباقي الموارد الثابتة (بيانات المناهج والأيقونات): Cache-First ضمن مخزن هذا الإصدار الموثّق
+  // لملفات بيانات المناهج والرسوم التوضيحية وبنوك الاختبارات: المخزن المستقل DATA_CACHE_NAME (Cache-First)
+  if (isCurriculumDataPath(url.pathname)) {
+    event.respondWith(
+      caches.match(event.request, { cacheName: DATA_CACHE_NAME })
+        .then((cached) => cached || caches.match(event.request, { cacheName: CACHE_NAME }))
+        .then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+          return fetch(event.request, { cache: 'no-cache' }).then((networkResponse) => {
+            if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+              return networkResponse;
+            }
+            const responseToCache = networkResponse.clone();
+            caches.open(DATA_CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+            return networkResponse;
+          });
+        })
+        .catch(() => {
+          return caches.match(event.request, { cacheName: DATA_CACHE_NAME, ignoreSearch: true })
+            .then((fallback) => fallback || new Response('', { status: 503, statusText: 'Offline' }));
+        })
+    );
+    return;
+  }
+
+  // لباقي الموارد الثابتة (واجهة التطبيق والأيقونات): Cache-First ضمن مخزن هذا الإصدار الموثّق
   event.respondWith(
     caches.match(event.request, { cacheName: CACHE_NAME }).then((cachedResponse) => {
       if (cachedResponse) {

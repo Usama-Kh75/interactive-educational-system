@@ -1411,7 +1411,11 @@ async function openDiagramsGalleryModal(subjectKey, filterCat = 'all') {
   }
 
   if (tabsEl) {
-    const anatomyListForSub = window.InteractiveAnatomyEngine ? window.InteractiveAnatomyEngine.getForSubject(subjectKey) : [];
+    const anatomyListForSub = window.InteractiveAnatomyEngine
+      ? window.InteractiveAnatomyEngine.getForSubject(subjectKey)
+      : (window.CurriculumLoader && typeof window.CurriculumLoader.getAnatomyMetaForSubject === 'function'
+          ? window.CurriculumLoader.getAnatomyMetaForSubject(subjectKey)
+          : []);
     const catsWithAnatomy = anatomyListForSub.length > 0
       ? [...cfg.categories, ['__anatomy__', `🧩 المنظومات التفاعلية (${anatomyListForSub.length})`]]
       : cfg.categories;
@@ -1459,7 +1463,11 @@ function renderUnifiedDiagramsGrid() {
   const grid = document.getElementById('diagramsGalleryGrid');
   if (!cfg || !grid) return;
 
-  const anatomyList = window.InteractiveAnatomyEngine ? window.InteractiveAnatomyEngine.getForSubject(activeDiagramsSubjectKey) : [];
+  const anatomyList = window.InteractiveAnatomyEngine
+    ? window.InteractiveAnatomyEngine.getForSubject(activeDiagramsSubjectKey)
+    : (window.CurriculumLoader && typeof window.CurriculumLoader.getAnatomyMetaForSubject === 'function'
+        ? window.CurriculumLoader.getAnatomyMetaForSubject(activeDiagramsSubjectKey)
+        : []);
   if (activeDiagramsFilter === '__anatomy__') {
     if (anatomyList.length === 0) {
       grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--slate-400); padding: 3rem;">لا توجد منظومات تشريحية تفاعلية لهذه المادة حالياً.</div>';
@@ -1581,18 +1589,37 @@ function closeEnglishDiagramModal() { closeDiagramViewerModal(); }
 function openAllEnglishDiagramsGallery(filterCat) { return openDiagramsGalleryModal('english', filterCat); }
 function closeAllEnglishDiagramsGallery() { closeDiagramsGalleryModal(); }
 
-function openInteractiveAnatomyModal(anatomyId, lessonId) {
+let anatomyLabRenderToken = 0;
+let anatomyHubRenderToken = 0;
+
+async function openInteractiveAnatomyModal(anatomyId, lessonId) {
   const hubModal = document.getElementById('anatomyHubModal');
   if (hubModal) hubModal.classList.add('hidden');
   const modal = document.getElementById('anatomyLabModal');
   const titleEl = document.getElementById('anatomyLabModalTitle');
   const bodyEl = document.getElementById('anatomyLabModalBody');
-  if (!modal || !bodyEl || !window.InteractiveAnatomyEngine) return;
+  if (!modal || !bodyEl) return;
 
+  const reqToken = ++anatomyLabRenderToken;
+  modal.classList.remove('hidden');
+
+  if (!window.InteractiveAnatomyEngine && window.CurriculumLoader && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
+    if (titleEl) titleEl.innerText = '🧩 مختبر التشريح التفاعلي';
+    bodyEl.innerHTML = window.CurriculumLoader.renderLoadingHTML('مختبر التشريح التفاعلي للمنظومات');
+    const ok = await window.CurriculumLoader.ensureModuleLoaded('interactive_anatomy');
+    if (reqToken !== anatomyLabRenderToken) return;
+    if (!ok || !window.InteractiveAnatomyEngine) {
+      const safeId = String(anatomyId || '').replace(/[^a-z0-9_]/gi, '');
+      const retryArg = lessonId !== undefined && lessonId !== null ? `, ${Number(lessonId) || 0}` : '';
+      bodyEl.innerHTML = window.CurriculumLoader.renderErrorHTML('مختبر التشريح التفاعلي', `openInteractiveAnatomyModal('${safeId}'${retryArg})`);
+      return;
+    }
+  }
+
+  if (!window.InteractiveAnatomyEngine) return;
   const model = window.InteractiveAnatomyEngine.getById(anatomyId);
   if (!model) return;
   if (titleEl) titleEl.innerText = `${model.icon} ${model.title}`;
-  modal.classList.remove('hidden');
   window.InteractiveAnatomyEngine.mount(bodyEl, anatomyId, {
     compact: false,
     showFullscreenBtn: false,
@@ -1628,11 +1655,12 @@ const ANATOMY_HUB_SUBJECT_ORDER = [
   { key: 'islamic', label: '🕌 الإسلامية' }
 ];
 
-function openAnatomyHubModal(subjectFilter) {
+async function openAnatomyHubModal(subjectFilter) {
   closeInteractiveAnatomyModal();
   const modal = document.getElementById('anatomyHubModal');
-  if (!modal || !window.InteractiveAnatomyEngine) return;
+  if (!modal) return;
 
+  const reqToken = ++anatomyHubRenderToken;
   if (typeof subjectFilter === 'string' && subjectFilter) {
     activeAnatomyHubSubject = subjectFilter;
   } else if (!activeAnatomyHubSubject) {
@@ -1643,6 +1671,25 @@ function openAnatomyHubModal(subjectFilter) {
   const searchEl = document.getElementById('anatomyHubSearchInput');
   if (searchEl) searchEl.value = '';
 
+  modal.classList.remove('hidden');
+
+  if (!window.InteractiveAnatomyEngine && window.CurriculumLoader && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
+    const gridEl = document.getElementById('anatomyHubGrid');
+    const countBadge = document.getElementById('anatomyHubCountBadge');
+    if (countBadge) countBadge.innerText = 'جارٍ التحميل...';
+    if (gridEl) gridEl.innerHTML = `<div style="grid-column:1/-1;">${window.CurriculumLoader.renderLoadingHTML('مختبر المنظومات التفاعلية الشامل')}</div>`;
+    const ok = await window.CurriculumLoader.ensureModuleLoaded('interactive_anatomy');
+    if (reqToken !== anatomyHubRenderToken) return;
+    if (!ok || !window.InteractiveAnatomyEngine) {
+      if (gridEl) {
+        const safeFilter = String(subjectFilter || '').replace(/[^a-z0-9_]/gi, '');
+        gridEl.innerHTML = `<div style="grid-column:1/-1;">${window.CurriculumLoader.renderErrorHTML('مختبر المنظومات التفاعلية الشامل', `openAnatomyHubModal('${safeFilter}')`)}</div>`;
+      }
+      return;
+    }
+  }
+
+  if (!window.InteractiveAnatomyEngine) return;
   const allModels = window.InteractiveAnatomyEngine.getAll();
   const countBadge = document.getElementById('anatomyHubCountBadge');
   if (countBadge) {
@@ -1667,7 +1714,6 @@ function openAnatomyHubModal(subjectFilter) {
   }
 
   renderAnatomyHubGrid();
-  modal.classList.remove('hidden');
 }
 
 function closeAnatomyHubModal() {

@@ -785,6 +785,45 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
         query: originalQuery || ''
       });
     }
+  } else if (!window.InteractiveAnatomyEngine && !meta.skipAutoDiagram && window.CurriculumLoader && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
+    const subAnatomies = typeof window.CurriculumLoader.getAnatomyMetaForSubject === 'function'
+      ? window.CurriculumLoader.getAnatomyMetaForSubject(currIdNum)
+      : [];
+    const hasLessonAnat = typeof window.CurriculumLoader.hasAnatomyForLesson === 'function'
+      ? window.CurriculumLoader.hasAnatomyForLesson(currIdNum, appData.currentLessonId)
+      : false;
+    const queryLower = String(originalQuery || '').toLowerCase();
+    const mightMatchAnatomy = hasLessonAnat || subAnatomies.some(m =>
+      String(m.title || '').split(/[\s،()\-/]+/).some(tok => tok.length >= 4 && queryLower.includes(tok.toLowerCase()))
+    );
+    if (mightMatchAnatomy) {
+      const lazyAnatomyHolder = document.createElement('div');
+      lazyAnatomyHolder.className = 'tutor-anatomy-container';
+      botDiv.appendChild(lazyAnatomyHolder);
+      const targetLessonId = appData.currentLessonId;
+      window.CurriculumLoader.ensureModuleLoaded('interactive_anatomy', { silent: true }).then((ok) => {
+        if (!ok || !window.InteractiveAnatomyEngine || !botDiv.isConnected) {
+          lazyAnatomyHolder.remove();
+          return;
+        }
+        const resolved = window.InteractiveAnatomyEngine.resolveForTutor({
+          currId: currIdNum,
+          lessonId: targetLessonId,
+          query: originalQuery || '',
+          content: content || ''
+        });
+        if (!resolved) {
+          lazyAnatomyHolder.remove();
+          return;
+        }
+        window.InteractiveAnatomyEngine.mount(lazyAnatomyHolder, resolved.id, {
+          compact: true,
+          showFullscreenBtn: true,
+          lessonId: targetLessonId,
+          query: originalQuery || ''
+        });
+      });
+    }
   }
 
   if (window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport && window.InlineDiagramEngine.hasSubjectSupport(currIdNum)) {
@@ -3867,3 +3906,4 @@ function triggerTutorFollowup(ctxId, action) {
     );
   }
 }
+window.__TUTOR_MODULE_READY__ = true;

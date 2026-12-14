@@ -48,16 +48,7 @@ window.CustomQuizBuilder = (() => {
     if (typeof normalizeArabicSearchText === 'function') {
       return normalizeArabicSearchText(txt);
     }
-    return String(txt || '')
-      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-      .replace(/[إأآٱ]/g, 'ا')
-      .replace(/ة/g, 'ه')
-      .replace(/ى/g, 'ي')
-      .replace(/ؤ/g, 'و')
-      .replace(/ئ/g, 'ي')
-      .toLowerCase()
-      .replace(/\s+/g, ' ')
-      .trim();
+    return String(txt || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
   function cleanDedupKey(txt) {
@@ -1541,3 +1532,4 @@ function openCustomQuizBuilderFromExams() {
 function openLessonForReview(currId, lessonId) {
   return window.CustomQuizBuilder.goToLessonReview(currId, lessonId);
 }
+window.__QUIZ_BUILDER_MODULE_READY__ = true;

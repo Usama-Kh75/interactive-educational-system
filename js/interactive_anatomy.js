@@ -5809,3 +5809,4 @@ window.InteractiveAnatomyEngine = (() => {
     cleanupContainerTimers
   };
 })();
+window.__ANATOMY_MODULE_READY__ = true;

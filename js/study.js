@@ -853,9 +853,12 @@ async function renderCurrentLessonContent(currId, chapters) {
     chunks: chunks || []
   };
 
-  // تحديث رقائق الأسئلة المقترحة وتخصيص رسالة ترحيب المعلم الذكي بحسب المادة والدرس ومقاطعه
-  if (typeof updateSuggestedChips === 'function') updateSuggestedChips(activeLesson, chunks);
-  if (typeof resetAiChatForLesson === 'function') resetAiChatForLesson(activeLesson);
+  // تحديث رقائق الأسئلة المقترحة وتخصيص رسالة ترحيب المعلم الذكي عند جاهزية الوحدة فقط (التحميل الكسول v7.8.2)
+  if (window.__TUTOR_MODULE_READY__) {
+    if (typeof updateSuggestedChips === 'function') updateSuggestedChips(activeLesson, chunks);
+    if (typeof resetAiChatForLesson === 'function') resetAiChatForLesson(activeLesson);
+    window.__tutorSyncedLessonKey = `${Number(currId)}_${activeLesson.id}`;
+  }
 
   const isEnCurr = isEnglishCurriculum(currId);
   const rawPages = (chunks || [])
@@ -1016,7 +1019,7 @@ async function renderCurrentLessonContent(currId, chapters) {
               🧬 الرسم التوضيحي
             </button>
           ` : ''}
-          ${(window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) ? `
+          ${((window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) || (!window.InteractiveAnatomyEngine && window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id))) ? `
             <button type="button" class="btn btn-sm" id="scrollToLessonAnatomyBtn" onclick="(function(){ var host=document.getElementById('lessonAnatomyContainer'); var body=document.getElementById('lessonAnatomyMountBody'); var btn=document.getElementById('lessonAnatomyToggleBtn'); if(body && body.classList.contains('hidden')){ body.classList.remove('hidden'); if(btn){ btn.setAttribute('aria-expanded','true'); btn.innerHTML='🔽 طي المختبر'; } } if(host){ host.scrollIntoView({behavior:'smooth', block:'start'}); } })()" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: linear-gradient(135deg, #4338ca, #0284c7); color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 4px rgba(67,56,202,0.35);">
               🧩 التشريح التفاعلي
             </button>
@@ -1034,10 +1037,30 @@ async function renderCurrentLessonContent(currId, chapters) {
   // تحديث المعرض البصري والرسوم التوضيحية لصفحات الكتاب والبطاقات المصممة
   renderLessonMediaGallery(activeLesson, activeChapter, chunks);
 
-  // تحديث مختبر التشريح التفاعلي للمنظومات المرتبطة بالدرس (Interactive Anatomy)
+  // تحديث مختبر التشريح التفاعلي للمنظومات المرتبطة بالدرس (Interactive Anatomy - تحميل كسول عند الحاجة)
   const anatomyHostEl = document.getElementById('lessonAnatomyContainer');
-  if (anatomyHostEl && window.InteractiveAnatomyEngine) {
-    window.InteractiveAnatomyEngine.renderLessonPanel(anatomyHostEl, appData.currentCurriculumId, activeLesson.id);
+  const lessonHasAnatomy = window.InteractiveAnatomyEngine
+    ? window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0
+    : Boolean(window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id));
+  if (anatomyHostEl && lessonHasAnatomy) {
+    if (window.InteractiveAnatomyEngine) {
+      window.InteractiveAnatomyEngine.renderLessonPanel(anatomyHostEl, appData.currentCurriculumId, activeLesson.id);
+    } else if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
+      const targetCurrId = Number(appData.currentCurriculumId);
+      const targetLessonId = activeLesson.id;
+      anatomyHostEl.classList.remove('hidden');
+      anatomyHostEl.innerHTML = window.CurriculumLoader.renderLoadingHTML('مختبر التشريح التفاعلي للدرس');
+      window.CurriculumLoader.ensureModuleLoaded('interactive_anatomy', { silent: true }).then((ok) => {
+        const stillSameLesson = Number(appData.currentCurriculumId) === targetCurrId && String(appData.currentLessonId) === String(targetLessonId);
+        if (!stillSameLesson) return;
+        if (ok && window.InteractiveAnatomyEngine) {
+          window.InteractiveAnatomyEngine.renderLessonPanel(anatomyHostEl, targetCurrId, targetLessonId);
+        } else {
+          anatomyHostEl.innerHTML = '';
+          anatomyHostEl.classList.add('hidden');
+        }
+      });
+    }
   } else if (anatomyHostEl) {
     anatomyHostEl.innerHTML = '';
     anatomyHostEl.classList.add('hidden');
@@ -2055,6 +2078,22 @@ function toggleAiChatPanel(forceState) {
       btn.innerHTML = '<span>🤖</span><span>المعلم الذكي</span>';
       btn.classList.add('active');
       btn.setAttribute('aria-expanded', 'true');
+    }
+    if (window.CurriculumLoader && !window.CurriculumLoader.isModuleLoaded('tutor')) {
+      const chatMessages = document.getElementById('chatMessages');
+      if (chatMessages && chatMessages.children.length === 0) {
+        chatMessages.innerHTML = `<div class="message assistant tutor-lazy-placeholder">${window.CurriculumLoader.renderLoadingHTML('المعلم الذكي التفاعلي')}</div>`;
+      }
+      window.CurriculumLoader.ensureTutorReadyForCurrentLesson({ silent: true }).then((ok) => {
+        const placeholder = document.querySelector('#chatMessages .tutor-lazy-placeholder');
+        if (placeholder) {
+          if (!ok) {
+            placeholder.innerHTML = '<span style="color:#b91c1c;font-weight:700;">تعذر تحميل وحدة المعلم الذكي.</span>';
+          } else {
+            placeholder.remove();
+          }
+        }
+      });
     }
   } else {
     studyLayout.classList.add('hide-ai-panel');

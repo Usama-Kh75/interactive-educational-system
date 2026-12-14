@@ -2322,3 +2322,4 @@ function clearStudentProgressHistory() {
     window.ReportManager.clearProgressData();
   }
 }
+window.__REPORTS_MODULE_READY__ = true;

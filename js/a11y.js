@@ -345,6 +345,22 @@ window.A11yManager = (() => {
       const studyLayout = document.querySelector('.study-layout');
       if (studyLayout) studyLayout.classList.remove('hide-ai-panel');
       aiPanel.style.display = 'flex';
+      if (window.CurriculumLoader && !window.CurriculumLoader.isModuleLoaded('tutor')) {
+        const chatMessages = document.getElementById('chatMessages');
+        if (chatMessages && chatMessages.children.length === 0) {
+          chatMessages.innerHTML = `<div class="message assistant tutor-lazy-placeholder">${window.CurriculumLoader.renderLoadingHTML('المعلم الذكي التفاعلي')}</div>`;
+        }
+        window.CurriculumLoader.ensureTutorReadyForCurrentLesson({ silent: true }).then((ok) => {
+          const placeholder = document.querySelector('#chatMessages .tutor-lazy-placeholder');
+          if (placeholder) {
+            if (!ok) {
+              placeholder.innerHTML = '<span style="color:#b91c1c;font-weight:700;">تعذر تحميل وحدة المعلم الذكي.</span>';
+            } else {
+              placeholder.remove();
+            }
+          }
+        });
+      }
     }
 
     targetPanel.classList.add('mobile-drawer-open');
