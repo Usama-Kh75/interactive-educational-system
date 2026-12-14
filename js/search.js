@@ -571,20 +571,17 @@ window.GlobalSearch = (() => {
 
   function parseSearchPageQuery(query) {
     const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
+    const prefBook = String(currentSubjectFilter) === '3' ? currentEnglishBookFilter : 'all';
     if (typeof parseBookPageSearchQuery === 'function') {
-      return parseBookPageSearchQuery(query, subjId, currentEnglishBookFilter);
+      return parseBookPageSearchQuery(query, subjId, prefBook);
     }
     return null;
   }
 
-  function syncEnglishBookBar(pageInfo = null) {
+  function syncEnglishBookBar() {
     const bar = document.getElementById('globalSearchEnglishBookBar');
     if (!bar) return;
-    const activeCurrId = Number((typeof appData !== 'undefined' && appData && appData.currentCurriculumId) || 3);
-    const shouldShow = (
-      currentSubjectFilter === '3' ||
-      (currentSubjectFilter === 'all' && (activeCurrId === 3 || (pageInfo && pageInfo.bookType === 'activity')))
-    );
+    const shouldShow = String(currentSubjectFilter) === '3';
     bar.classList.toggle('hidden', !shouldShow);
     bar.querySelectorAll('.global-search-en-btn').forEach(btn => {
       const mode = btn.getAttribute('data-en-book');
@@ -1103,12 +1100,15 @@ window.GlobalSearch = (() => {
 
   function setSubjectFilter(val) {
     currentSubjectFilter = val || 'all';
+    if (String(currentSubjectFilter) !== '3') {
+      currentEnglishBookFilter = 'all';
+    }
     selectedResultIndex = 0;
     const subjSel = document.getElementById('globalSearchSubjectSelect');
     if (subjSel && subjSel.value !== currentSubjectFilter) {
       subjSel.value = currentSubjectFilter;
     }
-    syncEnglishBookBar(parseSearchPageQuery(currentQuery));
+    syncEnglishBookBar();
     runSearch();
     if (currentQuery.trim().length >= 1) {
       ensureScopeLoaded(false);
