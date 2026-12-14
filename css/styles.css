@@ -90,7 +90,12 @@ header {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  flex-shrink: 0;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.brand-text {
+  min-width: 0;
 }
 
 .brand-icon {
@@ -4006,44 +4011,7 @@ button.chapter-quiz-tree-item {
   line-height: 1.3;
 }
 
-@media (max-width: 1480px) and (min-width: 1121px) {
-  .kbd-hint,
-  #systemStatusText,
-  .header-theme-label {
-    display: none;
-  }
-  .status-badge {
-    padding: 0.34rem;
-  }
-  .header-quick-portal-btn {
-    padding: 0.34rem 0.52rem !important;
-    font-size: 0.75rem !important;
-  }
-  .tab-btn {
-    padding: 0.35rem 0.52rem;
-    font-size: 0.75rem;
-  }
-  .brand h1 {
-    font-size: 0.92rem;
-  }
-}
-
-@media (max-width: 1260px) and (min-width: 1121px) {
-  .nav-container {
-    gap: 0.35rem;
-    padding: 0.42rem 0.7rem;
-  }
-  .header-search-label {
-    display: none;
-  }
-  .header-anatomy-btn {
-    padding: 0.34rem 0.48rem !important;
-    font-size: 0.74rem !important;
-  }
-  .brand h1 {
-    font-size: 0.88rem;
-  }
-}
+/* Responsive desktop header rules consolidated after .header-quick-portals */
 
 @media (max-width: 960px) and (min-width: 769px) {
   .brand p {
@@ -6927,8 +6895,8 @@ html[data-theme="dark"] .modal-nav-pills-bar {
 }
 
 .header-quick-portal-btn {
-  font-size: 0.78rem !important;
-  padding: 0.38rem 0.65rem !important;
+  font-size: 0.78rem;
+  padding: 0.38rem 0.62rem;
   color: var(--slate-600);
 }
 
@@ -6936,6 +6904,119 @@ html[data-theme="dark"] .modal-nav-pills-bar {
   padding: 0.36rem 0.55rem !important;
   min-width: 34px;
   justify-content: center;
+}
+
+@media (min-width: 1121px) {
+  #mainHeaderNavTabs.nav-tabs {
+    flex-shrink: 0;
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 1540px) and (min-width: 1121px) {
+  .kbd-hint,
+  #systemStatusText,
+  .header-theme-label {
+    display: none;
+  }
+  .nav-container {
+    gap: 0.34rem;
+    padding: 0.4rem 0.7rem;
+  }
+  .status-badge {
+    padding: 0.34rem;
+  }
+  .tab-btn,
+  .header-quick-portal-btn {
+    padding: 0.34rem 0.5rem;
+    font-size: 0.74rem;
+    gap: 0.22rem;
+  }
+  .header-quick-portals {
+    padding-inline-start: 0.26rem;
+    margin-inline-start: 0.16rem;
+    gap: 0.16rem;
+  }
+  .header-actions-group {
+    gap: 0.26rem;
+  }
+  .header-actions-group .btn-sm {
+    padding: 0.34rem 0.48rem;
+    font-size: 0.74rem;
+  }
+  .brand h1 {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 1380px) and (min-width: 1121px) {
+  .nav-container {
+    gap: 0.26rem;
+    padding: 0.38rem 0.55rem;
+  }
+  .header-search-label {
+    display: none;
+  }
+  .brand {
+    gap: 0.4rem;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .brand h1 {
+    font-size: 0.84rem;
+    gap: 0.24rem;
+  }
+  .brand-author {
+    font-size: 0.72rem !important;
+  }
+  .version-badge {
+    padding: 0.12rem 0.4rem;
+    font-size: 0.65rem;
+  }
+  .nav-tabs {
+    padding: 0.18rem;
+    gap: 0.12rem;
+  }
+  .tab-btn,
+  .header-quick-portal-btn {
+    padding: 0.32rem 0.44rem;
+    font-size: 0.73rem;
+    gap: 0.18rem;
+  }
+  .header-quick-portals {
+    padding-inline-start: 0.2rem;
+    margin-inline-start: 0.12rem;
+    gap: 0.12rem;
+  }
+  .header-actions-group {
+    gap: 0.2rem;
+  }
+  .header-actions-group .btn-sm {
+    padding: 0.32rem 0.44rem;
+    font-size: 0.73rem;
+  }
+}
+
+@media (max-width: 1240px) and (min-width: 1121px) {
+  #systemStatusBadge,
+  .header-anatomy-btn > span:not([aria-hidden]),
+  .header-flashcards-btn > span:not([aria-hidden]):not(.fc-due-pill) {
+    display: none;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .brand h1 {
+    font-size: 0.8rem;
+  }
+  .tab-btn,
+  .header-quick-portal-btn {
+    padding: 0.3rem 0.4rem;
+    font-size: 0.71rem;
+  }
 }
 
 @media (max-width: 1120px) {
@@ -9024,6 +9105,33 @@ html[data-reduced-motion="true"] .portal-wave-card {
   font-weight: 700;
 }
 
+.anatomy-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.anatomy-num-input {
+  width: 68px;
+  padding: 0.16rem 0.34rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: center;
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+.anatomy-num-input:focus {
+  outline: 2px solid var(--anat-accent, #4338ca);
+  outline-offset: 1px;
+  border-color: var(--anat-accent, #4338ca);
+}
+
 .anatomy-slider-item input[type="range"] {
   width: 100%;
   accent-color: var(--anat-accent, #4338ca);
@@ -9067,6 +9175,19 @@ html[data-reduced-motion="true"] .portal-wave-card {
   font-size: 0.74rem;
   font-weight: 800;
   color: var(--anat-accent, #4338ca);
+}
+
+.anatomy-step-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
 }
 
 .anatomy-step-nav {
@@ -9304,6 +9425,16 @@ html[data-reduced-motion="true"] .anat-wiggle {
   html[data-theme="dark"] .anatomy-steps-box {
     background: #0f172a;
     border-color: #334155;
+  }
+  html[data-theme="dark"] .anatomy-num-input {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .anatomy-step-scope-badge {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: rgba(129, 140, 248, 0.45);
+    color: #c7d2fe;
   }
   html[data-theme="dark"] .anatomy-exam-note {
     background: rgba(217, 119, 6, 0.16);

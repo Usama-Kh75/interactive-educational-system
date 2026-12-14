@@ -311,18 +311,49 @@ window.InteractiveAnatomyEngine = (() => {
           hint: 'المسافة الممتدة بين المرتكز وموضع الثقل.'
         }
       ],
+      getStepScopeLabel(inst) {
+        const labels = { first: 'النوع 1 (مقص)', second: 'النوع 2 (عربة يد)', third: 'النوع 3 (ملقط)' };
+        return labels[inst.state.leverClass] || labels.first;
+      },
+      getSteps(inst) {
+        const s = inst.state;
+        const lc = s.leverClass || 'first';
+        const f2 = Number(s.f2) || 100;
+        const curMa = (s.d1 / s.d2).toFixed(2);
+        const curF1 = ((f2 * s.d2) / s.d1).toFixed(1);
+        if (lc === 'second') {
+          return [
+            { title: '1. موضع العناصر في النوع الثاني', desc: `المقاومة (${f2} N) تقع في الوسط بين المرتكز والقوة، لذا يكون ذراع القوة d₁ دائماً أكبر من ذراع المقاومة d₂.`, focusPart: 'load', state: { animPhase: 0 } },
+            { title: '2. ربح القوة الدائم (M.A > 1)', desc: `عند d₁ = ${s.d1} cm و d₂ = ${s.d2} cm تكون الفائدة الميكانيكية ${curMa} وتكفي قوة ${curF1} N لرفع ${f2} N.`, focusPart: 'effort_arm', state: { animPhase: 1 } },
+            { title: '3. أثر إطالة ذراع القوة (d₁)', desc: 'كلما زاد ذراع القوة واقتربت المقاومة من المرتكز ارتفعت الفائدة الميكانيكية وقلّ الجهد المبذول.', focusPart: 'effort', state: { d1: Math.max(s.d1, 85), d2: Math.min(s.d2, 30), animPhase: 2 } },
+            { title: '4. قانون العتلات في النوع الثاني', desc: `يتحقق التوازن دائماً وفق العلاقة: F₁ × d₁ = F₂ × d₂ (مثل عربة اليد وكسارة الجوز).`, focusPart: 'fulcrum', state: { d1: s.d1, d2: s.d2, animPhase: 0 } }
+          ];
+        }
+        if (lc === 'third') {
+          return [
+            { title: '1. موضع العناصر في النوع الثالث', desc: `القوة (F₁) تقع في الوسط بين المرتكز والمقاومة (${f2} N)، لذا يكون ذراع القوة d₁ دائماً أصغر من d₂.`, focusPart: 'effort', state: { animPhase: 0 } },
+            { title: '2. ربح السرعة والدقة (M.A < 1)', desc: `عند d₁ = ${s.d1} cm و d₂ = ${s.d2} cm تكون M.A = ${curMa} (< 1)، ونحتاج قوة ${curF1} N مقابل سرعة ومدى حركة أكبر.`, focusPart: 'load_arm', state: { animPhase: 1 } },
+            { title: '3. أثر تحريك القوة نحو الثقل', desc: 'تقريب القوة نحو المقاومة يزيد d₁ قليلاً فتقل القوة المطلوبة مع بقاء M.A < 1 (مثل الملقط وصنارة الصيد).', focusPart: 'effort_arm', state: { d1: Math.min(80, Math.max(25, s.d2 - 20)), animPhase: 2 } },
+            { title: '4. قانون العتلات في النوع الثالث', desc: `تبقى المعادلة F₁ × d₁ = F₂ × d₂ محققة، وتُستخدم لالتقاط الأجسام الدقيقة أو قذفها بسرعة.`, focusPart: 'fulcrum', state: { d1: s.d1, d2: s.d2, animPhase: 0 } }
+          ];
+        }
+        return [
+          { title: '1. موضع العناصر في النوع الأول', desc: `المرتكز (F) يقع بين القوة (F₁) والمقاومة (${f2} N) مثل المقص والعتلة والميزان ذي الكفتين.`, focusPart: 'fulcrum', state: { animPhase: 0 } },
+          { title: '2. ربح القوة أو تغيير الاتجاه', desc: `حالياً d₁ = ${s.d1} cm و d₂ = ${s.d2} cm ← الفائدة الميكانيكية M.A = ${curMa} والقوة اللازمة ${curF1} N.`, focusPart: 'effort_arm', state: { animPhase: 1 } },
+          { title: '3. مقارنة حالتي الربح والتوازن', desc: 'في النوع الأول قد يكون d₁ > d₂ (ربح قوة)، أو d₁ = d₂ (تغيير اتجاه)، أو d₁ < d₂ (ربح سرعة).', focusPart: 'load_arm', state: { d1: 80, d2: 40, animPhase: 2 } },
+          { title: '4. تطبيق قانون العتلات (F₁×d₁ = F₂×d₂)', desc: `بتعديل d₁ أو d₂ أو الثقل F₂ يدوياً يتغير عزم التوازن ومقدار القوة F₁ لحظياً على الرسم.`, focusPart: 'effort', state: { d1: s.d1, d2: s.d2, animPhase: 0 } }
+        ];
+      },
       steps: [
-        { title: 'تحديد العناصر الثلاثة', desc: 'تتألف كل عتلة من ساق صلبة تدور حول المرتكز، وتؤثر عليها قوتان: القوة (F₁) والمقاومة (F₂).', focusPart: 'fulcrum', state: { leverClass: 'first', d1: 60, d2: 30 } },
-        { title: 'عتلة النوع الأول (المرتكز بالوسط)', desc: 'المرتكز بين القوة والمقاومة (مثل المقص). يمكن أن تعطي ربح قوة أو ربح سرعة حسب نسبة d₁ إلى d₂.', focusPart: 'effort_arm', state: { leverClass: 'first', d1: 70, d2: 35 } },
-        { title: 'عتلة النوع الثاني (المقاومة بالوسط)', desc: 'المقاومة بين المرتكز والقوة (مثل عربة اليد). دائماً d₁ > d₂ لذلك تعطي ربح قوة دائماً (M.A > 1).', focusPart: 'load', state: { leverClass: 'second', d1: 80, d2: 35 } },
-        { title: 'عتلة النوع الثالث (القوة بالوسط)', desc: 'القوة بين المرتكز والمقاومة (مثل الملقط). دائماً d₁ < d₂ لذلك تعطي ربح سرعة ودقة دائماً (M.A < 1).', focusPart: 'effort', state: { leverClass: 'third', d1: 35, d2: 80 } }
+        { title: 'تحديد العناصر الثلاثة', desc: 'تتألف كل عتلة من ساق صلبة تدور حول المرتكز، وتؤثر عليها قوتان: القوة (F₁) والمقاومة (F₂).', focusPart: 'fulcrum', state: { leverClass: 'first', d1: 60, d2: 30 } }
       ],
-      initialState: () => ({ leverClass: 'first', d1: 60, d2: 30 }),
+      initialState: () => ({ leverClass: 'first', d1: 60, d2: 30, f2: 100, animPhase: 0 }),
       renderControls(inst) {
         const s = inst.state;
+        const f2 = Number(s.f2) || 100;
         const ma = (s.d1 / s.d2);
         const maStr = ma.toFixed(2);
-        const f1Needed = ((100 * s.d2) / s.d1).toFixed(1);
+        const f1Needed = ((f2 * s.d2) / s.d1).toFixed(1);
         let gainBadge = 'تغيير اتجاه القوة فقط (M.A = 1)';
         let gainColor = '#0284c7';
         if (ma > 1.02) { gainBadge = 'ربح قوة (M.A > 1) — قوة أقل لرفع ثقل أكبر'; gainColor = '#059669'; }
@@ -339,17 +370,30 @@ window.InteractiveAnatomyEngine = (() => {
             </div>
             <div class="anatomy-sliders-grid">
               <label class="anatomy-slider-item">
-                <span>ذراع القوة (d₁): <strong>${s.d1} cm</strong></span>
-                <input type="range" min="15" max="95" step="5" value="${s.d1}" data-slider="d1" ${s.leverClass === 'second' ? '' : ''}>
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>ذراع القوة (d₁): <strong>${s.d1} cm</strong></span>
+                  <input type="number" class="anatomy-num-input" min="15" max="95" step="5" value="${s.d1}" data-num-input="d1" aria-label="قيمة ذراع القوة d1">
+                </div>
+                <input type="range" min="15" max="95" step="5" value="${s.d1}" data-slider="d1">
               </label>
               <label class="anatomy-slider-item">
-                <span>ذراع المقاومة (d₂): <strong>${s.d2} cm</strong></span>
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>ذراع المقاومة (d₂): <strong>${s.d2} cm</strong></span>
+                  <input type="number" class="anatomy-num-input" min="15" max="95" step="5" value="${s.d2}" data-num-input="d2" aria-label="قيمة ذراع المقاومة d2">
+                </div>
                 <input type="range" min="15" max="95" step="5" value="${s.d2}" data-slider="d2">
+              </label>
+              <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>المقاومة / الثقل (F₂): <strong>${f2} N</strong></span>
+                  <input type="number" class="anatomy-num-input" min="20" max="200" step="10" value="${f2}" data-num-input="f2" aria-label="قيمة المقاومة F2">
+                </div>
+                <input type="range" min="20" max="200" step="10" value="${f2}" data-slider="f2">
               </label>
             </div>
             <div class="anatomy-live-readout" style="border-color:${gainColor};">
               <div><strong>الفائدة الميكانيكية:</strong> <span dir="ltr">M.A = ${s.d1} / ${s.d2} = <b>${maStr}</b></span></div>
-              <div><strong>القوة اللازمة لثقل 100 N:</strong> <span dir="ltr">F₁ = <b>${f1Needed} N</b></span></div>
+              <div><strong>القوة اللازمة لثقل ${f2} N:</strong> <span dir="ltr">F₁ = <b>${f1Needed} N</b></span></div>
               <div class="anatomy-readout-badge" style="color:${gainColor};">🎯 ${gainBadge}</div>
             </div>
           </div>
@@ -358,6 +402,8 @@ window.InteractiveAnatomyEngine = (() => {
       handleControl(inst, act, val) {
         if (act === 'setClass') {
           inst.state.leverClass = val;
+          inst.state.animPhase = 0;
+          inst.stepIdx = 0;
           if (val === 'second' && inst.state.d1 <= inst.state.d2) {
             inst.state.d1 = 80;
             inst.state.d2 = 35;
@@ -366,20 +412,29 @@ window.InteractiveAnatomyEngine = (() => {
             inst.state.d2 = 80;
           }
         } else if (act === 'd1') {
-          let v = Number(val);
+          let v = Math.max(15, Math.min(95, Number(val) || 15));
           if (inst.state.leverClass === 'second' && v <= inst.state.d2) v = Math.min(95, inst.state.d2 + 10);
           if (inst.state.leverClass === 'third' && v >= inst.state.d2) v = Math.max(15, inst.state.d2 - 10);
           inst.state.d1 = v;
+          inst.state.animPhase = 0;
         } else if (act === 'd2') {
-          let v = Number(val);
+          let v = Math.max(15, Math.min(95, Number(val) || 15));
           if (inst.state.leverClass === 'second' && v >= inst.state.d1) v = Math.max(15, inst.state.d1 - 10);
           if (inst.state.leverClass === 'third' && v <= inst.state.d1) v = Math.min(95, inst.state.d1 + 10);
           inst.state.d2 = v;
+          inst.state.animPhase = 0;
+        } else if (act === 'f2') {
+          inst.state.f2 = Math.max(20, Math.min(200, Number(val) || 100));
+          inst.state.animPhase = 0;
         }
       },
       renderSvg(inst, pfx) {
         const { leverClass, d1, d2 } = inst.state;
+        const f2 = Number(inst.state.f2) || 100;
+        const animPhase = Number(inst.state.animPhase) || 0;
         const ma = d1 / d2;
+        const f1Num = (f2 * d2) / d1;
+        const f1Needed = f1Num.toFixed(1);
         let fulcrumX = 330;
         let effortX = 150;
         let loadX = 480;
@@ -408,13 +463,18 @@ window.InteractiveAnatomyEngine = (() => {
         }
 
         const beamY = 205;
-        const tilt = leverClass === 'first'
+        const phaseOffset = animPhase === 1 ? -2.2 : (animPhase === 2 ? 2.2 : 0);
+        const baseTilt = leverClass === 'first'
           ? Math.max(-7, Math.min(7, (ma - 1) * -4))
           : (ma > 1 ? -3.5 : 3.5);
+        const tilt = Math.max(-9, Math.min(9, baseTilt + phaseOffset));
 
-        const effArrowY1 = effDir === 1 ? beamY - 95 : beamY + 75;
-        const effArrowY2 = effDir === 1 ? beamY - 14 : beamY - 85;
-        const effLabelY = effDir === 1 ? beamY - 106 : beamY + 95;
+        const arrowSpan = Math.max(46, Math.min(96, Math.round(40 + Math.min(f1Num, 300) * 0.18)));
+        const effArrowY1 = effDir === 1 ? beamY - arrowSpan - 14 : beamY + arrowSpan - 10;
+        const effArrowY2 = effDir === 1 ? beamY - 14 : beamY - arrowSpan + 10;
+        const effLabelY = effDir === 1 ? effArrowY1 - 10 : effArrowY1 + 20;
+        const loadBoxH = Math.max(44, Math.min(64, Math.round(42 + (f2 / 200) * 20)));
+        const loadBoxW = Math.max(58, Math.min(74, Math.round(56 + (f2 / 200) * 16)));
 
         return `
           <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
@@ -465,16 +525,16 @@ window.InteractiveAnatomyEngine = (() => {
               <g data-anatomy-part="effort" class="anat-hotspot" tabindex="0" role="button" aria-label="القوة المؤثرة F1">
                 <line x1="${effortX}" y1="${effArrowY1}" x2="${effortX}" y2="${effArrowY2}" stroke="#0284c7" stroke-width="6" marker-end="url(#${pfx}_arrBlue)"/>
                 <circle cx="${effortX}" cy="${beamY}" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
-                <rect x="${effortX - 46}" y="${effLabelY - 16}" width="92" height="24" rx="6" fill="#0284c7"/>
-                <text class="anat-label" x="${effortX}" y="${effLabelY}" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">القوة F₁</text>
+                <rect x="${effortX - 54}" y="${effLabelY - 16}" width="108" height="24" rx="6" fill="#0284c7"/>
+                <text class="anat-label" x="${effortX}" y="${effLabelY}" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">F₁ = ${f1Needed} N</text>
               </g>
 
               <!-- Load / Resistance (F2) -->
               <g data-anatomy-part="load" class="anat-hotspot" tabindex="0" role="button" aria-label="المقاومة F2">
-                <rect x="${loadX - 30}" y="${beamY - 62}" width="60" height="52" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
-                <text class="anat-label" x="${loadX}" y="${beamY - 32}" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle">100 N</text>
+                <rect x="${loadX - loadBoxW / 2}" y="${beamY - loadBoxH - 10}" width="${loadBoxW}" height="${loadBoxH}" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+                <text class="anat-label" x="${loadX}" y="${beamY - loadBoxH / 2 - 5}" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle">${f2} N</text>
                 <line x1="${loadX}" y1="${beamY - 10}" x2="${loadX}" y2="${beamY + 38}" stroke="#dc2626" stroke-width="3.5" marker-end="url(#${pfx}_arrRed)"/>
-                <text class="anat-label" x="${loadX}" y="${beamY - 70}" fill="#b45309" font-size="12" font-weight="800" text-anchor="middle">المقاومة F₂</text>
+                <text class="anat-label" x="${loadX}" y="${beamY - loadBoxH - 18}" fill="#b45309" font-size="12" font-weight="800" text-anchor="middle">المقاومة F₂</text>
               </g>
             </g>
 
@@ -488,8 +548,8 @@ window.InteractiveAnatomyEngine = (() => {
 
             <!-- Formula Bar -->
             <rect x="40" y="325" width="600" height="48" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
-            <text x="340" y="346" fill="#0f172a" font-size="12.5" font-weight="800" text-anchor="middle">قانون العتلات: F₁ × d₁ = F₂ × d₂  |  الفائدة الميكانيكية M.A = d₁ / d₂ = ${ma.toFixed(2)}</text>
-            <text x="340" y="364" fill="${ma > 1.02 ? '#059669' : (ma < 0.98 ? '#d97706' : '#0284c7')}" font-size="11.5" font-weight="700" text-anchor="middle">انقر على أي عنصر في الرسم لاستكشاف وظيفته أو بدّل إلى وضع «كيف يعمل؟» لتجربة الأذرع</text>
+            <text x="340" y="346" fill="#0f172a" font-size="12.2" font-weight="800" text-anchor="middle">F₁ (${f1Needed} N) × d₁ (${d1}) = F₂ (${f2} N) × d₂ (${d2})  |  M.A = ${ma.toFixed(2)}</text>
+            <text x="340" y="364" fill="${ma > 1.02 ? '#059669' : (ma < 0.98 ? '#d97706' : '#0284c7')}" font-size="11.5" font-weight="700" text-anchor="middle">انقر على أي عنصر في الرسم لاستكشافه أو حرّك الأذرع والثقل في وضع «كيف يعمل؟»</text>
           </svg>
         `;
       }
@@ -575,27 +635,71 @@ window.InteractiveAnatomyEngine = (() => {
           hint: 'الأنبوب العصبي الخارج من خلف كرة العين.'
         }
       ],
+      getStepScopeLabel(inst) {
+        const m = inst.state.mode;
+        return m === 'normal' ? 'العين السليمة' : (m === 'hyperopia' ? 'طول النظر' : 'قصر النظر');
+      },
+      getSteps(inst) {
+        const mode = inst.state.mode || 'myopia';
+        if (mode === 'normal') {
+          return [
+            { title: '1. استقبال الضوء عبر القرنية', desc: 'تستقبل القرنية الشفافة الأشعة المتوازية وتبدأ بكسرها نحو عدسة العين.', focusPart: 'cornea', state: { lightLevel: 65 } },
+            { title: '2. تنظيم شدة الضوء بالبؤبؤ', desc: 'يضيق البؤبؤ في الضوء الساطع لحماية الشبكية ويتسع في الإضاءة الخافتة.', focusPart: 'iris', state: { lightLevel: 95 } },
+            { title: '3. تجميع البؤرة على الشبكية', desc: 'تركّز العدسة البلورية الأشعة بدقة على الشبكية فتُرى الأجسام القريبة والبعيدة بوضوح.', focusPart: 'retina', state: { lightLevel: 45 } }
+          ];
+        }
+        if (mode === 'hyperopia') {
+          return [
+            { title: '1. دخول الأشعة من القرنية', desc: 'تدخل الأشعة من الأجسام القريبة عبر القرنية إلى عدسة العين.', focusPart: 'cornea', state: { withLens: false, lensPower: 0 } },
+            { title: '2. الخلل: البؤرة خلف الشبكية', desc: 'بسبب قصر كرة العين أو قلة تحدب العدسة، تتلاقى الأشعة خلف الشبكية فتتشوش الرؤية القريبة.', focusPart: 'retina', state: { withLens: false, lensPower: 0 } },
+            { title: '3. تقريب البؤرة بالعدسة المحدّبة', desc: 'تجمع العدسة المحدّبة الأشعة قبل دخولها العين لتتقدم البؤرة تدريجياً نحو الشبكية.', focusPart: 'corrective_lens', state: { withLens: true, lensPower: 2 } },
+            { title: '4. استقرار البؤرة بدقة (+3.0 D)', desc: 'عند القوة المناسبة تسقط البؤرة مباشرة على الشبكية وتعود الرؤية القريبة واضحة تماماً.', focusPart: 'optic_nerve', state: { withLens: true, lensPower: 3 } }
+          ];
+        }
+        return [
+          { title: '1. دخول الأشعة من القرنية', desc: 'تدخل الأشعة المتوازية من الأجسام البعيدة عبر القرنية الشفافة.', focusPart: 'cornea', state: { withLens: false, lensPower: 0 } },
+          { title: '2. الخلل: البؤرة أمام الشبكية', desc: 'بسبب طول كرة العين أو زيادة تحدب العدسة، تتجمع الأشعة قبل الوصول إلى الشبكية.', focusPart: 'eye_lens', state: { withLens: false, lensPower: 0 } },
+          { title: '3. تفريق الأشعة بالعدسة المقعّرة', desc: 'تباعد العدسة المقعّرة الأشعة قليلاً قبل دخول العين لتتأخر البؤرة نحو الشبكية.', focusPart: 'corrective_lens', state: { withLens: true, lensPower: -2 } },
+          { title: '4. استقرار البؤرة بدقة (-3.0 D)', desc: 'عند القوة المناسبة تقع البؤرة على الشبكية مباشرةً وتُرى الأجسام البعيدة بوضوح.', focusPart: 'retina', state: { withLens: true, lensPower: -3 } }
+        ];
+      },
       steps: [
-        { title: 'العين السليمة (بؤرة على الشبكية)', desc: 'في العين السليمة تنكسر الأشعة عبر القرنية والعدسة البلورية وتتجمع بدقة على الشبكية فتُرى الأجسام واضحة.', focusPart: 'retina', state: { mode: 'normal', withLens: false } },
-        { title: 'قصر النظر (البؤرة أمام الشبكية)', desc: 'يرى المصاب الأجسام القريبة بوضوح والبعيدة مشوشة لأن الأشعة تتجمع أمام الشبكية قبل وصولها إليها.', focusPart: 'eye_lens', state: { mode: 'myopia', withLens: false } },
-        { title: 'العلاج بالعدسة المقعّرة', desc: 'توضع عدسة مقعّرة مفرّقة أمام العين فتباعد الأشعة قليلاً قبل دخولها، فتسقط البؤرة بدقة على الشبكية.', focusPart: 'corrective_lens', state: { mode: 'myopia', withLens: true } },
-        { title: 'طول النظر وعلاجه بالمحدّبة', desc: 'تتجمع الأشعة خلف الشبكية، فتوضع عدسة محدّبة لامّة أمام العين لتقريب البؤرة وإعادتها إلى الشبكية.', focusPart: 'corrective_lens', state: { mode: 'hyperopia', withLens: true } }
+        { title: 'قصر النظر (البؤرة أمام الشبكية)', desc: 'يرى المصاب الأجسام القريبة بوضوح والبعيدة مشوشة لأن الأشعة تتجمع أمام الشبكية.', focusPart: 'eye_lens', state: { mode: 'myopia', withLens: false, lensPower: 0 } }
       ],
-      initialState: () => ({ mode: 'myopia', withLens: false }),
+      initialState: () => ({ mode: 'myopia', withLens: false, lensPower: 0, lightLevel: 65 }),
       renderControls(inst) {
         const { mode, withLens } = inst.state;
-        let statusText = 'رؤية سليمة واضحة — الأشعة تتلاقى مباشرة على الشبكية.';
+        const lensPower = Number(inst.state.lensPower) || 0;
+        const lightLevel = Number(inst.state.lightLevel) || 65;
+        let focusX = 536;
+        if (mode === 'myopia') focusX = Math.round(468 + Math.min(5, Math.max(0, -lensPower)) * (68 / 3));
+        else if (mode === 'hyperopia') focusX = Math.round(582 - Math.min(5, Math.max(0, lensPower)) * (46 / 3));
+        const deltaRetina = focusX - 536;
+
+        let statusText = `رؤية سليمة واضحة — البؤرة على الشبكية (شدة الإضاءة ${lightLevel}%).`;
         let statusColor = '#059669';
         if (mode === 'myopia') {
-          statusText = withLens
-            ? 'تم تصحيح قصر النظر ✅: العدسة المقعّرة فرّقت الأشعة فأصابت البؤرةُ الشبكيةَ بدقة.'
-            : 'قصر النظر ⚠️: الأشعة تتجمع أمام الشبكية (صورة مشوشة للأجسام البعيدة).';
-          statusColor = withLens ? '#059669' : '#dc2626';
+          if (Math.abs(deltaRetina) <= 6) {
+            statusText = `تم تصحيح قصر النظر ✅: عند (${lensPower.toFixed(1)} D) تسقط البؤرة بدقة على الشبكية.`;
+            statusColor = '#059669';
+          } else if (deltaRetina < -6) {
+            statusText = `قصر النظر ⚠️: البؤرة أمام الشبكية — حرّك قوة العدسة المقعّرة نحو -3.0 D.`;
+            statusColor = '#dc2626';
+          } else {
+            statusText = `تصحيح زائد ⚠️: العدسة قوية جداً (${lensPower.toFixed(1)} D) فتجاوزت البؤرة الشبكية!`;
+            statusColor = '#d97706';
+          }
         } else if (mode === 'hyperopia') {
-          statusText = withLens
-            ? 'تم تصحيح طول النظر ✅: العدسة المحدّبة جمّعت الأشعة فأصابت البؤرةُ الشبكيةَ بدقة.'
-            : 'طول النظر ⚠️: الأشعة تتجمع خلف الشبكية (صورة مشوشة للأجسام القريبة).';
-          statusColor = withLens ? '#059669' : '#dc2626';
+          if (Math.abs(deltaRetina) <= 6) {
+            statusText = `تم تصحيح طول النظر ✅: عند (+${lensPower.toFixed(1)} D) تسقط البؤرة بدقة على الشبكية.`;
+            statusColor = '#059669';
+          } else if (deltaRetina > 6) {
+            statusText = `طول النظر ⚠️: البؤرة خلف الشبكية — ارفع قوة العدسة المحدّبة نحو +3.0 D.`;
+            statusColor = '#dc2626';
+          } else {
+            statusText = `تصحيح زائد ⚠️: العدسة قوية جداً (+${lensPower.toFixed(1)} D) فتقدمت البؤرة أمام الشبكية!`;
+            statusColor = '#d97706';
+          }
         }
         return `
           <div class="anatomy-controls-box">
@@ -607,13 +711,32 @@ window.InteractiveAnatomyEngine = (() => {
                 <button type="button" class="anatomy-chip-btn ${mode === 'hyperopia' ? 'active' : ''}" data-act="setEyeMode" data-val="hyperopia">📖 طول النظر</button>
               </div>
             </div>
-            ${mode !== 'normal' ? `
+            ${mode === 'normal' ? `
+              <div class="anatomy-sliders-grid">
+                <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                  <div class="anatomy-slider-head">
+                    <span data-slider-label>شدة الإضاءة (تغيّر اتساع البؤبؤ): <strong>${lightLevel}%</strong></span>
+                    <input type="number" class="anatomy-num-input" min="10" max="100" step="5" value="${lightLevel}" data-num-input="lightLevel" aria-label="شدة الإضاءة">
+                  </div>
+                  <input type="range" min="10" max="100" step="5" value="${lightLevel}" data-slider="lightLevel">
+                </label>
+              </div>
+            ` : `
               <div class="anatomy-ctrl-row">
                 <button type="button" class="anatomy-toggle-btn ${withLens ? 'active' : ''}" data-act="toggleLens">
-                  👓 ${withLens ? 'إزالة العدسة الطبية المصحّحة' : `وضع عدسة ${mode === 'myopia' ? 'مقعّرة (مفرّقة)' : 'محدّبة (لامّة)'}`}
+                  👓 ${withLens ? 'إزالة العدسة الطبية المصحّحة' : `وضع عدسة ${mode === 'myopia' ? 'مقعّرة (-3.0 D)' : 'محدّبة (+3.0 D)'}`}
                 </button>
               </div>
-            ` : ''}
+              <div class="anatomy-sliders-grid">
+                <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                  <div class="anatomy-slider-head">
+                    <span data-slider-label>قوة العدسة الطبية (Diopter): <strong dir="ltr">${lensPower > 0 ? '+' : ''}${lensPower.toFixed(1)} D</strong></span>
+                    <input type="number" class="anatomy-num-input" min="${mode === 'myopia' ? -5 : 0}" max="${mode === 'myopia' ? 0 : 5}" step="0.5" value="${lensPower}" data-num-input="lensPower" aria-label="قوة العدسة بالديوبتر">
+                  </div>
+                  <input type="range" min="${mode === 'myopia' ? -5 : 0}" max="${mode === 'myopia' ? 0 : 5}" step="0.5" value="${lensPower}" data-slider="lensPower">
+                </label>
+              </div>
+            `}
             <div class="anatomy-live-readout" style="border-color:${statusColor};">
               <div class="anatomy-readout-badge" style="color:${statusColor};">${statusText}</div>
             </div>
@@ -623,31 +746,55 @@ window.InteractiveAnatomyEngine = (() => {
       handleControl(inst, act, val) {
         if (act === 'setEyeMode') {
           inst.state.mode = val;
-          if (val === 'normal') inst.state.withLens = false;
+          inst.state.withLens = false;
+          inst.state.lensPower = 0;
+          inst.stepIdx = 0;
         } else if (act === 'toggleLens') {
           inst.state.withLens = !inst.state.withLens;
+          if (inst.state.withLens) {
+            inst.state.lensPower = inst.state.mode === 'myopia' ? -3 : 3;
+          } else {
+            inst.state.lensPower = 0;
+          }
+        } else if (act === 'lensPower') {
+          const raw = Number(val);
+          if (inst.state.mode === 'myopia') {
+            inst.state.lensPower = Math.max(-5, Math.min(0, Number.isFinite(raw) ? raw : 0));
+          } else {
+            inst.state.lensPower = Math.max(0, Math.min(5, Number.isFinite(raw) ? raw : 0));
+          }
+          inst.state.withLens = Math.abs(inst.state.lensPower) > 0.05;
+        } else if (act === 'lightLevel') {
+          const raw = Number(val);
+          inst.state.lightLevel = Math.max(10, Math.min(100, Number.isFinite(raw) ? raw : 65));
         }
       },
       renderSvg(inst, pfx) {
         const { mode, withLens } = inst.state;
-        const showLens = (mode !== 'normal' && withLens);
-        const focusOnRetina = (mode === 'normal' || withLens);
-        // Eye center around (410, 195), cornea at x=255, lens at x=305, retina at x=538
+        const lensPower = Number(inst.state.lensPower) || 0;
+        const lightLevel = Number(inst.state.lightLevel) || 65;
+        const showLens = (mode !== 'normal' && (withLens || Math.abs(lensPower) > 0.05));
         const retinaX = 536;
         let focusX = retinaX;
-        if (mode === 'myopia' && !withLens) focusX = 468;
-        if (mode === 'hyperopia' && !withLens) focusX = 582;
+        if (mode === 'myopia') focusX = Math.round(468 + Math.min(5, Math.max(0, -lensPower)) * (68 / 3));
+        if (mode === 'hyperopia') focusX = Math.round(582 - Math.min(5, Math.max(0, lensPower)) * (46 / 3));
 
-        // Ray path from x=35 through optional lens at x=165 -> cornea/eye_lens at x=305 -> focusX
+        const focusOnRetina = Math.abs(focusX - retinaX) <= 6;
+        const pupilClose = mode === 'normal' ? Math.round(((lightLevel - 10) / 90) * 14) : 0;
+        const irisH = 34 + pupilClose;
+        const irisBotY = 218 - pupilClose;
+
         const yTop = 148;
         const yBot = 242;
-        const lensEdgeTop = showLens ? (mode === 'myopia' ? 140 : 156) : yTop;
-        const lensEdgeBot = showLens ? (mode === 'myopia' ? 250 : 234) : yBot;
+        const powerFactor = mode === 'normal' ? 0 : Math.min(1.5, Math.abs(lensPower) / 3);
+        const lensEdgeTop = showLens ? (mode === 'myopia' ? Math.round(yTop - 8 * powerFactor) : Math.round(yTop + 8 * powerFactor)) : yTop;
+        const lensEdgeBot = showLens ? (mode === 'myopia' ? Math.round(yBot + 8 * powerFactor) : Math.round(yBot - 8 * powerFactor)) : yBot;
 
-        const rayColor = focusOnRetina ? '#16a34a' : '#dc2626';
+        const rayColor = focusOnRetina ? '#16a34a' : (Math.abs(focusX - retinaX) <= 20 ? '#d97706' : '#dc2626');
+        const rayOpacity = mode === 'normal' ? (0.45 + (lightLevel / 100) * 0.55).toFixed(2) : '1';
         const focusLabel = focusOnRetina
           ? 'بؤرة واضحة على الشبكية'
-          : (mode === 'myopia' ? 'تتلاقى أمام الشبكية' : 'تتلاقى خلف الشبكية');
+          : (focusX < retinaX ? 'تتلاقى أمام الشبكية' : 'تتلاقى خلف الشبكية');
 
         const lensShape = mode === 'myopia'
           ? 'M 152 128 Q 168 195 152 262 L 180 262 Q 164 195 180 128 Z'
@@ -667,7 +814,7 @@ window.InteractiveAnatomyEngine = (() => {
             </defs>
             <rect width="680" height="390" rx="10" fill="url(#${pfx}_eyebg)"/>
             <rect x="20" y="14" width="640" height="36" rx="8" fill="#0369a1"/>
-            <text x="340" y="37" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">تشريح العين ومسار الأشعة: ${mode === 'normal' ? 'عين سليمة' : (mode === 'myopia' ? 'قصر النظر' : 'طول النظر')}${showLens ? ' + عدسة مصحّحة' : ''}</text>
+            <text x="340" y="37" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">تشريح العين ومسار الأشعة: ${mode === 'normal' ? `عين سليمة (إضاءة ${lightLevel}%)` : (mode === 'myopia' ? 'قصر النظر' : 'طول النظر')}${showLens ? ` (${lensPower > 0 ? '+' : ''}${lensPower.toFixed(1)} D)` : ''}</text>
 
             <!-- Eyeball Outer Shell -->
             <circle cx="415" cy="195" r="126" fill="url(#${pfx}_eyeball)" stroke="#334155" stroke-width="4"/>
@@ -694,8 +841,8 @@ window.InteractiveAnatomyEngine = (() => {
 
             <!-- Iris & Pupil -->
             <g data-anatomy-part="iris" class="anat-hotspot" tabindex="0" role="button" aria-label="القزحية والبؤبؤ">
-              <rect x="288" y="138" width="10" height="34" rx="4" fill="#1d4ed8"/>
-              <rect x="288" y="218" width="10" height="34" rx="4" fill="#1d4ed8"/>
+              <rect x="288" y="138" width="10" height="${irisH}" rx="4" fill="#1d4ed8"/>
+              <rect x="288" y="${irisBotY}" width="10" height="${irisH}" rx="4" fill="#1d4ed8"/>
               <text class="anat-label" x="275" y="276" fill="#1e40af" font-size="11" font-weight="800" text-anchor="middle">القزحية والبؤبؤ</text>
             </g>
 
@@ -708,11 +855,11 @@ window.InteractiveAnatomyEngine = (() => {
             <!-- Corrective Lens (Medical Lens) -->
             <g data-anatomy-part="corrective_lens" class="anat-hotspot" tabindex="0" role="button" aria-label="العدسة الطبية المصححة" opacity="${showLens ? '1' : '0.32'}">
               <path d="${lensShape}" fill="${showLens ? '#a7f3d0' : '#e2e8f0'}" fill-opacity="0.82" stroke="${showLens ? '#059669' : '#94a3b8'}" stroke-width="2.5" stroke-dasharray="${showLens ? 'none' : '5 4'}"/>
-              <text class="anat-label" x="166" y="114" fill="${showLens ? '#047857' : '#64748b'}" font-size="11.5" font-weight="800" text-anchor="middle">${showLens ? (mode === 'myopia' ? 'عدسة مقعرة مصححة' : 'عدسة محدبة مصححة') : 'موضع العدسة الطبية'}</text>
+              <text class="anat-label" x="166" y="114" fill="${showLens ? '#047857' : '#64748b'}" font-size="11.5" font-weight="800" text-anchor="middle">${showLens ? (mode === 'myopia' ? `مقعرة (${lensPower.toFixed(1)} D)` : `محدبة (+${lensPower.toFixed(1)} D)`) : 'موضع العدسة الطبية'}</text>
             </g>
 
             <!-- Light Rays -->
-            <g pointer-events="none">
+            <g pointer-events="none" opacity="${rayOpacity}">
               <line x1="35" y1="${yTop}" x2="166" y2="${yTop}" stroke="#f59e0b" stroke-width="3"/>
               <line x1="35" y1="195" x2="${focusX}" y2="195" stroke="${rayColor}" stroke-width="2" stroke-dasharray="5 3"/>
               <line x1="35" y1="${yBot}" x2="166" y2="${yBot}" stroke="#f59e0b" stroke-width="3"/>
@@ -731,7 +878,7 @@ window.InteractiveAnatomyEngine = (() => {
 
             <!-- Footer -->
             <rect x="25" y="340" width="630" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-            <text x="340" y="363" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">اضغط على أي جزء من العين للتشريح المفصل، أو جرّب تبديل الحالة والعدسة الطبية في وضع «كيف يعمل؟»</text>
+            <text x="340" y="363" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">اضغط على أي جزء من العين للتشريح المفصل، أو عدّل قوة العدسة والإضاءة في وضع «كيف يعمل؟»</text>
           </svg>
         `;
       }
@@ -816,15 +963,33 @@ window.InteractiveAnatomyEngine = (() => {
           hint: 'الغلاف الخارجي المحيط بجسم اليوغلينا.'
         }
       ],
+      getStepScopeLabel(inst) {
+        return inst.state.lightMode === 'night' ? 'وضع الليل (الظلام)' : 'وضع النهار (ضوء الشمس)';
+      },
+      getSteps(inst) {
+        const isNight = inst.state.lightMode === 'night';
+        if (isNight) {
+          return [
+            { title: '1. استمرار الحركة بالسوط ليلاً', desc: 'تواصل اليوغلينا السباحة بنشاط عبر دوران السوط للبحث عن الغذاء أو الضوء.', focusPart: 'flagellum', state: { lightIntensity: 0 } },
+            { title: '2. توقف البناء الضوئي مؤقتاً', desc: 'في غياب ضوء الشمس تخمل البلاستيدات الخضراء وتتوقف عن إنتاج الغذاء ذاتياً.', focusPart: 'chloroplasts', state: { lightIntensity: 0 } },
+            { title: '3. امتصاص المواد العضوية عبر القشيرة', desc: 'تتحول إلى تغذية غير ذاتية (حيوانية) بامتصاص المواد العضوية المذابة عبر القشيرة المرنة.', focusPart: 'pellicle', state: { lightIntensity: 0 } },
+            { title: '4. تنظيم التوازن المائي والتكاثر', desc: 'تطرد الفجوة المتقلصة الماء الزائد باستمرار بينما تنظم النواة العمليات الحيوية والانشطار.', focusPart: 'contractile_vacuole', state: { lightIntensity: 0 } }
+          ];
+        }
+        return [
+          { title: '1. الحركة الموجّهة بالسوط', desc: 'يتحرك السوط في مقدمة الجسم ليدفع اليوغلينا برشاقة في المياه العذبة.', focusPart: 'flagellum', state: { lightIntensity: Math.max(40, inst.state.lightIntensity || 80) } },
+          { title: '2. استشعار الضوء بالبقعة العينية', desc: 'تلتقط البقعة العينية الحمراء أشعة الشمس وتوجه اليوغلينا نحو مصدر الضوء.', focusPart: 'eyespot', state: { lightIntensity: Math.max(60, inst.state.lightIntensity || 80) } },
+          { title: '3. البناء الضوئي نهاراً (صفة نباتية)', desc: 'تنشط البلاستيدات الخضراء وتصنع الغذاء ذاتياً من الماء وCO₂ وتطلق فقاعات الأكسجين.', focusPart: 'chloroplasts', state: { lightIntensity: 100 } },
+          { title: '4. التوازن الأسموزي بالفجوة المتقلصة', desc: 'تجمع الفجوة المتقلصة الماء الزائد الداخل للخلية وتضخه للخارج لحمايتها من الانفجار.', focusPart: 'contractile_vacuole', state: { lightIntensity: Math.max(50, inst.state.lightIntensity || 80) } }
+        ];
+      },
       steps: [
-        { title: 'الحركة الموجّهة بالسوط', desc: 'يتحرك السوط في مقدمة الجسم ليدفع اليوغلينا برشاقة في المياه العذبة.', focusPart: 'flagellum', state: { lightMode: 'day' } },
-        { title: 'استشعار الضوء بالبقعة العينية', desc: 'تلتقط البقعة العينية الحمراء أشعة الشمس وتوجه اليوغلينا نحو الضوء.', focusPart: 'eyespot', state: { lightMode: 'day' } },
-        { title: 'البناء الضوئي نهاراً (صفة نباتية)', desc: 'تنشط البلاستيدات الخضراء في الضوء وتصنع الغذاء ذاتياً وتطلق الأكسجين.', focusPart: 'chloroplasts', state: { lightMode: 'day' } },
-        { title: 'الامتصاص في الظلام (صفة حيوانية)', desc: 'عند غياب الضوء تتوقف البلاستيدات، وتمتص الخلية المواد العضوية الذائبة عبر القشيرة.', focusPart: 'pellicle', state: { lightMode: 'night' } }
+        { title: 'الحركة الموجّهة بالسوط', desc: 'يتحرك السوط في مقدمة الجسم ليدفع اليوغلينا برشاقة في المياه العذبة.', focusPart: 'flagellum', state: { lightMode: 'day', lightIntensity: 80 } }
       ],
-      initialState: () => ({ lightMode: 'day' }),
+      initialState: () => ({ lightMode: 'day', lightIntensity: 80 }),
       renderControls(inst) {
-        const isDay = inst.state.lightMode === 'day';
+        const intensity = Number.isFinite(Number(inst.state.lightIntensity)) ? Number(inst.state.lightIntensity) : (inst.state.lightMode === 'night' ? 0 : 80);
+        const isDay = inst.state.lightMode !== 'night' && intensity >= 20;
         return `
           <div class="anatomy-controls-box">
             <div class="anatomy-ctrl-row">
@@ -834,25 +999,44 @@ window.InteractiveAnatomyEngine = (() => {
                 <button type="button" class="anatomy-chip-btn ${!isDay ? 'active' : ''}" data-act="setLight" data-val="night">🌙 وضع الليل (الظلام)</button>
               </div>
             </div>
+            <div class="anatomy-sliders-grid">
+              <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>شدة الإضاءة المحيطة: <strong>${intensity}%</strong></span>
+                  <input type="number" class="anatomy-num-input" min="0" max="100" step="5" value="${intensity}" data-num-input="lightIntensity" aria-label="شدة الإضاءة">
+                </div>
+                <input type="range" min="0" max="100" step="5" value="${intensity}" data-slider="lightIntensity">
+              </label>
+            </div>
             <div class="anatomy-live-readout" style="border-color:${isDay ? '#16a34a' : '#4f46e5'};">
-              <div><strong>نمط التغذية الحالي:</strong> ${isDay ? '🌿 تغذية ذاتية (نباتية) بالبناء الضوئي' : '🍽️ تغذية غير ذاتية (حيوانية) بامتصاص المواد العضوية'}</div>
+              <div><strong>نمط التغذية الحالي:</strong> ${isDay ? `🌿 تغذية ذاتية (نباتية) — نشاط البناء الضوئي ${intensity}%` : '🍽️ تغذية غير ذاتية (حيوانية) بامتصاص المواد العضوية'}</div>
               <div class="anatomy-readout-badge" style="color:${isDay ? '#15803d' : '#4338ca'};">
-                ${isDay ? 'البقعة العينية تقود الخلية نحو الضوء والبلاستيدات تُنتج الغذاء.' : 'في الظلام تتعطل البلاستيدات وتمتص القشيرة المواد العضوية المذابة في الماء.'}
+                ${isDay ? 'البقعة العينية تقود الخلية نحو الضوء والبلاستيدات تُنتج الغذاء والأكسجين.' : 'في الظلام تتوقف البلاستيدات وتمتص القشيرة المواد العضوية المذابة في الماء.'}
               </div>
             </div>
           </div>
         `;
       },
       handleControl(inst, act, val) {
-        if (act === 'setLight') inst.state.lightMode = val;
+        if (act === 'setLight') {
+          inst.state.lightMode = val;
+          inst.state.lightIntensity = val === 'night' ? 0 : 80;
+          inst.stepIdx = 0;
+        } else if (act === 'lightIntensity') {
+          const v = Math.max(0, Math.min(100, Number(val) || 0));
+          inst.state.lightIntensity = v;
+          inst.state.lightMode = v >= 20 ? 'day' : 'night';
+        }
       },
       renderSvg(inst, pfx) {
-        const isDay = inst.state.lightMode === 'day';
+        const intensity = Number.isFinite(Number(inst.state.lightIntensity)) ? Number(inst.state.lightIntensity) : (inst.state.lightMode === 'night' ? 0 : 80);
+        const isDay = inst.state.lightMode !== 'night' && intensity >= 20;
+        const sunOpacity = Math.max(0.25, intensity / 100).toFixed(2);
         const bgStart = isDay ? '#f0fdf4' : '#0f172a';
         const bgEnd = isDay ? '#dcfce7' : '#1e293b';
         const bodyFill = isDay ? '#bbf7d0' : '#334155';
         const bodyStroke = isDay ? '#15803d' : '#38bdf8';
-        const chloroFill = isDay ? '#16a34a' : '#475569';
+        const chloroFill = isDay ? (intensity >= 65 ? '#16a34a' : '#4ade80') : '#475569';
         const labelColor = isDay ? '#0f172a' : '#f1f5f9';
 
         return `
@@ -868,15 +1052,23 @@ window.InteractiveAnatomyEngine = (() => {
             </defs>
             <rect width="680" height="390" rx="10" fill="url(#${pfx}_ebg)"/>
             <rect x="20" y="14" width="640" height="36" rx="8" fill="${isDay ? '#15803d' : '#3730a3'}"/>
-            <text x="340" y="37" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${isDay ? '☀️ اليوغلينا نهاراً: بناء ضوئي ذاتي (صفة نباتية)' : '🌙 اليوغلينا ليلاً: امتصاص المواد العضوية (صفة حيوانية)'}</text>
+            <text x="340" y="37" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${isDay ? `☀️ اليوغلينا نهاراً (إضاءة ${intensity}%): بناء ضوئي ذاتي` : '🌙 اليوغلينا ليلاً: امتصاص المواد العضوية (صفة حيوانية)'}</text>
 
             ${isDay ? `
-              <!-- Sunlight Rays -->
-              <g pointer-events="none">
-                <circle cx="80" cy="88" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>
+              <!-- Sunlight Rays & O2 output -->
+              <g pointer-events="none" opacity="${sunOpacity}">
+                <circle cx="80" cy="88" r="${18 + Math.round(intensity * 0.08)}" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>
                 <line x1="108" y1="98" x2="175" y2="148" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
                 <line x1="98" y1="115" x2="165" y2="164" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
-                <text x="80" y="126" fill="#b45309" font-size="11" font-weight="800" text-anchor="middle">أشعة الضوء</text>
+                <text x="80" y="128" fill="#b45309" font-size="11" font-weight="800" text-anchor="middle">أشعة الضوء (${intensity}%)</text>
+                ${intensity >= 45 ? `
+                  <circle cx="485" cy="96" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                  <text x="485" y="100" fill="#0369a1" font-size="9" font-weight="900" text-anchor="middle">O₂</text>
+                ` : ''}
+                ${intensity >= 75 ? `
+                  <circle cx="525" cy="82" r="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                  <text x="525" y="86" fill="#0369a1" font-size="9.5" font-weight="900" text-anchor="middle">O₂</text>
+                ` : ''}
               </g>
             ` : `
               <!-- Organic Nutrients in Dark Water -->
@@ -1023,18 +1215,22 @@ window.InteractiveAnatomyEngine = (() => {
           hint: 'منطقة التجاذب والشحنات (+ / -) بين الأيونين في المنتصف.'
         }
       ],
+      getStepScopeLabel() {
+        return 'تفاعل Na + Cl → Na⁺Cl⁻';
+      },
       steps: [
-        { title: '1. ذرتان متعادلتان (Na و Cl)', desc: 'الصوديوم (2,8,1) يمتلك إلكتروناً زائداً، والكلور (2,8,7) ينقصه إلكترون واحد للاستقرار.', focusPart: 'na_nucleus', state: { stage: 1 } },
-        { title: '2. انتقال إلكترون التكافؤ', desc: 'ينتقل إلكترون الغلاف الخارجي من ذرة الصوديوم الفلزية إلى ذرة الكلور اللافلزية.', focusPart: 'valence_electron', state: { stage: 2 } },
-        { title: '3. تكون الأيونات المستقرة (Na⁺ و Cl⁻)', desc: 'يصبح الصوديوم أيوناً موجباً (2,8) والكلور أيون كلوريد سالباً (2,8,8) وكلاهما مستقر.', focusPart: 'cl_outer', state: { stage: 3 } },
-        { title: '4. التجاذب وتكوّن ملح الطعام NaCl', desc: 'تتجاذب الشحنتان المختلفتان بقوة كهربائية لتكوين الرابطة الأيونية في بلورة NaCl.', focusPart: 'ionic_attraction', state: { stage: 4 } }
+        { title: '1. ذرتان متعادلتان (Na و Cl)', desc: 'الصوديوم (2,8,1) يمتلك إلكتروناً زائداً، والكلور (2,8,7) ينقصه إلكترون واحد للاستقرار.', focusPart: 'na_nucleus', state: { stage: 1, transferPct: 0 } },
+        { title: '2. انتقال إلكترون التكافؤ', desc: 'ينتقل إلكترون الغلاف الخارجي من ذرة الصوديوم الفلزية إلى ذرة الكلور اللافلزية.', focusPart: 'valence_electron', state: { stage: 2, transferPct: 45 } },
+        { title: '3. تكون الأيونات المستقرة (Na⁺ و Cl⁻)', desc: 'يصبح الصوديوم أيوناً موجباً (2,8) والكلور أيون كلوريد سالباً (2,8,8) وكلاهما مستقر.', focusPart: 'cl_outer', state: { stage: 3, transferPct: 85 } },
+        { title: '4. التجاذب وتكوّن ملح الطعام NaCl', desc: 'تتجاذب الشحنتان المختلفتان بقوة كهربائية لتكوين الرابطة الأيونية في بلورة NaCl.', focusPart: 'ionic_attraction', state: { stage: 4, transferPct: 100 } }
       ],
-      initialState: () => ({ stage: 2 }),
+      initialState: () => ({ stage: 2, transferPct: 45 }),
       renderControls(inst) {
         const st = inst.state.stage;
+        const pct = Number.isFinite(Number(inst.state.transferPct)) ? Number(inst.state.transferPct) : 45;
         const descMap = {
           1: 'ذرتان متعادلتان كهربائياً: Na (11 إلكترون) و Cl (17 إلكترون).',
-          2: 'انتقال إلكترون التكافؤ الوحيد من غلاف الصوديوم (M) نحو غلاف الكلور الخارجي.',
+          2: `انتقال إلكترون التكافؤ الوحيد من غلاف الصوديوم نحو الكلور (${pct}%).`,
           3: 'تكوّن أيون الصوديوم الموجب Na⁺ (2,8) وأيون الكلوريد السالب Cl⁻ (2,8,8).',
           4: 'نشوء التجاذب الكهروستاتيكي (الرابطة الأيونية) وتكوّن مركب NaCl المستقر.'
         };
@@ -1049,6 +1245,15 @@ window.InteractiveAnatomyEngine = (() => {
                 <button type="button" class="anatomy-chip-btn ${st === 4 ? 'active' : ''}" data-act="setStage" data-val="4">4. الرابطة NaCl</button>
               </div>
             </div>
+            <div class="anatomy-sliders-grid">
+              <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>تقدم انتقال الإلكترون (e⁻): <strong>${pct}%</strong></span>
+                  <input type="number" class="anatomy-num-input" min="0" max="100" step="5" value="${pct}" data-num-input="transferPct" aria-label="تقدم انتقال الإلكترون">
+                </div>
+                <input type="range" min="0" max="100" step="5" value="${pct}" data-slider="transferPct">
+              </label>
+            </div>
             <div class="anatomy-live-readout" style="border-color:#059669;">
               <div class="anatomy-readout-badge" style="color:#047857;">⚛️ ${descMap[st]}</div>
             </div>
@@ -1056,14 +1261,29 @@ window.InteractiveAnatomyEngine = (() => {
         `;
       },
       handleControl(inst, act, val) {
-        if (act === 'setStage') inst.state.stage = Number(val) || 1;
+        if (act === 'setStage') {
+          const st = Math.max(1, Math.min(4, Number(val) || 1));
+          const pctMap = { 1: 0, 2: 45, 3: 85, 4: 100 };
+          inst.state.stage = st;
+          inst.state.transferPct = pctMap[st];
+          inst.stepIdx = st - 1;
+        } else if (act === 'transferPct') {
+          const pct = Math.max(0, Math.min(100, Number(val) || 0));
+          inst.state.transferPct = pct;
+          inst.state.stage = pct < 10 ? 1 : (pct < 75 ? 2 : (pct < 95 ? 3 : 4));
+          inst.stepIdx = inst.state.stage - 1;
+        }
       },
       renderSvg(inst, pfx) {
         const st = inst.state.stage;
-        const naHasOuter = st <= 2;
-        const electronInFlight = st === 2;
-        const clGained = st >= 3;
-        const showBond = st === 4;
+        const pct = Number.isFinite(Number(inst.state.transferPct)) ? Number(inst.state.transferPct) : (st === 1 ? 0 : (st === 2 ? 45 : (st === 3 ? 85 : 100)));
+        const t = pct / 100;
+        const naHasOuter = pct < 75;
+        const clGained = pct >= 75;
+        const showBond = pct >= 95;
+        // Quadratic Bezier P0(273,195), P1(332,96), P2(397,195)
+        const ex = Math.round((1 - t) * (1 - t) * 273 + 2 * (1 - t) * t * 332 + t * t * 397);
+        const ey = Math.round((1 - t) * (1 - t) * 195 + 2 * (1 - t) * t * 96 + t * t * 195);
 
         return `
           <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="100%" style="direction:ltr;display:block;width:100%;height:auto;border-radius:10px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
@@ -1078,13 +1298,13 @@ window.InteractiveAnatomyEngine = (() => {
             </defs>
             <rect width="680" height="390" rx="10" fill="url(#${pfx}_cbg)"/>
             <rect x="20" y="14" width="640" height="36" rx="8" fill="#047857"/>
-            <text x="340" y="37" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">تكوين الرابطة الأيونية في كلوريد الصوديوم (Na + Cl → Na⁺Cl⁻)</text>
+            <text x="340" y="37" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">تكوين الرابطة الأيونية في كلوريد الصوديوم (Na + Cl → Na⁺Cl⁻ • ${pct}%)</text>
 
             <!-- Sodium (Left, cx=165, cy=195) -->
             <g data-anatomy-part="na_shells" class="anat-hotspot" tabindex="0" role="button" aria-label="الأغلفة الداخلية للصوديوم">
               <circle cx="165" cy="195" r="46" fill="none" stroke="#0284c7" stroke-width="2.2"/>
               <circle cx="165" cy="195" r="78" fill="none" stroke="#0284c7" stroke-width="2.2"/>
-              ${naHasOuter ? `<circle cx="165" cy="195" r="108" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="${st === 2 ? '5 4' : 'none'}"/>` : ''}
+              ${naHasOuter ? `<circle cx="165" cy="195" r="108" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="${pct > 10 ? '5 4' : 'none'}" opacity="${Math.max(0.25, 1 - t).toFixed(2)}"/>` : ''}
               <!-- K=2 -->
               <circle cx="165" cy="149" r="5.5" fill="#0284c7"/>
               <circle cx="165" cy="241" r="5.5" fill="#0284c7"/>
@@ -1097,24 +1317,15 @@ window.InteractiveAnatomyEngine = (() => {
 
             <g data-anatomy-part="na_nucleus" class="anat-hotspot" tabindex="0" role="button" aria-label="نواة ذرة الصوديوم">
               <circle cx="165" cy="195" r="24" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/>
-              <text x="165" y="199" fill="#ffffff" font-size="12" font-weight="900" text-anchor="middle">${st >= 3 ? 'Na⁺' : 'Na'}</text>
-              <text class="anat-label" x="165" y="325" fill="#c2410c" font-size="12" font-weight="800" text-anchor="middle">${st >= 3 ? 'أيون الصوديوم Na⁺ (2,8)' : 'ذرة الصوديوم Na (2,8,1)'}</text>
+              <text x="165" y="199" fill="#ffffff" font-size="12" font-weight="900" text-anchor="middle">${clGained ? 'Na⁺' : 'Na'}</text>
+              <text class="anat-label" x="165" y="325" fill="#c2410c" font-size="12" font-weight="800" text-anchor="middle">${clGained ? 'أيون الصوديوم Na⁺ (2,8)' : 'ذرة الصوديوم Na (2,8,1)'}</text>
             </g>
 
-            <!-- Valence Electron (transfers from Na to Cl) -->
+            <!-- Valence Electron (transfers smoothly along arc from Na to Cl) -->
             <g data-anatomy-part="valence_electron" class="anat-hotspot" tabindex="0" role="button" aria-label="إلكترون التكافؤ المنتقل">
-              ${st === 1 ? `
-                <circle cx="273" cy="195" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
-                <text class="anat-label" x="273" y="176" fill="#dc2626" font-size="11" font-weight="800" text-anchor="middle">e⁻ تكافؤ</text>
-              ` : ''}
-              ${electronInFlight ? `
-                <path d="M 273 185 Q 332 105 390 185" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#${pfx}_arrTrans)"/>
-                <circle cx="332" cy="144" r="10" fill="#ef4444" stroke="#fef08a" stroke-width="2.5"/>
-                <text class="anat-label" x="332" y="122" fill="#dc2626" font-size="11.5" font-weight="800" text-anchor="middle">انتقال إلكترون (e⁻)</text>
-              ` : ''}
-              ${clGained ? `
-                <circle cx="397" cy="195" r="9" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
-              ` : ''}
+              ${pct > 5 && pct < 95 ? `<path d="M 273 190 Q 332 96 393 188" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#${pfx}_arrTrans)"/>` : ''}
+              <circle cx="${ex}" cy="${ey}" r="9.5" fill="#ef4444" stroke="#fef08a" stroke-width="2.2"/>
+              <text class="anat-label" x="${ex}" y="${ey - 16}" fill="#dc2626" font-size="11" font-weight="800" text-anchor="middle">${pct < 10 ? 'e⁻ تكافؤ' : (pct < 95 ? `e⁻ (${pct}%)` : 'e⁻ مكتسب')}</text>
             </g>
 
             <!-- Chlorine (Right, cx=505, cy=195) -->
@@ -1226,11 +1437,25 @@ window.InteractiveAnatomyEngine = (() => {
           hint: 'لوحة العينة والمثال الحياتي أسفل الكأس.'
         }
       ],
+      getStepScopeLabel(inst) {
+        const ph = Number(inst.state.ph);
+        return `محلول pH = ${ph}`;
+      },
+      getSteps(inst) {
+        const ph = Number(inst.state.ph);
+        const typeTxt = ph < 7 ? 'وسط حامضي' : (ph === 7 ? 'وسط متعادل تماماً' : 'وسط قاعدي');
+        const ionTxt = ph < 7 ? 'يطغى تركيز أيونات الهيدروجين الموجبة (H⁺) على أيونات (OH⁻).' : (ph === 7 ? 'يتساوى تركيز أيونات الهيدروجين (H⁺) والهيدروكسيد (OH⁻).' : 'يطغى تركيز أيونات الهيدروكسيد السالبة (OH⁻) على أيونات (H⁺).');
+        const litmusTxt = ph < 7 ? 'تتحول ورقة عباد الشمس الزرقاء إلى حمراء، وتبقى الحمراء حمراء.' : (ph === 7 ? 'لا يتغير لون ورقتي عباد الشمس الحمراء أو الزرقاء عند pH = 7.' : 'تتحول ورقة عباد الشمس الحمراء إلى زرقاء، وتبقى الزرقاء زرقاء.');
+        const phenTxt = ph >= 9 ? 'يتحول دليل الفينولفثالين الشفاف إلى اللون الوردي القرمزي (وسط قاعدي قوي).' : 'يبقى دليل الفينولفثالين عديم اللون (شفافاً) في هذه القيمة.';
+        return [
+          { title: `1. موضع pH = ${ph} على المقياس`, desc: `القيمة ${ph} تصنّف المحلول ضمن (${typeTxt}) على مقياس الرقم الهيدروجيني المدرج من 0 إلى 14.`, focusPart: 'ph_bar' },
+          { title: `2. توازن الأيونات عند pH = ${ph}`, desc: ionTxt, focusPart: 'beaker' },
+          { title: `3. استجابة ورقتي عباد الشمس`, desc: litmusTxt, focusPart: 'litmus_strip' },
+          { title: `4. استجابة دليل الفينولفثالين`, desc: phenTxt, focusPart: 'phenolphthalein' }
+        ];
+      },
       steps: [
-        { title: 'الوسط الحامضي القوي (pH = 2)', desc: 'تركيز أيونات H⁺ مرتفع جداً؛ يحمّر ورقة عباد الشمس الزرقاء ويبقى الفينولفثالين عديم اللون.', focusPart: 'litmus_strip', state: { ph: 2 } },
-        { title: 'نقطة التعادل (pH = 7)', desc: 'يتساوى تركيز H⁺ مع OH⁻ كما في الماء المقطر؛ لا يتغير لون أي من الدلائل.', focusPart: 'beaker', state: { ph: 7 } },
-        { title: 'الوسط القاعدي (pH = 11)', desc: 'يطغى أيون OH⁻؛ يزرقّ ورقة عباد الشمس الحمراء ويتحوّل الفينولفثالين إلى الوردي القرمزي.', focusPart: 'phenolphthalein', state: { ph: 11 } },
-        { title: 'قراءة شريط الـ pH الكامل', desc: 'يُمكّن الشريط الملون من المقارنة السريعة لقوة الحامض أو القاعدة وتحديد المادة.', focusPart: 'ph_bar', state: { ph: 13 } }
+        { title: 'قراءة شريط الـ pH الكامل', desc: 'يُمكّن الشريط الملون من المقارنة السريعة لقوة الحامض أو القاعدة وتحديد المادة.', focusPart: 'ph_bar' }
       ],
       initialState: () => ({ ph: 2 }),
       renderControls(inst) {
@@ -1249,13 +1474,18 @@ window.InteractiveAnatomyEngine = (() => {
           <div class="anatomy-controls-box">
             <div class="anatomy-sliders-grid">
               <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
-                <span>قيمة الرقم الهيدروجيني (pH): <strong>${ph}</strong> (${info})</span>
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>قيمة الرقم الهيدروجيني (pH): <strong>${ph}</strong> (${info})</span>
+                  <input type="number" class="anatomy-num-input" min="0" max="14" step="1" value="${ph}" data-num-input="ph" aria-label="قيمة pH">
+                </div>
                 <input type="range" min="0" max="14" step="1" value="${ph}" data-slider="ph">
               </label>
             </div>
             <div class="anatomy-ctrl-row">
-              <span class="anatomy-ctrl-label">عينات سريعة:</span>
+              <span class="anatomy-ctrl-label">تعديل تدريجي وعينات سريعة:</span>
               <div class="anatomy-btn-group">
+                <button type="button" class="anatomy-chip-btn" data-act="shiftPh" data-val="-1">➖ حامضية (-1)</button>
+                <button type="button" class="anatomy-chip-btn" data-act="shiftPh" data-val="1">➕ قاعدية (+1)</button>
                 ${samples.map(([v, lbl]) => `
                   <button type="button" class="anatomy-chip-btn ${ph === v ? 'active' : ''}" data-act="setPh" data-val="${v}">${lbl}</button>
                 `).join('')}
@@ -1269,7 +1499,12 @@ window.InteractiveAnatomyEngine = (() => {
         `;
       },
       handleControl(inst, act, val) {
-        if (act === 'setPh' || act === 'ph') inst.state.ph = Math.max(0, Math.min(14, Number(val)));
+        if (act === 'setPh' || act === 'ph') {
+          const parsed = Number(val);
+          inst.state.ph = Math.max(0, Math.min(14, Math.round(Number.isFinite(parsed) ? parsed : 7)));
+        } else if (act === 'shiftPh') {
+          inst.state.ph = Math.max(0, Math.min(14, Number(inst.state.ph) + (Number(val) || 0)));
+        }
       },
       renderSvg(inst, pfx) {
         const ph = inst.state.ph;
@@ -1470,11 +1705,71 @@ window.InteractiveAnatomyEngine = (() => {
         const usedRoles = new Set(wordObj.letters.map(l => l.role));
         return this.parts.filter(p => usedRoles.has(p.id));
       },
+      getStepScopeLabel(inst) {
+        if (inst.state.subTab === 'syntax') {
+          const sent = ARABIC_SYNTAX_SENTENCES[inst.state.sentenceId] || ARABIC_SYNTAX_SENTENCES.asmaa5;
+          return `إعراب: ${sent.sentence}`;
+        }
+        const wordObj = ARABIC_MORPH_WORDS[inst.state.wordId] || ARABIC_MORPH_WORDS.istaghfara;
+        return `وزن: ${wordObj.word} (${wordObj.weight})`;
+      },
+      getSteps(inst) {
+        const st = inst.state;
+        if (st.subTab === 'syntax') {
+          const sent = ARABIC_SYNTAX_SENTENCES[st.sentenceId] || ARABIC_SYNTAX_SENTENCES.asmaa5;
+          return sent.tokens.map((tok, i) => ({
+            title: `${i + 1}. تحليل «${tok.text}» (${tok.roleTitle})`,
+            desc: `${tok.irab} العلامة: ${tok.sign}.`,
+            focusPart: tok.id
+          }));
+        }
+        const wordObj = ARABIC_MORPH_WORDS[st.wordId] || ARABIC_MORPH_WORDS.istaghfara;
+        const steps = [
+          {
+            title: `1. عزل حروف الجذر الأصلية في «${wordObj.word}»`,
+            desc: `${wordObj.ruleTitle}: نحدّد الحروف الأصلية المقابلة لـ (ف، ع، ل) باللون الأخضر.`,
+            focusPart: 'root_fa',
+            state: { isolateRoot: true }
+          }
+        ];
+        const hasExtra = wordObj.letters.some(l => l.role === 'extra_letters');
+        const hasDeleted = wordObj.letters.some(l => l.role === 'deleted_letter');
+        if (hasExtra) {
+          const extras = wordObj.letters.filter(l => l.role === 'extra_letters').map(l => l.ch).join('، ');
+          steps.push({
+            title: `2. إنزال أحرف الزيادة (${extras})`,
+            desc: 'الحروف الزائدة من «سألتمونيها» تنزل بلفظها وحركاتها في الميزان الصرفي باللون البنفسجي.',
+            focusPart: 'extra_letters',
+            state: { isolateRoot: false }
+          });
+        }
+        if (hasDeleted) {
+          steps.push({
+            title: '2. تطبيق قاعدة الحذف الصرفي',
+            desc: 'ما يُحذف من أصل الكلمة يُحذف ما يقابله تماماً في الميزان الصرفي.',
+            focusPart: 'deleted_letter',
+            state: { isolateRoot: false }
+          });
+        }
+        const ayn = wordObj.letters.find(l => l.role === 'root_ayn');
+        if (ayn) {
+          steps.push({
+            title: `${steps.length + 1}. مطابقة الحركات لعين الكلمة (${ayn.ch} ⇠ ${ayn.w})`,
+            desc: `${ayn.note} تُنقل الحركات والسكنات بدقة إلى الميزان الصرفي.`,
+            focusPart: 'root_ayn',
+            state: { isolateRoot: false }
+          });
+        }
+        steps.push({
+          title: `${steps.length + 1}. الوزن الصرفي النهائي: ${wordObj.word} ⇠ ${wordObj.weight}`,
+          desc: wordObj.summary,
+          focusPart: 'final_weight',
+          state: { isolateRoot: false }
+        });
+        return steps;
+      },
       steps: [
-        { title: '1. وزن الثلاثي المجرد (كَتَبَ = فَعَلَ)', desc: 'نُقابل الحروف الثلاثة الأصلية بحروف الميزان (ف، ع، ل) مع الحركات.', focusPart: 'root_fa', state: { subTab: 'morphology', wordId: 'kataba' } },
-        { title: '2. وزن المزيد (اِسْتَغْفَرَ = اِسْتَفْعَلَ)', desc: 'نُبقي حروف الجذر (ف، ع، ل) وننزل حروف الزيادة (ا، س، ت) بلفظها.', focusPart: 'extra_letters', state: { subTab: 'morphology', wordId: 'istaghfara' } },
-        { title: '3. الحذف في الميزان (قِفْ = عِلْ)', desc: 'إذا حُذفت الواو (فاء الكلمة) من أصل (وَقَفَ)، حُذفت الفاء من الميزان.', focusPart: 'deleted_letter', state: { subTab: 'morphology', wordId: 'qif' } },
-        { title: '4. تشريح الجملة والإعراب الفرعي', desc: 'ننقر على كل كلمة في «جاءَ أخوكَ مسروراً» لربط الفعل والفاعل والمضاف والحال.', focusPart: 'tok_2', state: { subTab: 'syntax', sentenceId: 'asmaa5' } }
+        { title: 'وزن المزيد (اِسْتَغْفَرَ = اِسْتَفْعَلَ)', desc: 'نُبقي حروف الجذر (ف، ع، ل) وننزل حروف الزيادة (ا، س، ت) بلفظها.', focusPart: 'extra_letters' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -1483,7 +1778,8 @@ window.InteractiveAnatomyEngine = (() => {
         return {
           subTab: startSyntax ? 'syntax' : 'morphology',
           wordId: 'istaghfara',
-          sentenceId
+          sentenceId,
+          isolateRoot: false
         };
       },
       renderControls(inst) {
@@ -1509,6 +1805,11 @@ window.InteractiveAnatomyEngine = (() => {
                   `).join('')}
                 </div>
               </div>
+              <div class="anatomy-ctrl-row">
+                <button type="button" class="anatomy-toggle-btn ${st.isolateRoot ? 'active' : ''}" data-act="toggleIsolateRoot">
+                  🌱 ${st.isolateRoot ? 'إظهار حروف الزيادة والحذف كاملة' : 'عزل حروف الجذر الأصلية فقط (ف ع ل)'}
+                </button>
+              </div>
               <div class="anatomy-live-readout" style="border-color:#b45309;">
                 <div><strong>${wordObj.word} ← ${wordObj.weight}</strong> (${wordObj.ruleTitle})</div>
                 <div class="anatomy-readout-badge" style="color:#92400e;">${wordObj.summary}</div>
@@ -1533,16 +1834,23 @@ window.InteractiveAnatomyEngine = (() => {
       handleControl(inst, act, val) {
         if (act === 'setSubTab') {
           inst.state.subTab = val;
+          inst.state.isolateRoot = false;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         } else if (act === 'setWord') {
           inst.state.wordId = val;
+          inst.state.isolateRoot = false;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         } else if (act === 'setSentence') {
           inst.state.sentenceId = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
+        } else if (act === 'toggleIsolateRoot') {
+          inst.state.isolateRoot = !inst.state.isolateRoot;
         }
       },
       findPartInfo(inst, partId) {
@@ -1648,13 +1956,14 @@ window.InteractiveAnatomyEngine = (() => {
           const x = startX + rtlIdx * (boxW + gap);
           const isExtra = lt.role === 'extra_letters';
           const isDeleted = Boolean(lt.deleted);
+          const isDimmed = Boolean(st.isolateRoot && (isExtra || isDeleted));
           const fillTop = isDeleted ? '#fee2e2' : (isExtra ? '#f3e8ff' : '#dcfce7');
           const strokeTop = isDeleted ? '#dc2626' : (isExtra ? '#7e22ce' : '#16a34a');
           const textTop = isDeleted ? '#991b1b' : (isExtra ? '#6b21a8' : '#166534');
           const tag = isDeleted ? 'محذوف' : (isExtra ? 'زائد' : 'أصلي');
 
           return `
-            <g data-anatomy-part="${lt.role}" class="anat-hotspot" tabindex="0" role="button" aria-label="${escAttr(lt.label)}">
+            <g data-anatomy-part="${lt.role}" class="anat-hotspot" tabindex="0" role="button" aria-label="${escAttr(lt.label)}" opacity="${isDimmed ? '0.24' : '1'}">
               <!-- Top: Word letter -->
               <rect x="${x}" y="82" width="${boxW}" height="74" rx="10" fill="${fillTop}" stroke="${strokeTop}" stroke-width="2.5" stroke-dasharray="${isDeleted ? '5 4' : 'none'}"/>
               <text x="${x + boxW / 2}" y="124" fill="${textTop}" font-size="24" font-weight="900" text-anchor="middle">${lt.ch}</text>
@@ -1843,11 +2152,53 @@ window.InteractiveAnatomyEngine = (() => {
         const list = (inst.state.subTab === 'linear') ? this.linearParts : this.parts;
         return list.find(p => p.id === partId) || this.parts.find(p => p.id === partId) || null;
       },
+      getStepScopeLabel(inst) {
+        const st = inst.state;
+        if (st.subTab === 'linear') {
+          return `الدالة الخطية (m=${st.m}, b=${st.b})`;
+        }
+        const names = {
+          reflect_x: 'انعكاس حول X',
+          reflect_y: 'انعكاس حول Y',
+          rotate_90: 'دوران 90°',
+          rotate_180: 'دوران 180°',
+          rotate_270: 'دوران 270°',
+          translate: `انسحاب (${st.dx}, ${st.dy})`
+        };
+        return names[st.transformType] || 'التحويلات الهندسية';
+      },
+      getSteps(inst) {
+        const st = inst.state;
+        if (st.subTab === 'linear') {
+          const m = Number(st.m);
+          const b = Number(st.b);
+          const dirText = m > 0 ? 'موجب (يصعد يميناً)' : (m < 0 ? 'سالب (يهبط يميناً)' : 'صفري (أفقي يوازي X)');
+          return [
+            { title: `1. نقطة الأصل (0, 0) والمحوران`, desc: 'يتعامد محور السينات الأفقي (X) ومحور الصادات العمودي (Y) في نقطة الأصل لتحديد مواقع النقاط.', focusPart: 'origin' },
+            { title: `2. تعيين المقطع الصادي (0, ${b})`, desc: `نبدأ برسم النقطة الأولى على محور الصادات عند y = ${b} لأن x = 0 دائماً على هذا المحور.`, focusPart: 'y_intercept' },
+            { title: `3. مثلث الميل (m = ${m})`, desc: `الميل ${dirText}: من النقطة (0, ${b}) نتحرك Δx = 1 أفقياً و Δy = ${m} عمودياً لتحديد النقطة الثانية.`, focusPart: 'slope_tri' },
+            { title: `4. رسم المستقيم وجدول القيم`, desc: `بمدّ الخط الواصل بين النقطتين نحصل على التمثيل البياني الكامل للمعادلة المطابق لجدول القيم.`, focusPart: 'line_graph' }
+          ];
+        }
+        const tt = st.transformType || 'reflect_x';
+        const ruleDesc = {
+          reflect_x: `في الانعكاس حول محور السينات (X) يثبت الإحداثي السيني وتُعكس إشارة الصادي: (x, y) ← (x, -y).`,
+          reflect_y: `في الانعكاس حول محور الصادات (Y) يثبت الإحداثي الصادي وتُعكس إشارة السيني: (x, y) ← (-x, y).`,
+          rotate_90: `في الدوران بزاوية 90° عكس عقارب الساعة حول الأصل (0,0) تتحول النقطة (x, y) إلى (-y, x).`,
+          rotate_180: `في الدوران بزاوية 180° حول نقطة الأصل (0,0) تنعكس إشارتا الإحداثيين معاً: (x, y) ← (-x, -y).`,
+          rotate_270: `في الدوران بزاوية 270° عكس عقارب الساعة حول الأصل تتحول النقطة (x, y) إلى (y, -x).`,
+          translate: `في الانسحاب بمقدار (dx=${st.dx}, dy=${st.dy}) نجمع الإزاحة الأفقية مع x والعمودية مع y: (x+${st.dx}, y+${st.dy}).`
+        };
+        const axisFocus = tt === 'reflect_x' ? 'x_axis' : (tt === 'reflect_y' ? 'y_axis' : 'origin');
+        return [
+          { title: `1. المثلث الأصلي ABC (A = (${st.px}, ${st.py}))`, desc: 'نبدأ بتحديد رؤوس المثلث الأصلي A و B و C على الشبكة الإحداثية.', focusPart: 'original_shape', state: { animProgress: 0 } },
+          { title: '2. تطبيق قاعدة التحويل الهندسي', desc: ruleDesc[tt] || '', focusPart: axisFocus, state: { animProgress: 45 } },
+          { title: '3. انتقال الرؤوس مع الحفاظ على التطابق', desc: 'تتحرك جميع الرؤوس بالقاعدة نفسها فتبقى أطوال الأضلاع وقياسات الزوايا متطابقة تماماً.', focusPart: 'transformed_shape', state: { animProgress: 80 } },
+          { title: '4. الصورة النهائية ومقارنة الإحداثيات', desc: 'اكتمال الصورة A\'B\'C\' مع إمكانية تحريك إحداثيات A أو منزلق التقدم يدوياً للملاحظة الفورية.', focusPart: 'transformed_shape', state: { animProgress: 100 } }
+        ];
+      },
       steps: [
-        { title: '1. الانعكاس حول محور السينات Rx', desc: 'يثبت الإحداثي السيني وتُعكس إشارة الإحداثي الصادي: (x, y) ← (x, -y).', focusPart: 'transformed_shape', state: { subTab: 'transforms', transformType: 'reflect_x', px: 1, py: 1 } },
-        { title: '2. الانعكاس حول محور الصادات Ry', desc: 'يثبت الإحداثي الصادي وتُعكس إشارة الإحداثي السيني: (x, y) ← (-x, y).', focusPart: 'y_axis', state: { subTab: 'transforms', transformType: 'reflect_y', px: 1, py: 1 } },
-        { title: '3. الدوران 90° والانسحاب في المستوي', desc: 'الدوران 90° عكس عقارب الساعة يحوّل (x, y) إلى (-y, x) مع الحفاظ على التطابق.', focusPart: 'origin', state: { subTab: 'transforms', transformType: 'rotate_90', px: 1, py: 1 } },
-        { title: '4. الدالة الخطية والميل (y = mx + b)', desc: 'نبدأ بتعيين المقطع الصادي (0, b) ثم نتحرك خطوة أفقية Δx=1 وصعوداً/نزولاً بمقدار الميل m.', focusPart: 'slope_tri', state: { subTab: 'linear', m: 2, b: -1 } }
+        { title: 'الانعكاس حول محور السينات Rx', desc: 'يثبت الإحداثي السيني وتُعكس إشارة الإحداثي الصادي: (x, y) ← (x, -y).', focusPart: 'transformed_shape' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -1861,13 +2212,15 @@ window.InteractiveAnatomyEngine = (() => {
           dx: 2,
           dy: -2,
           m: 1,
-          b: 1
+          b: 1,
+          animProgress: 100
         };
       },
       renderControls(inst) {
         const st = inst.state;
         const isLinear = st.subTab === 'linear';
         if (!isLinear) {
+          const animPct = Number.isFinite(Number(st.animProgress)) ? Number(st.animProgress) : 100;
           const pts = [
             { lbl: 'A', x: st.px, y: st.py },
             { lbl: 'B', x: st.px + 2, y: st.py },
@@ -1914,21 +2267,40 @@ window.InteractiveAnatomyEngine = (() => {
                 </div>
               </div>
               <div class="anatomy-sliders-grid">
+                <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                  <div class="anatomy-slider-head">
+                    <span data-slider-label>تقدم التحويل الهندسي: <strong>${animPct}%</strong></span>
+                    <input type="number" class="anatomy-num-input" min="0" max="100" step="10" value="${animPct}" data-num-input="animProgress" aria-label="تقدم التحويل">
+                  </div>
+                  <input type="range" min="0" max="100" step="10" value="${animPct}" data-slider="animProgress">
+                </label>
                 <label class="anatomy-slider-item">
-                  <span>إحداثي الرأس A (x): <strong dir="ltr">${st.px}</strong></span>
+                  <div class="anatomy-slider-head">
+                    <span data-slider-label>إحداثي الرأس A (x): <strong dir="ltr">${st.px}</strong></span>
+                    <input type="number" class="anatomy-num-input" min="-3" max="3" step="1" value="${st.px}" data-num-input="px" aria-label="إحداثي x">
+                  </div>
                   <input type="range" min="-3" max="3" step="1" value="${st.px}" data-slider="px">
                 </label>
                 <label class="anatomy-slider-item">
-                  <span>إحداثي الرأس A (y): <strong dir="ltr">${st.py}</strong></span>
+                  <div class="anatomy-slider-head">
+                    <span data-slider-label>إحداثي الرأس A (y): <strong dir="ltr">${st.py}</strong></span>
+                    <input type="number" class="anatomy-num-input" min="-3" max="3" step="1" value="${st.py}" data-num-input="py" aria-label="إحداثي y">
+                  </div>
                   <input type="range" min="-3" max="3" step="1" value="${st.py}" data-slider="py">
                 </label>
                 ${st.transformType === 'translate' ? `
                   <label class="anatomy-slider-item">
-                    <span>إزاحة أفقية (dx): <strong dir="ltr">${st.dx}</strong></span>
+                    <div class="anatomy-slider-head">
+                      <span data-slider-label>إزاحة أفقية (dx): <strong dir="ltr">${st.dx}</strong></span>
+                      <input type="number" class="anatomy-num-input" min="-3" max="3" step="1" value="${st.dx}" data-num-input="dx" aria-label="إزاحة dx">
+                    </div>
                     <input type="range" min="-3" max="3" step="1" value="${st.dx}" data-slider="dx">
                   </label>
                   <label class="anatomy-slider-item">
-                    <span>إزاحة عمودية (dy): <strong dir="ltr">${st.dy}</strong></span>
+                    <div class="anatomy-slider-head">
+                      <span data-slider-label>إزاحة عمودية (dy): <strong dir="ltr">${st.dy}</strong></span>
+                      <input type="number" class="anatomy-num-input" min="-3" max="3" step="1" value="${st.dy}" data-num-input="dy" aria-label="إزاحة dy">
+                    </div>
                     <input type="range" min="-3" max="3" step="1" value="${st.dy}" data-slider="dy">
                   </label>
                 ` : ''}
@@ -1957,11 +2329,17 @@ window.InteractiveAnatomyEngine = (() => {
             </div>
             <div class="anatomy-sliders-grid">
               <label class="anatomy-slider-item">
-                <span>الميل (m): <strong dir="ltr">${mVal}</strong></span>
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>الميل (m): <strong dir="ltr">${mVal}</strong></span>
+                  <input type="number" class="anatomy-num-input" min="-3" max="3" step="0.5" value="${mVal}" data-num-input="m" aria-label="الميل m">
+                </div>
                 <input type="range" min="-3" max="3" step="0.5" value="${mVal}" data-slider="m">
               </label>
               <label class="anatomy-slider-item">
-                <span>المقطع الصادي (b): <strong dir="ltr">${bVal}</strong></span>
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>المقطع الصادي (b): <strong dir="ltr">${bVal}</strong></span>
+                  <input type="number" class="anatomy-num-input" min="-4" max="4" step="1" value="${bVal}" data-num-input="b" aria-label="المقطع الصادي b">
+                </div>
                 <input type="range" min="-4" max="4" step="1" value="${bVal}" data-slider="b">
               </label>
             </div>
@@ -1975,12 +2353,26 @@ window.InteractiveAnatomyEngine = (() => {
       handleControl(inst, act, val) {
         if (act === 'setSubTab') {
           inst.state.subTab = val;
+          inst.state.animProgress = 100;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         } else if (act === 'setTransform') {
           inst.state.transformType = val;
-        } else if (act === 'px' || act === 'py' || act === 'dx' || act === 'dy' || act === 'm' || act === 'b') {
-          inst.state[act] = Number(val);
+          inst.state.animProgress = 100;
+          inst.stepIdx = 0;
+        } else if (act === 'px' || act === 'py' || act === 'dx' || act === 'dy') {
+          const parsed = Number(val);
+          inst.state[act] = Math.max(-3, Math.min(3, Math.round(Number.isFinite(parsed) ? parsed : 0)));
+        } else if (act === 'm') {
+          const parsed = Number(val);
+          inst.state.m = Math.max(-3, Math.min(3, Number.isFinite(parsed) ? parsed : 1));
+        } else if (act === 'b') {
+          const parsed = Number(val);
+          inst.state.b = Math.max(-4, Math.min(4, Math.round(Number.isFinite(parsed) ? parsed : 0)));
+        } else if (act === 'animProgress') {
+          const parsed = Number(val);
+          inst.state.animProgress = Math.max(0, Math.min(100, Math.round(Number.isFinite(parsed) ? parsed : 100)));
         }
       },
       renderSvg(inst, pfx) {
@@ -2087,6 +2479,8 @@ window.InteractiveAnatomyEngine = (() => {
         }
 
         // Transforms SVG
+        const animPct = Number.isFinite(Number(st.animProgress)) ? Number(st.animProgress) : 100;
+        const tAnim = Math.max(0, Math.min(1, animPct / 100));
         const origPts = [
           { lbl: 'A', x: st.px, y: st.py },
           { lbl: 'B', x: st.px + 2, y: st.py },
@@ -2100,12 +2494,26 @@ window.InteractiveAnatomyEngine = (() => {
           if (st.transformType === 'rotate_270') return [y, -x];
           return [x + st.dx, y + st.dy];
         };
+        const mapAnimPt = (x, y) => {
+          if (st.transformType === 'reflect_x') return [x, +(y * (1 - 2 * tAnim)).toFixed(2)];
+          if (st.transformType === 'reflect_y') return [+(x * (1 - 2 * tAnim)).toFixed(2), y];
+          if (st.transformType === 'rotate_90' || st.transformType === 'rotate_180' || st.transformType === 'rotate_270') {
+            const targetAngle = st.transformType === 'rotate_90' ? Math.PI / 2 : (st.transformType === 'rotate_180' ? Math.PI : 1.5 * Math.PI);
+            const th = targetAngle * tAnim;
+            return [+(x * Math.cos(th) - y * Math.sin(th)).toFixed(2), +(x * Math.sin(th) + y * Math.cos(th)).toFixed(2)];
+          }
+          return [+(x + st.dx * tAnim).toFixed(2), +(y + st.dy * tAnim).toFixed(2)];
+        };
         const imgPts = origPts.map(p => {
           const [nx, ny] = mapPt(p.x, p.y);
           return { lbl: p.lbl + "'", x: nx, y: ny };
         });
+        const animPts = origPts.map(p => {
+          const [ax, ay] = mapAnimPt(p.x, p.y);
+          return { lbl: p.lbl + "'", x: ax, y: ay };
+        });
         const origPoly = origPts.map(p => `${gx(p.x)},${gy(p.y)}`).join(' ');
-        const imgPoly = imgPts.map(p => `${gx(p.x)},${gy(p.y)}`).join(' ');
+        const imgPoly = animPts.map(p => `${gx(p.x)},${gy(p.y)}`).join(' ');
 
         const titleByType = {
           reflect_x: 'الانعكاس حول محور السينات (x, y) ← (x, -y)',
@@ -2150,7 +2558,7 @@ window.InteractiveAnatomyEngine = (() => {
             </g>
 
             <!-- Guide connector for vertex A -> A' -->
-            <line x1="${gx(origPts[0].x)}" y1="${gy(origPts[0].y)}" x2="${gx(imgPts[0].x)}" y2="${gy(imgPts[0].y)}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" pointer-events="none"/>
+            <line x1="${gx(origPts[0].x)}" y1="${gy(origPts[0].y)}" x2="${gx(animPts[0].x)}" y2="${gy(animPts[0].y)}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" pointer-events="none"/>
 
             <!-- Original Shape -->
             <g data-anatomy-part="original_shape" class="anat-hotspot" tabindex="0" role="button" aria-label="الشكل الأصلي ABC">
@@ -2164,7 +2572,7 @@ window.InteractiveAnatomyEngine = (() => {
             <!-- Transformed Shape -->
             <g data-anatomy-part="transformed_shape" class="anat-hotspot" tabindex="0" role="button" aria-label="الصورة الناتجة">
               <polygon points="${imgPoly}" fill="rgba(126,34,206,0.24)" stroke="#7e22ce" stroke-width="3" stroke-dasharray="5 3"/>
-              ${imgPts.map(p => `
+              ${animPts.map(p => `
                 <circle cx="${gx(p.x)}" cy="${gy(p.y)}" r="4.5" fill="#7e22ce"/>
                 <text class="anat-label" x="${gx(p.x) + 7}" y="${gy(p.y) + 12}" fill="#6b21a8" font-size="10.5" font-weight="900">${p.lbl}</text>
               `).join('')}
@@ -2267,11 +2675,50 @@ window.InteractiveAnatomyEngine = (() => {
           hint: 'الدائرة العليا للأسطوانة أو الرأس العلوي والضلع المائل في المخروط والهرم.'
         }
       ],
+      getStepScopeLabel(inst) {
+        const labels = { cylinder: 'الأسطوانة القائمة', cone: 'المخروط القائم', pyramid: 'الهرم الرباعي المنتظم' };
+        return labels[inst.state.solidType] || labels.cylinder;
+      },
+      getSteps(inst) {
+        const { solidType, r, h } = inst.state;
+        const pi = 3.14;
+        if (solidType === 'cone') {
+          const l = Math.sqrt(r * r + h * h);
+          const la = (pi * r * l).toFixed(1);
+          const ta = (pi * r * l + pi * r * r).toFixed(1);
+          const vol = ((pi * r * r * h) / 3).toFixed(1);
+          return [
+            { title: `1. القاعدة الدائرية للمخروط (r = ${r} cm)`, desc: `للمخروط قاعدة دائرية واحدة فقط مساحتها πr² ≈ ${(pi * r * r).toFixed(1)} cm².`, focusPart: 'base', state: { unfold: 0 } },
+            { title: `2. الارتفاع العمودي (h = ${h}) والجانبي (l ≈ ${l.toFixed(2)})`, desc: 'يُحسب الارتفاع الجانبي l من نظرية فيثاغورس l = √(r² + h²)، ونستخدم h للحجم و l للمساحة الجانبية.', focusPart: 'apex_top', state: { unfold: 30 } },
+            { title: '3. فرد شبكة المخروط إلى قطاع دائري', desc: `عند فرد السطح الجانبي يتكون قطاع دائري مساحته الجانبية L.A = πrl ≈ ${la} cm².`, focusPart: 'lateral_face', state: { unfold: 100 } },
+            { title: '4. المساحة الكلية والحجم للمخروط', desc: `المساحة السطحية الكلية T.A ≈ ${ta} cm²، والحجم V = ⅓πr²h ≈ ${vol} cm³ (ثلث الأسطوانة).`, focusPart: 'height_h', state: { unfold: 100 } }
+          ];
+        }
+        if (solidType === 'pyramid') {
+          const a = r;
+          const l = Math.sqrt((a / 2) * (a / 2) + h * h);
+          const la = (2 * a * l).toFixed(1);
+          const ta = (2 * a * l + a * a).toFixed(1);
+          const vol = ((a * a * h) / 3).toFixed(1);
+          return [
+            { title: `1. القاعدة المربعة للهرم (a = ${a} cm)`, desc: `قاعدة الهرم الرباعي المنتظم مربع مساحته a² = ${a * a} cm² ومحيطه 4a = ${4 * a} cm.`, focusPart: 'base', state: { unfold: 0 } },
+            { title: `2. الارتفاع العمودي (h = ${h}) والجانبي (l ≈ ${l.toFixed(2)})`, desc: 'يتوسط الارتفاع العمودي القاعدةَ إلى القمة، والارتفاع الجانبي l = √((a/2)² + h²) يمثل ارتفاع كل مثلث جانبي.', focusPart: 'apex_top', state: { unfold: 30 } },
+            { title: '3. فرد شبكة الهرم (مربع + 4 مثلثات)', desc: `تنفرد الأوجه الجانبية إلى 4 مثلثات متطابقة مجموع مساحتها الجانبية L.A = 2al ≈ ${la} cm².`, focusPart: 'lateral_face', state: { unfold: 100 } },
+            { title: '4. المساحة الكلية والحجم للهرم', desc: `المساحة الكلية T.A = L.A + a² ≈ ${ta} cm²، والحجم V = ⅓a²h ≈ ${vol} cm³.`, focusPart: 'height_h', state: { unfold: 100 } }
+          ];
+        }
+        const la = (2 * pi * r * h).toFixed(1);
+        const ta = (2 * pi * r * h + 2 * pi * r * r).toFixed(1);
+        const vol = (pi * r * r * h).toFixed(1);
+        return [
+          { title: `1. القاعدتان الدائريتان للأسطوانة (r = ${r} cm)`, desc: `للاسطوانة قاعدتان دائريتان متطابقتان مساحة الواحدة πr² ≈ ${(pi * r * r).toFixed(1)} cm².`, focusPart: 'dim_r', state: { unfold: 0 } },
+          { title: '2. بدء تفكيك الأسطوانة والفرد التدريجي', desc: `عند البدء بفرد السطح الجانبي تبتعد القاعدتان ويظهر الارتفاع h = ${h} cm.`, focusPart: 'height_h', state: { unfold: 35 } },
+          { title: '3. شبكة الأسطوانة المفرودة (2D Net)', desc: `ينفرد السطح الجانبي إلى مستطيل عرضه يساوي محيط القاعدة 2πr ≈ ${(2 * pi * r).toFixed(1)} cm وارتفاعه ${h} cm.`, focusPart: 'lateral_face', state: { unfold: 100 } },
+          { title: '4. القوانين الحسابية بالأبعاد الحالية', desc: `الجانبية L.A ≈ ${la} cm² | الكلية T.A ≈ ${ta} cm² | الحجم V = πr²h ≈ ${vol} cm³.`, focusPart: 'base', state: { unfold: 100 } }
+        ];
+      },
       steps: [
-        { title: '1. الأسطوانة الدائرية القائمة (3D)', desc: 'مجسم له قاعدتان دائريتان متوازيتان متطابقتان، حجمه V = πr²h.', focusPart: 'dim_r', state: { solidType: 'cylinder', unfold: 0, r: 4, h: 6 } },
-        { title: '2. فرد شبكة الأسطوانة (2D Net)', desc: 'تُفرد الأسطوانة إلى مستطيل أبعاده (2πr × h) ودائرتين متطابقتين.', focusPart: 'lateral_face', state: { solidType: 'cylinder', unfold: 100, r: 4, h: 6 } },
-        { title: '3. المخروط الدائري القائم وفرده', desc: 'حجمه ثلث حجم الأسطوانة المشتركة معه بالقاعدة والارتفاع، وشبكته قطاع دائري + دائرة.', focusPart: 'apex_top', state: { solidType: 'cone', unfold: 100, r: 4, h: 6 } },
-        { title: '4. الهرم الرباعي المنتظم وشبكته', desc: 'قاعدته مربع (a²) وأوجهه الجانبية 4 مثلثات متطابقة ارتفاعها الجانبي l.', focusPart: 'base', state: { solidType: 'pyramid', unfold: 100, r: 4, h: 6 } }
+        { title: 'الأسطوانة الدائرية القائمة (3D)', desc: 'مجسم له قاعدتان دائريتان متوازيتان متطابقتان، حجمه V = πr²h.', focusPart: 'dim_r' }
       ],
       initialState: () => ({ solidType: 'cylinder', unfold: 0, r: 4, h: 6 }),
       renderControls(inst) {
@@ -2321,15 +2768,24 @@ window.InteractiveAnatomyEngine = (() => {
             </div>
             <div class="anatomy-sliders-grid">
               <label class="anatomy-slider-item">
-                <span>نسبة الفرد: <strong>${unfold}%</strong></span>
-                <input type="range" min="0" max="100" step="25" value="${unfold}" data-slider="unfold">
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>نسبة الفرد: <strong>${unfold}%</strong></span>
+                  <input type="number" class="anatomy-num-input" min="0" max="100" step="5" value="${unfold}" data-num-input="unfold" aria-label="نسبة الفرد">
+                </div>
+                <input type="range" min="0" max="100" step="5" value="${unfold}" data-slider="unfold">
               </label>
               <label class="anatomy-slider-item">
-                <span>${solidType === 'pyramid' ? 'طول ضلع القاعدة (a)' : 'نصف القطر (r)'}: <strong>${r} cm</strong></span>
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>${solidType === 'pyramid' ? 'طول ضلع القاعدة (a)' : 'نصف القطر (r)'}: <strong>${r} cm</strong></span>
+                  <input type="number" class="anatomy-num-input" min="2" max="8" step="1" value="${r}" data-num-input="r" aria-label="نصف القطر أو ضلع القاعدة">
+                </div>
                 <input type="range" min="2" max="8" step="1" value="${r}" data-slider="r">
               </label>
               <label class="anatomy-slider-item">
-                <span>الارتفاع (h): <strong>${h} cm</strong></span>
+                <div class="anatomy-slider-head">
+                  <span data-slider-label>الارتفاع (h): <strong>${h} cm</strong></span>
+                  <input type="number" class="anatomy-num-input" min="3" max="10" step="1" value="${h}" data-num-input="h" aria-label="الارتفاع h">
+                </div>
                 <input type="range" min="3" max="10" step="1" value="${h}" data-slider="h">
               </label>
             </div>
@@ -2341,9 +2797,18 @@ window.InteractiveAnatomyEngine = (() => {
         `;
       },
       handleControl(inst, act, val) {
-        if (act === 'setSolid') inst.state.solidType = val;
-        else if (act === 'setUnfold') inst.state.unfold = Number(val);
-        else if (act === 'unfold' || act === 'r' || act === 'h') inst.state[act] = Number(val);
+        if (act === 'setSolid') {
+          inst.state.solidType = val;
+          inst.stepIdx = 0;
+        } else if (act === 'setUnfold') {
+          inst.state.unfold = Math.max(0, Math.min(100, Number(val) || 0));
+        } else if (act === 'unfold') {
+          inst.state.unfold = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+        } else if (act === 'r') {
+          inst.state.r = Math.max(2, Math.min(8, Math.round(Number(val) || 4)));
+        } else if (act === 'h') {
+          inst.state.h = Math.max(3, Math.min(10, Math.round(Number(val) || 6)));
+        }
       },
       renderSvg(inst, pfx) {
         const { solidType, unfold, r, h } = inst.state;
@@ -2768,11 +3233,44 @@ window.InteractiveAnatomyEngine = (() => {
         if (inst.state.subTab === 'tenses') return this.getTenseBuilt(inst.state).sentence;
         return this.getPassiveBuilt(inst.state).sentence;
       },
+      getStepScopeLabel(inst) {
+        const st = inst.state;
+        if (st.subTab === 'tenses') {
+          const lbls = { interrupted: 'تقاطع الحدثين (when)', simple: 'Past Simple', continuous: 'Past Continuous' };
+          return lbls[st.tenseCase] || lbls.interrupted;
+        }
+        const pLbls = { present: 'Present Passive', past: 'Past Passive', can: 'Modal (can be)' };
+        return pLbls[st.passiveTense] || pLbls.present;
+      },
+      getSteps(inst) {
+        const st = inst.state;
+        if (st.subTab === 'tenses') {
+          const tc = st.tenseCase || 'interrupted';
+          const aff = this.getTenseBuilt({ ...st, tenseCase: tc, form: 'affirmative' });
+          const neg = this.getTenseBuilt({ ...st, tenseCase: tc, form: 'negative' });
+          const que = this.getTenseBuilt({ ...st, tenseCase: tc, form: 'question' });
+          const focusMain = tc === 'simple' ? 'timeline_simple' : 'timeline_cont';
+          return [
+            { title: `1. صيغة الإثبات (${aff.label})`, desc: `${aff.sentence} — ${aff.formula}`, focusPart: focusMain, state: { form: 'affirmative' } },
+            { title: `2. المؤشر الزمني / أداة الربط (${aff.connector})`, desc: 'تحدد أداة الربط أو الظرف الزمني العلاقة بين الحدث المستمر والحدث القصير على خط الزمن.', focusPart: 'connector_slot', state: { form: 'affirmative' } },
+            { title: '3. صيغة النفي (Negative)', desc: `${neg.sentence} — ${neg.formula}`, focusPart: 'tense_form_box', state: { form: 'negative' } },
+            { title: '4. صيغة السؤال (Question)', desc: `${que.sentence} — ${que.formula}`, focusPart: 'formula_bar', state: { form: 'question' } }
+          ];
+        }
+        const pt = st.passiveTense || 'present';
+        const actAff = this.getPassiveBuilt({ ...st, passiveTense: pt, voice: 'active', form: 'affirmative' });
+        const pasAff = this.getPassiveBuilt({ ...st, passiveTense: pt, voice: 'passive', form: 'affirmative' });
+        const pasNeg = this.getPassiveBuilt({ ...st, passiveTense: pt, voice: 'passive', form: 'negative' });
+        const pasQue = this.getPassiveBuilt({ ...st, passiveTense: pt, voice: 'passive', form: 'question' });
+        return [
+          { title: '1. الجملة في المبني للمعلوم (Active)', desc: `نبدأ بالفاعل الحقيقي: ${actAff.sentence}`, focusPart: 'subj_slot', state: { voice: 'active', form: 'affirmative' } },
+          { title: '2. التحويل إلى المبني للمجهول (Passive)', desc: `ننقل المفعول به للمقدمة + الفعل المساعد + التصريف الثالث: ${pasAff.sentence}`, focusPart: 'obj_slot', state: { voice: 'passive', form: 'affirmative' } },
+          { title: '3. نفي المبني للمجهول (Negative)', desc: `نضيف not بعد الفعل المساعد مع بقاء التصريف الثالث ثابتاً: ${pasNeg.sentence}`, focusPart: 'aux_slot', state: { voice: 'passive', form: 'negative' } },
+          { title: '4. السؤال في المبني للمجهول (Question)', desc: `نقدّم الفعل المساعد قبل نائب الفاعل: ${pasQue.sentence}`, focusPart: 'verb_slot', state: { voice: 'passive', form: 'question' } }
+        ];
+      },
       steps: [
-        { title: '1. الجملة في المبني للمعلوم (Active)', desc: 'نبدأ بالفاعل الحقيقي (Marconi) ثم الفعل (invented) ثم المفعول به (the radio).', focusPart: 'subj_slot', state: { subTab: 'passive', passiveTense: 'past', voice: 'active', form: 'affirmative' } },
-        { title: '2. التحويل إلى المبني للمجهول (Passive)', desc: 'ننقل المفعول به إلى المقدمة ونضيف (was) متبوعاً بالتصريف الثالث (invented).', focusPart: 'obj_slot', state: { subTab: 'passive', passiveTense: 'past', voice: 'passive', form: 'affirmative' } },
-        { title: '3. تكوين السؤال والنفي في المجهول', desc: 'نقدّم الفعل المساعد (Was / Are / Can) لبداية الجملة لصياغة السؤال، أو نضع not بعده للنفي.', focusPart: 'aux_slot', state: { subTab: 'passive', passiveTense: 'past', voice: 'passive', form: 'question' } },
-        { title: '4. مقارنة Past Simple و Past Continuous', desc: 'يمتد الماضي المستمر (was walking) كخلفية طويلة حتى يقطعه الماضي البسيط (started) بعد when.', focusPart: 'connector_slot', state: { subTab: 'tenses', tenseCase: 'interrupted', form: 'affirmative' } }
+        { title: '1. الجملة في المبني للمعلوم (Active)', desc: 'نبدأ بالفاعل الحقيقي ثم الفعل ثم المفعول به.', focusPart: 'subj_slot' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -2869,11 +3367,17 @@ window.InteractiveAnatomyEngine = (() => {
         if (act === 'setSubTab') {
           inst.state.subTab = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
-        } else if (act === 'setPassiveTense') inst.state.passiveTense = val;
-        else if (act === 'setVoice') inst.state.voice = val;
+        } else if (act === 'setPassiveTense') {
+          inst.state.passiveTense = val;
+          inst.stepIdx = 0;
+        } else if (act === 'setVoice') inst.state.voice = val;
         else if (act === 'setForm') inst.state.form = val;
-        else if (act === 'setTenseCase') inst.state.tenseCase = val;
+        else if (act === 'setTenseCase') {
+          inst.state.tenseCase = val;
+          inst.stepIdx = 0;
+        }
       },
       renderSvg(inst, pfx) {
         const st = inst.state;
@@ -3092,11 +3596,36 @@ window.InteractiveAnatomyEngine = (() => {
         if (layer === 'rivers') return this.parts.filter(p => p.id.startsWith('river_'));
         return this.parts;
       },
+      getStepScopeLabel(inst) {
+        const layer = inst.state.layer || 'all';
+        return layer === 'straits' ? 'المضائق الأربعة' : (layer === 'rivers' ? 'الأنهار الطويلة' : 'كل المعالم (7)');
+      },
+      getSteps(inst) {
+        const layer = inst.state.layer || 'all';
+        if (layer === 'straits') {
+          return [
+            { title: '1. مضيق هرمز (البوابة الشرقية)', desc: 'يصل الخليج العربي بخليج عُمان والمحيط الهندي، ويُعد أهم ممر لتصدير النفط العربي.', focusPart: 'strait_hormuz', state: { highlightRoute: 'trade' } },
+            { title: '2. مضيق باب المندب (البوابة الجنوبية)', desc: 'يصل البحر الأحمر بخليج عدن وبحر العرب بين اليمن وجيبوتي والصومال.', focusPart: 'strait_mandeb', state: { highlightRoute: 'trade' } },
+            { title: '3. قناة السويس (الممر الاصطناعي في مصر)', desc: 'تربط البحر الأحمر بالبحر المتوسط وتختصر المسافة الملاحية بين آسيا وأوروبا.', focusPart: 'suez_canal', state: { highlightRoute: 'trade' } },
+            { title: '4. مضيق جبل طارق (البوابة الغربية)', desc: 'يصل البحر المتوسط بالمحيط الأطلسي بين المغرب وإسبانيا ويكمل خط الملاحة العالمي.', focusPart: 'strait_gibraltar', state: { highlightRoute: 'trade' } }
+          ];
+        }
+        if (layer === 'rivers') {
+          return [
+            { title: '1. نهر دجلة وروافده الخمسة', desc: 'ينبع من تركيا ويدخل العراق عند فيشخابور، وتصب فيه خمسة روافد على جانبه الأيسر.', focusPart: 'river_tigris', state: { highlightRoute: 'mesopotamia' } },
+            { title: '2. نهر الفرات عبر ثلاث دول', desc: 'ينبع من تركيا ويمر بسوريا (جرابلس) ويدخل العراق عند القائم ثم يلتقي بدجلة ليكوّنا شط العرب.', focusPart: 'river_euphrates', state: { highlightRoute: 'mesopotamia' } },
+            { title: '3. نهر النيل (أطول أنهار العالم العربي)', desc: 'يلتقي النيل الأبيض والأزرق في الخرطوم ويمتد شمالاً عبر مصر ليصب في البحر المتوسط.', focusPart: 'river_nile', state: { highlightRoute: 'nile' } }
+          ];
+        }
+        return [
+          { title: '1. الموقع الاستراتيجي والمسطحات المائية', desc: 'يشرف العالم العربي على المحيط الأطلسي والهندي والبحرين المتوسط والأحمر والخليج العربي.', focusPart: 'suez_canal', state: { highlightRoute: 'trade' } },
+          { title: '2. البوابة الشرقية والجنوبية (هرمز وباب المندب)', desc: 'يمر النفط والتجارة العالمية عبر مضيق هرمز وباب المندب نحو البحر الأحمر.', focusPart: 'strait_hormuz', state: { highlightRoute: 'trade' } },
+          { title: '3. البوابة الغربية (السويس وجبل طارق)', desc: 'تربط قناة السويس البحر الأحمر بالمتوسط ثم يخرج المسار عبر جبل طارق للأطلسي.', focusPart: 'strait_gibraltar', state: { highlightRoute: 'trade' } },
+          { title: '4. الأنهار الطويلة الكبرى (دجلة، الفرات، النيل)', desc: 'أنهار كوّنت السهول الفيضية والرسوبية الخصبة في حوضي الرافدين ووادي النيل.', focusPart: 'river_tigris', state: { highlightRoute: 'mesopotamia' } }
+        ];
+      },
       steps: [
-        { title: '1. الموقع الاستراتيجي الشامل', desc: 'يشرف العالم العربي على مسطحات مائية كبرى ويتحكم بأهم 4 ممرات بحرية في العالم مع 3 أنهار طويلة.', focusPart: 'suez_canal', state: { layer: 'all', highlightRoute: 'none' } },
-        { title: '2. البوابة الشرقية والجنوبية (هرمز وباب المندب)', desc: 'يمر النفط والتجارة عبر مضيق هرمز (الخليج العربي) وباب المندب (البحر الأحمر).', focusPart: 'strait_hormuz', state: { layer: 'straits', highlightRoute: 'trade' } },
-        { title: '3. البوابة الغربية (السويس وجبل طارق)', desc: 'تكمل قناة السويس ومضيق جبل طارق أقصر طريق ملاحي بين المحيط الهندي والأطلسي.', focusPart: 'strait_gibraltar', state: { layer: 'straits', highlightRoute: 'trade' } },
-        { title: '4. الأنهار الطويلة (دجلة والفرات والنيل)', desc: 'كوّنت الأنهار الثلاثة السهول الفيضية والرسوبية الخصبة ومهد الحضارات في الرافدين ووادي النيل.', focusPart: 'river_tigris', state: { layer: 'rivers', highlightRoute: 'mesopotamia' } }
+        { title: 'الموقع الاستراتيجي الشامل', desc: 'يشرف العالم العربي على مسطحات مائية كبرى ويتحكم بأهم 4 ممرات بحرية في العالم مع 3 أنهار طويلة.', focusPart: 'suez_canal' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -3139,6 +3668,7 @@ window.InteractiveAnatomyEngine = (() => {
         if (act === 'setLayer') {
           inst.state.layer = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         } else if (act === 'setRoute') {
           inst.state.highlightRoute = val;
@@ -3311,11 +3841,34 @@ window.InteractiveAnatomyEngine = (() => {
           examNote: custom.examNote || base.examNote
         };
       },
+      getStepScopeLabel(inst) {
+        const names = { badr: 'غزوة بدر الكبرى (2 هـ)', uhud: 'غزوة أحد (3 هـ)', khandaq: 'غزوة الخندق (5 هـ)' };
+        return names[inst.state.battle] || names.badr;
+      },
+      getSteps(inst) {
+        const b = inst.state.battle || 'badr';
+        if (b === 'uhud') {
+          return [
+            { title: '1. التموضع الأولي على جبل الرماة', desc: 'رتّب النبي ﷺ الجيش (~700 مقاتل) ووضع 50 رامياً على جبل الرماة لحماية ظهر المسلمين.', focusPart: 'muslim_army', state: { phase: 1 } },
+            { title: '2. اللحظة الحاسمة: التفاف الفرسان', desc: 'عند نزول أغلب الرماة من الجبل ظناً أن المعركة انتهت، التفّت خيل قريش حول الجبل من الخلف.', focusPart: 'tactical_move', state: { phase: 2 } },
+            { title: '3. النتيجة والدروس المستفادة في أحد', desc: 'ثبت النبي ﷺ في قلب الميدان وتعلّم المسلمون وجوب طاعة القيادة والالتزام بالتعليمات.', focusPart: 'battle_outcome', state: { phase: 3 } }
+          ];
+        }
+        if (b === 'khandaq') {
+          return [
+            { title: '1. حفر الخندق شمال المدينة (مشورة سلمان)', desc: 'بمقترح سلمان الفارسي (رض)، حفر المسلمون خندقاً دفاعياً عميقاً في الجهة الشمالية المكشوفة.', focusPart: 'key_terrain', state: { phase: 1 } },
+            { title: '2. فشل اقتحام الأحزاب للخندق', desc: 'توقفت خيول جيش الأحزاب (10,000 مقاتل) عاجزةً عن عبور الخندق الدفاعي واكتفت بالحصار.', focusPart: 'tactical_move', state: { phase: 2 } },
+            { title: '3. تفرّق الأحزاب وانتهاء الحصار', desc: 'أرسل الله ريحاً باردة قلعت خيامهم فتفرّقت الأحزاب وبدأت مرحلة المبادرة الإسلامية.', focusPart: 'battle_outcome', state: { phase: 3 } }
+          ];
+        }
+        return [
+          { title: '1. السبق إلى آبار بدر (مشورة الحباب بن المنذر)', desc: 'عسكر المسلمون (313 مقاتلاً) أمام أقرب آبار بدر وسيطروا على مصدر المياه.', focusPart: 'key_terrain', state: { phase: 1 } },
+          { title: '2. التقدم المنظم وكسر صفوف قريش', desc: 'تراصّت صفوف المسلمين وثبتت تحت قيادة النبي ﷺ رغم تفوق قريش العددي (1000 مقاتل).', focusPart: 'tactical_move', state: { phase: 2 } },
+          { title: '3. نصر يوم الفرقان (17 رمضان 2 هـ)', desc: 'انتصار حاسم للمسلمين وتثبيت هيبة الدولة الإسلامية في المدينة المنورة.', focusPart: 'battle_outcome', state: { phase: 3 } }
+        ];
+      },
       steps: [
-        { title: '1. غزوة بدر الكبرى (2 هـ)', desc: 'السيطرة على آبار بدر وتراصّ الصفوف في يوم الفرقان.', focusPart: 'key_terrain', state: { battle: 'badr', phase: 2 } },
-        { title: '2. غزوة أحد — الخطة الأولية', desc: 'توزيع 50 رامياً على جبل الرماة لحماية ظهر الجيش.', focusPart: 'muslim_army', state: { battle: 'uhud', phase: 1 } },
-        { title: '3. غزوة أحد — لحظة الالتفاف', desc: 'نزول الرماة مكّن فرسان قريش من الالتفاف حول جبل الرماة.', focusPart: 'tactical_move', state: { battle: 'uhud', phase: 2 } },
-        { title: '4. غزوة الخندق / الأحزاب (5 هـ)', desc: 'حفر الخندق شمال المدينة بمشورة سلمان الفارسي وتفرّق الأحزاب.', focusPart: 'key_terrain', state: { battle: 'khandaq', phase: 3 } }
+        { title: 'غزوة بدر الكبرى (2 هـ)', desc: 'السيطرة على آبار بدر وتراصّ الصفوف في يوم الفرقان.', focusPart: 'key_terrain' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -3361,9 +3914,13 @@ window.InteractiveAnatomyEngine = (() => {
       handleControl(inst, act, val) {
         if (act === 'setBattle') {
           inst.state.battle = val;
+          inst.state.phase = 1;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
         } else if (act === 'setPhase') {
-          inst.state.phase = Number(val);
+          const p = Math.max(1, Math.min(3, Number(val) || 1));
+          inst.state.phase = p;
+          inst.stepIdx = p - 1;
         }
       },
       renderSvg(inst, pfx) {
@@ -3546,11 +4103,45 @@ window.InteractiveAnatomyEngine = (() => {
         if (sub === 'fasting') return this.fastingData[inst.state.fastingView || 'invalidators'].find(p => p.id === partId) || null;
         return this.parts.find(p => p.id === partId) || null;
       },
+      getStepScopeLabel(inst) {
+        const st = inst.state;
+        const sub = st.subTab || 'tajweed';
+        if (sub === 'prayer') return st.prayerView === 'invalidators' ? 'مبطلات الصلاة' : 'أركان الصلاة';
+        if (sub === 'fasting') return st.fastingView === 'excuses' ? 'الأعذار المبيحة للإفطار' : 'مبطلات الصوم';
+        const wObj = this.tajweedWords[st.wordId] || this.tajweedWords.alameen;
+        return `التلاوة: ${wObj.full}`;
+      },
+      getSteps(inst) {
+        const st = inst.state;
+        const sub = st.subTab || 'tajweed';
+        if (sub === 'prayer') {
+          const list = this.prayerData[st.prayerView || 'pillars'];
+          return list.map(item => ({
+            title: item.name,
+            desc: `${item.desc} (${item.examNote})`,
+            focusPart: item.id
+          }));
+        }
+        if (sub === 'fasting') {
+          const list = this.fastingData[st.fastingView || 'invalidators'];
+          return list.map(item => ({
+            title: item.name,
+            desc: `${item.desc} (${item.examNote})`,
+            focusPart: item.id
+          }));
+        }
+        const wObj = this.tajweedWords[st.wordId] || this.tajweedWords.alameen;
+        const isStop = st.stopMode !== 'continue';
+        const beats = isStop ? (Number(st.beats) || 4) : 2;
+        return [
+          { title: `1. الحرف الممدود في «${wObj.full}»`, desc: `${wObj.prevTitle} (${wObj.prev}) تسبق حرف المد وتجانس حركته.`, focusPart: 'prev_vowel' },
+          { title: `2. حرف المد (${wObj.maddChar})`, desc: `يمتد الصوت بحرف المد (${wObj.madd}) تبعاً لحالة الوقف أو الوصل في القراءة.`, focusPart: 'madd_letter' },
+          { title: `3. الحرف الأخير (${isStop ? 'سكون عارض بالوقف' : 'متحرك عند الوصل'})`, desc: isStop ? 'عند الوقف يسكن الحرف الأخير سكوناً عارضاً فيتحقق شرط المد العارض للسكون.' : 'عند الوصل يتحرك الحرف الأخير ويزول السكون العارض فيرجع المد طبيعياً.', focusPart: 'last_letter' },
+          { title: `4. مقدار المد الحالي (${beats} حركات)`, desc: isStop ? `عند الوقف يُمد بمقدار ${beats} حركات (والتوسط 4 حركات هو المعتمد في المنهج).` : 'عند الوصل يُمد حركتين فقط كمد طبيعي.', focusPart: 'duration_meter' }
+        ];
+      },
       steps: [
-        { title: '1. المد العارض للسكون عند الوقف (4 حركات)', desc: 'عند الوقف على «العالمين» يسكن الحرف الأخير عارضاً فيُمد حرف المد (الياء) 4 حركات.', focusPart: 'madd_letter', state: { subTab: 'tajweed', wordId: 'alameen', stopMode: 'stop', beats: 4 } },
-        { title: '2. مقارنة الوصل (حركتان) بالوقف (2 / 4 / 6)', desc: 'عند وصل «الرحيمِ مالكِ» يزول السكون العارض فيعود مدّاً طبيعياً بمقدار حركتين فقط.', focusPart: 'duration_meter', state: { subTab: 'tajweed', wordId: 'rahim', stopMode: 'continue', beats: 2 } },
-        { title: '3. منظومة أركان الصلاة ومبطلاتها', desc: 'تعرّف على الأركان الخمسة الأساسية ومبطلات الصلاة الخمس من الدرس الرابع بالوحدة الأولى.', focusPart: 'pr_4', state: { subTab: 'prayer', prayerView: 'pillars' } },
-        { title: '4. منظومة مبطلات الصوم والأعذار المبيحة', desc: 'ميّز بين مفسدات الصوم المتعمّدة والأعذار الشرعية المبيحة للإفطار.', focusPart: 'fs_1', state: { subTab: 'fasting', fastingView: 'invalidators' } }
+        { title: 'المد العارض للسكون عند الوقف', desc: 'عند الوقف على الكلمة يسكن الحرف الأخير عارضاً فيُمد حرف المد 4 حركات.', focusPart: 'madd_letter' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -3606,6 +4197,16 @@ window.InteractiveAnatomyEngine = (() => {
                   `).join('') : ''}
                 </div>
               </div>
+              ${isStop ? `
+                <div class="anatomy-sliders-grid">
+                  <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                    <div class="anatomy-slider-head">
+                      <span data-slider-label>ضبط مقدار المد يدوياً: <strong>${effBeats} حركات</strong></span>
+                    </div>
+                    <input type="range" min="2" max="6" step="2" value="${effBeats}" data-slider="beats">
+                  </label>
+                </div>
+              ` : ''}
               <div class="anatomy-live-readout" style="border-color:#047857;">
                 <div><strong>${wObj.verse}</strong></div>
                 <div class="anatomy-readout-badge" style="color:#065f46;">
@@ -3650,20 +4251,25 @@ window.InteractiveAnatomyEngine = (() => {
         if (act === 'setSubTab') {
           inst.state.subTab = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         } else if (act === 'setTajWord') {
           inst.state.wordId = val;
+          inst.stepIdx = 0;
         } else if (act === 'setStopMode') {
           inst.state.stopMode = val;
-        } else if (act === 'setBeats') {
-          inst.state.beats = Number(val);
+        } else if (act === 'setBeats' || act === 'beats') {
+          const b = Number(val);
+          inst.state.beats = [2, 4, 6].includes(b) ? b : 4;
         } else if (act === 'setPrayerView') {
           inst.state.prayerView = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         } else if (act === 'setFastingView') {
           inst.state.fastingView = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         }
       },
@@ -4026,11 +4632,27 @@ window.InteractiveAnatomyEngine = (() => {
         }
         return null;
       },
+      getStepScopeLabel(inst) {
+        const subTab = this.topicsData[inst.state.subTab] ? inst.state.subTab : 'nidaa';
+        const topic = this.topicsData[subTab];
+        const caseKeys = Object.keys(topic.cases);
+        const curCaseKey = topic.cases[inst.state.caseKey] ? inst.state.caseKey : caseKeys[0];
+        return topic.cases[curCaseKey].label;
+      },
+      getSteps(inst) {
+        const subTab = this.topicsData[inst.state.subTab] ? inst.state.subTab : 'nidaa';
+        const topic = this.topicsData[subTab];
+        const caseKeys = Object.keys(topic.cases);
+        const curCaseKey = topic.cases[inst.state.caseKey] ? inst.state.caseKey : caseKeys[0];
+        const curCase = topic.cases[curCaseKey];
+        return curCase.cards.map((c, idx) => ({
+          title: `${idx + 1}. ${c.title}: «${c.word}» (${c.sign})`,
+          desc: `${c.irab} — ${c.examNote}`,
+          focusPart: c.id
+        }));
+      },
       steps: [
-        { title: '1. أسلوب النداء: المبني مقابل المعرب', desc: 'يُبنى المنادى في محل نصب إن كان علماً مفرداً (يا زيدُ) أو نكرة مقصودة (يا رجلُ)، ويُنصب إن كان نكرة غير مقصودة (يا طالباً) أو مضافاً.', focusPart: 'munada_word', state: { subTab: 'nidaa', caseKey: 'alam' } },
-        { title: '2. أسلوب الاستفهام: التصديق مقابل التصور', desc: 'التصديق يُجاب عنه بـ (نعم/لا)، أما التصور (بالهمزة مع أم المعادلة أو أسماء الاستفهام) فيُجاب عنه بالتعيين.', focusPart: 'ist_kind', state: { subTab: 'istifham', caseKey: 'tasawwur' } },
-        { title: '3. المثنى والجموع وملحقاتها', desc: 'المثنى بالألف والياء، وجمع المذكر بالواو والياء، وجمع المؤنث يُنصب بالكسرة بدل الفتحة، وجمع التكسير له 4 أوزان قلة.', focusPart: 'jm_nasb_jarr', state: { subTab: 'jumoo', caseKey: 'muannath' } },
-        { title: '4. الممنوع من الصرف والجر بالفتحة', desc: 'الممنوع من الصرف لا يُنوّن ويُجر بالفتحة نيابة عن الكسرة إلا إذا عُرّف بـ (أل) أو أُضيف.', focusPart: 'mm_jarr', state: { subTab: 'mamnoo', caseKey: 'muntaha' } }
+        { title: 'أسلوب النداء: المبني مقابل المعرب', desc: 'يُبنى المنادى في محل نصب إن كان علماً مفرداً أو نكرة مقصودة، ويُنصب إن كان نكرة غير مقصودة أو مضافاً.', focusPart: 'munada_word' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -4093,12 +4715,14 @@ window.InteractiveAnatomyEngine = (() => {
           inst.state.subTab = val;
           inst.state.caseKey = Object.keys(this.topicsData[val].cases)[0];
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         } else if (act === 'setCase') {
           const topic = this.topicsData[inst.state.subTab] || this.topicsData.nidaa;
           if (topic.cases[val]) {
             inst.state.caseKey = val;
             inst.selectedPartId = null;
+            inst.stepIdx = 0;
             if (inst.mode === 'quiz') inst.quiz = null;
           }
         }
@@ -4239,11 +4863,37 @@ window.InteractiveAnatomyEngine = (() => {
         }
         return this.parts.find(p => p.id === partId) || null;
       },
+      getStepScopeLabel(inst) {
+        if (inst.state.subTab === 'cycles') {
+          const cyc = this.cyclesData[inst.state.cycle] || this.cyclesData.carbon_oxygen;
+          return cyc.title;
+        }
+        return `هرم الطاقة (القاعدة = ${(Number(inst.state.baseEnergy) || 10000).toLocaleString('en-US')})`;
+      },
+      getSteps(inst) {
+        const st = inst.state;
+        if (st.subTab === 'cycles') {
+          const cyc = this.cyclesData[st.cycle] || this.cyclesData.carbon_oxygen;
+          return cyc.nodes.map(nd => ({
+            title: nd.title,
+            desc: `${nd.desc} — ${nd.examNote}`,
+            focusPart: nd.id
+          }));
+        }
+        const baseE = Number(st.baseEnergy) || 10000;
+        const e2 = Math.round(baseE * 0.1);
+        const e3 = Math.round(baseE * 0.01);
+        const e4 = +(baseE * 0.001).toFixed(1);
+        return [
+          { title: `1. المنتجات في القاعدة (${baseE.toLocaleString('en-US')} — 100%)`, desc: 'تثبّت النباتات والطحالب طاقة الشمس بالبناء الضوئي وتشكّل قاعدة هرم الطاقة.', focusPart: 'producers' },
+          { title: `2. المستهلكات الأولية — العواشب (${e2.toLocaleString('en-US')} — 10%)`, desc: `ينتقل 10% فقط من طاقة المنتجات إلى العواشب بينما يُفقد 90% في التنفس والحرارة.`, focusPart: 'primary_consumers' },
+          { title: `3. المستهلكات الثانوية — اللواحم (${e3.toLocaleString('en-US')} — 1%)`, desc: `تصل ${e3.toLocaleString('en-US')} وحدة طاقة فقط إلى اللواحم الثانوية في المستوى الثالث.`, focusPart: 'secondary_consumers' },
+          { title: `4. المستهلكات العليا (${e4} — 0.1%)`, desc: `في قمة الهرم لا يتبقى سوى ${e4} وحدة طاقة، ما يفسّر قلة عدد المفترسات العليا.`, focusPart: 'tertiary_consumers' },
+          { title: '5. المحللات وإغلاق دورة المادة', desc: 'تفكك المحللات بقايا جميع المستويات وتعيد الأملاح المغذية للتربة لإدامة النظام البيئي.', focusPart: 'decomposers' }
+        ];
+      },
       steps: [
-        { title: '1. قاعدة الهرم: المنتجات (100%)', desc: 'تثبّت النباتات طاقة الشمس في قاعدة الهرم؛ لنضبط طاقة المنتجات مثلاً عند 10,000 وحدة.', focusPart: 'producers', state: { subTab: 'pyramid', baseEnergy: 10000 } },
-        { title: '2. قاعدة العُشر (انتقال 10% وفقد 90%)', desc: 'ينتقل 10% فقط من الطاقة لكل مستوى أعلى بينما يُستهلك 90% كحرارة وتنفس وحركة.', focusPart: 'primary_consumers', state: { subTab: 'pyramid', baseEnergy: 10000 } },
-        { title: '3. دورتا الكربون والأكسجين', desc: 'تتكامل عمليتا البناء الضوئي والتنفس الخلوي في تدوير الكربون والأكسجين وتثبيت نسبهما.', focusPart: 'co_photosynthesis', state: { subTab: 'cycles', cycle: 'carbon_oxygen' } },
-        { title: '4. دورة النيتروجين ودورة الماء', desc: 'تحوّل البكتيريا النيتروجين الجوي إلى نترات صالحة للنبات، وتُعيد الطاقة الشمسية تدوير الماء بالتبخر والتكاثف والهطول.', focusPart: 'n_fixation', state: { subTab: 'cycles', cycle: 'nitrogen' } }
+        { title: 'قاعدة الهرم: المنتجات (100%)', desc: 'تثبّت النباتات طاقة الشمس في قاعدة الهرم وتنتقل 10% فقط لكل مستوى أعلى.', focusPart: 'producers' }
       ],
       initialState: (opts) => {
         const lid = Number(opts && opts.lessonId);
@@ -4279,11 +4929,22 @@ window.InteractiveAnatomyEngine = (() => {
               </div>
             </div>
             ${isPyramid ? `
-              <div class="anatomy-slider-row">
-                <label class="anatomy-slider-item">
-                  <span>طاقة المنتجات عند القاعدة (100%): <strong>${baseE.toLocaleString('en-US')} وحدة طاقة</strong></span>
+              <div class="anatomy-sliders-grid">
+                <label class="anatomy-slider-item" style="grid-column: 1 / -1;">
+                  <div class="anatomy-slider-head">
+                    <span data-slider-label>طاقة المنتجات عند القاعدة (100%): <strong>${baseE.toLocaleString('en-US')} وحدة طاقة</strong></span>
+                    <input type="number" class="anatomy-num-input" min="1000" max="100000" step="1000" value="${baseE}" data-num-input="baseEnergy" aria-label="طاقة القاعدة">
+                  </div>
                   <input type="range" min="1000" max="100000" step="1000" value="${baseE}" data-slider="baseEnergy">
                 </label>
+              </div>
+              <div class="anatomy-ctrl-row">
+                <span class="anatomy-ctrl-label">قيم سريعة:</span>
+                <div class="anatomy-btn-group">
+                  ${[1000, 10000, 50000, 100000].map(val => `
+                    <button type="button" class="anatomy-chip-btn ${baseE === val ? 'active' : ''}" data-act="setEnergy" data-val="${val}">${val.toLocaleString('en-US')}</button>
+                  `).join('')}
+                </div>
               </div>
               <div class="anatomy-live-readout" style="border-color:#16a34a;">
                 <div><strong>تدرّج الطاقة:</strong> ${baseE.toLocaleString('en-US')} ➔ ${e2.toLocaleString('en-US')} ➔ ${e3.toLocaleString('en-US')} ➔ ${e4}</div>
@@ -4310,13 +4971,15 @@ window.InteractiveAnatomyEngine = (() => {
         if (act === 'setSubTab') {
           inst.state.subTab = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
-        } else if (act === 'baseEnergy') {
+        } else if (act === 'baseEnergy' || act === 'setEnergy') {
           const n = parseInt(val, 10);
-          inst.state.baseEnergy = Number.isFinite(n) && n >= 1000 ? n : 10000;
+          inst.state.baseEnergy = Number.isFinite(n) ? Math.max(1000, Math.min(100000, n)) : 10000;
         } else if (act === 'setCycle' && this.cyclesData[val]) {
           inst.state.cycle = val;
           inst.selectedPartId = null;
+          inst.stepIdx = 0;
           if (inst.mode === 'quiz') inst.quiz = null;
         }
       },
@@ -4521,6 +5184,25 @@ window.InteractiveAnatomyEngine = (() => {
     return m.parts || [];
   }
 
+  function getActiveSteps(inst) {
+    const m = inst.model;
+    if (typeof m.getSteps === 'function') {
+      const dynamicSteps = m.getSteps(inst);
+      if (Array.isArray(dynamicSteps) && dynamicSteps.length > 0) {
+        return dynamicSteps;
+      }
+    }
+    return m.steps || [];
+  }
+
+  function getStepScopeLabel(inst) {
+    const m = inst.model;
+    if (typeof m.getStepScopeLabel === 'function') {
+      return m.getStepScopeLabel(inst) || '';
+    }
+    return '';
+  }
+
   function getPartDetails(inst, partId) {
     const m = inst.model;
     if (typeof m.findPartInfo === 'function') {
@@ -4592,9 +5274,11 @@ window.InteractiveAnatomyEngine = (() => {
     }
 
     if (inst.mode === 'mechanism') {
-      const steps = m.steps || [];
-      const curStepIdx = Math.max(0, Math.min(steps.length - 1, inst.stepIdx || 0));
+      const steps = getActiveSteps(inst);
+      const curStepIdx = steps.length > 0 ? Math.max(0, Math.min(steps.length - 1, inst.stepIdx || 0)) : 0;
+      inst.stepIdx = curStepIdx;
       const curStep = steps[curStepIdx];
+      const scopeLabel = getStepScopeLabel(inst);
       const controlsHtml = typeof m.renderControls === 'function' ? m.renderControls(inst) : '';
       return `
         <div class="anatomy-inspector-card" dir="rtl">
@@ -4602,7 +5286,10 @@ window.InteractiveAnatomyEngine = (() => {
           ${steps.length > 0 ? `
             <div class="anatomy-steps-box">
               <div class="anatomy-steps-top">
-                <span class="anatomy-step-counter">الخطوة ${curStepIdx + 1} من ${steps.length}</span>
+                <div style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
+                  <span class="anatomy-step-counter">الخطوة ${curStepIdx + 1} من ${steps.length}</span>
+                  ${scopeLabel ? `<span class="anatomy-step-scope-badge">🎯 ${escHtml(scopeLabel)}</span>` : ''}
+                </div>
                 <div class="anatomy-step-nav">
                   <button type="button" class="anatomy-step-btn" data-act="prevStep" ${curStepIdx === 0 ? 'disabled' : ''}>السابق</button>
                   <button type="button" class="anatomy-step-btn" data-act="toggleAuto">${inst.isAutoPlaying ? '⏸ إيقاف' : '▶ تشغيل تلقائي'}</button>
@@ -4673,9 +5360,11 @@ window.InteractiveAnatomyEngine = (() => {
     svgWrap.classList.toggle('anat-quiz-hide-labels', inst.mode === 'quiz');
 
     const hotspots = svgWrap.querySelectorAll('[data-anatomy-part]');
+    const steps = inst.mode === 'mechanism' ? getActiveSteps(inst) : [];
+    const curStep = steps.length > 0 ? steps[Math.max(0, Math.min(steps.length - 1, inst.stepIdx || 0))] : null;
     const activeId = inst.mode === 'explore'
       ? (inst.selectedPartId || (getActivePartsList(inst)[0] && getActivePartsList(inst)[0].id))
-      : (inst.mode === 'mechanism' && inst.model.steps && inst.model.steps[inst.stepIdx] ? inst.model.steps[inst.stepIdx].focusPart : null);
+      : (inst.mode === 'mechanism' && curStep ? curStep.focusPart : null);
 
     hotspots.forEach(el => {
       const pid = el.getAttribute('data-anatomy-part');
@@ -4773,12 +5462,10 @@ window.InteractiveAnatomyEngine = (() => {
     renderInstance(inst);
   }
 
-  function bindInstanceEvents(inst) {
-    const root = inst.container.querySelector(`[data-anatomy-instance="${inst.id}"]`);
-    if (!root) return;
-
-    // SVG hotspots
-    root.querySelectorAll('[data-anatomy-part]').forEach(el => {
+  function bindSvgHotspots(inst) {
+    const svgWrap = inst.container.querySelector('.anatomy-svg-wrap');
+    if (!svgWrap) return;
+    svgWrap.querySelectorAll('[data-anatomy-part]').forEach(el => {
       el.addEventListener('click', (e) => {
         e.stopPropagation();
         handleHotspotPick(inst, el.getAttribute('data-anatomy-part'));
@@ -4790,6 +5477,82 @@ window.InteractiveAnatomyEngine = (() => {
         }
       });
     });
+  }
+
+  function updateLiveVisuals(inst, activeKey, sourceType) {
+    const root = inst.container.querySelector(`[data-anatomy-instance="${inst.id}"]`);
+    if (!root) return;
+
+    const svgWrap = root.querySelector('.anatomy-svg-wrap');
+    if (svgWrap) {
+      svgWrap.innerHTML = inst.model.renderSvg(inst, inst.id);
+      bindSvgHotspots(inst);
+      applySvgHotspotStates(inst);
+    }
+
+    const tmp = document.createElement('div');
+    tmp.innerHTML = renderInspectorHTML(inst);
+
+    const curReadouts = root.querySelectorAll('.anatomy-live-readout');
+    const nextReadouts = tmp.querySelectorAll('.anatomy-live-readout');
+    curReadouts.forEach((el, idx) => {
+      const next = nextReadouts[idx];
+      if (next) {
+        el.innerHTML = next.innerHTML;
+        if (next.style && next.style.borderColor) {
+          el.style.borderColor = next.style.borderColor;
+        }
+      }
+    });
+
+    const curLabels = root.querySelectorAll('.anatomy-slider-item > span:first-child, .anatomy-slider-item [data-slider-label]');
+    const nextLabels = tmp.querySelectorAll('.anatomy-slider-item > span:first-child, .anatomy-slider-item [data-slider-label]');
+    curLabels.forEach((el, idx) => {
+      if (nextLabels[idx]) el.innerHTML = nextLabels[idx].innerHTML;
+    });
+
+    root.querySelectorAll('input[type="range"][data-slider]').forEach(slider => {
+      const key = slider.getAttribute('data-slider');
+      const nextSlider = tmp.querySelector(`input[type="range"][data-slider="${key}"]`);
+      if (nextSlider && slider.value !== nextSlider.value) {
+        slider.value = nextSlider.value;
+      }
+    });
+
+    root.querySelectorAll('input[type="number"][data-num-input]').forEach(numInput => {
+      const key = numInput.getAttribute('data-num-input');
+      if (sourceType === 'number' && key === activeKey && document.activeElement === numInput) return;
+      const nextNum = tmp.querySelector(`input[type="number"][data-num-input="${key}"]`);
+      if (nextNum && numInput.value !== nextNum.value) {
+        numInput.value = nextNum.value;
+      }
+    });
+
+    const stepSelectors = ['.anatomy-step-counter', '.anatomy-step-scope-badge', '.anatomy-step-title', '.anatomy-step-desc'];
+    stepSelectors.forEach(sel => {
+      const curEl = root.querySelector(sel);
+      const nextEl = tmp.querySelector(sel);
+      if (curEl && nextEl) curEl.textContent = nextEl.textContent;
+    });
+
+    const autoBtn = root.querySelector('[data-act="toggleAuto"]');
+    const nextAutoBtn = tmp.querySelector('[data-act="toggleAuto"]');
+    if (autoBtn && nextAutoBtn) autoBtn.textContent = nextAutoBtn.textContent;
+
+    const prevBtn = root.querySelector('[data-act="prevStep"]');
+    const nextPrevBtn = tmp.querySelector('[data-act="prevStep"]');
+    if (prevBtn && nextPrevBtn) prevBtn.disabled = nextPrevBtn.disabled;
+
+    const nextBtn = root.querySelector('[data-act="nextStep"]');
+    const nextNextBtn = tmp.querySelector('[data-act="nextStep"]');
+    if (nextBtn && nextNextBtn) nextBtn.disabled = nextNextBtn.disabled;
+  }
+
+  function bindInstanceEvents(inst) {
+    const root = inst.container.querySelector(`[data-anatomy-instance="${inst.id}"]`);
+    if (!root) return;
+
+    bindSvgHotspots(inst);
 
     // Buttons & actions
     root.querySelectorAll('[data-act]').forEach(btn => {
@@ -4838,15 +5601,17 @@ window.InteractiveAnatomyEngine = (() => {
         }
         if (act === 'prevStep') {
           clearInstanceTimer(inst);
+          const steps = getActiveSteps(inst);
           inst.stepIdx = Math.max(0, (inst.stepIdx || 0) - 1);
-          const step = (inst.model.steps || [])[inst.stepIdx];
+          const step = steps[inst.stepIdx];
           if (step && step.state) Object.assign(inst.state, step.state);
           renderInstance(inst);
           return;
         }
         if (act === 'nextStep') {
           clearInstanceTimer(inst);
-          const steps = inst.model.steps || [];
+          const steps = getActiveSteps(inst);
+          if (steps.length === 0) return;
           inst.stepIdx = Math.min(steps.length - 1, (inst.stepIdx || 0) + 1);
           const step = steps[inst.stepIdx];
           if (step && step.state) Object.assign(inst.state, step.state);
@@ -4858,7 +5623,7 @@ window.InteractiveAnatomyEngine = (() => {
             clearInstanceTimer(inst);
             renderInstance(inst);
           } else {
-            const steps = inst.model.steps || [];
+            const steps = getActiveSteps(inst);
             if (steps.length === 0) return;
             inst.isAutoPlaying = true;
             if (inst.stepIdx >= steps.length - 1) inst.stepIdx = 0;
@@ -4870,8 +5635,14 @@ window.InteractiveAnatomyEngine = (() => {
                 clearInstanceTimer(inst);
                 return;
               }
-              inst.stepIdx = (inst.stepIdx + 1) % steps.length;
-              const s = steps[inst.stepIdx];
+              const liveSteps = getActiveSteps(inst);
+              if (liveSteps.length === 0) {
+                clearInstanceTimer(inst);
+                renderInstance(inst);
+                return;
+              }
+              inst.stepIdx = (inst.stepIdx + 1) % liveSteps.length;
+              const s = liveSteps[inst.stepIdx];
               if (s && s.state) Object.assign(inst.state, s.state);
               renderInstance(inst);
             }, 2600);
@@ -4887,7 +5658,7 @@ window.InteractiveAnatomyEngine = (() => {
       });
     });
 
-    // Range sliders (live update without losing focus abruptly; re-render on change/input cleanly)
+    // Range sliders (live in-place patching preserves active drag without losing focus)
     root.querySelectorAll('input[type="range"][data-slider]').forEach(slider => {
       slider.addEventListener('input', () => {
         const key = slider.getAttribute('data-slider');
@@ -4895,12 +5666,37 @@ window.InteractiveAnatomyEngine = (() => {
         if (typeof inst.model.handleControl === 'function') {
           inst.model.handleControl(inst, key, slider.value);
         }
-        const activeKey = key;
-        renderInstance(inst);
-        const newSlider = inst.container.querySelector(`input[type="range"][data-slider="${activeKey}"]`);
-        if (newSlider) {
-          newSlider.focus();
+        updateLiveVisuals(inst, key, 'range');
+      });
+    });
+
+    // Direct numeric inputs paired with controls
+    root.querySelectorAll('input[type="number"][data-num-input]').forEach(numInput => {
+      numInput.addEventListener('input', () => {
+        const raw = String(numInput.value || '').trim();
+        if (raw === '' || raw === '-' || raw.endsWith('.')) return;
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) return;
+        const key = numInput.getAttribute('data-num-input');
+        clearInstanceTimer(inst);
+        if (typeof inst.model.handleControl === 'function') {
+          inst.model.handleControl(inst, key, raw);
         }
+        updateLiveVisuals(inst, key, 'number');
+      });
+      numInput.addEventListener('change', () => {
+        const key = numInput.getAttribute('data-num-input');
+        const minAttr = numInput.getAttribute('min');
+        const maxAttr = numInput.getAttribute('max');
+        let parsed = Number(numInput.value);
+        if (!Number.isFinite(parsed)) parsed = Number(minAttr || 0);
+        if (minAttr !== null && minAttr !== '' && parsed < Number(minAttr)) parsed = Number(minAttr);
+        if (maxAttr !== null && maxAttr !== '' && parsed > Number(maxAttr)) parsed = Number(maxAttr);
+        clearInstanceTimer(inst);
+        if (typeof inst.model.handleControl === 'function') {
+          inst.model.handleControl(inst, key, String(parsed));
+        }
+        renderInstance(inst);
       });
     });
   }
@@ -5006,6 +5802,7 @@ window.InteractiveAnatomyEngine = (() => {
     getForLesson,
     getForSubject,
     resolveForTutor,
+    getActiveSteps,
     mount,
     renderLessonPanel,
     cleanupAllTimers,
