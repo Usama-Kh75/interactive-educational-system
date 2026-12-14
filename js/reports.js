@@ -867,6 +867,59 @@ window.ReportManager = (() => {
           </table>
         `}
 
+        ${(() => {
+          if (!window.FlashcardsEngine || typeof window.FlashcardsEngine.getSummaryForReport !== 'function') return '';
+          const fc = window.FlashcardsEngine.getSummaryForReport();
+          const activeRows = (fc.subjectRows || []).filter(r => r.totalTracked > 0 || r.reviewsCount > 0);
+          return `
+            <h3 class="report-sec-title">🗂️ تقدم بطاقات المراجعة الذكية (التكرار المتباعد SRS)</h3>
+            <div class="report-kpi-grid" style="margin-bottom:0.85rem;">
+              <div class="report-kpi-card">
+                <div class="report-kpi-val">${fc.totalReviewed}</div>
+                <div class="report-kpi-lbl">إجمالي المراجعات المسجلة</div>
+              </div>
+              <div class="report-kpi-card">
+                <div class="report-kpi-val">${fc.totalMastered}</div>
+                <div class="report-kpi-lbl">بطاقات متقَنة (${fc.masteryPct}%)</div>
+              </div>
+              <div class="report-kpi-card">
+                <div class="report-kpi-val">${fc.totalDue}</div>
+                <div class="report-kpi-lbl">مستحقة للمراجعة اليوم</div>
+              </div>
+              <div class="report-kpi-card">
+                <div class="report-kpi-val">🔥 ${fc.streakDays}</div>
+                <div class="report-kpi-lbl">سلسلة الأيام (${fc.todayReviewed}/${fc.dailyGoal} اليوم)</div>
+              </div>
+            </div>
+            ${activeRows.length === 0 ? `
+              <div class="report-empty-note">لم تبدأ بمراجعة البطاقات الذكية بعد — افتح «🗂️ البطاقات» لبدء جلسة التكرار المتباعد لأي مادة.</div>
+            ` : `
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>المادة</th>
+                    <th>بطاقات مدروسة</th>
+                    <th>متقَنة 🏆</th>
+                    <th>مستحقة ⏰</th>
+                    <th>إجمالي المراجعات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${activeRows.map(r => `
+                    <tr>
+                      <td><strong>${r.icon} ${getEscaped(r.name)}</strong></td>
+                      <td>${r.totalTracked}</td>
+                      <td>${r.mastered}</td>
+                      <td>${r.due}</td>
+                      <td>${r.reviewsCount}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            `}
+          `;
+        })()}
+
         <div class="report-doc-footer">
           <span>تقرير مولّد محلياً بدون إنترنت • النظام التعليمي التفاعلي</span>
           <strong>${SIGNATURE_TEXT}</strong>

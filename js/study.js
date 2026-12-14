@@ -1379,6 +1379,9 @@ async function renderCurrentLessonContent(currId, chapters) {
         <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.55rem 0.9rem; font-weight: 800; border-radius: 8px;" onclick="startChapterQuiz(${currId}, ${activeChapter.id})">
           ⚡ اختبار سريع (10 أسئلة)
         </button>
+        <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.55rem 0.9rem; font-weight: 800; border-radius: 8px; background: #ffffff; color: #3730a3; border-color: #a5b4fc;" onclick="openFlashcardsModal({ currId: ${currId}, chapterId: ${JSON.stringify(activeChapter.id)} })">
+          🗂️ بطاقات مراجعة الفصل (SRS)
+        </button>
       </div>
     `;
     chunksContainer.appendChild(quizBanner);

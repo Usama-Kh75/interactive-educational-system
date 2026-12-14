@@ -360,6 +360,7 @@ function initApp() {
   if (window.ThemeManager && typeof window.ThemeManager.init === 'function') window.ThemeManager.init();
   if (window.A11yManager && typeof window.A11yManager.init === 'function') window.A11yManager.init();
   if (window.ReportManager && typeof window.ReportManager.init === 'function') window.ReportManager.init();
+  if (window.FlashcardsEngine && typeof window.FlashcardsEngine.init === 'function') window.FlashcardsEngine.init();
   if (window.GlobalSearch && typeof window.GlobalSearch.init === 'function') window.GlobalSearch.init();
   syncSystemVersionBadges();
   checkBackendConnection();
@@ -557,7 +558,10 @@ function exportDataBackup() {
       reducedMotion: lsGet('a11y_reduced_motion') || 'auto'
     },
     studentProfile: window.ReportManager ? window.ReportManager.getStudentProfile() : null,
-    progress: window.ReportManager ? window.ReportManager.getProgressData() : null
+    progress: window.ReportManager ? window.ReportManager.getProgressData() : null,
+    flashcardsSRS: (window.FlashcardsEngine && typeof window.FlashcardsEngine.exportState === 'function')
+      ? window.FlashcardsEngine.exportState()
+      : null
   };
   const jsonText = JSON.stringify(backupPayload, null, 2);
   const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
@@ -599,6 +603,9 @@ function importDataBackup(e) {
         }
         if (imported.progress && typeof imported.progress === 'object') {
           lsSet('progress_v1', JSON.stringify(imported.progress));
+        }
+        if (imported.flashcardsSRS && window.FlashcardsEngine && typeof window.FlashcardsEngine.importState === 'function') {
+          window.FlashcardsEngine.importState(imported.flashcardsSRS);
         }
         initApp();
         alert('تم استعادة النسخة الاحتياطية بنجاح!');
@@ -834,13 +841,23 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       featuresVersion: (typeof CURRENT_FEATURES_VERSION !== 'undefined' ? CURRENT_FEATURES_VERSION : CURRENT_VERSION),
       date: '2026-12-14',
       author: SYSTEM_AUTHOR,
-      title: 'تحسين واجهة قاعة المذاكرة والوصول لاختبارات الدروس والفصول — v7.5.0',
+      title: 'بطاقات المراجعة الذكية بالتكرار المتباعد لجميع المواد التسعة — v7.6.0',
       whatsNew: [
-        'تطوير زر «اختبار هذا الدرس» في فهرس المنهج ليفتح منشئ الاختبار المخصص مباشرةً مع تحديد الدرس الحالي تلقائياً وإتاحة التوسيع لكامل الفصل أو الطباعة الورقية (A4).',
-        'توضيح مسمى تبويب «اختبارات الفصول (تفاعلي وورقي)» داخل مركز الامتحانات لتسهيل التمييز بينه وبين نماذج الامتحانات الوزارية والشهرية.',
-        'تحسين عرض بطاقات التمارين والمعادلات الرياضية بترقيم واضح وتنسيق متوازن مع شريط أدوات أوضح للدرس والواجهة العلوية.'
+        'إطلاق منظومة «بطاقات المراجعة الذكية (Flashcards)» بنظام التكرار المتباعد (SM-2) أوفلاين 100% لجميع الكتب والمواد التسعة عبر الترويسة والرئيسية وقاعة المذاكرة.',
+        'استخلاص تلقائي لآلاف البطاقات التفاعلية من القواعد والقوانين وبنك الاختبارات المنهجي (640 سؤالاً) وتمارين الدروس المحلولة مع بطاقات الطالب المخصصة.',
+        'بطاقات ثلاثية الأبعاد قابلة للقلب مع تقييم التذكر بأربع درجات (أعدها / صعبة / جيدة / سهلة)، وتتبع الهدف اليومي وسلسلة الأيام، والقراءة الصوتية ثنائية اللغة، وطباعة بطاقات A4.'
       ],
       history: [
+        {
+          version: '7.5.0',
+          versionLabel: 'v7.5.0',
+          date: '2026-12-14',
+          title: 'تحسين واجهة قاعة المذاكرة والوصول لاختبارات الدروس والفصول وتنسيق التمارين والمعادلات',
+          notes: [
+            'تطوير زر «اختبار هذا الدرس» في فهرس المنهج ليفتح منشئ الاختبار المخصص مباشرةً مع تحديد الدرس الحالي تلقائياً وإتاحة التوسيع لكامل الفصل أو الطباعة الورقية (A4).',
+            'توضيح مسمى تبويب «اختبارات الفصول (تفاعلي وورقي)» داخل مركز الامتحانات مع تحسين عرض التمارين والمعادلات الرياضية.'
+          ]
+        },
         {
           version: '7.4.0',
           versionLabel: 'v7.4.0',
@@ -1229,6 +1246,7 @@ window.addEventListener('keydown', (e) => {
 
   if (e.key !== 'Escape') return;
   const modalCloseMap = [
+    ['flashcardsModal', () => typeof closeFlashcardsModal === 'function' && closeFlashcardsModal()],
     ['customQuizBuilderModal', () => typeof closeCustomQuizBuilder === 'function' && closeCustomQuizBuilder()],
     ['globalSearchModal', () => typeof closeGlobalSearchModal === 'function' && closeGlobalSearchModal()],
     ['reportsCenterModal', () => typeof closeReportsCenterModal === 'function' && closeReportsCenterModal()],

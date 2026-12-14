@@ -204,6 +204,7 @@
 
   function getOpenModalCloser() {
     const modalCloseMap = [
+      ['flashcardsModal', () => typeof closeFlashcardsModal === 'function' && closeFlashcardsModal()],
       ['diagramViewerModal', () => typeof closeDiagramViewerModal === 'function' && closeDiagramViewerModal()],
       ['diagramsGalleryModal', () => typeof closeDiagramsGalleryModal === 'function' && closeDiagramsGalleryModal()],
       ['chapterReviewsModal', () => typeof closeChapterReviewsModal === 'function' && closeChapterReviewsModal()],
@@ -615,6 +616,7 @@
             links.push(`<button type="button" class="ctx-cross-pill" onclick="NavManager.navigate({ view: 'exams', mode: '${meta.examMode}' })" title="فتح امتحانات هذه المادة">📝 الامتحانات</button>`);
           }
           if (meta) {
+            links.push(`<button type="button" class="ctx-cross-pill" onclick="openFlashcardsModal({ currId: ${cid} })" title="فتح بطاقات المراجعة الذكية لهذه المادة">🗂️ بطاقات المادة</button>`);
             links.push(`<button type="button" class="ctx-cross-pill" onclick="openDigitalLibraryReader(${cid}, ${meta.bookPage}, '${meta.bookType}')" title="تصفح الكتاب المصور الأصلي">📚 الكتاب المصور</button>`);
           }
           crossEl.innerHTML = links.join('');
