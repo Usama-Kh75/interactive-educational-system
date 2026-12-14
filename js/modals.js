@@ -638,7 +638,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
                 <div style="font-weight: 800; color: ${document.documentElement.dataset.theme === 'dark' ? '#6ee7b7' : t.primary}; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.3rem;">
                   <span>💡</span> الحل النموذجي المعتمد:
                 </div>
-                <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${t.solText}; white-space: pre-wrap; line-height: 1.7;">${formatReviewText(cfg, qObj.a)}</div>
+                <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${t.solText}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qObj.q || '', qObj.a || '', { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCfg, useMathFmt: cfg.usePhysicsMath }) : formatReviewText(cfg, qObj.a)}</div>
                 ${inlineSvgHtml}
               </div>
             </div>

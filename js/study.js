@@ -130,34 +130,10 @@ let studyTreeSearchQuery = '';
 let studyEnglishBookFilter = 'all';
 
 function parseCurriculumPageQuery(rawQuery, currId, englishFilter = 'all') {
-  const q = String(rawQuery || '')
-    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
-    .trim();
-  if (!q) return null;
-  const isEn = Number(currId) === 3;
-  let bookType = (isEn && (englishFilter === 'student' || englishFilter === 'activity')) ? englishFilter : 'all';
-  let pageNum = null;
-
-  const patterns = [
-    { re: /^(?:ab|كراس\s*النشاط|كراس|النشاط|نشاط)\s*(?:ص|صفح[ةه]|p\.?|page)?\s*(\d+)$/i, type: 'activity' },
-    { re: /^(?:sb|كتاب\s*الطالب|الطالب|طالب|المنهجي|منهجي)\s*(?:ص|صفح[ةه]|p\.?|page)?\s*(\d+)$/i, type: 'student' },
-    { re: /^(?:ص|صفح[ةه]|p\.?|page)\s*(\d+)$/i, type: null },
-    { re: /^(\d+)$/, type: null }
-  ];
-
-  for (const pat of patterns) {
-    const m = q.match(pat.re);
-    if (m) {
-      pageNum = parseInt(m[1], 10);
-      if (pat.type) bookType = isEn ? pat.type : 'student';
-      break;
-    }
+  if (typeof parseBookPageSearchQuery === 'function') {
+    return parseBookPageSearchQuery(rawQuery, currId, englishFilter);
   }
-
-  if (!pageNum || Number.isNaN(pageNum) || pageNum < 1) return null;
-  if (!isEn) bookType = 'student';
-  return { pageNum, bookType };
+  return null;
 }
 
 function onStudyTreeSearchInput(val) {
@@ -204,7 +180,7 @@ function syncStudyTreeSearchControls(currId) {
   if (input) {
     if (input.value !== studyTreeSearchQuery) input.value = studyTreeSearchQuery;
     input.placeholder = isEn
-      ? 'ابحث بدرس أو صفحة (45 / AB 12)...'
+      ? 'ابحث بدرس أو صفحة (12 / طالب 12 / نشاط 12)...'
       : 'ابحث بدرس أو فصل أو صفحة...';
   }
   const clearBtn = document.getElementById('studyTreeSearchClearBtn');
@@ -226,6 +202,8 @@ function applyStudyTreeFilter() {
   let visibleLessons = 0;
   let visibleChapters = 0;
   let firstVisibleItem = null;
+  let firstSbMatchItem = null;
+  let firstAbMatchItem = null;
   const hasActiveFilter = Boolean(rawQ) || (isEn && studyEnglishBookFilter !== 'all');
   const normRawQ = normalizeArabicSearchText(rawQ);
   const isChapterPhraseQ = /^(?:الفصل|الوحده|الباب|unit|chapter|ch)\s+\S+/i.test(normRawQ);
@@ -278,20 +256,25 @@ function applyStudyTreeFilter() {
         matchesBookType = abPages.length > 0;
       }
 
+      const sbMatchedPage = pageInfo
+        ? (sbPages.includes(String(pageInfo.pageNum)) || inRangeAttr(sbRange, pageInfo.pageNum))
+        : false;
+      const abMatchedPage = (isEn && pageInfo)
+        ? (abPages.includes(String(pageInfo.pageNum)) || inRangeAttr(abRange, pageInfo.pageNum))
+        : false;
+
       let matchesQuery = true;
       if (pageInfo) {
-        const p = pageInfo.pageNum;
-        const pStr = String(p);
         if (isEn) {
           if (pageInfo.bookType === 'student') {
-            matchesQuery = sbPages.includes(pStr) || inRangeAttr(sbRange, p);
+            matchesQuery = sbMatchedPage;
           } else if (pageInfo.bookType === 'activity') {
-            matchesQuery = abPages.includes(pStr) || inRangeAttr(abRange, p);
+            matchesQuery = abMatchedPage;
           } else {
-            matchesQuery = sbPages.includes(pStr) || abPages.includes(pStr) || inRangeAttr(sbRange, p) || inRangeAttr(abRange, p);
+            matchesQuery = sbMatchedPage || abMatchedPage;
           }
         } else {
-          matchesQuery = sbPages.includes(pStr) || inRangeAttr(sbRange, p);
+          matchesQuery = sbMatchedPage;
         }
       } else if (rawQ) {
         if (isChapterPhraseQ) {
@@ -302,11 +285,31 @@ function applyStudyTreeFilter() {
         }
       }
 
+      // إبراز شارة الكتاب المطابقة داخل شجرة الدروس عند البحث برقم صفحة
+      item.querySelectorAll('.tree-page-pill').forEach(pill => {
+        const pBook = pill.getAttribute('data-pill-book');
+        const pList = (pill.getAttribute('data-pill-pages') || '').split(',').filter(Boolean);
+        let isMatch = false;
+        if (pageInfo) {
+          const pStr = String(pageInfo.pageNum);
+          if (pBook === 'student' && pageInfo.bookType !== 'activity') {
+            isMatch = pList.includes(pStr) || inRangeAttr(sbRange, pageInfo.pageNum);
+          } else if (pBook === 'activity' && pageInfo.bookType !== 'student') {
+            isMatch = pList.includes(pStr) || inRangeAttr(abRange, pageInfo.pageNum);
+          }
+        }
+        pill.classList.toggle('is-page-match', isMatch);
+      });
+
       const showItem = matchesBookType && matchesQuery;
       item.style.display = showItem ? '' : 'none';
       if (showItem) {
         groupMatches++;
         if (!firstVisibleItem) firstVisibleItem = item;
+        if (isEn && pageInfo) {
+          if (sbMatchedPage && !firstSbMatchItem && pageInfo.bookType !== 'activity') firstSbMatchItem = item;
+          if (abMatchedPage && !firstAbMatchItem && pageInfo.bookType !== 'student') firstAbMatchItem = item;
+        }
       }
     });
 
@@ -320,10 +323,43 @@ function applyStudyTreeFilter() {
 
   if (quickBar) {
     if (pageInfo && firstVisibleItem) {
-      const targetLesId = firstVisibleItem.getAttribute('data-lesson-id') || '';
-      const targetTitle = firstVisibleItem.getAttribute('data-lesson-title') || 'الدرس المطابق في النظام';
-      quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(targetLesId)}')">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
-      quickBar.classList.remove('hidden');
+      if (isEn) {
+        const jumpRows = [];
+        if (firstSbMatchItem && pageInfo.bookType !== 'activity') {
+          const sbLesId = firstSbMatchItem.getAttribute('data-lesson-id') || '';
+          const sbTitle = firstSbMatchItem.getAttribute('data-lesson-title') || 'الدرس المطابق';
+          jumpRows.push(`
+            <div class="study-quick-jump-row">
+              <button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(sbLesId)}', 'student', ${pageInfo.pageNum})">📖 كتاب الطالب ص ${pageInfo.pageNum}: ${escapeHtml(sbTitle)}</button>
+              <button type="button" class="study-quick-jump-img-btn sb" onclick="openBookPageModal(${pageInfo.pageNum}, \`${escapeForAttribute(sbTitle)}\`, 'student', 3)" title="فتح صورة صفحة كتاب الطالب (${pageInfo.pageNum})" aria-label="فتح صورة صفحة كتاب الطالب">🖼️</button>
+            </div>
+          `);
+        }
+        if (firstAbMatchItem && pageInfo.bookType !== 'student') {
+          const abLesId = firstAbMatchItem.getAttribute('data-lesson-id') || '';
+          const abTitle = firstAbMatchItem.getAttribute('data-lesson-title') || 'الدرس المطابق';
+          jumpRows.push(`
+            <div class="study-quick-jump-row">
+              <button type="button" class="study-quick-jump-btn ab" onclick="jumpToStudyTreeLesson('${escapeForAttribute(abLesId)}', 'activity', ${pageInfo.pageNum})">📝 كتاب النشاط ص ${pageInfo.pageNum}: ${escapeHtml(abTitle)}</button>
+              <button type="button" class="study-quick-jump-img-btn ab" onclick="openBookPageModal(${pageInfo.pageNum}, \`${escapeForAttribute(abTitle)}\`, 'activity', 3)" title="فتح صورة صفحة كتاب النشاط (${pageInfo.pageNum})" aria-label="فتح صورة صفحة كتاب النشاط">🖼️</button>
+            </div>
+          `);
+        }
+        if (jumpRows.length > 0) {
+          quickBar.innerHTML = jumpRows.join('');
+          quickBar.classList.remove('hidden');
+        } else {
+          const targetLesId = firstVisibleItem.getAttribute('data-lesson-id') || '';
+          const targetTitle = firstVisibleItem.getAttribute('data-lesson-title') || 'الدرس المطابق في النظام';
+          quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(targetLesId)}')">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
+          quickBar.classList.remove('hidden');
+        }
+      } else {
+        const targetLesId = firstVisibleItem.getAttribute('data-lesson-id') || '';
+        const targetTitle = firstVisibleItem.getAttribute('data-lesson-title') || 'الدرس المطابق في النظام';
+        quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(targetLesId)}', 'student', ${pageInfo.pageNum})">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
+        quickBar.classList.remove('hidden');
+      }
     } else if (pageInfo && !firstVisibleItem) {
       const allItems = Array.from(treeContainer.querySelectorAll('.tree-item'));
       let fallbackItem = null;
@@ -344,7 +380,8 @@ function applyStudyTreeFilter() {
       if (fallbackItem) {
         const fbId = fallbackItem.getAttribute('data-lesson-id') || '';
         const fbTitle = fallbackItem.getAttribute('data-lesson-title') || 'أول درس في المنهج';
-        quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(fbId)}')">📖 الانتقال إلى أقرب موضوع في النظام: ${escapeHtml(fbTitle)}</button>`;
+        const fbBook = pageInfo.bookType === 'activity' ? 'activity' : 'student';
+        quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn ${fbBook === 'activity' ? 'ab' : 'sb'}" onclick="jumpToStudyTreeLesson('${escapeForAttribute(fbId)}', '${fbBook}', ${pageInfo.pageNum})">📖 الانتقال إلى أقرب موضوع في النظام: ${escapeHtml(fbTitle)}</button>`;
         quickBar.classList.remove('hidden');
       } else {
         quickBar.innerHTML = '';
@@ -379,12 +416,19 @@ function applyStudyTreeFilter() {
   }
 }
 
-function jumpToStudyTreeLesson(lessonId) {
+function jumpToStudyTreeLesson(lessonId, bookType = null, targetPage = null) {
   const treeContainer = document.getElementById('chaptersTreeContainer');
   if (!treeContainer) return;
   const targetBtn = Array.from(treeContainer.querySelectorAll('.tree-item'))
     .find(el => String(el.getAttribute('data-lesson-id')) === String(lessonId));
   if (targetBtn) {
+    if (bookType || targetPage) {
+      window._pendingSearchHighlight = {
+        lessonId,
+        bookType: bookType || 'student',
+        targetPage: targetPage || null
+      };
+    }
     targetBtn.click();
   }
 }
@@ -562,7 +606,12 @@ async function renderStudyView() {
       (les.chunks || []).forEach(ck => {
         if (ck.heading) chunkHeadings.push(ck.heading);
         if (Array.isArray(ck.exercises)) {
-          ck.exercises.forEach(ex => { if (ex && ex.title) exTitles.push(ex.title); });
+          ck.exercises.forEach(ex => {
+            if (ex && ex.title) exTitles.push(ex.title);
+            if (isEnglish && typeof extractExercisePages === 'function' && (ck.is_activity_book || ck.activity_book)) {
+              extractExercisePages(ex).forEach(p => abPageSet.add(String(p)));
+            }
+          });
         }
         const isAb = Boolean(ck.is_activity_book || ck.activity_book);
         const pg = isAb ? (ck.activity_book_page || ck.page || ck.page_number) : (ck.page || ck.page_number);
@@ -575,26 +624,50 @@ async function renderStudyView() {
       const diagTitles = lessonDiags.map(d => `${d.title || ''} ${d.category || ''}`.trim()).filter(Boolean);
       const sbArr = Array.from(sbPageSet);
       const abArr = Array.from(abPageSet);
-      const sbNums = sbArr.map(Number).filter(Boolean);
-      const abNums = abArr.map(Number).filter(Boolean);
+      const sbNums = sbArr.map(Number).filter(Boolean).sort((a, b) => a - b);
+      const abNums = abArr.map(Number).filter(Boolean).sort((a, b) => a - b);
+      const fmtRange = (arr) => (typeof formatPageRangeBadge === 'function') ? formatPageRangeBadge(arr) : arr.join(', ');
       item.setAttribute('data-lesson-id', String(les.id));
       item.setAttribute('data-lesson-title', les.title || '');
       item.setAttribute('data-sb-pages', sbArr.join(','));
       item.setAttribute('data-ab-pages', abArr.join(','));
-      item.setAttribute('data-sb-range', sbNums.length ? `${Math.min(...sbNums)}-${Math.max(...sbNums)}` : '');
-      item.setAttribute('data-ab-range', abNums.length ? `${Math.min(...abNums)}-${Math.max(...abNums)}` : '');
-      item.setAttribute('data-search-text', `${chap.title || ''} ${les.title || ''} ${les.summary || ''} ${chunkHeadings.join(' ')} ${exTitles.join(' ')} ${diagTitles.join(' ')} ${sbArr.map(p => 'ص ' + p).join(' ')} ${abArr.map(p => 'نشاط ' + p + ' ab ' + p).join(' ')}`);
+      item.setAttribute('data-sb-range', sbNums.length ? `${sbNums[0]}-${sbNums[sbNums.length - 1]}` : '');
+      item.setAttribute('data-ab-range', abNums.length ? `${abNums[0]}-${abNums[abNums.length - 1]}` : '');
+      item.setAttribute('data-search-text', `${chap.title || ''} ${les.title || ''} ${les.summary || ''} ${chunkHeadings.join(' ')} ${exTitles.join(' ')} ${diagTitles.join(' ')} ${sbArr.map(p => 'ص ' + p + ' كتاب الطالب ' + p + ' sb ' + p).join(' ')} ${abArr.map(p => 'نشاط ' + p + ' كتاب النشاط ' + p + ' ab ' + p).join(' ')}`);
 
       const lesTitleHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.title)) : escapeHtml(les.title);
       const lesSummaryHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.summary || '')) : escapeHtml(les.summary || '');
+      const pageMetaHtml = isEnglish
+        ? `<div class="tree-page-pills">
+            ${sbNums.length ? `<span class="tree-page-pill sb" data-pill-book="student" data-pill-pages="${sbNums.join(',')}">📖 الطالب ص ${escapeHtml(fmtRange(sbNums))}</span>` : ''}
+            ${abNums.length ? `<span class="tree-page-pill ab" data-pill-book="activity" data-pill-pages="${abNums.join(',')}">📝 النشاط ص ${escapeHtml(fmtRange(abNums))}</span>` : ''}
+          </div>`
+        : `<span style="font-size: 0.68rem; color: var(--slate-400);">${lesSummaryHtml}</span>`;
       item.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 0.35rem;">
           <span>${lesTitleHtml}</span>
           ${isReviewLes ? '<span style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-size: 0.62rem; font-weight: 800; padding: 0.1rem 0.35rem; border-radius: 4px; white-space: nowrap; flex-shrink: 0;">🎯 حلول معتمدة</span>' : ''}
         </div>
-        <span style="font-size: 0.68rem; color: var(--slate-400);">${lesSummaryHtml}</span>
+        ${pageMetaHtml}
       `;
       item.onclick = () => {
+        if (isEnglish && (!window._pendingSearchHighlight || String(window._pendingSearchHighlight.lessonId) !== String(les.id))) {
+          const curPageInfo = parseCurriculumPageQuery(studyTreeSearchQuery, currId, studyEnglishBookFilter);
+          if (curPageInfo) {
+            let resolvedBook = curPageInfo.bookType === 'activity' ? 'activity' : 'student';
+            if (curPageInfo.bookType === 'all') {
+              const pStr = String(curPageInfo.pageNum);
+              if (abArr.includes(pStr) && !sbArr.includes(pStr)) resolvedBook = 'activity';
+            }
+            window._pendingSearchHighlight = {
+              lessonId: les.id,
+              bookType: resolvedBook,
+              targetPage: curPageInfo.pageNum
+            };
+          } else if (studyEnglishBookFilter === 'activity') {
+            window._pendingSearchHighlight = { lessonId: les.id, bookType: 'activity', targetPage: null };
+          }
+        }
         appData.currentLessonId = les.id;
         saveData();
         renderStudyView();
@@ -784,36 +857,47 @@ async function renderCurrentLessonContent(currId, chapters) {
   if (typeof updateSuggestedChips === 'function') updateSuggestedChips(activeLesson, chunks);
   if (typeof resetAiChatForLesson === 'function') resetAiChatForLesson(activeLesson);
 
+  const isEnCurr = isEnglishCurriculum(currId);
   const rawPages = (chunks || [])
     .filter(ch => !(ch.is_activity_book || ch.activity_book))
     .map(ch => ch.page || ch.page_number)
     .filter(Boolean);
-  const pages = [...new Set(rawPages)];
-  const studentPageText = pages.length > 0 ? pages.join(', ') : '';
+  const pages = [...new Set(rawPages.map(Number).filter(Boolean))].sort((a, b) => a - b);
+  const fmtPageRange = (arr) => (typeof formatPageRangeBadge === 'function')
+    ? formatPageRangeBadge(arr)
+    : arr.join(', ');
+  const studentPageText = pages.length > 0 ? fmtPageRange(pages) : '';
 
-  let activityBookText = '';
-  for (const ch of chunks) {
-    const full = (ch.heading || '') + ' ' + (ch.text || ch.content_text || '');
-    const abM = full.match(/\bAB\s*(\d+(?:-\d+)?)\b/i);
-    if (abM) {
-      activityBookText = `صفحة (${abM[1]})`;
-      break;
+  const abPageSet = new Set();
+  if (isEnCurr) {
+    if (Array.isArray(activeLesson.activity_book_pages)) {
+      activeLesson.activity_book_pages.forEach(p => { if (p) abPageSet.add(Number(p)); });
+    }
+    for (const ch of (chunks || [])) {
+      if (ch.is_activity_book || ch.activity_book) {
+        const abP = ch.activity_book_page || ch.page || ch.page_number;
+        if (abP) abPageSet.add(Number(abP));
+        if (Array.isArray(ch.exercises) && typeof extractExercisePages === 'function') {
+          ch.exercises.forEach(ex => extractExercisePages(ex).forEach(p => abPageSet.add(p)));
+        }
+      }
     }
   }
+  const abPagesList = Array.from(abPageSet).filter(n => Number.isInteger(n) && n >= 1).sort((a, b) => a - b);
+  const activityBookText = abPagesList.length > 0 ? fmtPageRange(abPagesList) : '';
 
   // تحديث بطاقة موقع الدرس والوحدة والصفحة في الكتاب المعتمد
-  const isEnCurr = isEnglishCurriculum(currId);
   let bookCoordHtml = '';
   if (isEnCurr) {
     bookCoordHtml = `
       ${pages.length > 0 ? `
         <span class="coord-badge student-book" id="breadcrumbStudentBookPage">
-          📖 <strong>SB</strong> ص ${studentPageText}
+          📖 <strong>SB</strong> كتاب الطالب ص ${studentPageText}
         </span>
       ` : ''}
       ${activityBookText ? `
-        <span class="coord-badge activity-book">
-          📝 <strong>AB</strong> ${activityBookText}
+        <span class="coord-badge activity-book" id="breadcrumbActivityBookPage">
+          📝 <strong>AB</strong> كتاب النشاط ص ${activityBookText}
         </span>
       ` : ''}
     `;
@@ -978,6 +1062,8 @@ async function renderCurrentLessonContent(currId, chapters) {
     const box = document.createElement('div');
     box.className = (isActivity || isReviewChunk) ? 'chunk-box chunk-box-activity' : 'chunk-box';
     box.id = `chunk-box-${idx}`;
+    box.setAttribute('data-chunk-book', isActivity ? 'activity' : 'student');
+    box.setAttribute('data-chunk-page', String(isActivity ? (ch.activity_book_page || page) : page));
 
     const hasStructuredSections = isEnCurr && !isActivity && !ch.hide_text_when_exercises && Array.isArray(ch.sections) && ch.sections.length > 0;
     let textContentHtml = '';
@@ -1204,7 +1290,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                     <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span>✅</span> الحل النموذجي المعتمد والشرح:</span>
                     <button type="button" class="sol-tutor-simplify-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'step_by_step')">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
-                  <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed}</div>
+                  <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qTrimmed, aTrimmed, { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt }) : (useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed)}</div>
                   ${inlineSvgHtml}
                 </div>
               </div>
@@ -1215,9 +1301,10 @@ async function renderCurrentLessonContent(currId, chapters) {
         const cardBorder = isEnCurr ? '#e2e8f0' : (isBioCurr ? '#86efac' : (isChemCurr ? '#a7f3d0' : (isSocCurr ? '#fde68a' : (isArCurr ? '#a7f3d0' : (isMathCurr ? '#e9d5ff' : '#bae6fd')))));
         const cardBadgeBg = isEnCurr ? '#ccfbf1' : (isBioCurr ? '#dcfce7' : (isChemCurr ? '#d1fae5' : (isSocCurr ? '#fef3c7' : (isArCurr ? '#ecfdf5' : (isMathCurr ? '#f3e8ff' : '#e0f2fe')))));
         const cardBadgeColor = isEnCurr ? '#0f766e' : (isBioCurr ? '#15803d' : (isChemCurr ? '#064e3b' : (isSocCurr ? '#92400e' : (isArCurr ? '#065f46' : (isMathCurr ? '#6b21a8' : '#0284c7')))));
+        const exPagesAttr = (typeof extractExercisePages === 'function') ? extractExercisePages(ex).join(',') : '';
 
         exercisesContentHtml += `
-          <div class="activity-exercise-card" style="background: #ffffff; border: 1.5px solid ${cardBorder}; border-radius: 12px; padding: 0.95rem; margin-bottom: 0.85rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+          <div class="activity-exercise-card" data-ex-pages="${escapeHtml(exPagesAttr)}" style="background: #ffffff; border: 1.5px solid ${cardBorder}; border-radius: 12px; padding: 0.95rem; margin-bottom: 0.85rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
               <div>
                 <span class="badge" style="background: ${cardBadgeBg}; color: ${cardBadgeColor}; font-weight: 800; font-size: 0.76rem; padding: 0.2rem 0.55rem; border-radius: 5px;">${ex.num || `التمرين ${exIdx+1}`}</span>
@@ -1387,18 +1474,38 @@ async function renderCurrentLessonContent(currId, chapters) {
     chunksContainer.appendChild(quizBanner);
   }
 
-  // القفز والوميض عند الانتقال من محرك البحث الشامل إلى مقطع محدد
+  // القفز والوميض عند الانتقال من محرك البحث الشامل أو شريط القفز السريع إلى مقطع أو تمرين محدد
   if (window._pendingSearchHighlight && String(window._pendingSearchHighlight.lessonId) === String(activeLesson.id)) {
-    const targetChunkIdx = Number(window._pendingSearchHighlight.chunkIdx) || 0;
+    const pending = window._pendingSearchHighlight;
     window._pendingSearchHighlight = null;
     requestAnimationFrame(() => {
-      const targetBox = document.getElementById(`chunk-box-${targetChunkIdx}`) || document.getElementById('chunk-box-0');
-      if (targetBox) {
-        targetBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        targetBox.classList.remove('search-target-flash');
-        void targetBox.offsetWidth;
-        targetBox.classList.add('search-target-flash');
-        setTimeout(() => targetBox.classList.remove('search-target-flash'), 2200);
+      let targetEl = null;
+      const targetPageStr = pending.targetPage ? String(pending.targetPage) : '';
+      if (pending.bookType === 'activity') {
+        const abChunk = chunksContainer.querySelector('.chunk-box[data-chunk-book="activity"]');
+        if (abChunk && targetPageStr) {
+          const matchingExCard = Array.from(abChunk.querySelectorAll('.activity-exercise-card')).find(card => {
+            const pList = (card.getAttribute('data-ex-pages') || '').split(',').filter(Boolean);
+            return pList.includes(targetPageStr);
+          });
+          targetEl = matchingExCard || abChunk;
+        } else {
+          targetEl = abChunk || null;
+        }
+      } else if (pending.bookType === 'student' && targetPageStr) {
+        targetEl = Array.from(chunksContainer.querySelectorAll('.chunk-box[data-chunk-book="student"]'))
+          .find(box => box.getAttribute('data-chunk-page') === targetPageStr) || null;
+      }
+      if (!targetEl) {
+        const targetChunkIdx = Number(pending.chunkIdx) || 0;
+        targetEl = document.getElementById(`chunk-box-${targetChunkIdx}`) || document.getElementById('chunk-box-0');
+      }
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.classList.remove('search-target-flash');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('search-target-flash');
+        setTimeout(() => targetEl.classList.remove('search-target-flash'), 2200);
       }
     });
   }

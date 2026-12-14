@@ -6,10 +6,10 @@
 const LEGACY_STORAGE_KEY = 'interactive_educational_system_v2';
 const STORAGE_KEY = 'interactive_edu_state_v1';
 const BUILTIN_CURRICULUM_IDS = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11]);
-const CURRENT_VERSION = '7.6.0';
-const CURRENT_VERSION_LABEL = 'v7.6.0';
-const CURRENT_FEATURES_VERSION = '7.6.0';
-const SYSTEM_VERSION = 'v7.6.0';
+const CURRENT_VERSION = '7.7.0';
+const CURRENT_VERSION_LABEL = 'v7.7.0';
+const CURRENT_FEATURES_VERSION = '7.7.0';
+const SYSTEM_VERSION = 'v7.7.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -490,6 +490,494 @@ function isolateInlineMathHTML(htmlText) {
     result += isolatePlainSegment(htmlText.slice(lastIndex));
   }
   return result;
+}
+
+// =========================================================================
+// دوال البحث الدقيق عن صفحات الكتب (الطالب / النشاط) وتمييز كلمات الحل النموذجي
+// =========================================================================
+
+function normalizeDigitsForSearch(str) {
+  return String(str || '')
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
+}
+
+function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = 'all') {
+  const q = normalizeDigitsForSearch(rawQuery)
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!q) return null;
+
+  const isEn = currId === null || Number(currId) === 3;
+  const fallbackBook = (isEn && (preferredBookType === 'student' || preferredBookType === 'activity'))
+    ? preferredBookType
+    : 'all';
+
+  const abTok = "(?:ab|activity\\s*book|activity|كتاب\\s*النشاط|كراس\\s*النشاط|كراس|النشاط|نشاط)";
+  const sbTok = "(?:sb|student(?:'|’)?s?\\s*book|student\\s*book|student|كتاب\\s*الطالب|الطالب|طالب|المنهجي|منهجي)";
+  const pagePrefix = "(?:(?:من\\s*)?(?:ص\\.?|صفح[ةه]|pp?\\.?|page))";
+
+  const patterns = [
+    { re: new RegExp(`^${abTok}\\s*(?:[:\\-–./]|\\s)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,3})$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
+    { re: new RegExp(`^${sbTok}\\s*(?:[:\\-–./]|\\s)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,3})$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
+    { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,3})\\s*(?:من\\s*)?${abTok}$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
+    { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,3})\\s*(?:من\\s*)?${sbTok}$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
+    { re: /^(?:ص\.?|صفح[ةه]|pp?\.?|page)\s*(\d{1,3})$/i, bookType: null, explicitBook: false, explicitPagePrefix: true },
+    { re: /^(\d{1,3})$/, bookType: null, explicitBook: false, explicitPagePrefix: false }
+  ];
+
+  for (const pat of patterns) {
+    const m = q.match(pat.re);
+    if (!m) continue;
+    const pageNum = parseInt(m[1], 10);
+    if (!Number.isFinite(pageNum) || pageNum < 1 || pageNum > 300) return null;
+    let bookType = pat.bookType || fallbackBook;
+    if (currId !== null && Number(currId) !== 3) {
+      bookType = 'student';
+    }
+    return {
+      pageNum,
+      bookType,
+      explicitBook: pat.explicitBook,
+      explicitPagePrefix: pat.explicitPagePrefix
+    };
+  }
+  return null;
+}
+
+function formatPageRangeBadge(pagesArr) {
+  if (!Array.isArray(pagesArr) || pagesArr.length === 0) return '';
+  const nums = Array.from(new Set(
+    pagesArr
+      .map(n => Number(n))
+      .filter(n => Number.isInteger(n) && n >= 1)
+  )).sort((a, b) => a - b);
+  if (nums.length === 0) return '';
+
+  const parts = [];
+  let start = nums[0];
+  let prev = nums[0];
+  for (let i = 1; i < nums.length; i++) {
+    if (nums[i] === prev + 1) {
+      prev = nums[i];
+    } else {
+      parts.push(start === prev ? `${start}` : `${start}–${prev}`);
+      start = nums[i];
+      prev = nums[i];
+    }
+  }
+  parts.push(start === prev ? `${start}` : `${start}–${prev}`);
+  return parts.join(', ');
+}
+
+function extractExercisePages(ex) {
+  if (!ex || !ex.num) return [];
+  const raw = normalizeDigitsForSearch(ex.num);
+  const found = new Set();
+  const clauseRe = /(?:pages?|pp\.?|ص\.?|صفح[ةه])\s*([0-9\s,\-–&وand]+)/gi;
+  let m;
+  while ((m = clauseRe.exec(raw)) !== null) {
+    const seg = m[1] || '';
+    const rangeRe = /(\d{1,3})\s*[-–]\s*(\d{1,3})/g;
+    let rm;
+    const segWithoutRanges = seg.replace(rangeRe, (_, aStr, bStr) => {
+      const a = parseInt(aStr, 10);
+      const b = parseInt(bStr, 10);
+      if (a >= 1 && b >= a && b - a <= 15) {
+        for (let p = a; p <= b; p++) found.add(p);
+      } else {
+        if (a >= 1 && a <= 300) found.add(a);
+        if (b >= 1 && b <= 300) found.add(b);
+      }
+      return ' ';
+    });
+    const singleRe = /\b(\d{1,3})\b/g;
+    let sm;
+    while ((sm = singleRe.exec(segWithoutRanges)) !== null) {
+      const n = parseInt(sm[1], 10);
+      if (n >= 1 && n <= 300) found.add(n);
+    }
+  }
+  return Array.from(found).sort((a, b) => a - b);
+}
+
+function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
+  const ansStr = String(rawAnswer ?? '');
+  if (!ansStr) return '';
+
+  const useMath = Boolean(meta.useMathFmt) && typeof formatPhysicsMath === 'function';
+  const applyMathOutsideMarks = (html) => {
+    if (!useMath) return html;
+    return String(html).split(/(<mark\b[^>]*>[\s\S]*?<\/mark>)/gi).map(seg => {
+      if (!seg) return '';
+      const markM = seg.match(/^<mark\b([^>]*)>([\s\S]*?)<\/mark>$/i);
+      if (markM) {
+        return `<mark${markM[1]}>${formatPhysicsMath(markM[2])}</mark>`;
+      }
+      return formatPhysicsMath(seg);
+    }).join('');
+  };
+
+  // إذا كان الجواب يحتوي مسبقاً على وسوم HTML منسقة يدوياً فلا نعبث به
+  if (/<[a-z][^>]*>/i.test(ansStr)) {
+    return useMath ? formatPhysicsMath(ansStr) : ansStr;
+  }
+
+  const qStr = String(rawQuestion ?? '');
+  const titleCombined = `${meta.exerciseTitle || ''} ${meta.exerciseTitleAr || ''}`;
+  const isExcludedTitle = /\b(order|jumbled|punctuation|punctuate)\b|رتب\s*الكلمات|علامات\s*الترقيم|التنقيط/i.test(titleCombined);
+
+  const hasBlank = /_{2,}|\.{3,}|…|\(\s*\)|\[\s*\]/.test(qStr);
+  const hasInlineChoice = /\([^()]*[a-zA-Z\u0621-\u064A][^()]*\s*[/|]\s*[^()]*[a-zA-Z\u0621-\u064A][^()]*\)|\[[^\[\]]*[a-zA-Z\u0621-\u064A][^\[\]]*\s*[/|]\s*[^\[\]]*[a-zA-Z\u0621-\u064A][^\[\]]*\]/.test(qStr);
+  const hasOptions = Array.isArray(meta.options) && meta.options.length > 0;
+  const hasWordsBox = Array.isArray(meta.wordsBox) && meta.wordsBox.length > 0;
+  const isFillChoiceTitle = /\b(complete|fill|blank|gap|choose|circle|correct\s+the)\b|أكمل|املأ|فراغ|اختر|المكان\s*الخالي|صحح\s*الأخطاء|صحح\s*الخطأ/i.test(titleCombined);
+
+  const hasValidBracketFills = (str) => {
+    const matches = String(str || '').match(/\[([^\[\]]+)\]/g);
+    if (!matches) return false;
+    return matches.some(tok => {
+      const inner = tok.slice(1, -1).trim();
+      return Boolean(inner) && !/^[✓✗✔✘xX•\s]+$/.test(inner);
+    });
+  };
+
+  if (isExcludedTitle && !hasValidBracketFills(ansStr)) {
+    return applyMathOutsideMarks(escapeHtml(ansStr));
+  }
+  if (!hasBlank && !hasInlineChoice && !hasOptions && !hasWordsBox && !isFillChoiceTitle) {
+    return applyMathOutsideMarks(escapeHtml(ansStr));
+  }
+
+  const isEn = Boolean(meta.isEnglish);
+  const wrapMark = (txt) => `<mark class="ans-blank-highlight">${escapeHtml(txt)}</mark>`;
+
+  const replaceBracketFills = (text) => {
+    let changed = false;
+    let out = '';
+    let last = 0;
+    const re = /\[([^\[\]]+)\]/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const inner = m[1];
+      const trimmed = inner.trim();
+      if (!trimmed || /^[✓✗✔✘xX•\s]+$/.test(trimmed)) continue;
+      out += escapeHtml(text.slice(last, m.index));
+      out += wrapMark(inner);
+      last = m.index + m[0].length;
+      changed = true;
+    }
+    out += escapeHtml(text.slice(last));
+    return { html: out, changed };
+  };
+
+  const normWord = (w, arabicMode) => {
+    let s = String(w || '')
+      .replace(/\^[a-z0-9]+/gi, '')
+      .replace(/^["'«“‘(\[]+|["'»”’).,;:!?؟،؛\]]+$/g, '');
+    if (!s) return '';
+    return arabicMode ? normalizeArabicSearchText(s) : s.toLowerCase();
+  };
+
+  const tokenizeQuestion = (qText, arabicMode) => {
+    let cleaned = String(qText || '')
+      .replace(/^[a-z0-9٠-٩]+\s*[).\-–:]\s+/i, '')
+      .replace(/\b(?:example|prompts?|correction)\s*:\s*/gi, ' ')
+      .replace(/_{2,}(?:\s*\([a-z0-9]+\))?(?:\^[a-z0-9]+)?/gi, ' ')
+      .replace(/\.{3,}|…/g, ' ')
+      .replace(/\([^()]*[/|][^()]*\)|\[[^\[\]]*[/|][^\[\]]*\]/g, ' ')
+      .replace(/\(\s*(?:not\s+)?[a-z']{1,25}(?:\s*,\s*[a-z']{1,25})*\s*\)(?=\s|$|[.,!?])/gi, ' ');
+    const rawParts = cleaned.split(/\s+/).filter(Boolean);
+    const toks = [];
+    for (const part of rawParts) {
+      const n = normWord(part, arabicMode);
+      if (n) toks.push(n);
+    }
+    return toks;
+  };
+
+  const tokenizeAnswer = (aText, arabicMode) => {
+    const tokens = [];
+    const re = /\S+/g;
+    let m;
+    while ((m = re.exec(aText)) !== null) {
+      const raw = m[0];
+      const norm = normWord(raw, arabicMode);
+      tokens.push({
+        raw,
+        norm,
+        start: m.index,
+        end: m.index + raw.length,
+        hasCaretTag: /\^[a-z0-9]+/i.test(raw)
+      });
+    }
+    return tokens;
+  };
+
+  const highlightSentenceAgainstQuestion = (qLine, aLine) => {
+    const cleanA = String(aLine || '');
+    if (!cleanA.trim()) return { html: escapeHtml(cleanA), changed: false };
+
+    if ((hasBlank || hasInlineChoice || isFillChoiceTitle) && hasValidBracketFills(cleanA)) {
+      return replaceBracketFills(cleanA);
+    }
+
+    // فصل التذييل أو الشرح العربي في نهاية الجملة الإنجليزية حتى لا يتشوه أو يتظلل
+    let mainPart = cleanA;
+    let trailingPart = '';
+    if (isEn) {
+      const nlMatch = mainPart.match(/^([\s\S]+?)(\n+[\u0600-\u06FF][\s\S]*)$/);
+      if (nlMatch) {
+        mainPart = nlMatch[1];
+        trailingPart = nlMatch[2] + trailingPart;
+      }
+      const trailParenM = mainPart.match(/^([\s\S]+?)(\s*(?:[—–\-]|➔|→)?\s*\([^()]*[\u0600-\u06FF][^()]*\)[.!]?)$/);
+      if (trailParenM && /[a-zA-Z]/.test(trailParenM[1])) {
+        mainPart = trailParenM[1];
+        trailingPart = trailParenM[2] + trailingPart;
+      }
+    }
+    // حفظ البادئة التوضيحية أو رقم الفرع في بداية السطر
+    let prefixPart = '';
+    const prefixM = mainPart.match(/^((?:(?:Correction|Model answer|الحل النموذجي(?:\s*المعتمد)?)\s*:\s*)|(?:[a-z0-9٠-٩]+\s*[).\-–]\s+)|(?:[AB]\s*:\s+))/i);
+    if (prefixM) {
+      prefixPart = prefixM[1];
+      mainPart = mainPart.slice(prefixPart.length);
+    }
+
+    if (!isEn) {
+      // في النصوص العربية: إذا كان الجواب عبارة عن كلمة/عبارة قصيرة يتبعها تعليل بين قوسين، نُبرز الكلمة المختارة ونُبقي التعليل دون تظليل
+      const arShortParenM = mainPart.match(/^([^\n()]{1,45}?)\s*(\([^()]{3,}\)[.،!]?)$/);
+      if (arShortParenM && (hasBlank || hasInlineChoice || hasOptions || isFillChoiceTitle)) {
+        const chosenWords = arShortParenM[1].trim().split(/\s+/).length;
+        if (chosenWords <= 4) {
+          return {
+            html: escapeHtml(prefixPart) + wrapMark(arShortParenM[1].trim()) + ' ' + escapeHtml(arShortParenM[2]),
+            changed: true
+          };
+        }
+      }
+    }
+
+    const arabicMode = /[\u0600-\u06FF]/.test(mainPart) && !isEn;
+    const qToks = tokenizeQuestion(qLine, arabicMode);
+    const aToks = tokenizeAnswer(mainPart, arabicMode);
+
+    if (qToks.length === 0 || aToks.length === 0) {
+      return { html: escapeHtml(cleanA), changed: false };
+    }
+
+    // مصفوفة أطول تسلسل مشترك (LCS) لمطابقة كلمات السؤال الأصلية مع الجملة المعاد كتابتها
+    const n = qToks.length;
+    const mLen = aToks.length;
+    const dp = Array.from({ length: n + 1 }, () => new Uint16Array(mLen + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = mLen - 1; j >= 0; j--) {
+        if (qToks[i] && qToks[i] === aToks[j].norm) {
+          dp[i][j] = dp[i + 1][j + 1] + 1;
+        } else {
+          dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+        }
+      }
+    }
+
+    const matchedA = new Uint8Array(mLen);
+    let i = 0;
+    let j = 0;
+    let lcsCount = 0;
+    while (i < n && j < mLen) {
+      if (qToks[i] && qToks[i] === aToks[j].norm) {
+        matchedA[j] = 1;
+        lcsCount++;
+        i++;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        i++;
+      } else {
+        j++;
+      }
+    }
+
+    // بالنسبة للعلامات الصريحة مثل ^d / ^e نضمن عدّ الكلمة الموسومة ككلمة مُضافة
+    for (let k = 0; k < mLen; k++) {
+      if (aToks[k].hasCaretTag) matchedA[k] = 0;
+    }
+
+    const changedIndices = [];
+    for (let k = 0; k < mLen; k++) {
+      if (!matchedA[k] && aToks[k].norm) changedIndices.push(k);
+    }
+
+    const minLcs = (qToks.length <= 2 && hasBlank) ? 1 : 2;
+    if (lcsCount < minLcs || changedIndices.length === 0 || (changedIndices.length / mLen) > 0.78) {
+      return { html: escapeHtml(cleanA), changed: false };
+    }
+
+    // تجميع التتابعات المتصلة من الكلمات المضافة/المختارة
+    const spans = [];
+    let runStartIdx = -1;
+    let runEndIdx = -1;
+    for (let k = 0; k < mLen; k++) {
+      const isAdded = !matchedA[k] && Boolean(aToks[k].norm);
+      if (isAdded) {
+        if (runStartIdx === -1) runStartIdx = k;
+        runEndIdx = k;
+      } else if (!matchedA[k] && runStartIdx !== -1 && /^[\-&,]+$/.test(aToks[k].raw)) {
+        runEndIdx = k;
+      } else if (runStartIdx !== -1) {
+        spans.push([aToks[runStartIdx].start, aToks[runEndIdx].end]);
+        runStartIdx = -1;
+        runEndIdx = -1;
+      }
+    }
+    if (runStartIdx !== -1) {
+      spans.push([aToks[runStartIdx].start, aToks[runEndIdx].end]);
+    }
+    if (spans.length === 0) {
+      return { html: escapeHtml(cleanA), changed: false };
+    }
+
+    // فصل علامات الترقيم النهائية (. ? ! , :) عن حدود الإبراز عند تطابقها مع بنية الجملة
+    const qEndsWithPunct = /[.?!)]["'»”]*\s*$/.test(qLine.trim());
+    let bodyOut = '';
+    let cursor = 0;
+    for (const [sPos, ePos] of spans) {
+      if (sPos > cursor) bodyOut += escapeHtml(mainPart.slice(cursor, sPos));
+      let seg = mainPart.slice(sPos, ePos);
+      let leadPunct = '';
+      let trailPunct = '';
+      const leadM = seg.match(/^(["'«“‘(\[]+)(.*)$/);
+      if (leadM && leadM[2]) {
+        leadPunct = leadM[1];
+        seg = leadM[2];
+      }
+      const trailM = seg.match(/^([\s\S]*?)([.,;:!?؟،؛)"'»”\]\^a-z0-9]+)$/i);
+      if (trailM && trailM[1]) {
+        const suffixOnly = trailM[2];
+        // إبقاء علامات ^d/^e خارج التظليل فقط إذا كانت علامة ترقيم خالصة
+        if (/^[.,;:!?؟،؛)"'»”\]]+$/.test(suffixOnly) && (qEndsWithPunct || /[.,;:!?؟،؛]$/.test(suffixOnly))) {
+          seg = trailM[1];
+          trailPunct = suffixOnly;
+        } else {
+          const caretTail = seg.match(/^([\s\S]*?)(\^[a-z0-9]+[.,;:!?؟،؛]*)$/i);
+          if (caretTail && caretTail[1]) {
+            seg = caretTail[1];
+            trailPunct = caretTail[2];
+          }
+        }
+      }
+      bodyOut += escapeHtml(leadPunct) + (seg ? wrapMark(seg) : '') + escapeHtml(trailPunct);
+      cursor = ePos;
+    }
+    if (cursor < mainPart.length) {
+      bodyOut += escapeHtml(mainPart.slice(cursor));
+    }
+
+    return {
+      html: escapeHtml(prefixPart) + bodyOut + escapeHtml(trailingPart),
+      changed: true
+    };
+  };
+
+  // الحالة 1: إجابات بصيغة key -> "Full sentence" أو key ➔ Full sentence (مثل الوحدة 2 و 8)
+  const arrowSplitM = ansStr.match(/^([^\n]{1,90}?)\s*(->|➔|→)\s*([\s\S]+)$/);
+  if (arrowSplitM) {
+    const [, rawKeyPart, arrowSym, rawRight] = arrowSplitM;
+    const quotedM = rawRight.match(/^(["'«“])([\s\S]+?)(["'»”])([\s\S]*)$/);
+    const renderKeyHtml = (kPart) => kPart.split(/(\s*\/\s*)/).map(part => {
+      if (/^\s*\/\s*$/.test(part)) return escapeHtml(part);
+      const parenSplit = part.match(/^([\s\S]*?)(\s*\([^()]*\)\s*)$/);
+      if (parenSplit && parenSplit[1].trim()) {
+        return wrapMark(parenSplit[1].trim()) + escapeHtml(parenSplit[2]);
+      }
+      return part.trim() ? wrapMark(part.trim()) : escapeHtml(part);
+    }).join('');
+    if (quotedM) {
+      const [, qOpen, quotedSentence, qClose, restTail] = quotedM;
+      const sentRes = highlightSentenceAgainstQuestion(qStr, quotedSentence);
+      const fullHtml = `${renderKeyHtml(rawKeyPart)} ${escapeHtml(arrowSym)} ${escapeHtml(qOpen)}${sentRes.html}${escapeHtml(qClose)}${escapeHtml(restTail)}`;
+      return applyMathOutsideMarks(fullHtml);
+    }
+    const rightSentRes = highlightSentenceAgainstQuestion(qStr, rawRight);
+    if (rightSentRes.changed) {
+      const fullHtml = `${renderKeyHtml(rawKeyPart)} ${escapeHtml(arrowSym)} ${rightSentRes.html}`;
+      return applyMathOutsideMarks(fullHtml);
+    }
+  }
+
+  // الحالة 2: إجابات مقطعية مفهرسة a: word | b: word (النص الكامل: '...')
+  const labeledFullM = ansStr.match(/^((?:[a-z]\s*:\s*[^|\n]+(?:\s*\|\s*)?)+)\s*(\(النص الكامل:\s*['"«“])([\s\S]+?)(['"»”]\))([\s\S]*)$/i);
+  if (labeledFullM) {
+    const [, pairsPart, openLabel, fullBody, closeLabel, tail] = labeledFullM;
+    const pairsHtml = pairsPart.replace(/([a-z]\s*:\s*)([^|\n]+)/gi, (_, lbl, val) => {
+      const trimmedVal = val.trim();
+      const spaceTail = val.slice(val.indexOf(trimmedVal) + trimmedVal.length);
+      return `${escapeHtml(lbl)}${trimmedVal ? wrapMark(trimmedVal) : ''}${escapeHtml(spaceTail)}`;
+    });
+    const sentRes = highlightSentenceAgainstQuestion(qStr, fullBody);
+    const fullHtml = `${pairsHtml} ${escapeHtml(openLabel)}${sentRes.html}${escapeHtml(closeLabel)}${escapeHtml(tail)}`;
+    return applyMathOutsideMarks(fullHtml);
+  }
+
+  // الحالة 3: تمارين متعددة الأسطر مرقمة في السؤال والجواب
+  const qLines = qStr.split('\n').map(s => s.trim()).filter(Boolean);
+  const aLines = ansStr.split('\n').map(s => s.trim()).filter(Boolean);
+  if (qLines.length > 1 && aLines.length > 1) {
+    const qByNum = new Map();
+    qLines.forEach(ql => {
+      const nm = ql.match(/^([0-9٠-٩a-z]+)\s*[).\-–]/i);
+      if (nm) qByNum.set(normalizeDigitsForSearch(nm[1]).toLowerCase(), ql);
+    });
+    if (qByNum.size > 0) {
+      let anyLineChanged = false;
+      const renderedLines = ansStr.split('\n').map(rawLine => {
+        const nm = rawLine.trim().match(/^([0-9٠-٩a-z]+)\s*[).\-–]/i);
+        const key = nm ? normalizeDigitsForSearch(nm[1]).toLowerCase() : null;
+        const matchedQ = (key && qByNum.get(key)) || qStr;
+        const res = highlightSentenceAgainstQuestion(matchedQ, rawLine);
+        if (res.changed) anyLineChanged = true;
+        return res.html;
+      });
+      if (anyLineChanged) {
+        return applyMathOutsideMarks(renderedLines.join('\n'));
+      }
+    }
+  }
+
+  // الحالة 4: مواءمة الجملة الواحدة أو النص المعاد كتابته
+  const singleRes = highlightSentenceAgainstQuestion(qStr, ansStr);
+  if (singleRes.changed) {
+    return applyMathOutsideMarks(singleRes.html);
+  }
+
+  // الحالة 5: إبراز الخيار المطابق عند وجود قائمة خيارات (options)
+  if (hasOptions) {
+    const ansLines = ansStr.split('\n');
+    const firstLine = ansLines[0] || '';
+    const candidates = [];
+    meta.options.forEach(opt => {
+      const rawOpt = String(opt || '').trim();
+      if (!rawOpt) return;
+      candidates.push(rawOpt);
+      const stripped = rawOpt.replace(/^(?:[أ-يa-z0-9]{1,3}\s*[–\-.)]\s*)/i, '').trim();
+      if (stripped && stripped !== rawOpt) candidates.push(stripped);
+    });
+    candidates.sort((a, b) => b.length - a.length);
+    for (const cand of candidates) {
+      const idx = firstLine.toLowerCase().indexOf(cand.toLowerCase());
+      if (idx !== -1) {
+        const before = firstLine.slice(0, idx);
+        const exact = firstLine.slice(idx, idx + cand.length);
+        const after = firstLine.slice(idx + cand.length);
+        const rebuiltFirst = escapeHtml(before) + wrapMark(exact) + escapeHtml(after);
+        const restLines = ansLines.slice(1).map(l => escapeHtml(l));
+        const joined = [rebuiltFirst, ...restLines].join('\n');
+        return applyMathOutsideMarks(joined);
+      }
+    }
+  }
+
+  return applyMathOutsideMarks(escapeHtml(ansStr));
 }
 
 // متغيرات الحالة المشتركة

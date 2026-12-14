@@ -1932,7 +1932,14 @@ window.FlashcardsEngine = (() => {
 
               <div class="fc-card-body">
                 <div class="fc-card-answer-box" ${isEnBack ? 'dir="ltr"' : 'dir="rtl"'}>
-                  ${formatCardRichText(card.back, card.currId)}
+                  ${(card.source === 'exercise' && typeof formatHighlightedExerciseAnswer === 'function')
+                    ? formatHighlightedExerciseAnswer(card.front, card.back, {
+                        options: card.choicesHint,
+                        exerciseTitle: card.hint,
+                        isEnglish: Number(card.currId) === 3,
+                        useMathFmt: typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(card.currId) : false
+                      }).replace(/\n/g, '<br>')
+                    : formatCardRichText(card.back, card.currId)}
                 </div>
                 ${card.extra ? `
                   <div class="fc-card-extra-box">

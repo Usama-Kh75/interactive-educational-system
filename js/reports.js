@@ -1136,7 +1136,7 @@ window.ReportManager = (() => {
                           <div class="report-q-text" ${qIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.q || '', snap.useMath)}</div>
                           ${(qObj.options && qObj.options.length > 0) ? `<div class="report-options-strip" ${qIsLtr ? 'dir="ltr"' : ''}>${qObj.options.map(opt => `<span>${formatRichText(opt, snap.useMath)}</span>`).join('')}</div>` : ''}
                           ${qObj.q_ar ? `<div style="font-size:0.78rem;color:#475569;margin-top:0.15rem;" dir="rtl">${getEscaped(qObj.q_ar)}</div>` : ''}
-                          ${includeSol && qObj.a ? `<div class="report-q-ans"><strong dir="rtl">الحل النموذجي:</strong> <div ${aIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.a, snap.useMath)}</div>${svgRep}</div>` : ''}
+                          ${includeSol && qObj.a ? `<div class="report-q-ans"><strong dir="rtl">الحل النموذجي:</strong> <div ${aIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qObj.q || '', qObj.a || '', { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt: snap.useMath }) : formatRichText(qObj.a, snap.useMath)}</div>${svgRep}</div>` : ''}
                         </div>
                       `;
                       }).join('')}
@@ -1431,7 +1431,7 @@ window.ReportManager = (() => {
                     <div class="report-q-text" ${qIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.q || '', useMath)}</div>
                     ${(qObj.options && qObj.options.length > 0) ? `<div class="report-options-strip" ${qIsLtr ? 'dir="ltr"' : ''}>${qObj.options.map(opt => `<span>${formatRichText(opt, useMath)}</span>`).join('')}</div>` : ''}
                     ${qObj.q_ar ? `<div style="font-size:0.78rem;color:#475569;margin-top:0.15rem;" dir="rtl">${getEscaped(qObj.q_ar)}</div>` : ''}
-                    ${withSol && qObj.a ? `<div class="report-q-ans"><strong dir="rtl">الحل النموذجي:</strong> <div ${aIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${formatRichText(qObj.a, useMath)}</div>${svgRep}</div>` : ''}
+                    ${withSol && qObj.a ? `<div class="report-q-ans"><strong dir="rtl">الحل النموذجي:</strong> <div ${aIsLtr ? 'dir="ltr" style="text-align:left;"' : ''}>${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qObj.q || '', qObj.a || '', { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCfg, useMathFmt: useMath }) : formatRichText(qObj.a, useMath)}</div>${svgRep}</div>` : ''}
                   </div>
                 `;
                 }).join('')}
@@ -1900,6 +1900,7 @@ window.ReportManager = (() => {
       .report-options-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.3rem 0; }
       .report-options-strip span { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 0.14rem 0.45rem; font-size: 0.8rem; font-weight: 600; color: #1e293b; }
       .report-q-ans { margin-top: 0.35rem; background: #f0fdf4; border-right: 3px solid #16a34a; padding: 0.45rem 0.7rem; border-radius: 6px; color: #14532d; white-space: pre-wrap; font-size: 0.86rem; }
+      .ans-blank-highlight { background: #fef08a; color: #9a3412; border-bottom: 2px solid #d97706; font-weight: 800; padding: 0 3px; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .report-words-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 0.45rem 0.65rem; border-radius: 6px; font-size: 0.82rem; margin-bottom: 0.4rem; break-inside: avoid; page-break-inside: avoid; }
       .report-empty-note { padding: 1.25rem; text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; color: #475569; font-weight: 700; }
       .report-doc-footer { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between; font-size: 0.78rem; color: #475569; break-inside: avoid; page-break-inside: avoid; }
