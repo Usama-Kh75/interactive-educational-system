@@ -564,6 +564,317 @@ function updateSuggestedChips(lesson, chunks = null) {
   });
 }
 
+// المرحلة الثانية • إعداد المهندس أسامة خليل هاشم
+// لا يخرج مسار الإجابة المباشرة عن المادة الحالية. تُترك الطلبات الأخرى لمحرك المادة.
+const TutorDirect = (() => {
+  const norm = text => normalizeArabicSearchText(toEnglishDigits(text)).replace(/٫/g, '.');
+  function answer(content, page, heading, meta = {}) {
+    return { content, sources: page ? [{page, heading}] : [], meta: {direct:true, ...meta} };
+  }
+  function clarify(message) {
+    return answer(message, null, '', {disableFollowups:true, skipAutoDiagram:true, uncertain:true});
+  }
+
+  function glossary(query, lessonId) {
+    const cleaned = query.trim().replace(/[?؟!.,،]+$/u, '').replace(/["“”«»]/g, '');
+    const patterns = [
+      /^(?:what\s+(?:does|do)\s+|what(?:'s| is) the meaning of\s+)(?:the word\s+)?(.+?)(?:\s+mean)?(?:\s+in arabic)?$/i,
+      /^(?:translate|define|how (?:do you|to) pronounce)\s+(.+?)(?:\s+(?:to|into|in) arabic)?$/i,
+      /^(?:ما\s*معنى|ما\s*معني|معنى|معني|شنو معنى|ترجم(?:ة|ه)?|ما ترجمة|كيف (?:أنطق|انطق|تلفظ)|انطق|لفظ|نطق)\s+(?:كلمة\s+|كلمه\s+)?(.+?)(?:\s+(?:بالعربي(?:ة)?|بالعربية|إلى العربية|بالإنجليزي(?:ة)?|بالانكليزي))?$/u,
+      /^([a-z][a-z '-]*?)\s+(?:بالعربي(?:ة)?|شنو معناها|معناها)$/i
+    ];
+    const requested = patterns.map(re => cleaned.match(re)).find(Boolean);
+    const target = (requested?.[1] || cleaned).replace(/^['‘]|['’]$/g, '').trim();
+    const key = norm(target);
+    const cards = Object.entries(window.TOPIC_CARDS || {}).sort(([a],[b]) =>
+      Number(b === String(lessonId)) - Number(a === String(lessonId)));
+    for (const [id, card] of cards) {
+      const list = [...(card.sections || [])];
+      if (id === '262') list.push({ name:'project', ar:'مشروع', def:'Our class is working on a school magazine project.' });
+      const item = list.find(s => norm(s.name) === key || s.ar.split(/\s*\/\s*/).some(ar => norm(ar) === key));
+      if (!item) continue;
+      const pronunciation = /pronounce|انطق|لفظ|نطق|أنطق/i.test(query);
+      const body = '**' + item.name + ' = ' + item.ar + '**' +
+        (item.def ? '\n\n' + item.def : '') + (pronunciation ? '\nاضغط زر الاستماع لسماع الكلمة وحدها.' : '');
+      const result = answer(body, card.pages?.[0], card.titleAr || card.titleEn, {
+        skipAutoDiagram:true, vocabulary:{ id, name:item.name, ar:item.ar }
+      });
+      result.speakText = item.name;
+      return result;
+    }
+    if (requested && !/قاعدة|زمن|الفرق|صيغة/.test(target)) {
+      return clarify('لم أجد ترجمة مطابقة في مفردات المنهج. حدّد الكلمة في نص الدرس أو اكتبها كما وردت في الكتاب.');
+    }
+    return null;
+  }
+
+  function parsing(query) {
+    const s = query.replace(/[\u064b-\u065f\u0670ـ]/g, '').replace(/[،؟?:«»"“”().!]/g,' ').replace(/\s+/g,' ').trim();
+    if (!/إعراب|اعراب|أعرب|اعرب/.test(s)) return null;
+    const sentence = s.split(/(?:في (?:ال)?جملة|(?:ال)?جملة|(?:أعرب|اعرب|إعراب|اعراب)(?: لي)?)/).pop().trim();
+    const nominal = sentence.match(/^(أبو|ابو|أخو|اخو)(ك|ه|ها|نا|هم|كم)\s+(كريم|مجتهد|حاضر|معلم|طبيب|مهندس|مسافر|صادق|طالب)$/);
+    if (nominal) {
+      return answer('**'+nominal[1]+'** مبتدأ مرفوع وعلامة رفعه الواو لأنه من الأسماء الخمسة، وهو مضاف.\n**'+nominal[2]+'** ضمير متصل في محل جر مضاف إليه.\n**'+nominal[3]+'** خبر مرفوع وعلامة رفعه الضمة.',28,'الأسماء الخمسة · جملة اسمية',{topic:'الأسماء الخمسة'});
+    }
+    const match = sentence.match(/^(جاء|حضر|عاد|وصل|سافر|رأيت|رايت|قابلت|شاهدت|إن|ان|لعل|سلمت على|سلّمت على|مررت ب|سلمت ل|على|إلى|الى|من|ب)\s*(أب|اب|أخ|اخ|حم|ف)([واي])(ك|ه|ها|كم|نا|هم)$/);
+    if (!match) {
+      if (/(?:أب|اب|أخ|اخ|حم|ف)[واي](?:ك|ه|ها|كم|نا|هم)(?: |$)/.test(s))
+        return clarify('لم أتمكن من تحديد موقع الاسم في هذه الصيغة. جرّب «جاء أبوك» أو «رأيت أباك» أو «سلّمت على أبيك».');
+      return null;
+    }
+    const [,before,root,letter,pronoun] = match;
+    const prep = /^(?:مررت|سلمت|على|إلى|الى|من|ب)/.test(before);
+    const particle = /^(إن|ان|لعل)$/.test(before);
+    const object = /^(رأيت|رايت|قابلت|شاهدت)$/.test(before);
+    const expected = prep ? 'ي' : particle || object ? 'ا' : 'و';
+    const name = root.replace(/^ا/,'أ') + expected;
+    const role = prep ? 'اسم مجرور' : particle ? 'اسم الحرف الناسخ منصوب' : object ? 'مفعول به منصوب' : 'فاعل مرفوع';
+    const sign = prep ? 'جرّه الياء' : particle || object ? 'نصبه الألف' : 'رفعه الواو';
+    const intro = prep ? (before.includes(' ') ? 'الفعل ماضٍ والتاء فاعل، وبعده حرف جر.' : 'حرف جر.') :
+      particle ? 'حرف ناسخ ينصب اسمه ويرفع خبره.' : object ? 'فعل ماضٍ مبني على السكون، والتاء فاعل.' : 'فعل ماضٍ مبني على الفتح.';
+    const correction = letter === expected ? '' : 'الصواب في هذا الموضع **' + name + pronoun + '**.\n';
+    return answer(correction + '**' + name + '** ' + role + ' وعلامة ' + sign + ' لأنه من الأسماء الخمسة، وهو مضاف.\n' +
+      '**' + (pronoun === 'ك' ? 'الكاف' : pronoun) + '** ضمير متصل مبني في محل جر مضاف إليه.\n**' + before + '** ' + intro,
+      28,'الأسماء الخمسة · حلّل وأعرب', {topic:'الأسماء الخمسة',skipAutoDiagram:true});
+  }
+
+  function travelRate(q) {
+    if (!/سرع|انطلاق/.test(q) || !/\d/.test(q) || /صدي|تعجيل|تسارع|ابتدايي|نهايي/.test(q)) return null;
+    const lengths = [...q.matchAll(/(\d+(?:\.\d+)?)\s*(كيلومتر(?:ا|ات)?|كم|km|امتار|مترا?|م|m)(?![a-zء-ي/])/g)];
+    const times = [...q.matchAll(/(\d+(?:\.\d+)?)\s*(ساعات|ساعه|دقايق|دقيقه|ثواني?|ثانيه|ث|h|min|s)(?![a-zء-ي])/g)];
+    if (!lengths.length && !times.length && !/زمن/.test(q)) return null;
+    if (lengths.length!==1 || times.length!==1 || (q.match(/\d+(?:\.\d+)?/g)||[]).length!==2 ||
+        /[-−]\s*\d|\d\s*\/\s*\d/.test(q)) {
+      if (!/مساف|ازاح|انطلاق/.test(q)) return null;
+      return clarify('لحساب المعدل اكتب طول المسار أو الإزاحة والزمن مع وحدتيهما. مثال: 180 كم خلال 3 ساعات.');
+    }
+    const [,d,du]=lengths[0], [,t,tu]=times[0];
+    if (!(Number(t)>0)) return clarify('لا يمكن القسمة على زمن صفر. ما الزمن المستغرق؟');
+    const meters=Number(d)*(/^(كم|كيلو|km)/.test(du)?1000:1);
+    const seconds=Number(t)*(/^(ساع|h)/.test(tu)?3600:/^(دق|min)/.test(tu)?60:1);
+    const ms=meters/seconds;
+    if (!Number.isFinite(ms)) return clarify('راجع قيم المسافة والزمن.');
+    const velocity=q.includes('ازاح');
+    const dir=velocity ? q.match(/شرق|غرب|شمال|جنوب/)?.[0] : '';
+    const title=velocity?'مقدار السرعة المتوسطة':'معدل الانطلاق';
+    const reason=velocity?'نقسم مقدار الإزاحة على الزمن المستغرق.':'نقسم المسافة الكلية على الزمن المستغرق.';
+    return answer('**'+title+' ≈ '+fmtTutorNum(ms*3.6)+' كم/ساعة ≈ '+fmtTutorNum(ms)+' م/ث'+(dir?' '+dir+'اً':'')+'.**\n'+reason,
+      velocity?18:15, title, {topic:velocity?'السرعة المتوسطة':'معدل الانطلاق',steps:[
+        {title:'توحيد الوحدات',body:fmtTutorNum(meters)+' م، '+fmtTutorNum(seconds)+' ث',why:'نستخدم المتر والثانية لحساب الناتج بوحدات النظام الدولي.'},
+        {title:'حساب المعدل',body:fmtTutorNum(meters)+' ÷ '+fmtTutorNum(seconds)+' ≈ '+fmtTutorNum(ms)+' م/ث',why:'للتحويل إلى كم/ساعة نضرب في 3.6.'}
+      ]});
+  }
+
+  function motion(q) {
+    if (!/مساف|ازاح|رجع|عاد |عوده/.test(q) || !/\d/.test(q)) return null;
+    const dirs = {شرق:[1,0], غرب:[-1,0], شمال:[0,1], جنوب:[0,-1]};
+    const values = [...q.matchAll(/(\d+(?:\.\d+)?)\s*(كيلومتر(?:ا|ات)?|كم|km|امتار|مترا?|م|m)?\s*(?:نحو |باتجاه |الي )?(?:ال)?(شرق|غرب|شمال|جنوب)ا?(?![ء-ي])/g)];
+    if (!values.length && !/شرق|غرب|شمال|جنوب|رجع|عوده/.test(q)) {
+      if (/ازاح/.test(q) && !/زمن|سرع|تعجيل/.test(q)) return clarify('ما اتجاه كل جزء من المسار؟ نحتاج الاتجاه لحساب الإزاحة.');
+      return null;
+    }
+    const numbers = q.match(/\d+(?:\.\d+)?/g) || [];
+    if (values.length !== numbers.length || !values.length || /[-−]\s*\d|\d\s*\/\s*\d|سرع|زمن|ثانيه|ساعه|شمال شرق|جنوب غرب|شمال غرب|جنوب شرق/.test(q)) {
+      return clarify('اكتب طول كل جزء من المسار واتجاهه بالمتر أو الكيلومتر، مثل 8 م شرقاً ثم 3 م غرباً.');
+    }
+    const unit = u => !u ? null : /^(?:ك|km)/.test(u) ? 'كم' : 'م';
+    const units = new Set(values.map(v => unit(v[2])).filter(Boolean));
+    if (!units.size || (units.size > 1 && values.some(v=>!v[2]))) return clarify('حدّد وحدة كل مسافة بالمتر أو الكيلومتر.');
+    const label = units.size === 1 ? [...units][0] : 'م';
+    const legs = values.map(([,n,u,d]) => ({d, length:Number(n)*(unit(u)==='كم' && label==='م'?1000:1)}));
+    const returns = /(?:رجع|عاد|عدت|عوده).*(?:البدايه|مكان الانطلاق|نقطه الانطلاق|المكان نفسه)/.test(q);
+    if (legs.length === 1 && returns) {
+      const opposite = {شرق:'غرب',غرب:'شرق',شمال:'جنوب',جنوب:'شمال'};
+      legs.push({d:opposite[legs[0].d], length:legs[0].length});
+    } else if (legs.length === 1 && /ثم|رجع|عاد |عدت/.test(q)) {
+      return clarify('كم قطعت في العودة، وفي أي اتجاه؟');
+    }
+    let distance=0, x=0, y=0;
+    for (const {d,length} of legs) {
+      distance+=length;
+      x+=dirs[d][0]*length;
+      y+=dirs[d][1]*length;
+    }
+    if (!Number.isFinite(distance)) return clarify('تحقق من مقادير المسافات.');
+    if (Math.abs(x)<1e-9) x=0;
+    if (Math.abs(y)<1e-9) y=0;
+    const displacement = Math.hypot(x,y);
+    const components = [x && fmtTutorNum(Math.abs(x))+' '+label+(x>0?' شرقاً':' غرباً'),
+      y && fmtTutorNum(Math.abs(y))+' '+label+(y>0?' شمالاً':' جنوباً')].filter(Boolean);
+    const direction = components.length===2 ? fmtTutorNum(displacement)+' '+label+' ('+components.join('، ')+')' : components[0] || 'صفر';
+    const sum = legs.map(l=>fmtTutorNum(l.length)).join(' + ');
+    const why = !displacement ? 'عدت إلى نقطة البداية فتلاشت الإزاحة.' : x && y ?
+      'جمعت الحركة على كل محور، ثم حسبت مقدار الإزاحة بمبرهنة فيثاغورس.' :
+      'نجمع الأطوال المتفقة في الاتجاه ونطرح المعاكسة، ويحدد الفرق الاتجاه النهائي.';
+    return answer('**المسافة = '+fmtTutorNum(distance)+' '+label+'، والإزاحة = '+direction+'.**\n'+why,17,'محصلة الإزاحات',{
+      topic:'المسافة والإزاحة',steps:[
+        {title:'طول المسار', body:sum+' = '+fmtTutorNum(distance)+' '+label,why:'نحسب طول كل جزء حتى عند الرجوع.'},
+        {title:'تغيّر الموقع', body:'المحصلة '+direction,why}
+      ]});
+  }
+
+  function valence(q) {
+    if (!/الكترون.*(?:تكاف|خارجي|اخير)|تكاف.*الكترون/.test(q)) return null;
+    const names = ['','هيدروجين','هيليوم','ليثيوم','بيريليوم','بورون','كربون','نيتروجين','اوكسجين','فلور','نيون','صوديوم','مغنيسيوم','المنيوم','سيليكون','فسفور','كبريت','كلور','ارغون','بوتاسيوم','كالسيوم'];
+    const symbols = ' h he li be b c n o f ne na mg al si p s cl ar k ca'.split(' ');
+    const text = q.replace(/اكسجين/g,'اوكسجين').replace(/الومنيوم/g,'المنيوم').replace(/فوسفور/g,'فسفور');
+    const atoms = names.map((name,i)=>i && (text.includes(name) || new RegExp('\\b'+symbols[i]+'\\b').test(text)) ? i : 0).filter(Boolean);
+    const number = Number(text.match(/الذري\s*(?:هو|يساوي|=|:)?\s*(\d+)/)?.[1]);
+    if (!atoms.length && !number && !/\d/.test(q)) return null;
+    const z = number || atoms[0];
+    if (!z || z>20 || atoms.length>1 || (atoms.length && number && atoms[0]!==number) || /ايون|مركب|جزيء|[+-]/.test(text))
+      return clarify('حدّد ذرة متعادلة واحدة من العناصر العشرين الأولى، واكتب اسمها أو عددها الذري.');
+    const shells = [];
+    let left=z;
+    for (const max of [2,8,8,2]) {
+      if (!left) break;
+      shells.push(Math.min(max,left));
+      left-=shells[shells.length-1];
+    }
+    const last=shells[shells.length-1];
+    const symbol=symbols[z][0].toUpperCase()+symbols[z].slice(1);
+    return answer('**عدد إلكترونات التكافؤ في ذرة '+symbol+' هو '+last+(last===1?' (إلكترون واحد)':'')+'.**\nالعدد الذري '+z+'، والتوزيع الإلكتروني من الداخل إلى الخارج هو ('+shells.join('، ')+'). نقرأ عدد الإلكترونات في الغلاف الأخير.',8,'تطبيق على ملء الأغلفة الإلكترونية',{topic:'إلكترونات التكافؤ'});
+  }
+
+  function strait(q) {
+    if (!/مضيق|يربط|يصل بين|يفصل بين/.test(q)) return null;
+    const rows = [
+      ['باب المندب','البحر الأحمر','خليج عدن',/الاحمر/,/عدن/],
+      ['هرمز','الخليج العربي','خليج عُمان',/الخليج العربي/,/عمان/],
+      ['جبل طارق','البحر المتوسط','المحيط الأطلسي',/المتوسط/,/الاطلسي|الاطلسى/],
+      ['تيران','البحر الأحمر','خليج العقبة',/الاحمر/,/العقبه/]
+    ];
+    const row=rows.find(([name,,,a,b])=>q.includes(name) || (a.test(q)&&b.test(q)));
+    if (!row) return null;
+    const [name,a,b]=row;
+    return answer('**مضيق '+name+'** يربط بين '+a+' و'+b+'.',5,'المضائق البحرية · الخريطة 2',{topic:name,skipAutoDiagram:true});
+  }
+
+  function triangle(q) {
+    if (!/فيثاغور|مثلث قائم|الوتر/.test(q) || !/\d/.test(q)) return null;
+    const nums=(q.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    const units=new Set((q.match(/(?:\d|\s)\s*(?:سم|كم|مم|م|cm|mm|km|m)(?![a-zء-ي])/g)||[]).map(s=>s.replace(/[\d\s]/g,'')));
+    if (units.size>1 || /[-−]\s*\d|\/|²|³/.test(q) || nums.some(n=>n<=0 || !Number.isFinite(n*n)) || nums.length>3)
+      return clarify('أحتاج أطوالاً موجبة بوحدة واحدة. اذكر إن كان أحد الأطوال هو الوتر.');
+    const unit=units.size?' '+[...units][0]:'';
+    if (nums.length===3) {
+      const [a,b,c]=nums.sort((a,b)=>a-b);
+      if (a+b<=c) return answer('هذه الأطوال لا تكوّن مثلثاً، لأن مجموع الضلعين الأقصر لا يتجاوز أطول ضلع.',42,'عكس نظرية فيثاغورس');
+      const sum=a*a+b*b;
+      const right=Math.abs(sum-c*c)<=1e-12*c*c;
+      return answer('**المثلث '+(right?'قائم الزاوية':'غير قائم الزاوية')+'.**\n'+a+'² + '+b+'² = '+fmtTutorNum(sum)+(right?' = ':' ≠ ')+c+'².',42,'عكس نظرية فيثاغورس',{topic:'عكس فيثاغورس'});
+    }
+    if (nums.length!==2) return clarify('ما طولا الضلعين المعلومين؟ حدّد أيهما الوتر إن كان معلوماً.');
+    const hyp=q.match(/وتر(?:ه)?\s*(?:طوله|يساوي|=|:|هو)?\s*(\d+(?:\.\d+)?)/);
+    if (!hyp && !/المتبقي|الاخر|الضلع الثالث/.test(q)) {
+      if (/طول وتره|وتره|وتره يساوي/.test(q)) return clarify('ما طول الوتر وما طول الضلع القائم المعلوم؟');
+      return null;
+    }
+    if (!hyp) return clarify('هل أحد الضلعين هو الوتر؟ اكتب مثلاً «الوتر 13 سم والضلع 5 سم».');
+    const c=Number(hyp[1]), a=nums[0]===c?nums[1]:nums[0];
+    if (a>=c) return clarify('يجب أن يكون الوتر أطول من كل ضلع قائم. راجع الطولين.');
+    const square=c*c-a*a;
+    return answer('**طول الضلع الآخر '+(Number.isInteger(Math.sqrt(square))?'= ':'≈ ')+fmtTutorNum(Math.sqrt(square))+unit+'.**\nمربع الضلع المطلوب = '+c+'² − '+a+'² = '+fmtTutorNum(square)+'، ثم نأخذ الجذر الموجب.',41,'نظرية فيثاغورس',{topic:'فيثاغورس'});
+  }
+
+  // نطابق مفردات العنوان الكاملة مع استبعاد ألفاظ السؤال الشائعة.
+  function matchRule(rules, query) {
+    const common = new Set('اشرح شرح معني تعريف يمكن ظاهره كيف لماذا الذي التي الفصل الوحده الفصل قانون مفهوم الدرس عنه هذه هذا مثال امثله حول اعطني وضح الثاني الاول'.split(' '));
+    const tokens = value => new Set((norm(value).match(/[ء-يa-z]{3,}/g)||[])
+      .map(w=>w.replace(/^ال(?=.{3})/,'')).filter(w=>!common.has(w)));
+    const words = tokens(query);
+    let best=null, score=0;
+    for (const rule of rules) {
+      const title=tokens(rule.title);
+      const hits=[...words].filter(t=>title.has(t)).length;
+      if (!hits || (words.size>2 && hits<2)) continue;
+      const value=hits/(title.size+words.size);
+      if (value>score) {best=rule;score=value;}
+      else if (value===score) best=null;
+    }
+    return best;
+  }
+
+  function exercise(query, lessonId) {
+    const scope=window.__currentStudyContext;
+    if (!scope || scope.lesson?.id!==lessonId || scope.currId!==Number(appData.currentCurriculumId)) return null;
+    const key = value => toEnglishDigits(value).trim().replace(/^(?:حلّ?|اجب عن|أجب عن|سؤال|السؤال)\s+/,'')
+      .replace(/^\d+[.)]\s+/,'').replace(/[؟?]+$/,'').replace(/\s+/g,' ').trim();
+    const wanted = key(query);
+    if (wanted.length < 10 || /تلميح|لا تعط/.test(query)) return null;
+    const hits=[];
+    for (const chunk of scope.chunks || []) {
+      for (const ex of chunk.exercises || []) {
+        for (const item of ex.questions || []) {
+          if (!item.a || !item.q || key(item.q)!==wanted) continue;
+          const page = chunk.is_activity_book ?
+            Number(String(ex.num || '').match(/Page\s*(\d+)/i)?.[1]) || chunk.activity_book_page : chunk.page;
+          hits.push(answer('**حل تمرين الدرس**\n'+item.a, page, chunk.is_activity_book ? 'كراس النشاط' : chunk.heading,{skipAutoDiagram:true}));
+        }
+      }
+    }
+    return hits.length===1 ? hits[0] : null;
+  }
+
+  function resolve(query, lessonId) {
+    const id=Number(appData.currentCurriculumId);
+    const q=norm(query);
+    const exact = exercise(query,lessonId);
+    if (exact) return exact;
+    if (id===3) {
+      const previous=window.__tutorSessionState?.lastContext;
+      const next=query.trim().match(/^(?:وماذا عن|ماذا عن|و|what about)\s*([A-Za-z][A-Za-z '-]*)[؟?]?$/i);
+      if (next && previous?.meta?.vocabulary && previous.currId===id && previous.lessonId===lessonId)
+        return glossary('translate '+next[1],lessonId);
+      return glossary(query,lessonId);
+    }
+    if (id===5 && /يا طالب العلم/.test(q) && /نداء|منادي|اعراب|اعرب/.test(q)) {
+      return answer('**يا** حرف نداء.\n**طالبَ** منادى مضاف منصوب وعلامة نصبه الفتحة.\n**العلمِ** مضاف إليه مجرور وعلامة جرّه الكسرة.',10,'المنادى المضاف',{topic:'النداء'});
+    }
+    if (id===4 && /اعراب|اعرب/.test(q)) return parsing(query);
+    if (id===6 && /العارض للسكون/.test(q) && !/مثال|استخرج|طبق|حكم كلمه/.test(q)) {
+      return answer('**المد العارض للسكون** مدّ يقع عندما نسكن الحرف الذي يلي حرف المد بسبب الوقف.\nيجوز مدّه حركتين أو أربعاً أو ستاً. عند الوصل يزول سبب هذا السكون.',4,'أحكام التلاوة',{topic:'المد العارض للسكون'});
+    }
+    if (id===11 && /التسميه الثناييه/.test(q) && /من (?:هو|الذي|وضع)|اسم العالم/.test(q)) {
+      return answer('**كارلوس لينيوس** هو واضع نظام التسمية الثنائية.\nيتألف الاسم العلمي من اسم الجنس ثم الصفة النوعية.',7,'إسهامات لينيوس',{topic:'التسمية الثنائية'});
+    }
+    if (id===7) return travelRate(q) || motion(q);
+    if (id===8) return triangle(q);
+    if (id===9) return strait(q);
+    if (id===10) {
+      const previous=window.__tutorSessionState?.lastContext;
+      if (previous?.meta?.topic==='إلكترونات التكافؤ' && previous.currId===id && previous.lessonId===lessonId &&
+          /^(?:وماذا عن |ماذا عن |وال)/.test(q)) return valence('الكترونات التكافؤ '+q);
+      return valence(q);
+    }
+    return null;
+  }
+
+  function vocabularyQuiz(ctx) {
+    const word=ctx.meta?.vocabulary;
+    if (!word || Number(word.id)!==Number(ctx.lessonId)) return null;
+    const card=window.TOPIC_CARDS?.[word.id];
+    if (!card || !card.pages?.[0]) return null;
+    const choices=[...new Set([word.ar,...card.sections.map(s=>s.ar)])].slice(0,4);
+    if (choices.length<3) return null;
+    const question={question:'ما معنى «'+word.name+'» في هذا الدرس؟',options:choices,correct:0,
+      explanation:word.name+' = '+word.ar,source:'generated',lessonTitle:card.titleAr,page:card.pages[0]};
+    return prepareShuffledQuizQuestions([question])[0];
+  }
+
+  function followup(query,lessonId) {
+    const last=window.__tutorSessionState?.lastContext;
+    if (!last || last.currId!==Number(appData.currentCurriculumId) || last.lessonId!==lessonId) return null;
+    const q=norm(query).replace(/[؟?!]+$/,'').trim();
+    if (/^(?:لماذا|ليش|كيف حسبتها|كيف حسبت ذلك|وضح اكثر|بسط اكثر|اشرح اكثر|كيف ذلك|خطوه بخطوه|اشرحها|why|explain more)$/.test(q))
+      return {last,action:/خطوه|حسب/.test(q)?'step_by_step':'simplify_more'};
+    if (/^(?:اختبرني|اختبرني بسوال|سوال سريع|quiz me)$/.test(q)) return {last,action:'quick_quiz'};
+    return null;
+  }
+  return {resolve,clarify,vocabularyQuiz,followup,matchRule};
+})();
+
+
 async function sendChatMessage(customQuery = null) {
   const input = document.getElementById('chatInput');
   const query = (customQuery || input.value).trim();
@@ -572,6 +883,13 @@ async function sendChatMessage(customQuery = null) {
   ensureAiPanelVisible();
   if (!customQuery) input.value = '';
   const chatMessages = document.getElementById('chatMessages');
+
+  const requestCurriculum = Number(appData.currentCurriculumId);
+  const requestLesson = appData.currentLessonId;
+  const current = () => requestCurriculum === Number(appData.currentCurriculumId) &&
+    requestLesson === appData.currentLessonId;
+  const follow = TutorDirect.followup(query, requestLesson);
+  if (follow) return triggerTutorFollowup(follow.last.id, follow.action, query);
 
   // رسالة الطالب
   const userDiv = document.createElement('div');
@@ -590,8 +908,14 @@ async function sendChatMessage(customQuery = null) {
   const explanationLevel = (document.getElementById('explanationLevelSelect') || {}).value || getSavedTutorExplanationLevel();
   const allowExternal = Boolean((document.getElementById('allowExternalCheck') || {}).checked);
 
-  // 1. المحاولة عبر الخادم أولاً إذا كان محلياً
-  if (IS_LOCAL_SERVER) {
+  // يُعالج الطلب الواضح على الجهاز. تبقى الأسئلة الأخرى متاحة للخادم المحلي.
+  const direct = TutorDirect.resolve(query, requestLesson);
+  if (direct) {
+    const result = adaptAnswerByLevel(direct, explanationLevel, {query, lessonId:requestLesson, allowExternal});
+    renderBotResponse(botDiv, result.content, result.sources, result.speakText, null, query, result.meta);
+    return;
+  }
+  if (IS_LOCAL_SERVER && !direct) {
     try {
       const sessRes = await fetch('http://127.0.0.1:8000/api/tutor/sessions', {
         method: 'POST',
@@ -605,6 +929,7 @@ async function sendChatMessage(customQuery = null) {
 
       if (sessRes.ok) {
         const sess = await sessRes.json();
+        if (!current()) return;
         const msgRes = await fetch(`http://127.0.0.1:8000/api/tutor/sessions/${sess.id}/messages`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -617,6 +942,7 @@ async function sendChatMessage(customQuery = null) {
 
         if (msgRes.ok) {
           const botData = await msgRes.json();
+          if (!current()) return;
           if (botData.content && !botData.content.includes('غير مهيأ')) {
             renderBotResponse(botDiv, botData.content, botData.sources, '', null, query);
             return;
@@ -633,7 +959,8 @@ async function sendChatMessage(customQuery = null) {
   const needsDiags = [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(Number(targetCurrId));
   await CurriculumLoader.ensureCurriculumLoaded(targetCurrId, { includeDiagrams: needsDiags, silent: true });
   setTimeout(() => {
-    const localAns = generateLocalAnswer(query, appData.currentLessonId, { level: explanationLevel, allowExternal });
+    if (!current() || !botDiv.isConnected) return;
+    const localAns = generateLocalAnswer(query, requestLesson, { level: explanationLevel, allowExternal });
     renderBotResponse(
       botDiv,
       localAns.content,
@@ -675,6 +1002,7 @@ function formatTutorRichText(raw) {
 
 function renderBotResponse(botDiv, content, sources = [], speakText = '', explicitDiagrams = null, originalQuery = '', extraMeta = {}) {
   const meta = extraMeta || {};
+  if (meta.uncertain) window.__tutorSessionState.lastContext = null;
   const subjectKey = meta.subjectKey || getCurrentTutorSubjectKey();
   const useSciFmt = typeof isScientificFormulaCurriculum === 'function' && isScientificFormulaCurriculum(appData.currentCurriculumId) && typeof formatPhysicsMath === 'function';
 
@@ -1471,7 +1799,7 @@ function generateMathLocalAnswer(query, lessonId, curr) {
     const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
     return {
       content: contentStr,
-      sources: [{ page: 46, heading: 'تطبيقات نظرية فيثاغورس' }],
+      sources: [{ page: 41, heading: 'تطبيقات نظرية فيثاغورس' }],
       diagrams: resolved.length ? resolved : [findMathDiag('diag_math_pythagoras')].filter(Boolean)
     };
   }
@@ -1622,11 +1950,7 @@ function generateMathLocalAnswer(query, lessonId, curr) {
   }
 
   // مطابقة عامة مع بنك قوانين الرياضيات ورسومه
-  const matched = mathRules.find(r => {
-    const titleClean = normalizeArabicSearchText(r.title);
-    const catClean = normalizeArabicSearchText(r.category || '');
-    return qClean.split(' ').some(w => w.length > 2 && (titleClean.includes(w) || catClean.includes(w)));
-  });
+  const matched = TutorDirect.matchRule(mathRules, query);
 
   if (matched) {
     const contentStr = '📌 **' + matched.title + ' (رياضيات الثاني متوسط):**\n\n' +
@@ -1635,7 +1959,7 @@ function generateMathLocalAnswer(query, lessonId, curr) {
     const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
     return {
       content: contentStr,
-      sources: [{ page: matched.page || 6, heading: matched.category || 'قوانين الرياضيات' }],
+      sources: matched.page ? [{ page: matched.page, heading: matched.category || 'قوانين الرياضيات' }] : [],
       diagrams: resolved
     };
   }
@@ -1646,12 +1970,13 @@ function generateMathLocalAnswer(query, lessonId, curr) {
     for (const ch of mathChaps) {
       for (const l of (ch.lessons || [])) {
         if (l.id === lessonId) {
-          const qWords = qClean.split(/\s+/).filter(w => w.length > 2);
+          const qWords = [...new Set(qClean.match(/[ء-يa-z]{4,}/g) || [])].filter(w=>!/^(يمكن|اشرح|ظاهره|مثال|الدرس|تفسير|قانون|مفهوم|لماذا)$/.test(w));
           let bestChunk = null, bestScore = 0;
           (l.chunks || []).forEach(ck => {
             const txt = normalizeArabicSearchText(`${ck.heading || ''} ${ck.text || ''}`);
             let sc = 0;
-            qWords.forEach(w => { if (txt.includes(w)) sc++; });
+            const words = new Set(txt.match(/[ء-يa-z]+/g) || []);
+            qWords.forEach(w => { if (words.has(w)) sc++; });
             if (sc > bestScore) { bestScore = sc; bestChunk = ck; }
           });
           if (bestChunk && bestScore >= 2) {
@@ -1747,7 +2072,7 @@ function generateSocialLocalAnswer(query, lessonId, curr) {
       content: '📌 **' + matched.title + ' (كتاب الاجتماعيات):**\n\n' +
                '• **المفهوم:** ' + matched.summary + '\n\n' +
                '• **التفاصيل:**\n' + matched.details,
-      sources: [{ page: matched.page || 20, heading: matched.category || 'الاجتماعيات' }]
+      sources: matched.page ? [{ page: matched.page, heading: matched.category || 'الاجتماعيات' }] : []
     };
   }
 
@@ -1883,20 +2208,16 @@ function generateChemistryLocalAnswer(query, lessonId, curr) {
   }
 
   // مطابقة عامة مع قواعد الكيمياء ورسومها
-  const matched = chemRules.find(r => {
-    const titleClean = normalizeArabicSearchText(r.title);
-    const catClean = normalizeArabicSearchText(r.category || '');
-    return qClean.split(' ').some(w => w.length > 2 && (titleClean.includes(w) || catClean.includes(w)));
-  });
+  const matched = TutorDirect.matchRule(chemRules, query);
 
   if (matched) {
-    const contentStr = '📌 **' + matched.title + ' (كتاب الكيمياء ص ' + (matched.page || 10) + '):**\n\n' +
+    const contentStr = '📌 **' + matched.title + ' (كتاب الكيمياء):**\n\n' +
              '• **الملخص:** ' + matched.summary + '\n\n' +
              '• **التفاصيل والشرح العلمي:**\n' + matched.details;
     const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 10, lessonId, query, content: contentStr }) : [];
     return {
       content: contentStr,
-      sources: [{ page: matched.page || 10, heading: matched.category || 'الكيمياء' }],
+      sources: matched.page ? [{ page: matched.page, heading: matched.category || 'الكيمياء' }] : [],
       diagrams: resolved
     };
   }
@@ -2041,11 +2362,7 @@ function generateBiologyLocalAnswer(query, lessonId, curr) {
   }
 
   // مطابقة عامة مع مفاهيم وقواعد علم الأحياء ورسومها المتجهية
-  const matched = bioRules.find(r => {
-    const titleClean = normalizeArabicSearchText(r.title);
-    const catClean = normalizeArabicSearchText(r.category || '');
-    return qClean.split(' ').some(w => w.length > 2 && (titleClean.includes(w) || catClean.includes(w)));
-  });
+  const matched = TutorDirect.matchRule(bioRules, query);
 
   if (matched) {
     const contentStr = '📌 **' + matched.title + ' (علم الأحياء - الثاني متوسط):**\n\n' +
@@ -2054,7 +2371,7 @@ function generateBiologyLocalAnswer(query, lessonId, curr) {
     const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 11, lessonId, query, content: contentStr }) : [];
     return {
       content: contentStr,
-      sources: [{ page: 15, heading: matched.category || 'علم الأحياء' }],
+      sources: matched.page ? [{ page: matched.page, heading: matched.category || 'علم الأحياء' }] : [],
       diagrams: resolved
     };
   }
@@ -2080,7 +2397,10 @@ function generateBiologyLocalAnswer(query, lessonId, curr) {
 
 // محرك الإجابة المحلي الذكي الموثق الشامل
 function generateLocalAnswer(query, lessonId, options = {}) {
-  const rawRes = _generateLocalAnswerRaw(query, lessonId);
+  const rawRes = TutorDirect.resolve(query, lessonId) || _generateLocalAnswerRaw(query, lessonId);
+  if (!rawRes?.content || /^أهلاً بك!/.test(rawRes.content)) {
+    return TutorDirect.clarify('لم أجد في هذه المادة ما يكفي لإجابة موثوقة. اكتب المصطلح كما ورد في الكتاب أو حدّد الفقرة التي تريد شرحها.');
+  }
   const level = (options && options.level) ? options.level : getSavedTutorExplanationLevel();
   const allowExternal = Boolean(options && options.allowExternal);
   return adaptAnswerByLevel(rawRes, level, { query, lessonId, allowExternal });
@@ -2177,7 +2497,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
   }
 
   // فحص معاني الكلمات article, editor, etc.
-  if (q.includes('article') || q.includes('editor') || q.includes('printer') || q.includes('report') || q.includes('معنى')) {
+  if (q.includes('article') || q.includes('editor') || q.includes('printer') || q.includes('report')) {
     return {
       content: `📌 **قاموس مفردات النشر والصحافة (صفحة 5):**\n` +
                `• **article (n.):** مقال - a piece of writing in a newspaper or magazine.\n` +
@@ -2207,7 +2527,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
   }
 
   // فحص أفعال الرياضة
-  if (q.includes('رياضة') || q.includes('play') || q.includes('go') || q.includes('do')) {
+  if (q.includes('رياضة') || /\b(?:play|go|do)\b/.test(q) && /رياض|sport|football|swimming|\bplay\b.*\bgo\b|\bgo\b.*\bplay\b/i.test(q)) {
     return {
       content: `📌 **قواعد أفعال الرياضات: Play, Go, Do (صفحة 32 و 114):**\n` +
                `• **Play:** مع رياضات الكرة والتنافس الجماعي (play football, play tennis, play basketball).\n` +
@@ -2400,7 +2720,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
   }
 
   // فحص أفعال الرياضات play, go, do
-  if (q.includes('play') || q.includes('go') || q.includes('do') || q.includes('رياضة') || q.includes('رياضات') || q.includes('sports')) {
+  if (/\b(?:play|go|do)\b/.test(q) && /رياض|sport|football|swimming|\bplay\b.*\bgo\b|\bgo\b.*\bplay\b/i.test(q) || q.includes('رياضة') || q.includes('رياضات') || q.includes('sports')) {
     return {
       content: `📌 **قاعدة أفعال الرياضات (Verbs and Sports - صفحة 28 و 112):**\n` +
                `1. **Play:** مع ألعاب الكرة والألعاب التنافسية والفرق:\n` +
@@ -2805,7 +3125,7 @@ function detectCommonMistakeForTopic(subjectKey, text) {
 // الحلّال الديناميكي بأرقام الطالب (الرياضيات - الفيزياء - الكيمياء)
 // -------------------------------------------------------------
 function trySolveDynamicProblem(query, subjectKey, lessonId) {
-  const qNorm = toEnglishDigits(query || '').trim();
+  const qNorm = toEnglishDigits(query || '').replace(/٫/g,'.').trim();
   const qClean = normalizeArabicSearchText(qNorm);
 
   if (subjectKey === 'math') {
@@ -2930,7 +3250,8 @@ function trySolveDynamicProblem(query, subjectKey, lessonId) {
     // 3) فيثاغورس بأي أرقام مثل (6, 8) أو 5 و 12 أو (3, 4, 5)
     if (qClean.includes('فيثاغورس') || qClean.includes('مثلث قائم') || qClean.includes('وتر')) {
       const nums = (qNorm.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n > 0 && n < 10000);
-      if (nums.length >= 2) {
+      if (nums.length === 2) {
+        const unit = qNorm.match(/(?:\d|\s)\s*(سم|كم|مم|م|cm|mm|km|m)(?![a-zء-ي])/i)?.[1] || '';
         const a = nums[0], b = nums[1];
         const cSq = a * a + b * b;
         const c = Math.sqrt(cSq);
@@ -2951,11 +3272,12 @@ function trySolveDynamicProblem(query, subjectKey, lessonId) {
             why: 'نأخذ الجذر التربيعي الموجب لأن الأطوال موجبة دائماً.'
           }
         ];
-        const contentStr = `📐 **تطبيق مبرهنة فيثاغورس على الضلعين (${fmtTutorNum(a)}, ${fmtTutorNum(b)}):**\n\n✅ **طول الوتر:** <span dir="ltr" class="phy-formula">c = ${fmtTutorNum(c)}</span>`;
+        const sign = Number.isInteger(c) ? '=' : '≈';
+        const contentStr = '**طول الوتر** <span dir="ltr" class="phy-formula">c ' + sign + ' ' + fmtTutorNum(c) + '</span> ' + unit + '.';
         const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
         return {
           content: contentStr,
-          sources: [{ page: 46, heading: 'تطبيقات نظرية فيثاغورس' }],
+          sources: [{ page: 41, heading: 'تطبيقات نظرية فيثاغورس' }],
           diagrams: resolved,
           meta: {
             subjectKey: 'math',
@@ -3068,22 +3390,8 @@ function trySolveDynamicProblem(query, subjectKey, lessonId) {
         }
       };
     }
-    // حساب السرعة أو الانطلاق v = d / t
-    if ((qClean.includes('سرع') || qClean.includes('انطلاق')) && (qClean.includes('مساف') || qClean.includes('ازاح')) && qClean.includes('زمن') && nums.length >= 2 && nums[1] !== 0) {
-      const d = nums[0], t = nums[1], v = d / t;
-      return {
-        content: `⚛️ **حساب السرعة / الانطلاق:**\n\n✅ <span dir="ltr" class="phy-formula">v = ${fmtTutorNum(d)} ÷ ${fmtTutorNum(t)} = ${fmtTutorNum(v)} m/s</span>`,
-        sources: [{ page: 18, heading: 'السرعة والانطلاق' }],
-        meta: {
-          subjectKey: 'physics',
-          steps: [
-            { title: 'كتابة القانون', body: '<span dir="ltr" class="phy-formula">v = d / t</span>', why: 'السرعة (أو الانطلاق) تساوي المسافة/الإزاحة مقسومة على الزمن.' },
-            { title: 'التعويض', body: `<span dir="ltr" class="phy-formula">v = ${fmtTutorNum(d)} / ${fmtTutorNum(t)} = ${fmtTutorNum(v)} m/s</span>`, why: 'نقسم المسافة على الزمن مع التحقق من تجانس الوحدات.' }
-          ],
-          mistakeBox: detectCommonMistakeForTopic('physics', 'سرعة')
-        }
-      };
-    }
+    const rate = TutorDirect.resolve(query,lessonId);
+    if (rate) return rate;
     // حساب عمق الصدى d = v * t / 2
     if ((qClean.includes('صدى') || qClean.includes('عمق')) && nums.length >= 2) {
       const a = nums[0], b = nums[1];
@@ -3179,7 +3487,15 @@ function adaptAnswerByLevel(result, level, ctx = {}) {
   const subjectKey = out.meta.subjectKey || getCurrentTutorSubjectKey();
   out.meta.subjectKey = subjectKey;
 
-  if (!level || level === 'standard') return out;
+  if (out.meta.uncertain || !level || level === 'standard') return out;
+  if (out.meta.direct && level === 'simple' && !out.content.startsWith('**حل تمرين')) {
+    out.content = out.content.split('\n')[0];
+    return out;
+  }
+  if (out.meta.direct && level === 'deep') {
+    if (out.meta.vocabulary) out.meta.hintBox = 'استمع إلى الكلمة ثم استخدمها في جملة من إنشائك.';
+    return out;
+  }
 
   const plainLines = String(out.content || '')
     .split('\n')
@@ -3569,7 +3885,7 @@ function askTutorAboutSelection(selectedText, chunkIdx = 0) {
   const allowExternal = Boolean((document.getElementById('allowExternalCheck') || {}).checked);
 
   // محاولة الحل أو المطابقة المباشرة عبر محرك المادة
-  const dynAns = trySolveDynamicProblem(cleanSel, subjectKey, appData.currentLessonId);
+  const dynAns = TutorDirect.resolve(cleanSel, appData.currentLessonId) || trySolveDynamicProblem(cleanSel, subjectKey, appData.currentLessonId);
   if (dynAns) {
     const adapted = adaptAnswerByLevel(dynAns, levelSelectVal, { query: cleanSel, allowExternal });
     renderBotResponse(botDiv, adapted.content, adapted.sources, adapted.speakText, adapted.diagrams || null, cleanSel, adapted.meta || {});
@@ -3622,7 +3938,7 @@ function askTutorAboutSelection(selectedText, chunkIdx = 0) {
   }
 
   const rawAns = _generateLocalAnswerRaw(cleanSel, appData.currentLessonId);
-  const isGenericFallback = rawAns && rawAns.content && (rawAns.content.includes('تم فحص استفسارك') || rawAns.content.includes('أهلاً بك!'));
+  const isGenericFallback = rawAns?.meta?.uncertain || rawAns && rawAns.content && (rawAns.content.includes('تم فحص استفسارك') || rawAns.content.includes('أهلاً بك!'));
   if (!isGenericFallback) {
     const adapted = adaptAnswerByLevel(rawAns, levelSelectVal, { query: cleanSel, allowExternal });
     renderBotResponse(botDiv, adapted.content, adapted.sources, adapted.speakText, adapted.diagrams || null, cleanSel, adapted.meta || {});
@@ -3683,11 +3999,13 @@ async function buildQuickMiniQuizForContext(ctx) {
   const current = () => ctx.currId === Number(appData.currentCurriculumId) &&
     ctx.lessonId === appData.currentLessonId && ctx.chapterId === window.__currentStudyContext?.chapter?.id;
   if (!current()) return null;
+  const vocabulary = TutorDirect.vocabularyQuiz(ctx);
+  if (vocabulary) return vocabulary;
   const [ready] = await Promise.all([
     CurriculumLoader.ensureModuleLoaded('quiz_builder'),
     CurriculumLoader.ensureQuizzesLoaded({ silent: true })
   ]);
-  return ready && current() ? window.CustomQuizBuilder.quickQuestion(ctx) : null;
+  return ready && current() ? window.CustomQuizBuilder.quickQuestion({...ctx, query:ctx.meta?.topic || ctx.query}) : null;
 }
 
 function handleTutorMiniQuizAnswer(quizId, selectedIdx, btnEl) {
@@ -3710,9 +4028,11 @@ function handleTutorMiniQuizAnswer(quizId, selectedIdx, btnEl) {
   }
 }
 
-async function triggerTutorFollowup(ctxId, action) {
+async function triggerTutorFollowup(ctxId, action, typedLabel = null) {
   const savedCtx = window.__tutorSessionState && window.__tutorSessionState.contextsById ? window.__tutorSessionState.contextsById[ctxId] : null;
-  if (!savedCtx) return;
+  if (!savedCtx || savedCtx.currId !== Number(appData.currentCurriculumId) ||
+      savedCtx.lessonId !== appData.currentLessonId) return;
+  const topicMeta = {vocabulary:savedCtx.meta?.vocabulary, topic:savedCtx.meta?.topic};
 
   ensureAiPanelVisible();
   const chatMessages = document.getElementById('chatMessages');
@@ -3728,7 +4048,7 @@ async function triggerTutorFollowup(ctxId, action) {
 
   const userDiv = document.createElement('div');
   userDiv.className = 'message user';
-  userDiv.innerText = actionLabels[action] || 'متابعة الشرح';
+  userDiv.innerText = typedLabel || actionLabels[action] || 'متابعة الشرح';
   chatMessages.appendChild(userDiv);
 
   const botDiv = document.createElement('div');
@@ -3744,6 +4064,7 @@ async function triggerTutorFollowup(ctxId, action) {
     } catch (err) {
       console.warn('Quick quiz unavailable', err);
     }
+    if (savedCtx.lessonId !== appData.currentLessonId || savedCtx.currId !== Number(appData.currentCurriculumId)) return;
     if (!miniQuiz) {
       botDiv.textContent = 'لا يتوفر سؤال مطابق لهذا الموضوع في الدرس الحالي. يمكنك اختيار «اختبار هذا الدرس» من الفهرس.';
       chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -3755,7 +4076,7 @@ async function triggerTutorFollowup(ctxId, action) {
       '❓ **تحدي سريع لاختبار فهمك**' + (miniQuiz.page ? '' : '\n' + quizReference(miniQuiz)),
       miniQuiz.page ? [{page: miniQuiz.page, heading: miniQuiz.activityBook ? 'كراس النشاط · ' + heading : heading}] : [],
       '', null, savedCtx.query,
-      { subjectKey, miniQuiz, disableFollowups: false, skipAutoDiagram: true }
+      { ...topicMeta, subjectKey, miniQuiz, disableFollowups: false, skipAutoDiagram: true }
     );
     return;
   }
@@ -3769,7 +4090,7 @@ async function triggerTutorFollowup(ctxId, action) {
       '',
       null,
       savedCtx.query,
-      { subjectKey, mistakeBox: mistake, skipAutoDiagram: true }
+      { ...topicMeta, subjectKey, mistakeBox: mistake, skipAutoDiagram: true }
     );
     return;
   }
@@ -3791,7 +4112,7 @@ async function triggerTutorFollowup(ctxId, action) {
       '',
       null,
       savedCtx.query,
-      { subjectKey, steps, progressive: true, skipAutoDiagram: true }
+      { ...topicMeta, subjectKey, steps, progressive: true, skipAutoDiagram: true }
     );
     return;
   }
@@ -3810,7 +4131,7 @@ async function triggerTutorFollowup(ctxId, action) {
       '',
       null,
       savedCtx.query,
-      { subjectKey, skipAutoDiagram: true }
+      { ...topicMeta, subjectKey, skipAutoDiagram: true }
     );
     return;
   }
@@ -3826,7 +4147,7 @@ async function triggerTutorFollowup(ctxId, action) {
       '',
       null,
       savedCtx.query,
-      { subjectKey, hintBox: detectCommonMistakeForTopic(subjectKey, savedCtx.query), skipAutoDiagram: true }
+      { ...topicMeta, subjectKey, hintBox: detectCommonMistakeForTopic(subjectKey, savedCtx.query), skipAutoDiagram: true }
     );
   } else {
     const shortLines = String(savedCtx.content || '')
@@ -3843,7 +4164,7 @@ async function triggerTutorFollowup(ctxId, action) {
       '',
       null,
       savedCtx.query,
-      { subjectKey, hintBox: detectCommonMistakeForTopic(subjectKey, savedCtx.query), skipAutoDiagram: true }
+      { ...topicMeta, subjectKey, hintBox: detectCommonMistakeForTopic(subjectKey, savedCtx.query), skipAutoDiagram: true }
     );
   }
 }
