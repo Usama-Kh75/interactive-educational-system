@@ -686,6 +686,7 @@ window.CurriculumLoader = (() => {
       total: Number(entry.total) || 10,
       pct: Number(entry.pct) || 0,
       wrongCount: Number(entry.wrongCount) || 0,
+      skippedCount: Number(entry.skippedCount) || 0,
       date: new Date().toISOString()
     };
     data.quizHistory.unshift(record);

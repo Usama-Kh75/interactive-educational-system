@@ -180,6 +180,7 @@ window.ReportManager = (() => {
       total: Number(entry.total) || 10,
       pct: Number(entry.pct) || 0,
       wrongCount: Number(entry.wrongCount) || 0,
+      skippedCount: Number(entry.skippedCount) || 0,
       date: new Date().toISOString()
     };
     data.quizHistory.unshift(record);
@@ -1111,11 +1112,12 @@ window.ReportManager = (() => {
         const tName = q.lessonTitle || q.topic || '';
         if (!tName) return;
         const tKey = q.lessonId !== undefined && q.lessonId !== null ? String(q.lessonId) : tName;
-        if (!topicMap.has(tKey)) topicMap.set(tKey, { title: tName, total: 0, correct: 0 });
+        if (!topicMap.has(tKey)) topicMap.set(tKey, { title: tName, total: 0, correct: 0, skipped: 0 });
         const item = topicMap.get(tKey);
         item.total++;
         const correctIdx = q.correct !== undefined ? q.correct : q.answer;
         if (ans[q.id] === correctIdx) item.correct++;
+        else if (ans[q.id] === undefined) item.skipped++;
       });
       const topicRows = Array.from(topicMap.values());
 
@@ -1140,6 +1142,7 @@ window.ReportManager = (() => {
                 <th>الموضوع / الدرس</th>
                 <th>الإجابات الصحيحة</th>
                 <th>الأخطاء</th>
+                <th>بلا إجابة</th>
                 <th>نسبة الإتقان</th>
               </tr>
             </thead>
@@ -1151,7 +1154,8 @@ window.ReportManager = (() => {
                   <tr>
                     <td><strong>${getEscaped(tr.title)}</strong></td>
                     <td>${tr.correct} / ${tr.total}</td>
-                    <td>${tr.total - tr.correct}</td>
+                    <td>${tr.total - tr.correct - tr.skipped}</td>
+                    <td>${tr.skipped}</td>
                     <td><span class="report-pill ${pillCls}">${tPct}%</span></td>
                   </tr>
                 `;
@@ -1210,7 +1214,7 @@ window.ReportManager = (() => {
                   </td>
                   <td dir="${userIdx !== undefined ? qDirAttr : 'rtl'}" style="${userIdx !== undefined ? qAlignStyle : 'text-align:right;'}">${formatRichText(userText, useQuizMath)}</td>
                   <td dir="${qDirAttr}" style="${qAlignStyle}">${formatRichText(corrText, useQuizMath)}</td>
-                  <td><span class="report-pill ${isOk ? 'ok' : 'bad'}">${isOk ? 'صحيحة' : 'خاطئة'}</span></td>
+                  <td><span class="report-pill ${isOk ? 'ok' : 'bad'}">${userIdx === undefined ? 'بلا إجابة' : isOk ? 'صحيحة' : 'خاطئة'}</span></td>
                 </tr>
               `;
             }).join('')}
@@ -1910,7 +1914,7 @@ window.ReportManager = (() => {
             q.question,
             uIdx !== undefined ? (q.options[uIdx] || '') : 'لم يُجب',
             q.options[cIdx] || '',
-            uIdx === cIdx ? 'صحيحة' : 'خاطئة',
+            uIdx === undefined ? 'بلا إجابة' : uIdx === cIdx ? 'صحيحة' : 'خاطئة',
             q.explanation || ''
           ];
         });
@@ -1918,8 +1922,8 @@ window.ReportManager = (() => {
         return;
       }
       const hist = getProgressData().quizHistory;
-      const headers = ['#', 'المادة', 'الاختبار', 'الدرجة', 'الإجمالي', 'النسبة %', 'الأخطاء', 'التاريخ'];
-      const rows = hist.map((h, i) => [i + 1, h.subjectName, h.title, h.score, h.total, h.pct, h.wrongCount, h.date]);
+      const headers = ['#', 'المادة', 'الاختبار', 'الدرجة', 'الإجمالي', 'النسبة %', 'الأخطاء', 'التاريخ', 'بلا إجابة'];
+      const rows = hist.map((h, i) => [i + 1, h.subjectName, h.title, h.score, h.total, h.pct, h.wrongCount, h.date, h.skippedCount ?? 'غير مسجّل']);
       downloadBlob(`edu_quiz_history_${dateTag}.csv`, buildCsvRows(headers, rows), 'text/csv;charset=utf-8');
       return;
     }

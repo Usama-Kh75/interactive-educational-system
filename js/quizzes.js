@@ -15,6 +15,9 @@ let quizTimerSecondsRemaining = 900;
 let quizTimerActive = false;
 let instantFeedbackMode = true;
 let quizLoadToken = 0;
+let quizSubmitted = false;
+let practiceOrigin = null;
+
 var currentQuizMeta = {
   currId: 3,
   chapterId: null,
@@ -249,6 +252,12 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
     alert('لا توجد أسئلة صالحة لهذا الاختيار.');
     return;
   }
+  quizSubmitted = false;
+  practiceOrigin = options.practiceOrigin || null;
+  for (const id of ['btnToggleQuizTimer', 'btnToggleInstantFeedback']) {
+    const control = document.getElementById(id);
+    if (control) control.disabled = false;
+  }
   currentQuizQuestions = checked;
   selectedQuizAnswers = {};
   const quizMode = options.mode === 'timed' ? 'timed' : 'instant';
@@ -274,6 +283,10 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
     quizTimerActive = false;
   }
 
+  if (options.restoreSettings) {
+    instantFeedbackMode = options.restoreSettings.instant;
+    quizTimerActive = options.restoreSettings.timed;
+  }
   const fbTxt = document.getElementById('instantFeedbackStatusText');
   if (fbTxt) {
     fbTxt.textContent = instantFeedbackMode ? 'مفعّل' : 'معطّل';
@@ -448,6 +461,7 @@ function jumpToQuizQuestion(qId) {
 
 // اختيار إجابة السؤال والتصحيح الفوري
 function selectQuizAnswer(qId, optIdx) {
+  if (quizSubmitted) return;
   selectedQuizAnswers[qId] = optIdx;
   const q = currentQuizQuestions.find(item => item.id === qId);
   if (!q) return;
@@ -534,7 +548,14 @@ function updateQuizProgressUI() {
 
 // تسليم الاختبار وحساب الدرجة وإظهار شهادة الإنجاز
 function submitQuiz() {
+  if (quizSubmitted || !currentQuizQuestions.length) return;
+  quizSubmitted = true;
   stopQuizTimer();
+  for (const id of ['btnToggleQuizTimer', 'btnToggleInstantFeedback']) {
+    const control = document.getElementById(id);
+    if (control) control.disabled = true;
+  }
+  let skipped = 0;
 
   let score = 0;
   let wrongQuestions = [];
@@ -548,6 +569,7 @@ function submitQuiz() {
     if (isCorrect) {
       score++;
     } else {
+      if (userAns === undefined) skipped++;
       wrongQuestions.push(q);
     }
 
@@ -555,6 +577,7 @@ function submitQuiz() {
     q.options.forEach((_, idx) => {
       const btn = document.getElementById(`opt-${q.id}-${idx}`);
       if (btn) {
+        btn.disabled = true;
         btn.classList.remove('correct', 'wrong');
         if (idx === correctTarget) {
           btn.classList.add('correct');
@@ -586,7 +609,8 @@ function submitQuiz() {
 
     const statusBadge = document.getElementById(`q-status-badge-${q.id}`);
     if (statusBadge) {
-      statusBadge.innerHTML = isCorrect ? '<span style="color: #059669; font-weight: 800;">✓ إجابة صحيحة</span>' : '<span style="color: #dc2626; font-weight: 800;">✗ إجابة خاطئة</span>';
+      if (userAns === undefined) statusBadge.textContent = 'لم تُجب';
+      else statusBadge.innerHTML = isCorrect ? '<span style="color: #059669; font-weight: 800;">✓ إجابة صحيحة</span>' : '<span style="color: #dc2626; font-weight: 800;">✗ إجابة خاطئة</span>';
     }
   });
 
@@ -599,13 +623,14 @@ function submitQuiz() {
     const tId = q.lessonId !== undefined && q.lessonId !== null ? q.lessonId : null;
     const key = tId !== null ? `id_${tId}` : `title_${tTitle}`;
     if (!topicMap.has(key)) {
-      topicMap.set(key, { lessonId: tId, lessonTitle: tTitle, total: 0, correct: 0, wrong: 0 });
+      topicMap.set(key, { lessonId: tId, lessonTitle: tTitle, total: 0, correct: 0, wrong: 0, skipped: 0 });
     }
     const entry = topicMap.get(key);
     entry.total++;
     const userAns = selectedQuizAnswers[q.id];
     const correctTarget = (q.correct !== undefined) ? q.correct : q.answer;
     if (userAns === correctTarget) entry.correct++;
+    else if (userAns === undefined) entry.skipped++;
     else entry.wrong++;
   });
   const topicBreakdown = Array.from(topicMap.values()).map((item) => ({
@@ -613,7 +638,7 @@ function submitQuiz() {
     pct: item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0
   }));
 
-  if (window.ReportManager && typeof window.ReportManager.recordQuizResult === 'function') {
+  if (!practiceOrigin && window.ReportManager && typeof window.ReportManager.recordQuizResult === 'function') {
     window.ReportManager.recordQuizResult({
       currId: currentQuizMeta.currId,
       chapterId: currentQuizMeta.chapterId,
@@ -622,7 +647,8 @@ function submitQuiz() {
       score,
       total,
       pct,
-      wrongCount: wrongQuestions.length,
+      wrongCount: wrongQuestions.length - skipped,
+      skippedCount: skipped,
       topicBreakdown
     });
   }
@@ -651,6 +677,7 @@ function submitQuiz() {
                   <div class="quiz-topic-row-stats">
                     <span class="quiz-topic-stat-ok">✓ ${t.correct} صح</span>
                     <span class="quiz-topic-stat-bad">✗ ${t.wrong} خطأ</span>
+                    ${t.skipped ? `<span>بلا إجابة ${t.skipped}</span>` : ''}
                     <span class="quiz-topic-pct-badge tier-${tier}">${t.pct}% (${statusText})</span>
                   </div>
                   <div class="quiz-topic-bar-track">
@@ -714,12 +741,22 @@ function submitQuiz() {
 
   const pedagogicalFeedback = document.getElementById('quizPedagogicalFeedback');
   if (pedagogicalFeedback) {
-    pedagogicalFeedback.innerHTML = `أجبت بشكل صحيح على <strong>${score}</strong> أسئلة، وأخطأت في <strong>${wrongQuestions.length}</strong> أسئلة من أصل ${total} سؤالاً. اختبار تدريبي — إعداد المهندس أسامة خليل هاشم.`;
+    const note = practiceOrigin
+      ? `درجتك الأصلية ${practiceOrigin.score} من ${practiceOrigin.questions.length} محفوظة دون تغيير. ${wrongQuestions.length ? 'تابع التدريب على ما تبقّى.' : 'أتممت جميع أسئلة المراجعة بنجاح.'}`
+      : 'تدخل الأسئلة بلا إجابة في مجموع الاختبار.';
+    pedagogicalFeedback.textContent = `صحيحة ${score} · خاطئة ${wrongQuestions.length - skipped} · بلا إجابة ${skipped}. ${note} إعداد المهندس أسامة خليل هاشم.`;
   }
 
-  const filterMistakesBtn = document.getElementById('btnFilterMistakes');
-  if (filterMistakesBtn) {
-    filterMistakesBtn.style.display = wrongQuestions.length > 0 ? '' : 'none';
+  const retry = document.getElementById('btnPracticeMissed');
+  if (retry) {
+    retry.classList.toggle('hidden', !wrongQuestions.length);
+    retry.textContent = `تدرّب على ما فاتك (${wrongQuestions.length})`;
+  }
+  const filter = document.getElementById('btnFilterMistakes');
+  if (filter) {
+    filter.style.display = wrongQuestions.length && score ? '' : 'none';
+    filter.setAttribute('aria-pressed', 'false');
+    filter.textContent = 'عرض ما فاتك فقط';
   }
 
   // إخفاء زر التسليم
@@ -727,51 +764,50 @@ function submitQuiz() {
   if (submitBtn) submitBtn.classList.add('hidden');
 }
 
-// إعادة خوض نفس الاختبار وتصفير الاختيارات
-function resetCurrentQuiz() {
-  selectedQuizAnswers = {};
-  currentQuizQuestions = prepareShuffledQuizQuestions(currentQuizQuestions);
-  const banner = document.getElementById('quizResultBanner');
-  if (banner) banner.classList.add('hidden');
-  const breakdownBox = document.getElementById('quizTopicBreakdownContainer');
-  if (breakdownBox) {
-    breakdownBox.classList.add('hidden');
-    breakdownBox.innerHTML = '';
-  }
-  const filterMistakesBtn = document.getElementById('btnFilterMistakes');
-  if (filterMistakesBtn) filterMistakesBtn.style.display = '';
-  const submitBtn = document.getElementById('submitQuizBtn');
-  if (submitBtn) submitBtn.classList.remove('hidden');
-
-  renderQuizQuestions();
-  updateQuizProgressUI();
-  resetQuizTimer();
-
-  const quizView = document.getElementById('interactiveQuizViewContainer');
-  if (quizView) quizView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+// Keep the full attempt in memory across progressively smaller practice rounds.
+function captureQuizOrigin() {
+  return {
+    questions: currentQuizQuestions,
+    meta: currentQuizMeta,
+    timerSeconds: currentQuizTimerDurationSeconds,
+    settings: { timed: quizTimerActive, instant: instantFeedbackMode },
+    score: currentQuizQuestions.filter(q => selectedQuizAnswers[q.id] === q.correct).length
+  };
 }
 
-// استعراض وتصفية الأسئلة التي أخطأ بها الطالب فقط للتركيز عليها
+function practiceMissedQuestions() {
+  if (!quizSubmitted) return;
+  const pending = currentQuizQuestions.filter(q => selectedQuizAnswers[q.id] !== q.correct);
+  if (!pending.length) return;
+  const origin = practiceOrigin || captureQuizOrigin();
+  const meta = origin.meta;
+  setupQuizData(pending, `تدريب إضافي دون تغيير الدرجة — ${meta.title}`,
+    meta.subjectName, meta.currId, meta.chapterId, { ...meta, mode: 'instant', practiceOrigin: origin });
+  document.getElementById('interactiveQuizViewContainer')?.scrollIntoView({ block: 'start' });
+}
+
+function resetCurrentQuiz() {
+  const origin = practiceOrigin || captureQuizOrigin();
+  const meta = origin.meta;
+  setupQuizData(origin.questions, meta.title, meta.subjectName, meta.currId, meta.chapterId,
+    { ...meta, timerSeconds: origin.timerSeconds, restoreSettings: origin.settings });
+  document.getElementById('interactiveQuizViewContainer')?.scrollIntoView({ block: 'start' });
+}
+
 function filterIncorrectQuestionsOnly() {
+  const filter = document.getElementById('btnFilterMistakes');
+  if (!filter || !quizSubmitted) return;
+  const onlyMissed = filter.getAttribute('aria-pressed') !== 'true';
+  filter.setAttribute('aria-pressed', String(onlyMissed));
+  filter.textContent = onlyMissed ? 'عرض جميع الأسئلة' : 'عرض ما فاتك فقط';
   currentQuizQuestions.forEach(q => {
-    const userAns = selectedQuizAnswers[q.id];
-    const correctTarget = (q.correct !== undefined) ? q.correct : q.answer;
-    const isCorrect = (userAns === correctTarget);
-    const qEl = document.getElementById(`quiz-q-${q.id}`);
-    if (qEl) {
-      if (isCorrect) {
-        qEl.style.display = 'none';
-      } else {
-        qEl.style.display = 'block';
-      }
+    const hide = onlyMissed && selectedQuizAnswers[q.id] === q.correct;
+    for (const id of [`quiz-q-${q.id}`, `jump-btn-${q.id}`]) {
+      document.getElementById(id)?.classList.toggle('hidden', hide);
     }
   });
-  alert('تمت تصفية الأسئلة لعرض الأسئلة التي تحتاج إلى مراجعة وتصحيح فقط.');
-  const container = document.getElementById('quizQuestionsContainer');
-  if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// طباعة نتائج الاختبار والشهادة
 function printInteractiveQuiz() {
   if (window.ReportManager && typeof window.ReportManager.printInteractiveQuiz === 'function') {
     window.ReportManager.printInteractiveQuiz();
