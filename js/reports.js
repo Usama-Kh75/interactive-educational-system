@@ -129,6 +129,7 @@ window.ReportManager = (() => {
 
   // Keep the same local progress store before and after lazy loading reports.
   const { getProgressData, recordLessonVisit, recordQuizResult, recordRemediationCheck,
+    getLocalDateKey, getDailyPlanMap, getDailyPlanState, saveDailyPlanState,
     clearProgressData: clearStoredProgress } = window.ReportManager;
 
   function clearProgressData() {
@@ -2093,6 +2094,10 @@ window.ReportManager = (() => {
     recordLessonVisit,
     recordQuizResult,
     recordRemediationCheck,
+    getLocalDateKey,
+    getDailyPlanMap,
+    getDailyPlanState,
+    saveDailyPlanState,
     clearProgressData,
     runCurriculumAudit,
     triggerPrint,

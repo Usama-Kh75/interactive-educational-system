@@ -115,41 +115,69 @@ async function startSelectedChapterQuiz() {
   }
 }
 
+async function navigateToInteractiveExamsTab(currId) {
+  const cId = Number(currId) || 3;
+  if (typeof appData !== 'undefined' && appData) {
+    appData.currentCurriculumId = cId;
+    if (typeof saveData === 'function') saveData();
+  }
+  const examMode = (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.resolveExamMode === 'function')
+    ? SubjectRegistry.resolveExamMode(cId, 'en')
+    : 'en';
+  if (window.NavManager && !window.NavManager.isApplyingRoute && typeof window.NavManager.navigate === 'function') {
+    await window.NavManager.navigate({ view: 'exams', mode: examMode, subtab: 'interactive' }, { force: true, skipSubtabAutoLoad: true });
+  } else if (typeof switchTab === 'function') {
+    await switchTab('exams', { skipExamsRender: true });
+  }
+  // إعادة تثبيت المادة المختارة بعد التوجيه (خاصة اللغة العربية الجزء الثاني id=5)
+  if (typeof appData !== 'undefined' && appData) {
+    appData.currentCurriculumId = cId;
+    if (typeof saveData === 'function') saveData();
+  }
+  if (typeof switchExamSubtab === 'function') {
+    await switchExamSubtab('interactive', true);
+  }
+  const subSelect = document.getElementById('quizSubjectSelect');
+  if (subSelect) subSelect.value = String(cId);
+}
+
 // بدء اختبار الفصل والانتقال لشاشة الاختبارات
-async function startChapterQuiz(currId, chapterId) {
-  const reqToken = ++quizLoadToken;
+async function startChapterQuiz(currId, chapterId, options = {}) {
   const cId = Number(currId) || 3;
   const chId = Number(chapterId);
 
-  // الانتقال للتبويب أولاً لعرض مؤشر التحميل إذا لم يُحمّل بنك الأسئلة بعد
-  switchTab('exams', { skipExamsRender: true });
-  await switchExamSubtab('interactive', true);
-
-  const subSelect = document.getElementById('quizSubjectSelect');
-  if (subSelect) subSelect.value = cId;
+  await navigateToInteractiveExamsTab(cId);
+  const reqToken = ++quizLoadToken;
 
   const quizView = document.getElementById('interactiveQuizViewContainer');
-  if (quizView) quizView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (quizView) {
+    quizView.classList.remove('hidden');
+    quizView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
   populateQuizChaptersDropdown(cId, chId);
-  await loadChapterQuiz(cId, chId);
+  await loadChapterQuiz(cId, chId, options);
+
+  const subSelect = document.getElementById('quizSubjectSelect');
+  if (subSelect) subSelect.value = String(cId);
+  const chapSelect = document.getElementById('quizChapterSelect');
+  if (chapSelect && chId) chapSelect.value = String(chId);
 }
 
 // توليد اختبار عشوائي من فصول المادة المختارة
-async function startRandomSubjectQuiz(specificCurrId = null) {
-  const reqToken = ++quizLoadToken;
+async function startRandomSubjectQuiz(specificCurrId = null, options = {}) {
   const currId = Number(specificCurrId || (document.getElementById('quizSubjectSelect')?.value) || (appData.currentCurriculumId || 3));
 
-  switchTab('exams', { skipExamsRender: true });
-  await switchExamSubtab('interactive', true);
-
-  const subSelect = document.getElementById('quizSubjectSelect');
-  if (subSelect) subSelect.value = currId;
+  await navigateToInteractiveExamsTab(currId);
+  const reqToken = ++quizLoadToken;
 
   const quizView = document.getElementById('interactiveQuizViewContainer');
-  if (quizView) quizView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (quizView) {
+    quizView.classList.remove('hidden');
+    quizView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   if (!(await ensureQuizzesReady(reqToken))) return;
 
@@ -176,11 +204,13 @@ async function startRandomSubjectQuiz(specificCurrId = null) {
   }
 
   const subjName = QUIZ_SUBJECT_NAMES[currId] || 'المادة المحددة';
-  setupQuizData(qs, `اختبار عشوائي شامل - ${subjName}`, subjName, currId, null);
+  setupQuizData(qs, `اختبار عشوائي شامل - ${subjName}`, subjName, currId, null, {
+    dailyPlanTask: options.dailyPlanTask || null
+  });
 }
 
 // تحميل اختبار الفصل من بنك الاختبارات
-async function loadChapterQuiz(currId, chapterId) {
+async function loadChapterQuiz(currId, chapterId, options = {}) {
   const reqToken = ++quizLoadToken;
   const cId = Number(currId);
   const chId = Number(chapterId);
@@ -208,7 +238,9 @@ async function loadChapterQuiz(currId, chapterId) {
     : enrichQuestionsLessonMeta(cId, chId, quizData.questions);
 
   const subjName = QUIZ_SUBJECT_NAMES[cId] || 'المادة الدراسية';
-  setupQuizData(enrichedQuestions, quizData.title, subjName, cId, chId);
+  setupQuizData(enrichedQuestions, quizData.title, subjName, cId, chId, {
+    dailyPlanTask: options.dailyPlanTask || null
+  });
 }
 
 // يُفحص المفتاح قبل الخلط، وتُحفظ الرموز الرياضية والتشكيل الفارق بين البدائل.
@@ -288,7 +320,8 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
     isCustom: Boolean(options.isCustom),
     difficulty: options.difficulty || 'all',
     mode: quizMode,
-    selectedTopics: options.selectedTopics || null
+    selectedTopics: options.selectedTopics || null,
+    dailyPlanTask: options.dailyPlanTask || null
   };
 
   currentQuizTimerDurationSeconds = customTimerSecs;
@@ -722,6 +755,17 @@ function submitQuiz(restoring = false) {
         qIds: currentQuizQuestions.map((q) => Number(q.id)).filter((n) => Number.isFinite(n) && n > 0)
       });
     }
+    if (!restoring && window.DailyPlanManager && typeof window.DailyPlanManager.onRemediationSubmitted === 'function') {
+      window.DailyPlanManager.onRemediationSubmitted({
+        gradeId: activeRemediation.gradeId,
+        currId: activeRemediation.currId,
+        lessonId: activeRemediation.lessonId,
+        mode: activeRemediation.mode,
+        answered: total - skipped,
+        score,
+        total
+      });
+    }
   } else if (!practiceOrigin && !restoring) {
     window.ReportManager.recordQuizResult({
       gradeId,
@@ -739,6 +783,17 @@ function submitQuiz(restoring = false) {
       unlinkedCount
     });
     Object.keys(remediationDrawerCache).forEach((k) => delete remediationDrawerCache[k]);
+    const launchedDailyPlanTask = currentQuizMeta.dailyPlanTask || null;
+    currentQuizMeta.dailyPlanTask = null;
+    if (window.DailyPlanManager && typeof window.DailyPlanManager.onQuizSubmitted === 'function') {
+      window.DailyPlanManager.onQuizSubmitted({
+        gradeId,
+        currId: currentQuizMeta.currId,
+        chapterId: currentQuizMeta.chapterId,
+        answered: total - skipped,
+        dailyPlanTask: launchedDailyPlanTask
+      });
+    }
   }
 
   // عرض تحليل الأداء حسب الموضوع داخل بطاقة النتيجة
@@ -926,7 +981,7 @@ function practiceMissedQuestions() {
   const meta = origin.meta;
   const remOpts = activeRemediation ? { remediation: { ...activeRemediation, mode: 'practice' } } : {};
   setupQuizData(pending, `تدريب إضافي دون تغيير الدرجة — ${meta.title}`,
-    meta.subjectName, meta.currId, meta.chapterId, { ...meta, mode: 'instant', practiceOrigin: origin, ...remOpts });
+    meta.subjectName, meta.currId, meta.chapterId, { ...meta, dailyPlanTask: null, mode: 'instant', practiceOrigin: origin, ...remOpts });
   document.getElementById('interactiveQuizViewContainer')?.scrollIntoView({ block: 'start' });
 }
 
@@ -935,7 +990,7 @@ function resetCurrentQuiz() {
   const meta = origin.meta;
   const remOpts = activeRemediation ? { remediation: activeRemediation } : {};
   setupQuizData(origin.questions, meta.title, meta.subjectName, meta.currId, meta.chapterId,
-    { ...meta, timerSeconds: origin.timerSeconds, restoreSettings: origin.settings, ...remOpts });
+    { ...meta, dailyPlanTask: null, timerSeconds: origin.timerSeconds, restoreSettings: origin.settings, ...remOpts });
   document.getElementById('interactiveQuizViewContainer')?.scrollIntoView({ block: 'start' });
 }
 
@@ -1191,9 +1246,10 @@ function formatDiagShortDateAr(isoStr) {
   }
 }
 
-function computeSubjectDiagnostics(currId, gradeId = getCurrentGradeId()) {
+function computeSubjectDiagnostics(currId, gradeId = getCurrentGradeId(), nowMs = Date.now()) {
   const cId = Number(currId) || 3;
   const gId = String(gradeId || 'g8').trim() || 'g8';
+  const evalNowMs = Number.isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
   const progress = window.ReportManager.getProgressData();
   const lookup = buildLessonLookupForSubject(cId);
   const lessonsMap = new Map();
@@ -1270,7 +1326,6 @@ function computeSubjectDiagnostics(currId, gradeId = getCurrentGradeId()) {
     });
   });
 
-  const nowMs = Date.now();
   let dueCount = 0;
   const items = Array.from(lessonsMap.values()).map((agg) => {
     const rem = (progress.remediation && progress.remediation[agg.key]) || null;
@@ -1284,7 +1339,7 @@ function computeSubjectDiagnostics(currId, gradeId = getCurrentGradeId()) {
     const latestCheck = rem && Array.isArray(rem.checks) && rem.checks.length > 0 ? rem.checks[0] : null;
     const nextReviewAt = (rem && rem.nextReviewAt) || null;
     const nextMs = nextReviewAt ? Date.parse(nextReviewAt) : NaN;
-    const isDue = Number.isFinite(nextMs) && nowMs >= nextMs;
+    const isDue = Number.isFinite(nextMs) && evalNowMs >= nextMs;
     if (isDue) dueCount++;
 
     let status = 'needs_review';
@@ -2066,11 +2121,23 @@ function renderLessonDiagnosticsPanel(currId = null) {
   }
 }
 
+async function launchLessonRemediationFromPlan(lessonKey, mode = 'practice') {
+  const parsed = parseDiagKey(lessonKey);
+  if (!parsed) return false;
+  const cId = Number(parsed.currId) || 3;
+  await navigateToInteractiveExamsTab(cId);
+  renderLessonDiagnosticsPanel(cId);
+  await startLessonRemediationMode(lessonKey, mode === 'verify' ? 'verify' : 'practice');
+  return true;
+}
+
 window.QuizDiagnostics = {
   render: renderLessonDiagnosticsPanel,
   getSubjectDiagnostics: computeSubjectDiagnostics,
+  getCurrentGradeId,
   openDrawer: toggleRemediationDrawer,
   startPractice: (key) => startLessonRemediationMode(key, 'practice'),
   startVerify: (key) => startLessonRemediationMode(key, 'verify'),
+  launchFromDailyPlan: launchLessonRemediationFromPlan,
   returnToOriginalQuiz: returnFromRemediationToOriginalQuiz
 };

@@ -203,6 +203,7 @@ function renderDashboard() {
   renderDashboardCurriculaQuickBar();
   renderActiveSubjectShowcase();
   if (typeof renderPortalResumeStrip === 'function') renderPortalResumeStrip();
+  if (window.DailyPlanManager && typeof window.DailyPlanManager.render === 'function') window.DailyPlanManager.render();
   if (typeof renderPortalStage === 'function') renderPortalStage(window.activeVisualPortal || null);
 }
 
@@ -1449,6 +1450,7 @@ function renderPortalStage(activePortalId) {
   const homeHeader = document.getElementById('portalHomeHeader');
   const statsSection = document.getElementById('dashboardStatsSection');
   const resumeStrip = document.getElementById('portalResumeStrip');
+  const dailyPlanSec = document.getElementById('dailyPlanSection');
   if (!stage || !wavePanel || !waveGrid) return;
 
   const portalMetaMap = (window.NavManager && window.NavManager.PORTAL_CONFIG) ? window.NavManager.PORTAL_CONFIG : {};
@@ -1457,6 +1459,12 @@ function renderPortalStage(activePortalId) {
   stage.setAttribute('data-stage-mode', isExpanded ? 'expanded' : 'home');
   if (homeHeader) homeHeader.classList.toggle('hidden', isExpanded);
   if (statsSection) statsSection.classList.toggle('hidden', isExpanded);
+  if (dailyPlanSec) {
+    dailyPlanSec.classList.toggle('hidden', isExpanded);
+    if (!isExpanded && window.DailyPlanManager && typeof window.DailyPlanManager.render === 'function') {
+      window.DailyPlanManager.render();
+    }
+  }
   if (resumeStrip) {
     if (isExpanded) resumeStrip.classList.add('hidden');
     else renderPortalResumeStrip();
@@ -1640,3 +1648,988 @@ function renderStudySubjectTools(currId) {
     </button>
   `).join('');
 }
+
+// =========================================================================
+// المرحلة السادسة: خطة الطالب اليومية (DailyPlanManager)
+// إعداد المهندس أسامة خليل هاشم
+// =========================================================================
+window.DailyPlanManager = (() => {
+  const TIME_PRESETS = [10, 20, 30, 45];
+  const STARTER_LESSONS_BY_SUBJECT = {
+    3: { chapterId: 190, lessonId: 261, lessonTitle: 'Lesson 1: A School Magazine (مجلة المدرسة وأقسامها)' },
+    4: { chapterId: 401, lessonId: 4012, lessonTitle: 'الدرس الأول: المطالعة والنصوص (سورة القصص - قصة موسى عليه السلام)' },
+    5: { chapterId: 501, lessonId: 5012, lessonTitle: 'الدرس الأول: المطالعة والنصوص (يا مدرك الثارات - تميم البرغوثي)' },
+    6: { chapterId: 600, lessonId: 6001, lessonTitle: 'الدرس التمهيدي: أحكام المد العارض للسكون وعلامات الوقف' },
+    7: { chapterId: 701, lessonId: 7011, lessonTitle: 'الدرس الأول: القياس وأدواته والنظام الدولي للوحدات' },
+    8: { chapterId: 801, lessonId: 8011, lessonTitle: 'الدرس [1-1]: ترتيب العمليات على الأعداد النسبية' },
+    9: { chapterId: 901, lessonId: 9011, lessonTitle: 'الدرس 1: الموقع الفلكي والجغرافي وأهمية موقع العالم العربي ومساحته' },
+    10: { chapterId: 1001, lessonId: 10011, lessonTitle: 'الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)' },
+    11: { chapterId: 1101, lessonId: 11011, lessonTitle: 'الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)' }
+  };
+
+  function resolveStarterLessonFromCurriculum(currId, seed, fallbackId, fallbackTitle) {
+    const targetId = fallbackId || (seed && seed.lessonId);
+    let resolvedTitle = fallbackTitle || (seed && seed.lessonTitle) || '';
+    if (typeof getCurriculumChapters === 'function') {
+      const chapters = getCurriculumChapters(Number(currId));
+      if (Array.isArray(chapters) && chapters.length > 0) {
+        for (const ch of chapters) {
+          const hit = (ch && Array.isArray(ch.lessons))
+            ? ch.lessons.find((l) => l && String(l.id) === String(targetId))
+            : null;
+          if (hit && hit.title) {
+            resolvedTitle = String(hit.title);
+            break;
+          }
+        }
+      }
+    }
+    return { lessonId: targetId, lessonTitle: resolvedTitle };
+  }
+
+  let nowProvider = null;
+  let boundContainer = null;
+  let customTimeExpanded = false;
+  let pendingFocusSpec = null;
+
+  function getNowMs() {
+    if (typeof nowProvider === 'function') {
+      const val = Number(nowProvider());
+      if (Number.isFinite(val)) return val;
+    }
+    return Date.now();
+  }
+
+  function getGradeId() {
+    if (window.QuizDiagnostics && typeof window.QuizDiagnostics.getCurrentGradeId === 'function') {
+      return window.QuizDiagnostics.getCurrentGradeId();
+    }
+    if (typeof appData !== 'undefined' && appData && appData.gradeId) {
+      return String(appData.gradeId).trim() || 'g8';
+    }
+    return 'g8';
+  }
+
+  function getLocalDateKey(nowMs = getNowMs()) {
+    if (window.ReportManager && typeof window.ReportManager.getLocalDateKey === 'function') {
+      return window.ReportManager.getLocalDateKey(nowMs);
+    }
+    const d = new Date(nowMs);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function addDaysToLocalDateKey(dateKey, daysOffset = 1) {
+    const parts = String(dateKey || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return getLocalDateKey(getNowMs() + daysOffset * 86400000);
+    const dt = new Date(parts[0], parts[1] - 1, parts[2] + daysOffset);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatDateDisplayAr(dateKey) {
+    const parts = String(dateKey || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return String(dateKey || '');
+    try {
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString('ar-IQ', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+    } catch {
+      return dateKey;
+    }
+  }
+
+  function getRegistrySubjects() {
+    return typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
+  }
+
+  function getSubjectInfo(currId) {
+    const cid = Number(currId) || 3;
+    const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(cid) : null;
+    if (reg) {
+      return {
+        id: reg.id,
+        icon: reg.icon || '📘',
+        shortName: reg.shortName || reg.name || `مادة #${cid}`,
+        accent: (reg.colors && reg.colors.accent) || '#4f46e5'
+      };
+    }
+    const custom = (typeof appData !== 'undefined' && appData && Array.isArray(appData.curriculums))
+      ? appData.curriculums.find((c) => c && Number(c.id) === cid)
+      : null;
+    return {
+      id: cid,
+      icon: '📘',
+      shortName: custom ? (custom.subject || custom.name) : `مادة #${cid}`,
+      accent: '#4f46e5'
+    };
+  }
+
+  function makeLessonKey(gradeId, currId, lessonId) {
+    return `${String(gradeId || 'g8').trim() || 'g8'}::${Number(currId) || 3}::${String(lessonId).trim()}`;
+  }
+
+  function buildTaskFromDiagnostic(item, priorDeferredMap) {
+    const subj = getSubjectInfo(item.currId);
+    const lessonKey = item.key || makeLessonKey(item.gradeId, item.currId, item.lessonId);
+    const carryover = priorDeferredMap[lessonKey] || null;
+    const isCarryover = Boolean(carryover);
+
+    let kind = 'review';
+    let priorityGroup = 3;
+    let tierClass = 'tier-review';
+    let badgeClass = 'is-review';
+    let badgeLabel = 'تثبيت ومراجعة';
+    let estimatedMinutes = 7;
+    let primaryAction = 'practice';
+    let primaryLabel = '🛠️ تدريب علاجي';
+    let reasonText = '';
+    let todoText = 'أكمل جولة تدريب قصيرة على أسئلة الدرس ثم ثبّت الفهم.';
+    let limitedWarning = '';
+
+    if (item.isDue) {
+      kind = 'due_review';
+      priorityGroup = 1;
+      tierClass = 'tier-due';
+      badgeClass = 'is-due';
+      badgeLabel = '⏰ مراجعة مستحقة';
+      const lastCheckPct = item.latestCheck && item.latestCheck.pctOfAnswered !== null ? item.latestCheck.pctOfAnswered : null;
+      estimatedMinutes = (item.status === 'repeated_struggle' || (lastCheckPct !== null && lastCheckPct < 70)) ? 8 : 6;
+      primaryAction = 'verify';
+      primaryLabel = '✅ اختبار تحقق قصير';
+      reasonText = `حان موعد المراجعة الدورية لهذا الدرس${lastCheckPct !== null ? ` (آخر تحقق: ${lastCheckPct}%)` : ''}.`;
+      todoText = 'أجب عن اختبار التحقق القصير من نطاق الدرس لقياس التثبيت.';
+    } else if (item.status === 'repeated_struggle') {
+      kind = 'repeated_struggle';
+      priorityGroup = 2;
+      tierClass = 'tier-struggle';
+      badgeClass = 'is-struggle';
+      badgeLabel = '🔴 تعثر متكرر';
+      estimatedMinutes = 8;
+      primaryAction = 'practice';
+      primaryLabel = '🛠️ تدريب علاجي';
+      reasonText = `تكرر التعثر في هذا الدرس (${item.accuracyPct !== null ? `${item.accuracyPct}%` : 'دقة منخفضة'} من ${item.answered} إجابة عبر ${item.attempts} محاولة).`;
+      todoText = 'راجع الشرح المبسّط أو الدرس ثم حل جولة تدريب علاجي.';
+    } else if (item.status === 'needs_review') {
+      kind = 'needs_review';
+      priorityGroup = 3;
+      tierClass = 'tier-review';
+      badgeClass = 'is-review';
+      badgeLabel = '🟠 يحتاج تثبيتاً';
+      estimatedMinutes = 7;
+      primaryAction = 'practice';
+      primaryLabel = '🛠️ تدريب علاجي';
+      reasonText = `نسبة الإجابات الصحيحة ${item.accuracyPct}% من ${item.answered} إجابة؛ تثبيت سريع يرفع الإتقان.`;
+      todoText = 'جرّب أسئلة إضافية من الدرس نفسه لتثبيت الفكرة.';
+    } else if (item.status === 'unanswered') {
+      kind = 'unanswered';
+      priorityGroup = 4;
+      tierClass = 'tier-unanswered';
+      badgeClass = '';
+      badgeLabel = '⚪ لم يُجب عنه';
+      estimatedMinutes = 6;
+      primaryAction = 'study';
+      primaryLabel = '📖 فتح الدرس';
+      reasonText = `تُرِكت ${item.skipped} أسئلة من هذا الدرس دون إجابة في الاختبار السابق.`;
+      todoText = 'اقرأ ملخص الدرس ثم جرّب التدريب عليه.';
+    } else if (item.status === 'low_evidence') {
+      kind = 'low_evidence';
+      priorityGroup = 5;
+      tierClass = 'tier-evidence';
+      badgeClass = 'is-evidence';
+      badgeLabel = '🔎 أدلة محدودة';
+      estimatedMinutes = 5;
+      primaryAction = 'practice';
+      primaryLabel = '🎯 استكمال التقييم';
+      reasonText = item.wrong > 0
+        ? `أدلة محدودة (${item.answered} إجابة فقط) مع خطأ مسجل — لا يُفترض ضعف ثابت بعد.`
+        : `أدلة محدودة (${item.answered} إجابة فقط)؛ لا يُوصَف بالإتقان أو الضعف قبل أسئلة إضافية.`;
+      todoText = 'حل 3 إلى 4 أسئلة إضافية من الدرس لتكوين تقييم دقيق.';
+      limitedWarning = 'عينة الأسئلة لهذا الدرس محدودة؛ قد تتكرر الأسئلة المتاحة بخيارات معاد خلطها عند قلة الأسئلة في البنك.';
+    } else {
+      return null;
+    }
+
+    if (item.seenQIds && item.seenQIds.size <= 1 && (item.attempts >= 1 || item.latestCheck)) {
+      limitedWarning = limitedWarning || 'إذا كان لهذا الدرس سؤال واحد أو أسئلة قليلة في البنك المحلي فقد تتكرر بخيارات معاد خلطها.';
+    }
+
+    const innerAcc = item.accuracyPct === null ? 101 : item.accuracyPct;
+    return {
+      taskKey: lessonKey,
+      lessonKey,
+      gradeId: item.gradeId,
+      currId: item.currId,
+      chapterId: item.chapterId || null,
+      lessonId: item.lessonId,
+      rawLessonId: item.rawLessonId,
+      subjectName: subj.shortName,
+      subjectIcon: subj.icon,
+      title: item.lessonTitle || `درس #${item.lessonId}`,
+      kind,
+      tierClass,
+      badgeClass,
+      badgeLabel,
+      estimatedMinutes,
+      priorityGroup,
+      isCarryover,
+      carryoverFromDate: carryover ? carryover.fromDate : null,
+      innerRank: [
+        priorityGroup,
+        isCarryover ? 0 : 1,
+        innerAcc,
+        -(Number(item.wrong) || 0),
+        -(Number(item.skipped) || 0)
+      ],
+      primaryAction,
+      primaryLabel,
+      reasonText,
+      todoText,
+      limitedWarning,
+      isStarter: false
+    };
+  }
+
+  function buildStarterTasks(gradeId, subjectFilter, priorDeferredMap) {
+    const progress = window.ReportManager ? window.ReportManager.getProgressData() : { visitedLessons: {} };
+    const lastResume = (typeof getLastResumeState === 'function') ? getLastResumeState() : null;
+    const preferredOrder = [];
+
+    if (subjectFilter !== 'all') {
+      preferredOrder.push(Number(subjectFilter));
+    } else {
+      if (lastResume && lastResume.currId) preferredOrder.push(Number(lastResume.currId));
+      if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
+        preferredOrder.push(Number(appData.currentCurriculumId));
+      }
+      [3, 7, 4, 8, 6, 9, 10, 11, 5].forEach((id) => preferredOrder.push(id));
+    }
+
+    const uniqueIds = [...new Set(preferredOrder)].filter((id) => STARTER_LESSONS_BY_SUBJECT[id]);
+    const tasks = [];
+
+    uniqueIds.slice(0, subjectFilter === 'all' ? 4 : 1).forEach((cid, idx) => {
+      const seed = STARTER_LESSONS_BY_SUBJECT[cid];
+      const subj = getSubjectInfo(cid);
+      const visitedArr = Array.isArray(progress.visitedLessons && progress.visitedLessons[String(cid)])
+        ? progress.visitedLessons[String(cid)]
+        : [];
+      const resolvedStarter = (lastResume && Number(lastResume.currId) === cid && lastResume.lessonId)
+        ? resolveStarterLessonFromCurriculum(cid, seed, lastResume.lessonId, lastResume.lessonTitle)
+        : resolveStarterLessonFromCurriculum(cid, seed, seed.lessonId, seed.lessonTitle);
+      const lessonId = resolvedStarter.lessonId;
+      const lessonTitle = resolvedStarter.lessonTitle;
+      const lessonKey = makeLessonKey(gradeId, cid, lessonId);
+      const studyKey = `starter_study::${lessonKey}`;
+      const quizKey = `starter_quiz::${gradeId}::${cid}::${seed.chapterId}`;
+      const carryoverStudy = priorDeferredMap[studyKey] || null;
+      const carryoverQuiz = priorDeferredMap[quizKey] || null;
+
+      tasks.push({
+        taskKey: studyKey,
+        lessonKey,
+        gradeId,
+        currId: cid,
+        chapterId: seed.chapterId,
+        lessonId,
+        rawLessonId: lessonId,
+        subjectName: subj.shortName,
+        subjectIcon: subj.icon,
+        title: lessonTitle,
+        kind: 'starter_study',
+        tierClass: 'tier-starter',
+        badgeClass: 'is-starter',
+        badgeLabel: '🌱 بداية مقترحة',
+        estimatedMinutes: 5,
+        priorityGroup: 6,
+        isCarryover: Boolean(carryoverStudy),
+        carryoverFromDate: carryoverStudy ? carryoverStudy.fromDate : null,
+        innerRank: [6, carryoverStudy ? 0 : 1, idx, 0, 0],
+        primaryAction: 'study',
+        primaryLabel: '📖 فتح الدرس',
+        reasonText: visitedArr.length > 0
+          ? 'توجد دروس مطالَعة محلياً دون سجل اختبارات مفصّل بعد؛ يمكنك متابعة القراءة قبل الاختبار.'
+          : 'لا توجد سجلات اختبارات بعد — هذه بداية خفيفة دون افتراض أي ضعف أو درجات سابقة.',
+        todoText: 'تصفّح الدرس ومفاهيمه الأساسية ثم ضع علامة «أتممت المهمة» عند الانتهاء.',
+        limitedWarning: '',
+        isStarter: true
+      });
+
+      tasks.push({
+        taskKey: quizKey,
+        lessonKey: makeLessonKey(gradeId, cid, `ch_${seed.chapterId}`),
+        gradeId,
+        currId: cid,
+        chapterId: seed.chapterId,
+        lessonId,
+        rawLessonId: lessonId,
+        subjectName: subj.shortName,
+        subjectIcon: subj.icon,
+        title: `اختبار تشخيصي أول: ${subj.shortName}`,
+        kind: 'starter_quiz',
+        tierClass: 'tier-starter',
+        badgeClass: 'is-starter',
+        badgeLabel: '📝 قياس مبدئي',
+        estimatedMinutes: 8,
+        priorityGroup: 7,
+        isCarryover: Boolean(carryoverQuiz),
+        carryoverFromDate: carryoverQuiz ? carryoverQuiz.fromDate : null,
+        innerRank: [7, carryoverQuiz ? 0 : 1, idx, 1, 0],
+        primaryAction: 'chapter_quiz',
+        primaryLabel: '📝 ابدأ اختبار الفصل',
+        reasonText: 'يُنشئ تسليم اختبار واحد خريطة أولويات حقيقية لدروس هذه المادة في خطتك القادمة.',
+        todoText: 'افتح اختبار الفصل الأول وأجب عن الأسئلة لتحديد الدروس التي تحتاج مراجعة.',
+        limitedWarning: '',
+        isStarter: true
+      });
+    });
+
+    return tasks;
+  }
+
+  function compareRanks(a, b) {
+    const ra = a.innerRank || [99];
+    const rb = b.innerRank || [99];
+    const len = Math.max(ra.length, rb.length);
+    for (let i = 0; i < len; i++) {
+      const va = ra[i] ?? 0;
+      const vb = rb[i] ?? 0;
+      if (va !== vb) return va - vb;
+    }
+    return String(a.taskKey).localeCompare(String(b.taskKey));
+  }
+
+  function buildPlanSnapshot() {
+    const nowMs = getNowMs();
+    const gradeId = getGradeId();
+    const dateKey = getLocalDateKey(nowMs);
+    const state = (window.ReportManager && typeof window.ReportManager.getDailyPlanState === 'function')
+      ? window.ReportManager.getDailyPlanState(gradeId, dateKey)
+      : { gradeId, dateKey, minutes: 20, subjectFilter: 'all', day: { completed: {}, deferred: {}, opened: {} }, priorDeferred: {} };
+
+    const availableMinutes = state.minutes;
+    const subjectFilter = state.subjectFilter || 'all';
+    const day = state.day || { completed: {}, deferred: {}, opened: {} };
+    const priorDeferred = state.priorDeferred || {};
+    const completedMap = day.completed || {};
+    const deferredMap = day.deferred || {};
+    const openedMap = day.opened || {};
+
+    const subjects = subjectFilter === 'all'
+      ? getRegistrySubjects()
+      : getRegistrySubjects().filter((s) => Number(s.id) === Number(subjectFilter));
+
+    const allDiagnostics = [];
+    let hasAnyDiagHistory = false;
+    if (window.QuizDiagnostics && typeof window.QuizDiagnostics.getSubjectDiagnostics === 'function') {
+      getRegistrySubjects().forEach((s) => {
+        const d = window.QuizDiagnostics.getSubjectDiagnostics(s.id, gradeId, nowMs);
+        if (d && Array.isArray(d.items) && d.items.length > 0) {
+          hasAnyDiagHistory = true;
+          if (subjectFilter === 'all' || Number(subjectFilter) === Number(s.id)) {
+            allDiagnostics.push(...d.items);
+          }
+        }
+      });
+    }
+
+    const rawCandidates = [];
+    allDiagnostics.forEach((item) => {
+      const task = buildTaskFromDiagnostic(item, priorDeferred);
+      if (task) rawCandidates.push(task);
+    });
+
+    const isStarterMode = !hasAnyDiagHistory || (subjectFilter !== 'all' && rawCandidates.length === 0);
+    if (isStarterMode && rawCandidates.length === 0) {
+      rawCandidates.push(...buildStarterTasks(gradeId, subjectFilter, priorDeferred));
+    }
+
+    // استبعاد المهام المنجزة أو المؤجلة اليوم (مع مطابقة مفتاح الدرس لتفادي تكراره)
+    const completedLessonKeys = new Set(
+      Object.values(completedMap).map((c) => c && c.lessonKey).filter(Boolean)
+    );
+    const deferredLessonKeys = new Set(
+      Object.values(deferredMap).map((d) => d && d.lessonKey).filter(Boolean)
+    );
+
+    const eligible = rawCandidates.filter((t) => {
+      if (completedMap[t.taskKey] || deferredMap[t.taskKey]) return false;
+      if (t.lessonKey && (completedLessonKeys.has(t.lessonKey) || deferredLessonKeys.has(t.lessonKey))) return false;
+      return true;
+    }).sort(compareRanks);
+
+    const completedEntries = Object.entries(completedMap).map(([taskKey, info]) => ({
+      taskKey,
+      ...(info || {})
+    })).sort((a, b) => (Date.parse(b.at || 0) || 0) - (Date.parse(a.at || 0) || 0));
+
+    const deferredEntries = Object.entries(deferredMap).map(([taskKey, info]) => ({
+      taskKey,
+      ...(info || {})
+    }));
+
+    const completedMinutes = completedEntries.reduce((sum, c) => sum + (Number(c.estimatedMinutes) || 0), 0);
+    const remainingBudget = Math.max(0, availableMinutes - completedMinutes);
+
+    const selected = [];
+    let selectedMinutes = 0;
+    let smallestEligibleMinutes = eligible.length ? Math.min(...eligible.map((t) => t.estimatedMinutes)) : 0;
+
+    for (const task of eligible) {
+      if (selectedMinutes + task.estimatedMinutes <= remainingBudget) {
+        selected.push({
+          ...task,
+          wasOpenedOnly: Boolean(openedMap[task.taskKey])
+        });
+        selectedMinutes += task.estimatedMinutes;
+      }
+    }
+
+    const totalPlannedDayMinutes = completedMinutes + selectedMinutes;
+    const completedExceedsTarget = completedMinutes > availableMinutes;
+    const tooShortForAny = !completedExceedsTarget && eligible.length > 0 && selected.length === 0 && remainingBudget < smallestEligibleMinutes;
+
+    return {
+      gradeId,
+      dateKey,
+      availableMinutes,
+      subjectFilter,
+      subjectsCount: subjects.length,
+      hasAnyDiagHistory,
+      isStarterMode,
+      eligible,
+      selected,
+      selectedMinutes,
+      completedEntries,
+      completedMinutes,
+      deferredEntries,
+      totalPlannedDayMinutes,
+      completedExceedsTarget,
+      remainingBudget,
+      smallestEligibleMinutes,
+      tooShortForAny
+    };
+  }
+
+  function updateHeaderBadge(count) {
+    const badge = document.getElementById('homeDailyPlanBadge');
+    if (!badge) return;
+    if (count > 0) {
+      badge.textContent = String(count);
+      badge.classList.remove('hidden');
+    } else {
+      badge.textContent = '0';
+      badge.classList.add('hidden');
+    }
+  }
+
+  function render() {
+    const host = document.getElementById('dailyPlanSection');
+    if (!host) return;
+    bindEvents(host);
+
+    const snap = buildPlanSnapshot();
+    updateHeaderBadge(snap.selected.length);
+
+    const esc = (v) => (typeof escapeHtml === 'function' ? escapeHtml(v) : String(v ?? ''));
+    const subjects = getRegistrySubjects();
+    const isPreset = TIME_PRESETS.includes(snap.availableMinutes);
+    const showCustom = customTimeExpanded || !isPreset;
+
+    const tasksHtml = snap.selected.length > 0
+      ? `
+        <div class="dp-tasks-list">
+          ${snap.selected.map((task) => {
+            const carryoverPill = task.isCarryover
+              ? `<span class="dp-badge is-carryover">📌 مؤجّلة من ${esc(task.carryoverFromDate)}</span>`
+              : '';
+            const openedNotice = task.wasOpenedOnly
+              ? `<div class="dp-task-notice is-opened">ℹ️ فتحت الدرس اليوم — فتح الدرس وحده لا يُعدّ دليلاً على الإتقان؛ أكمل التدريب أو ضع علامة الإتمام بعد المراجعة.</div>`
+              : '';
+            const limitNotice = task.limitedWarning
+              ? `<div class="dp-task-notice">⚠️ ${esc(task.limitedWarning)}</div>`
+              : '';
+            const showSecondaryStudy = task.primaryAction !== 'study';
+            return `
+              <article class="dp-task-card ${esc(task.tierClass)}" data-task-key="${esc(task.taskKey)}">
+                <div>
+                  <div class="dp-task-top">
+                    <div class="dp-task-badges">
+                      <span class="dp-badge ${esc(task.badgeClass)}">${esc(task.badgeLabel)}</span>
+                      <span class="dp-badge">${task.subjectIcon} ${esc(task.subjectName)}</span>
+                      ${carryoverPill}
+                    </div>
+                    <span class="dp-duration-pill">⏱ ~${task.estimatedMinutes} د (تقديري)</span>
+                  </div>
+                  <h4 class="dp-task-title">${esc(task.title)}</h4>
+                  <p class="dp-task-reason"><strong>لماذا الآن:</strong> ${esc(task.reasonText)}</p>
+                  <p class="dp-task-todo"><strong>المطلوب:</strong> ${esc(task.todoText)}</p>
+                  ${openedNotice}
+                  ${limitNotice}
+                </div>
+                <div class="dp-task-actions">
+                  <button type="button" class="btn btn-primary btn-sm dp-action-btn" data-dp-action="${esc(task.primaryAction)}" data-task-key="${esc(task.taskKey)}" data-lesson-key="${esc(task.lessonKey)}" data-curr-id="${task.currId}" data-chapter-id="${task.chapterId || ''}" data-lesson-id="${esc(task.lessonId)}">
+                    ${esc(task.primaryLabel)}
+                  </button>
+                  ${showSecondaryStudy ? `
+                    <button type="button" class="btn btn-secondary btn-sm dp-action-btn" data-dp-action="study" data-task-key="${esc(task.taskKey)}" data-lesson-key="${esc(task.lessonKey)}" data-curr-id="${task.currId}" data-chapter-id="${task.chapterId || ''}" data-lesson-id="${esc(task.lessonId)}">
+                      📖 فتح الدرس
+                    </button>
+                  ` : ''}
+                  <button type="button" class="btn btn-secondary btn-sm dp-action-btn" data-dp-action="complete" data-task-key="${esc(task.taskKey)}">
+                    ✓ تمّت المهمة
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm dp-action-btn" data-dp-action="defer" data-task-key="${esc(task.taskKey)}">
+                    ⏭️ تأجيل للغد
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `
+      : `
+        <div class="dp-empty-state" role="status">
+          ${snap.completedExceedsTarget ? `
+            <div><strong>الوقت المنجز اليوم (${snap.completedMinutes} د) تجاوز الهدف المعدّل (${snap.availableMinutes} د).</strong></div>
+            <div>حُفظ إنجازك كاملاً كما هو، ولن تُضاف مهام جديدة إلا عند رفع الوقت المتاح فوق ${snap.completedMinutes} دقيقة.</div>
+            ${snap.eligible.length > 0 ? `
+              <div class="dp-empty-actions">
+                <button type="button" class="btn btn-primary btn-sm dp-action-btn" data-dp-action="set-time" data-minutes="${snap.completedMinutes + snap.smallestEligibleMinutes}">⏱️ رفع الوقت إلى ${snap.completedMinutes + snap.smallestEligibleMinutes} دقيقة</button>
+              </div>
+            ` : ''}
+          ` : (snap.tooShortForAny ? `
+            <div><strong>${snap.completedMinutes > 0
+              ? `الوقت المتبقي (${snap.remainingBudget} د من أصل ${snap.availableMinutes} د) أقصر من أصغر مهمة متبقية (${snap.smallestEligibleMinutes} دقائق تقديرياً).`
+              : `الوقت المتاح (${snap.availableMinutes} دقيقة) أقصر من أصغر مهمة مقترحة حالياً (${snap.smallestEligibleMinutes} دقائق تقديرياً).`}</strong></div>
+            <div>لديك ${snap.eligible.length} مهام بانتظارك${snap.completedMinutes > 0 ? ` (أنجزت اليوم ${snap.completedMinutes} د)` : ''}. اختر وقتاً أطول لإدراجها دون تجاوز وقتك:</div>
+            <div class="dp-empty-actions">
+              <button type="button" class="btn btn-primary btn-sm dp-action-btn" data-dp-action="set-time" data-minutes="${Math.max(5, snap.completedMinutes + snap.smallestEligibleMinutes)}">⏱️ التبديل إلى ${Math.max(5, snap.completedMinutes + snap.smallestEligibleMinutes)} دقيقة</button>
+              <button type="button" class="btn btn-secondary btn-sm dp-action-btn" data-dp-action="set-time" data-minutes="15">⏱️ 15 دقيقة</button>
+            </div>
+          ` : (snap.completedEntries.length > 0 ? `
+            <div><strong>أحسنت! أتممت مهام خطة اليوم المتاحة ضمن وقتك (${snap.completedMinutes} / ${snap.availableMinutes} دقيقة).</strong></div>
+            <div>تبقى المهام المنجزة محفوظة لليوم ولن تتكرر عند تغيير الوقت أو إعادة فتح التطبيق.</div>
+          ` : (snap.deferredEntries.length > 0 ? `
+            <div><strong>أجّلت مهام هذه القائمة إلى يوم غد.</strong> يمكنك استعادة أي مهمة مؤجلة أدناه إذا أردت إنجازها اليوم.</div>
+          ` : `
+            <div>لا توجد مهام نشطة ضمن النطاق المختار حالياً. غيّر تصفية المادة أو ابدأ اختباراً قصيراً لتحديث أولوياتك.</div>
+          `)))}
+        </div>
+      `;
+
+    const secondaryHtml = (snap.completedEntries.length > 0 || snap.deferredEntries.length > 0)
+      ? `
+        <div class="dp-secondary-panels">
+          ${snap.completedEntries.length > 0 ? `
+            <div class="dp-sublist-box">
+              <div class="dp-sublist-title">
+                <span>✅ المنجز اليوم (${snap.completedEntries.length})</span>
+                <span>${snap.completedMinutes} د</span>
+              </div>
+              <div class="dp-sublist-items">
+                ${snap.completedEntries.map((c) => `
+                  <div class="dp-sublist-row">
+                    <span class="dp-sublist-name">${esc(c.subjectIcon || '📘')} ${esc(c.title || c.taskKey)} (${Number(c.estimatedMinutes) || 0} د)</span>
+                    <span class="dp-badge is-starter">${c.source === 'verify' ? 'تحقق' : (c.source === 'practice' ? 'تدريب' : (c.source === 'quiz' ? 'اختبار' : 'منجز'))}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+          ${snap.deferredEntries.length > 0 ? `
+            <div class="dp-sublist-box">
+              <div class="dp-sublist-title">
+                <span>⏭️ المؤجل ليوم غد (${snap.deferredEntries.length})</span>
+                <span>يعود تلقائياً غداً</span>
+              </div>
+              <div class="dp-sublist-items">
+                ${snap.deferredEntries.map((d) => `
+                  <div class="dp-sublist-row">
+                    <span class="dp-sublist-name">${esc(d.subjectIcon || '📘')} ${esc(d.title || d.taskKey)}</span>
+                    <button type="button" class="btn btn-secondary btn-sm dp-restore-btn" data-dp-action="restore" data-task-key="${esc(d.taskKey)}">↩️ استعادة لليوم</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `
+      : '';
+
+    host.innerHTML = `
+      <div class="dp-card" id="dailyPlanCard" dir="rtl">
+        <div class="dp-header">
+          <div class="dp-title-wrap">
+            <h3 class="dp-title">
+              <span>📅 خطة الطالب اليومية</span>
+              <span class="dp-date-pill" id="dpDateLabel">${esc(formatDateDisplayAr(snap.dateKey))}</span>
+            </h3>
+            <p class="dp-subtitle">
+              مهام قصيرة مرتّبة حسب المراجعات المستحقة وأولويات الدروس، بمدد زمنية تقديرية لا تدخل في متوسط الاختبارات الأصلية.
+            </p>
+          </div>
+          <div class="dp-summary-pills">
+            <span class="dp-stat-pill ${snap.completedExceedsTarget ? 'is-done' : ''}" id="dpTimeSummaryPill">${snap.completedExceedsTarget
+              ? `⏱ منجز ${snap.completedMinutes} د (تجاوز الهدف المعدّل ${snap.availableMinutes} د)`
+              : `⏱ ${snap.totalPlannedDayMinutes} من ${snap.availableMinutes} د`}</span>
+            ${snap.completedEntries.length > 0 ? `<span class="dp-stat-pill is-done">✓ منجز: ${snap.completedEntries.length}</span>` : ''}
+            ${snap.deferredEntries.length > 0 ? `<span class="dp-stat-pill is-deferred">⏭ مؤجل: ${snap.deferredEntries.length}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="dp-controls">
+          <div class="dp-time-group" role="group" aria-label="الوقت المتاح اليوم بالدقائق">
+            <span class="dp-control-label">⏱ وقتك المتاح:</span>
+            <div class="dp-presets">
+              ${TIME_PRESETS.map((m) => `
+                <button type="button" class="dp-time-btn ${snap.availableMinutes === m ? 'active' : ''}" data-dp-action="set-time" data-minutes="${m}" aria-pressed="${snap.availableMinutes === m ? 'true' : 'false'}">${m} د</button>
+              `).join('')}
+              <button type="button" class="dp-time-btn ${showCustom && !isPreset ? 'active' : ''}" data-dp-action="toggle-custom-time" aria-expanded="${showCustom ? 'true' : 'false'}">مخصص</button>
+            </div>
+            ${showCustom ? `
+              <label class="dp-custom-time-wrap" for="dpCustomMinutesInput">
+                <span>دقيقة:</span>
+                <input type="number" id="dpCustomMinutesInput" class="dp-custom-time-input" min="1" max="180" value="${snap.availableMinutes}" aria-label="الوقت المتاح بالدقائق">
+              </label>
+            ` : ''}
+          </div>
+
+          <div class="dp-filter-group">
+            <label class="dp-control-label" for="dpSubjectFilterSelect">📚 المادة:</label>
+            <select id="dpSubjectFilterSelect" class="dp-subject-select" aria-label="تصفية الخطة حسب المادة">
+              <option value="all" ${snap.subjectFilter === 'all' ? 'selected' : ''}>جميع المواد (9 كتب)</option>
+              ${subjects.map((s) => `
+                <option value="${s.id}" ${String(snap.subjectFilter) === String(s.id) ? 'selected' : ''}>${s.icon} ${esc(s.shortName)}</option>
+              `).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="dp-summary-strip">
+          <span class="dp-honesty-note">
+            ترتيب الأولوية: المراجعة المستحقة ← التعثر المتكرر ← التثبيت ← المتروك ← استكمال الأدلة ← البداية المقترحة. جميع المدد تقديرية.
+          </span>
+        </div>
+
+        ${tasksHtml}
+        ${secondaryHtml}
+
+        <div class="dp-footer-note">
+          <span>المهام المؤجّلة تختفي لبقية اليوم وتعود تلقائياً في أولويات اليوم التالي. محفوظة محلياً دون اتصال.</span>
+          <strong>إعداد المهندس أسامة خليل هاشم</strong>
+        </div>
+      </div>
+    `;
+
+    restorePendingFocus(host);
+  }
+
+  function restorePendingFocus(host) {
+    if (!pendingFocusSpec || !host) return;
+    const spec = pendingFocusSpec;
+    pendingFocusSpec = null;
+    let target = null;
+    if (spec.id) target = host.querySelector(`#${spec.id}`);
+    if (!target && spec.action && spec.minutes) {
+      target = host.querySelector(`[data-dp-action="${spec.action}"][data-minutes="${spec.minutes}"]`);
+    }
+    if (!target && spec.action && spec.taskKey) {
+      target = Array.from(host.querySelectorAll(`[data-dp-action="${spec.action}"]`))
+        .find((el) => el.getAttribute('data-task-key') === spec.taskKey);
+    }
+    if (!target) {
+      target = host.querySelector('.dp-task-card button, #dpCustomMinutesInput, .dp-time-btn');
+    }
+    if (target && typeof target.focus === 'function') {
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function findTaskInCurrentSnapshot(taskKey) {
+    const snap = buildPlanSnapshot();
+    return snap.selected.find((t) => t.taskKey === taskKey)
+      || snap.eligible.find((t) => t.taskKey === taskKey)
+      || null;
+  }
+
+  function setAvailableMinutes(mins, focusTargetSpec = null) {
+    const num = Number(mins);
+    if (!Number.isFinite(num) || num < 1) return;
+    const clamped = Math.max(1, Math.min(180, Math.round(num)));
+    if (!TIME_PRESETS.includes(clamped)) customTimeExpanded = true;
+    const gradeId = getGradeId();
+    const dateKey = getLocalDateKey();
+    if (window.ReportManager && typeof window.ReportManager.saveDailyPlanState === 'function') {
+      window.ReportManager.saveDailyPlanState(gradeId, dateKey, { minutes: clamped });
+    }
+    pendingFocusSpec = focusTargetSpec;
+    render();
+    if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+      window.A11yManager.announce(`تم ضبط وقت الخطة اليومية على ${clamped} دقيقة`);
+    }
+  }
+
+  function setSubjectFilter(val) {
+    const gradeId = getGradeId();
+    const dateKey = getLocalDateKey();
+    const clean = val && val !== 'all' ? String(Number(val) || 'all') : 'all';
+    if (window.ReportManager && typeof window.ReportManager.saveDailyPlanState === 'function') {
+      window.ReportManager.saveDailyPlanState(gradeId, dateKey, { subjectFilter: clean });
+    }
+    pendingFocusSpec = { id: 'dpSubjectFilterSelect' };
+    render();
+  }
+
+  function markTaskCompleted(taskKey, source = 'manual', taskMeta = null) {
+    if (!taskKey) return;
+    const task = taskMeta || findTaskInCurrentSnapshot(taskKey);
+    const gradeId = (task && task.gradeId) || getGradeId();
+    const dateKey = getLocalDateKey();
+    if (window.ReportManager && typeof window.ReportManager.saveDailyPlanState === 'function') {
+      window.ReportManager.saveDailyPlanState(gradeId, dateKey, (state) => {
+        delete state.day.deferred[taskKey];
+        state.day.completed[taskKey] = {
+          title: (task && task.title) || taskKey,
+          lessonKey: (task && task.lessonKey) || taskKey,
+          currId: (task && task.currId) || 3,
+          subjectIcon: (task && task.subjectIcon) || '📘',
+          estimatedMinutes: (task && task.estimatedMinutes) || 5,
+          source,
+          at: new Date(getNowMs()).toISOString()
+        };
+        return state;
+      });
+    }
+    pendingFocusSpec = {};
+    render();
+    if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+      window.A11yManager.announce(`تم إتمام المهمة: ${(task && task.title) || ''}`);
+    }
+  }
+
+  function deferTask(taskKey) {
+    if (!taskKey) return;
+    const task = findTaskInCurrentSnapshot(taskKey);
+    const gradeId = (task && task.gradeId) || getGradeId();
+    const dateKey = getLocalDateKey();
+    const nextDateKey = addDaysToLocalDateKey(dateKey, 1);
+    if (window.ReportManager && typeof window.ReportManager.saveDailyPlanState === 'function') {
+      window.ReportManager.saveDailyPlanState(gradeId, dateKey, (state) => {
+        state.day.deferred[taskKey] = {
+          title: (task && task.title) || taskKey,
+          lessonKey: (task && task.lessonKey) || taskKey,
+          currId: (task && task.currId) || 3,
+          subjectIcon: (task && task.subjectIcon) || '📘',
+          estimatedMinutes: (task && task.estimatedMinutes) || 5,
+          deferUntilDate: nextDateKey,
+          at: new Date(getNowMs()).toISOString()
+        };
+        return state;
+      });
+    }
+    pendingFocusSpec = {};
+    render();
+    if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+      window.A11yManager.announce(`تم تأجيل المهمة إلى الغد: ${(task && task.title) || ''}`);
+    }
+  }
+
+  function restoreDeferredTask(taskKey) {
+    if (!taskKey) return;
+    const gradeId = getGradeId();
+    const dateKey = getLocalDateKey();
+    if (window.ReportManager && typeof window.ReportManager.saveDailyPlanState === 'function') {
+      window.ReportManager.saveDailyPlanState(gradeId, dateKey, (state) => {
+        delete state.day.deferred[taskKey];
+        return state;
+      });
+    }
+    pendingFocusSpec = { action: 'defer', taskKey };
+    render();
+    if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+      window.A11yManager.announce('تمت استعادة المهمة المؤجلة إلى خطة اليوم');
+    }
+  }
+
+  function recordOpenedOnly(taskKey, task) {
+    const gradeId = (task && task.gradeId) || getGradeId();
+    const dateKey = getLocalDateKey();
+    if (window.ReportManager && typeof window.ReportManager.saveDailyPlanState === 'function') {
+      window.ReportManager.saveDailyPlanState(gradeId, dateKey, (state) => {
+        state.day.opened[taskKey] = {
+          lessonKey: (task && task.lessonKey) || taskKey,
+          at: new Date(getNowMs()).toISOString()
+        };
+        return state;
+      });
+    }
+  }
+
+  async function handleActionClick(btn) {
+    const action = btn.getAttribute('data-dp-action');
+    const taskKey = btn.getAttribute('data-task-key') || '';
+
+    if (action === 'set-time') {
+      const mins = Number(btn.getAttribute('data-minutes'));
+      setAvailableMinutes(mins, { action: 'set-time', minutes: String(mins) });
+      return;
+    }
+    if (action === 'toggle-custom-time') {
+      customTimeExpanded = !customTimeExpanded;
+      pendingFocusSpec = customTimeExpanded ? { id: 'dpCustomMinutesInput' } : { action: 'toggle-custom-time' };
+      render();
+      return;
+    }
+    if (action === 'complete') {
+      markTaskCompleted(taskKey, 'manual');
+      return;
+    }
+    if (action === 'defer') {
+      deferTask(taskKey);
+      return;
+    }
+    if (action === 'restore') {
+      restoreDeferredTask(taskKey);
+      return;
+    }
+
+    const task = findTaskInCurrentSnapshot(taskKey);
+    const cId = Number(btn.getAttribute('data-curr-id')) || (task && task.currId) || 3;
+    const chId = Number(btn.getAttribute('data-chapter-id')) || (task && task.chapterId) || null;
+    const lIdRaw = btn.getAttribute('data-lesson-id') || (task && task.lessonId) || '';
+    const lId = /^\d+$/.test(lIdRaw) ? Number(lIdRaw) : lIdRaw;
+    const lessonKey = btn.getAttribute('data-lesson-key') || (task && task.lessonKey) || makeLessonKey(getGradeId(), cId, lId);
+
+    if (action === 'study') {
+      recordOpenedOnly(taskKey, task || { gradeId: getGradeId(), lessonKey });
+      if (typeof openLessonForReview === 'function') {
+        await openLessonForReview(cId, lId);
+      } else if (typeof openSubjectTab === 'function') {
+        if (typeof appData === 'object' && appData) {
+          appData.currentCurriculumId = cId;
+          appData.currentLessonId = lId;
+        }
+        await openSubjectTab(cId);
+      }
+      return;
+    }
+
+    if (action === 'practice' || action === 'verify') {
+      if (window.QuizDiagnostics && typeof window.QuizDiagnostics.launchFromDailyPlan === 'function') {
+        await window.QuizDiagnostics.launchFromDailyPlan(lessonKey, action);
+      }
+      return;
+    }
+
+    if (action === 'chapter_quiz') {
+      const dailyPlanTask = task ? {
+        taskKey: task.taskKey,
+        lessonKey: task.lessonKey,
+        gradeId: task.gradeId,
+        currId: task.currId,
+        chapterId: task.chapterId || chId,
+        title: task.title,
+        subjectIcon: task.subjectIcon,
+        estimatedMinutes: task.estimatedMinutes || 8,
+        dateKey: getLocalDateKey()
+      } : null;
+      if (typeof startChapterQuiz === 'function' && chId) {
+        await startChapterQuiz(cId, chId, { dailyPlanTask });
+      } else if (typeof startRandomSubjectQuiz === 'function') {
+        await startRandomSubjectQuiz(cId, { dailyPlanTask });
+      }
+    }
+  }
+
+  function bindEvents(host) {
+    if (!host || boundContainer === host) return;
+    boundContainer = host;
+    host.addEventListener('click', (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-dp-action]') : null;
+      if (!btn) return;
+      handleActionClick(btn);
+    });
+    host.addEventListener('change', (ev) => {
+      const target = ev.target;
+      if (!target) return;
+      if (target.id === 'dpCustomMinutesInput') {
+        setAvailableMinutes(target.value, { id: 'dpCustomMinutesInput' });
+      } else if (target.id === 'dpSubjectFilterSelect') {
+        setSubjectFilter(target.value);
+      }
+    });
+  }
+
+  function onRemediationSubmitted(info = {}) {
+    if (!info || info.lessonId === undefined || info.lessonId === null) return;
+    if ((Number(info.answered) || 0) <= 0) {
+      render();
+      return;
+    }
+    const gradeId = String(info.gradeId || getGradeId()).trim() || 'g8';
+    const currId = Number(info.currId) || 3;
+    const lessonKey = makeLessonKey(gradeId, currId, info.lessonId);
+    const snap = buildPlanSnapshot();
+    const matching = snap.eligible.find((t) => t.lessonKey === lessonKey || t.taskKey === lessonKey)
+      || snap.selected.find((t) => t.lessonKey === lessonKey || t.taskKey === lessonKey);
+    if (matching) {
+      markTaskCompleted(matching.taskKey, info.mode === 'verify' ? 'verify' : 'practice', matching);
+    } else {
+      render();
+    }
+  }
+
+  function onQuizSubmitted(info = {}) {
+    if (!info) return;
+    const gradeId = String(info.gradeId || getGradeId()).trim() || 'g8';
+    const currId = Number(info.currId) || 3;
+    const chId = Number(info.chapterId) || 0;
+    const launched = info.dailyPlanTask;
+    const answered = Number(info.answered) || 0;
+    if (
+      launched &&
+      launched.taskKey &&
+      answered > 0 &&
+      Number(launched.currId) === currId &&
+      (!chId || !launched.chapterId || Number(launched.chapterId) === chId)
+    ) {
+      markTaskCompleted(launched.taskKey, 'quiz', {
+        ...launched,
+        gradeId: launched.gradeId || gradeId,
+        currId,
+        chapterId: chId || launched.chapterId || null,
+        estimatedMinutes: Number(launched.estimatedMinutes) || 8
+      });
+      return;
+    }
+    render();
+  }
+
+  function focusSection() {
+    if (window.activeVisualPortal && typeof goHomeNav === 'function') {
+      goHomeNav();
+    }
+    const sec = document.getElementById('dailyPlanSection');
+    if (sec) {
+      sec.classList.remove('hidden');
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const firstCtrl = sec.querySelector('.dp-time-btn, button');
+      if (firstCtrl) firstCtrl.focus({ preventScroll: true });
+    }
+  }
+
+  return {
+    render,
+    focusSection,
+    getSnapshot: buildPlanSnapshot,
+    setAvailableMinutes,
+    setSubjectFilter,
+    markTaskCompleted,
+    deferTask,
+    restoreDeferredTask,
+    onRemediationSubmitted,
+    onQuizSubmitted,
+    setNowProvider(fn) {
+      nowProvider = typeof fn === 'function' ? fn : null;
+    },
+    getLocalDateKey
+  };
+})();

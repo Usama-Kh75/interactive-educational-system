@@ -3295,3 +3295,510 @@ html[data-reduced-motion="true"] .fc-card-3d,
   }
 }
 
+/* =========================================================================
+   خطة الطالب اليومية — المرحلة السادسة (Daily Student Plan)
+   ========================================================================= */
+.portal-daily-plan-btn {
+  background: linear-gradient(135deg, #eff6ff, #eef2ff);
+  color: var(--primary-hover);
+  border: 1px solid var(--primary-border);
+  font-weight: 800;
+}
+
+.portal-daily-plan-btn:hover {
+  background: var(--primary-light);
+}
+
+.dp-header-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.35rem;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.daily-plan-section {
+  margin-bottom: 1.25rem;
+}
+
+.dp-card {
+  background: var(--surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.dp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.dp-title-wrap {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.dp-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dp-date-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary-hover);
+  border: 1px solid var(--primary-border);
+}
+
+.dp-subtitle {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.dp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.dp-time-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dp-control-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.dp-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.dp-time-btn {
+  min-height: 40px;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dp-time-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.dp-time-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.dp-custom-time-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.dp-custom-time-input {
+  width: 4.3rem;
+  min-height: 40px;
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dp-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dp-subject-select {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.dp-summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.dp-summary-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dp-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-muted);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.dp-stat-pill.is-done {
+  background: var(--success-light);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.dp-stat-pill.is-deferred {
+  background: var(--warning-light);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.dp-honesty-note {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.dp-tasks-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0.75rem;
+}
+
+.dp-task-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-default);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.dp-task-card.tier-due {
+  border-inline-start-color: var(--danger);
+}
+
+.dp-task-card.tier-struggle {
+  border-inline-start-color: var(--danger);
+}
+
+.dp-task-card.tier-review {
+  border-inline-start-color: var(--warning);
+}
+
+.dp-task-card.tier-unanswered {
+  border-inline-start-color: var(--info);
+}
+
+.dp-task-card.tier-evidence {
+  border-inline-start-color: var(--accent);
+}
+
+.dp-task-card.tier-starter {
+  border-inline-start-color: var(--success);
+}
+
+.dp-task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dp-task-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.dp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+.dp-badge.is-due,
+.dp-badge.is-struggle {
+  background: var(--danger-light);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.dp-badge.is-review,
+.dp-badge.is-carryover {
+  background: var(--warning-light);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.dp-badge.is-evidence {
+  background: var(--primary-light);
+  border-color: var(--primary-border);
+  color: var(--primary-hover);
+}
+
+.dp-badge.is-starter {
+  background: var(--success-light);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.dp-duration-pill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary-hover);
+  white-space: nowrap;
+}
+
+.dp-task-title {
+  margin: 0.35rem 0 0.2rem;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.dp-task-reason {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.dp-task-todo {
+  margin: 0.25rem 0 0;
+  font-size: 0.79rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dp-task-notice {
+  margin-top: 0.3rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--warning-light);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.dp-task-notice.is-opened {
+  background: var(--info-light);
+  border-color: var(--info-border);
+  color: var(--info-text);
+}
+
+.dp-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-default);
+}
+
+.dp-action-btn {
+  min-height: 40px;
+  padding: 0.4rem 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.dp-empty-state {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dp-empty-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dp-secondary-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.65rem;
+}
+
+.dp-sublist-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.79rem;
+}
+
+.dp-sublist-title {
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dp-sublist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.dp-sublist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.dp-sublist-name {
+  color: var(--text-primary);
+  font-weight: 700;
+  min-width: 0;
+  flex: 1 1 150px;
+}
+
+.dp-restore-btn {
+  min-height: 36px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.74rem;
+}
+
+.dp-card button:focus-visible,
+.dp-card input:focus-visible,
+.dp-card select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.dp-footer-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.55rem;
+}
+
+@media (max-width: 640px) {
+  .dp-card {
+    padding: 0.9rem 0.85rem;
+  }
+  .dp-controls {
+    padding: 0.6rem 0.65rem;
+  }
+  .dp-time-group,
+  .dp-filter-group {
+    width: 100%;
+  }
+  .dp-subject-select {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  .dp-task-actions .dp-action-btn {
+    flex: 1 1 auto;
+  }
+}
+

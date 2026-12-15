@@ -647,6 +647,57 @@ window.CurriculumLoader = (() => {
     return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
   }
 
+  function getLocalDateKeyLight(nowMs = Date.now()) {
+    const d = new Date(Number(nowMs) || Date.now());
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function sanitizeDailyPlanDayLight(rawDay, dateKey, fallbackMinutes = 20) {
+    const src = (rawDay && typeof rawDay === 'object' && !Array.isArray(rawDay)) ? rawDay : {};
+    const minsNum = Number(src.minutes);
+    const minutes = Number.isFinite(minsNum) ? Math.max(1, Math.min(180, Math.round(minsNum))) : fallbackMinutes;
+    const cleanMap = (obj) => {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return {};
+      const out = {};
+      Object.entries(obj).forEach(([k, v]) => {
+        if (k && v && typeof v === 'object') out[String(k)] = { ...v };
+      });
+      return out;
+    };
+    return {
+      dateKey: String(src.dateKey || dateKey || getLocalDateKeyLight()),
+      minutes,
+      completed: cleanMap(src.completed),
+      deferred: cleanMap(src.deferred),
+      opened: cleanMap(src.opened)
+    };
+  }
+
+  function sanitizeDailyPlanMapLight(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    Object.entries(raw).forEach(([gradeKey, gradeVal]) => {
+      if (!gradeKey || !gradeVal || typeof gradeVal !== 'object' || Array.isArray(gradeVal)) return;
+      const gId = String(gradeKey).trim();
+      if (!gId) return;
+      const minsNum = Number(gradeVal.minutes);
+      const minutes = Number.isFinite(minsNum) ? Math.max(1, Math.min(180, Math.round(minsNum))) : 20;
+      const subjectFilter = gradeVal.subjectFilter ? String(gradeVal.subjectFilter) : 'all';
+      const rawDays = (gradeVal.days && typeof gradeVal.days === 'object' && !Array.isArray(gradeVal.days)) ? gradeVal.days : {};
+      const days = {};
+      Object.keys(rawDays).sort().slice(-14).forEach((dk) => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dk)) {
+          days[dk] = sanitizeDailyPlanDayLight(rawDays[dk], dk, minutes);
+        }
+      });
+      out[gId] = { minutes, subjectFilter, days };
+    });
+    return out;
+  }
+
   function sanitizeLessonBreakdownLight(list, currId, gradeId) {
     if (!Array.isArray(list)) return [];
     const out = [];
@@ -684,16 +735,17 @@ window.CurriculumLoader = (() => {
   function getProgressDataLight() {
     try {
       const raw = safeLsGet(PROGRESS_KEY);
-      if (!raw) return { visitedLessons: {}, quizHistory: [], remediation: {}, updatedAt: null };
+      if (!raw) return { visitedLessons: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null };
       const parsed = JSON.parse(raw);
       return {
         visitedLessons: (parsed && typeof parsed.visitedLessons === 'object' && parsed.visitedLessons) ? parsed.visitedLessons : {},
         quizHistory: Array.isArray(parsed && parsed.quizHistory) ? parsed.quizHistory : [],
         remediation: sanitizeRemediationMapLight(parsed && parsed.remediation),
+        dailyPlan: sanitizeDailyPlanMapLight(parsed && parsed.dailyPlan),
         updatedAt: (parsed && parsed.updatedAt) || null
       };
     } catch {
-      return { visitedLessons: {}, quizHistory: [], remediation: {}, updatedAt: null };
+      return { visitedLessons: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null };
     }
   }
 
@@ -822,9 +874,129 @@ window.CurriculumLoader = (() => {
     return rem[key];
   }
 
+  function getDailyPlanMapLight() {
+    return getProgressDataLight().dailyPlan;
+  }
+
+  function getDailyPlanStateLight(gradeId = 'g8', dateKey = getLocalDateKeyLight()) {
+    const gId = String(gradeId || 'g8').trim() || 'g8';
+    const dKey = /^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || '')) ? String(dateKey) : getLocalDateKeyLight();
+    const map = getDailyPlanMapLight();
+    const gradeEntry = (map[gId] && typeof map[gId] === 'object') ? map[gId] : { minutes: 20, subjectFilter: 'all', days: {} };
+    const defaultMins = Number.isFinite(Number(gradeEntry.minutes)) ? Math.max(1, Math.min(180, Math.round(Number(gradeEntry.minutes)))) : 20;
+    const subjectFilter = gradeEntry.subjectFilter ? String(gradeEntry.subjectFilter) : 'all';
+    const days = (gradeEntry.days && typeof gradeEntry.days === 'object') ? gradeEntry.days : {};
+    const day = days[dKey] ? sanitizeDailyPlanDayLight(days[dKey], dKey, defaultMins) : sanitizeDailyPlanDayLight({}, dKey, defaultMins);
+
+    // طيّ زمني متسلسل للمؤجلات عبر الأيام السابقة حتى يُغلق أي تأجيل أُنجز لاحقاً مع دعم إعادة التأجيل
+    const activeDeferred = {};
+    const sortedPrevKeys = Object.keys(days).filter((k) => k < dKey).sort();
+    sortedPrevKeys.forEach((prevKey) => {
+      const prevDay = days[prevKey];
+      if (!prevDay || typeof prevDay !== 'object') return;
+      const defMap = prevDay.deferred || {};
+      const prevComp = prevDay.completed || {};
+
+      Object.entries(defMap).forEach(([taskKey, info]) => {
+        if (!info || typeof info !== 'object') return;
+        activeDeferred[taskKey] = { ...info, fromDate: prevKey };
+      });
+
+      Object.entries(prevComp).forEach(([cKey, cInfo]) => {
+        delete activeDeferred[cKey];
+        const compLessonKey = cInfo && cInfo.lessonKey ? String(cInfo.lessonKey) : '';
+        if (compLessonKey) {
+          Object.keys(activeDeferred).forEach((dTaskKey) => {
+            const dEntry = activeDeferred[dTaskKey];
+            if (dEntry && dEntry.lessonKey && String(dEntry.lessonKey) === compLessonKey) {
+              delete activeDeferred[dTaskKey];
+            }
+          });
+        }
+      });
+    });
+
+    const priorDeferred = {};
+    const todayCompletedLessonKeys = new Set(
+      Object.values(day.completed || {}).map((c) => c && c.lessonKey ? String(c.lessonKey) : '').filter(Boolean)
+    );
+    const todayDeferredLessonKeys = new Set(
+      Object.values(day.deferred || {}).map((d) => d && d.lessonKey ? String(d.lessonKey) : '').filter(Boolean)
+    );
+
+    Object.entries(activeDeferred).forEach(([taskKey, info]) => {
+      if (!info || typeof info !== 'object') return;
+      const until = String(info.deferUntilDate || '');
+      if (until && until > dKey) return;
+      if (day.completed && day.completed[taskKey]) return;
+      if (day.deferred && day.deferred[taskKey]) return;
+      const lKey = info.lessonKey ? String(info.lessonKey) : '';
+      if (lKey && (todayCompletedLessonKeys.has(lKey) || todayDeferredLessonKeys.has(lKey))) return;
+      priorDeferred[taskKey] = info;
+    });
+
+    return {
+      gradeId: gId,
+      dateKey: dKey,
+      minutes: day.minutes || defaultMins,
+      subjectFilter,
+      day,
+      priorDeferred
+    };
+  }
+
+  function saveDailyPlanStateLight(gradeId = 'g8', dateKey = getLocalDateKeyLight(), updaterOrPatch = {}) {
+    const gId = String(gradeId || 'g8').trim() || 'g8';
+    const dKey = /^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || '')) ? String(dateKey) : getLocalDateKeyLight();
+    const data = getProgressDataLight();
+    const dailyPlan = sanitizeDailyPlanMapLight(data.dailyPlan);
+    const existingGrade = dailyPlan[gId] || { minutes: 20, subjectFilter: 'all', days: {} };
+    const currentDay = existingGrade.days[dKey]
+      ? sanitizeDailyPlanDayLight(existingGrade.days[dKey], dKey, existingGrade.minutes)
+      : sanitizeDailyPlanDayLight({}, dKey, existingGrade.minutes);
+
+    const working = {
+      gradeId: gId,
+      dateKey: dKey,
+      minutes: existingGrade.minutes,
+      subjectFilter: existingGrade.subjectFilter,
+      day: {
+        ...currentDay,
+        completed: { ...currentDay.completed },
+        deferred: { ...currentDay.deferred },
+        opened: { ...currentDay.opened }
+      }
+    };
+
+    const next = typeof updaterOrPatch === 'function'
+      ? (updaterOrPatch(working) || working)
+      : { ...working, ...(updaterOrPatch || {}) };
+
+    const cleanMins = Number.isFinite(Number(next.minutes)) ? Math.max(1, Math.min(180, Math.round(Number(next.minutes)))) : existingGrade.minutes;
+    const cleanFilter = next.subjectFilter ? String(next.subjectFilter) : existingGrade.subjectFilter;
+    const nextDay = sanitizeDailyPlanDayLight({ ...(next.day || working.day), minutes: cleanMins }, dKey, cleanMins);
+
+    const updatedDays = { ...existingGrade.days, [dKey]: nextDay };
+    const trimmedDays = {};
+    Object.keys(updatedDays).sort().slice(-14).forEach((k) => {
+      trimmedDays[k] = updatedDays[k];
+    });
+
+    dailyPlan[gId] = {
+      minutes: cleanMins,
+      subjectFilter: cleanFilter,
+      days: trimmedDays
+    };
+    data.dailyPlan = dailyPlan;
+    data.updatedAt = new Date().toISOString();
+    saveProgressDataLight(data);
+    return getDailyPlanStateLight(gId, dKey);
+  }
+
   function clearProgressDataLight() {
-    saveProgressDataLight({ visitedLessons: {}, quizHistory: [], remediation: {}, updatedAt: null });
+    saveProgressDataLight({ visitedLessons: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null });
     window.QuizDiagnostics?.render();
+    window.DailyPlanManager?.render();
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
       window.A11yManager.announce('تم مسح سجل التقدم والاختبارات المحلي');
     }
@@ -849,6 +1021,10 @@ window.CurriculumLoader = (() => {
       recordLessonVisit: recordLessonVisitLight,
       recordQuizResult: recordQuizResultLight,
       recordRemediationCheck: recordRemediationCheckLight,
+      getLocalDateKey: getLocalDateKeyLight,
+      getDailyPlanMap: getDailyPlanMapLight,
+      getDailyPlanState: getDailyPlanStateLight,
+      saveDailyPlanState: saveDailyPlanStateLight,
       clearProgressData: clearProgressDataLight,
       closeModal() {
         const modal = document.getElementById('reportsCenterModal');

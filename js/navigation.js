@@ -478,7 +478,7 @@
             await setExamSubjectMode(mode, false, r.examId || null, { skipNavSync: true });
           }
           if (r.subtab && typeof switchExamSubtab === 'function') {
-            await switchExamSubtab(r.subtab, false, { skipNavSync: true });
+            await switchExamSubtab(r.subtab, Boolean(options.skipSubtabAutoLoad), { skipNavSync: true });
           }
         } else if (r.view === 'settings') {
           window.activeVisualPortal = null;

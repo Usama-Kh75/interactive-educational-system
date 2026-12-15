@@ -1832,7 +1832,49 @@ html[data-contrast="high"] mark.ans-blank-highlight {
   html[data-theme="dark"] .modal-dropzone-text,
   html[data-theme="dark"] .book-missing-desc,
   html[data-theme="dark"] .studio-field-lbl,
-  html[data-theme="dark"] .studio-slider-lbl {
+  html[data-theme="dark"] .studio-slider-lbl,
+  html[data-theme="dark"] .dp-subtitle,
+  html[data-theme="dark"] .dp-task-reason,
+  html[data-theme="dark"] .dp-summary-strip {
     color: var(--text-secondary);
   }
+
+  html[data-theme="dark"] .dp-card,
+  html[data-theme="dark"] .dp-task-card,
+  html[data-theme="dark"] .dp-sublist-row,
+  html[data-theme="dark"] .dp-time-btn:not(.active),
+  html[data-theme="dark"] .dp-custom-time-input,
+  html[data-theme="dark"] .dp-subject-select {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  html[data-theme="dark"] .dp-controls,
+  html[data-theme="dark"] .dp-empty-state,
+  html[data-theme="dark"] .dp-sublist-box {
+    background: var(--surface-subtle);
+    border-color: var(--border-default);
+  }
+
+  html[data-theme="dark"] .portal-daily-plan-btn {
+    background: var(--primary-light);
+    color: #c7d2fe;
+    border-color: var(--primary-border);
+  }
+
+  html[data-theme="dark"] .dp-task-title,
+  html[data-theme="dark"] .dp-task-todo,
+  html[data-theme="dark"] .dp-sublist-name,
+  html[data-theme="dark"] .dp-title {
+    color: var(--text-primary);
+  }
+}
+
+html[data-contrast="high"] .dp-card,
+html[data-contrast="high"] .dp-task-card,
+html[data-contrast="high"] .dp-time-btn,
+html[data-contrast="high"] .dp-custom-time-input,
+html[data-contrast="high"] .dp-subject-select {
+  border-width: 2px;
 }
