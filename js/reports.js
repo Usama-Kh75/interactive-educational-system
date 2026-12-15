@@ -1607,7 +1607,7 @@ window.ReportManager = (() => {
             <span class="cqb-print-q-num">سؤال ${idx + 1}</span>
             <div class="cqb-print-q-tags">
               ${topicLabel ? `<span class="cqb-print-tag">📌 ${getEscaped(topicLabel)}</span>` : ''}
-              ${q.page ? `<span class="cqb-print-tag">📖 ص ${getEscaped(q.page)}</span>` : ''}
+              <span class="cqb-print-tag">📖 ${getEscaped(quizReference(q))}</span>
               <span class="cqb-print-tag">${diffLabel}</span>
             </div>
           </div>

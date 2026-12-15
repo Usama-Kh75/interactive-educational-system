@@ -84,20 +84,7 @@ window.CustomQuizBuilder = (() => {
     if (id === 9) return window.SOCIAL_CURRICULUM || [];
     if (id === 10) return window.CHEMISTRY_CURRICULUM || [];
     if (id === 11) return window.BIOLOGY_CURRICULUM || [];
-    return window.CURRICULUM_DATA || [];
-  }
-
-  function resolveSubjectRulesArray(currId) {
-    const id = Number(currId);
-    if (id === 3) return window.GRAMMAR_RULES || [];
-    if (id === 4 || id === 5) return window.ARABIC_GRAMMAR_RULES || [];
-    if (id === 6) return window.ISLAMIC_RULES || [];
-    if (id === 7) return window.PHYSICS_RULES || [];
-    if (id === 8) return window.MATH_RULES || [];
-    if (id === 9) return window.SOCIAL_TERMS_BANK || [];
-    if (id === 10) return window.CHEMISTRY_RULES || [];
-    if (id === 11) return window.BIOLOGY_RULES || [];
-    return [];
+    return id === 3 ? (window.CURRICULUM_DATA || []) : [];
   }
 
   function getLessonPageInfo(lesson) {
@@ -135,195 +122,26 @@ window.CustomQuizBuilder = (() => {
     };
   }
 
-  function extractPagesFromText(text) {
-    const s = String(text || '');
-    const sbPages = [];
-    const abPages = [];
-    const anyPages = [];
-    let m;
-    const abRe = /\bAB\s*Pages?\s*(\d+)(?:\s*[-–&,و]\s*(\d+))?/gi;
-    while ((m = abRe.exec(s)) !== null) {
-      abPages.push(Number(m[1]));
-      if (m[2]) abPages.push(Number(m[2]));
-    }
-    const sbRe = /\bSB\s*Pages?\s*(\d+)(?:\s*[-–&,و]\s*(\d+))?/gi;
-    while ((m = sbRe.exec(s)) !== null) {
-      sbPages.push(Number(m[1]));
-      if (m[2]) sbPages.push(Number(m[2]));
-    }
-    const genRe = /(?:Page|Pages|ص\.?|صفحة|الصفحة)\s*(\d+)(?:\s*[-–&,و]\s*(\d+))?/gi;
-    while ((m = genRe.exec(s)) !== null) {
-      anyPages.push(Number(m[1]));
-      if (m[2]) anyPages.push(Number(m[2]));
-    }
-    return { sbPages, abPages, anyPages };
+  // لا تُنسب أسئلة المراجعة العامة إلى درس لمجرد تشابه الكلمات أو تقارب أرقام الصفحات.
+  function matchQuestionToLesson(q, lessons) {
+    if (q.chapterOnly || q.lessonId == null) return null;
+    const lesson = lessons.find(l => String(l.id) === String(q.lessonId));
+    if (!lesson) return null;
+    const pages = getLessonPageInfo(lesson);
+    if (q.page && !(q.activityBook ? pages.abPages : pages.sbPages).includes(Number(q.page))) return null;
+    return lesson;
   }
 
-  function extractLessonRefNumber(text) {
-    const s = String(text || '');
-    const m1 = s.match(/Lesson\s*(\d+)/i);
-    if (m1) return Number(m1[1]);
-    const m2 = s.match(/الدرس\s*(?:رقم\s*)?(\d+)/);
-    if (m2) return Number(m2[1]);
-    return null;
-  }
-
-  function buildLessonMatcherIndex(chapter) {
-    const lessons = (chapter && Array.isArray(chapter.lessons)) ? chapter.lessons : [];
-    return lessons.map((les) => {
-      const pInfo = getLessonPageInfo(les);
-      const titleNorm = normText(les.title);
-      const headingNorm = normText((les.chunks || []).map(c => c.heading || '').join(' '));
-      const bodyNorm = normText(
-        (les.summary || '') + ' ' +
-        (les.chunks || []).map(c =>
-          (c.text || '') + ' ' +
-          (c.exercises || []).map(ex =>
-            (ex.title || '') + ' ' +
-            (ex.questions || []).map(qq => (qq.q || '') + ' ' + (qq.a || '')).join(' ')
-          ).join(' ')
-        ).join(' ')
-      );
-      return {
-        lesson: les,
-        sbPages: new Set(pInfo.sbPages),
-        abPages: new Set(pInfo.abPages),
-        firstPage: pInfo.firstPage,
-        titleNorm,
-        headingNorm,
-        bodyNorm
-      };
-    });
-  }
-
-  function matchQuestionToLesson(q, matcherIndex) {
-    if (!matcherIndex || matcherIndex.length === 0) return null;
-    if (q.lessonId !== undefined && q.lessonId !== null) {
-      const direct = matcherIndex.find(item => String(item.lesson.id) === String(q.lessonId));
-      if (direct) {
-        return {
-          lesson: direct.lesson,
-          page: q.page || direct.firstPage
-        };
-      }
-    }
-
-    const combined = `${q.question || ''} ${q.explanation || ''}`;
-    const { sbPages, abPages, anyPages } = extractPagesFromText(combined);
-    const allPages = [...new Set([...sbPages, ...anyPages])];
-    const correctOpt = (Array.isArray(q.options) && q.options[q.correct !== undefined ? q.correct : q.answer]) || '';
-    const tokens = normText(`${combined} ${correctOpt}`)
-      .split(/[^a-z0-9\u0600-\u06ff]+/)
-      .filter(t => t.length >= 3);
-
-    const scoreKeywords = (lm) => {
-      let sc = 0;
-      for (const tk of tokens) {
-        if (lm.titleNorm.includes(tk)) sc += 3;
-        if (lm.headingNorm.includes(tk)) sc += 2;
-        if (lm.bodyNorm.includes(tk)) sc += 1;
-      }
-      return sc;
-    };
-
-    const pickBest = (cands) => {
-      if (cands.length === 1) return cands[0];
-      let best = cands[0];
-      let bestSc = -1;
-      for (const c of cands) {
-        const sc = scoreKeywords(c);
-        if (sc > bestSc) {
-          bestSc = sc;
-          best = c;
-        }
-      }
-      return best;
-    };
-
-    let matched = null;
-    const lNum = extractLessonRefNumber(combined);
-    if (lNum !== null) {
-      const re = new RegExp(`(?:Lesson|الدرس)\\s*(?:\\d+-)?${lNum}\\b`, 'i');
-      const refCand = matcherIndex.filter(lm => re.test(lm.lesson.title || ''));
-      if (refCand.length > 0) matched = pickBest(refCand);
-    }
-
-    if (!matched && allPages.length > 0) {
-      const sbCand = matcherIndex.filter(lm => allPages.some(p => lm.sbPages.has(p)));
-      if (sbCand.length > 0) {
-        matched = pickBest(sbCand);
-      } else if (abPages.length > 0 || anyPages.length > 0) {
-        const checkAb = abPages.length > 0 ? abPages : anyPages;
-        const abCand = matcherIndex.filter(lm => checkAb.some(p => lm.abPages.has(p)));
-        if (abCand.length > 0) matched = pickBest(abCand);
-      }
-    }
-
-    if (!matched && allPages.length > 0) {
-      let bestDist = 999;
-      let nearCands = [];
-      for (const lm of matcherIndex) {
-        let minD = 999;
-        for (const p of allPages) {
-          for (const lp of lm.sbPages) {
-            const d = Math.abs(lp - p);
-            if (d < minD) minD = d;
-          }
-        }
-        if (minD <= 3) {
-          if (minD < bestDist) {
-            bestDist = minD;
-            nearCands = [lm];
-          } else if (minD === bestDist) {
-            nearCands.push(lm);
-          }
-        }
-      }
-      if (nearCands.length > 0) matched = pickBest(nearCands);
-    }
-
-    if (!matched) {
-      let best = null;
-      let bestSc = 0;
-      for (const lm of matcherIndex) {
-        const sc = scoreKeywords(lm);
-        if (sc > bestSc) {
-          bestSc = sc;
-          best = lm;
-        }
-      }
-      matched = best || matcherIndex[0];
-    }
-
-    return {
-      lesson: matched.lesson,
-      page: q.page || sbPages[0] || anyPages[0] || abPages[0] || matched.firstPage || 1
-    };
-  }
-
-  // إثراء أسئلة بنك الاختبارات الحالي بوسوم الموضوع والصفحة لاستخدامها في quizzes.js
   function enrichBankQuestions(currId, chapterId, questions) {
-    const chaps = resolveChaptersArray(currId);
-    const chapter = chaps.find(c => Number(c.id) === Number(chapterId));
-    if (!chapter || !Array.isArray(questions)) return questions || [];
-    const matcherIndex = buildLessonMatcherIndex(chapter);
-
-    return questions.map((q) => {
-      const m = matchQuestionToLesson(q, matcherIndex);
-      return {
-        ...q,
-        lessonId: q.lessonId || (m && m.lesson ? m.lesson.id : null),
-        lessonTitle: q.lessonTitle || q.topic || (m && m.lesson ? m.lesson.title : chapter.title),
-        page: q.page || (m ? m.page : null),
-        difficulty: q.difficulty || 'medium',
-        source: q.source || 'bank'
-      };
+    const chapter = resolveChaptersArray(currId).find(c => Number(c.id) === Number(chapterId));
+    if (!chapter) return questions;
+    return questions.map(q => {
+      const lesson = matchQuestionToLesson(q, chapter.lessons);
+      return { ...q, lessonId: lesson?.id ?? null, lessonTitle: lesson?.title || chapter.title,
+        page: lesson || q.chapterOnly ? q.page : null, source: 'bank' };
     });
   }
 
-  // -----------------------------------------------------------------------
-  // محرك استخراج الأسئلة التكميلية الذكية من تمارين ومفاهيم الدروس
-  // -----------------------------------------------------------------------
   function stripLeadingQuestionNumber(str) {
     return String(str || '')
       .replace(/^\s*(?:س\s*\d+|q\s*\d+|[\d\u0660-\u0669]+)\s*[).:\-–—]+\s*/i, '')
@@ -370,23 +188,12 @@ window.CustomQuizBuilder = (() => {
   }
 
   function detectBinaryOptionPair(ansText, qText) {
+    const ar = conceptText(ansText);
+    if (/^(صح|صحيحه|صواب|خطا|خاطئه)(?:$|[.،:!])/.test(ar)) {
+      return { options: ['صح', 'خطأ'], correct: ar.startsWith('ص') ? 0 : 1 };
+    }
+    if (/^(نعم|لا|كلا)$/.test(ar) && /^هل/.test(qText)) return {options: ['نعم','لا'], correct: ar === 'نعم' ? 0 : 1};
     const aNorm = normText(ansText);
-    const qNorm = normText(qText);
-    if (/^(?:صح|صحيحة|صواب)\b/.test(aNorm) || /^(?:خطأ|خاطئة)\b/.test(aNorm)) {
-      const isCorrect = /^(?:صح|صحيحة|صواب)\b/.test(aNorm);
-      return {
-        options: ['صح (عبارة صحيحة)', 'خطأ (عبارة خاطئة)'],
-        correct: isCorrect ? 0 : 1
-      };
-    }
-    if (/^(?:نعم)\b/.test(aNorm) || /^(?:لا|كلا)\b/.test(aNorm)) {
-      if (/^(?:هل|أ)/.test(qNorm) || qNorm.includes('نعم ام لا') || qNorm.includes('نعم أو لا')) {
-        return {
-          options: ['نعم', 'لا'],
-          correct: /^(?:نعم)\b/.test(aNorm) ? 0 : 1
-        };
-      }
-    }
     if (/^(?:true|t)\b/i.test(aNorm) || /^(?:false|f)\b/i.test(aNorm)) {
       if (/\b(?:true|false|t\/f)\b/i.test(qText || '') || /^(?:true|false)$/i.test(aNorm)) {
         return {
@@ -417,78 +224,16 @@ window.CustomQuizBuilder = (() => {
     return 'mixed';
   }
 
-  function synthesizeNumericDistractors(correctAns) {
-    const m = String(correctAns || '').match(/^([^\d\-−]*)([\-−]?\d+(?:\.\d+)?)(.*)$/);
-    if (!m) return [];
-    const prefix = m[1] || '';
-    const num = parseFloat(m[2].replace('−', '-'));
-    const suffix = m[3] || '';
-    if (Number.isNaN(num)) return [];
-
-    const isInt = Number.isInteger(num);
-    const abs = Math.abs(num);
-    const deltas = abs >= 100
-      ? [-20, -10, 10, 20, 15, -15]
-      : abs >= 20
-        ? [-5, -3, 3, 5, 4, -4]
-        : abs >= 5
-          ? [-2, -1, 1, 2, 3, -3]
-          : [-1, 1, 2, -2, 0.5, -0.5];
-
-    const out = [];
-    const seen = new Set([normText(correctAns)]);
-    for (const d of deltas) {
-      let cand = num + d;
-      if (num >= 0 && cand < 0) cand = Math.abs(cand) + 1;
-      const valStr = isInt ? String(Math.round(cand)) : String(Number(cand.toFixed(2)));
-      const full = `${prefix}${valStr}${suffix}`.trim();
-      const k = normText(full);
-      if (!seen.has(k)) {
-        seen.add(k);
-        out.push(full);
-      }
-      if (out.length >= 3) break;
-    }
-    return out;
-  }
-
   function resolveExistingMcqCorrectIndex(options, rawAnswer) {
-    if (!Array.isArray(options) || options.length < 2) return -1;
-    const cleanedAns = stripAnswerPrefixes(rawAnswer);
-    const ansNorm = normText(cleanedAns);
-    if (!ansNorm) return -1;
-
-    // 1. تطابق مباشر مع أحد الخيارات
-    let idx = options.findIndex(opt => normText(opt) === ansNorm);
-    if (idx !== -1) return idx;
-
-    // 2. إزالة بادئة الحرف (أ) أو (A)
-    const strippedLetter = ansNorm.replace(/^[أبجدهـa-d]\s*[).:\-]\s*/i, '').trim();
-    if (strippedLetter) {
-      idx = options.findIndex(opt => normText(opt) === strippedLetter);
-      if (idx !== -1) return idx;
-    }
-
-    // 3. تطابق احتوائي واضح لنص الخيار داخل الإجابة
-    const letterPrefix = ansNorm.match(/^([أبجدهa-d])(?:\s*[).:\-]|\s|$)/i);
-    if (letterPrefix) {
-      const mapIdx = { 'أ': 0, 'ا': 0, 'a': 0, 'ب': 1, 'b': 1, 'ج': 2, 'c': 2, 'د': 3, 'd': 3, 'ه': 4, 'e': 4 };
-      const mapped = mapIdx[letterPrefix[1].toLowerCase()];
-      if (mapped !== undefined && mapped < options.length) return mapped;
-    }
-
-    let bestIdx = -1;
-    let bestLen = 0;
-    options.forEach((opt, i) => {
-      const oNorm = normText(opt);
-      if (oNorm.length >= 2 && (ansNorm.includes(oNorm) || oNorm.includes(ansNorm))) {
-        if (oNorm.length > bestLen) {
-          bestLen = oNorm.length;
-          bestIdx = i;
-        }
-      }
-    });
-    return bestIdx;
+    const answer = cleanQuizText(stripAnswerPrefixes(rawAnswer));
+    const choices = cleanExistingOptionsList(options);
+    const exact = choices.indexOf(answer);
+    if (exact >= 0) return exact;
+    // لا نطابق جزءاً من كلمة ولا نخمن الإجابة الأولى.
+    const m = answer.match(/^\(?([A-Fa-fأبجدهو])(?:[).:–—-]\s*(.*)|$)/);
+    if (!m) return -1;
+    const i = Math.max('أبجدهو'.indexOf(m[1]), 'ABCDEF'.indexOf(m[1].toUpperCase()));
+    return i < choices.length && (!m[2] || m[2] === choices[i]) ? i : -1;
   }
 
   function estimateExerciseDifficulty(qText, exTitle, chunk) {
@@ -502,19 +247,12 @@ window.CustomQuizBuilder = (() => {
     return 'medium';
   }
 
-  function stripOptionLetterPrefix(optText) {
-    return String(optText || '')
-      .replace(/^\s*(?:\([أبجدهـa-fA-F]\)|[أبجدهـa-fA-F]\s*[).:\-–—]+)\s*/i, '')
-      .trim();
-  }
-
   function cleanExistingOptionsList(options) {
-    if (!Array.isArray(options)) return [];
-    const hasLetterPrefixes = options.filter(o => /^\s*(?:\([أبجدهـa-fA-F]\)|[أبجدهـa-fA-F]\s*[).:\-–—]+)/i.test(String(o || ''))).length >= 2;
-    return options.map((o) => {
-      const base = hasLetterPrefixes ? stripOptionLetterPrefix(o) : String(o || '').trim();
-      return base.replace(/\[\s*[✓✔]\s*\]|\(\s*[✓✔]\s*\)|[✓✔]/g, '').replace(/\s+/g, ' ').trim();
-    });
+    const texts = options.map(cleanQuizText);
+    const prefix = /^\s*(?:\(([أبجدهوA-F])\)|([أبجدهوA-F])ـ?[).:]|([أبجدهوA-F])ـ?\s+[–—-])\s*/i;
+    const labels = texts.map(t => (t.match(prefix) || []).slice(1).find(Boolean)?.toUpperCase());
+    const labelled = ['أبجدهو', 'ABCDEF'].some(seq => labels.every((l,i) => l && l === seq[i]));
+    return labelled ? texts.map(t => t.replace(prefix, '')) : texts;
   }
 
   function buildExerciseQuestionPrompt(rawQ, exTitle) {
@@ -528,7 +266,7 @@ window.CustomQuizBuilder = (() => {
       .trim();
 
     const needsContext =
-      qClean.length < 22 ||
+      qClean.length < 22 || /punctuat|صحح|صحّح|أعد كتابة/i.test(titleClean) ||
       /[=:]$/.test(qClean) ||
       (/^(?:1\.|أ\.|•)/.test(String(rawQ || '').trim()) && qClean.split(/\s+/).length <= 4);
 
@@ -540,170 +278,138 @@ window.CustomQuizBuilder = (() => {
     return qClean;
   }
 
-  function collectAnswerCandidatesForScope(lessons) {
+  // لا نخلط إجابات الدروس. يُستخدم صندوق الكلمات أو بدائل التمرين نفسه فقط.
+  function pickDistractors(answer, candidates) {
+    const style = classifyAnswerStyle(answer);
+    if (style === 'numeric' || style === 'mixed' || /[=√×÷0-9٠-٩]/.test(answer)) return [];
+    const seen = new Set([cleanQuizText(answer)]);
+    const result = [];
+    for (const raw of candidates) {
+      const text = cleanQuizText(raw);
+      if (!text || seen.has(text) || classifyAnswerStyle(text) !== style ||
+          /[=√×÷0-9٠-٩]/.test(text) || text.length > answer.length * 3 || answer.length > text.length * 3) continue;
+      seen.add(text);
+      result.push(text);
+    }
+    return result;
+  }
+
+  // تدريبات إضافية مرتبطة بصفحة المفهوم. لا تُعرض على أنها نص أسئلة الكتاب.
+  function topicQuestions(currId, lessonId) {
+    const items = [];
+    function add(page, question, options, correct, explanation) {
+      items.push({ page, question, options, correct, explanation, source: 'practice', difficulty: 'medium' });
+    }
+    const practice = window.LESSON_PRACTICE?.[lessonId];
+    if (practice && practice[0] === currId) {
+      const [, page, question, answer, second, third, explanation, activityBook = false] = practice;
+      items.push({ page, question, options: [answer, second, third], correct: 0, explanation,
+        activityBook, difficulty: 'medium', source: 'practice' });
+    }
+    if (currId === 3 && lessonId === 262) {
+      add(5, 'What does “project” mean in “A New Project”?',
+        ['مقال', 'مشروع', 'غلاف', 'تقرير'], 1, 'A new project تعني مشروعاً جديداً، والمشروع هنا إعداد مجلة المدرسة.');
+      add(5, 'Which word means a piece of writing in a magazine?',
+        ['cover', 'printer', 'article', 'editor'], 2, 'An article is a piece of writing. The editor checks it.');
+      add(5, 'Who checks and corrects writing before publication?',
+        ['an editor', 'a printer', 'a photographer', 'a reader'], 0, 'An editor checks and corrects the text before it is printed.');
+    }
+    if (currId === 7 && lessonId === 7013) {
+      add(15, 'مشى طالب 6 أمتار شرقاً ثم عاد 6 أمتار غرباً. كم بلغت المسافة والإزاحة على الترتيب؟',
+        ['6 م، صفر', '12 م، 12 م شرقاً', '12 م، صفر', 'صفر، صفر'], 2,
+        'المسافة مجموع المسارين 6 + 6 = 12 م. عاد الطالب إلى نقطة البداية فالإزاحة صفر.');
+      add(18, 'أي علاقة تمثل التعجيل المتوسط؟',
+        ['التغير في السرعة المتجهة ÷ الزمن المستغرق', 'المسافة ÷ الزمن المستغرق', 'الإزاحة ÷ الزمن المستغرق', 'السرعة النهائية × الزمن المستغرق'],
+        0, 'نطرح السرعة الابتدائية من النهائية ثم نقسم الفرق على الزمن المستغرق.');
+    }
+    if (currId === 8 && lessonId === 8024) {
+      add(41, 'سُلّم طوله 13 م يستند إلى جدار عمودي. تبعد قاعدته 5 م عن الجدار. ما ارتفاع طرفه العلوي عن الأرض؟',
+        ['8 م', '12 م', '18 م', '14 م'], 1, 'السلم هو الوتر. مربع الارتفاع = 13² − 5² = 144، فالارتفاع 12 م.');
+      add(41, 'مثلث قائم طول ضلعيه القائمين 9 سم و12 سم. ما طول الوتر؟',
+        ['21 سم', '3 سم', '15 سم', '18 سم'], 2, 'مربع الوتر = 9² + 12² = 225، وطوله 15 سم.');
+    }
+    return items;
+  }
+
+  // ربط الأمثلة التي جرت مراجعتها بمعرّفات الأسئلة، ثم مطابقة كلمات السؤال ضمن الدرس وحده.
+  const topicLinks = [
+    [7013, /ازاح|مسافه/, [70106], /المسافه والازاحه/],
+    [7013, /تعجيل|تسارع/, [70104], /التعجيل المتوسط/],
+    [8024, /فيثاغور|الوتر|مثلث قايم|مثلث قائم/, [80207, 80208], /السلم|طول الوتر/],
+    [262, /project|مشروع/, [], /project/],
+    [262, /مفردات|النشر|editor|article/, [], /publication|piece of writing/],
+    [4023, /الخمسه|ابوك|اباك|ابيك|اخوك|اخاك|اخيك/, [40205, 40206, 40203]],
+    [5013, /نداء|منادي|منادى/, [50104, 50102]],
+    [6001, /العارض للسكون/, [60002, 60001]],
+    [9011, /باب المندب|خليج عدن/, [90103]],
+    [10011, /تكافؤ|صوديوم/, [100101, 100102]],
+    [11011, /لينيوس|التسميه الثنائيه/, [110103]]
+  ];
+
+  function conceptText(value) {
+    return String(value || '').toLowerCase().replace(/[\u064b-\u065f\u0670ـ]/g, '')
+      .replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  }
+
+  function quickQuestion(ctx) {
+    const {currId, chapterId, lessonId} = ctx;
+    if (!currId || !chapterId || !lessonId) return null;
+    const pool = extractChapterPools(currId, chapterId).poolsByLesson.get(lessonId);
+    if (!pool) return null;
+    const candidates = filterLessonPoolByDifficulty(pool, 'all');
+    const query = conceptText(ctx.query);
+    const link = topicLinks.find(([id, re]) => id === lessonId && re.test(query));
+    let matches;
+    if (link) {
+      const [, , ids, prompt] = link;
+      matches = candidates.filter(q => q.source === 'practice' && prompt?.test(conceptText(q.question)));
+      if (!matches.length) matches = candidates.filter(q => q.source === 'bank' && ids.includes(q.id));
+    } else {
+      const ignored = new Set('اشرح وضح اريد كيف يمكن كلمه معني الدرس السؤال الاجابه صحيح اختر الاتيه التاليه ماذا الذي التي هذا هذه حساب خطوه please what does that this explain'.split(' '));
+      const words = text => new Set((conceptText(text).match(/[a-z\u0621-\u064a]{4,}/g) || []).filter(w => !ignored.has(w)));
+      const terms = [...words(query)];
+      matches = candidates.filter(q => {
+        const tokens = words(q.question);
+        return terms.filter(t => tokens.has(t)).length >= 2;
+      });
+    }
+    const chosen = matches.find(q => q.question !== ctx.meta?.miniQuiz?.question) || matches[0];
+    if (!chosen) return null;
+    return prepareShuffledQuizQuestions([chosen])[0];
+  }
+
+  // نشاط استرجاع نصّي للدروس التي لا تحتوي على اختبار مستقل.
+  // البدائل من النص نفسه، والكلمة المحذوفة وحدها تعيد النص المعروض في الكتاب.
+  function recallQuestions(lesson) {
     const out = [];
-    (lessons || []).forEach((les) => {
-      (les.chunks || []).forEach((ck) => {
-        (ck.exercises || []).forEach((ex) => {
-          (ex.questions || []).forEach((qq) => {
-            const core = extractShortCoreAnswer(qq.a);
-            if (core && !detectBinaryOptionPair(core, qq.q || '')) {
-              out.push({
-                text: core,
-                style: classifyAnswerStyle(core),
-                lessonId: les.id,
-                exTitle: ex.title || ''
-              });
-            }
-            if (Array.isArray(qq.options)) {
-              cleanExistingOptionsList(qq.options).forEach((o) => {
-                if (o && o.length <= 95 && !detectBinaryOptionPair(o, '')) {
-                  out.push({
-                    text: o,
-                    style: classifyAnswerStyle(o),
-                    lessonId: les.id,
-                    exTitle: ex.title || ''
-                  });
-                }
-              });
-            }
-          });
-        });
-      });
-    });
+    for (const chunk of lesson.chunks || []) {
+      if (chunk.is_activity_book || !chunk.page || !chunk.text) continue;
+      const lines = chunk.text.replace(/([a-z,])\s*\n\s*([a-z])/g, '$1 $2').split(/[\n.!?؟؛]+/).map(t => t.trim())
+        .filter(t => t.length >= 42 && t.length <= 165 && !/[<>{}﴿﴾۝=•_*#|:]/.test(t)
+          && !/^(?:\d|[٠-٩]|اختر|أجب|استمع|اقرأ|أكمل|read |choose |listen |write )/i.test(t));
+      const terms = text => text.match(/[a-zA-Z]{5,}|[\u0621-\u064a\u064b-\u0652]+/g) || [];
+      const usable = t => conceptText(t).length >= 5 && !/^(?:there|would|which|their|where|these|الذين|عندما|التي|وكانت|الاول|الثاني|التالي)$/i.test(conceptText(t));
+      const words = lines.flatMap(terms).filter(usable);
+      for (const line of lines) {
+        const tokens = terms(line);
+        const target = tokens.slice(1,-1).filter(usable).sort((a,b) => conceptText(b).length - conceptText(a).length)[0];
+        if (!target || line.split(target).length !== 2) continue;
+        const choices = [target];
+        for (const word of words) {
+          if (line.includes(word) || /^[a-z]/i.test(word) !== /^[a-z]/i.test(target) ||
+              choices.some(other => conceptText(other) === conceptText(word))) continue;
+          choices.push(word);
+          if (choices.length === 4) break;
+        }
+        if (choices.length < 3) continue;
+        out.push({ id: generatedIdCounter++, lessonId: lesson.id, lessonTitle: lesson.title,
+          page: Number(chunk.page), question: 'أكمل العبارة كما وردت في نص الدرس. «' + line.replace(target, '____') + '»',
+          options: choices, correct: 0, explanation: line, difficulty: 'easy', source: 'generated' });
+        break;
+      }
+      if (out.length === 2) break;
+    }
     return out;
-  }
-
-  function pickDistractors(correctAns, preferredPools, fallbackCandidates) {
-    const cNorm = normText(correctAns);
-    const cStyle = classifyAnswerStyle(correctAns);
-    const cLen = String(correctAns).length;
-    const seen = new Set([cNorm]);
-    const distractors = [];
-
-    const tryAdd = (candText, style) => {
-      if (distractors.length >= 3) return;
-      const t = String(candText || '').trim();
-      if (!t) return;
-      const k = normText(t);
-      if (!k || seen.has(k)) return;
-      if (k.length >= 3 && cNorm.length >= 3 && (k === cNorm || (k.length > 6 && cNorm.includes(k)) || (cNorm.length > 6 && k.includes(cNorm)))) {
-        return;
-      }
-      // توافق اللغة والأسلوب
-      if (cStyle === 'en' && style === 'ar') return;
-      if (cStyle === 'ar' && style === 'en') return;
-      if (cStyle === 'numeric' && style !== 'numeric' && t.length > 28) return;
-      // تجنب تفاوت الطول المفرط
-      if (cLen <= 25 && t.length > 75) return;
-      if (cLen >= 35 && t.length < 8) return;
-
-      seen.add(k);
-      distractors.push(t);
-    };
-
-    for (const pool of preferredPools) {
-      const shuffled = shuffleArray(pool);
-      for (const item of shuffled) {
-        tryAdd(item.text, item.style || classifyAnswerStyle(item.text));
-        if (distractors.length >= 3) break;
-      }
-      if (distractors.length >= 3) break;
-    }
-
-    if (distractors.length < 3 && cStyle === 'numeric') {
-      const numSynth = synthesizeNumericDistractors(correctAns);
-      for (const s of numSynth) {
-        tryAdd(s, 'numeric');
-        if (distractors.length >= 3) break;
-      }
-    }
-
-    if (distractors.length < 3 && Array.isArray(fallbackCandidates)) {
-      const shuffledFb = shuffleArray(fallbackCandidates);
-      for (const item of shuffledFb) {
-        tryAdd(item.text, item.style || classifyAnswerStyle(item.text));
-        if (distractors.length >= 3) break;
-      }
-    }
-
-    return distractors;
-  }
-
-  function matchRulesToLessons(currId, chapter, rulesArray) {
-    const outByLesson = new Map();
-    const lessons = (chapter && Array.isArray(chapter.lessons)) ? chapter.lessons : [];
-    if (lessons.length === 0 || !Array.isArray(rulesArray) || rulesArray.length === 0) return outByLesson;
-
-    const matcherIndex = buildLessonMatcherIndex(chapter);
-
-    if (Number(currId) === 3) {
-      // قواعد الإنجليزية تملك unit (1..8) و page
-      const unitNum = Number(chapter.id) - 189;
-      rulesArray.forEach((rule) => {
-        if (!rule) return;
-        const matchesUnit = Number(chapter.id) === 199 || Number(rule.unit) === unitNum;
-        if (!matchesUnit) return;
-        let targetLm = matcherIndex[0];
-        if (rule.page) {
-          const byPage = matcherIndex.find(lm => lm.sbPages.has(Number(rule.page)) || lm.abPages.has(Number(rule.page)));
-          if (byPage) targetLm = byPage;
-        }
-        if (!targetLm) return;
-        if (!outByLesson.has(targetLm.lesson.id)) outByLesson.set(targetLm.lesson.id, []);
-        outByLesson.get(targetLm.lesson.id).push(rule);
-      });
-      return outByLesson;
-    }
-
-    // باقي المواد: ربط القاعدة بالدرس صاحب أعلى تطابق كلمات مفتاحية في العنوان والملخص
-    const chapTitleNorm = normText(chapter.title);
-    const chapNumMatch = String(chapter.title || '').match(/(?:الوحدة|الفصل)\s*(الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|\d+)/);
-    const ordMap = { 'الأولى': 1, 'الثانية': 2, 'الثالثة': 3, 'الرابعة': 4, 'الخامسة': 5, 'السادسة': 6, 'السابعة': 7, 'الثامنة': 8, 'التاسعة': 9 };
-    const currentChapNum = chapNumMatch ? (ordMap[chapNumMatch[1]] || Number(chapNumMatch[1])) : null;
-
-    rulesArray.forEach((rule) => {
-      if (!rule || !rule.title || !rule.summary) return;
-      const catStr = String(rule.category || '');
-      const catUnitMatch = catStr.match(/(?:الوحدة|فصل|الفصل)\s*(\d+)/i);
-      if (catUnitMatch && currentChapNum && Number(catUnitMatch[1]) !== currentChapNum) {
-        return;
-      }
-      if ((Number(currId) === 4 || Number(currId) === 5) && catStr.includes('الجزء الأول') && Number(currId) === 5) return;
-      if ((Number(currId) === 4 || Number(currId) === 5) && catStr.includes('الجزء الثاني') && Number(currId) === 4) return;
-
-      const rTokens = normText(`${rule.title} ${catStr}`)
-        .split(/[^a-z0-9\u0600-\u06ff]+/)
-        .filter(t => t.length >= 3);
-      if (rTokens.length === 0) return;
-
-      let bestLm = null;
-      let bestScore = 0;
-      matcherIndex.forEach((lm) => {
-        let sc = 0;
-        let headingHits = 0;
-        rTokens.forEach((tk) => {
-          if (lm.titleNorm.includes(tk)) { sc += 3; headingHits++; }
-          else if (lm.headingNorm.includes(tk)) { sc += 2; headingHits++; }
-          else if (lm.bodyNorm.includes(tk)) sc += 0.2;
-        });
-        if (headingHits === 0) return;
-        if (catStr && chapTitleNorm && normText(catStr).split(' ').some(w => w.length >= 4 && chapTitleNorm.includes(w))) {
-          sc += 1.5;
-        }
-        if (sc > bestScore) {
-          bestScore = sc;
-          bestLm = lm;
-        }
-      });
-
-      if (bestLm && bestScore >= 3.5) {
-        if (!outByLesson.has(bestLm.lesson.id)) outByLesson.set(bestLm.lesson.id, []);
-        outByLesson.get(bestLm.lesson.id).push(rule);
-      }
-    });
-
-    return outByLesson;
   }
 
   function extractChapterPools(currId, chapterId) {
@@ -716,7 +422,7 @@ window.CustomQuizBuilder = (() => {
     }
 
     const lessons = Array.isArray(chapter.lessons) ? chapter.lessons : [];
-    const matcherIndex = buildLessonMatcherIndex(chapter);
+
     const poolsByLesson = new Map();
     lessons.forEach((les) => {
       poolsByLesson.set(les.id, {
@@ -724,8 +430,7 @@ window.CustomQuizBuilder = (() => {
         pageInfo: getLessonPageInfo(les),
         level1: [], // بنك CHAPTER_QUIZZES + lesson.quiz
         level2: [], // تمارين MCQ الجاهزة من الكتاب
-        level3: [], // تمارين قصيرة محولة إلى MCQ
-        level4: []  // قواعد ومصطلحات وبطاقات مراجعة
+        level3: [] // تمارين قصيرة محولة إلى MCQ
       });
     });
 
@@ -736,68 +441,60 @@ window.CustomQuizBuilder = (() => {
 
     if (quizObj && Array.isArray(quizObj.questions)) {
       quizObj.questions.forEach((q) => {
-        const matched = matchQuestionToLesson(q, matcherIndex);
-        if (!matched || !matched.lesson) return;
-        const pool = poolsByLesson.get(matched.lesson.id);
+        const matched = matchQuestionToLesson(q, lessons);
+        if (!matched) return;
+        const pool = poolsByLesson.get(matched.id);
         if (!pool) return;
         pool.level1.push({
           ...q,
           id: Number(q.id) || generatedIdCounter++,
-          lessonId: matched.lesson.id,
-          lessonTitle: matched.lesson.title,
-          page: q.page || matched.page || pool.pageInfo.firstPage,
+          lessonId: matched.id,
+          lessonTitle: matched.title,
+          page: q.page || null,
           difficulty: q.difficulty || 'medium',
           source: 'bank'
         });
       });
     }
 
-    // تحضير مجمّعات المشتتات على مستوى الفصل والمادة
-    const chapterCandidates = collectAnswerCandidatesForScope(lessons);
-    const subjectCandidates = collectAnswerCandidatesForScope(chapters.flatMap(c => c.lessons || []));
-
     // 2 & 3. أسئلة lesson.quiz وتمارين الدروس (chunks[].exercises)
     lessons.forEach((les) => {
       const pool = poolsByLesson.get(les.id);
       if (!pool) return;
-      const lessonCandidates = collectAnswerCandidatesForScope([les]);
+
 
       if (Array.isArray(les.quiz)) {
         les.quiz.forEach((lq) => {
           if (!lq || !lq.question || !Array.isArray(lq.options) || lq.options.length < 2) return;
-          const correctIdx = lq.correct !== undefined ? Number(lq.correct) : Number(lq.answer ?? 0);
+          const correctIdx = lq.correct ?? lq.answer;
           pool.level1.push({
             id: Number(lq.id) || generatedIdCounter++,
             question: lq.question,
             options: [...lq.options],
             correct: correctIdx,
             answer: correctIdx,
-            explanation: lq.explanation || `إجابة موثّقة من درس «${les.title}» (ص ${pool.pageInfo.firstPage}).`,
+            explanation: lq.explanation || `من درس «${les.title}».`,
             difficulty: lq.difficulty || 'medium',
             lessonId: les.id,
             lessonTitle: les.title,
-            page: lq.page || pool.pageInfo.firstPage,
+            page: pool.pageInfo.sbPages.includes(Number(lq.page)) ? Number(lq.page) : null,
+            reference: pool.pageInfo.sbPages.includes(Number(lq.page)) ? '' : 'نطاق الدرس ' + pool.pageInfo.rangeLabel,
             source: 'lesson_quiz'
           });
         });
       }
 
       (les.chunks || []).forEach((ck) => {
-        const ckPage = Number(ck && (ck.is_activity_book ? (ck.activity_book_page || ck.page) : ck.page)) || pool.pageInfo.firstPage;
+        const pages = ck.is_activity_book ? pool.pageInfo.abPages : pool.pageInfo.sbPages;
+        const page = Number(ck.is_activity_book ? ck.activity_book_page : ck.page);
+        if (!pages.includes(page)) return;
         (ck.exercises || []).forEach((ex) => {
           const exQs = Array.isArray(ex.questions) ? ex.questions : [];
-          const exCandidates = [];
-          exQs.forEach((qq) => {
-            const core = extractShortCoreAnswer(qq.a);
-            if (core && !detectBinaryOptionPair(core, qq.q || '')) {
-              exCandidates.push({ text: core, style: classifyAnswerStyle(core) });
-            }
-            if (Array.isArray(qq.options)) {
-              cleanExistingOptionsList(qq.options).forEach(o => {
-                if (o) exCandidates.push({ text: o, style: classifyAnswerStyle(o) });
-              });
-            }
-          });
+          const explicitPage = Number(String(ex.num || '').match(/(?:Page|صفحة)\s*(\d+)/i)?.[1]);
+          if (explicitPage && !pages.includes(explicitPage)) return;
+          const ckPage = explicitPage || (ck.is_activity_book && pages.length > 1 ? null : page);
+          const ref = ck.is_activity_book ? 'كراس النشاط ص ' + (ckPage || pages.join('، ')) : 'ص ' + ckPage;
+          const metadata = { page: ckPage, activityBook: !!ck.is_activity_book, reference: ref };
 
           exQs.forEach((qItem) => {
             if (!qItem || !qItem.q || !qItem.a) return;
@@ -817,22 +514,22 @@ window.CustomQuizBuilder = (() => {
                     options: cleanedOpts,
                     correct: correctIdx,
                     answer: correctIdx,
-                    explanation: `${stripAnswerPrefixes(rawA)} (${ck.is_activity_book ? 'كراس النشاط ' : ''}ص ${ckPage}).`,
+                    explanation: `${stripAnswerPrefixes(rawA)} (${ref}).`,
                     difficulty: estimateExerciseDifficulty(rawQ, ex.title, ck),
                     lessonId: les.id,
                     lessonTitle: les.title,
-                    page: ckPage,
+                    ...metadata,
                     diagram_id: ck.diagram_id || qItem.diagram_id || null,
                     source: 'exercise'
                   });
                 }
-                return;
               }
+              return;
             }
 
             // المستوى 3: استخلاص سؤال تكميلي موثق من التمرين القصير
             if (isOpenEndedPrompt(rawQ, ex.title)) return;
-            const coreAns = extractShortCoreAnswer(rawA);
+            const coreAns = cleanQuizText(extractShortCoreAnswer(rawA));
             if (!coreAns) return;
 
             const promptText = buildExerciseQuestionPrompt(rawQ, ex.title);
@@ -846,29 +543,22 @@ window.CustomQuizBuilder = (() => {
                 options: binary.options,
                 correct: binary.correct,
                 answer: binary.correct,
-                explanation: `${stripAnswerPrefixes(rawA)} (${ck.is_activity_book ? 'كراس النشاط ' : ''}ص ${ckPage}).`,
+                explanation: `${stripAnswerPrefixes(rawA)} (${ref}).`,
                 difficulty: 'easy',
                 lessonId: les.id,
                 lessonTitle: les.title,
-                page: ckPage,
+                ...metadata,
                 diagram_id: ck.diagram_id || null,
                 source: 'exercise'
               });
               return;
             }
 
-            // تضمين words_box إن وُجد كمصدر ممتاز للمشتتات المتجانسة
-            const wordsBoxPool = Array.isArray(ex.words_box)
-              ? ex.words_box.map(w => ({ text: String(w).trim(), style: classifyAnswerStyle(w) }))
-              : (Array.isArray(qItem.words_box)
-                  ? qItem.words_box.map(w => ({ text: String(w).trim(), style: classifyAnswerStyle(w) }))
-                  : []);
-
-            const distractors = pickDistractors(
-              coreAns,
-              [wordsBoxPool, exCandidates, lessonCandidates, chapterCandidates],
-              subjectCandidates
-            );
+            const box = ex.words_box || qItem.words_box;
+            const candidates = Array.isArray(box) ? box : exQs
+              .filter(item => !item.options && !isOpenEndedPrompt(item.q, ex.title))
+              .map(item => extractShortCoreAnswer(item.a));
+            const distractors = pickDistractors(coreAns, candidates);
 
             if (distractors.length >= 2) {
               const options = [coreAns, ...distractors.slice(0, 3)];
@@ -878,11 +568,11 @@ window.CustomQuizBuilder = (() => {
                 options,
                 correct: 0,
                 answer: 0,
-                explanation: `${stripAnswerPrefixes(rawA)} (${ck.is_activity_book ? 'كراس النشاط ' : ''}ص ${ckPage}).`,
+                explanation: `${stripAnswerPrefixes(rawA)} (${ref}).`,
                 difficulty: estimateExerciseDifficulty(rawQ, ex.title, ck),
                 lessonId: les.id,
                 lessonTitle: les.title,
-                page: ckPage,
+                ...metadata,
                 diagram_id: ck.diagram_id || null,
                 source: 'exercise'
               });
@@ -891,85 +581,29 @@ window.CustomQuizBuilder = (() => {
         });
       });
 
-      // 4A. بطاقات المراجعة (flashcards) داخل الدرس
-      if (Array.isArray(les.flashcards) && les.flashcards.length > 0) {
-        const fcBackPool = chapters.flatMap(c => (c.lessons || []).flatMap(l => (l.flashcards || []).map(fc => ({
-          text: extractShortCoreAnswer(fc.back),
-          style: classifyAnswerStyle(fc.back)
-        }))).filter(x => x.text));
-
-        les.flashcards.forEach((fc) => {
-          if (!fc || !fc.front || !fc.back) return;
-          const shortBack = extractShortCoreAnswer(fc.back);
-          if (!shortBack) return;
-          const distractors = pickDistractors(shortBack, [fcBackPool, lessonCandidates, chapterCandidates], subjectCandidates);
-          if (distractors.length >= 2) {
-            pool.level4.push({
-              id: generatedIdCounter++,
-              question: String(fc.front).trim(),
-              options: [shortBack, ...distractors.slice(0, 3)],
-              correct: 0,
-              answer: 0,
-              explanation: `${fc.back} (بطاقة مراجعة — ص ${pool.pageInfo.firstPage}).`,
-              difficulty: 'medium',
-              lessonId: les.id,
-              lessonTitle: les.title,
-              page: pool.pageInfo.firstPage,
-              source: 'concept'
-            });
-          }
-        });
+      // أسئلة القواعد الجاهزة لا تتبع أرقام صفحات الكراس.
+      if (cId === 3 && chId - 189 > 0) {
+        for (const rule of (window.GRAMMAR_RULES || [])) {
+          if (Number(rule.unit) !== chId - 189 || !rule.quiz ||
+              !pool.pageInfo.sbPages.includes(Number(rule.page))) continue;
+          pool.level2.push({ ...rule.quiz, id: generatedIdCounter++, lessonId: les.id,
+            lessonTitle: les.title, page: Number(rule.page), source: 'rule',
+            explanation: rule.quiz.explanation || rule.summary });
+        }
       }
-    });
-
-    // 4B. بنك القواعد والمصطلحات المعتمد للمادة
-    const rulesArray = resolveSubjectRulesArray(cId);
-    const matchedRulesMap = matchRulesToLessons(cId, chapter, rulesArray);
-    const ruleSummaryPool = rulesArray
-      .map(r => ({ text: extractShortCoreAnswer(r.summary), style: classifyAnswerStyle(r.summary) }))
-      .filter(x => x.text);
-
-    matchedRulesMap.forEach((rulesList, lesId) => {
-      const pool = poolsByLesson.get(lesId);
-      if (!pool) return;
-      rulesList.forEach((rule) => {
-        // قواعد الإنجليزية تحتوي أحياناً على كائن quiz جاهز
-        if (rule.quiz && rule.quiz.question && Array.isArray(rule.quiz.options) && rule.quiz.options.length >= 2) {
-          const cIdx = rule.quiz.correct !== undefined ? Number(rule.quiz.correct) : Number(rule.quiz.answer ?? 0);
-          pool.level2.push({
-            id: generatedIdCounter++,
-            question: rule.quiz.question,
-            options: [...rule.quiz.options],
-            correct: cIdx,
-            answer: cIdx,
-            explanation: rule.quiz.explanation || rule.explanation || rule.summary || '',
-            difficulty: 'medium',
-            lessonId: lesId,
-            lessonTitle: pool.lesson.title,
-            page: rule.page || pool.pageInfo.firstPage,
-            source: 'concept'
-          });
+      for (const q of topicQuestions(cId, les.id)) {
+        if ((q.activityBook ? pool.pageInfo.abPages : pool.pageInfo.sbPages).includes(q.page)) {
+          pool.level1.push({ ...q, id: generatedIdCounter++, lessonId: les.id, lessonTitle: les.title });
         }
-        const shortSummary = extractShortCoreAnswer(rule.summary);
-        if (shortSummary && rule.title) {
-          const distractors = pickDistractors(shortSummary, [ruleSummaryPool], subjectCandidates);
-          if (distractors.length >= 2) {
-            pool.level4.push({
-              id: generatedIdCounter++,
-              question: `أيٌّ مما يلي يعبّر بدقة عن مفهوم/قاعدة «${rule.title}»؟`,
-              options: [shortSummary, ...distractors.slice(0, 3)],
-              correct: 0,
-              answer: 0,
-              explanation: `${rule.summary}${rule.page ? ` (ص ${rule.page})` : ''}.`,
-              difficulty: 'medium',
-              lessonId: lesId,
-              lessonTitle: pool.lesson.title,
-              page: rule.page || pool.pageInfo.firstPage,
-              source: 'concept'
-            });
-          }
-        }
-      });
+      }
+      for (const level of ['level1', 'level2', 'level3']) {
+        pool[level] = pool[level].map(q => validateQuizQuestion({
+          ...q, source: level === 'level3' ? 'generated' : q.source
+        })).filter(Boolean);
+      }
+      if (!pool.level1.length && !pool.level2.length && !pool.level3.length && cId !== 6) {
+        pool.level3.push(...recallQuestions(les).map(validateQuizQuestion).filter(Boolean));
+      }
     });
 
     return { chapter, lessons, poolsByLesson };
@@ -981,9 +615,7 @@ window.CustomQuizBuilder = (() => {
     const l1 = shuffleArray(pool.level1.filter(matchDiff));
     const l2 = shuffleArray(pool.level2.filter(matchDiff));
     const l3 = shuffleArray(pool.level3.filter(matchDiff));
-    const l4 = shuffleArray(pool.level4.filter(matchDiff));
-
-    const combined = [...l1, ...l2, ...l3, ...l4];
+    const combined = [...l1, ...l2, ...l3];
     const deduped = [];
     const seen = new Set();
     for (const q of combined) {
@@ -1004,7 +636,7 @@ window.CustomQuizBuilder = (() => {
       return { questions: [], availableCount: 0, chapterTitle: '', topicStats: [] };
     }
 
-    const targetLessonIds = (Array.isArray(lessonIds) && lessonIds.length > 0)
+    const targetLessonIds = Array.isArray(lessonIds)
       ? new Set(lessonIds.map(String))
       : new Set(extracted.lessons.map(l => String(l.id)));
 
@@ -1066,13 +698,13 @@ window.CustomQuizBuilder = (() => {
       usedIds.add(qId);
 
       const origOpts = Array.isArray(q.options) ? q.options : [];
-      const origCorrect = q.correct !== undefined ? Number(q.correct) : Number(q.answer ?? 0);
+      const origCorrect = q.correct;
       const tagged = origOpts.map((text, idx) => ({ text, isCorrect: idx === origCorrect }));
       for (let i = tagged.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
       }
-      const newCorrect = Math.max(0, tagged.findIndex(x => x.isCorrect));
+      const newCorrect = tagged.findIndex(x => x.isCorrect);
 
       return {
         ...q,
@@ -1202,7 +834,7 @@ window.CustomQuizBuilder = (() => {
     if (els.maxCountHint) {
       els.maxCountHint.textContent = availableTotal > 0
         ? `الحد الأقصى المتاح حالياً: ${availableTotal} سؤالاً`
-        : 'اختر موضوعاً واحداً على الأقل يحتوي على أسئلة';
+        : 'لا توجد أسئلة مطابقة لاختيارك. اختر درساً آخر أو غيّر مستوى الصعوبة.';
     }
 
     // تحديث أزرار العدد السريعة
@@ -1278,7 +910,7 @@ window.CustomQuizBuilder = (() => {
     if (token !== state.loadToken) return;
 
     const chapters = resolveChaptersArray(cId);
-    let targetChap = chapters.find(c => Number(c.id) === chId) || chapters[0] || null;
+    let targetChap = chapters.find(c => Number(c.id) === chId) || null;
     if (!targetChap) {
       state.isLoading = false;
       state.lessons = [];
@@ -1295,19 +927,14 @@ window.CustomQuizBuilder = (() => {
     state.poolsByLesson = extracted.poolsByLesson;
 
     const validIds = new Set(extracted.lessons.map(l => String(l.id)));
-    if (Array.isArray(options.lessonIds) && options.lessonIds.length > 0) {
+    if (Array.isArray(options.lessonIds)) {
       const matchedIds = options.lessonIds.map(id => String(id)).filter(id => validIds.has(id));
-      state.selectedLessonIds = matchedIds.length > 0 ? new Set(matchedIds) : new Set(validIds);
+      state.selectedLessonIds = new Set(matchedIds);
     } else {
       state.selectedLessonIds = new Set(validIds);
     }
 
-    let avail = getSelectedAvailableTotal();
-    if (avail === 0 && state.selectedLessonIds.size < validIds.size) {
-      // احتياط تلقائي: إذا خلا الدرس المحدد (كمقدمة) من الأسئلة، نُحدّد كامل الفصل
-      state.selectedLessonIds = new Set(validIds);
-      avail = getSelectedAvailableTotal();
-    }
+    const avail = getSelectedAvailableTotal();
     const requestedCount = Number(options.count) || 10;
     state.count = avail > 0 ? Math.min(requestedCount, avail) : 0;
     state.isLoading = false;
@@ -1503,6 +1130,7 @@ window.CustomQuizBuilder = (() => {
     printPaper,
     buildBalancedQuiz,
     extractChapterPools,
+    quickQuestion,
     enrichBankQuestions,
     goToLessonReview,
     DIFFICULTY_LABELS,

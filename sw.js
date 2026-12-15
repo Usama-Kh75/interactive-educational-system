@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.8.4';
+const CACHE_NAME = 'interactive-edu-pwa-v7.8.5';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -96,6 +96,10 @@ async function warmCurriculumDataCache() {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const shellCache = await caches.open(CACHE_NAME);
+    // تجهيز بنك الأسئلة المتغيّر قبل التفعيل، من دون حذف المناهج أو صور الكتب المحفوظة.
+    const bank = await fetch('./curriculum_chapter_quizzes.js?_sw=' + CACHE_NAME, { cache: 'no-store' });
+    if (!bank.ok) throw new Error('Quiz bank refresh failed');
+    await shellCache.put('./curriculum_chapter_quizzes.js', bank);
     console.log('[Service Worker] Caching core PWA shell with no-store:', CACHE_NAME);
     await Promise.all(
       APP_SHELL_ASSETS.map((url) => {
@@ -142,7 +146,12 @@ self.addEventListener('message', (event) => {
 // تفعيل وإزالة الكاش القديم فوراً ثم تدفئة بيانات المناهج في الخلفية دون إبطاء التثبيت
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
+    (async () => {
+      const path = './curriculum_chapter_quizzes.js';
+      const bank = await caches.match(path, { cacheName: CACHE_NAME });
+      if (bank) await (await caches.open(DATA_CACHE_NAME)).put(path, bank);
+      return caches.keys();
+    })().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cache) => {
           // المخازن مشتركة بين كل تطبيقات usama-kh75.github.io: يُحذف القديم من مخازن هذا التطبيق وحده مع الحفاظ على مخزني البيانات والصور الثابتين

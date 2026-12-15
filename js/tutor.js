@@ -880,6 +880,9 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     const ctxId = ++window.__tutorSessionState.msgSeq;
     const savedCtx = {
       id: ctxId,
+      currId: Number(appData.currentCurriculumId),
+      chapterId: window.__currentStudyContext?.chapter?.id,
+      lessonId: appData.currentLessonId,
       subjectKey,
       query: originalQuery || '',
       content: content || '',
@@ -3676,90 +3679,15 @@ function revealAllTutorSteps(stepperId) {
 }
 
 // توليد اختبار مصغر تفاعلي للمتابعة
-function buildQuickMiniQuizForContext(savedCtx) {
-  const subjectKey = (savedCtx && savedCtx.subjectKey) || getCurrentTutorSubjectKey();
-  const currId = Number(appData.currentCurriculumId || 3);
-  const studyCtx = window.__currentStudyContext || {};
-
-  // 1. من تمارين الدرس ذات الخيارات
-  if (Array.isArray(studyCtx.chunks)) {
-    for (const ck of studyCtx.chunks) {
-      for (const ex of (ck.exercises || [])) {
-        for (const qObj of (ex.questions || [])) {
-          if (Array.isArray(qObj.options) && qObj.options.length >= 2) {
-            const ansClean = normalizeArabicSearchText(qObj.a || '');
-            let correctIdx = qObj.options.findIndex(o => normalizeArabicSearchText(o) === ansClean || ansClean.includes(normalizeArabicSearchText(o)));
-            if (correctIdx === -1) correctIdx = 0;
-            return {
-              question: qObj.q,
-              options: qObj.options.slice(0, 4),
-              correct: correctIdx,
-              explanation: `الإجابة المعتمدة: ${qObj.a}`
-            };
-          }
-        }
-      }
-    }
-  }
-
-  // 2. سؤال عددي متجدد في الرياضيات والفيزياء والكيمياء
-  if (subjectKey === 'math') {
-    const a = 2 + Math.floor(Math.random() * 4);
-    const xAns = 2 + Math.floor(Math.random() * 5);
-    const b = 1 + Math.floor(Math.random() * 6);
-    const c = a * xAns + b;
-    const opts = [String(xAns), String(xAns + 1), String(xAns - 1), String(xAns + 2)];
-    return {
-      question: `سؤال تدريب سريع: ما حل المعادلة ${a}x + ${b} = ${c} ؟`,
-      options: opts,
-      correct: 0,
-      explanation: `ننقل ${b} للطرف الآخر (${c} - ${b} = ${c - b}) ثم نقسم على ${a} فيكون x = ${xAns}.`
-    };
-  }
-  if (subjectKey === 'physics') {
-    const m = 2 + Math.floor(Math.random() * 4);
-    const a = 3 + Math.floor(Math.random() * 4);
-    const f = m * a;
-    return {
-      question: `سؤال تدريب سريع: جسم كتلته ${m} kg يتحرك بتعجيل ${a} m/s²، فما مقدار القوة المؤثرة عليه؟`,
-      options: [`${f} N`, `${m + a} N`, `${f + 2} N`, `${Math.max(1, f - 3)} N`],
-      correct: 0,
-      explanation: `حسب قانون نيوتن الثاني: F = m × a = ${m} × ${a} = ${f} N.`
-    };
-  }
-  if (subjectKey === 'chemistry') {
-    return {
-      question: 'سؤال تدريب سريع: عنصر عدده الذري 11 (الصوديوم Na)، كم إلكتروناً يوجد في غلافه الخارجي الأخير؟',
-      options: ['1 إلكترون (يميل لفقدانه ويكون +1)', '7 إلكترونات', '8 إلكترونات', '2 إلكترون'],
-      correct: 0,
-      explanation: 'التوزيع الإلكتروني للصوديوم (2, 8, 1)؛ إذن في الغلاف الأخير إلكترون واحد يفقده ليصبح Na⁺.'
-    };
-  }
-
-  // 3. من بنك اختبارات الفصول إن كان محمّلاً
-  const chId = studyCtx.chapter && studyCtx.chapter.id;
-  const quizChapter = window.CHAPTER_QUIZZES && window.CHAPTER_QUIZZES[currId] && (chId ? window.CHAPTER_QUIZZES[currId][chId] : Object.values(window.CHAPTER_QUIZZES[currId])[0]);
-  if (quizChapter && Array.isArray(quizChapter.questions) && quizChapter.questions.length > 0) {
-    const pick = quizChapter.questions[Math.floor(Math.random() * quizChapter.questions.length)];
-    return {
-      question: pick.question,
-      options: pick.options,
-      correct: Number(pick.correct) || 0,
-      explanation: pick.explanation || ''
-    };
-  }
-
-  // 4. سؤال مراجعة احتياطي
-  return {
-    question: 'تحقق سريع من الفهم: ما الخطوة الأولى الصحيحة قبل حل أي تمرين في هذا الدرس؟',
-    options: [
-      'قراءة المطلوب وتحديد القاعدة أو المعطيات المناسبة بدقة',
-      'كتابة الرقم النهائي مباشرة دون خطوات',
-      'تجاهل الوحدات أو العلامات الإعرابية'
-    ],
-    correct: 0,
-    explanation: 'تحديد القاعدة والمعطيات قبل الحل يمنع الأخطاء الشائعة ويسهّل الوصول للنتيجة الصحيحة.'
-  };
+async function buildQuickMiniQuizForContext(ctx) {
+  const current = () => ctx.currId === Number(appData.currentCurriculumId) &&
+    ctx.lessonId === appData.currentLessonId && ctx.chapterId === window.__currentStudyContext?.chapter?.id;
+  if (!current()) return null;
+  const [ready] = await Promise.all([
+    CurriculumLoader.ensureModuleLoaded('quiz_builder'),
+    CurriculumLoader.ensureQuizzesLoaded({ silent: true })
+  ]);
+  return ready && current() ? window.CustomQuizBuilder.quickQuestion(ctx) : null;
 }
 
 function handleTutorMiniQuizAnswer(quizId, selectedIdx, btnEl) {
@@ -3782,7 +3710,7 @@ function handleTutorMiniQuizAnswer(quizId, selectedIdx, btnEl) {
   }
 }
 
-function triggerTutorFollowup(ctxId, action) {
+async function triggerTutorFollowup(ctxId, action) {
   const savedCtx = window.__tutorSessionState && window.__tutorSessionState.contextsById ? window.__tutorSessionState.contextsById[ctxId] : null;
   if (!savedCtx) return;
 
@@ -3810,14 +3738,23 @@ function triggerTutorFollowup(ctxId, action) {
   const subjectKey = savedCtx.subjectKey || getCurrentTutorSubjectKey();
 
   if (action === 'quick_quiz') {
-    const miniQuiz = buildQuickMiniQuizForContext(savedCtx);
+    let miniQuiz;
+    try {
+      miniQuiz = await buildQuickMiniQuizForContext(savedCtx);
+    } catch (err) {
+      console.warn('Quick quiz unavailable', err);
+    }
+    if (!miniQuiz) {
+      botDiv.textContent = 'لا يتوفر سؤال مطابق لهذا الموضوع في الدرس الحالي. يمكنك اختيار «اختبار هذا الدرس» من الفهرس.';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return;
+    }
+    const heading = quizSourceLabel(miniQuiz) + ' · ' + miniQuiz.lessonTitle;
     renderBotResponse(
       botDiv,
-      '❓ **تحدي سريع لاختبار فهمك:** اختر الإجابة الصحيحة أدناه:',
-      savedCtx.sources,
-      '',
-      null,
-      savedCtx.query,
+      '❓ **تحدي سريع لاختبار فهمك**' + (miniQuiz.page ? '' : '\n' + quizReference(miniQuiz)),
+      miniQuiz.page ? [{page: miniQuiz.page, heading: miniQuiz.activityBook ? 'كراس النشاط · ' + heading : heading}] : [],
+      '', null, savedCtx.query,
       { subjectKey, miniQuiz, disableFollowups: false, skipAutoDiagram: true }
     );
     return;

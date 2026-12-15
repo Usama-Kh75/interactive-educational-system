@@ -195,17 +195,44 @@ async function loadChapterQuiz(currId, chapterId) {
   setupQuizData(enrichedQuestions, quizData.title, subjName, cId, chId);
 }
 
-// خلط ترتيب خيارات كل سؤال مع تحديث فهرس الإجابة الصحيحة دون المساس بالبيانات الأصلية
+// يُفحص المفتاح قبل الخلط، وتُحفظ الرموز الرياضية والتشكيل الفارق بين البدائل.
+function cleanQuizText(value) {
+  return String(value ?? '').normalize('NFC')
+    .replace(/[\[(]\s*[✓✔✅❌]\s*[\])]|[✓✔✅❌☑✗✘\uFE0F]|\*\*/gu, '')
+    .replace(/<\/?(?:span|u|b|strong|em|i|br|mark|div|p)\b[^>]*>/gi, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function validateQuizQuestion(q) {
+  if (!q || !Array.isArray(q.options) || q.options.length < 2) return null;
+  const correct = q.correct ?? q.answer;
+  if (!Number.isInteger(correct) || correct < 0 || correct >= q.options.length) return null;
+  const options = q.options.map(cleanQuizText);
+  const question = cleanQuizText(q.question);
+  if (!question || options.some(t => !t) || new Set(options).size !== options.length) return null;
+  if (q.source === 'generated' && options.some(t => /^[أبجدهوA-F]ـ?\s*[–—-]\s+/i.test(t))) return null;
+  return { ...q, question, options, correct, answer: correct, source: q.source || 'bank' };
+}
+
+function quizSourceLabel(q) {
+  return ({ generated: 'تدريب مولّد', exercise: 'تمرين الكتاب', rule: 'بنك القواعد',
+    lesson_quiz: 'أسئلة الدرس', practice: 'تدريب إضافي', bank: 'بنك الفصل' })[q.source || 'bank'] || 'تدريب';
+}
+
+function quizReference(q) {
+  return [quizSourceLabel(q), q.reference || (q.page ? (q.activityBook ? 'كراس النشاط ص ' : 'ص ') + q.page : '')].filter(Boolean).join(' · ');
+}
+
 function prepareShuffledQuizQuestions(rawQuestions) {
-  return (rawQuestions || []).map((q) => {
+  return (rawQuestions || []).map(validateQuizQuestion).filter(Boolean).map((q) => {
     const origOpts = Array.isArray(q.options) ? q.options : [];
-    const origCorrect = (q.correct !== undefined) ? Number(q.correct) : Number(q.answer ?? 0);
+    const origCorrect = q.correct;
     const tagged = origOpts.map((text, idx) => ({ text, isCorrect: idx === origCorrect }));
     for (let i = tagged.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
     }
-    const newCorrect = Math.max(0, tagged.findIndex((item) => item.isCorrect));
+    const newCorrect = tagged.findIndex((item) => item.isCorrect);
     return {
       ...q,
       options: tagged.map((item) => item.text),
@@ -217,7 +244,12 @@ function prepareShuffledQuizQuestions(rawQuestions) {
 
 // تهيئة بيانات الاختبار وتحديث الواجهة
 function setupQuizData(questions, title, subjectName, currId = 3, chapterId = null, options = {}) {
-  currentQuizQuestions = prepareShuffledQuizQuestions(questions);
+  const checked = prepareShuffledQuizQuestions(questions);
+  if (!checked.length) {
+    alert('لا توجد أسئلة صالحة لهذا الاختيار.');
+    return;
+  }
+  currentQuizQuestions = checked;
   selectedQuizAnswers = {};
   const quizMode = options.mode === 'timed' ? 'timed' : 'instant';
   const customTimerSecs = Number(options.timerSeconds) > 0 ? Number(options.timerSeconds) : 900;
@@ -322,7 +354,7 @@ function renderQuizQuestions() {
     const diffKey = q.difficulty === 'easy' ? 'easy' : (q.difficulty === 'hard' ? 'hard' : 'medium');
     const diffLabel = diffKey === 'easy' ? 'سهل' : (diffKey === 'hard' ? 'متقدم' : 'متوسط');
     const topicLabel = q.lessonTitle || q.topic || '';
-    const pageNumLabel = q.page ? `ص ${escapeHtml(q.page)}` : '';
+    const pageNumLabel = escapeHtml(quizReference(q));
 
     qDiv.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.35rem;">
@@ -677,12 +709,12 @@ function submitQuiz() {
 
   const scoreText = document.getElementById('quizScoreText');
   if (scoreText) {
-    scoreText.textContent = `النتيجة الرسمية لاختبار ${currentQuizMeta.subjectName} — ${currentQuizMeta.title}: درجتك ${score} من ${total} (${pct}%)`;
+    scoreText.textContent = `نتيجة التدريب في ${currentQuizMeta.subjectName} — ${currentQuizMeta.title}: درجتك ${score} من ${total} (${pct}%)`;
   }
 
   const pedagogicalFeedback = document.getElementById('quizPedagogicalFeedback');
   if (pedagogicalFeedback) {
-    pedagogicalFeedback.innerHTML = `أجبت بشكل صحيح على <strong>${score}</strong> أسئلة، وأخطأت في <strong>${wrongQuestions.length}</strong> أسئلة من أصل ${total} سؤالاً. تم إعداد هذا الاختبار وفق المعايير الوزارية الرسمية — إعداد المهندس أسامة خليل هاشم.`;
+    pedagogicalFeedback.innerHTML = `أجبت بشكل صحيح على <strong>${score}</strong> أسئلة، وأخطأت في <strong>${wrongQuestions.length}</strong> أسئلة من أصل ${total} سؤالاً. اختبار تدريبي — إعداد المهندس أسامة خليل هاشم.`;
   }
 
   const filterMistakesBtn = document.getElementById('btnFilterMistakes');
@@ -874,18 +906,10 @@ async function generateQuizForCurrentLesson() {
   if (lessonId && typeof getCurriculumChapters === 'function') {
     const chapters = getCurriculumChapters(currId) || [];
     for (const ch of chapters) {
-      if ((ch.lessons || []).some(l => l.id === lessonId)) {
+      if ((ch.lessons || []).some(l => String(l.id) === String(lessonId))) {
         targetChapterId = ch.id;
         break;
       }
-    }
-  }
-
-  // إذا لم يتم تحديد الفصل من الدرس، اختر الفصل الأول المتوفر
-  if (!targetChapterId && window.CHAPTER_QUIZZES && window.CHAPTER_QUIZZES[currId]) {
-    const chapIds = Object.keys(window.CHAPTER_QUIZZES[currId]).map(Number);
-    if (chapIds.length > 0) {
-      targetChapterId = chapIds[0];
     }
   }
 
@@ -896,9 +920,5 @@ async function generateQuizForCurrentLesson() {
     return;
   }
 
-  if (targetChapterId) {
-    await startChapterQuiz(currId, targetChapterId);
-  } else {
-    await startRandomSubjectQuiz(currId);
-  }
+  alert('تعذّر تحديد الدرس. افتح الدرس من الفهرس وأعد المحاولة.');
 }
