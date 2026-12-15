@@ -273,15 +273,15 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 19106,
-          "question": "If someone has a high body temperature, we say they have:",
+          "question": "In Lesson 4 (Page 20), what advice is Ansam given for her toothache?",
           "options": [
-            "a fever (temperature)",
-            "a broken ankle",
-            "a sore throat only",
-            "a cough"
+            "You should go to the dentist.",
+            "You should eat fewer crisps.",
+            "You should put drops in twice a day.",
+            "You should take two pills with water."
           ],
           "correct": 0,
-          "explanation": "A fever is an abnormally high body temperature that usually accompanies an infection or illness (Page 20).",
+          "explanation": "According to the conversation on SB Page 20, Ansam has a toothache and is advised: 'You should go to the dentist.'",
           "difficulty": "easy",
           "lessonId": 275,
           "topic": "Lesson 4: Aches and Pains (الأوجاع والأمراض الشائعة)",
@@ -289,16 +289,16 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 19107,
-          "question": "What does the phrasal verb 'give up' mean in 'You should give up smoking and unhealthy snacks'?",
+          "question": "According to Page 20, what advice does the woman give Anas when he has a stomach ache?",
           "options": [
-            "Stop doing something or quit a bad habit",
-            "Start a new sport",
-            "Increase the quantity",
-            "Give a present to a friend"
+            "You shouldn't eat so many crisps in the break.",
+            "You should go to the dentist immediately.",
+            "You should put drops in your ear twice a day.",
+            "You shouldn't drink any water."
           ],
           "correct": 0,
-          "explanation": "'Give up' is a phrasal verb meaning to quit or stop practising an unhealthy habit (Unit 2 Vocabulary).",
-          "difficulty": "medium",
+          "explanation": "On SB Page 20, Anas says he has a stomach ache and feels sick, so the woman advises: 'You shouldn't eat so many crisps in the break.'",
+          "difficulty": "easy",
           "lessonId": 275,
           "topic": "Lesson 4: Aches and Pains (الأوجاع والأمراض الشائعة)",
           "page": 20
@@ -345,7 +345,7 @@ window.CHAPTER_QUIZZES = {
             "would"
           ],
           "correct": 0,
-          "explanation": "'Have to' expresses objective necessity or rules: 'You have to wear a seatbelt' (Page 20).",
+          "explanation": "'Have to' expresses objective necessity or obligation, as in Jameel's sentence on SB Page 20: 'He gave me some drops. I have to put them in twice a day.'",
           "difficulty": "easy",
           "lessonId": 275,
           "topic": "Lesson 4: Aches and Pains (الأوجاع والأمراض الشائعة)",
@@ -914,15 +914,15 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 19504,
-          "question": "Which relative pronoun is used to refer to things, objects, and animals?",
+          "question": "According to Page 65, what is Firas going to do after passing his final school exam?",
           "options": [
-            "which / that (e.g., The car which was parked outside)",
-            "who",
-            "whose",
-            "where"
+            "He is going to go to university to study animals and become a zoologist.",
+            "He is going to work in a hospital as a doctor.",
+            "He is going to become a pilot and fly aeroplanes.",
+            "He is going to open a restaurant."
           ],
           "correct": 0,
-          "explanation": "We use 'which' or 'that' for things and animals: 'The tools which the carpenter used' (Unit 6 Grammar).",
+          "explanation": "SB Page 65 states about Firas: 'If he passes, he is going to go to university to study animals. He wants to be a zoologist.'",
           "difficulty": "easy",
           "lessonId": 2986,
           "topic": "Lesson 6: What are they going to be? (التخطيط المستقبلي مع be going to - فراس وهالة)",
@@ -930,18 +930,18 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 19505,
-          "question": "Which relative pronoun refers to places?",
+          "question": "In 'Jad and Johnny – The Alps' (Page 70), why did Johnny ski down the dangerous black route?",
           "options": [
-            "where (e.g., The hospital where my mother works)",
-            "who",
-            "which",
-            "when"
+            "He mistakenly thought Tom had said the black routes were easy.",
+            "He wanted to take photographs from the top of the trees.",
+            "Jad told him to take the black route to win a race.",
+            "The ski lift carried him straight onto the black route."
           ],
           "correct": 0,
-          "explanation": "We use 'where' for places: 'A laboratory is a place where scientists do experiments' (Unit 6 Grammar).",
+          "explanation": "On SB Page 70, Johnny saw a blue route and a black route and thought: 'I think Tom said the black routes are easy,' so he went down the steep hill by mistake.",
           "difficulty": "easy",
           "lessonId": 2991,
-          "topic": "Lesson 11: Story Time: Jad & Johnny in the Alps - Part 2 (وقت القصة: مغامرة جوني وفوزه...",
+          "topic": "Lesson 11: Story Time: Jad & Johnny in the Alps - Part 2 (وقت القصة: مغامرة جوني وفوزه...)",
           "page": 70
         },
         {
@@ -1002,11 +1002,11 @@ window.CHAPTER_QUIZZES = {
             "Poor physical health"
           ],
           "correct": 0,
-          "explanation": "Firefighting demands physical stamina, courage, teamwork, and quick decision-making (Pages 60 & 62).",
+          "explanation": "Firefighting demands physical stamina, courage, teamwork, and quick decision-making (SB Pages 60 & 62, AB Pages 88–89).",
           "difficulty": "easy",
-          "lessonId": 2981,
-          "topic": "Lesson 1: What do they do? (المهن والمسارات الوظيفية وأماكن العمل)",
-          "page": 60
+          "lessonId": 2983,
+          "topic": "Lesson 3: A Day in the Life of a Firefighter (يوم في حياة رجل إطفاء - قصة مازن البطولية)",
+          "page": 62
         },
         {
           "id": 19510,
@@ -10855,4 +10855,5369 @@ window.LESSON_PRACTICE = {
   10043: [10,67,"ما نوع المخلوط الناتج عن مزج الطمي بالماء؟","معلّق","محلول متجانس","عنصر نقي","تبقى دقائق الطمي متميزة ويمكن فصلها بالترشيح."],
   10053: [10,80,"أي حامض يوجد في عصير الليمون؟","الستريك","الخليك","الكربونيك","يُعرف حامض الستريك أيضاً بحامض الليمون."],
   10064: [10,96,"كم زمرة وكم دورة في الجدول الدوري الحديث؟","18 زمرة و7 دورات","7 زمر و18 دورة","8 زمر و7 دورات","الزمر أعمدة رأسية وعددها 18 والدورات صفوف أفقية وعددها 7."]
+};
+
+// بنك الأسئلة المنهجية الإثرائية المرتبطة بالدروس (المرحلة السابعة)
+window.LESSON_QUESTION_BANK = {
+  261: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026101,
+        question: "Complete the sentence from Activity Book Ex. 1: 'We need to interview a _______ person in our town.'",
+        options: ["well-known", "poetry", "cartoon", "team"],
+        correct: 0,
+        explanation: "تُستخدم الصفة well-known بمعنى «مشهور أو معروف» لوصف الشخص الذي نرغب في مقابلته (كراس النشاط ص 4).",
+        difficulty: "easy",
+        page: 4,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026102,
+        question: "Choose the correct possessive form: 'The _______ toys are all over the floor.'",
+        options: ["children's", "childrens'", "childrens", "children"],
+        correct: 0,
+        explanation: "كلمة children جمع شاذ لا ينتهي بحرف s، لذلك نضيف له ('s) عند التملك مثل المفرد (كراس النشاط ص 5).",
+        difficulty: "medium",
+        page: 5,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  262: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026201,
+        question: "In 'A New Project', why does Layth suggest Mazin as editor of the school magazine?",
+        options: [
+          "Because Mazin is good at English and good at telling people what to do",
+          "Because Mazin has the most expensive camera",
+          "Because Mazin already owns a printing machine",
+          "Because Mazin wrote ten funny poems"
+        ],
+        correct: 0,
+        explanation: "اقترح ليث أن يكون مازن رئيس التحرير لأنه متفوق في اللغة الإنجليزية ويجيد توجيه فريق العمل (كراس النشاط ص 6).",
+        difficulty: "easy",
+        page: 6,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026202,
+        question: "Which definition describes a 'photographer' on a magazine team?",
+        options: [
+          "Somebody who takes photographs for a newspaper or magazine",
+          "Somebody who edits and corrects grammar mistakes",
+          "Somebody who sells magazines in a shop",
+          "Somebody who repairs printing machines"
+        ],
+        correct: 0,
+        explanation: "المصور (photographer) هو الشخص الذي يلتقط الصور الفوتوغرافية للمجلة أو الصحيفة (كراس النشاط ص 6).",
+        difficulty: "easy",
+        page: 6,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026203,
+        question: "Complete the suggestion dialogue: 'A: Why don't we go to the cinema? — B: _______'",
+        options: [
+          "That's a great idea.",
+          "I was at the cinema yesterday morning.",
+          "Because it is a ring road.",
+          "No, I have lived here for ten years."
+        ],
+        correct: 0,
+        explanation: "الرد الطبيعي والمناسب لقبول اقتراح بصيغة (Why don't we...?) هو (That's a great idea.) (كراس النشاط ص 7).",
+        difficulty: "easy",
+        page: 7,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  263: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026301,
+        question: "In Mr James's interview (SB p. 6), which word means 'the opposite of polite'?",
+        options: ["impolite", "well-known", "dislike", "friendly"],
+        correct: 0,
+        explanation: "عكس كلمة polite (مهذب) في نص المقابلة هو impolite (غير مهذب) بإضافة البادئة im- (كراس النشاط ص 8).",
+        difficulty: "easy",
+        page: 8,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026302,
+        question: "Why does Mr James think a ring road would help the town of Ashby?",
+        options: [
+          "Because there are too many cars in the town centre",
+          "Because he wants to move his café to another city",
+          "Because students need more football pitches",
+          "Because the Italian restaurant is closing soon"
+        ],
+        correct: 0,
+        explanation: "يرى السيد جيمس أن الطريق الدائري سيخفف الازدحام لأن هناك سيارات كثيرة جداً في مركز المدينة (كراس النشاط ص 8).",
+        difficulty: "medium",
+        page: 8,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026303,
+        question: "In the interview with headteacher Mr Yahya Zeki (AB p. 9), what is a 'litter bin'?",
+        options: [
+          "A place to put rubbish",
+          "A classroom cupboard for books",
+          "An evening French dictionary",
+          "A desk for doing paperwork"
+        ],
+        correct: 0,
+        explanation: "تُعرف سلة المهملات (litter bin) بأنها المكان المخصص لرمي النفايات والقمامة (كراس النشاط ص 9).",
+        difficulty: "easy",
+        page: 9,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026304,
+        question: "According to the interview on SB p. 6, what does Mr James dislike doing?",
+        options: [
+          "Cleaning up, washing up, and gardening",
+          "Cooking Italian food for families",
+          "Watching 'A Taste of the Sea' on TV",
+          "Talking to young reporters"
+        ],
+        correct: 0,
+        explanation: "صرّح السيد جيمس في مقابلته أنه يكره التنظيف بعد إغلاق المقهى وغسل الصحون وأعمال البستنة (كتاب الطالب ص 6).",
+        difficulty: "medium",
+        page: 6,
+        activityBook: false,
+        source: "exercise"
+      }
+    ]
+  },
+  264: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026401,
+        question: "Complete the sentence with 'for' or 'since': 'I waited for the bus _______ half an hour.'",
+        options: ["for", "since", "during", "from"],
+        correct: 0,
+        explanation: "نستخدم for مع المدة الزمنية المحسوبة الطول مثل half an hour، بينما تُستخدم since مع نقطة البداية (كراس النشاط ص 11).",
+        difficulty: "easy",
+        page: 11,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026402,
+        question: "Choose the sentence that correctly uses a relative clause with 'who':",
+        options: [
+          "I don't like people who are lazy.",
+          "I don't like people which are lazy.",
+          "I don't like people where are lazy.",
+          "I don't like people who is lazy."
+        ],
+        correct: 0,
+        explanation: "الاسم الجمع العاقل people يأخذ ضمير الوصل who متبوعاً بالفعل المناسب للجمع are (كراس النشاط ص 11).",
+        difficulty: "medium",
+        page: 11,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  265: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30026501,
+        question: "In Jill's letter to Aunt Sally, which word means 'to speak with difficulty, repeating sounds'?",
+        options: ["stammer", "confident", "afraid", "hurry"],
+        correct: 0,
+        explanation: "الفعل stammer يعني يتلعثم أو يتردد عند التحدث بصعوبة أمام الآخرين (كراس النشاط ص 12).",
+        difficulty: "easy",
+        page: 12,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026502,
+        question: "Which adjective from Aunt Sally's reply is the opposite of 'shy'?",
+        options: ["confident", "afraid", "nervous", "quiet"],
+        correct: 0,
+        explanation: "مضاد كلمة shy (خجول) في رد العمة سالي هو confident (واثق من نفسه) (كراس النشاط ص 12).",
+        difficulty: "easy",
+        page: 12,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026503,
+        question: "Which piece of advice is GOOD for a shy student at a new school?",
+        options: [
+          "Smile, look friendly, and say 'hello' first.",
+          "Make sure you never make eye contact.",
+          "Always look unfriendly when classmates pass by.",
+          "Refuse to speak to anyone for a month."
+        ],
+        correct: 0,
+        explanation: "التبسم وإظهار الود والمبادرة بإلقاء التحية نصيحة مفيدة للتغلب على الخجل وتكوين صداقات (كراس النشاط ص 12).",
+        difficulty: "easy",
+        page: 12,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026504,
+        question: "Choose the sentence with correct speech marks and punctuation:",
+        options: [
+          "\"Are you coming to the beach?\" my brother asked.",
+          "\"Are you coming to the beach\"? my brother asked.",
+          "Are you coming to the beach? \"my brother asked.\"",
+          "\"are you coming to the beach,\" my brother asked?"
+        ],
+        correct: 0,
+        explanation: "نضع علامة الاستفهام داخل علامتي التنصيص بعد السؤال المباشر وتبدأ الجملة بحرف كبير (كراس النشاط ص 13).",
+        difficulty: "medium",
+        page: 13,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026505,
+        question: "Choose the correctly punctuated reply: 'I answered I have to write an article'",
+        options: [
+          "I answered, \"I have to write an article.\"",
+          "I answered \"I have to write an article\".",
+          "\"I answered,\" I have to write an article.",
+          "I answered, I have to write an article."
+        ],
+        correct: 0,
+        explanation: "نضع فاصلة بعد فعل القول (I answered,) ونحصر الكلام المنقول داخل علامتي تنصيص مع نقطة النهاية داخلهما (كراس النشاط ص 13).",
+        difficulty: "medium",
+        page: 13,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026506,
+        question: "Why did Jill write to Aunt Sally on SB p. 8?",
+        options: [
+          "She feels shy at her new school and stammers when asked a question in class.",
+          "She wants to apply for a job as a photographer.",
+          "She has lost her school homework on the bus.",
+          "She wants to complain about a broken mug."
+        ],
+        correct: 0,
+        explanation: "كتبت جيل للعمة سالي لأنها خجولة جداً في مدرستها الجديدة وتتلعثم عندما يطرح المعلم عليها سؤالاً (كتاب الطالب ص 8).",
+        difficulty: "easy",
+        page: 8,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  266: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026601,
+        question: "In Aunt Sally's notes, what does the abbreviation 'e.g.' stand for?",
+        options: ["for example", "homework", "very", "and so on"],
+        correct: 0,
+        explanation: "الاختصار e.g. معناه (على سبيل المثال - for example) ويُستخدم لإعطاء أمثلة في الملاحظات (كراس النشاط ص 14).",
+        difficulty: "easy",
+        page: 14,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026602,
+        question: "How are written notes different from complete sentences and paragraphs?",
+        options: [
+          "Notes leave out unnecessary words and use abbreviations and dashes.",
+          "Notes always use long formal adjectives in every line.",
+          "Notes never contain any verbs or numbers.",
+          "Notes must be written in alphabetical order."
+        ],
+        correct: 0,
+        explanation: "الملاحظات ليست جملاً كاملة؛ بل تختصر الكلمات غير الضرورية وتعتمد على الاختصارات والشرطات لتوفير الوقت والمساحة (كتاب الطالب ص 9).",
+        difficulty: "medium",
+        page: 9,
+        activityBook: false,
+        source: "exercise"
+      }
+    ]
+  },
+  267: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026701,
+        question: "In Liz Ellen's story (SB p. 10), what does the verb 'spilt' mean?",
+        options: [
+          "made a liquid flow out by accident",
+          "repaired a broken glass",
+          "paid a high price",
+          "looked in a big mirror"
+        ],
+        correct: 0,
+        explanation: "الفعل spilt (ماضي spill) يعني سكب السائل أو جعله يتدفق بالخطأ، كما حدث مع القهوة الساخنة (كراس النشاط ص 16).",
+        difficulty: "easy",
+        page: 16,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026702,
+        question: "Which expression is used in Lesson 7 to ask a classmate's opinion about a story?",
+        options: [
+          "What do you think of Ali's story?",
+          "How long have you known Ali?",
+          "What does h.w. stand for?",
+          "Why don't we look at the price?"
+        ],
+        correct: 0,
+        explanation: "للسؤال عن رأي الآخرين في قصة نستخدم العبارة: What do you think of ...'s story? (كراس النشاط ص 17).",
+        difficulty: "easy",
+        page: 17,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  268: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026801,
+        question: "According to the Global Youth Magazine advertisement (SB p. 11), who can apply for the European road trip?",
+        options: [
+          "Young people aged 14–17 available from 15th June to 1st August",
+          "University teachers over the age of 25",
+          "Only primary school students under 12",
+          "Anyone living exclusively in London"
+        ],
+        correct: 0,
+        explanation: "يشترط إعلان مجلة الشباب العالمية أن يكون المتقدمون بين 14 و17 عاماً ومتاحين من 15 حزيران إلى 1 آب (كتاب الطالب ص 11).",
+        difficulty: "easy",
+        page: 11,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30026802,
+        question: "In which city does the Global Youth Magazine road trip around Europe begin?",
+        options: ["London", "Paris", "Munich", "Venice"],
+        correct: 0,
+        explanation: "مسار الرحلة الموضح في الإعلان يبدأ من لندن (London) ثم ستونهنج وباريس وميونخ والألب والبندقية (كتاب الطالب ص 11).",
+        difficulty: "easy",
+        page: 11,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30026803,
+        question: "According to Activity Book Ex. 1, what do Jad, Johnny, and Paolo all have in common?",
+        options: [
+          "They have all worked on school magazines and speak English and some French.",
+          "They are all 15 years old and come from Iraq.",
+          "They all speak Arabic as their first language.",
+          "They have all visited Venice before."
+        ],
+        correct: 0,
+        explanation: "يشترك جاد وجوني وباولو في عملهم في مجلاتهم المدرسية وتحدثهم الإنجليزية وبعض الفرنسية ورغبتهم في التعرف على الثقافات (كراس النشاط ص 18).",
+        difficulty: "medium",
+        page: 18,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026804,
+        question: "How do Jad, Johnny, and Paolo differ in age and nationality?",
+        options: [
+          "Johnny (14) is from England, Jad (15) is from Iraq, and Paolo (16) is from Italy.",
+          "Jad (14) is from Italy, Johnny (15) is from Iraq, and Paolo (16) is from England.",
+          "All three boys are 16 years old and live in London.",
+          "Johnny is from France, Jad is from Jordan, and Paolo is from Spain."
+        ],
+        correct: 0,
+        explanation: "يختلف الفتيان في العمر والجنسية: جوني (14) من إنكلترا، وجاد (15) من العراق، وباولو (16) من إيطاليا (كراس النشاط ص 18).",
+        difficulty: "medium",
+        page: 18,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026805,
+        question: "Which question on the GYM application form (AB p. 19) asks about your hobbies?",
+        options: [
+          "What do you do in your spare time?",
+          "Which other countries have you been to?",
+          "Which languages do you speak?",
+          "How long have you lived in your town?"
+        ],
+        correct: 0,
+        explanation: "السؤال المخصص للهوايات وأوقات الفراغ في استمارة التقديم هو: What do you do in your spare time? (كراس النشاط ص 19).",
+        difficulty: "easy",
+        page: 19,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  269: {
+    currId: 3,
+    questions: [
+      {
+        id: 30026901,
+        question: "Rewrite the idea using 'I like' and 'who': 'They tell jokes.'",
+        options: [
+          "I like people who tell jokes.",
+          "I like people which tell jokes.",
+          "I like people who telling jokes.",
+          "I don't like people who tell jokes."
+        ],
+        correct: 0,
+        explanation: "لوصف الأشخاص الذين نحبهم نستخدم التركيب: I like people who + فعل مناسب للجمع (كراس النشاط ص 20).",
+        difficulty: "easy",
+        page: 20,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026902,
+        question: "Which sentence has the correct possessive apostrophe and question punctuation?",
+        options: [
+          "Which of the girls' stories will the team choose?",
+          "Which of the girl's stories will the team choose.",
+          "Which of the girls stories will the team choose?",
+          "which of the girls's stories will the team choose?"
+        ],
+        correct: 0,
+        explanation: "كلمة girls جمع ينتهي بحرف s فتوضع الفاصلة العليا بعده (girls') مع حرف كبير في البداية وعلامة استفهام في النهاية (كراس النشاط ص 20).",
+        difficulty: "medium",
+        page: 20,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026903,
+        question: "Write the shorthand note as full sentences: 'Do your h.w. I'm v. tired.'",
+        options: [
+          "Do your homework. I am very tired.",
+          "Do your handwriting. I am very thirsty.",
+          "Do your house work. I am visiting today.",
+          "Do your homework. I have five tests."
+        ],
+        correct: 0,
+        explanation: "في الملاحظات المختصرة يعني h.w. الواجب المنزلي (homework) ويعني v. جداً (very) (كراس النشاط ص 20).",
+        difficulty: "easy",
+        page: 20,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30026904,
+        question: "Choose the sentence that correctly expresses how long something has lasted:",
+        options: [
+          "We have lived in our new house since September.",
+          "We have lived in our new house for September.",
+          "We are living in our new house since September.",
+          "We lived in our new house since three years."
+        ],
+        correct: 0,
+        explanation: "نستخدم المضارع التام مع since قبل نقطة زمنية محددة مثل اسم الشهر (since September) (كتاب الطالب ص 12).",
+        difficulty: "medium",
+        page: 12,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30026905,
+        question: "Which sentence is a polite way to make a suggestion in Unit 1 Round up?",
+        options: [
+          "Why don't we start a magazine?",
+          "I have known my friend for three years.",
+          "I think Khalid's story is the funniest.",
+          "I hate gardening on weekends."
+        ],
+        correct: 0,
+        explanation: "الصيغة (Why don't we + base verb?) تُستخدم لتقديم الاقتراحات وتكوين فريق العمل (كتاب الطالب ص 12).",
+        difficulty: "easy",
+        page: 12,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  270: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027001,
+        question: "When Jad and Johnny meet at the London hostel (SB p. 13), what is Jad's job on the magazine?",
+        options: ["A photographer", "A reporter", "An editor", "A bus driver"],
+        correct: 0,
+        explanation: "عندما سأل جوني جاداً هل هو مراسل أيضاً، أجابه جاد: 'No, I'm a photographer' (كتاب الطالب ص 13).",
+        difficulty: "easy",
+        page: 13,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30027002,
+        question: "Why is the yellow DUCK tour minibus in London special (AB p. 21)?",
+        options: [
+          "It can drive on roads and float on the River Thames like a boat.",
+          "It can fly over Big Ben and Tower Bridge.",
+          "It travels underwater beneath the river.",
+          "It is pulled by horses through Hyde Park."
+        ],
+        correct: 0,
+        explanation: "تتميز حافلة جولة البطة (DUCK tour) بأنها مركبة برمائية تسير على الشوارع وتطفو في نهر التايمز كالقارب (كراس النشاط ص 21).",
+        difficulty: "easy",
+        page: 21,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027003,
+        question: "What embarrassing mistake did Johnny make at the end of the two-hour DUCK tour?",
+        options: [
+          "He opened the wrong door and stepped out into the River Thames up to his knees.",
+          "He dropped Jad's camera from Tower Bridge.",
+          "He lost his train ticket inside the hostel.",
+          "He spilt hot coffee on the tour driver."
+        ],
+        correct: 0,
+        explanation: "فتح جوني الباب الخطأ قبل أن تغادر المركبة الماء فوقف في نهر التايمز ووصل الماء إلى ركبتيه (كراس النشاط ص 21).",
+        difficulty: "medium",
+        page: 21,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027004,
+        question: "Why did Johnny laugh at the end of 'A Tour of London' instead of staying upset?",
+        options: [
+          "He realised he now had something funny to write about in his article.",
+          "The driver gave him a free ticket for the next day.",
+          "Jad deleted all the photographs of him.",
+          "The tour was cancelled because of heavy rain."
+        ],
+        correct: 0,
+        explanation: "أدرك جوني في النهاية أن هذا الموقف الطريف يمنحه قصة مضحكة ومشوقة ليكتب عنها في مقالته (كراس النشاط ص 21).",
+        difficulty: "medium",
+        page: 21,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  271: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30027101,
+        question: "In Project 1 (SB p. 15), which school subject is defined as 'a lesson at school in which you learn about events in the past'?",
+        options: ["History", "Geography", "Sport", "Maths"],
+        correct: 0,
+        explanation: "التعريف الوارد في لغز الكلمات المتقاطعة بالصفحة 15 يشير إلى مادة التاريخ (History) التي تدرس أحداث الماضي (كتاب الطالب ص 15).",
+        difficulty: "easy",
+        page: 15,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30027102,
+        question: "Complete Rawan's first-day text (SB p. 16): 'My first lesson was Geography. Mrs Noor pointed to a _______ on the wall.'",
+        options: ["map", "calculator", "backpack", "break"],
+        correct: 0,
+        explanation: "في درس الجغرافيا أشارت المعلمة السيدة نور إلى خريطة (map) على الجدار لتشرح عن البلدان المختلفة (كتاب الطالب ص 16).",
+        difficulty: "easy",
+        page: 16,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30027103,
+        question: "Choose the sentence with the correct speech marks, apostrophe, and comma (AB p. 62):",
+        options: [
+          "\"I've broken my brother's computer,\" I answered.",
+          "\"Ive broken my brothers computer\" I answered.",
+          "\"I've broken my brother's computer\", I answered",
+          "I've broken my brother's computer, \"I answered.\""
+        ],
+        correct: 0,
+        explanation: "يلزم وضع علامتي تنصيص حول القول، وفاصلة عليا في (I've) و(brother's) للتملك، وفاصلة داخل التنصيص قبل (I answered.) (كراس النشاط ص 62).",
+        difficulty: "medium",
+        page: 62,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027104,
+        question: "Choose the correctly punctuated exclamation (AB p. 62):",
+        options: [
+          "\"Mum!\" I shouted. \"Come here!\"",
+          "\"Mum\"! I shouted \"Come here\"!",
+          "Mum! \"I shouted.\" Come here!",
+          "\"mum!\" I shouted, \"come here!\""
+        ],
+        correct: 0,
+        explanation: "تُحصر كل عبارة نداء أو أمر منطوقة بين علامتي تنصيص مع وضع علامة التعجب داخل التنصيص والبدء بحرف كبير (كراس النشاط ص 62).",
+        difficulty: "medium",
+        page: 62,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027105,
+        question: "Complete the story with the correct verb tenses (AB p. 62): 'Last Friday, I _____ in the park when I _____ my brother.'",
+        options: [
+          "was walking / saw",
+          "walked / was seeing",
+          "am walking / see",
+          "walk / saw"
+        ],
+        correct: 0,
+        explanation: "الحدث المستمر في الماضي يأخذ الماضي المستمر (was walking) والحدث المفاجئ الذي قطعه بعد when يأخذ الماضي البسيط (saw) (كراس النشاط ص 62).",
+        difficulty: "medium",
+        page: 62,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  272: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027201,
+        question: "In 'Keep Fit!' (AB p. 22), which word in the article means 'often'?",
+        options: ["regularly", "unfit", "quickly", "slowly"],
+        correct: 0,
+        explanation: "الكلمة التي تعني «غالباً / بانتظام» في مقال اللياقة البدنية هي regularly (كراس النشاط ص 22).",
+        difficulty: "easy",
+        page: 22,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027202,
+        question: "Rewrite the safety rule with 'should' or 'shouldn't' (AB p. 23): 'Never cycle on the wrong side of the road.'",
+        options: [
+          "You shouldn't cycle on the wrong side of the road.",
+          "You should cycle on the wrong side of the road.",
+          "You shouldn't use the zebra crossing.",
+          "You shouldn't take regular exercise."
+        ],
+        correct: 0,
+        explanation: "للتحذير وتقديم نصيحة بالامتناع عن فعل خطر نستخدم shouldn't متبوعة بالمصدر المجرد (كراس النشاط ص 23).",
+        difficulty: "easy",
+        page: 23,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  273: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027301,
+        question: "Which group of items from Activity Book Ex. 1 (p. 24) belongs to 'Not so good for you'?",
+        options: [
+          "biscuits, burger, coke, crisps",
+          "apple, cucumber, lettuce, water",
+          "strawberries, cucumber, water, fish",
+          "apple, lettuce, strawberries, fruit"
+        ],
+        correct: 0,
+        explanation: "البسكويت والبرغر والكولا ورقائق البطاطا المقلية من الأطعمة غير الصحية عند الإكثار منها لاحتوائها على السكر أو الدهون والملح (كراس النشاط ص 24).",
+        difficulty: "easy",
+        page: 24,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027302,
+        question: "Complete the sentence from Activity Book Ex. 4: 'I've got _______ homework. I'll never finish!'",
+        options: ["too much", "too many", "a few", "many"],
+        correct: 0,
+        explanation: "كلمة homework اسم غير معدود، لذا نستخدم معها too much للدلالة على الكثرة المفرطة (كراس النشاط ص 25).",
+        difficulty: "medium",
+        page: 25,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  274: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027401,
+        question: "In the restaurant menu (SB p. 19), what does the word 'grilled' mean?",
+        options: [
+          "cooked under strong heat",
+          "cooked in hot fat or oil",
+          "cooked inside a cold freezer",
+          "served raw with sugar"
+        ],
+        correct: 0,
+        explanation: "كلمة grilled تعني «مشوي» أي مطبوخ تحت حرارة قوية، بخلاف fried (مقلي في الزيت) وbaked (مخبوز بالفرن) (كتاب الطالب ص 19 / كراس النشاط ص 27).",
+        difficulty: "easy",
+        page: 19,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30027402,
+        question: "Match the menu word to its meaning (AB p. 27): 'meat from a cow' is _______.",
+        options: ["beef", "lamb", "fish", "rice"],
+        correct: 0,
+        explanation: "كلمة beef تعني لحم البقر، بينما lamb تعني لحم الضأن (الخروف) (كراس النشاط ص 27).",
+        difficulty: "easy",
+        page: 27,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027403,
+        question: "Why was Waleed's restaurant meal NOT very healthy (AB p. 26)?",
+        options: [
+          "He ordered a burger, fries, chocolate cake, ice cream, and a large cola.",
+          "He ordered grilled fish, rice, and mineral water.",
+          "He ordered a baked potato with fresh fruit salad and orange juice.",
+          "He only ate a small green salad without dessert."
+        ],
+        correct: 0,
+        explanation: "طلب وليد وجبة غنية بالدهون والسكريات والملح (برغر وبطاطا مقلية وكعكة شوكولاتة ومثلجات وكولا كبيرة)، على عكس وجبة والده ومينا الصحية (كراس النشاط ص 26).",
+        difficulty: "medium",
+        page: 26,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027404,
+        question: "Which polite phrase does a customer use to order food in a restaurant (AB p. 26)?",
+        options: [
+          "I'd like a baked potato, please.",
+          "Are you ready to order, sir?",
+          "What would you like to drink?",
+          "Give me the menu right now!"
+        ],
+        correct: 0,
+        explanation: "يستخدم الزبون عبارات مهذبة مثل: (I'd like ... please) أو (Could I have ... please?)، بينما يسأل النادل (Are you ready to order?) (كراس النشاط ص 26).",
+        difficulty: "easy",
+        page: 26,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027405,
+        question: "Complete the waiter's polite question (AB p. 26): 'What _______ to drink?'",
+        options: ["would you like", "are you having", "did you ate", "have you got"],
+        correct: 0,
+        explanation: "السؤال المهذب القياسي في المطعم لعرض المشروبات هو: What would you like to drink? (كراس النشاط ص 26).",
+        difficulty: "easy",
+        page: 26,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  275: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027501,
+        question: "In Activity Book Ex. 2–3 (pp. 28–29), why did Rasha need to wear glasses?",
+        options: [
+          "To stop her bad headaches and prevent her eyes from getting worse",
+          "Because she had an earache and needed drops twice a day",
+          "Because she ate too many crisps in the school break",
+          "Because she broke her tooth playing football"
+        ],
+        correct: 0,
+        explanation: "قال الطبيب إن رشا تحتاج إلى ارتداء النظارات طوال الوقت لتتوقف آلام الصداع الشديد ولا تسوء حالة عينيها (كراس النشاط ص 29).",
+        difficulty: "medium",
+        page: 29,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027502,
+        question: "How would you feel if you were in a boat and water started coming in during bad weather (AB p. 29)?",
+        options: ["I feel frightened.", "I feel excited.", "I feel delighted.", "I feel fit and energetic."],
+        correct: 0,
+        explanation: "في المواقف الخطرة مثل دخول الماء إلى القارب في طقس عاصف نعبّر عن الشعور بالخوف باستخدام frightened (كراس النشاط ص 29).",
+        difficulty: "easy",
+        page: 29,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  276: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027601,
+        question: "In Jalal's story (AB p. 30), why did Jalal not believe Ibrahim at first when he complained of stomach pain?",
+        options: [
+          "He thought Ibrahim was pretending so Jalal would play with him.",
+          "Ibrahim had just eaten a whole bag of crisps happily.",
+          "Their father had already called the doctor earlier.",
+          "Ibrahim was laughing and running around the garden."
+        ],
+        correct: 0,
+        explanation: "لم يصدق جلال أخاه في البداية لأنه ظن أنه يتظاهر بالألم ليترك جلال لعبته ويلعب معه (كراس النشاط ص 30).",
+        difficulty: "easy",
+        page: 30,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027602,
+        question: "In Jalal's story (AB p. 30), what made Jalal realise something was really wrong with Ibrahim?",
+        options: [
+          "Ibrahim kept crying loudly for an hour and didn't eat the crisps Jalal gave him.",
+          "Ibrahim started playing computer games by himself.",
+          "Ibrahim asked to go for a bicycle ride in the park.",
+          "Ibrahim fell asleep calmly on the sofa."
+        ],
+        correct: 0,
+        explanation: "استمرار بكاء إبراهيم ساعة كاملة ورفضه أكل رقائق البطاطا كان أمراً غير مألوف (That was very unusual) فكشف جدية مرضه (كراس النشاط ص 30).",
+        difficulty: "medium",
+        page: 30,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027603,
+        question: "In Activity Book Ex. 2 (p. 30), what does the phrase 'an hour or so' mean?",
+        options: ["about an hour", "less than ten minutes", "exactly two hours", "every single morning"],
+        correct: 0,
+        explanation: "التعبير (an hour or so) يعني «حوالي ساعة تقريباً» (كراس النشاط ص 30).",
+        difficulty: "easy",
+        page: 30,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027604,
+        question: "Choose the sentence that follows the grammar pattern in Activity Book Ex. 3 (p. 31):",
+        options: [
+          "My brother wants me to play with him.",
+          "My brother wants me playing with him.",
+          "My brother wants that I play with him.",
+          "My brother want me to play with him."
+        ],
+        correct: 0,
+        explanation: "القاعدة المعتمدة هي: (فاعل + want/wants + ضمير مفعول + to + فعل مجرد)، مثل: wants me to play (كراس النشاط ص 31).",
+        difficulty: "medium",
+        page: 31,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  277: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027701,
+        question: "When do we usually send 'Get well' cards to friends (SB p. 22)?",
+        options: [
+          "When they are ill, injured, or recovering in hospital",
+          "When they win a school sports competition",
+          "Before starting the summer holiday",
+          "To invite them to a school magazine meeting"
+        ],
+        correct: 0,
+        explanation: "تُرسل بطاقات التمني بالشفاء (Get well cards) للأصدقاء عند مرضهم أو تعرضهم لحادث أو وجودهم في المستشفى (كتاب الطالب ص 22).",
+        difficulty: "easy",
+        page: 22,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30027702,
+        question: "Match the Get Well card picture to its inside message (AB p. 32): Card 1 (singing birds) matches _______.",
+        options: [
+          "\"Fly back to us as soon as you can.\"",
+          "\"You can play anywhere on our team.\"",
+          "\"There's no colour in the house when you're away.\"",
+          "\"You leave a big hole in our lives.\""
+        ],
+        correct: 0,
+        explanation: "البطاقة الأولى التي تحمل صورة الطيور المغردة تناسبها عبارة (Fly back to us as soon as you can.) لارتباط الطيران بالطيور (كراس النشاط ص 32).",
+        difficulty: "easy",
+        page: 32,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027703,
+        question: "Match the Get Well card picture to its message (AB p. 32): Card 3 (bouquet of roses) matches _______.",
+        options: [
+          "\"There's no colour in the house when you're away.\"",
+          "\"Hurry up and get better.\"",
+          "\"Fly back to us as soon as you can.\"",
+          "\"You can play anywhere on our team.\""
+        ],
+        correct: 0,
+        explanation: "ترتبط باقة الورد بالألوان والبهجة، لذلك تناسبها رسالة: لا لون في البيت أثناء غيابك (كراس النشاط ص 32).",
+        difficulty: "easy",
+        page: 32,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027704,
+        question: "Which card message in SB p. 22 fits Card 6 showing an injured football goalkeeper?",
+        options: [
+          "\"You can play anywhere on our team.\"",
+          "\"Fly back to us as soon as you can.\"",
+          "\"There's no colour in the house when you're away.\"",
+          "\"Cheer up! You'll be better soon.\""
+        ],
+        correct: 0,
+        explanation: "تناسب صورة حارس المرمى المصاب عبارة الدعابة الرياضية: (You can play anywhere on our team.) (كتاب الطالب ص 22 / كراس النشاط ص 32).",
+        difficulty: "medium",
+        page: 22,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30027705,
+        question: "What is an 'acrostic poem' in Activity Book Ex. 1 (p. 32)?",
+        options: [
+          "A poem where the first letter of each line spells out a word like GET WELL",
+          "A five-line funny poem with an AABBA rhyme scheme",
+          "A short note written only with abbreviations",
+          "A dialogue between a doctor and a patient"
+        ],
+        correct: 0,
+        explanation: "الشعر الحرفي (acrostic poem) يبدأ فيه كل سطر بحرف من حروف العبارة المطلوبة بالترتيب مثل G-E-T W-E-L-L (كراس النشاط ص 32).",
+        difficulty: "medium",
+        page: 32,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  278: {
+    currId: 3,
+    questions: [
+      {
+        id: 30027801,
+        question: "In Sara's letter to Muna (SB p. 23), why was Muna in hospital?",
+        options: [
+          "She had an accident and hurt her leg.",
+          "She was attending a talk by Nurse Janette.",
+          "She was coaching the school netball team.",
+          "She went to visit her cousin for a holiday."
+        ],
+        correct: 0,
+        explanation: "كتبت سارة لصديقتها منى متأسفة على حادثها ومتمنية ألا تؤلمها ساقها كثيراً وأن تغادر المستشفى قريباً (كتاب الطالب ص 23).",
+        difficulty: "easy",
+        page: 23,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30027802,
+        question: "According to Sara's letter (SB p. 23), who visited the school after Nurse Janette?",
+        options: ["A netball coach", "A football goalkeeper", "An English editor", "A dentist"],
+        correct: 0,
+        explanation: "بعد زيارة الممرضة جانيت للحديث عن الغذاء، زارت المدرسة مدربة كرة الشبكة (netball coach) وعلمت الطالبات مهارات مفيدة (كتاب الطالب ص 23).",
+        difficulty: "easy",
+        page: 23,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30027803,
+        question: "Correct the underlined mistake in Sara's draft letter (AB p. 34): 'I hope you will can leave hospital soon.'",
+        options: [
+          "will be able to leave",
+          "will can leaving",
+          "can will leave",
+          "are will leave"
+        ],
+        correct: 0,
+        explanation: "لا يجوز اجتماع فعلين ناقصين مثل will و can معاً، لذلك نستبدل can بالتركيب be able to فتصبح (will be able to leave) (كراس النشاط ص 34).",
+        difficulty: "hard",
+        page: 34,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027804,
+        question: "Choose the correct spelling and possessive fix from Sara's draft (AB p. 34): 'I was very sorry to hear about your acident. I hope you're leg does not hurt.'",
+        options: [
+          "accident / your leg",
+          "acident / you're leg",
+          "accidant / yours leg",
+          "accident / you leg"
+        ],
+        correct: 0,
+        explanation: "الكتابة الصحيحة هي accident بحرفي c، وصفة التملك هي your (وليس اختصار you're الذي يعني you are) (كراس النشاط ص 34).",
+        difficulty: "medium",
+        page: 34,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027805,
+        question: "Where do you write your address and date in an informal English letter (SB p. 23 / AB p. 35)?",
+        options: [
+          "At the top of the letter before the greeting 'Dear ...'",
+          "At the very bottom after 'Best wishes'",
+          "Inside the final paragraph only",
+          "Only on the back of the envelope, never in the letter"
+        ],
+        correct: 0,
+        explanation: "في الرسالة غير الرسمية يُكتب العنوان والتاريخ في أعلى الصفحة قبل التحية (Dear ...) كما يظهر في نموذج رسالة سارة (كتاب الطالب ص 23 / كراس النشاط ص 35).",
+        difficulty: "easy",
+        page: 35,
+        activityBook: true,
+        source: "practice"
+      }
+    ]
+  },
+  279: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30027901,
+        question: "Complete the limerick lines with the matching rhyming words (AB p. 37): 'There was a young boy from Kuwait / Who got to school every day _______.'",
+        options: ["late", "early", "clock", "cry"],
+        correct: 0,
+        explanation: "في قصيدة الليمريك تتطابق قافية السطر الأول والثاني (A-A)، وكلمة late تُقفي مع Kuwait (كراس النشاط ص 37).",
+        difficulty: "easy",
+        page: 37,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027902,
+        question: "Complete the second limerick (AB p. 37): 'There was an old man from Jaipur / Whose house had a green and blue _______.'",
+        options: ["door", "wall", "window", "roof"],
+        correct: 0,
+        explanation: "السطر الثاني في الليمريك يتقفى مع السطر الأول (Jaipur)، والكلمة المناسبة للقافية والمعنى هي door (كراس النشاط ص 37).",
+        difficulty: "easy",
+        page: 37,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30027903,
+        question: "Which line correctly continues the jumbled limerick (AB p. 36): '1. I once met a spider in a corner, / 2. Who said it was getting cooler and cooler. / 3. I turned up the heat. / 4. _______'",
+        options: [
+          "It worked like a treat, / 5. And now the spider is warmer.",
+          "It wanted to fly, / 5. And ended up in the kitchen.",
+          "So now she'll be needing shampoo!",
+          "And now he is very upset."
+        ],
+        correct: 0,
+        explanation: "في السطرين الثالث والرابع تتفق القافية (B-B): heat تُقفي مع (It worked like a treat)، ثم يختم السطر الخامس بقافية السطر الأول والثاني (warmer) (كراس النشاط ص 36).",
+        difficulty: "medium",
+        page: 36,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  280: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028001,
+        question: "Put the words in the correct order (AB p. 38): 'you / The / doctor / to / tomorrow / see / wants / him'",
+        options: [
+          "The doctor wants you to see him tomorrow.",
+          "The doctor wants him to see you tomorrow.",
+          "You want the doctor see him tomorrow.",
+          "Tomorrow wants the doctor you to see him."
+        ],
+        correct: 0,
+        explanation: "الترتيب السليم وفق قاعدة (want + object + to + verb): الفاعل (The doctor) + الفعل (wants) + المفعول (you) + (to see him tomorrow) (كراس النشاط ص 38).",
+        difficulty: "medium",
+        page: 38,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028002,
+        question: "Put the words in the correct order (AB p. 38): 'are / many / sweets / teeth / Too / for / your / bad'",
+        options: [
+          "Too many sweets are bad for your teeth.",
+          "Too much sweets are bad for your teeth.",
+          "Your teeth are bad for too many sweets.",
+          "Too sweets many are for your bad teeth."
+        ],
+        correct: 0,
+        explanation: "المبتدأ (Too many sweets) يأخذ الفعل الجمع (are) ثم الصفة والجار والمجرور (bad for your teeth) (كراس النشاط ص 38).",
+        difficulty: "easy",
+        page: 38,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028003,
+        question: "Choose the sentence with the correct punctuation (AB p. 38): 'would you like to go to a restaurant this evening she asked'",
+        options: [
+          "\"Would you like to go to a restaurant this evening?\" she asked.",
+          "\"Would you like to go to a restaurant this evening,\" she asked?",
+          "Would you like to go to a restaurant this evening? \"she asked.\"",
+          "\"would you like to go to a restaurant this evening?\" She asked."
+        ],
+        correct: 0,
+        explanation: "يُحصر السؤال المباشر داخل علامتي تنصيص مع حرف كبير في البداية وعلامة استفهام قبل إغلاق التنصيص (كراس النشاط ص 38).",
+        difficulty: "medium",
+        page: 38,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028004,
+        question: "Complete the sentence with the best adjective (AB p. 38): 'I was so _______ to pass the exam. I was _______ I had done badly.'",
+        options: [
+          "surprised / worried",
+          "frightened / wonderful",
+          "upset / excited",
+          "angry / delicious"
+        ],
+        correct: 0,
+        explanation: "المعنى المنطقي يربط بين المفاجأة بالنجاح (surprised) والقلق السابق من الأداء السيئ (worried) (كراس النشاط ص 38).",
+        difficulty: "easy",
+        page: 38,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  281: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028101,
+        question: "In 'Camping at Stonehenge' (SB p. 26), which three new boys join Jad and Johnny on the road trip?",
+        options: [
+          "Paolo (from Italy), Marcus (from the USA), and Aziz (from Algeria)",
+          "Mazin, Layth, and Tariq from Iraq",
+          "Firas, Adel, and Khalid",
+          "Hasan, Umar, and Ali"
+        ],
+        correct: 0,
+        explanation: "انضم إلى جاد وجوني ثلاثة فائزين جدد: باولو من إيطاليا، وماركوس من الولايات المتحدة، وعزيز من الجزائر (كتاب الطالب ص 26).",
+        difficulty: "easy",
+        page: 26,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30028102,
+        question: "Why did Tom decide that the group should camp overnight at Stonehenge (SB p. 27)?",
+        options: [
+          "So they could see the sunrise at 5:15 the next morning",
+          "Because the minibus broke down near the river",
+          "Because the hostel in London was completely closed",
+          "To look for alien spaceships during the night"
+        ],
+        correct: 0,
+        explanation: "اقترح توم التخييم هناك ليتمكن الفريق من مشاهدة شروق الشمس الجميل فوق الأحجار عند الساعة 5:15 صباحاً (كتاب الطالب ص 27 / كراس النشاط ص 39).",
+        difficulty: "easy",
+        page: 27,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30028103,
+        question: "According to Clara the tour guide (AB p. 39), why do scientists think Stonehenge was built?",
+        options: [
+          "To study the sky (astronomy — watching the Sun, Moon, and stars)",
+          "As a modern football stadium for athletes",
+          "As a railway station for tourists",
+          "As a hospital for sick animals"
+        ],
+        correct: 0,
+        explanation: "تشرح المرشدة كلارا أن العلماء يعتقدون أن ستونهنج بُني لدراسة السماء ومراقبة الشمس والقمر والنجوم منذ أكثر من 4000 عام (كراس النشاط ص 39).",
+        difficulty: "medium",
+        page: 39,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028104,
+        question: "How did Stonehenge make Johnny feel compared to the other boys (AB p. 39)?",
+        options: [
+          "Scared and nervous, especially after hearing stories about aliens and giants",
+          "Completely bored and sleepy",
+          "Excited to climb onto the tallest stone alone",
+          "Confident that he could move the stones himself"
+        ],
+        correct: 0,
+        explanation: "شعر جوني بالخوف والتوتر في ستونهنج وقال: 'I think this place is scary' (كراس النشاط ص 39).",
+        difficulty: "easy",
+        page: 39,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028105,
+        question: "What was actually making the scary noise outside Johnny and Aziz's tent during the night (AB p. 39)?",
+        options: [
+          "A hungry sheep eating their marshmallows",
+          "An alien spaceship landing on the stones",
+          "A wild bear looking for hot chocolate",
+          "Tom playing a trick with a loudspeaker"
+        ],
+        correct: 0,
+        explanation: "اتضح أن الوحش الذي أخاف جوني وعزيز في الظلام لم يكن سوى خروف جائع يأكل حلوى المارشميلو! (كراس النشاط ص 39).",
+        difficulty: "easy",
+        page: 39,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  282: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028201,
+        question: "In the story of Salam and Kamal (AB p. 63), why did Salam leave his little brother in the sitting room?",
+        options: [
+          "To get himself a cola from the kitchen during the TV advertisements",
+          "To answer the telephone in the garden",
+          "To go to the sports centre with his friends",
+          "To buy chocolate bars from a shop"
+        ],
+        correct: 0,
+        explanation: "خرج سلام إلى المطبخ ليحضر لنفسه علبة كولا أثناء عرض الإعلانات التلفزيونية (كراس النشاط ص 63).",
+        difficulty: "easy",
+        page: 63,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028202,
+        question: "In Salam's story (AB p. 63), what happened to Kamal when he climbed up a tree in the garden?",
+        options: [
+          "He fell, hit his head on the ground, and lay motionless like a stone.",
+          "He climbed safely down with a bird's nest.",
+          "He hit a large stone with his bicycle.",
+          "He shouted for his mother from the roof."
+        ],
+        correct: 0,
+        explanation: "سقط كمال من الشجرة وارتطم رأسه بالأرض وظل ساكناً بلا حراك كالحجر حتى وصلت سيارة الإسعاف (كراس النشاط ص 63).",
+        difficulty: "easy",
+        page: 63,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028203,
+        question: "According to the doctor in Salam's story (AB p. 63), when will Kamal come home from hospital?",
+        options: [
+          "In a day or two",
+          "After two months",
+          "On the same afternoon immediately",
+          "Next summer holiday"
+        ],
+        correct: 0,
+        explanation: "طمأن الطبيب العائلة بأن كمال محظوظ وسيكون بخير، لكنهم سيبقونه في المستشفى يوماً أو يومين فقط للاطمئنان (كراس النشاط ص 63).",
+        difficulty: "easy",
+        page: 63,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028204,
+        question: "What lesson did Salam say he learnt at the end of the story (AB p. 63)?",
+        options: [
+          "I should look after my brother better.",
+          "I should not watch so much TV.",
+          "I should not drink so much cola.",
+          "I should never climb trees in winter."
+        ],
+        correct: 0,
+        explanation: "الدرس الذي استخلصه سلام من التجربة الصعبة هو وجوب رعاية أخيه الصغير والعناية به بصورة أفضل (كراس النشاط ص 63).",
+        difficulty: "easy",
+        page: 63,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  283: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028301,
+        question: "Which sport from Activity Book Ex. 1 (p. 40) connects the words: 'sea / boat / wind'?",
+        options: ["sailing", "athletics", "basketball", "tennis"],
+        correct: 0,
+        explanation: "البحر والقارب والرياح هي العناصر المرتبطة برياضة الإبحار الشراعي (sailing) (كراس النشاط ص 40).",
+        difficulty: "easy",
+        page: 40,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028302,
+        question: "Choose the correct verb to complete the sentence (AB pp. 40–41): 'My uncle taught me how to _______ chess last winter.'",
+        options: ["play", "do", "go", "make"],
+        correct: 0,
+        explanation: "الشطرنج (chess) لعبة تنافسية ذات قواعد وفائز وخاسر، لذا نستخدم معها الفعل play مثل كرة القدم والتنس (كراس النشاط ص 40).",
+        difficulty: "medium",
+        page: 40,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  284: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30028401,
+        question: "According to the Ashby Sports Centre leaflet (SB p. 29), when are men's and boys' lessons held?",
+        options: [
+          "Tuesday, Thursday, and Saturday",
+          "Monday, Wednesday, and Friday",
+          "Every Sunday morning only",
+          "Monday and Tuesday evenings only"
+        ],
+        correct: 0,
+        explanation: "تُقام دروس الرجال والأولاد أيام الثلاثاء والخميس والسبت، بينما تُخصص أيام الإثنين والأربعاء والجمعة للنساء والفتيات (كتاب الطالب ص 29).",
+        difficulty: "easy",
+        page: 29,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30028402,
+        question: "Look at the Sports Centre timetable (AB p. 42–43). When is the women's advanced tennis class?",
+        options: [
+          "On Friday from 5 to 7 (and Saturday 3–5)",
+          "On Monday from 5 to 7",
+          "On Tuesday from 5 to 7",
+          "On Thursday from 7 to 9"
+        ],
+        correct: 0,
+        explanation: "بحسب الجدول ومحادثة النشاط ص 42، درس التنس المتقدم للنساء يوم الجمعة من الساعة 5 إلى 7 (كراس النشاط ص 42).",
+        difficulty: "medium",
+        page: 42,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028403,
+        question: "Which sentence fixes the underlined spelling error (AB p. 42): 'Come to the sports sentre at five o'clock.'?",
+        options: [
+          "Come to the sports centre at five o'clock.",
+          "Come to the sports senter at five o'clock.",
+          "Come to the sports centar at five o'clock.",
+          "Come to the sports sentre at five o'clock."
+        ],
+        correct: 0,
+        explanation: "التهجئة البريطانية الصحيحة المعتمدة في المنهج لكلمة «مركز» هي centre (كراس النشاط ص 42).",
+        difficulty: "easy",
+        page: 42,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028404,
+        question: "Choose the correct spelling of the VERB in British English (AB p. 42): 'I also have to _______ playing basketball.'",
+        options: ["practise", "practice", "practis", "practize"],
+        correct: 0,
+        explanation: "في الإنجليزية البريطانية المعتمدة في المنهج يُكتب الفعل «يتدرب» بحرف s (practise)، بينما الاسم «تدريب» بحرف c (practice) (كراس النشاط ص 42).",
+        difficulty: "hard",
+        page: 42,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028405,
+        question: "Choose the correct answer to the question (AB p. 43 Ex. 4): 'Are you good at judo?'",
+        options: [
+          "I've never done it before.",
+          "I've never played it before.",
+          "I've never been before.",
+          "I'm going it tomorrow."
+        ],
+        correct: 0,
+        explanation: "تأخذ رياضة الجودو الفعل do، لذا يكون التصريف الثالث المناسب في الرد هو done: (I've never done it before.) (كراس النشاط ص 43).",
+        difficulty: "medium",
+        page: 43,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028406,
+        question: "Choose the correct answer to the question (AB p. 43 Ex. 4): 'Do you enjoy skiing?'",
+        options: [
+          "I've never been before.",
+          "I've never done it before.",
+          "I've never played it before.",
+          "I never play skiing."
+        ],
+        correct: 0,
+        explanation: "الأنشطة المنتهية بـ -ing مثل skiing تأخذ الفعل go، فنستخدم التصريف الثالث been عند الحديث عن تجربة سابقة: (I've never been before.) (كراس النشاط ص 43).",
+        difficulty: "medium",
+        page: 43,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  285: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028501,
+        question: "In the booking dialogue (SB p. 30), why did the sports officer tell Liz to come on Monday at 7 o'clock for volleyball?",
+        options: [
+          "Because she is quite good and in the school team, so she can join team practice.",
+          "Because she has never played volleyball before and needs a beginners' class.",
+          "Because Monday at 7 o'clock is the horse riding lesson.",
+          "Because the sports centre is closed on Wednesdays."
+        ],
+        correct: 0,
+        explanation: "قالت ليز إنها تجيد الكرة الطائرة وتلعب في فريق المدرسة، فوجهها الموظف لحضور تدريب الفريق (team practice) يوم الإثنين الساعة 7 (كتاب الطالب ص 30).",
+        difficulty: "easy",
+        page: 30,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30028502,
+        question: "Which sport did Dave ask to learn at the sports centre (SB p. 30 / AB p. 44)?",
+        options: ["judo (beginners' class on Tuesday)", "volleyball (team practice)", "swimming (Thursday evening)", "tennis (Friday advanced)"],
+        correct: 0,
+        explanation: "طلب ديف تعلم الجودو كمبتدئ، فحدد له الموظف درس المبتدئين يوم الثلاثاء من 5 إلى 7 (كتاب الطالب ص 30 / كراس النشاط ص 44).",
+        difficulty: "easy",
+        page: 44,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028503,
+        question: "Complete the sentence with the correct verb form (AB p. 45): 'I _______ never _______ volleyball before. I don't know what to do.'",
+        options: [
+          "have / played",
+          "did / play",
+          "am / playing",
+          "was / playing"
+        ],
+        correct: 0,
+        explanation: "تدل كلمة never مع الخبرة الحياتية السابقة (before) على زمن المضارع التام: have never played (كراس النشاط ص 45).",
+        difficulty: "medium",
+        page: 45,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028504,
+        question: "Complete the sentence (AB p. 45): 'I _______ judo for three hours yesterday, and now my back hurts.'",
+        options: ["did", "played", "went", "have done"],
+        correct: 0,
+        explanation: "رياضة الجودو تأخذ الفعل do، وبوجود ظرف الماضي yesterday نستخدم صيغة الماضي البسيط (did) (كراس النشاط ص 45).",
+        difficulty: "easy",
+        page: 45,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028505,
+        question: "Complete the sentence (AB p. 45): 'The boys _______ football on the beach when it started to rain.'",
+        options: ["were playing", "played", "are playing", "have played"],
+        correct: 0,
+        explanation: "كان الأولاد مستمرين في اللعب عندما هطل المطر (when + ماضي بسيط)، لذا نستخدم الماضي المستمر للجمع (were playing) (كراس النشاط ص 45).",
+        difficulty: "medium",
+        page: 45,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  286: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028601,
+        question: "If Babil scored 60 and Kirkuk scored 54 in a basketball game (SB p. 31), which sentence is TRUE?",
+        options: [
+          "Babil beat Kirkuk, and Kirkuk lost to Babil.",
+          "Kirkuk beat Babil, and Babil won the game.",
+          "Babil lost the game to Kirkuk.",
+          "Kirkuk won the game by six points."
+        ],
+        correct: 0,
+        explanation: "الفريق الفائز بابل هزم كركوك (beat Kirkuk)، بينما الفريق الخاسر كركوك خسر أمام بابل (lost to Babil) (كتاب الطالب ص 31).",
+        difficulty: "easy",
+        page: 31,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30028602,
+        question: "In Samir and Hilal's conversation (SB p. 31 / AB p. 46), what three events do they agree to compete in next weekend?",
+        options: [
+          "A 100-metre race, a swimming race, and the high jump",
+          "Football, judo, and horse riding",
+          "Tennis, volleyball, and karate",
+          "Basketball, gymnastics, and cycling"
+        ],
+        correct: 0,
+        explanation: "اتفق سمير وهلال على التنافس في عطلة نهاية الأسبوع في الجري (100 متر)، والسباحة، والوثب العالي (كتاب الطالب ص 31 / كراس النشاط ص 46).",
+        difficulty: "easy",
+        page: 31,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30028603,
+        question: "Complete the comparison (AB p. 46 Ex. 1): 'They ran faster than us. We ran _______ than them.'",
+        options: ["more slowly", "more fast", "lazier", "fitter"],
+        correct: 0,
+        explanation: "الظرف المعاكس لـ faster (أسرع) هو more slowly (أبطأ)، ولأنه ظرف ينتهي بـ -ly نستخدم قبله more (كراس النشاط ص 46).",
+        difficulty: "medium",
+        page: 46,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028604,
+        question: "Which sentence uses an ADVERB rather than an adjective (AB p. 46 Ex. 2)?",
+        options: [
+          "They played well.",
+          "They are a good team.",
+          "They are fitter than us.",
+          "He was a fast runner."
+        ],
+        correct: 0,
+        explanation: "الصفة (good) تصف الاسم (team)، أما الظرف (well) فيصف الفعل (played) ويبين كيفية حدوثه (كراس النشاط ص 46).",
+        difficulty: "medium",
+        page: 46,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028605,
+        question: "How do we read the race time '10.27 seconds' aloud in English (AB p. 46 Ex. 3)?",
+        options: [
+          "ten point two seven seconds",
+          "ten point twenty-seven seconds",
+          "ten comma two seven seconds",
+          "one zero point twenty-seven seconds"
+        ],
+        correct: 0,
+        explanation: "تُقرأ الأرقام بعد الفاصلة العشرية (point) رقماً رقماً منفرداً: ten point two seven seconds (كراس النشاط ص 46).",
+        difficulty: "medium",
+        page: 46,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  287: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028701,
+        question: "In Activity Book Ex. 1 (p. 48), which phrasal verb from the Olympic Games article means 'happen'?",
+        options: ["take place", "take part", "give up", "look up"],
+        correct: 0,
+        explanation: "التعبير take place معناه «يحدث أو يُقام»، بينما take part يعني «يشارك في المنافسات» (كراس النشاط ص 48).",
+        difficulty: "easy",
+        page: 48,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028702,
+        question: "Correct the false statement (AB p. 48 Ex. 2): 'The athlete who comes second wins a bronze medal.'",
+        options: [
+          "The athlete who comes second wins a silver medal.",
+          "The athlete who comes second wins a gold medal.",
+          "The athlete who comes first wins a silver medal.",
+          "Only the winner gets a medal in the Olympic Games."
+        ],
+        correct: 0,
+        explanation: "يحصل الفائز بالمركز الأول على الميدالية الذهبية، والثاني على الفضية (silver)، والثالث على البرونزية (bronze) (كراس النشاط ص 48).",
+        difficulty: "easy",
+        page: 48,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028703,
+        question: "What do the five rings on the Olympic flag represent (AB p. 48 Ex. 2)?",
+        options: [
+          "The meeting of athletes from all over the world (the five continents)",
+          "The five countries that competed in the ancient Games",
+          "The five medals awarded in each Olympic sport",
+          "The five years between each Olympic Games"
+        ],
+        correct: 0,
+        explanation: "ترمز الحلقات الخمس في العلم الأولمبي (الذي ابتُكر عام 1913) إلى التقاء الرياضيين من قارات العالم الخمس (كراس النشاط ص 48).",
+        difficulty: "medium",
+        page: 48,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  288: {
+    currId: 3,
+    questions: [
+      {
+        id: 30028801,
+        question: "What Olympic record did Florence Griffith Joyner set in 1988 (SB p. 33 / AB p. 50)?",
+        options: [
+          "The fastest women's 100 metres in Olympic history (10.62 seconds)",
+          "The longest women's long jump (8.90 metres)",
+          "Winning 23 Olympic gold medals in swimming",
+          "Winning a bronze medal at the age of 12"
+        ],
+        correct: 0,
+        explanation: "سجلت العداءة الأمريكية فلورنس غريفيث جوينر أسرع زمن نسائي في سباق 100 متر أولمبي بزمن 10.62 ثانية عام 1988 (كتاب الطالب ص 33 / كراس النشاط ص 50).",
+        difficulty: "easy",
+        page: 50,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028802,
+        question: "How many Olympic gold medals did swimmer Michael Phelps win (AB p. 50)?",
+        options: ["23 gold medals", "12 gold medals", "28 gold medals", "4 gold medals"],
+        correct: 0,
+        explanation: "فاز السباح مايكل فيلبس بـ 23 ميدالية ذهبية أولمبية (من أصل 28 ميدالية إجمالاً)، وفاز بأول ميدالية له عام 2004 (كراس النشاط ص 50).",
+        difficulty: "easy",
+        page: 50,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028803,
+        question: "Where was the oldest Olympic medallist Oscar Swahn from (AB p. 50)?",
+        options: ["Sweden", "South Korea", "Denmark", "Jamaica"],
+        correct: 0,
+        explanation: "أوسكار سفان كان من السويد (Sweden) وشارك في الرماية الأولمبية بعمر 64 عاماً (كراس النشاط ص 50).",
+        difficulty: "medium",
+        page: 50,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028804,
+        question: "In what year did Bob Beamon break the Olympic long jump record (AB p. 50)?",
+        options: ["1968", "1988", "2004", "1936"],
+        correct: 0,
+        explanation: "حطم بوب بيمون الرقم الأولمبي للوثب الطويل في دورة 1968 بقفزة بلغت 8.90 أمتار (كراس النشاط ص 50).",
+        difficulty: "medium",
+        page: 50,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028805,
+        question: "What valuable lesson does 'Olympic superstars' (SB p. 33) say we can all learn from Olympians?",
+        options: [
+          "Dedication and hard work",
+          "Never training more than once a week",
+          "Competing only for gold medals without enjoying sport",
+          "Avoiding controlled diets"
+        ],
+        correct: 0,
+        explanation: "يؤكد النص في صفحة 33 أننا جميعاً نستطيع التعلم من تفاني الرياضيين الأولمبيين وعملهم الجاد (dedication and hard work) (كتاب الطالب ص 33).",
+        difficulty: "easy",
+        page: 33,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  289: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30028901,
+        question: "Which word from Saad's article (AB p. 52 Ex. C) means 'the opposite of shyness'?",
+        options: ["confidence", "personality", "train", "unfit"],
+        correct: 0,
+        explanation: "مضاد كلمة shyness (الخجل) هو confidence (الثقة بالنفس) (كراس النشاط ص 52).",
+        difficulty: "easy",
+        page: 52,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028902,
+        question: "Which sentence correctly uses 'used to' to describe how Saad changed (AB p. 52 Ex. 1)?",
+        options: [
+          "I used to be shy, but now I'm confident.",
+          "I use to be shy, but now I'm confident.",
+          "I used to being shy, but now I'm confident.",
+          "I was used to be shy, but now I'm confident."
+        ],
+        correct: 0,
+        explanation: "نستخدم used to + الفعل المجرد (be) للتعبير عن صفة أو عادة في الماضي تغيرت الآن (كراس النشاط ص 52).",
+        difficulty: "easy",
+        page: 52,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028903,
+        question: "Complete the sentence about Saad's past vs present (AB p. 52 Ex. 1): 'I used to be very unfit and weak, but now _______.'",
+        options: [
+          "I am strong and much fitter",
+          "I am afraid of competitions",
+          "I hate doing judo",
+          "I get sick every week"
+        ],
+        correct: 0,
+        explanation: "أوضح سعد أن ممارسة الجودو غيرته من الضعف وقلة اللياقة في الماضي إلى القوة واللياقة في الحاضر (كراس النشاط ص 52).",
+        difficulty: "easy",
+        page: 52,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30028904,
+        question: "Choose the sentence that correctly contrasts a past habit with the present:",
+        options: [
+          "I used to watch cartoons all day, but now I play basketball with my friends.",
+          "I used to watched cartoons all day, but now I played basketball.",
+          "I didn't used to watch cartoons, and now I watch them.",
+          "I use to watching cartoons, but now I play basketball."
+        ],
+        correct: 0,
+        explanation: "يأتي بعد used to فعل مجرد (watch)، بينما تُعبّر جملة (but now) عن الحاضر باستخدام المضارع البسيط (play) (كراس النشاط ص 52).",
+        difficulty: "medium",
+        page: 52,
+        activityBook: true,
+        source: "practice"
+      }
+    ]
+  },
+  290: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029001,
+        question: "According to Lesson 8 (SB p. 35), what is a 'tongue-twister'?",
+        options: [
+          "A sentence or two where most words begin with one or two similar sounds",
+          "A formal interview with a sports champion",
+          "A table showing irregular past participles",
+          "A five-line poem with an AABBA rhyme scheme"
+        ],
+        correct: 0,
+        explanation: "ملتف اللسان (tongue-twister) هو جملة أو جملتان تبدأ معظم كلماتها بصوت أو صوتين متشابهين مما يصعّب نطقها بسرعة (كتاب الطالب ص 35).",
+        difficulty: "easy",
+        page: 35,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30029002,
+        question: "Which /f/ tongue-twister uses the group of words 'fish, fried, fell' (AB p. 54)?",
+        options: [
+          "Five fresh fried fish fell from Fatima's frying pan.",
+          "She sells seashells on the seashore.",
+          "Peter Piper pecked a pot of pickled pepper.",
+          "The girl gave green grass to the grey goat."
+        ],
+        correct: 0,
+        explanation: "تتكرر أصوات /f/ في الكلمات: Five fresh fried fish fell from Fatima's frying pan (كراس النشاط ص 54).",
+        difficulty: "easy",
+        page: 54,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029003,
+        question: "Complete the word-tree clue (AB p. 55 Ex. 3): 'The opposite of \"beginners\" (8 letters)' is _______.",
+        options: ["ADVANCED", "ATHLETIC", "OLYMPICS", "COMPETED"],
+        correct: 0,
+        explanation: "مضاد كلمة beginners (مبتدئون) من 8 أحرف هو ADVANCED (متقدمون) (كراس النشاط ص 55).",
+        difficulty: "easy",
+        page: 55,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029004,
+        question: "Complete the word-tree clue (AB p. 55 Ex. 3): 'The opposite of \"lose to\" (4 letters)' is _______.",
+        options: ["BEAT", "RACE", "GOAL", "LOST"],
+        correct: 0,
+        explanation: "مضاد العبارة lose to (يخسر أمام) من 4 أحرف هو الفعل BEAT (يهزم) (كراس النشاط ص 55).",
+        difficulty: "easy",
+        page: 55,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029005,
+        question: "In the word tree on Activity Book p. 55, what is the hidden 10-letter sport formed in the shaded column?",
+        options: ["VOLLEYBALL", "BASKETBALL", "GYMNASTICS", "WINDSURFING"],
+        correct: 0,
+        explanation: "الحروف المظللة رأسياً في شبكة الكلمات تشكل اسم رياضة الكرة الطائرة: VOLLEYBALL (كراس النشاط ص 55).",
+        difficulty: "medium",
+        page: 55,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  291: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30029101,
+        question: "Complete with the correct verb tense (AB p. 56 Ex. 1): 'When you phoned the sports centre, I _______ tennis.'",
+        options: ["was playing", "played", "play", "have played"],
+        correct: 0,
+        explanation: "عندما اتصلتَ (when + ماضي بسيط) كان اللعب مستمراً في الماضي، فنستخدم الماضي المستمر (was playing) (كراس النشاط ص 56).",
+        difficulty: "medium",
+        page: 56,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029102,
+        question: "Complete the sentence (AB p. 56 Ex. 1): 'I _______ horse riding a lot, but now I don't have a horse.'",
+        options: ["used to go", "am going", "used to play", "went"],
+        correct: 0,
+        explanation: "عادة ماضية انقطعت الآن (but now) تتطلب used to، وركوب الخيل يأخذ الفعل go فتصبح (used to go) (كراس النشاط ص 56).",
+        difficulty: "medium",
+        page: 56,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029103,
+        question: "Complete the sentence (AB p. 56 Ex. 1): 'Saad Salih _______ judo for two years.'",
+        options: ["has done", "did", "has played", "has went"],
+        correct: 0,
+        explanation: "وجود المدة المستمرة حتى الآن (for two years) يتطلب المضارع التام، ومع judo نستخدم الفعل do في التصريف الثالث: has done (كراس النشاط ص 56).",
+        difficulty: "hard",
+        page: 56,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029104,
+        question: "What are the correct Past Simple and Past Participle forms of the irregular verb 'beat' (AB p. 56 Ex. 2)?",
+        options: [
+          "beat – beaten",
+          "beated – beated",
+          "beat – beat",
+          "bot – botten"
+        ],
+        correct: 0,
+        explanation: "الفعل الشاذ beat ماضيه beat وتصريفه الثالث beaten (beat ➔ beat ➔ beaten) (كراس النشاط ص 56).",
+        difficulty: "medium",
+        page: 56,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029105,
+        question: "What are the correct Past Simple and Past Participle forms of 'throw' (AB p. 56 Ex. 2)?",
+        options: [
+          "threw – thrown",
+          "throwed – throwed",
+          "threw – threw",
+          "thrown – threw"
+        ],
+        correct: 0,
+        explanation: "تصريفات الفعل الشاذ throw هي: throw ➔ threw ➔ thrown (كراس النشاط ص 56).",
+        difficulty: "medium",
+        page: 56,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029106,
+        question: "How do we say the year '2015' and the time '28.28 seconds' in Unit 3 Round up (SB p. 36)?",
+        options: [
+          "two thousand and fifteen / twenty-eight point two eight seconds",
+          "twenty thousand fifteen / twenty-eight point twenty-eight seconds",
+          "two hundred fifteen / two eight point two eight seconds",
+          "two thousand fifteen / twenty-eight comma twenty-eight seconds"
+        ],
+        correct: 0,
+        explanation: "تُقرأ الأرقام بعد الفاصلة العشرية رقماً رقماً (two eight)، وتُقرأ السنة 2015 بـ (two thousand and fifteen أو twenty fifteen) (كتاب الطالب ص 36).",
+        difficulty: "medium",
+        page: 36,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  292: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029201,
+        question: "In 'The Football Match' (SB p. 37 / AB p. 57), what is special about the Allianz Arena stadium in Munich?",
+        options: [
+          "It can completely change colour and be seen from Austria when lit up.",
+          "It can be seen from outer space during the day.",
+          "It floats on a river like a boat.",
+          "It is over 4,000 years old."
+        ],
+        correct: 0,
+        explanation: "يمكن لملعب أليانز أرينا في ميونيخ تغيير لونه بالكامل، وعندما تُضاء أنواره يمكن رؤيته من النمسا (كتاب الطالب ص 37 / كراس النشاط ص 57).",
+        difficulty: "easy",
+        page: 37,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30029202,
+        question: "Who did Jad, Johnny, and the other boys play football against in Munich (AB p. 57)?",
+        options: [
+          "The Munich Under-12's girls team",
+          "The Bayern Munich professional men's team",
+          "The Real Madrid youth boys team",
+          "The London school teachers' team"
+        ],
+        correct: 0,
+        explanation: "لعب الفتيان أمام فريق فتيات ميونيخ تحت 12 عاماً، وخسروا المباراة رغم ثقة عزيز الزائدة (كراس النشاط ص 57).",
+        difficulty: "easy",
+        page: 57,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029203,
+        question: "What was the final score of the boys' match against the Munich Under-12's girls team (SB p. 38 / AB p. 57)?",
+        options: ["9–0 to the girls", "4–0 to the boys", "3–1 to Bayern Munich", "1–0 to Aziz's team"],
+        correct: 0,
+        explanation: "كانت النتيجة 4–0 بعد عشر دقائق، وانتهت المباراة بفوز الفتيات 9–0 (كتاب الطالب ص 38 / كراس النشاط ص 57).",
+        difficulty: "easy",
+        page: 57,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029204,
+        question: "What funny thing happened to Johnny while watching Bayern Munich vs Real Madrid (AB p. 57)?",
+        options: [
+          "A stray ball kicked by the goalkeeper hit Johnny straight in the face.",
+          "Marcus kicked a ball into the River Thames.",
+          "Jad dropped his camera onto the pitch.",
+          "The boys missed the match because they went to the wrong stadium."
+        ],
+        correct: 0,
+        explanation: "ركل حارس المرمى كرة طائشة خرجت من الملعب وأصابت وجه جوني مباشرة، مما أضحك زملاءه (كراس النشاط ص 57).",
+        difficulty: "easy",
+        page: 57,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  293: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029301,
+        question: "According to Project 2 (SB p. 39), when and where did skateboarding begin?",
+        options: [
+          "In the USA in the 1940s",
+          "In ancient Greece 2,000 years ago",
+          "In Germany in 1968",
+          "In Iraq in the 1990s"
+        ],
+        correct: 0,
+        explanation: "بدأت رياضة التزلج على الألواح (skateboarding) في الولايات المتحدة الأمريكية في أربعينيات القرن الماضي (1940s) (كتاب الطالب ص 39).",
+        difficulty: "easy",
+        page: 39,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30029302,
+        question: "In Project 2 (SB p. 40), what is Dania from Iraq's favourite sport and how often does she do it?",
+        options: [
+          "Athletics, three times a week",
+          "Swimming, twice a week",
+          "Football, every day",
+          "Surfing, once a month"
+        ],
+        correct: 0,
+        explanation: "تفضل دانية من العراق ألعاب القوى (athletics) لأنها تحب الجري، وتمارسها ثلاث مرات في الأسبوع (كتاب الطالب ص 40).",
+        difficulty: "easy",
+        page: 40,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30029303,
+        question: "Look at Umar and Ali's survey charts (SB p. 42). Which sport was the most popular, and which new sport did the highest number of students (13) want to try?",
+        options: [
+          "Football (most popular) / Skateboarding (13 students)",
+          "Tennis (most popular) / Surfing (13 students)",
+          "Volleyball (most popular) / Ultimate (13 students)",
+          "Karate (most popular) / None of these (13 students)"
+        ],
+        correct: 0,
+        explanation: "أظهرت نتائج الاستبيان أن كرة القدم هي الرياضة الأكثر شعبية، وأن 13 طالباً يرغبون في تجربة التزلج على اللوح (skateboarding) (كتاب الطالب ص 42).",
+        difficulty: "medium",
+        page: 42,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30029304,
+        question: "According to the Sports Weekend timetable (AB p. 64), which level of classes is held on Sunday?",
+        options: [
+          "Advanced classes (Gymnastics 10–12, Karate 2–4, Tennis 5–7)",
+          "Beginners' classes only",
+          "Swimming and Judo team practices",
+          "Football and Volleyball matches"
+        ],
+        correct: 0,
+        explanation: "في جدول عطلة نهاية الأسبوع الرياضية (ص 64)، خُصص يوم السبت للمبتدئين (Beginners) ويوم الأحد للمتقدمين (Advanced) (كراس النشاط ص 64).",
+        difficulty: "medium",
+        page: 64,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029305,
+        question: "Complete the football report from Activity Book Ex. 2 (p. 64): 'Unfortunately, Kirkuk _______ two _______ very quickly and Babil _______ the game 1–2.'",
+        options: [
+          "scored / goals / lost",
+          "won / cups / beat",
+          "kicked / scores / won",
+          "beat / finals / kicked"
+        ],
+        correct: 0,
+        explanation: "سجّلت كركوك هدفين (scored two goals) فخسرت بابل المباراة (lost the game) بنتيجة 1–2 (كراس النشاط ص 64).",
+        difficulty: "medium",
+        page: 64,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  294: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029401,
+        question: "Work out Mr Andrews's food order from the student notes (AB p. 58 Ex. D): 'fr. chick. – r. & sal. – choc. c. – app. ju.'",
+        options: [
+          "Fried chicken with rice and salad, chocolate cake, and apple juice",
+          "Grilled fish with French fries and salad, fruit salad, and mineral water",
+          "Fried fish with baked potato, apple pie, and orange juice",
+          "Roast chicken with chips, ice cream, and cola"
+        ],
+        correct: 0,
+        explanation: "تُفك الاختصارات هكذا: fr. chick. (دجاج مقلي)، r. & sal. (أرز وسلطة)، choc. c. (كعكة شوكولاتة)، app. ju. (عصير تفاح) (كراس النشاط ص 58).",
+        difficulty: "easy",
+        page: 58,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029402,
+        question: "In Activity Book Ex. 1–2 (p. 58), why does Wendy NOT take any pills for her headaches?",
+        options: [
+          "Because she gets a stomach ache when she takes them",
+          "Because her doctor told her never to take medicine",
+          "Because she never feels any pain at night",
+          "Because she prefers drinking coffee before bed"
+        ],
+        correct: 0,
+        explanation: "لا تتناول ويندي حبوب الصداع لأنها تسبب لها مغصاً وألماً في المعدة (She gets a stomach ache) (كراس النشاط ص 58).",
+        difficulty: "easy",
+        page: 58,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029403,
+        question: "What healthy change was suggested for Wendy before bedtime and for getting to school (AB p. 58)?",
+        options: [
+          "She should have a glass of milk before bed and walk to school.",
+          "She should drink a glass of lemonade and take a taxi to school.",
+          "She should eat crisps at night and play video games.",
+          "She should stay up late studying for exams."
+        ],
+        correct: 0,
+        explanation: "نُصحت ويندي بشرب كوب من الحليب بدلاً من الليموناضة قبل النوم، وبالمشي إلى المدرسة بدلاً من السيارة ليزول الصداع (كراس النشاط ص 58).",
+        difficulty: "medium",
+        page: 58,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029404,
+        question: "According to Listening Tip 2 (SB p. 43), what should you do if you miss a word while listening?",
+        options: [
+          "Keep listening and try to guess the meaning from context",
+          "Stop listening immediately and ask someone to translate",
+          "Close your notebook and wait for the next lesson",
+          "Write down only the words you already know how to spell"
+        ],
+        correct: 0,
+        explanation: "تنصح استراتيجية الاستماع الثانية بمواصلة الاستماع (Keep listening) ومحاولة تخمين الكلمة المفقودة أو تجاوزها إن لم تكن أساسية للفهم (كتاب الطالب ص 43).",
+        difficulty: "easy",
+        page: 43,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  295: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029501,
+        question: "In 'Cleaner streets' (AB p. 59), how long did it take the Green Team to remove more than ten tonnes of rubbish?",
+        options: ["365 days (one year)", "Three years", "Two months", "Ten days"],
+        correct: 0,
+        explanation: "ذكر النص أن الإخوة الثلاثة ومتطوعي الفريق الأخضر أزالوا أكثر من عشرة أطنان من النفايات خلال أول 365 يوماً أي سنة واحدة (كراس النشاط ص 59).",
+        difficulty: "easy",
+        page: 59,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029502,
+        question: "Which fact proves that the Green Team in 'Cleaner streets' was a great success (AB p. 59)?",
+        options: [
+          "More than 200 volunteers joined them, and they grew to have four vans.",
+          "They closed all the streets in their district to bicycles.",
+          "Only the three brothers worked alone for five years.",
+          "They stopped cleaning after collecting one bag of litter."
+        ],
+        correct: 0,
+        explanation: "انضم إليهم أكثر من 200 متطوع في السنة الأولى وشاركت الشركات بدعمهم حتى امتلك الفريق أربع شاحنات وظهرت قصتهم في الإعلام (كراس النشاط ص 59).",
+        difficulty: "medium",
+        page: 59,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2951: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029511,
+        question: "What is the best question for the reply: 'I've never played. I'd like to learn.' (AB p. 60 Ex. 4)?",
+        options: [
+          "Can you play tennis?",
+          "What time is your appointment?",
+          "What's the matter?",
+          "Where would you like to go?"
+        ],
+        correct: 0,
+        explanation: "الرد بـ (لم ألعب من قبل وأرغب في التعلم) يناسب سؤالاً عن القدرة على ممارسة لعبة مثل: ?Can you play tennis (كراس النشاط ص 60).",
+        difficulty: "easy",
+        page: 60,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029512,
+        question: "Which question matches the reply: 'I've got a toothache.' (AB p. 60 Ex. 4)?",
+        options: [
+          "What's the matter?",
+          "What would you like for dessert?",
+          "How often do you play volleyball?",
+          "When does the match start?"
+        ],
+        correct: 0,
+        explanation: "عندما يجيب شخص بذكر ألم أو مرض مثل toothache فالسؤال المناسب هو: ?What's the matter أو ?What's wrong (كراس النشاط ص 60).",
+        difficulty: "easy",
+        page: 60,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2952: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029521,
+        question: "Find and fix the tense/time mistake in Muhannad's draft postcard (AB p. 61): 'A big dog chased me on the beach tomorrow.'",
+        options: [
+          "Change 'tomorrow' to 'yesterday'",
+          "Change 'chased' to 'will chase yesterday'",
+          "Change 'big dog' to 'big dogs'",
+          "Change 'beach' to 'beech'"
+        ],
+        correct: 0,
+        explanation: "الفعل chased في الزمن الماضي البسيط، لذلك لا يصح استخدام كلمة tomorrow للمستقبل، بل يجب تصحيحها إلى yesterday (كراس النشاط ص 61).",
+        difficulty: "medium",
+        page: 61,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029522,
+        question: "Choose the fully corrected sentence from Muhannad's postcard (AB p. 61):",
+        options: [
+          "We ate at a burger restaurant. It was good, but I dropped my drink.",
+          "We ate a burger restaurant. it was good, but I droppd my drink.",
+          "We ate in burger restaurant. It is good, but I drop my drink.",
+          "we ate at a burger restaurant, It was good but i dropped my drink."
+        ],
+        correct: 0,
+        explanation: "التصحيح يشمل إضافة حرف الجر at بعد ate، وكتابة الحرف الكبير في It، وتصحيح إملاء dropped ووضع نقطة في نهاية الجملة (كراس النشاط ص 61).",
+        difficulty: "medium",
+        page: 61,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2953: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029531,
+        question: "When planning a paragraph with the spider diagram (AB p. 65), what should you write on the radiating arms around the centre?",
+        options: [
+          "Supporting notes and ideas connected to the topic sentence",
+          "The final neat copy in ink",
+          "Only dictionary definitions of unrelated words",
+          "Your signature and today's date"
+        ],
+        correct: 0,
+        explanation: "تُكتب جملة الموضوع في الدائرة المركزية للمخطط، وتُدوَّن الملاحظات والأفكار الداعمة على الأذرع المتفرعة منها (كراس النشاط ص 65).",
+        difficulty: "easy",
+        page: 65,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029532,
+        question: "Which grammar structure does Activity Book p. 65 remind you to use when writing about changes in your town or your life?",
+        options: ["used to", "passive with can", "first conditional", "may and might"],
+        correct: 0,
+        explanation: "تذكّرنا تعليمات صفحة 65 بضرورة استخدام صيغة (used to) للمقارنة بين حال المدينة أو حياتنا قبل خمس سنوات والآن (كراس النشاط ص 65).",
+        difficulty: "easy",
+        page: 65,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029533,
+        question: "Choose the sentence that best fits a paragraph about 'Changes in your town since five years ago' (AB p. 65):",
+        options: [
+          "Our town used to be very quiet, but now there are many new shops and busy streets.",
+          "Our town is going to raining tomorrow morning.",
+          "I have got a bad toothache since Monday.",
+          "Yesterday we ate at a burger restaurant on the beach."
+        ],
+        correct: 0,
+        explanation: "الجملة الأولى تستخدم (used to) و(but now) بدقة للمقارنة بين ماضي المدينة وحاضرها (كراس النشاط ص 65).",
+        difficulty: "medium",
+        page: 65,
+        activityBook: true,
+        source: "practice"
+      },
+      {
+        id: 30029534,
+        question: "In the 5 writing steps on Activity Book p. 65, what should you do right AFTER writing your draft paragraph?",
+        options: [
+          "Correct and improve your draft (check spelling, grammar, and punctuation) before writing the final copy.",
+          "Throw the draft away without reading it.",
+          "Draw the spider diagram for the first time.",
+          "Hand in the messy draft as your final copy."
+        ],
+        correct: 0,
+        explanation: "الخطوة الرابعة بعد كتابة المسودة هي مراجعتها وتصحيح الأخطاء وتحسين الصياغة قبل كتابة النسخة النهائية النظيفة (كراس النشاط ص 65).",
+        difficulty: "easy",
+        page: 65,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2961: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029611,
+        question: "According to Lesson 1 (SB p. 47 / AB p. 66), what were lighthouses built near the sea for?",
+        options: [
+          "To warn ships of danger",
+          "To guide carrier pigeons to Damascus",
+          "To send smoke signals from mountains",
+          "To house Albarid horses"
+        ],
+        correct: 0,
+        explanation: "بُنيت المنارات (lighthouses) قرب السواحل لتحذير السفن من الصخور والأخطار البحرية (كتاب الطالب ص 47 / كراس النشاط ص 66).",
+        difficulty: "easy",
+        page: 66,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029612,
+        question: "Complete the sentence from Activity Book Ex. 1 (p. 66): '_______ can fly from Cairo to Damascus without stopping.'",
+        options: ["Pigeons", "Drums", "Lighthouses", "Signals"],
+        correct: 0,
+        explanation: "الحمام الزاجل (Pigeons) كان قادراً على الطيران من القاهرة إلى دمشق لنقل الرسائل دون توقف (كراس النشاط ص 66).",
+        difficulty: "easy",
+        page: 66,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029613,
+        question: "Complete the 'used to' comparison (AB p. 66 Ex. 2): 'I _______ to school, but now I ride a bicycle.'",
+        options: ["used to walk", "use to walk", "used to walking", "am walking"],
+        correct: 0,
+        explanation: "للتعبير عن عادة ماضية تغيرت الآن نستخدم (used to + الفعل المجرد walk) (كراس النشاط ص 66).",
+        difficulty: "easy",
+        page: 66,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029614,
+        question: "Complete the contrast (AB p. 67 Ex. 2): 'People used to write letters, but now they _______.'",
+        options: ["send emails", "wrote letters", "used to send emails", "are writing pigeons"],
+        correct: 0,
+        explanation: "جملة (but now) تعبّر عن الواقع الحالي في زمن المضارع البسيط: (send emails) (كراس النشاط ص 67).",
+        difficulty: "easy",
+        page: 67,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2962: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029621,
+        question: "Complete the sentence from Activity Book Ex. 1 (p. 68): 'Check the list of _______; it looks like the author only used Wikipedia.'",
+        options: ["references", "passwords", "conversations", "dictionaries"],
+        correct: 0,
+        explanation: "كلمة references تعني قائمة المراجع والمصادر التوثيقية التي اعتمد عليها الكاتب (كراس النشاط ص 68).",
+        difficulty: "medium",
+        page: 68,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029622,
+        question: "In Activity Book Ex. 2 (p. 68), where should Maysam go to find information about a famous Iraqi inventor?",
+        options: [
+          "The reference section in the library",
+          "The weather forecast on the radio",
+          "The 'What's on' section of a cinema guide",
+          "A telephone directory"
+        ],
+        correct: 0,
+        explanation: "للبحث عن سيرة مخترع عراقي مشهور للمقالة المدرسية تذهب ميسم إلى قسم المراجع في المكتبة (كراس النشاط ص 68).",
+        difficulty: "easy",
+        page: 68,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029623,
+        question: "In Nabeel's story (AB p. 69), what happened when the shop assistant said checking the broken computer would take two weeks?",
+        options: [
+          "Nabeel demanded either another new computer or his money back, and got a working one.",
+          "Nabeel waited happily for a whole month without complaining.",
+          "Nabeel repaired the computer himself at home.",
+          "Nabeel bought a radio instead of a computer."
+        ],
+        correct: 0,
+        explanation: "رفض نبيل الانتظار أسبوعين وقال: (إما أن تعطيني حاسوباً جديداً أو تعيد لي نقودي)، فحصل على حاسوب جديد يعمل بكفاءة (كراس النشاط ص 69).",
+        difficulty: "medium",
+        page: 69,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2963: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029631,
+        question: "Which group of words from Activity Book Ex. 1 (p. 70) consists ONLY of prepositions?",
+        options: [
+          "above, across, at, under",
+          "and, but, or, so",
+          "she, them, him, me",
+          "when, so, you, in"
+        ],
+        correct: 0,
+        explanation: "الكلمات (above, across, at, under) كلها حروف جر (prepositions)، بينما (and, but, or, so) أدوات ربط و(she, them, him, me) ضمائر (كراس النشاط ص 70).",
+        difficulty: "medium",
+        page: 70,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029632,
+        question: "Identify the parts of speech of the words 'tired', 'so', and 'slowly' in: 'I was tired, so I walked home slowly.' (AB p. 70 Ex. 2):",
+        options: [
+          "tired = adj. / so = conj. / slowly = adv.",
+          "tired = adv. / so = prep. / slowly = adj.",
+          "tired = v. / so = pron. / slowly = n.",
+          "tired = n. / so = adv. / slowly = adj."
+        ],
+        correct: 0,
+        explanation: "كلمة tired صفة (adj.)، وso أداة ربط للنتيجة (conj.)، وslowly ظرف حال يصف الفعل walked (adv.) (كراس النشاط ص 70).",
+        difficulty: "medium",
+        page: 70,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029633,
+        question: "Read the context clue (AB p. 71 Ex. 3): 'We have a green chesterfield that is very comfortable to sit on.' What must a 'chesterfield' be?",
+        options: [
+          "A piece of furniture (a sofa)",
+          "A kind of wild cat",
+          "A garden plant",
+          "A fast motorbike"
+        ],
+        correct: 0,
+        explanation: "القرينة الحاسمة هي (comfortable to sit on — مريح للجلوس عليه)، مما يؤكد أنه قطعة أثاث (كنبة/أريكة) (كراس النشاط ص 71).",
+        difficulty: "easy",
+        page: 71,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029634,
+        question: "In Activity Book Ex. 4 (p. 71), what does 'cautious' mean in: 'Nadia is a cautious girl. She always looks left and right before crossing the street.'?",
+        options: ["careful", "sad", "lazy", "sorry"],
+        correct: 0,
+        explanation: "السياق (تنظر يميناً ويساراً قبل عبور الشارع) يبين أن cautious معناها «حذرة ومنتبهة» (careful) (كراس النشاط ص 71).",
+        difficulty: "easy",
+        page: 71,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2964: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029641,
+        question: "In 'From Cairo to Baghdad' (SB p. 50), how is the reporter's article sent from Cairo to Baghdad, and how long does it take?",
+        options: [
+          "By email; it takes less than a minute.",
+          "By carrier pigeon; it takes two days.",
+          "By ship; it takes one week.",
+          "By horse messenger; it takes three hours."
+        ],
+        correct: 0,
+        explanation: "تُرسل المقالة بالبريد الإلكتروني (by email) إلى مكتب الصحيفة في بغداد ويستغرق ذلك أقل من دقيقة واحدة (كتاب الطالب ص 50).",
+        difficulty: "easy",
+        page: 50,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30029642,
+        question: "Complete the present passive step (AB p. 72 Ex. 1): 'When the article arrives, it _______ by an editor.'",
+        options: ["is read", "reads", "was reading", "are read"],
+        correct: 0,
+        explanation: "الفاعل النحوي (it / المقالة) مفرد في الحاضر المبني للمجهول، فنستخدم is + التصريف الثالث read (يُلفظ red) (كراس النشاط ص 72).",
+        difficulty: "easy",
+        page: 72,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029643,
+        question: "Complete the present passive sentence (AB p. 72 Ex. 1): 'If the editor likes the article, it _______ and _______ into the newspaper.'",
+        options: [
+          "is edited / inserted",
+          "are edited / insert",
+          "edits / inserts",
+          "was edit / inserted"
+        ],
+        correct: 0,
+        explanation: "نستخدم is ثم التصريف الثالث للفعلين المعطوفين: is edited and inserted (يُحرَّر ويُدرَج) (كراس النشاط ص 72).",
+        difficulty: "medium",
+        page: 72,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029644,
+        question: "Rewrite the passive sentence in the ACTIVE form (AB p. 73 Ex. 2): 'A lot of dates are grown in Iraq.'",
+        options: [
+          "Farmers grow a lot of dates in Iraq.",
+          "A lot of dates grow farmers in Iraq.",
+          "Farmers are grown a lot of dates in Iraq.",
+          "Iraq was grown a lot of dates."
+        ],
+        correct: 0,
+        explanation: "عند التحويل من المبني للمجهول إلى المعلوم في المضارع نذكر الفاعل (Farmers) ثم الفعل المضارع (grow) ثم المفعول به (a lot of dates) (كراس النشاط ص 73).",
+        difficulty: "medium",
+        page: 73,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029645,
+        question: "Rewrite in the ACTIVE form (AB p. 73 Ex. 2): 'A lot of tea is drunk.'",
+        options: [
+          "People drink a lot of tea.",
+          "People are drunk a lot of tea.",
+          "People drank a lot of tea.",
+          "A lot of tea drinks people."
+        ],
+        correct: 0,
+        explanation: "الفعل المبني للمجهول في المضارع (is drunk) يتحول إلى المعلوم باستخدام الفاعل العام People والفعل المضارع drink (كراس النشاط ص 73).",
+        difficulty: "medium",
+        page: 73,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2965: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029651,
+        question: "What are the Past Simple and Past Participle forms of the verb 'take' (AB p. 74 Ex. 1)?",
+        options: ["took – taken", "taked – taked", "took – took", "taken – took"],
+        correct: 0,
+        explanation: "تصريفات الفعل الشاذ take هي: take ➔ took ➔ taken، ونحتاج التصريف الثالث عند بناء المجهول (كراس النشاط ص 74).",
+        difficulty: "easy",
+        page: 74,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029652,
+        question: "Describe how fish get from the sea to the shops using present passive (AB p. 74 Ex. 2): 'First, the fish _______ and _______ into boxes.'",
+        options: [
+          "are caught / put",
+          "is caught / putted",
+          "catch / put",
+          "were catching / put"
+        ],
+        correct: 0,
+        explanation: "كلمة fish هنا جمع (الأسماك)، لذا نستخدم are مع التصريف الثالث لكل من catch (caught) وput (put) (كراس النشاط ص 74).",
+        difficulty: "medium",
+        page: 74,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2966: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029661,
+        question: "Read the true/false statement about Guglielmo Marconi (AB p. 76 Ex. 2): 'In 1902, Marconi sent a radio message from America to England.'",
+        options: [
+          "True — he sent a radio message from America to England in 1902.",
+          "False — he sent it from Scotland to Iraq in 1928.",
+          "False — Alexander Bell sent that message.",
+          "False — Marconi invented television in 1926."
+        ],
+        correct: 0,
+        explanation: "في عام 1902 أرسل ماركوني رسالة لاسلكية عبر المحيط الأطلسي من أمريكا إلى إنجلترا (كتاب الطالب ص 52 / كراس النشاط ص 76).",
+        difficulty: "medium",
+        page: 76,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029662,
+        question: "Complete the past passive sentence (AB p. 77 Ex. 6): 'The first food in cans _______ in 1810.'",
+        options: ["was eaten", "were eaten", "is eaten", "ate"],
+        correct: 0,
+        explanation: "الطعام المعلّب (food) غير معدود يعامل معاملة المفرد في الماضي، فنستخدم was + التصريف الثالث eaten (كراس النشاط ص 77).",
+        difficulty: "medium",
+        page: 77,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2967: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029671,
+        question: "According to Lesson 7 (SB p. 53 / AB p. 78), why are landline phones often more reliable than mobile phones?",
+        options: [
+          "Because they send and receive signals directly through a connected wire (landline)",
+          "Because they can be carried anywhere without a wire",
+          "Because they can access the internet and take photos",
+          "Because they use satellite television dishes"
+        ],
+        correct: 0,
+        explanation: "الهاتف الأرضي يتصل عبر أسلاك مباشرة مما يجعله غالباً أكثر موثوقية وثباتاً في الإشارة رغم استخدامه في مكان واحد (كتاب الطالب ص 53 / كراس النشاط ص 78).",
+        difficulty: "medium",
+        page: 78,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029672,
+        question: "Match the phone app to what it can do (AB p. 78 Ex. 3): 'Are you doing enough exercise? Use this app to count your steps.'",
+        options: [
+          "Your steps can be counted.",
+          "Your phone can be found.",
+          "You can be woken gently.",
+          "Food can be shared."
+        ],
+        correct: 0,
+        explanation: "التطبيق الذي يعد الخطوات يُصاغ بالمجهول مع can كالآتي: Your steps can be counted. (كراس النشاط ص 78).",
+        difficulty: "easy",
+        page: 78,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029673,
+        question: "Choose the sentence that uses PASSIVE WITH CAN correctly (AB p. 79 Ex. 4):",
+        options: [
+          "The lights in your house can be controlled with this app.",
+          "The lights in your house can control with this app.",
+          "The lights in your house can be control with this app.",
+          "This app can be controlling the lights in your house."
+        ],
+        correct: 0,
+        explanation: "قاعدة المبني للمجهول مع can هي: (المفعول به + can + be + التصريف الثالث controlled) (كراس النشاط ص 79).",
+        difficulty: "medium",
+        page: 79,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2968: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029681,
+        question: "According to Susan's telephone advice (SB p. 54), why should you speak slowly and clearly on the phone?",
+        options: [
+          "Because the other person cannot see you",
+          "Because telephone calls are always too cheap",
+          "So the other person has to ask who you are",
+          "So you can think of what to say while speaking"
+        ],
+        correct: 0,
+        explanation: "توضح سوزان أنه ينبغي التحدث ببطء ووضوح عبر الهاتف لأن الطرف الآخر لا يستطيع رؤيتك (كتاب الطالب ص 54).",
+        difficulty: "easy",
+        page: 54,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30029682,
+        question: "In Activity Book Ex. 1 (p. 80), why did Anas Abdullah phone the medical centre?",
+        options: [
+          "To make an appointment to see a doctor because he has had a stomach ache for three days",
+          "To apply for a job as a receptionist",
+          "To ask about a lost dog near the park",
+          "To ask his friend about today's English homework"
+        ],
+        correct: 0,
+        explanation: "اتصل أنس عبد الله لحجز موعد عند الطبيب الساعة 4:30 لأنه يعاني من ألم في المعدة منذ ثلاثة أيام (كراس النشاط ص 80).",
+        difficulty: "easy",
+        page: 80,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029683,
+        question: "Which reply correctly answers the receptionist's question: 'Could you spell that, please?' (AB p. 80 Ex. 2)?",
+        options: [
+          "Yes, of course. A-B-D-U-L-L-A-H.",
+          "I have a stomach ache.",
+          "At half past four today.",
+          "Around three days now."
+        ],
+        correct: 0,
+        explanation: "عندما تطلب موظفة الاستقبال تهجئة الاسم (Could you spell that?) نذكر حروف الاسم واحداً تلو الآخر (كراس النشاط ص 80).",
+        difficulty: "easy",
+        page: 80,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029684,
+        question: "Which question does the receptionist ask to find out how long Anas has been ill (AB p. 80 Ex. 2)?",
+        options: [
+          "How long has your stomach been hurting?",
+          "Who's speaking, please?",
+          "Are you registered at the medical centre?",
+          "When can you come to see the doctor?"
+        ],
+        correct: 0,
+        explanation: "السؤال عن مدة استمرار الألم هو: ?How long has your stomach been hurting (كراس النشاط ص 80).",
+        difficulty: "easy",
+        page: 80,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2969: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029691,
+        question: "Fill in the missing double letters in the spelling word (AB p. 82 Ex. 1): 'sate _ _ ite'",
+        options: ["ll (satellite)", "ss (satessite)", "ee (sateeite)", "tt (satettite)"],
+        correct: 0,
+        explanation: "تُكتب كلمة قمر صناعي بحرفي L مكررين: satellite (كراس النشاط ص 82).",
+        difficulty: "medium",
+        page: 82,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029692,
+        question: "Match the definition to the word (AB p. 82 Ex. 2): 'a building that has many hundreds of books'",
+        options: ["library", "bank", "dictionary", "newspaper"],
+        correct: 0,
+        explanation: "المبنى الذي يضم مئات الكتب للقراءة والبحث هو المكتبة (library) (كراس النشاط ص 82).",
+        difficulty: "easy",
+        page: 82,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029693,
+        question: "Complete with the correct passive verb (AB p. 82 Ex. 4): 'Assur _______ (build) over 4,000 years ago.'",
+        options: ["was built", "is built", "were built", "built"],
+        correct: 0,
+        explanation: "المدينة التاريخية آشور مفردة والحدث في الماضي (over 4,000 years ago)، لذا نستخدم was + التصريف الثالث built (كراس النشاط ص 82).",
+        difficulty: "medium",
+        page: 82,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029694,
+        question: "Complete with passive + can (AB p. 82 Ex. 4): 'Plastic bottles and coffee cups can _______ (recycle) to make new football shirts.'",
+        options: ["be recycled", "recycled", "are recycled", "being recycled"],
+        correct: 0,
+        explanation: "بعد الفعل الناقص can في المبني للمجهول نضع be ثم التصريف الثالث (be recycled) (كراس النشاط ص 82).",
+        difficulty: "medium",
+        page: 82,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029695,
+        question: "In Unit 5 Round up (SB p. 55), what are the two main uses of the conjunction 'and'?",
+        options: [
+          "To link words (e.g., mother and father) and to link clauses",
+          "Only to show past time and future time",
+          "To replace full stops at the end of questions",
+          "To form passive verbs from adjectives"
+        ],
+        correct: 0,
+        explanation: "تُستخدم أداة العطف and لوصل المفردات (My mother and father) ولوصل الجمل ببعضها (كتاب الطالب ص 55).",
+        difficulty: "easy",
+        page: 55,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  2970: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029701,
+        question: "In 'The Gondola Trip' (SB p. 56 / AB p. 83), why can't the boys take a bus tour of Venice?",
+        options: [
+          "Because Venice is a water city and isn't a place for buses and cars",
+          "Because all the buses were broken that morning",
+          "Because they arrived too late at night",
+          "Because Paolo wanted to walk for three hours"
+        ],
+        correct: 0,
+        explanation: "البندقية مدينة مائية (water city) تعتمد على القنوات والقوارب مثل الجندول وليست مكاناً للسيارات والحافلات (كتاب الطالب ص 56 / كراس النشاط ص 83).",
+        difficulty: "easy",
+        page: 56,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30029702,
+        question: "What happened to Marcus when their gondola bumped into another gondola (AB p. 83)?",
+        options: [
+          "Jad and Aziz caught Marcus before he fell in the water, but his phone sank into the canal.",
+          "Marcus swam across the canal to buy a pizza.",
+          "Marcus dropped Jad's camera onto the street.",
+          "Marcus fell into the water up to his knees."
+        ],
+        correct: 0,
+        explanation: "أمسك جاد وعزيز بماركوس ومنعاه من السقوط في الماء، لكن هاتفه انزلق وغرق في القناة المائية (كراس النشاط ص 83).",
+        difficulty: "easy",
+        page: 83,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029703,
+        question: "Why couldn't the five boys sit together in the pizza restaurants they checked in Venice (SB p. 57)?",
+        options: [
+          "All the restaurants were crowded with tourists and only had tables for two people.",
+          "The pizza restaurants did not open until midnight.",
+          "None of the restaurants served Italian pizza.",
+          "They forgot to bring any money with them."
+        ],
+        correct: 0,
+        explanation: "كانت المطاعم مكتظة بالسياح ولم يجد الفتيان طاولة تتسع لخمسة أشخاص معاً، بل طاولات لشخصين فقط (كتاب الطالب ص 57).",
+        difficulty: "medium",
+        page: 57,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30029704,
+        question: "Where did Jad and Marcus go when they disappeared into the crowd (AB p. 83)?",
+        options: [
+          "First to a phone shop to buy a new phone for Marcus, and then to a pizza restaurant",
+          "Back to the tour bus to wait for Tom",
+          "To the train station to return to Munich",
+          "To a museum to look at old boats"
+        ],
+        correct: 0,
+        explanation: "ذهب جاد وماركوس إلى متجر هواتف لشراء هاتف بديل لماركوس، ثم توجها إلى مطعم بيتزا (كراس النشاط ص 83).",
+        difficulty: "easy",
+        page: 83,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029705,
+        question: "Why did Jad feel unhappy at the end of 'The Gondola Trip' (AB p. 83)?",
+        options: [
+          "Because his friends took his plate of pizza and told him to order more",
+          "Because Marcus blamed him for losing the phone",
+          "Because the restaurant was completely out of pizza",
+          "Because Paolo refused to speak Italian"
+        ],
+        correct: 0,
+        explanation: "انزعج جاد في النهاية لأن أصدقاءه أخذوا طبق البيتزا الخاص به بعد عثورهم عليه وطلبوا منه أن يطلب لنفسه طعاماً آخر (كراس النشاط ص 83).",
+        difficulty: "easy",
+        page: 83,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2971: {
+    currId: 3,
+    questions: [
+      {
+        id: 30029711,
+        question: "In Project 3 'Global Chat' (SB p. 58–59), what topic are the users discussing?",
+        options: [
+          "Whether money can buy happiness",
+          "Which European city has the best pizza",
+          "How to build a school website",
+          "Whether mobile phones should be allowed in class"
+        ],
+        correct: 0,
+        explanation: "يدور النقاش في منتدى Global Chat حول مقولة هل المال يشتري السعادة (Money can buy you happiness) مع آراء مؤيدة ومعارضة (كتاب الطالب ص 58–59).",
+        difficulty: "easy",
+        page: 58,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30029712,
+        question: "In the Global Chat forum (SB p. 58), why does EnglishTom44 agree with LaylaIraq123?",
+        options: [
+          "He knows a rich man who is lonely and not happy at all.",
+          "He thinks nobody needs any money to buy food.",
+          "He believes only video games make people happy.",
+          "He says rich people never use the internet."
+        ],
+        correct: 0,
+        explanation: "وافق EnglishTom44 رأي ليلى قائلاً إنه يعرف رجلاً ثرياً لكنه وحيد وغير سعيد إطلاقاً (كتاب الطالب ص 58).",
+        difficulty: "easy",
+        page: 58,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30029713,
+        question: "In Activity Book p. 124 (Ex. 1), why is Noora going to an internet café instead of calling her friend?",
+        options: [
+          "She wants to send an email to her penfriend Helga in Germany, which is cheaper than a phone call.",
+          "She wants to order lunch at a restaurant.",
+          "She wants to make an international telephone call.",
+          "She has already met Helga in Baghdad."
+        ],
+        correct: 0,
+        explanation: "تذهب نورة لإرسال بريد إلكتروني إلى صديقة مراسلتها هيلغا في ألمانيا لأن البريد الإلكتروني أرخص من المكالمة الهاتفية الدولية (كراس النشاط ص 124).",
+        difficulty: "easy",
+        page: 124,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029714,
+        question: "Read the T/F statement from Activity Book p. 124 (Ex. 1): 'Noora and Helga have met before.'",
+        options: [
+          "False — they have only written to each other as penfriends and will meet in the holiday.",
+          "True — they go to the same school in Baghdad.",
+          "True — Helga visited Iraq last summer.",
+          "False — Helga lives in Italy, not Germany."
+        ],
+        correct: 0,
+        explanation: "الجملة خطأ (False)؛ إذ لم تلتقِ نورة وهيلغا شخصياً من قبل، بل كان تواصلهما بالمراسلة فقط وستلتقيان في العطلة (كراس النشاط ص 124).",
+        difficulty: "easy",
+        page: 124,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30029715,
+        question: "How should Noora start and end her email to her penfriend Helga (AB p. 124 Ex. 2)?",
+        options: [
+          "Start: Dear Helga, / End: Best wishes, Noora",
+          "Start: Hello Miss, / End: Yours faithfully, Noora",
+          "Start: To whom it may concern, / End: Yours sincerely",
+          "Start: Goodbye Helga, / End: Dear Noora"
+        ],
+        correct: 0,
+        explanation: "في البريد الإلكتروني الودي بين الأصدقاء نبدأ بـ (Dear Helga,) ونختم بعبارة مثل (Best wishes, Noora) (كراس النشاط ص 124).",
+        difficulty: "easy",
+        page: 124,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2981: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298101,
+        question: "Complete the job name by matching the ending (AB p. 84 Ex. 1): 'archi + _______'",
+        options: ["tect (architect)", "eer (archineer)", "ic (archic)", "tist (architist)"],
+        correct: 0,
+        explanation: "تتكون كلمة مهندس معماري من المقطع archi + tect فتصبح architect (كراس النشاط ص 84).",
+        difficulty: "easy",
+        page: 84,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298102,
+        question: "In Activity Book Ex. 2 (p. 85), who works in an office?",
+        options: [
+          "A businesswoman and an architect",
+          "A mechanic and a pilot",
+          "A firefighter and a shop assistant",
+          "A farmer and a bus driver"
+        ],
+        correct: 0,
+        explanation: "تعمل سيدة الأعمال (businesswoman) والمهندس المعماري (architect) في المكتب (كراس النشاط ص 85 / كتاب الطالب ص 60).",
+        difficulty: "easy",
+        page: 85,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2982: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298201,
+        question: "Match the word from Lesson 2 (AB p. 86 Ex. A) to its meaning: 'hard-working' means _______.",
+        options: [
+          "the opposite of 'lazy'",
+          "quick to learn and understand",
+          "places to study after school",
+          "things you learn at school"
+        ],
+        correct: 0,
+        explanation: "الصفة hard-working (مجتهد/مثابر) هي عكس الصفة lazy (كسول) (كراس النشاط ص 86).",
+        difficulty: "easy",
+        page: 86,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298202,
+        question: "Compare Dr Salwa and Hanan (SB p. 61 / AB p. 86 Ex. 1): How long did Dr Salwa have to study at university?",
+        options: ["Six years", "Four years", "Eight years", "Twelve years"],
+        correct: 0,
+        explanation: "درست الدكتورة سلوى الطب في الجامعة لمدة ست سنوات، بينما درست حنان إدارة الأعمال في الكلية لمدة أربع سنوات (كتاب الطالب ص 61 / كراس النشاط ص 86).",
+        difficulty: "easy",
+        page: 86,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298203,
+        question: "Make the correct question for the heading 'where she studied' (AB p. 86 Ex. 2):",
+        options: [
+          "Where did she study?",
+          "Where does she studying?",
+          "Where was she study?",
+          "Where she studied?"
+        ],
+        correct: 0,
+        explanation: "السؤال عن حدث انتهى في الماضي (studied) يبدأ بأداة الاستفهام ثم did ثم الفاعل ثم الفعل المجرد study (كراس النشاط ص 86).",
+        difficulty: "medium",
+        page: 86,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298204,
+        question: "What question matches Nurse Nadia's answer (AB p. 87 Ex. 3): 'Oh, I usually see about 40 or 50 people every day.'?",
+        options: [
+          "How many people do you usually see every day?",
+          "Do you have to wear a uniform at work?",
+          "How long did you have to study?",
+          "Where do you work?"
+        ],
+        correct: 0,
+        explanation: "الإجابة تذكر عدداً يومياً من المرضى (40 أو 50)، لذا يُسأل عنها بـ How many people do you usually see every day? (كراس النشاط ص 87).",
+        difficulty: "medium",
+        page: 87,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2983: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298301,
+        question: "In Firefighter Mazin's day (SB p. 62 / AB p. 88), what were the TWO emergencies he attended?",
+        options: [
+          "A fire in a supermarket at 10:00 and a car accident on the ring road at 14:00",
+          "A hospital fire at 8:00 and a boat accident on the river",
+          "A school fire at noon and a train crash at night",
+          "A forest fire and a broken water pipe"
+        ],
+        correct: 0,
+        explanation: "بدأ مازن يومه بحريق سوبرماركت الساعة العاشرة صباحاً، ثم استُدعي الساعة الثانية ظهراً (14:00) لحادث سير على الطريق الدائري (كتاب الطالب ص 62 / كراس النشاط ص 88).",
+        difficulty: "easy",
+        page: 88,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298302,
+        question: "Choose the correct meaning of 'trapped' in Lesson 3 (AB p. 89 Ex. 3):",
+        options: [
+          "not able to get out",
+          "very frightened",
+          "driving very fast",
+          "wearing a uniform"
+        ],
+        correct: 0,
+        explanation: "كلمة trapped تعني «محاصر / عالق» أي غير قادر على الخروج أو النجاة بمفرده (كراس النشاط ص 89).",
+        difficulty: "easy",
+        page: 89,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298303,
+        question: "Choose the correct meaning of 'put the fire out' (AB p. 89 Ex. 3):",
+        options: ["stop the fire", "start the fire", "move the fire", "burn strongly"],
+        correct: 0,
+        explanation: "الفعل المركب (put the fire out) يعني يطفئ النار ويوقف اشتعالها (كراس النشاط ص 89).",
+        difficulty: "easy",
+        page: 89,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298304,
+        question: "What does 'upside down' mean in 'Another car was upside down on the road' (AB p. 89 Ex. 3)?",
+        options: ["the wrong way up", "on fire", "parked neatly", "driving slowly"],
+        correct: 0,
+        explanation: "التعبير upside down يعني «مقلوب رأساً على عقب / بالاتجاه المعاكس» (كراس النشاط ص 89).",
+        difficulty: "easy",
+        page: 89,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2984: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298401,
+        question: "Match the description to the job (AB p. 90 Ex. 1): 'I don't work in an office. I work at the airport.'",
+        options: ["pilot", "doctor", "architect", "firefighter"],
+        correct: 0,
+        explanation: "الذي يعمل في المطار ويطير بالطائرات هو الطيار (pilot) (كراس النشاط ص 90).",
+        difficulty: "easy",
+        page: 90,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298402,
+        question: "Which job connects these three words (AB p. 90 Ex. 2): 'building / plan / draw'?",
+        options: ["architect", "mechanic", "reporter", "dentist"],
+        correct: 0,
+        explanation: "المبنى والتخطيط والرسم الهندسي كلمات مرتبطة بمهنة المهندس المعماري (architect) (كراس النشاط ص 90).",
+        difficulty: "easy",
+        page: 90,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298403,
+        question: "Circle the odd one out (AB p. 90 Ex. 3): 'university / college / office'",
+        options: [
+          "office (it is a workplace, while the others are places to study)",
+          "university (it is smaller than a college)",
+          "college (only mechanics study there)",
+          "none of them are related"
+        ],
+        correct: 0,
+        explanation: "الكلمة الغريبة هي office لأنها مكان للعمل، بينما university و college أماكن للدراسة الجامعية (كراس النشاط ص 90).",
+        difficulty: "medium",
+        page: 90,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298404,
+        question: "Which set of questions would you ask someone to guess the job of a REPORTER / JOURNALIST (AB p. 91 Ex. 4)?",
+        options: [
+          "Do you interview people? / Do you need to write well?",
+          "Do you fix cars? / Do you work in a garage?",
+          "Do you stand on a stage? / Do you use a microphone?",
+          "Do you wear a spacesuit? / Do you fly to Mars?"
+        ],
+        correct: 0,
+        explanation: "أسئلة الصحفي والمراسل تتمحور حول إجراء المقابلات وإجادة الكتابة واستخدام الحاسوب (كراس النشاط ص 91).",
+        difficulty: "easy",
+        page: 91,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2985: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30298501,
+        question: "Look at the London–Paris timetable (SB p. 64): Your football match in Paris starts at 3 p.m. (15:00). Which train arrives just before 3 p.m.?",
+        options: [
+          "The 11:30 train from London St Pancras (arrives at 14:50)",
+          "The 12:55 train from London St Pancras (arrives at 15:25)",
+          "The 15:30 train from London St Pancras (arrives at 18:55)",
+          "The 18:00 train from London St Pancras (arrives at 21:20)"
+        ],
+        correct: 0,
+        explanation: "قطار 11:30 يصل إلى باريس الساعة 14:50 (2:50 بعد الظهر)، وهو أنسب قطار للحاق بمباراة الساعة 3:00 عصراً، بينما قطار 12:55 يصل متأخراً (15:25) (كتاب الطالب ص 64).",
+        difficulty: "medium",
+        page: 64,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30298502,
+        question: "According to the timetable (SB p. 64 / AB p. 93 Ex. 5), what time does the LAST train leave London St Pancras for Paris?",
+        options: [
+          "At 20:05 (arrives in Paris at 23:25)",
+          "At 18:00 (arrives at 21:20)",
+          "At 06:55 (arrives at 10:20)",
+          "At 16:25 (arrives at 19:50)"
+        ],
+        correct: 0,
+        explanation: "آخر قطار في الجدول يغادر محطة London St Pancras الساعة 20:05 مساءً ويصل باريس 23:25 (كراس النشاط ص 93).",
+        difficulty: "easy",
+        page: 93,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298503,
+        question: "In Activity Book p. 92 (Ex. 1, Conversation a), what problem did the passenger have, and what did she decide to do?",
+        options: [
+          "She forgot her passport and decided to go home and get it.",
+          "She lost her suitcase and cancelled the whole trip.",
+          "She wanted the train to stop at Ashford for her daughter.",
+          "She missed the last train and travelled by bus."
+        ],
+        correct: 0,
+        explanation: "نسيت المسافرة جواز سفرها فقررت العودة إلى المنزل لجلبه قبل السفر (كراس النشاط ص 92).",
+        difficulty: "easy",
+        page: 92,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298504,
+        question: "In Activity Book p. 92 (Ex. 1, Conversation c), when does the passenger want to be in Paris, and what is her plan?",
+        options: [
+          "Before ten o'clock; she is going to travel the night before.",
+          "After ten o'clock; she is going to catch the morning train.",
+          "At 18:00; she is going to meet her daughter at Ashford.",
+          "At 23:25; she is going to stay in Calais."
+        ],
+        correct: 0,
+        explanation: "تريد المسافرة الوصول إلى باريس قبل العاشرة صباحاً، ولأن أول قطار يصل 10:20 ستسافر في الليلة السابقة (كراس النشاط ص 92).",
+        difficulty: "medium",
+        page: 92,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298505,
+        question: "Complete the polite ticket-office expression (AB p. 93 Ex. 3): 'Can I _______ your ticket, please?'",
+        options: ["see", "look", "watching", "saw"],
+        correct: 0,
+        explanation: "العبارة المهذبة لطلب التذكرة من المسافر هي: Can I see your ticket, please? (كراس النشاط ص 93).",
+        difficulty: "easy",
+        page: 93,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298506,
+        question: "Complete the polite response when handing over a ticket (AB p. 93 Ex. 3): 'Yes, of course. Here _______.'",
+        options: ["you are", "are you", "is it", "they are"],
+        correct: 0,
+        explanation: "عند تقديم شيء لشخص ما نقول بعبارة مهذبة: Yes, of course. Here you are. (كراس النشاط ص 93).",
+        difficulty: "easy",
+        page: 93,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298507,
+        question: "Complete the passenger's polite question (AB p. 93 Ex. 3): 'Can I _______ this ticket on any train to Paris?'",
+        options: ["use", "using", "used", "to use"],
+        correct: 0,
+        explanation: "بعد الفعل الناقص Can نستخدم الفعل المجرد use: Can I use this ticket on any train to Paris? (كراس النشاط ص 93).",
+        difficulty: "easy",
+        page: 93,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298508,
+        question: "Look at the London–Paris timetable (AB p. 93 Ex. 5): What time does the FIRST train leave Ashford?",
+        options: ["At 07:25", "At 06:55", "At 10:20", "At 13:15"],
+        correct: 0,
+        explanation: "أول قطار يتوقف في محطة Ashford يغادرها الساعة 07:25 صباحاً (كراس النشاط ص 93 / كتاب الطالب ص 64).",
+        difficulty: "medium",
+        page: 93,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2986: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298601,
+        question: "Complete the sentence with the correct exam verb (AB p. 94 Ex. 3): 'If I get bad marks, I will _______ the exam.'",
+        options: ["fail", "pass", "take", "win"],
+        correct: 0,
+        explanation: "نستخدم fail the exam بمعنى يرسب في الامتحان إذا حصل على درجات متدنية، مقابل pass (ينجح) وtake (يؤدي الامتحان) (كراس النشاط ص 94).",
+        difficulty: "easy",
+        page: 94,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298602,
+        question: "Match the situation to the prediction with 'going to' (AB p. 95 Ex. 5): 'She's at medical school. -> _______'",
+        options: [
+          "She's going to be a doctor.",
+          "The meal is going to be delicious.",
+          "She's going to fall.",
+          "I'm going to be late."
+        ],
+        correct: 0,
+        explanation: "وجودها في كلية الطب دليل واضح على أنها ستصبح طبيبة (She's going to be a doctor.) (كراس النشاط ص 95).",
+        difficulty: "easy",
+        page: 95,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2987: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298701,
+        question: "According to Lesson 7 (SB p. 66 / AB p. 96), which subjects is Sara very good at, and what job might she choose?",
+        options: [
+          "English and French; a translator or language teacher",
+          "Biology and Science; a veterinarian (vet)",
+          "Woodwork and Maths; a carpenter",
+          "Art and Geography; a zoologist"
+        ],
+        correct: 0,
+        explanation: "سارة بارعة في اللغتين الإنجليزية والفرنسية وليست جيدة جداً في العلوم، لذا يناسبها العمل كمترجمة أو معلمة لغة (كراس النشاط ص 96).",
+        difficulty: "easy",
+        page: 96,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298702,
+        question: "Correct the mistake in the sentence (AB p. 97 Ex. 3): 'I'm not very good French.'",
+        options: [
+          "I'm not very good at French.",
+          "I'm not very good in French.",
+          "I'm not very good on French.",
+          "I'm not very good for French."
+        ],
+        correct: 0,
+        explanation: "الصفة good تأخذ حرف الجر at عند الحديث عن المهارة في مادة أو نشاط: good at French (كراس النشاط ص 97).",
+        difficulty: "easy",
+        page: 97,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298703,
+        question: "Correct the verb form (AB p. 97 Ex. 3): 'My favourite subject is English. I'm good at learn vocabulary.'",
+        options: [
+          "I'm good at learning vocabulary.",
+          "I'm good at to learn vocabulary.",
+          "I'm good at learned vocabulary.",
+          "I'm good learn vocabulary."
+        ],
+        correct: 0,
+        explanation: "بعد حرف الجر at في التركيب good at يجب أن يأتي الفعل بصيغة -ing: learning (كراس النشاط ص 97).",
+        difficulty: "medium",
+        page: 97,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2988: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298801,
+        question: "In Career Plans Part B (SB p. 67 / AB p. 98), what is Khalid very good at, and what job is he going to train for?",
+        options: [
+          "Woodwork and making tables and cupboards; he is going to be a carpenter.",
+          "Science and IT; he is going to be an astronaut.",
+          "Biology and helping animals; he is going to be a vet.",
+          "French and English; he is going to be a translator."
+        ],
+        correct: 0,
+        explanation: "خالد بارع في النجارة (Woodwork) وصنع الطاولات والرفوف، لذا سيلتحق بالمدرسة المهنية ليتدرب ليصبح نجاراً (carpenter) (كراس النشاط ص 98).",
+        difficulty: "easy",
+        page: 98,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298802,
+        question: "In Activity Book p. 98 (Ex. 1), who says: 'I'm going to study Science at university. When I finish studying, I'm going to be an astronaut.'?",
+        options: ["Dania", "Sara", "Adel", "Khalid"],
+        correct: 0,
+        explanation: "دانية متفوقة في العلوم وتقنية المعلومات واللياقة البدنية وتخطط لدراسة العلوم ثم تصبح رائدة فضاء (astronaut) (كراس النشاط ص 98).",
+        difficulty: "easy",
+        page: 98,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298803,
+        question: "Choose the personality adjective that describes this speaker (AB p. 99 Ex. 2): 'Come on, hurry up, I don't have time.'",
+        options: ["impatient", "patient", "friendly", "hard-working"],
+        correct: 0,
+        explanation: "الشخص الذي يستعجل الآخرين ولا يحتمل الانتظار يوصف بأنه impatient (نافد الصبر / غير صبور) (كراس النشاط ص 99).",
+        difficulty: "easy",
+        page: 99,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298804,
+        question: "Which adjective describes someone who says (AB p. 98 Ex. 2): 'I always try to smile and say hello. I like to make people feel comfortable.'?",
+        options: ["friendly", "unfriendly", "lazy", "unfit"],
+        correct: 0,
+        explanation: "الابتسامة والترحيب بالناس لإشعارهم بالراحة تدل على صفة friendly (ودود) (كراس النشاط ص 98).",
+        difficulty: "easy",
+        page: 98,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2989: {
+    currId: 3,
+    questions: [
+      {
+        id: 30298901,
+        question: "Fill in the missing letters to spell the job name correctly (AB p. 100 Ex. 1): 'astron _ _ t'",
+        options: ["au (astronaut)", "ou (astronout)", "oa (astronoat)", "aw (astronawt)"],
+        correct: 0,
+        explanation: "تُكتب كلمة رائد فضاء بالحرفين au: astronaut (كراس النشاط ص 100).",
+        difficulty: "easy",
+        page: 100,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298902,
+        question: "Answer the job riddle from Activity Book Ex. 2 (p. 100): 'Who makes things with wood?'",
+        options: ["A carpenter", "A translator", "A bus driver", "An architect"],
+        correct: 0,
+        explanation: "الشخص الذي يصنع الأشياء من الخشب هو النجار (carpenter) (كراس النشاط ص 100).",
+        difficulty: "easy",
+        page: 100,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298903,
+        question: "Match the topic to its school subject (AB p. 100 Ex. 3): 'heat and light' belongs to _______.",
+        options: ["Physics", "Biology", "Geography", "Information Technology"],
+        correct: 0,
+        explanation: "موضوع الحرارة والضوء (heat and light) يرتبط بمادة الفيزياء (Physics) (كراس النشاط ص 100).",
+        difficulty: "easy",
+        page: 100,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30298904,
+        question: "Write the question for the answer (AB p. 100 Ex. 4): 'I'm going to study Maths at university.'",
+        options: [
+          "What are you going to study at university?",
+          "Where are you going to work?",
+          "When are you going to start school?",
+          "Who are you going to meet at university?"
+        ],
+        correct: 0,
+        explanation: "للسؤال عن التخصص الدراسي (Maths) بصيغة المستقبل المخطط نستخدم: ?What are you going to study at university (كراس النشاط ص 100).",
+        difficulty: "easy",
+        page: 100,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2990: {
+    currId: 3,
+    questions: [
+      {
+        id: 30299001,
+        question: "In 'Jad and Johnny – The Alps (Part 1)' (SB p. 69), what are the Alps?",
+        options: [
+          "The biggest mountain range in Europe",
+          "The longest river in Italy",
+          "A famous football stadium in Munich",
+          "An ancient stone circle in England"
+        ],
+        correct: 0,
+        explanation: "جبال الألب (The Alps) هي أكبر سلسلة جبلية في قارة أوروبا، حيث ذهب الفتيان للتزلج (كتاب الطالب ص 69).",
+        difficulty: "easy",
+        page: 69,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30299002,
+        question: "In Activity Book p. 101 (Ex. 2), what do the three ski route colours mean?",
+        options: [
+          "blue = easy / red = difficult / black = most difficult",
+          "black = easy / blue = difficult / red = most difficult",
+          "red = easy / blue = difficult / green = most difficult",
+          "yellow = easy / blue = difficult / red = most difficult"
+        ],
+        correct: 0,
+        explanation: "المسار الأزرق للسهل (easy)، والأحمر للصعب (difficult)، والأسود للأكثر صعوبة وخطورة (most difficult) (كراس النشاط ص 101).",
+        difficulty: "medium",
+        page: 101,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30299003,
+        question: "In Activity Book p. 101 (Ex. 3), what do Aziz, Jad, and Paolo say they are going to be when they are older?",
+        options: [
+          "Aziz: a bus driver / Jad: a photographer / Paolo: a ski instructor",
+          "Aziz: a pilot / Jad: a doctor / Paolo: an architect",
+          "Aziz: a carpenter / Jad: a reporter / Paolo: a vet",
+          "All three want to be professional skiers"
+        ],
+        correct: 0,
+        explanation: "ذكر عزيز أنه يريد أن يصبح سائق حافلة، وجاد مصوراً، وباولو مدرب تزلج، بينما قال جوني إنه لا يعرف بعد (كراس النشاط ص 101).",
+        difficulty: "easy",
+        page: 101,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30299004,
+        question: "Which ski route colour did Johnny say he was going to go down at first (AB p. 101 Ex. 3)?",
+        options: ["The blue route", "The red route", "The black route", "The green route"],
+        correct: 0,
+        explanation: "أراد جوني النزول في المسار الأزرق السهل، بينما اختار باولو وماركوس المسار الأحمر (كراس النشاط ص 101).",
+        difficulty: "easy",
+        page: 101,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30299005,
+        question: "At the end of the story (AB p. 101 Ex. 3), why was Johnny very surprised when he stopped at the FINISH sign?",
+        options: [
+          "Everyone congratulated him and put a gold medal around his neck for winning a race he didn't know he was in.",
+          "Jad had already skied down before him and taken his camera.",
+          "Tom told him to climb back up to the top without a ski lift.",
+          "All the other skiers were angry because he went too slowly."
+        ],
+        correct: 0,
+        explanation: "اندهش جوني عندما هنّأه الجميع وقلّدوه الميدالية الذهبية لفوزه في سباق تزلج لم يكن يعلم أنه يشارك فيه! (كراس النشاط ص 101).",
+        difficulty: "easy",
+        page: 101,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  2991: {
+    currId: 3,
+    questions: [
+      {
+        id: 30299101,
+        question: "In 'Jad and Johnny – The Alps (Part 2)' (SB p. 70), why did Jad land on his back in the snow?",
+        options: [
+          "He stayed on the ski lift to take one more photograph and tried to slide off when it was too high.",
+          "He tripped over Johnny's skis at the finish line.",
+          "He tried to ski down the steep black route too fast.",
+          "He dropped his camera from the minibus window."
+        ],
+        correct: 0,
+        explanation: "تأخر جاد في النزول من مصعد التزلج لالتقاط صورة أخيرة، وعندما حاول الانزلاق كان المصعد مرتفعاً فسقط على ظهره في الثلج دون أذى (كتاب الطالب ص 70).",
+        difficulty: "easy",
+        page: 70,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30299102,
+        question: "In Activity Book p. 125 (Ex. 2), where would a veterinarian (vet) most likely work?",
+        options: [
+          "In an animal hospital or clinic, or on a farm",
+          "In a newspaper office",
+          "At an airport",
+          "In a school classroom"
+        ],
+        correct: 0,
+        explanation: "مكان عمل الطبيب البيطري (vet) هو عيادة أو مستشفى للحيوانات أو في المزارع (كراس النشاط ص 125).",
+        difficulty: "easy",
+        page: 125,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30299103,
+        question: "Complete the grammar rule from Activity Book p. 125 (Ex. 3): 'Use \"going to\" when you know _______ what will happen.'",
+        options: ["for certain", "by mistake", "in danger", "at least"],
+        correct: 0,
+        explanation: "نستخدم (be going to) عندما نعرف على وجه اليقين (for certain) ما سيحدث أو خططنا له مسبقاً (كراس النشاط ص 125).",
+        difficulty: "medium",
+        page: 125,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30299104,
+        question: "Complete the sentence from Activity Book p. 125 (Ex. 3): 'I don't want to be a policeman because I don't want to wear a _______.'",
+        options: ["uniform", "career", "patient", "study"],
+        correct: 0,
+        explanation: "كلمة uniform تعني الزي الرسمي الموحد الذي يرتديه رجال الشرطة والطيارون (كراس النشاط ص 125).",
+        difficulty: "easy",
+        page: 125,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3001: {
+    currId: 3,
+    questions: [
+      {
+        id: 30300101,
+        question: "Match the newspaper headline (SB p. 71 / AB p. 102) to the environmental problem: 'Waste from factory pollutes town's water supply'",
+        options: [
+          "Water pollution from industrial liquid waste",
+          "Deforestation in rainforests",
+          "Air pollution from thick factory smoke",
+          "Overpopulation in crowded streets"
+        ],
+        correct: 0,
+        explanation: "يشير العنوان (نفايات المصنع تلوث إمدادات المياه) إلى مشكلة تلوث المياه بالمخلفات الصناعية (كتاب الطالب ص 71 / كراس النشاط ص 102).",
+        difficulty: "easy",
+        page: 102,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300102,
+        question: "Which is written in authentic NEWSPAPER HEADLINE style (AB p. 102 Ex. 1) for: 'The moving desert is swallowing up Iraq.'?",
+        options: [
+          "MOVING DESERT SWALLOWS UP IRAQ",
+          "The moving desert is going to swallowing Iraq.",
+          "Iraq is being swallowed by a moving desert tomorrow.",
+          "Desert that moves is in Iraq."
+        ],
+        correct: 0,
+        explanation: "عناوين الصحف تحذف أدوات التعريف (the) وأفعال الكينونة المساعدة وتستخدم المضارع البسيط لإبراز الحدث بإيجاز وقوة (كراس النشاط ص 102).",
+        difficulty: "medium",
+        page: 102,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300103,
+        question: "In Activity Book p. 103 (Ex. 2), which headline was chosen as the BEST title for the newspaper report about volunteers picking up rubbish?",
+        options: [
+          "The big clean-up",
+          "Litter",
+          "Lots of people go out picking up litter",
+          "Plastic bags in the street"
+        ],
+        correct: 0,
+        explanation: "العنوان (The big clean-up) موجز وجذاب ومطابق لأسلوب عناوين الصحف أكثر من الكلمة المفردة أو الجملة الطويلة (كراس النشاط ص 103).",
+        difficulty: "easy",
+        page: 103,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3002: {
+    currId: 3,
+    questions: [
+      {
+        id: 30300201,
+        question: "In 'How can we help?' (SB p. 72), why was Sara very upset after reading the newspaper article?",
+        options: [
+          "Because many parents in poor countries cannot afford school fees, and $100 can pay for one child for a year.",
+          "Because her school playground was closed for repairs.",
+          "Because she lost her favourite CDs and plants.",
+          "Because the headmistress cancelled the bring-and-buy sale."
+        ],
+        correct: 0,
+        explanation: "تأثرت سارة لأن الكثير من الأطفال يُحرمون من التعليم لعدم قدرة أهلهم على دفع الرسوم، في حين يكفي 100 دولار لتعليم طفل عاماً كاملاً (كتاب الطالب ص 72).",
+        difficulty: "easy",
+        page: 72,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30300202,
+        question: "Complete with 'should' or 'must' (AB p. 104 Ex. 2): 'You _______ wear a seat belt on a plane when it is taking off and landing.'",
+        options: ["must", "should", "might", "may"],
+        correct: 0,
+        explanation: "ربط حزام الأمان عند إقلاع الطائرة وهبوطها قانون سلامة إلزامي وحتمي، لذا نستخدم must (كراس النشاط ص 104).",
+        difficulty: "medium",
+        page: 104,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300203,
+        question: "In Activity Book p. 104 (Ex. 3), what are Suhad, Wisal, and Widad bringing to the bring-and-buy sale on Monday at 4 o'clock?",
+        options: [
+          "Suhad: a camera / Wisal: books / Widad: a lovely doll",
+          "Suhad: cakes / Wisal: plants / Widad: CDs",
+          "Suhad: clothes / Wisal: flowers / Widad: a board game",
+          "Suhad: pencils / Wisal: footballs / Widad: posters"
+        ],
+        correct: 0,
+        explanation: "بحسب المقطع الصوتي (Track 53)، ستحضر سهاد كاميرا، ووصال كتباً، ووداد دمية جميلة للسوق الخيري يوم الإثنين الساعة 4 (كراس النشاط ص 104).",
+        difficulty: "medium",
+        page: 104,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3003: {
+    currId: 3,
+    questions: [
+      {
+        id: 30300301,
+        question: "According to Lesson 3 (AB p. 106 Ex. 1), why are the snow leopard and the mountain ibex in danger?",
+        options: [
+          "The snow leopard is hunted for its fur, and the ibex is hunted for its horns.",
+          "Both animals are hunted only for their oil.",
+          "People are draining water from high mountain tops.",
+          "Their coats are bright gold in colour."
+        ],
+        correct: 0,
+        explanation: "يُصاد نمر الثلوج من أجل فرائه الثمين (fur)، ويُصاد الوعل الجبلي من أجل قرونه الطويلة (horns) (كراس النشاط ص 106).",
+        difficulty: "easy",
+        page: 106,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300302,
+        question: "Read the true/false statement about blue whales (AB p. 106 Ex. 4): 'People are still allowed to hunt blue whales.'",
+        options: [
+          "False — blue whales are now protected.",
+          "True — they are hunted every summer.",
+          "True — only in the Arctic Ocean.",
+          "False — because blue whales live in mountain forests."
+        ],
+        correct: 0,
+        explanation: "الجملة خطأ (False)؛ فقد ذكرت الصفحة 73 أن الحيتان الزرقاء صيدت سابقاً من أجل زيتها لكنها الآن محمية (Now they're protected) (كراس النشاط ص 106).",
+        difficulty: "easy",
+        page: 106,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3004: {
+    currId: 3,
+    questions: [
+      {
+        id: 30300401,
+        question: "Match the animals to their natural habitat (AB p. 108 Ex. 1): Which animals live in WETLANDS?",
+        options: [
+          "pelican and otter",
+          "camel and fennec fox",
+          "Arctic fox and seal",
+          "llama and mountain goat"
+        ],
+        correct: 0,
+        explanation: "طائر البجع (pelican) وكلب الماء/القضاعة (otter) يعيشان في الأراضي الرطبة والأهوار (wetlands) (كراس النشاط ص 108).",
+        difficulty: "easy",
+        page: 108,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300402,
+        question: "Which animal from Activity Book Ex. 2 (p. 109) is described here: 'Their fur turns white, so they can hide in the snow.'?",
+        options: ["Arctic fox", "fennec fox", "camel", "pelican"],
+        correct: 0,
+        explanation: "الثعلب القطبي (Arctic fox) يتحول فراؤه إلى الأبيض شتاءً ليختبئ وسط الثلوج (كراس النشاط ص 109).",
+        difficulty: "easy",
+        page: 109,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300403,
+        question: "Which animal is described in Activity Book Ex. 2 (p. 109): 'They can live in very dry places because they store food and water in their humps.'?",
+        options: ["camel", "orca", "otter", "mountain goat"],
+        correct: 0,
+        explanation: "الجمل (camel) يخزن الطاقة في سنامه ويتكيف مع البيئات الصحراوية الجافة (كراس النشاط ص 109).",
+        difficulty: "easy",
+        page: 109,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300404,
+        question: "Choose the grammatically CORRECT way to disagree politely in Lesson 4 (SB p. 74 / AB p. 109):",
+        options: [
+          "I disagree. I think you're wrong.",
+          "I am disagree. You are mistake.",
+          "I not agree with you.",
+          "I disagreeing with this."
+        ],
+        correct: 0,
+        explanation: "نستخدم الفعل المجرد I disagree (بدون am) أو العبارة I think you're wrong للتعبير عن عدم الاتفاق (كتاب الطالب ص 74 / كراس النشاط ص 109).",
+        difficulty: "medium",
+        page: 109,
+        activityBook: true,
+        source: "practice"
+      }
+    ]
+  },
+  3005: {
+    currId: 3,
+    questions: [
+      {
+        id: 30300501,
+        question: "In 'Please keep the rivers clean' (SB p. 75 / AB p. 110 Ex. A), which paragraph matches the topic 'Water pollution in rivers'?",
+        options: ["Paragraph 2", "Paragraph 1", "Paragraph 3", "Paragraph 4"],
+        correct: 0,
+        explanation: "الفقرة الثانية تتحدث عن تلوث نهري دجلة والفرات بمياه الصرف والنفايات والفضلات الصناعية وأضراره على الحياة البرية والصحة (كراس النشاط ص 110).",
+        difficulty: "easy",
+        page: 110,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300502,
+        question: "Which three buildings are mentioned in Activity Book Ex. 1 (p. 110) as creating sewage and waste in Iraq's rivers?",
+        options: [
+          "Factories, hospitals, and power stations",
+          "Schools, libraries, and museums",
+          "Supermarkets, hotels, and bookshops",
+          "Airports, cinemas, and sports centres"
+        ],
+        correct: 0,
+        explanation: "تُلقى النفايات والمخلفات السائلة في الأنهار من المصانع والمستشفيات ومحطات توليد الطاقة (كراس النشاط ص 110).",
+        difficulty: "medium",
+        page: 110,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300503,
+        question: "According to Lesson 5 (AB p. 110 Ex. 1), what are two things people can do to help clean up Iraq's rivers?",
+        options: [
+          "Stop littering and form volunteer teams to pick up rubbish along the riverbanks",
+          "Drain all the water out of the rivers into the desert",
+          "Build more chemical factories beside the water",
+          "Stop fishing and swimming permanently"
+        ],
+        correct: 0,
+        explanation: "من أبرز الحلول التوقف عن رمي القمامة وتشكيل فرق تطوعية لتنظيف ضفاف الأنهار والضغط لوقف تصريف المخلفات (كراس النشاط ص 110).",
+        difficulty: "easy",
+        page: 110,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300504,
+        question: "In the school magazine article 'THE RIVERBANK NEEDS OUR HELP!' (AB p. 111 Ex. 3), what is the purpose of the school meeting?",
+        options: [
+          "To organize a volunteer group to pick up litter regularly and share ideas to keep the river clean",
+          "To sell old school books and toys to raise $100",
+          "To plan a trip to the mountains in northern Iraq",
+          "To build a new swimming pool inside the school"
+        ],
+        correct: 0,
+        explanation: "الهدف من الاجتماع هو تنظيم فريق متطوعين لجمع النفايات دورياً ومشاركة الأفكار لحماية النهر وعودة الطيور والأسماك (كراس النشاط ص 111).",
+        difficulty: "easy",
+        page: 111,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300505,
+        question: "Why did a student at the riverbank clean-up meeting say 'We need to wear gloves and a mask.' (AB p. 111 Ex. 5)?",
+        options: [
+          "To protect our hands and health from sharp objects, germs, and dirty rubbish",
+          "Because the weather at the riverbank is always freezing snow",
+          "To look like firefighters putting out a fire",
+          "So nobody recognises us in the before-and-after photos"
+        ],
+        correct: 0,
+        explanation: "ارتداء القفازات والكمامة ضروري للوقاية من الجروح والملوثات والجراثيم أثناء تنظيف النفايات (كراس النشاط ص 111).",
+        difficulty: "easy",
+        page: 111,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3006: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30300601,
+        question: "According to the scientist in 'A warmer world' (SB p. 76 / AB p. 112), why does driving cars make the world warmer?",
+        options: [
+          "Cars burn fuel and produce gases that trap heat in the Earth's atmosphere.",
+          "Cars reflect sunlight directly onto the polar ice caps.",
+          "Car tyres melt the snow on mountain roads.",
+          "Cars use up all the oxygen in the rivers."
+        ],
+        correct: 0,
+        explanation: "حرق الوقود في السيارات والمصانع ينتج غازات تحبس الحرارة في الغلاف الجوي للأرض (كتاب الطالب ص 76 / كراس النشاط ص 112).",
+        difficulty: "easy",
+        page: 112,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300602,
+        question: "According to the interview (AB p. 112 Ex. 1), why will the sea level rise if the world gets warmer?",
+        options: [
+          "Because the polar ice caps will melt into the sea",
+          "Because there will be wetter summers and colder winters",
+          "Because factories will pump river water into the oceans",
+          "Because farmland will turn into forests"
+        ],
+        correct: 0,
+        explanation: "ارتفاع الحرارة يؤدي إلى ذوبان القمم الجليدية، فينتج ماء إضافي يرفع مستوى سطح البحر ويهدد بعض الأراضي بالغرق (كراس النشاط ص 112).",
+        difficulty: "easy",
+        page: 112,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300603,
+        question: "What might happen to hot countries like Iraq if the world carries on getting warmer (SB p. 76 / AB p. 112)?",
+        options: [
+          "There may be less rain, hotter summers, and some farmland might become desert.",
+          "Summers will become much cooler and wetter all year.",
+          "New polar ice caps will form in the south.",
+          "All deserts will automatically turn into rainforests."
+        ],
+        correct: 0,
+        explanation: "حذر العالم من أن بعض البلدان الحارة قد تشهد صيفاً أشد حرارة وأمطاراً أقل وقد تتحول بعض الأراضي الزراعية إلى صحراء (كراس النشاط ص 112 / كتاب الطالب ص 76).",
+        difficulty: "medium",
+        page: 112,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300604,
+        question: "According to the grammar box on SB p. 76, what is the difference between 'may' and 'might'?",
+        options: [
+          "Both talk about present or future possibility, and 'might' is less certain than 'may'.",
+          "'May' is used only for the past, while 'might' is used for the present.",
+          "'Might' expresses 100% obligation like 'must'.",
+          "'May' is followed by 'to + verb', while 'might' is followed by '-ing'."
+        ],
+        correct: 0,
+        explanation: "تُستخدم may و might لبيان الاحتمال في الحاضر أو المستقبل، ويكون الاحتمال مع might أقل تأكيداً من may (كتاب الطالب ص 76).",
+        difficulty: "medium",
+        page: 76,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30300605,
+        question: "Put the words in the correct order (AB p. 112 Ex. 2): 'might / There / life / on / Mars / be'",
+        options: [
+          "There might be life on Mars.",
+          "There be might life on Mars.",
+          "Might there life be on Mars.",
+          "Life on Mars might there be."
+        ],
+        correct: 0,
+        explanation: "الترتيب الصحيح هو: There + الفعل الناقص might + المصدر be + التكملة (life on Mars) (كراس النشاط ص 112).",
+        difficulty: "easy",
+        page: 112,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300606,
+        question: "Put the words in the correct order (AB p. 112 Ex. 2): 'pass / might / study, / If / you / not / don't / you'",
+        options: [
+          "If you don't study, you might not pass.",
+          "If you study, you don't might not pass.",
+          "You might pass if you not don't study.",
+          "If don't you study, you not might pass."
+        ],
+        correct: 0,
+        explanation: "تبدأ جملة الشرط بـ If + مضارع بسيط منفي (If you don't study,) ثم جواب الشرط بالاحتمال المنفي (you might not pass.) (كراس النشاط ص 112).",
+        difficulty: "medium",
+        page: 112,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300607,
+        question: "Put the words in the correct order (AB p. 112 Ex. 2): 'with / to / be / homework / your / able / I / help / you / may'",
+        options: [
+          "I may be able to help you with your homework.",
+          "I may able to be help you with your homework.",
+          "You may be able to help I with your homework.",
+          "I be may able to help with your homework you."
+        ],
+        correct: 0,
+        explanation: "الترتيب السليم هو: الفاعل (I) + (may be able to) + المصدر (help you with your homework) (كراس النشاط ص 112).",
+        difficulty: "medium",
+        page: 112,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3007: {
+    currId: 3,
+    questions: [
+      {
+        id: 30300701,
+        question: "In Activity Book p. 114 (Ex. 1), why did Tamara waste food on her plate, and what did her father advise her?",
+        options: [
+          "She took too much food; her father told her to think of hungry people around the world next time.",
+          "She didn't like vegetables; her father told her to eat crisps instead.",
+          "She had a toothache; her father told her to go to the dentist.",
+          "She wanted to feed the birds in the garden."
+        ],
+        correct: 0,
+        explanation: "أخذت تمارا طعاماً أكثر من حاجتها، فنصحها والدها أن تتذكر الجياع في العالم في المرة القادمة وألا تسرف في الطعام (كراس النشاط ص 114).",
+        difficulty: "easy",
+        page: 114,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300702,
+        question: "Why did James's mother tell him to turn the water tap off while brushing his teeth (AB p. 114 Ex. 1)?",
+        options: [
+          "Because they may not always have plenty of water",
+          "Because the tap was broken and leaking onto the floor",
+          "Because brushing teeth takes less than ten seconds",
+          "Because cold water is bad for his teeth"
+        ],
+        correct: 0,
+        explanation: "نبهت والدة جيمس ابنها إلى ضرورة إغلاق الصنبور لأن الماء قد لا يبقى متوفراً بكثرة دائماً (كراس النشاط ص 114).",
+        difficulty: "easy",
+        page: 114,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300703,
+        question: "In Activity Book p. 114 (Ex. 1), what did Kamal tell Nasser when Nasser left all the lights blazing?",
+        options: [
+          "To switch most of the lights off and not waste electricity ('Waste not, want not!')",
+          "To buy more lamps for the hallway",
+          "To open all the windows during the daytime",
+          "To leave the lights on all night for safety"
+        ],
+        correct: 0,
+        explanation: "طلب كمال من ناصر إطفاء معظم المصابيح وعدم هدر الكهرباء مردداً المثل: Waste not, want not! (كراس النشاط ص 114).",
+        difficulty: "easy",
+        page: 114,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300704,
+        question: "What does the English saying 'Waste not, want not!' (AB p. 114 Ex. 2) teach us?",
+        options: [
+          "If we do not waste resources like food, water, and electricity, we will not lack them later.",
+          "We should throw away old things whenever we want new ones.",
+          "Saving energy is only important in winter.",
+          "It does not matter how much water we leave running."
+        ],
+        correct: 0,
+        explanation: "يعني المثل الإنجليزي (Waste not, want not) أنه من لا يسرف ولا يبذّر الموارد فلن يفتقر إليها أو يحتاجها مستقبلاً (كراس النشاط ص 114).",
+        difficulty: "medium",
+        page: 114,
+        activityBook: true,
+        source: "practice"
+      }
+    ]
+  },
+  3008: {
+    currId: 3,
+    questions: [
+      {
+        id: 30300801,
+        question: "According to 'The moving desert' (SB p. 78 / AB p. 116), what are the main causes of the moving desert in Iraq?",
+        options: [
+          "Sand storms, low rainfall, tree cutting, burning oil wells, and draining the marshes",
+          "Heavy rainfall, floods, and planting too many green belts",
+          "Cold Arctic winds and melting polar ice caps",
+          "Too many parks and clean rivers in cities"
+        ],
+        correct: 0,
+        explanation: "تشمل أسباب التصحر وزحف الرمال في العراق العواصف الرملية وقلة الأمطار وقطع الأشجار وحرق آبار النفط وتجفيف الأهوار (كتاب الطالب ص 78 / كراس النشاط ص 116).",
+        difficulty: "easy",
+        page: 78,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30300802,
+        question: "Match the word from 'The moving desert' to its definition (AB p. 116 Ex. 1): 'able to support plants and crops' is _______.",
+        options: ["fertile", "drained", "desert", "challenge"],
+        correct: 0,
+        explanation: "الصفة fertile تعني «خصب» أي قادر على إنبات النباتات والمحاصيل الزراعية (كراس النشاط ص 116).",
+        difficulty: "easy",
+        page: 116,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300803,
+        question: "According to Activity Book Ex. 2 (p. 116), what is the best way to stop the desert moving in Iraq?",
+        options: [
+          "Planting 'green belt' projects of trees and vegetation (such as in west Al Anbar and west Karbala)",
+          "Draining more wetlands and marshes",
+          "Cutting down old palm trees along rivers",
+          "Building wider roads across sand dunes"
+        ],
+        correct: 0,
+        explanation: "أفضل طريقة لوقف زحف الصحراء هي إنشاء الأحزمة الخضراء (green belts) وزراعة الأشجار كما بدأ في غرب الأنبار وغرب كربلاء (كراس النشاط ص 116).",
+        difficulty: "easy",
+        page: 116,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300804,
+        question: "What good news is reported about Iraq's southern marshes (AB p. 116 Ex. 2)?",
+        options: [
+          "Fresh water now flows back into some dry areas, and wildlife is beginning to return.",
+          "The marshes were permanently drained in 2020.",
+          "All the marshes have turned into sandy deserts.",
+          "No birds or fish can live in the marshes anymore."
+        ],
+        correct: 0,
+        explanation: "تتدفق المياه العذبة الآن مجدداً إلى بعض مناطق الأهوار التي جُففت في التسعينيات وبدأت الحياة البرية بالعودة إليها (كراس النشاط ص 116).",
+        difficulty: "easy",
+        page: 116,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300805,
+        question: "In the newspaper article about Jadev Payeng (AB p. 117 Ex. 3), why did the villagers say he was 'crazy' at first?",
+        options: [
+          "Because he started planting trees alone on a dry, barren sandbar until it became a huge forest",
+          "Because he cut down every tree in his village",
+          "Because he refused to water young saplings",
+          "Because he tried to swim across the ocean"
+        ],
+        correct: 0,
+        explanation: "ظن القرويون أن جاديف مجنون لأنه زرع الأشجار وحيداً على ضفة رملية جرداء، لكنه نجح في تحويلها إلى غابة كاملة غنية بالحياة البرية (كراس النشاط ص 117).",
+        difficulty: "medium",
+        page: 117,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3009: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30300901,
+        question: "Fill in the missing letters to spell the environmental word correctly (AB p. 118 Ex. 1): 'pol _ u _ _ on'",
+        options: [
+          "l, ti (pollution)",
+          "t, si (potsion)",
+          "l, sh (polushon)",
+          "r, ti (porution)"
+        ],
+        correct: 0,
+        explanation: "تُكتب كلمة التلوث بحرفي L و المقطع ti: pollution (كراس النشاط ص 118).",
+        difficulty: "easy",
+        page: 118,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300902,
+        question: "Complete the First Conditional sentence from Activity Book Ex. 2 (p. 118): 'If the ice caps _______, the sea level will _______.'",
+        options: ["melt / rise", "rise / melt", "hunted / disappear", "waste / drop"],
+        correct: 0,
+        explanation: "إذا ذابت القمم الجليدية (melt) سيرتفع مستوى سطح البحر (rise) (كراس النشاط ص 118).",
+        difficulty: "easy",
+        page: 118,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300903,
+        question: "Write the newspaper headline as a full grammatical sentence (AB p. 118 Ex. 3): 'Two killed in hotel fire'",
+        options: [
+          "Two people were killed in a hotel fire.",
+          "Two people are killing in hotel fire.",
+          "Two was killed in the hotel fire.",
+          "A hotel fire were killed two people."
+        ],
+        correct: 0,
+        explanation: "عند تحويل العنوان إلى جملة تامة نعيد الاسم المحذوف (people) وفعل الكينونة في الماضي الجمع (were killed) وأداة التنكير (a) (كراس النشاط ص 118).",
+        difficulty: "medium",
+        page: 118,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300904,
+        question: "Complete the sentence with 'should' or 'must' (AB p. 118 Ex. 4): 'A mechanic _______ know how to repair a car.'",
+        options: ["must", "shouldn't", "might not", "may not"],
+        correct: 0,
+        explanation: "معرفة إصلاح السيارات شرط أساسي وضروري لعمل الميكانيكي، لذا نستخدم must (كراس النشاط ص 118).",
+        difficulty: "easy",
+        page: 118,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30300905,
+        question: "In Unit 7 Round up (SB p. 79), what language function is shown in: 'I have some CDs. I'll bring these.'?",
+        options: [
+          "Making an offer",
+          "Expressing disagreement",
+          "Describing a past habit",
+          "Giving a negative imperative"
+        ],
+        correct: 0,
+        explanation: "تُستخدم صيغة (I'll + الفعل المجرد) لتقديم عرض ومبادرة طوعية للمساعدة (Making offers) (كتاب الطالب ص 79).",
+        difficulty: "easy",
+        page: 79,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  3010: {
+    currId: 3,
+    questions: [
+      {
+        id: 30301001,
+        question: "In 'The Eiffel Tower' (SB p. 81 / AB p. 119), why couldn't Jad and Johnny see the view of Paris from the top of the tower?",
+        options: [
+          "The top was so crowded that people pushed them straight back into the lift before they saw anything.",
+          "The Eiffel Tower lift was closed for repairs.",
+          "Thick fog hid the whole city below.",
+          "The guard refused to let them enter the lift."
+        ],
+        correct: 0,
+        explanation: "بسبب الازدحام الشديد في قمة برج إيفل استدار الحشد فدفعهم مباشرة نحو المصعد ليبدأ النزول قبل أن يشاهدوا المنظر (كتاب الطالب ص 81 / كراس النشاط ص 119).",
+        difficulty: "easy",
+        page: 81,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30301002,
+        question: "When Jad looked at the photos he took at the top of the Eiffel Tower (SB p. 81 / AB p. 119), what was actually in them?",
+        options: [
+          "Only the back of Johnny's head!",
+          "A clear view of Big Ben and the River Thames",
+          "A panoramic photo for the magazine cover",
+          "Tom driving the minibus below"
+        ],
+        correct: 0,
+        explanation: "ضحك جاد عندما اكتشف أن كل ما التقطته الكاميرا وسط الزحام هو مؤخرة رأس جوني فقط! (كراس النشاط ص 119).",
+        difficulty: "easy",
+        page: 119,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30301003,
+        question: "Read the true/false statement (AB p. 119 Ex. 2): 'Jad lies to a guard so they can jump the queue.'",
+        options: [
+          "True — Jad tells the guard he is a famous photographer and his friends are journalists.",
+          "False — they waited politely at the back of the queue for three hours.",
+          "False — Tom bought VIP tickets for everyone.",
+          "True — Jad told the guard they were famous footballers."
+        ],
+        correct: 0,
+        explanation: "الجملة صحيحة (True)؛ فقد ادّعى جاد للحارس أنه مصور مشهور وأصدقاءه صحفيون ليتجاوزوا الطابور الطويل (كراس النشاط ص 119).",
+        difficulty: "medium",
+        page: 119,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30301004,
+        question: "Read the true/false statement (AB p. 119 Ex. 2): 'Johnny is woken up by the video call.'",
+        options: [
+          "False — Marcus (in the USA) was woken up at 7 a.m., not Johnny.",
+          "True — Johnny was still asleep at midnight in England.",
+          "True — Jad called him at 5:15 a.m.",
+          "False — Paolo missed the video call completely."
+        ],
+        correct: 0,
+        explanation: "الجملة خطأ (False)؛ لأن ماركوس في الولايات المتحدة هو من استيقظ على مكالمة الفيديو الساعة السابعة صباحاً بسبب فرق التوقيت (كراس النشاط ص 119).",
+        difficulty: "medium",
+        page: 119,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30301005,
+        question: "Why did all the boys laugh and shout 'Use your hands!' to Johnny at the very end of the story (AB p. 119)?",
+        options: [
+          "Because Johnny dropped his phone while laughing during their video call, reminding them of the football match in Munich.",
+          "Because Johnny was trying to climb the Eiffel Tower without holding on.",
+          "Because Johnny forgot how to hold his camera in Venice.",
+          "Because Johnny was playing goalkeeper in Paris."
+        ],
+        correct: 0,
+        explanation: "أوقع جوني هاتفه من كثرة الضحك أثناء مكالمة الفيديو، فذكّروه بعبارة ماركوس الشهيرة في ميونيخ: 'Use your hands!' (كراس النشاط ص 119).",
+        difficulty: "easy",
+        page: 119,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3011: {
+    currId: 3,
+    questions: [
+      {
+        id: 30301101,
+        question: "What are the three environmental 'R' words highlighted in Project 4 'Turning Trash into Treasure!' (SB p. 82)?",
+        options: [
+          "REUSE, REDUCE, RECYCLE",
+          "REPAIR, REMOVE, REFUSE",
+          "REPORT, READ, REWRITE",
+          "REMEMBER, RUN, REST"
+        ],
+        correct: 0,
+        explanation: "القواعد الثلاث للحد من النفايات في المشروع الرابع هي: إعادة الاستخدام (REUSE)، وتقليل الاستهلاك (REDUCE)، وإعادة التدوير (RECYCLE) (كتاب الطالب ص 82).",
+        difficulty: "easy",
+        page: 82,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30301102,
+        question: "In Project 4 (SB p. 85), what four items do you need to make a new pencil case from recycled rubbish?",
+        options: [
+          "Two plastic bottles, a fastener, scissors, and glue",
+          "A cardboard tube, string, and paint",
+          "Plastic cups and paper clips",
+          "Old newspapers, wool, and buttons"
+        ],
+        correct: 0,
+        explanation: "لصنع حافظة أقلام معاد تدويرها تحتاج إلى قنينتين بلاستيكيتين وسحّاب/مشبك (fastener) ومقص وصمغ (كتاب الطالب ص 85).",
+        difficulty: "easy",
+        page: 85,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30301103,
+        question: "In the Beach Cleanup activity (AB p. 126 Ex. 1), why was Jamal grumpy about picking up rubbish on the beach?",
+        options: [
+          "Because they didn't put the rubbish there and he came to the beach to enjoy himself, not to work.",
+          "Because there were no plastic bags on the beach.",
+          "Because Yassir refused to help him collect the cans.",
+          "Because he had a bad headache and wanted to go home."
+        ],
+        correct: 0,
+        explanation: "تذمر جمال لأنه لم يرمِ القمامة بنفسه وجاء إلى الشاطئ للاستمتاع بوقته لا للعمل، لكن ياسر شجّعه على التعاون (كراس النشاط ص 126).",
+        difficulty: "easy",
+        page: 126,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30301104,
+        question: "Match the definition from Activity Book p. 126 (Ex. 2) to the word: 'the natural environment of animals and plants'",
+        options: ["habitat", "factory", "headline", "population"],
+        correct: 0,
+        explanation: "البيئة الطبيعية التي تعيش فيها الحيوانات والنباتات تُسمى الموطن الطبيعي (habitat) (كراس النشاط ص 126).",
+        difficulty: "easy",
+        page: 126,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  // =========================================================================
+  // Unit 8: Review 2 (Chapter 197 — Lessons 3021..3025)
+  // =========================================================================
+  3021: {
+    currId: 3,
+    questions: [
+      {
+        id: 30302101,
+        question: "In the radio news report about the Castle Street house fire (AB p. 120 Ex. 2), where did the firefighters find Mrs Sarah Brown's two daughters?",
+        options: [
+          "In the bathroom, which probably saved their lives.",
+          "In the front garden with Mr Sam White.",
+          "Inside their bedroom at the back of the house.",
+          "At Mr Brown's night workplace."
+        ],
+        correct: 0,
+        explanation: "وجد رجال الإطفاء الطفلتين (آن وكيت) في الحمام وليس في غرفة نومهما، وهو ما أسهم في إنقاذ حياتهما (كراس النشاط ص 120 / نص الاستماع ص 107).",
+        difficulty: "medium",
+        page: 120,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302102,
+        question: "According to the interview with Kamal Mustafa (AB p. 120 Ex. 3), what did he do in Haditha after finishing university, and what subject does he teach now?",
+        options: [
+          "He worked as a volunteer teacher for a year, and now he teaches Computers / IT in Al Anbar.",
+          "He studied History at college, and now he teaches Geography in Ramadi.",
+          "He was a firefighter for five years, and now he teaches Maths at university.",
+          "He ran a café in town, and now he teaches English part-time."
+        ],
+        correct: 0,
+        explanation: "عمل كمال مصطفى معلماً متطوعاً في حديثة لمدة سنة، ويدرّس الآن مادة الحاسوب (Computers) في الأنبار منذ خمس سنوات (كراس النشاط ص 120).",
+        difficulty: "medium",
+        page: 120,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3022: {
+    currId: 3,
+    questions: [
+      {
+        id: 30302201,
+        question: "In the Word Tree puzzle on Activity Book p. 121 (Ex. 3), when you solve the nine clues (Leopard, Desert, Ice, Mechanic, Uniform, Carpenter, Litter, Coach, Dentist), what hidden job appears down the middle column?",
+        options: [
+          "ARCHITECT (a person who designs buildings)",
+          "JOURNALIST (a person who writes news articles)",
+          "FIREFIGHTER (a person who puts out fires)",
+          "SECRETARY (a person who answers office phones)"
+        ],
+        correct: 0,
+        explanation: "الحروف الوسطى للكلمات التسع في شجرة الكلمات بالترتيب تُكوّن كلمة ARCHITECT (مهندس معماري) (كراس النشاط ص 121).",
+        difficulty: "medium",
+        page: 121,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302202,
+        question: "Which vocabulary word from the Word Tree (AB p. 121 Ex. 3) matches the clue 'Another word for rubbish'?",
+        options: ["litter", "uniform", "desert", "trophy"],
+        correct: 0,
+        explanation: "في تمرين شجرة الكلمات (3g)، الكلمة المرادفة لـ rubbish (القمامة/النفايات) هي litter (كراس النشاط ص 121).",
+        difficulty: "easy",
+        page: 121,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3023: {
+    currId: 3,
+    questions: [
+      {
+        id: 30302301,
+        question: "In 'A HIGH-FLYING JOB' (SB p. 88), why did Muhammad do extra work in English in his spare time?",
+        options: [
+          "Because English is the 'language of the air' and he needed it with Maths to become a pilot.",
+          "Because he wanted to move to Australia to study sea animals.",
+          "Because his father asked him to work in a hotel.",
+          "Because he failed his final school exams and had to repeat the year."
+        ],
+        correct: 0,
+        explanation: "اجتهد محمد في اللغة الإنجليزية والرياضيات لأن الإنجليزية تُعد «لغة الطيران» (language of the air) وتأهّل بها لكلية الطيران في ألمانيا (كتاب الطالب ص 88).",
+        difficulty: "easy",
+        page: 88,
+        activityBook: false,
+        source: "exercise"
+      },
+      {
+        id: 30302302,
+        question: "In the reading passage 'My hobby' (AB p. 122 Ex. 1–2), what surprised the writer when the first baby goldfish arrived?",
+        options: [
+          "They were black, before changing colour to gold as they grew older.",
+          "They jumped out of the bowl and lived in the garden.",
+          "They grew to five metres long inside the small bowl.",
+          "They refused to eat anything except plants and stones."
+        ],
+        correct: 0,
+        explanation: "تفاجأ الكاتب بأن صغار السمك الذهبي تولد سوداء اللون ثم يتغير لونها مع التقدم في العمر (كراس النشاط ص 122).",
+        difficulty: "medium",
+        page: 122,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302303,
+        question: "According to 'My hobby' (AB p. 122 Ex. 2), what is the writer's favourite fish and where did he go to see it in the wild?",
+        options: [
+          "The great white shark — he travelled to Australia.",
+          "The silver goldfish — he travelled to Cairo.",
+          "The blue dolphin — he travelled to Italy.",
+          "The river salmon — he travelled to Germany."
+        ],
+        correct: 0,
+        explanation: "سمكة الكاتب المفضلة هي القرش الأبيض الكبير (the great white shark)، وقد سافر إلى أستراليا لرؤيتها في الطبيعة (كراس النشاط ص 122).",
+        difficulty: "easy",
+        page: 122,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302304,
+        question: "In 'My hobby' vocabulary matching (AB p. 122 Ex. 2g), what does the word 'aquarium' mean?",
+        options: [
+          "a glass home for fish",
+          "not cheap",
+          "a ship that carries tourists",
+          "a rocky desert mountain"
+        ],
+        correct: 0,
+        explanation: "معنى كلمة aquarium في التمرين هو (حوض زجاجي للأسماك: a glass home for fish)، أما expensive فتعني not cheap (كراس النشاط ص 122).",
+        difficulty: "easy",
+        page: 122,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3024: {
+    currId: 3,
+    questions: [
+      {
+        id: 30302401,
+        question: "According to Writing tip 9 – Grammar (SB p. 89), which time words help you check whether you are writing in the past, present, or future?",
+        options: [
+          "yesterday, last week, tomorrow, now",
+          "polite, helpful, delicious, awful",
+          "always, usually, often, never only",
+          "headline, editor, photographer, print"
+        ],
+        correct: 0,
+        explanation: "ينصح الكتاب في المهارة التاسعة بمراجعة ظروف الزمن مثل yesterday و last week و tomorrow و now للتحقق من صيغة الفعل المناسبة (كتاب الطالب ص 89).",
+        difficulty: "easy",
+        page: 89,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30302402,
+        question: "Complete the first two sentences from Activity Book p. 123 (Ex. C): 'I live in Ranya, but my best friend _____ in Sulaymaniyah. His family _____ there last year.'",
+        options: [
+          "lives / moved",
+          "live / moving",
+          "lived / moves",
+          "living / will move"
+        ],
+        correct: 0,
+        explanation: "مع الفاعل المفرد الغائب (my best friend) نستخدم المضارع البسيط (lives)، ومع ظرف الماضي (last year) نستخدم الماضي البسيط (moved) (كراس النشاط ص 123).",
+        difficulty: "medium",
+        page: 123,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302403,
+        question: "In the punctuation exercise on Activity Book p. 123 (Ex. B), how should 'but what about history' be corrected inside the mother's direct speech?",
+        options: [
+          "\"but what about History?\" (capital H for History as a school subject, and a question mark at the end)",
+          "\"But what about history.\" (capital B after comma and a full stop)",
+          "\"but what about history!\" (lowercase history and an exclamation mark)",
+          "\"but, what about History\" (comma after but and no ending mark)"
+        ],
+        correct: 0,
+        explanation: "تُكتب أسماء المواد الدراسية مثل History بحرف كبير وتُختم الجملة الاستفهامية بعلامة استفهام (?) داخل علامتي التنصيص (كراس النشاط ص 123).",
+        difficulty: "medium",
+        page: 123,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  3025: {
+    currId: 3,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 30302501,
+        question: "Complete the question from Activity Book p. 127 (Ex. 1a): 'Have you ever _____ (see) a leopard in the wild?'",
+        options: ["seen", "saw", "seeing", "see"],
+        correct: 0,
+        explanation: "في صيغة المضارع التام للسؤال عن التجارب مع Have you ever نستخدم التصريف الثالث للفعل وهو seen (كراس النشاط ص 127).",
+        difficulty: "easy",
+        page: 127,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302502,
+        question: "Complete the sentence from Activity Book p. 127 (Ex. 1d): 'I used to _____ photographs of birds, but now I _____ time.'",
+        options: [
+          "take / don't have",
+          "took / didn't have",
+          "taking / haven't",
+          "takes / am not having"
+        ],
+        correct: 0,
+        explanation: "يأتي بعد used to فعل مصدر مجرد (take)، بينما يدل now على عادة حالية منفية في المضارع البسيط (don't have) (كراس النشاط ص 127).",
+        difficulty: "medium",
+        page: 127,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302503,
+        question: "Choose the sentence from Activity Book p. 127 (Ex. 2) where 'must' expresses an essential rule or requirement rather than polite advice:",
+        options: [
+          "Police officers must wear their uniform when they are at work.",
+          "People must think of their neighbours and not play loud music.",
+          "You should study at university only if you feel bored.",
+          "People mustn't listen politely to their friends."
+        ],
+        correct: 0,
+        explanation: "تُستخدم must للأنظمة والواجبات الإلزامية الرسمية مثل ارتداء الزي الرسمي للشرطة، بينما تُستخدم should للنصيحة والذوق العام (كراس النشاط ص 127).",
+        difficulty: "medium",
+        page: 127,
+        activityBook: true,
+        source: "exercise"
+      },
+      {
+        id: 30302504,
+        question: "Rewrite the sentence from Activity Book p. 127 (Ex. 3c) in the passive form: 'People send most messages by email today.'",
+        options: [
+          "Most messages are sent by email today.",
+          "Most messages were send by email today.",
+          "Most messages is sent by email today.",
+          "Email today is sending most messages."
+        ],
+        correct: 0,
+        explanation: "المفعول به الجمع (Most messages) يأخذ are مع التصريف الثالث sent لتكوين المبني للمجهول في المضارع البسيط (كراس النشاط ص 127).",
+        difficulty: "medium",
+        page: 127,
+        activityBook: true,
+        source: "exercise"
+      }
+    ]
+  },
+  // =========================================================================
+  // Listening Transcripts (Chapter 198 — Lessons 311, 312)
+  // Self-contained: every question includes its short transcript excerpt directly in the stem.
+  // =========================================================================
+  311: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031101,
+        question: "Read the transcript excerpt (SB p. 90, Unit 1): \"Layth: We'll need an editor. Mazin, you're good at English. Why don't you be the editor? ... Usama: Mazin is really good at English, and he's good at telling people what to do. Mazin: Oh, all right then. I'll be the editor.\" Why do Layth and Usama choose Mazin as editor?",
+        options: [
+          "Because he is good at English and good at telling people what to do.",
+          "Because he already owns a camera and takes the best photos.",
+          "Because he has worked at Pizza Cabin for ten years.",
+          "Because he has already written the girls' school magazine."
+        ],
+        correct: 0,
+        explanation: "في نص الاستماع (ص 90) يختار ليث وأسامة صديقهما مازن محرراً للمجلة لأنه بارع في الإنجليزية ويجيد توجيه الآخرين.",
+        difficulty: "easy",
+        page: 90,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031102,
+        question: "Read the interview excerpt (SB p. 90, Unit 1): \"Mr James: I enjoy some parts of my work. I don't enjoy cleaning up when the café closes. ... In my spare time, I love painting. I hate gardening. It's very hard work. But we have a beautiful garden because my wife loves gardening.\" Why does Mr James have a beautiful garden despite hating gardening?",
+        options: [
+          "Because his wife loves gardening and looks after it.",
+          "Because his café assistants clean and plant it after work.",
+          "Because he paints flowers on the garden walls every Sunday.",
+          "Because he pays a gardener from the High Street."
+        ],
+        correct: 0,
+        explanation: "يوضح السيد جيمس في المقابلة (ص 90) أنه يكره البستنة لكنه يمتلك حديقة جميلة لأن زوجته تحب البستنة وتعتني بها.",
+        difficulty: "medium",
+        page: 90,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031103,
+        question: "Read the restaurant dialogue excerpt (SB p. 92, Unit 2): \"Waiter: A baked potato. And some meat or fish? Meena: No, thank you. I'm not very hungry. ... Waiter: A mixed salad? With tomatoes, lettuce and onions? Meena: Oh, yes. That sounds lovely. And can I have a little butter on the baked potato, please?\" What does Meena order as her main items here?",
+        options: [
+          "A baked potato with a little butter and a mixed salad.",
+          "A large burger with fries and a large pizza.",
+          "Grilled fish, rice, and chocolate cake.",
+          "Meat curry with extra lettuce and no butter."
+        ],
+        correct: 0,
+        explanation: "في نص الاستماع (ص 92) تطلب مينا بطاطا مشوية مع قليل من الزبدة وسلطة خضار مشكلة لأنها ليست جائعة جداً.",
+        difficulty: "easy",
+        page: 92,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031104,
+        question: "Read the clinic dialogue (SB p. 93). Doctor: \"But you're not wearing them now. Why not?\" Rasha: \"I don't like wearing them, doctor. I don't look nice with glasses.\" Why does Rasha avoid wearing her glasses?",
+        options: ["She dislikes how she looks in them.", "She has left them at school.", "She finds them too heavy.", "She has lost them on the way."],
+        correct: 0,
+        explanation: "تقول رشا إنها لا تحب مظهرها بالنظارة. عبارة I don't look nice with glasses تبيّن سبب امتناعها عن ارتدائها (كتاب الطالب ص 93).",
+        difficulty: "medium",
+        page: 93,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031105,
+        question: "Read the sports centre dialogue excerpt (SB p. 95, Unit 3): \"Girl: I'd like to join a gymnastics lesson. I've never done gymnastics before. Sports officer: Well, the beginners' lesson for girls is on Wednesday at seven o'clock.\" Which class should the girl attend and why?",
+        options: [
+          "The girls' beginners' gymnastics lesson on Wednesday at seven o'clock, because she has never done it before.",
+          "The team practice volleyball session on Monday at seven o'clock, because she is in the school team.",
+          "The advanced horse riding class on Saturday at ten, because she wants to improve.",
+          "The boys' beginners' judo class on Tuesday at five o'clock."
+        ],
+        correct: 0,
+        explanation: "بما أن الفتاة لم تمارس الجمباز من قبل، يحدد لها موظف المركز الرياضي درس المبتدئات للبنات يوم الأربعاء الساعة السابعة (ص 95).",
+        difficulty: "easy",
+        page: 95,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031106,
+        question: "Read the teacher's advice to Wendy (SB p. 98). \"Have a glass of milk or some water. But no tea or coffee or lemonade. And no crisps. ... You should walk to school. And walk home.\" Which routine follows both suggestions?",
+        options: ["Drink water before bed and walk both ways.", "Drink lemonade before bed and walk both ways.", "Drink milk before bed and travel by car both ways.", "Drink tea before bed and walk only on the way home."],
+        correct: 0,
+        explanation: "تقترح المعلمة الحليب أو الماء قبل النوم، والمشي إلى المدرسة والعودة منها. يحقق الخيار الذي يجمع الماء والمشي في الاتجاهين النصيحتين معاً (كتاب الطالب ص 98).",
+        difficulty: "medium",
+        page: 98,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  312: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031201,
+        question: "Read the transcript excerpt (SB p. 99, Units 1 & 3 Extra): \"Nadia: Who wrote about school news last time? Maysam: Rasha. But she doesn't want to do it again. She wants to write a review of a TV programme. Nadia: Well, Rasha – TV review. But who'll do the school news then? Maysam: I think Mona wants to do the school news this time.\" According to the dialogue, which student will write the 'School news' section?",
+        options: ["Mona", "Rasha", "Maysam", "Abla"],
+        correct: 0,
+        explanation: "في الحوار (ص 99) تختار رشا مراجعة برنامج تلفزيوني (TV review)، بينما تتولى منى كتابة أخبار المدرسة (School news).",
+        difficulty: "easy",
+        page: 99,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031202,
+        question: "Read the conversation excerpt (SB p. 100, Unit 5): \"Maysam: I have to write about a famous Iraqi inventor for the magazine. Where can I find some information? Badria: Use the internet. Maysam: I've tried, but I can't find anything. Badria: Go to the reference section in the library then.\" What does Badria advise Maysam to do after the internet search fails?",
+        options: [
+          "Go to the reference section in the library.",
+          "Listen to the weather forecast on the radio.",
+          "Look at the 'What's on' section in a newspaper.",
+          "Phone the medical centre receptionist."
+        ],
+        correct: 0,
+        explanation: "بعد فشل البحث في الإنترنت، تنصح بدرية صديقتها ميسم بالذهاب إلى قسم المراجع (reference section) في المكتبة (ص 100).",
+        difficulty: "easy",
+        page: 100,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031203,
+        question: "Read the call (SB p. 101). Anas: \"Any time after four, please.\" Receptionist: \"I have an appointment at 4:30. Would that be OK?\" Anas: \"Yes, thank you.\" Why does the appointment suit Anas?",
+        options: ["It starts half an hour after four.", "It finishes half an hour before four.", "It starts exactly at four.", "It starts a quarter past four."],
+        correct: 0,
+        explanation: "طلب أنس موعداً بعد الرابعة، ووافق على الرابعة والنصف. عبارة half an hour after four تعني 4:30 (كتاب الطالب ص 101).",
+        difficulty: "medium",
+        page: 101,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031204,
+        question: "Read the station dialogue excerpt (SB p. 103, Unit 6): \"Harry: My daughter is catching the train at Ashford. Does the 8:05 stop at Ashford? Ticket inspector: No, sir. It only stops at Calais. You'd need to catch the earlier train at six o'clock. That one stops at both Ashford and Calais.\" Why can't Harry's daughter take the 8:05 train?",
+        options: [
+          "Because the 8:05 train only stops at Calais and does not stop at Ashford.",
+          "Because the 8:05 train leaves from platform nine without a driver.",
+          "Because passengers on the 8:05 train do not need a passport.",
+          "Because the 8:05 train arrives in Paris before her morning meeting."
+        ],
+        correct: 0,
+        explanation: "يوضح مفتش التذاكر لهاري (ص 103) أن قطار 8:05 يتوقف في كاليه (Calais) فقط ولا يمر بمحطة أشفورد، لذا يجب ركوب قطار الساعة السادسة.",
+        difficulty: "medium",
+        page: 103,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031205,
+        question: "Read the dialogue excerpt (SB p. 105, Unit 7): \"Kamal: Nasser, I thought your house was on fire! ... There are lights blazing everywhere! ... I think it's terrible to waste electricity like this. You should switch most of them off. Waste not, want not! Remember?\" What environmental habit is Kamal criticising in this excerpt?",
+        options: [
+          "Wasting electricity by leaving unnecessary lights blazing all over the house.",
+          "Leaving the water tap running while brushing teeth.",
+          "Putting too much food on the plate and throwing it away.",
+          "Dropping plastic bottles and cans on the beach."
+        ],
+        correct: 0,
+        explanation: "ينتقد كمال إهدار الكهرباء (waste electricity) بترك جميع الأضواء مشتعلة دون حاجة، ويذكّر ناصر بالمثل الإنجليزي «Waste not, want not» (ص 105).",
+        difficulty: "easy",
+        page: 105,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031206,
+        question: "Read the dialogue excerpt (SB p. 108, Unit 5 Extra): \"Zeena: But you have a computer at home, don't you? Noora: Yes, but it's broken. And I want to send an email today... to my friend Helga – she lives in Germany... It's much cheaper to send an email. We have been penfriends for a year.\" Why is Noora walking to the internet café instead of phoning Helga?",
+        options: [
+          "Because her home computer is broken and emailing Helga in Germany is much cheaper than phoning or texting.",
+          "Because she wants to buy a newspaper to check cinema times.",
+          "Because Helga asked her to pick up plastic bags on the beach.",
+          "Because her computer was stolen during the winter holiday."
+        ],
+        correct: 0,
+        explanation: "تذهب نورا إلى مقهى الإنترنت لأن حاسوبها المنزلي معطل ولأن إرسال بريد إلكتروني لصديقتها في ألمانيا أرخص بكثير من الاتصال الهاتفي أو الرسائل النصية (ص 108).",
+        difficulty: "medium",
+        page: 108,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  // =========================================================================
+  // Grammar & Functions Reference (Chapter 199 — Lessons 313..318)
+  // Applied grammar, error correction & sentence transformation based on SB pp.110..119
+  // =========================================================================
+  313: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031301,
+        question: "According to the Grammar Reference (SB p. 110), which phrase correctly uses possessive 's' when talking about an irregular plural noun?",
+        options: [
+          "The children's father",
+          "The childrens' father",
+          "The child's fathers (meaning multiple children)",
+          "The womens' bags"
+        ],
+        correct: 0,
+        explanation: "مع أسماء الجمع الشاذة (مثل children و women و men) نضع الفاصلة العليا قبل حرف s فنقول: The children's father (كتاب الطالب ص 110).",
+        difficulty: "medium",
+        page: 110,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031302,
+        question: "Apply the 'for vs since' rule (SB p. 110) to complete the sentence accurately: 'My parents have known each other _____ 2004, and have been married _____ 15 years.'",
+        options: [
+          "since / for",
+          "for / since",
+          "since / since",
+          "for / during"
+        ],
+        correct: 0,
+        explanation: "نستخدم since قبل نقطة بداية محددة في الماضي مثل (2004)، ونستخدم for قبل مدة زمنية كاملة مثل (15 years) (كتاب الطالب ص 110).",
+        difficulty: "easy",
+        page: 110,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031303,
+        question: "According to the Grammar Reference (SB p. 110), which pair correctly contrasts singular and regular plural possession?",
+        options: [
+          "My sister's friend (one sister) / My sisters' friend (more than one sister)",
+          "My sisters' friend (one sister) / My sister's friend (more than one sister)",
+          "My sister friend / My sisters friend",
+          "My sister's friend / My sisters's friend"
+        ],
+        correct: 0,
+        explanation: "للمفرد المنتظم توضع الفاصلة قبل s (sister's)، وللجمع المنتظم الذي ينتهي بـ s توضع الفاصلة بعد s (sisters') (كتاب الطالب ص 110).",
+        difficulty: "medium",
+        page: 110,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031304,
+        question: "Apply the 'like / enjoy / hate + -ing or noun' pattern (SB p. 111) to choose the grammatically correct sentence:",
+        options: [
+          "He enjoys cycling, and his friends like exciting sports.",
+          "He enjoys to cycling, and his friends like excite sports.",
+          "He enjoy cycling, and his friends likes run.",
+          "He enjoys cycled, and his friends like to running."
+        ],
+        correct: 0,
+        explanation: "الأفعال like و enjoy و hate و avoid يتبعها اسم أو صيغة (V + -ing) أو صفة + اسم، ويلزم الفعل المضارع s الشخص الثالث مع He (كتاب الطالب ص 111).",
+        difficulty: "easy",
+        page: 111,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031305,
+        question: "Find and fix the grammatical error based on SB p. 111 ('should / shouldn't'): 'You've got an exam tomorrow — you shouldn't to stay up late.'",
+        options: [
+          "You shouldn't stay up late. (remove 'to', as should/shouldn't take an infinitive without to)",
+          "You shouldn't staying up late.",
+          "You shouldn't stayed up late.",
+          "You don't should to stay up late."
+        ],
+        correct: 0,
+        explanation: "يأتي بعد should و shouldn't فعل مصدر مجرد دائماً بدون to، لذا الصواب: shouldn't stay up late (كتاب الطالب ص 111).",
+        difficulty: "easy",
+        page: 111,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  314: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031401,
+        question: "Choose the sentence that correctly uses 'too much' vs 'too many' (SB p. 112):",
+        options: [
+          "There's too much noise here, and there are too many cars on the road.",
+          "There's too many noise here, and there are too much cars on the road.",
+          "There's too few noise here, and there are too little cars on the road.",
+          "There are too much noise here, and there is too many cars on the road."
+        ],
+        correct: 0,
+        explanation: "تُستخدم too much مع الأسماء غير المعدودة (noise)، بينما تُستخدم too many مع الأسماء المعدودة الجمع (cars) (كتاب الطالب ص 112).",
+        difficulty: "easy",
+        page: 112,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031402,
+        question: "Apply the rule for 'a little', 'a few', and 'a lot of' (SB p. 112): 'There are only _____ tigers left in the wild, and I want _____ sugar in my coffee.'",
+        options: [
+          "a few / a little",
+          "a little / a few",
+          "too much / too many",
+          "a few / many"
+        ],
+        correct: 0,
+        explanation: "تُستخدم a few لكمية قليلة من المعدود الجمع (tigers)، وتُستخدم a little لكمية قليلة من غير المعدود (sugar) (كتاب الطالب ص 112).",
+        difficulty: "medium",
+        page: 112,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031403,
+        question: "Which quantifier from SB p. 112 can be used with BOTH countable nouns ('friends') and uncountable nouns ('ice cream')?",
+        options: ["a lot of", "too many", "a few", "too much"],
+        correct: 0,
+        explanation: "تُستخدم العبارة a lot of مع الأسماء المعدودة الجمع (a lot of friends) ومع الأسماء غير المعدودة (a lot of ice cream) على حد سواء (كتاب الطالب ص 112).",
+        difficulty: "easy",
+        page: 112,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031404,
+        question: "According to SB pp. 112–113, 'want' is transitive and needs an object. Which sentence correctly uses 'want + pronoun + to + infinitive' when someone needs another person's help?",
+        options: [
+          "I want you to help me win this competition.",
+          "I want you helping me win this competition.",
+          "I want that you help me won this competition.",
+          "I want you help me win this competition."
+        ],
+        correct: 0,
+        explanation: "عندما نطلب من شخص آخر القيام بفعل نستخدم التركيب (want + ضمير مفعول + to + مصدر): I want you to help me (كتاب الطالب ص 113).",
+        difficulty: "medium",
+        page: 113,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031405,
+        question: "Apply the 'do / go / play' sports rule (SB p. 113) to complete all three sentences accurately: 'My mother _____ yoga, my father _____ cycling, and I _____ tennis.'",
+        options: [
+          "does / goes / play",
+          "plays / does / go",
+          "goes / plays / do",
+          "does / plays / go"
+        ],
+        correct: 0,
+        explanation: "نستخدم do/does للرياضات الفردية بدون كرة (does yoga)، و go/goes للرياضات المنتهية بـ -ing (goes cycling)، و play للألعاب ذات الكرة والتنافس (play tennis) (كتاب الطالب ص 113).",
+        difficulty: "medium",
+        page: 113,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  315: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031501,
+        question: "Apply the rule for multiple adjectives describing a noun (SB p. 114) to pick the correctly punctuated and ordered sentence:",
+        options: [
+          "We went inside the large, dark and deep cave.",
+          "We went inside the cave large dark and deep.",
+          "We went inside the large dark, deep, cave.",
+          "We went inside a cave, was large dark and deep."
+        ],
+        correct: 0,
+        explanation: "توضع الصفات قبل الاسم الموصوف، وعند استخدام صفتين أو أكثر نفصل بينها بفواصل كما في المثال: the large, dark and deep cave (كتاب الطالب ص 114).",
+        difficulty: "medium",
+        page: 114,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031502,
+        question: "Contrast adjectives vs adverbs (SB p. 114): 'We walked _____ to the supermarket, and I spoke _____ because of the noise.'",
+        options: [
+          "quickly / loudly",
+          "quick / loud",
+          "quickly / loud",
+          "quick / loudly"
+        ],
+        correct: 0,
+        explanation: "لوصف الفعل وكيفية حدوثه نضع ظرف الحال (adverb) المنتهي بـ -ly بعد الفعل: walked quickly و spoke loudly (كتاب الطالب ص 114).",
+        difficulty: "easy",
+        page: 114,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031503,
+        question: "According to the Grammar Reference (SB p. 114), which sentence correctly uses the irregular adverb corresponding to the adjective 'good'?",
+        options: [
+          "We played really well and we won the match.",
+          "We played really goodly and we won the match.",
+          "We played really good and we won the match.",
+          "We goodly played and won the match."
+        ],
+        correct: 0,
+        explanation: "الصفة good حالها الشاذ هو well ولا يُضاف لها -ly، لذا نقول: We played really well (كتاب الطالب ص 114).",
+        difficulty: "easy",
+        page: 114,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031504,
+        question: "Spot and correct the error with 'used to' in the negative sentence (SB pp. 114–115): 'They didn't used to like their English classes.'",
+        options: [
+          "They didn't use to like their English classes.",
+          "They don't used to like their English classes.",
+          "They didn't used to liking their English classes.",
+          "They not used to like their English classes."
+        ],
+        correct: 0,
+        explanation: "في النفي بـ didn't (أو السؤال بـ Did) نحذف حرف d من used فتصبح: didn't use to like (كتاب الطالب ص 114–115).",
+        difficulty: "medium",
+        page: 114,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031505,
+        question: "Transform into a past-habit question using the pattern on SB p. 114: 'You cried a lot when you were a baby.'",
+        options: [
+          "Did you use to cry a lot when you were a baby?",
+          "Did you used to cry a lot when you were a baby?",
+          "Were you use to crying a lot when you were a baby?",
+          "Do you used to cry a lot when you were a baby?"
+        ],
+        correct: 0,
+        explanation: "يتكون السؤال عن العادة الماضية بـ Did + الفاعل + use to + المصدر المجرد: Did you use to cry...? (كتاب الطالب ص 114–115).",
+        difficulty: "medium",
+        page: 114,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  316: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031601,
+        question: "Transform the active sentence from SB p. 115 into the present passive: 'People speak Arabic in Iraq.'",
+        options: [
+          "Arabic is spoken in Iraq.",
+          "Arabic was speak in Iraq.",
+          "Arabic are spoken in Iraq.",
+          "Arabic speaks in Iraq."
+        ],
+        correct: 0,
+        explanation: "في المضارع المبني للمجهول نبدأ بالمفعول به المفرد (Arabic) + is + التصريف الثالث للفعل (spoken) (كتاب الطالب ص 115).",
+        difficulty: "easy",
+        page: 115,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031602,
+        question: "From the irregular verbs table on SB p. 116, which row lists the correct Infinitive -> Past Simple -> Past Participle forms?",
+        options: [
+          "steal -> stole -> stolen",
+          "build -> builded -> built",
+          "speak -> spoke -> speaked",
+          "write -> wrote -> writed"
+        ],
+        correct: 0,
+        explanation: "حسب جدول الأفعال الشاذة في ص 116، تصريف الفعل steal هو (steal | stole | stolen)، بينما built و spoken و written هي التصاريف الصحيحة لبقية الأفعال (كتاب الطالب ص 116).",
+        difficulty: "medium",
+        page: 116,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031603,
+        question: "Correct the error in the past active negative sentence using the rule on SB p. 116: 'The teacher didn't cleaned the classroom.'",
+        options: [
+          "The teacher didn't clean the classroom.",
+          "The teacher wasn't clean the classroom.",
+          "The teacher didn't cleaning the classroom.",
+          "The teacher not cleaned the classroom."
+        ],
+        correct: 0,
+        explanation: "لتكوين النفي في الماضي المعلوم نستخدم subject + did not + المصدر المجرد (did not clean) بدون إضافة ed (كتاب الطالب ص 116).",
+        difficulty: "easy",
+        page: 116,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031604,
+        question: "Choose the correct Past Passive question and statement from SB p. 116:",
+        options: [
+          "When were the pyramids in Egypt built? — They were built around 4,500 years ago.",
+          "When was the pyramids in Egypt build? — They was built around 4,500 years ago.",
+          "When did the pyramids in Egypt built? — They were building around 4,500 years ago.",
+          "When are the pyramids in Egypt builded? — They built around 4,500 years ago."
+        ],
+        correct: 0,
+        explanation: "الفاعل الجمع (the pyramids) يأخذ were مع التصريف الثالث (built) في السؤال والجواب بالماضي المبني للمجهول (كتاب الطالب ص 116).",
+        difficulty: "medium",
+        page: 116,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031605,
+        question: "Form a passive question with 'can' about permission using the model on SB p. 117:",
+        options: [
+          "Can mobile phones be used when the plane is on the ground?",
+          "Can mobile phones use when the plane is on the ground?",
+          "Are mobile phones can be used when the plane is on the ground?",
+          "Can be used mobile phones when the plane is on the ground?"
+        ],
+        correct: 0,
+        explanation: "يتبع سؤال المبني للمجهول مع can الصيغة: Can + المفعول به + be + التصريف الثالث (used) (كتاب الطالب ص 117).",
+        difficulty: "medium",
+        page: 117,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  317: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031701,
+        question: "According to the Grammar Reference (SB p. 118), how do we correctly form a future sentence combining 'be going to' with 'when'?",
+        options: [
+          "Use 'be going to + infinitive' in the main clause and Present Simple after 'when' (e.g., 'I'm going to write books when I finish school.').",
+          "Use 'will + infinitive' after 'when' (e.g., 'I'm going to write books when I will finish school.').",
+          "Use 'be going to' in both clauses (e.g., 'I'm going to write books when I'm going to finish school.').",
+          "Use Past Simple after 'when' for a future plan (e.g., 'I'm going to write books when I finished school.')."
+        ],
+        correct: 0,
+        explanation: "توضح قاعدة ص 118 أننا نستخدم (be going to) في الجملة الرئيسة والمضارع البسيط بعد (when) عند الحديث عن حدث مستقبلي محدد (كتاب الطالب ص 118).",
+        difficulty: "easy",
+        page: 118,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031702,
+        question: "Apply the 'be good at + noun or verb-ing' pattern (SB p. 118) to select the sentence that uses BOTH forms accurately:",
+        options: [
+          "I'm good at English, and the art students are good at drawing and painting.",
+          "I'm good at speak English, and the art students are good in draw.",
+          "I'm good in English, and the art students are good at to paint.",
+          "I'm good at English, and the art students are good for drawing."
+        ],
+        correct: 0,
+        explanation: "يأتي بعد عبارة be good at إما اسم (English) أو صيغة (V + -ing) مثل (drawing and painting) (كتاب الطالب ص 118).",
+        difficulty: "easy",
+        page: 118,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031703,
+        question: "Spot and fix the error in this 'be going to + when' sentence based on SB p. 118: 'She's going to be a businesswoman when she will grow up.'",
+        options: [
+          "She's going to be a businesswoman when she grows up.",
+          "She's going be a businesswoman when she will grows up.",
+          "She going to be a businesswoman when she grew up.",
+          "She's going to be a businesswoman when she is grow up."
+        ],
+        correct: 0,
+        explanation: "القاعدة في ص 118 تؤكد استخدام المضارع البسيط بعد when (she grows up) مع جملة be going to، ولا نستخدم will بعد when (كتاب الطالب ص 118).",
+        difficulty: "medium",
+        page: 118,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031704,
+        question: "Form a negative 'be going to + when' sentence matching the table on SB p. 118:",
+        options: [
+          "My brother is not going to study English when he goes to university.",
+          "My brother doesn't going to study English when he go to university.",
+          "My brother is not going to study English when he will go to university.",
+          "My brother is not going study English when he going to university."
+        ],
+        correct: 0,
+        explanation: "يُنفى الفعل الأول بـ is not going to study ويأتي الفعل بعد when في المضارع البسيط مع he (goes) (كتاب الطالب ص 118).",
+        difficulty: "medium",
+        page: 118,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031705,
+        question: "Which Wh-question correctly asks about future plans with 'when' according to SB p. 118?",
+        options: [
+          "What are you going to study when you go to university?",
+          "What you are going to study when you will go to university?",
+          "What do you going to study when you go to university?",
+          "What are you going to study when you went to university?"
+        ],
+        correct: 0,
+        explanation: "السؤال الصحيح يتبع الترتيب: What + are + you + going to study + when you go to university? (كتاب الطالب ص 118).",
+        difficulty: "easy",
+        page: 118,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  },
+  318: {
+    currId: 3,
+    questions: [
+      {
+        id: 30031801,
+        question: "Contrast 'should' (advice) and 'must' (rules and obligations) using the examples on SB p. 119:",
+        options: [
+          "You should write that down (advice), whereas you mustn't throw litter (rule/obligation).",
+          "You mustn't write that down (advice), whereas you should throw litter (rule).",
+          "You should to write that down, whereas you must to put litter in the bin.",
+          "Should and must are both followed by past participles."
+        ],
+        correct: 0,
+        explanation: "تُستخدم should/shouldn't لإسداء النصيحة، بينما تُستخدم must/mustn't للقواعد والالتزامات، وكلاهما يتبعه مصدر مجرد بدون to (كتاب الطالب ص 119).",
+        difficulty: "easy",
+        page: 119,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031802,
+        question: "According to the Note on SB p. 119, when asking a question about obligation, what is more common than starting with 'Must ...'?",
+        options: [
+          "Using 'have to' (e.g., 'Do you have to do your homework...?')",
+          "Using 'may' (e.g., 'May you do your homework...?')",
+          "Using 'going to' without a subject.",
+          "Adding '-ing' after must."
+        ],
+        correct: 0,
+        explanation: "توضح الملاحظة في ص 119 أنه على الرغم من إمكانية السؤال بـ must، إلا أن استخدام have to أكثر شيوعاً في الأسئلة (كتاب الطالب ص 119).",
+        difficulty: "medium",
+        page: 119,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031803,
+        question: "Correct the error in the following sentence based on SB p. 119 ('may and might'): 'We might to reduce global temperatures by planting more trees.'",
+        options: [
+          "We might reduce global temperatures by planting more trees.",
+          "We might reducing global temperatures by planting more trees.",
+          "We may to reduced global temperatures by planting more trees.",
+          "We are might reduce global temperatures by planting more trees."
+        ],
+        correct: 0,
+        explanation: "يتبع الفعلين الناقصين may و might مصدر مجرد بدون to دائماً، لذا يُحذف حرف to وتبقى reduce (كتاب الطالب ص 119).",
+        difficulty: "easy",
+        page: 119,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031804,
+        question: "Which statement accurately describes the meaning and certainty of 'may' and 'might' on SB p. 119?",
+        options: [
+          "Both express things we think are possible (not sure about) in the present or future, with 'might' being slightly less certain than 'may'.",
+          "Both express strict 100% obligation like 'must' in the past only.",
+          "'May' is used only for past habits, while 'might' means total impossibility.",
+          "'Might' is always more certain than 'may' and never appears in questions."
+        ],
+        correct: 0,
+        explanation: "يُستخدمان للحديث عن احتمالات غير مؤكدة في الحاضر والمستقبل، وتُعد might أقل يقيناً بدرجة طفيفة من may (كتاب الطالب ص 119).",
+        difficulty: "medium",
+        page: 119,
+        activityBook: false,
+        source: "practice"
+      },
+      {
+        id: 30031805,
+        question: "According to the Grammar Reference Note on SB p. 119, which modal is appropriate in a question asking about a future possibility?",
+        options: [
+          "If we plant thousands of trees, might we turn the desert into a green area?",
+          "If we plant thousands of trees, may we turn the desert into a green area?",
+          "If we plant thousands of trees, mustn't we turn the desert into a green area?",
+          "If we plant thousands of trees, might we to turn the desert into a green area?"
+        ],
+        correct: 0,
+        explanation: "توضح الملاحظة في ص 119 أنه ليس من الشائع استخدام may في صيغة السؤال عن الاحتمال، بل يُستخدم might متبوعاً بمصدر مجرد (كتاب الطالب ص 119).",
+        difficulty: "hard",
+        page: 119,
+        activityBook: false,
+        source: "practice"
+      }
+    ]
+  }
 };

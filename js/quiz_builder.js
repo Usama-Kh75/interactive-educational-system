@@ -32,7 +32,16 @@ window.CustomQuizBuilder = (() => {
     isLoading: false
   };
 
-  let generatedIdCounter = 900001;
+  function stableQuestionId(currId, lessonId, source, questionText) {
+    const key = cleanDedupKey(questionText);
+    const input = `${Number(currId) || 0}|${String(lessonId ?? '')}|${String(source || 'q')}|${key}`;
+    let hash = 2166136261;
+    for (let i = 0; i < input.length; i++) {
+      hash ^= input.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return 400000000 + ((hash >>> 0) % 500000000);
+  }
 
   // -----------------------------------------------------------------------
   // دوال مساعدة للتطبيع واستخراج النصوص والصفحات
@@ -381,7 +390,7 @@ window.CustomQuizBuilder = (() => {
 
   // نشاط استرجاع نصّي للدروس التي لا تحتوي على اختبار مستقل.
   // البدائل من النص نفسه، والكلمة المحذوفة وحدها تعيد النص المعروض في الكتاب.
-  function recallQuestions(lesson) {
+  function recallQuestions(lesson, currId = 0) {
     const out = [];
     for (const chunk of lesson.chunks || []) {
       if (chunk.is_activity_book || !chunk.page || !chunk.text) continue;
@@ -403,8 +412,9 @@ window.CustomQuizBuilder = (() => {
           if (choices.length === 4) break;
         }
         if (choices.length < 3) continue;
-        out.push({ id: generatedIdCounter++, lessonId: lesson.id, lessonTitle: lesson.title,
-          page: Number(chunk.page), question: 'أكمل العبارة كما وردت في نص الدرس. «' + line.replace(target, '____') + '»',
+        const qText = 'أكمل العبارة كما وردت في نص الدرس. «' + line.replace(target, '____') + '»';
+        out.push({ id: stableQuestionId(currId, lesson.id, 'generated', qText), lessonId: lesson.id, lessonTitle: lesson.title,
+          page: Number(chunk.page), question: qText,
           options: choices, correct: 0, explanation: line, difficulty: 'easy', source: 'generated' });
         break;
       }
@@ -448,7 +458,7 @@ window.CustomQuizBuilder = (() => {
         if (!pool) return;
         pool.level1.push({
           ...q,
-          id: Number(q.id) || generatedIdCounter++,
+          id: Number(q.id) || stableQuestionId(cId, matched.id, 'bank', q.question),
           lessonId: matched.id,
           lessonTitle: matched.title,
           page: q.page || null,
@@ -464,12 +474,43 @@ window.CustomQuizBuilder = (() => {
       if (!pool) return;
 
 
+      const bankEntry = window.LESSON_QUESTION_BANK && window.LESSON_QUESTION_BANK[les.id];
+      const hasBankEntry = Boolean(bankEntry && Number(bankEntry.currId) === cId);
+      const skipAutoLevel3 = Boolean(hasBankEntry && bankEntry.replaceAutoLevel3 === true);
+
+      if (hasBankEntry && Array.isArray(bankEntry.questions)) {
+        bankEntry.questions.forEach((bq) => {
+          if (!bq || !bq.question || !Array.isArray(bq.options) || bq.options.length < 2) return;
+          const isAb = Boolean(bq.activityBook);
+          const pageNum = Number(bq.page);
+          const allowedPages = isAb ? pool.pageInfo.abPages : pool.pageInfo.sbPages;
+          if (!Number.isFinite(pageNum) || !allowedPages.includes(pageNum)) return;
+          const src = bq.source || 'practice';
+          const correctIdx = bq.correct ?? bq.answer;
+          pool.level1.push({
+            id: Number(bq.id) || stableQuestionId(cId, les.id, src, bq.question),
+            question: bq.question,
+            options: [...bq.options],
+            correct: correctIdx,
+            answer: correctIdx,
+            explanation: bq.explanation || `من درس «${les.title}».`,
+            difficulty: bq.difficulty || 'medium',
+            lessonId: les.id,
+            lessonTitle: les.title,
+            page: pageNum,
+            activityBook: isAb,
+            reference: isAb ? `كراس النشاط ص ${pageNum}` : `ص ${pageNum}`,
+            source: src
+          });
+        });
+      }
+
       if (Array.isArray(les.quiz)) {
         les.quiz.forEach((lq) => {
           if (!lq || !lq.question || !Array.isArray(lq.options) || lq.options.length < 2) return;
           const correctIdx = lq.correct ?? lq.answer;
           pool.level1.push({
-            id: Number(lq.id) || generatedIdCounter++,
+            id: Number(lq.id) || stableQuestionId(cId, les.id, 'lesson_quiz', lq.question),
             question: lq.question,
             options: [...lq.options],
             correct: correctIdx,
@@ -510,7 +551,7 @@ window.CustomQuizBuilder = (() => {
                 const cleanedOpts = cleanExistingOptionsList(qItem.options);
                 if (promptText && cleanedOpts.every(Boolean)) {
                   pool.level2.push({
-                    id: generatedIdCounter++,
+                    id: stableQuestionId(cId, les.id, 'exercise', promptText),
                     question: promptText,
                     options: cleanedOpts,
                     correct: correctIdx,
@@ -528,6 +569,8 @@ window.CustomQuizBuilder = (() => {
               return;
             }
 
+            if (skipAutoLevel3) return;
+
             // المستوى 3: استخلاص سؤال تكميلي موثق من التمرين القصير
             if (isOpenEndedPrompt(rawQ, ex.title)) return;
             const coreAns = cleanQuizText(extractShortCoreAnswer(rawA));
@@ -539,7 +582,7 @@ window.CustomQuizBuilder = (() => {
             const binary = detectBinaryOptionPair(coreAns, promptText);
             if (binary) {
               pool.level3.push({
-                id: generatedIdCounter++,
+                id: stableQuestionId(cId, les.id, 'generated', promptText),
                 question: promptText,
                 options: binary.options,
                 correct: binary.correct,
@@ -564,7 +607,7 @@ window.CustomQuizBuilder = (() => {
             if (distractors.length >= 2) {
               const options = [coreAns, ...distractors.slice(0, 3)];
               pool.level3.push({
-                id: generatedIdCounter++,
+                id: stableQuestionId(cId, les.id, 'generated', promptText),
                 question: promptText,
                 options,
                 correct: 0,
@@ -587,14 +630,14 @@ window.CustomQuizBuilder = (() => {
         for (const rule of (window.GRAMMAR_RULES || [])) {
           if (Number(rule.unit) !== chId - 189 || !rule.quiz ||
               !pool.pageInfo.sbPages.includes(Number(rule.page))) continue;
-          pool.level2.push({ ...rule.quiz, id: generatedIdCounter++, lessonId: les.id,
+          pool.level2.push({ ...rule.quiz, id: stableQuestionId(cId, les.id, 'rule', rule.quiz.question), lessonId: les.id,
             lessonTitle: les.title, page: Number(rule.page), source: 'rule',
             explanation: rule.quiz.explanation || rule.summary });
         }
       }
       for (const q of topicQuestions(cId, les.id)) {
         if ((q.activityBook ? pool.pageInfo.abPages : pool.pageInfo.sbPages).includes(q.page)) {
-          pool.level1.push({ ...q, id: generatedIdCounter++, lessonId: les.id, lessonTitle: les.title });
+          pool.level1.push({ ...q, id: Number(q.id) || stableQuestionId(cId, les.id, q.source || 'practice', q.question), lessonId: les.id, lessonTitle: les.title });
         }
       }
       for (const level of ['level1', 'level2', 'level3']) {
@@ -603,7 +646,7 @@ window.CustomQuizBuilder = (() => {
         })).filter(Boolean);
       }
       if (!pool.level1.length && !pool.level2.length && !pool.level3.length && cId !== 6) {
-        pool.level3.push(...recallQuestions(les).map(validateQuizQuestion).filter(Boolean));
+        pool.level3.push(...recallQuestions(les, cId).map(validateQuizQuestion).filter(Boolean));
       }
     });
 
@@ -694,7 +737,8 @@ window.CustomQuizBuilder = (() => {
     const finalQuestions = shuffleArray(chosen).map((q) => {
       let qId = Number(q.id);
       if (!Number.isFinite(qId) || qId <= 0 || usedIds.has(qId)) {
-        qId = generatedIdCounter++;
+        qId = stableQuestionId(cId, q.lessonId, q.source, q.question);
+        while (usedIds.has(qId)) qId++;
       }
       usedIds.add(qId);
 

@@ -1215,6 +1215,23 @@ function enrichQuestionsLessonMeta(currId, chapterId, questions) {
   });
 }
 
+function stableRemediationQuestionId(currId, lessonId, source, questionText) {
+  const norm = (typeof normalizeArabicSearchText === 'function')
+    ? normalizeArabicSearchText(questionText)
+    : String(questionText || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const key = norm
+    .replace(/^(?:س\s*\d+|q\s*\d+|\d+|[\u0660-\u0669]+)\s*[).:\-–—]\s*/i, '')
+    .replace(/[^\w\u0600-\u06ff]+/g, ' ')
+    .trim();
+  const input = `${Number(currId) || 0}|${String(lessonId ?? '')}|${String(source || 'q')}|${key}`;
+  let hash = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return 400000000 + ((hash >>> 0) % 500000000);
+}
+
 function cleanRemediationDedupKey(txt) {
   return String(txt || '').toLowerCase()
     .replace(/[\u064b-\u065f\u0670ـ]/g, '')
@@ -1588,10 +1605,40 @@ async function collectLessonRemediationBundle(item) {
     });
   }
 
+  if (window.LESSON_QUESTION_BANK && window.LESSON_QUESTION_BANK[item.rawLessonId]) {
+    const bankEntry = window.LESSON_QUESTION_BANK[item.rawLessonId];
+    if (bankEntry && Number(bankEntry.currId) === cId && Array.isArray(bankEntry.questions)) {
+      bankEntry.questions.forEach((bq) => {
+        if (!bq || !bq.question || !Array.isArray(bq.options) || bq.options.length < 2) return;
+        const isAb = Boolean(bq.activityBook);
+        const pageNum = Number(bq.page);
+        if (!Number.isFinite(pageNum)) return;
+        const correctIdx = bq.correct ?? bq.answer;
+        rawList.push({
+          id: Number(bq.id) || stableRemediationQuestionId(cId, lesson ? lesson.id : item.rawLessonId, bq.source || 'practice', bq.question),
+          question: bq.question,
+          options: [...bq.options],
+          correct: correctIdx,
+          answer: correctIdx,
+          explanation: bq.explanation || '',
+          difficulty: bq.difficulty || 'medium',
+          page: pageNum,
+          activityBook: isAb,
+          reference: isAb ? `كراس النشاط ص ${pageNum}` : `ص ${pageNum}`,
+          chapterId: resolvedChapterId,
+          lessonId: lesson ? lesson.id : item.rawLessonId,
+          lessonTitle: (lesson && lesson.title) || item.lessonTitle,
+          source: bq.source || 'practice'
+        });
+      });
+    }
+  }
+
   if (window.LESSON_PRACTICE && window.LESSON_PRACTICE[item.rawLessonId]) {
     const p = window.LESSON_PRACTICE[item.rawLessonId];
     if (Array.isArray(p) && Number(p[0]) === cId) {
       rawList.push({
+        id: stableRemediationQuestionId(cId, lesson ? lesson.id : item.rawLessonId, 'practice', p[2]),
         page: p[1],
         question: p[2],
         options: [p[3], p[4], p[5]],
@@ -1609,7 +1656,6 @@ async function collectLessonRemediationBundle(item) {
   const deduped = [];
   const seenKeys = new Set();
   const assignedIds = new Set();
-  let syntheticId = 960000;
   rawList.forEach((raw) => {
     const valid = validateQuizQuestion(raw);
     if (!valid) return;
@@ -1618,7 +1664,8 @@ async function collectLessonRemediationBundle(item) {
     seenKeys.add(dk);
     let numId = Number(valid.id);
     if (!Number.isSafeInteger(numId) || numId <= 0 || assignedIds.has(numId)) {
-      do { numId = ++syntheticId; } while (assignedIds.has(numId));
+      numId = stableRemediationQuestionId(cId, lesson ? lesson.id : item.rawLessonId, valid.source, valid.question);
+      while (assignedIds.has(numId)) numId++;
     }
     assignedIds.add(numId);
     deduped.push({
@@ -1671,9 +1718,11 @@ function selectRemediationQuestions(bundle, mode, itemKey) {
   const pickedFresh = trulyFresh.slice(0, desired);
   const needMore = Math.max(0, Math.min(desired, pool.length) - pickedFresh.length);
   const pickedRepeat = needMore > 0 ? repeatPool.slice(0, needMore) : [];
-  const chosen = [...pickedFresh, ...pickedRepeat].map((q, idx) => ({
+  const chosen = [...pickedFresh, ...pickedRepeat].map((q) => ({
     ...q,
-    id: Number.isFinite(Number(q.id)) && Number(q.id) > 0 ? Number(q.id) : (970000 + idx)
+    id: Number.isFinite(Number(q.id)) && Number(q.id) > 0
+      ? Number(q.id)
+      : stableRemediationQuestionId(0, q.lessonId, q.source, q.question)
   }));
 
   const notes = [];
