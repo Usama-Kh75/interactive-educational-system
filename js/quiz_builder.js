@@ -500,6 +500,7 @@ window.CustomQuizBuilder = (() => {
             page: pageNum,
             activityBook: isAb,
             reference: isAb ? `كراس النشاط ص ${pageNum}` : `ص ${pageNum}`,
+            diagram_id: bq.diagram_id || null,
             source: src
           });
         });

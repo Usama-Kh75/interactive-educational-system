@@ -465,6 +465,8 @@ function renderQuizQuestions() {
         <strong style="color: var(--primary);">💡 التفسير والشرح النموذجي: </strong><span>${fmtQuiz(q.explanation || 'إجابة منهجية معتمدة وفق كتاب وزارة التربية العراقية.')}</span>
         ${(() => {
           if (!window.InlineDiagramEngine || !window.InlineDiagramEngine.hasSubjectSupport(currId)) return '';
+          // معاملات المتباينات ومتجهات الانسحاب قد تُفسَّر آلياً كنقاط للرسم.
+          if (Number(currId) === 8 && q.source === 'practice' && !q.diagram_id) return '';
           const quizDiag = window.InlineDiagramEngine.resolveForAnswer({
             currId,
             lessonId: null,
@@ -473,7 +475,10 @@ function renderQuizQuestions() {
             explicitDiagramId: q.diagram_id || null,
             context: 'quiz'
           });
-          return quizDiag ? window.InlineDiagramEngine.renderCardHTML(quizDiag, { mode: 'quiz' }) : '';
+          if (!quizDiag) return '';
+          const note = Number(currId) === 8 && !quizDiag.isDynamic
+            ? '<p>هذه اللوحة لتوضيح الفكرة. اعتمد على معطيات السؤال عند الحل.</p>' : '';
+          return note + window.InlineDiagramEngine.renderCardHTML(quizDiag, { mode: 'quiz' });
         })()}
       </div>
     `;
@@ -1519,6 +1524,9 @@ async function collectLessonRemediationBundle(item) {
       if (!window.CustomQuizBuilder && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
         await window.CurriculumLoader.ensureModuleLoaded('quiz_builder', { silent: true });
       }
+      if (cId === 8 && typeof window.CurriculumLoader.ensureDiagramsLoaded === 'function') {
+        await window.CurriculumLoader.ensureDiagramsLoaded('math', { silent: true });
+      }
     } catch {}
   }
 
@@ -1628,6 +1636,7 @@ async function collectLessonRemediationBundle(item) {
           chapterId: resolvedChapterId,
           lessonId: lesson ? lesson.id : item.rawLessonId,
           lessonTitle: (lesson && lesson.title) || item.lessonTitle,
+          diagram_id: bq.diagram_id || null,
           source: bq.source || 'practice'
         });
       });

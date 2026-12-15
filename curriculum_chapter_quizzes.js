@@ -10859,6 +10859,2237 @@ window.LESSON_PRACTICE = {
 
 // بنك الأسئلة المنهجية الإثرائية المرتبطة بالدروس (المرحلة السابعة)
 window.LESSON_QUESTION_BANK = {
+  // الرياضيات للثاني المتوسط — تدريبات إضافية بمرجع صفحة المفهوم في الكتاب الموحّد
+  8010: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80801001,
+        question: "أي كسر يكافئ 0.75؟",
+        options: ["7/5","1/4","3/4","3/5"],
+        correct: 2,
+        explanation: "نكتب 75/100 ثم نقسم البسط والمقام على 25 فنحصل على 3/4.",
+        difficulty: "easy",
+        page: 5,
+        source: "practice"
+      },
+      {
+        id: 80801002,
+        question: "أي الأعداد أقرب إلى الصفر؟",
+        options: ["2/3","−1/5","1/2","−3/4"],
+        correct: 1,
+        explanation: "نقارن القيم المطلقة. أصغرها 1/5، لذا المسافة الأقصر هي مسافة −1/5.",
+        difficulty: "easy",
+        page: 5,
+        source: "practice"
+      },
+      {
+        id: 80801003,
+        question: "ارتفعت الحرارة من 4 درجات تحت الصفر إلى 3 فوقه. كم درجة ارتفعت؟",
+        options: ["7","1","−1","−7"],
+        correct: 0,
+        explanation: "نقطع 4 درجات حتى الصفر ثم 3 فوقه. الارتفاع 4 + 3 = 7 درجات.",
+        difficulty: "medium",
+        page: 5,
+        source: "practice"
+      },
+      {
+        id: 80801004,
+        question: "أي كسر يقع بين 1/3 و 1/2؟",
+        options: ["3/12","7/12","8/12","5/12"],
+        correct: 3,
+        explanation: "بتوحيد المقام يصبح الحدّان 4/12 و 6/12، وبينهما 5/12.",
+        difficulty: "medium",
+        page: 5,
+        source: "practice"
+      },
+      {
+        id: 80801005,
+        question: "دفع سليم ثلث نقوده وبقي معه 8000 دينار. كم كان معه؟",
+        options: ["24000","10000","12000","16000"],
+        correct: 2,
+        explanation: "الباقي ثلثان. قيمة الثلث 8000 ÷ 2 = 4000، والمبلغ ثلاثة أمثالها.",
+        difficulty: "hard",
+        page: 5,
+        source: "practice"
+      }
+    ]
+  },
+  8011: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80801101,
+        question: "احسب 3/4 − 1/2 × 1/3.",
+        options: ["1/12","1/4","5/12","7/12"],
+        correct: 3,
+        explanation: "نضرب أولاً فنحصل على 1/6، ثم نطرح 9/12 − 2/12 = 7/12.",
+        difficulty: "medium",
+        page: 6,
+        source: "practice"
+      },
+      {
+        id: 80801102,
+        question: "ما قيمة (2/3 − 1/6) ÷ 3/4؟",
+        options: ["1/2","8/9","2/3","3/8"],
+        correct: 2,
+        explanation: "داخل القوس 4/6 − 1/6 = 1/2. نضرب في مقلوب المقسوم عليه فنحصل على 2/3.",
+        difficulty: "medium",
+        page: 7,
+        source: "practice"
+      },
+      {
+        id: 80801103,
+        question: "حسبت هدى 8 − 6 ÷ 2 فحصلت على 1. ما التعديل الذي يجعل نتيجتها صحيحة؟",
+        options: ["8 − 6 × 2","(8 − 6) ÷ 2","8 − (6 ÷ 2)","8 ÷ 2 − 6"],
+        correct: 1,
+        explanation: "للحصول على 1 يجب أن يكون المقسوم 2. بوضع الطرح داخل القوس ينفذ قبل القسمة.",
+        difficulty: "hard",
+        page: 6,
+        source: "practice"
+      }
+    ]
+  },
+  8012: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80801201,
+        question: "ما قيمة (−2)⁻³؟",
+        options: ["−1/8","1/8","−8","8"],
+        correct: 0,
+        explanation: "الأس السالب يأخذ المقلوب. حاصل ضرب ثلاثة عوامل سالبة سالب، فيكون الناتج −1/8.",
+        difficulty: "easy",
+        page: 10,
+        source: "practice"
+      },
+      {
+        id: 80801202,
+        question: "تقطع مركبة 420000 متر. أي تمثيل يحقق شروط الصورة العلمية؟",
+        options: ["42 × 10⁴","4.2 × 10⁴","0.42 × 10⁶","4.2 × 10⁵"],
+        correct: 3,
+        explanation: "نحرك الفاصلة خمس منازل إلى اليسار. يجب أن يكون العامل الأول من 1 إلى أقل من 10.",
+        difficulty: "medium",
+        page: 11,
+        source: "practice"
+      },
+      {
+        id: 80801203,
+        question: "سُمك ورقة 8 × 10⁻⁵ متر. ما سُمك 100 ورقة متطابقة بالمتر؟",
+        options: ["8 × 10³","8 × 10⁻⁴","8 × 10⁻³","8 × 10⁻⁷"],
+        correct: 2,
+        explanation: "نضرب في 10² فنضيف 2 إلى الأس −5، فيصبح −3.",
+        difficulty: "hard",
+        page: 11,
+        source: "practice"
+      },
+      {
+        id: 80801204,
+        question: "أي عدد يساوي (2/3)⁻²؟",
+        options: ["−9/4","9/4","4/9","−4/9"],
+        correct: 1,
+        explanation: "نقلب الكسر إلى 3/2 ثم نربع البسط والمقام.",
+        difficulty: "medium",
+        page: 10,
+        source: "practice"
+      }
+    ]
+  },
+  8013: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80801301,
+        question: "ما ناتج رفع حاصل الضرب (2x) إلى القوة الثالثة؟",
+        options: ["8x","8x³","2x³","6x³"],
+        correct: 1,
+        explanation: "نرفع كل عامل للأس 3. مكعب 2 يساوي 8 ويبقى x³.",
+        difficulty: "medium",
+        page: 14,
+        source: "practice"
+      },
+      {
+        id: 80801302,
+        question: "إذا كان 3ⁿ × 3² = 3⁷ فما قيمة n؟",
+        options: ["5","9","14","3"],
+        correct: 0,
+        explanation: "بجمع الأسين نحصل على n + 2 = 7. نطرح 2 فيكون n = 5.",
+        difficulty: "hard",
+        page: 15,
+        source: "practice"
+      },
+      {
+        id: 80801303,
+        question: "كتب طالب أن x⁶ ÷ x² يساوي x³ عندما لا يساوي x صفراً. ما التصحيح؟",
+        options: ["x⁸","x¹²","x²","x⁴"],
+        correct: 3,
+        explanation: "تُطرح الأسس عند القسمة ولا تُقسم. الفرق 6 − 2 = 4.",
+        difficulty: "medium",
+        page: 15,
+        source: "practice"
+      }
+    ]
+  },
+  8014: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80801401,
+        question: "أي كسر له تمثيل عشري دوري غير منتهٍ؟",
+        options: ["7/20","1/4","2/3","3/8"],
+        correct: 2,
+        explanation: "المقام 3 لا يقسم أي قوة للعدد 10. بالقسمة نحصل على 0.666… بخلاف بقية الكسور.",
+        difficulty: "easy",
+        page: 18,
+        source: "practice"
+      },
+      {
+        id: 80801402,
+        question: "إذا كان x = 0.272727… فما قيمة 100x − x؟",
+        options: ["99","27","2.7","0.27"],
+        correct: 1,
+        explanation: "يتكرر رقمان. بعد ضرب العدد في 100 تصبح قيمته 27.2727… وبالطرح يزول الجزء الدوري.",
+        difficulty: "hard",
+        page: 18,
+        source: "practice"
+      },
+      {
+        id: 80801403,
+        question: "ما مجموع 0.333… و 0.1666… حيث يتكرر الرقم الأخير في كل منهما؟",
+        options: ["1/2","1/3","2/9","5/9"],
+        correct: 0,
+        explanation: "العدد الأول 1/3 والثاني 1/6. بجمع 2/6 و 1/6 نحصل على 1/2.",
+        difficulty: "medium",
+        page: 19,
+        source: "practice"
+      }
+    ]
+  },
+  8015: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80801501,
+        question: "أي عدد يساوي 5⁻¹؟",
+        options: ["−5","5","−0.2","0.2"],
+        correct: 3,
+        explanation: "مقلوب 5 يساوي 1/5 وهو 0.2.",
+        difficulty: "easy",
+        page: 26,
+        source: "practice"
+      },
+      {
+        id: 80801502,
+        question: "وُزّع 3/4 لتر بالتساوي على 6 أكواب. ما نصيب الكوب باللتر؟",
+        options: ["1/4","9/2","1/8","1/6"],
+        correct: 2,
+        explanation: "نضرب 3/4 في 1/6. الناتج 3/24 = 1/8.",
+        difficulty: "medium",
+        page: 26,
+        source: "practice"
+      },
+      {
+        id: 80801503,
+        question: "ما حاصل ضرب 0.006 في 2000؟",
+        options: ["0.12","12","1.2","120"],
+        correct: 1,
+        explanation: "نكتب العددين 6 × 10⁻³ و 2 × 10³. تلغي قوتا العشرة إحداهما الأخرى فيبقى 12.",
+        difficulty: "medium",
+        page: 26,
+        source: "practice"
+      },
+      {
+        id: 80801504,
+        question: "ما العدد الذي إذا طرحنا منه نصفه ثم أضفنا 1/4 حصلنا على 1؟",
+        options: ["3/2","3/4","5/2","1/2"],
+        correct: 0,
+        explanation: "بطرح الربع يتبقى 3/4 وهو نصف العدد. نضاعفه فنحصل على 3/2.",
+        difficulty: "hard",
+        page: 26,
+        source: "practice"
+      }
+    ]
+  },
+  8016: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80801601,
+        question: "بسّط (3/5) ÷ (9/10).",
+        options: ["2/3","27/50","3/2","1/3"],
+        correct: 0,
+        explanation: "نضرب 3/5 في 10/9، ثم نختزل 30/45 إلى 2/3.",
+        difficulty: "easy",
+        page: 22,
+        source: "practice"
+      },
+      {
+        id: 80801602,
+        question: "ما قيمة (1/2 + 1/3) ÷ (1/2 − 1/3)؟",
+        options: ["1/5","5/6","6","5"],
+        correct: 3,
+        explanation: "بعد توحيد المقامين يصبح البسط 5/6 والمقام 1/6. خارج القسمة 5.",
+        difficulty: "medium",
+        page: 22,
+        source: "practice"
+      },
+      {
+        id: 80801603,
+        question: "ما قيمة 1 ÷ (1 + 1/4)؟",
+        options: ["1/5","4","4/5","5/4"],
+        correct: 2,
+        explanation: "نجمع داخل القوس فنحصل على 5/4. قسمة الواحد عليه تعطي مقلوبه 4/5.",
+        difficulty: "medium",
+        page: 23,
+        source: "practice"
+      },
+      {
+        id: 80801604,
+        question: "أي قيمة للعدد x تجعل الكسر 3 ÷ (x − 2/5) غير معرّف؟",
+        options: ["0","2/5","−2/5","5/2"],
+        correct: 1,
+        explanation: "لا تجوز القسمة على صفر. نحل x − 2/5 = 0 فنحصل على 2/5.",
+        difficulty: "hard",
+        page: 23,
+        source: "practice"
+      }
+    ]
+  },
+  8020: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80802001,
+        question: "ما الجذر التربيعي الموجب للعدد 121؟",
+        options: ["11","12","−11","61"],
+        correct: 0,
+        explanation: "نبحث عن عدد موجب مربعه 121. نجد 11 × 11 = 121.",
+        difficulty: "easy",
+        page: 28,
+        source: "practice"
+      },
+      {
+        id: 80802002,
+        question: "أي عدد مكعب كامل؟",
+        options: ["12","25","50","125"],
+        correct: 3,
+        explanation: "نبحث عن ثلاثة عوامل صحيحة متساوية. نجد 5 × 5 × 5 = 125.",
+        difficulty: "easy",
+        page: 28,
+        source: "practice"
+      },
+      {
+        id: 80802003,
+        question: "كم تبعد النقطة التي تمثل −6 عن النقطة التي تمثل 2 على مستقيم الأعداد؟",
+        options: ["−8","−4","8","4"],
+        correct: 2,
+        explanation: "المسافة هي القيمة المطلقة للفرق. من −6 إلى الصفر 6 وحدات ثم وحدتان.",
+        difficulty: "medium",
+        page: 28,
+        source: "practice"
+      },
+      {
+        id: 80802004,
+        question: "إذا كانت مساحة مربع 81 سم² فما محيطه بالسنتيمتر؟",
+        options: ["324","36","9","18"],
+        correct: 1,
+        explanation: "طول الضلع جذر المساحة أي 9 سم. المحيط أربعة أمثال الضلع.",
+        difficulty: "medium",
+        page: 28,
+        source: "practice"
+      },
+      {
+        id: 80802005,
+        question: "ما قيمة ∛(−27) + √16؟",
+        options: ["1","7","−7","−1"],
+        correct: 0,
+        explanation: "مكعب −3 يساوي −27 والجذر التربيعي الرئيس للعدد 16 هو 4. المجموع −3 + 4 = 1.",
+        difficulty: "hard",
+        page: 28,
+        source: "practice"
+      }
+    ]
+  },
+  8021: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80802101,
+        question: "ما أصغر مجموعة من الآتية تحتوي العدد −√36؟",
+        options: ["الأعداد الحقيقية","الأعداد الصحيحة","الأعداد الطبيعية","الأعداد غير النسبية"],
+        correct: 1,
+        explanation: "القيمة −6 عدد صحيح سالب. الأعداد الصحيحة جزء من الحقيقية ولا ينتمي −6 إلى الطبيعية.",
+        difficulty: "easy",
+        page: 29,
+        source: "practice"
+      },
+      {
+        id: 80802102,
+        question: "بين أي عددين صحيحين متتاليين يقع √70؟",
+        options: ["8 و9","7 و8","9 و10","6 و7"],
+        correct: 0,
+        explanation: "مربع 8 يساوي 64 ومربع 9 يساوي 81. يقع 70 بين المربعين.",
+        difficulty: "medium",
+        page: 30,
+        source: "practice"
+      },
+      {
+        id: 80802103,
+        question: "أي عدد يقع إلى يسار −√10 مباشرة بين الخيارات المعطاة؟",
+        options: ["−3.1","−3","3.2","−3.2"],
+        correct: 3,
+        explanation: "بما أن 3.1² = 9.61 و 3.2² = 10.24 فإن −√10 يقع بين −3.2 و −3.1. الأصغر يساراً.",
+        difficulty: "hard",
+        page: 30,
+        source: "practice"
+      }
+    ]
+  },
+  8022: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80802201,
+        question: "ما الخاصية التي تبرر √2 + 5 = 5 + √2؟",
+        options: ["التوزيع","النظير الجمعي","الإبدال في الجمع","التجميع في الجمع"],
+        correct: 2,
+        explanation: "تبدّل ترتيب الحدين من دون أن تتغير قيمة المجموع.",
+        difficulty: "easy",
+        page: 33,
+        source: "practice"
+      },
+      {
+        id: 80802202,
+        question: "أي عدد إذا ضُرب في √7 كان الناتج 1؟",
+        options: ["1/7","√7/7","−√7","7"],
+        correct: 1,
+        explanation: "نضرب √7 في √7/7 فنحصل على 7/7 = 1.",
+        difficulty: "medium",
+        page: 33,
+        source: "practice"
+      },
+      {
+        id: 80802203,
+        question: "ما ناتج 3(√5 − 2) باستعمال التوزيع؟",
+        options: ["3√5 − 6","3√5 − 2","√15 − 6","3√5 + 6"],
+        correct: 0,
+        explanation: "نضرب كلا الحدين في 3 ونحافظ على إشارة الطرح.",
+        difficulty: "medium",
+        page: 34,
+        source: "practice"
+      },
+      {
+        id: 80802204,
+        question: "أي مثال ينقض الادعاء بأن الطرح إبدالي في الأعداد الحقيقية؟",
+        options: ["3 − 3 = 0","2 + 5 = 5 + 2","4 − 0 = 4","5 − 2 ≠ 2 − 5"],
+        correct: 3,
+        explanation: "يكفي مثال واحد يتغير فيه الناتج بتبديل العددين. هنا الناتجان 3 و−3.",
+        difficulty: "hard",
+        page: 33,
+        source: "practice"
+      }
+    ]
+  },
+  8023: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80802301,
+        question: "ما أبسط صورة للكسر 2 ÷ (√3 + 1) بعد تنسيب المقام؟",
+        options: ["√3 + 1","2√3 − 2","1 − √3","√3 − 1"],
+        correct: 3,
+        explanation: "نضرب البسط والمقام في المرافق √3 − 1. المقام 3 − 1 = 2 فيُختزل مع 2 في البسط.",
+        difficulty: "hard",
+        page: 38,
+        source: "practice"
+      },
+      {
+        id: 80802302,
+        question: "أي مساواة صحيحة عند تفكيك جذر حاصل ضرب؟",
+        options: ["√72 = 36√2","√72 = 6 + √2","√72 = 6√2","√72 = 8√2"],
+        correct: 2,
+        explanation: "نفكك 72 إلى 36 × 2، فنخرج الجذر التربيعي للعدد 36 وهو 6.",
+        difficulty: "medium",
+        page: 37,
+        source: "practice"
+      }
+    ]
+  },
+  8024: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80802401,
+        question: "مثلث أطوال أضلاعه 7 و8 و10 سم. لماذا لا يكون قائم الزاوية؟",
+        options: ["لأن 49 + 64 ≠ 100","لأن 7 + 8 أكبر من 10","لأن أطوال أضلاعه مختلفة","لأن أحد الأضلاع فردي"],
+        correct: 0,
+        explanation: "نختبر أطول ضلع. مجموع مربعي الضلعين الأصغر 113 ومربع الأطول 100. لم تتحقق المساواة.",
+        difficulty: "hard",
+        page: 42,
+        source: "practice"
+      },
+      {
+        id: 80802402,
+        question: "يقسم قطر حديقة مربعة ضلعها 5 م الحديقة إلى مثلثين قائمين. ما طول القطر بالمتر بدلالة الجذر؟",
+        options: ["10","√10","25","5√2"],
+        correct: 3,
+        explanation: "القطر وتر لمثلث قائم. مربعه 25 + 25 = 50، وطوله √50 = 5√2.",
+        difficulty: "medium",
+        page: 41,
+        source: "practice",
+        diagram_id: "diag_math_pythagoras"
+      }
+    ]
+  },
+  8025: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80802501,
+        question: "ما العدد النسبي من بين الأعداد الآتية؟",
+        options: ["√11","√(9/16)","√6","π"],
+        correct: 1,
+        explanation: "جذر البسط 3 وجذر المقام 4، لذا القيمة 3/4.",
+        difficulty: "easy",
+        page: 49,
+        source: "practice"
+      },
+      {
+        id: 80802502,
+        question: "ما قيمة √8 × √2؟",
+        options: ["4","√10","8","2√2"],
+        correct: 0,
+        explanation: "نجمع العاملين تحت جذر واحد بالضرب. نحصل على √16 = 4.",
+        difficulty: "medium",
+        page: 49,
+        source: "practice"
+      },
+      {
+        id: 80802503,
+        question: "سلك يصل بين رأسي مستطيل متقابلين، بعداه 8 م و15 م. ما أقل طول للسلك بالمتر؟",
+        options: ["23","7","19","17"],
+        correct: 3,
+        explanation: "أقصر مسار هو القطر المستقيم. طوله √(64 + 225) = √289 = 17.",
+        difficulty: "medium",
+        page: 49,
+        source: "practice"
+      },
+      {
+        id: 80802504,
+        question: "أي عدد يقع بين √20 و √21؟",
+        options: ["4.6","5","4.5","4.4"],
+        correct: 2,
+        explanation: "مربع 4.5 يساوي 20.25، وهو بين 20 و21. جميع الخيارات موجبة فيصح ترتيبها بمربعاتها.",
+        difficulty: "hard",
+        page: 49,
+        source: "practice"
+      }
+    ]
+  },
+  8026: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80802601,
+        question: "أين تقع النقطة (0, −4)؟",
+        options: ["داخل الربع الثالث","عند نقطة الأصل","على الجزء السالب من محور الصادات","على الجزء السالب من محور السينات"],
+        correct: 2,
+        explanation: "الإحداثي السيني صفر، والصادي سالب، فننزل أربع وحدات على محور الصادات.",
+        difficulty: "easy",
+        page: 45,
+        source: "practice"
+      },
+      {
+        id: 80802602,
+        question: "ما المسافة بين (−3, 5) و (−3, −2)؟",
+        options: ["6","7","3","5"],
+        correct: 1,
+        explanation: "الإحداثيان السينيان متساويان. نأخذ القيمة المطلقة للفرق بين 5 و−2.",
+        difficulty: "medium",
+        page: 46,
+        source: "practice",
+        diagram_id: "diag_math_distance_formula"
+      },
+      {
+        id: 80802603,
+        question: "إذا كانت المسافة بين (1, 2) و (x, 6) تساوي 5 وكان x أكبر من 1، فما قيمته؟",
+        options: ["4","−2","6","3"],
+        correct: 0,
+        explanation: "الفرق الرأسي 4. مربع الفرق الأفقي 25 − 16 = 9. نتحرك 3 وحدات يمين 1 فنصل إلى 4.",
+        difficulty: "hard",
+        page: 46,
+        source: "practice"
+      },
+      {
+        id: 80802604,
+        question: "في أي ربع تقع نقطة تبعد وحدتين يسار الأصل وثلاث وحدات إلى الأسفل؟",
+        options: ["الثاني","الأول","الرابع","الثالث"],
+        correct: 3,
+        explanation: "إحداثياها (−2, −3) وكلاهما سالب، وهذا يحدد الربع الثالث.",
+        difficulty: "medium",
+        page: 45,
+        source: "practice"
+      }
+    ]
+  },
+  8030: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80803001,
+        question: "أي حد يشابه 5x²y؟",
+        options: ["5x²","5xy","−3x²y","5xy²"],
+        correct: 2,
+        explanation: "يتطابق الجزء المتغير بأسسه في الحدين المتشابهين، ولا يلزم تساوي المعاملين.",
+        difficulty: "easy",
+        page: 51,
+        source: "practice"
+      },
+      {
+        id: 80803002,
+        question: "ما قيمة 2a + 3 عندما a = −4؟",
+        options: ["−2","−5","−11","11"],
+        correct: 1,
+        explanation: "بالتعويض نحصل على 2 × (−4) + 3 = −8 + 3 = −5.",
+        difficulty: "easy",
+        page: 51,
+        source: "practice"
+      },
+      {
+        id: 80803003,
+        question: "ما درجة الحد 6x³y²؟",
+        options: ["5","6","3","2"],
+        correct: 0,
+        explanation: "نجمع أسّي المتغيرين 3 + 2 = 5. المعامل 6 لا يدخل في الدرجة.",
+        difficulty: "medium",
+        page: 51,
+        source: "practice"
+      },
+      {
+        id: 80803004,
+        question: "أي مقدار يعبّر عن ثلاثة أمثال عدد مضافاً إليها 7؟",
+        options: ["3(x + 7)","7x + 3","x³ + 7","3x + 7"],
+        correct: 3,
+        explanation: "نضرب العدد في 3 أولاً، ثم نضيف 7 إلى الناتج.",
+        difficulty: "medium",
+        page: 51,
+        source: "practice"
+      }
+    ]
+  },
+  8031: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80803101,
+        question: "بسّط 7x + 2y − 3x.",
+        options: ["6xy","4x − 2y","10x + 2y","4x + 2y"],
+        correct: 3,
+        explanation: "نجمع حدي x فقط فنطرح 3 من 7. يبقى حد y كما هو.",
+        difficulty: "easy",
+        page: 52,
+        source: "practice"
+      },
+      {
+        id: 80803102,
+        question: "ما ناتج (4a − 3) − (a − 5)؟",
+        options: ["5a − 8","5a + 2","3a + 2","3a − 8"],
+        correct: 2,
+        explanation: "نوزع السالب فتتغير إشارتا القوس الثاني. نحصل على 4a − 3 − a + 5.",
+        difficulty: "medium",
+        page: 53,
+        source: "practice"
+      },
+      {
+        id: 80803103,
+        question: "محيط مثلث 9x + 4 وطولا ضلعين فيه 3x و 2x + 1. ما طول الثالث؟",
+        options: ["5x + 1","4x + 3","4x + 5","14x + 5"],
+        correct: 1,
+        explanation: "نجمع الضلعين فنحصل على 5x + 1، ثم نطرح المجموع من المحيط.",
+        difficulty: "hard",
+        page: 53,
+        source: "practice"
+      },
+      {
+        id: 80803104,
+        question: "عند جمع 2x² − x و x² + bx يختفي حد x. ما قيمة b؟",
+        options: ["1","−1","3","0"],
+        correct: 0,
+        explanation: "معامل x بعد الجمع هو b − 1، فيساوي صفراً عندما b = 1.",
+        difficulty: "medium",
+        page: 52,
+        source: "practice"
+      }
+    ]
+  },
+  8032: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80803201,
+        question: "ما ناتج −2(3x − 4)؟",
+        options: ["−6x + 8","−6x − 8","6x + 8","−6x + 4"],
+        correct: 0,
+        explanation: "نضرب −2 في كل حد. حاصل ضرب العددين السالبين في الحد الثاني موجب.",
+        difficulty: "easy",
+        page: 56,
+        source: "practice"
+      },
+      {
+        id: 80803202,
+        question: "احسب 2a(3a² − a + 5).",
+        options: ["6a² − 2a + 10","6a³ − a + 5","6a³ + 2a² + 10a","6a³ − 2a² + 10a"],
+        correct: 3,
+        explanation: "نوزع 2a على الحدود الثلاثة. عند الضرب في a نزيد أسه واحداً.",
+        difficulty: "medium",
+        page: 57,
+        source: "practice"
+      },
+      {
+        id: 80803203,
+        question: "عرض حديقة x وطولها 2x + 7. ما مساحتها؟",
+        options: ["6x + 14","3x + 7","2x² + 7x","2x² + 7"],
+        correct: 2,
+        explanation: "المساحة حاصل ضرب العرض بالطول. نضرب x في الحدين.",
+        difficulty: "medium",
+        page: 56,
+        source: "practice"
+      },
+      {
+        id: 80803204,
+        question: "أي حد يجب إضافته إلى 4x² ليصبح الناتج مساوياً لـ 2x(2x − 3y)؟",
+        options: ["−6y","−6xy","6xy","−3y"],
+        correct: 1,
+        explanation: "حاصل ضرب 2x في 2x هو 4x². الحد الآخر حاصل ضرب 2x في −3y.",
+        difficulty: "hard",
+        page: 57,
+        source: "practice"
+      }
+    ]
+  },
+  8033: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80803301,
+        question: "بسّط 15x³ ÷ (5x) عندما x ≠ 0.",
+        options: ["3x⁴","3x²","3x³","10x²"],
+        correct: 1,
+        explanation: "نقسم المعاملين ونطرح أس المقام من أس البسط. الناتج 3x².",
+        difficulty: "easy",
+        page: 64,
+        source: "practice"
+      },
+      {
+        id: 80803302,
+        question: "ما خارج قسمة 8a² − 12a على −4a إذا كان a ≠ 0؟",
+        options: ["−2a + 3","−2a − 3","2a − 3","−2a + 3a"],
+        correct: 0,
+        explanation: "نقسم كل حد على −4a. الحد الأول −2a والثاني موجب 3.",
+        difficulty: "medium",
+        page: 65,
+        source: "practice"
+      },
+      {
+        id: 80803303,
+        question: "لماذا لا يصح تعويض x = 0 في (x² + x) ÷ x حتى بعد الاختزال؟",
+        options: ["لأن البسط يصبح سالباً","لأن الصفر ليس عدداً حقيقياً","لأن أس البسط زوجي","لأن المقام الأصلي يصبح صفراً"],
+        correct: 3,
+        explanation: "الصيغة المختزلة x + 1 تكافئ الكسر فقط عندما x ≠ 0.",
+        difficulty: "medium",
+        page: 64,
+        source: "practice"
+      },
+      {
+        id: 80803304,
+        question: "مساحة مستطيل 12x³ + 6x² وعرضه 3x حيث x موجب. ما طوله؟",
+        options: ["9x² + 3x","4x³ + 2x²","4x² + 2x","4x² + 2"],
+        correct: 2,
+        explanation: "نقسم المساحة على العرض. بقسمة الحدين نحصل على 4x² و 2x.",
+        difficulty: "hard",
+        page: 65,
+        source: "practice"
+      }
+    ]
+  },
+  8034: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80803401,
+        question: "ما العامل المشترك الأكبر للحدين 12a²b و 18ab³؟",
+        options: ["3ab","36ab","6ab","6a²b³"],
+        correct: 2,
+        explanation: "القاسم المشترك الأكبر للعددين 12 و18 هو 6. نأخذ أصغر أس لكل متغير مشترك.",
+        difficulty: "medium",
+        page: 68,
+        source: "practice"
+      },
+      {
+        id: 80803402,
+        question: "حلّل 2x² − 18 تحليلاً كاملاً.",
+        options: ["(2x − 3)(x + 3)","2(x − 3)(x + 3)","2(x − 9)(x + 9)","2(x − 3)²"],
+        correct: 1,
+        explanation: "نخرج 2 فنحصل على x² − 9 داخل القوس، ثم نحلل فرق المربعين.",
+        difficulty: "hard",
+        page: 69,
+        source: "practice"
+      },
+      {
+        id: 80803403,
+        question: "أي مقدار ينتج من ضرب (a − 4b)(a + 4b)؟",
+        options: ["a² − 16b²","a² − 4b²","a² + 16b²","a² − 8ab + 16b²"],
+        correct: 0,
+        explanation: "نربّع كل حد في المقدارين المترافقين ثم نطرح مربع الثاني من مربع الأول.",
+        difficulty: "medium",
+        page: 69,
+        source: "practice"
+      }
+    ]
+  },
+  8035: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80803501,
+        question: "ما الحد التالي في النمط 3x، 6x، 12x، 24x إذا تضاعف الحد كل مرة؟",
+        options: ["36x","48x²","27x","48x"],
+        correct: 3,
+        explanation: "النمط يضرب المعامل في 2 ويبقي المتغير ثابتاً.",
+        difficulty: "easy",
+        page: 72,
+        source: "practice"
+      },
+      {
+        id: 80803502,
+        question: "بسّط 2(x + 4) − (x − 1).",
+        options: ["3x + 7","x + 3","x + 9","x + 7"],
+        correct: 2,
+        explanation: "بعد فك القوسين نحصل على 2x + 8 − x + 1. نجمع الحدود المتشابهة.",
+        difficulty: "medium",
+        page: 72,
+        source: "practice"
+      },
+      {
+        id: 80803503,
+        question: "أي مقدار يعبّر عن مساحة مربع طول ضلعه x + 2؟",
+        options: ["4x + 8","x² + 4x + 4","x² + 4","x² + 2x + 4"],
+        correct: 1,
+        explanation: "نضرب x + 2 في نفسه. الحد الأوسط مجموع 2x و 2x.",
+        difficulty: "medium",
+        page: 72,
+        source: "practice"
+      },
+      {
+        id: 80803504,
+        question: "ما التحليل الكامل للمقدار 5y³ − 20y؟",
+        options: ["5y(y − 2)(y + 2)","5(y − 2)(y + 2)","5y(y − 4)(y + 4)","5y(y − 2)²"],
+        correct: 0,
+        explanation: "نخرج 5y عاملاً مشتركاً، ثم نحلل y² − 4 إلى عاملين مترافقين.",
+        difficulty: "hard",
+        page: 72,
+        source: "practice"
+      }
+    ]
+  },
+  8036: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80803601,
+        question: "انشر حاصل الضرب (x + 5)(x − 5) وبسّط الناتج.",
+        options: ["x² − 25","x² + 25","x² − 10x + 25","x² − 5"],
+        correct: 0,
+        explanation: "الحدان 5x و−5x يتلاشيان ويبقى فرق المربعين.",
+        difficulty: "easy",
+        page: 60,
+        source: "practice"
+      },
+      {
+        id: 80803602,
+        question: "ما معامل x في (2x − 1)(x + 4)؟",
+        options: ["8","−4","9","7"],
+        correct: 3,
+        explanation: "ينتج حدّا الدرجة الأولى من 2x × 4 ومن −1 × x. المجموع 7x.",
+        difficulty: "medium",
+        page: 61,
+        source: "practice"
+      },
+      {
+        id: 80803603,
+        question: "ما ناتج (x − 1)(x² + x + 1)؟",
+        options: ["x³ − x","x³ + 2x² − 1","x³ − 1","x³ + 1"],
+        correct: 2,
+        explanation: "نضرب في x ثم نطرح المقدار الثاني. يُلغى حدا x² وحدا x فيبقى x³ − 1.",
+        difficulty: "hard",
+        page: 61,
+        source: "practice"
+      }
+    ]
+  },
+  8040: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80804001,
+        question: "أي قيمة تحقق x + 8 = 3؟",
+        options: ["−5","5","11","−11"],
+        correct: 0,
+        explanation: "نطرح 8 من الطرفين فنجد x = 3 − 8 = −5.",
+        difficulty: "easy",
+        page: 74,
+        source: "practice"
+      },
+      {
+        id: 80804002,
+        question: "اكتب «ضعف عدد ينقصه 7 يساوي 11» بمعادلة.",
+        options: ["2(x − 7) = 11","7 − 2x = 11","2x + 7 = 11","2x − 7 = 11"],
+        correct: 3,
+        explanation: "الضعف هو 2x. ننقص من الضعف 7 ثم نساوي الناتج بالعدد 11.",
+        difficulty: "easy",
+        page: 74,
+        source: "practice"
+      },
+      {
+        id: 80804003,
+        question: "ما العدد الذي إذا ضُرب في −6 أعطى 42؟",
+        options: ["−36","−8","−7","7"],
+        correct: 2,
+        explanation: "نقسم 42 على −6 فنجد −7. وبالتحقق حاصل ضرب السالبين موجب.",
+        difficulty: "medium",
+        page: 74,
+        source: "practice"
+      },
+      {
+        id: 80804004,
+        question: "أي عدد يحقق 3x + 1 أصغر من 10؟",
+        options: ["5","2","3","4"],
+        correct: 1,
+        explanation: "نطرح 1 فيكون 3x أصغر من 9. يجب أن يكون x أصغر من 3 ولا يُقبل 3 نفسه.",
+        difficulty: "medium",
+        page: 74,
+        source: "practice"
+      }
+    ]
+  },
+  8041: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80804101,
+        question: "ما حل المعادلة 5x − 4 = 16؟",
+        options: ["4","3","17","25"],
+        correct: 0,
+        explanation: "نضيف 4 إلى الطرفين فيكون 5x = 20، ثم نقسم على 5 فنحصل على 4.",
+        difficulty: "easy",
+        page: 75,
+        source: "practice"
+      },
+      {
+        id: 80804102,
+        question: "ما حل x/3 + 4 = 2؟",
+        options: ["−6","6","−2","18"],
+        correct: 0,
+        explanation: "نطرح 4 فنجد x/3 = −2. نضرب الطرفين في 3.",
+        difficulty: "medium",
+        page: 76,
+        source: "practice"
+      },
+      {
+        id: 80804103,
+        question: "دفع زيد 9500 دينار لثلاثة دفاتر متساوية الثمن وقلم ثمنه 500. كم ثمن الدفتر بالدينار؟",
+        options: ["3500","4500","2500","3000"],
+        correct: 3,
+        explanation: "ثمن الدفاتر 9500 − 500 = 9000. نقسمه على 3.",
+        difficulty: "medium",
+        page: 76,
+        source: "practice"
+      },
+      {
+        id: 80804104,
+        question: "عند حل 7 − 2x = 15 كتب طالب 2x = 8. ما المعادلة الصحيحة بعد طرح 7؟",
+        options: ["−2x = 22","2x = 8","−2x = 8","2x = 22"],
+        correct: 2,
+        explanation: "نطرح 7 فقط فيبقى معامل x سالباً. بقسمة −2x = 8 على −2 نجد x = −4.",
+        difficulty: "hard",
+        page: 75,
+        source: "practice"
+      }
+    ]
+  },
+  8042: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80804201,
+        question: "حل 4x − 3 = 2x + 9.",
+        options: ["−6","12","6","3"],
+        correct: 2,
+        explanation: "نطرح 2x من الطرفين ثم نضيف 3، فنجد 2x = 12. نقسم على 2.",
+        difficulty: "medium",
+        page: 79,
+        source: "practice"
+      },
+      {
+        id: 80804202,
+        question: "ما مجموعة حل معادلة القيمة المطلقة ∣2x − 1∣ = 5؟",
+        options: ["{−2, −3}","{−2, 3}","{−3, 2}","{2, 3}"],
+        correct: 1,
+        explanation: "داخل القيمة المطلقة إما 5 وإما −5. بحل المعادلتين نحصل على 3 و−2.",
+        difficulty: "hard",
+        page: 80,
+        source: "practice"
+      },
+      {
+        id: 80804203,
+        question: "كم حلاً للمعادلة 2(x + 3) = 2x + 6 في الأعداد الحقيقية؟",
+        options: ["عدد غير منتهٍ","حل واحد","حلّان","لا حل لها"],
+        correct: 0,
+        explanation: "بعد التوزيع يصبح الطرفان متطابقين مهما كانت قيمة x.",
+        difficulty: "medium",
+        page: 79,
+        source: "practice"
+      }
+    ]
+  },
+  8043: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80804301,
+        question: "ما عدد حلول x² = −16 في الأعداد الحقيقية؟",
+        options: ["1","2","4","0"],
+        correct: 3,
+        explanation: "مربع أي عدد حقيقي غير سالب، فلا يمكن أن يساوي −16.",
+        difficulty: "easy",
+        page: 83,
+        source: "practice"
+      },
+      {
+        id: 80804302,
+        question: "ما مجموعة حل x² − 6x = 0؟",
+        options: ["{−6, 6}","{0, −6}","{0, 6}","{6}"],
+        correct: 2,
+        explanation: "نأخذ x عاملاً مشتركاً. من x(x − 6) = 0 نجد x = 0 أو x = 6.",
+        difficulty: "medium",
+        page: 84,
+        source: "practice"
+      },
+      {
+        id: 80804303,
+        question: "حديقة مربعة مساحتها 144 م². ما طول ضلعها بالمتر؟",
+        options: ["36","12","−12","72"],
+        correct: 1,
+        explanation: "نحل x² = 144 فنحصل على 12 و−12. نقبل القيمة الموجبة فقط لأن المطلوب طول.",
+        difficulty: "hard",
+        page: 83,
+        source: "practice"
+      }
+    ]
+  },
+  8044: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80804401,
+        question: "أي تمثيل يطابق 2x + 1 ≤ 9 على مستقيم الأعداد؟",
+        options: ["نقطة مغلقة عند 4 وتظليل لليسار","نقطة مفتوحة عند 4 وتظليل لليسار","نقطة مغلقة عند 4 وتظليل لليمين","نقطة مغلقة عند 5 وتظليل لليسار"],
+        correct: 0,
+        explanation: "بطرح 1 والقسمة على 2 نحصل على x ≤ 4. المساواة تعني شمول 4.",
+        difficulty: "medium",
+        page: 87,
+        source: "practice"
+      },
+      {
+        id: 80804402,
+        question: "ما حل 5 − 2x ≥ 11؟",
+        options: ["x ≥ −3","x ≤ 3","x ≥ 3","x ≤ −3"],
+        correct: 3,
+        explanation: "نطرح 5 فيصبح −2x ≥ 6. نقسم على −2 فنعكس اتجاه المتباينة ونحصل على x ≤ −3.",
+        difficulty: "hard",
+        page: 88,
+        source: "practice"
+      },
+      {
+        id: 80804403,
+        question: "معك 14000 دينار وتحتاج إلى 2000 للنقل. كم دفتراً يمكنك شراءه على الأكثر إذا كان ثمن الواحد 3000 دينار؟",
+        options: ["3","6","4","5"],
+        correct: 2,
+        explanation: "المتاح للدفاتر 12000. أربعة دفاتر تستنفد المبلغ المتاح والخامس يتجاوزه.",
+        difficulty: "medium",
+        page: 87,
+        source: "practice"
+      }
+    ]
+  },
+  8045: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80804501,
+        question: "أي عدد يحقق المعادلة 3x + 2 = 2x − 1؟",
+        options: ["−1","−3","3","1"],
+        correct: 1,
+        explanation: "نطرح 2x ثم نطرح 2 فنحصل على x = −3.",
+        difficulty: "easy",
+        page: 95,
+        source: "practice"
+      },
+      {
+        id: 80804502,
+        question: "ما حل ∣x − 7∣ = 0؟",
+        options: ["7","−7","0","14"],
+        correct: 0,
+        explanation: "القيمة المطلقة تساوي صفراً فقط عندما يكون ما بداخلها صفراً، أي x − 7 = 0.",
+        difficulty: "medium",
+        page: 95,
+        source: "practice"
+      },
+      {
+        id: 80804503,
+        question: "ما الجذر السالب للمعادلة 2x² = 18؟",
+        options: ["3","−9","−6","−3"],
+        correct: 3,
+        explanation: "نقسم على 2 فنحصل على x² = 9. الجذران 3 و−3 ونختار السالب.",
+        difficulty: "medium",
+        page: 95,
+        source: "practice"
+      },
+      {
+        id: 80804504,
+        question: "مجموع ثلاثة أعداد صحيحة متتالية لا يزيد على 30. ما أكبر قيمة لأولها إذا رتبناها تصاعدياً؟",
+        options: ["8","11","9","10"],
+        correct: 2,
+        explanation: "نكتب الأعداد x و x + 1 و x + 2. من 3x + 3 ≤ 30 نجد x ≤ 9.",
+        difficulty: "hard",
+        page: 95,
+        source: "practice"
+      }
+    ]
+  },
+  8046: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80804601,
+        question: "ما حل 3(x − 2) + 4 ≤ 10؟",
+        options: ["x ≥ 4","x ≤ 6","x ≤ 4","x ≤ 2"],
+        correct: 2,
+        explanation: "نفك القوس فتصبح 3x − 2 ≤ 10. نضيف 2 ونقسم على 3.",
+        difficulty: "medium",
+        page: 91,
+        source: "practice"
+      },
+      {
+        id: 80804602,
+        question: "ما أصغر عدد صحيح يحقق 5x − 3 > 2x + 6؟",
+        options: ["9","4","3","2"],
+        correct: 1,
+        explanation: "ننقل الحدود فنجد 3x > 9 أي x > 3. أول عدد صحيح بعد 3 هو 4.",
+        difficulty: "medium",
+        page: 92,
+        source: "practice"
+      },
+      {
+        id: 80804603,
+        question: "أي مجموعة تمثل حل 2(x + 1) > 2x + 5؟",
+        options: ["المجموعة الخالية","جميع الأعداد الحقيقية","الأعداد الأكبر من 3","الأعداد الأصغر من 3"],
+        correct: 0,
+        explanation: "بطرح 2x من الجانبين يتبقى 2 > 5، وهي عبارة خاطئة دائماً.",
+        difficulty: "hard",
+        page: 92,
+        source: "practice"
+      },
+      {
+        id: 80804604,
+        question: "ما أكبر عدد صحيح يحقق 4 − 2(x + 1) ≥ −5؟",
+        options: ["4","−3","2","3"],
+        correct: 3,
+        explanation: "نبسط فنحصل على 2 − 2x ≥ −5. إذن −2x ≥ −7 ومنها x ≤ 3.5.",
+        difficulty: "hard",
+        page: 91,
+        source: "practice"
+      }
+    ]
+  },
+  8050: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805001,
+        question: "ما قياس الزاوية المتممة لزاوية قياسها 32°؟",
+        options: ["68°","328°","58°","148°"],
+        correct: 2,
+        explanation: "مجموع المتتامتين 90°. نطرح 32° من 90°.",
+        difficulty: "easy",
+        page: 97,
+        source: "practice"
+      },
+      {
+        id: 80805002,
+        question: "ما مساحة مثلث طول قاعدته 10 سم وارتفاعه 6 سم بالسنتيمتر المربع؟",
+        options: ["32","30","60","16"],
+        correct: 1,
+        explanation: "المساحة نصف حاصل ضرب القاعدة في الارتفاع. نصف 60 هو 30.",
+        difficulty: "easy",
+        page: 97,
+        source: "practice"
+      },
+      {
+        id: 80805003,
+        question: "محيط مربع 28 م. ما مساحته بالمتر المربع؟",
+        options: ["49","7","56","196"],
+        correct: 0,
+        explanation: "الضلع 28 ÷ 4 = 7 م. نربعه فنحصل على 49 م².",
+        difficulty: "medium",
+        page: 97,
+        source: "practice"
+      },
+      {
+        id: 80805004,
+        question: "مستطيل مساحته 54 سم² وطوله 9 سم. ما محيطه بالسنتيمتر؟",
+        options: ["15","27","36","30"],
+        correct: 3,
+        explanation: "العرض 54 ÷ 9 = 6 سم. المحيط 2 × (9 + 6) = 30 سم.",
+        difficulty: "medium",
+        page: 97,
+        source: "practice"
+      },
+      {
+        id: 80805005,
+        question: "ما طول ضلع مكعب حجمه 64 سم³؟",
+        options: ["16 سم","6 سم","4 سم","8 سم"],
+        correct: 2,
+        explanation: "الحجم مكعب طول الضلع. بما أن 4 × 4 × 4 = 64 فالضلع 4 سم.",
+        difficulty: "hard",
+        page: 97,
+        source: "practice"
+      }
+    ]
+  },
+  8051: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805101,
+        question: "قطع مستقيم مستقيمين متوازيين. إذا كان قياس إحدى الزاويتين المتبادلتين داخلياً 68°، فما قياس الأخرى؟",
+        options: ["112°","22°","136°","68°"],
+        correct: 3,
+        explanation: "الزاويتان المتبادلتان داخلياً متساويتان عند توازي المستقيمين.",
+        difficulty: "easy",
+        page: 98,
+        source: "practice",
+        diagram_id: "diag_math_parallel_angles"
+      },
+      {
+        id: 80805102,
+        question: "زاويتان داخليتان على جهة واحدة من قاطع لمستقيمين متوازيين. قياس إحداهما 117°، فكم قياس الثانية؟",
+        options: ["73°","53°","63°","117°"],
+        correct: 2,
+        explanation: "هاتان الزاويتان متكاملتان. نطرح 117° من 180°.",
+        difficulty: "medium",
+        page: 98,
+        source: "practice"
+      },
+      {
+        id: 80805103,
+        question: "زاويتان متناظرتان قياساهما بالدرجات 3x + 5 و 5x − 25. ما قيمة x التي تجعل المستقيمين متوازيين؟",
+        options: ["30","15","10","20"],
+        correct: 1,
+        explanation: "نساوي القياسين للتوازي. بترتيب الحدود نحصل على 2x = 30، أي x = 15.",
+        difficulty: "hard",
+        page: 99,
+        source: "practice"
+      }
+    ]
+  },
+  8052: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805201,
+        question: "إذا تطابق المثلث ABC مع DEF بهذا الترتيب، فما الضلع المناظر للضلع AC؟",
+        options: ["DF","DE","EF","AB"],
+        correct: 0,
+        explanation: "الرأس A يناظر D والرأس C يناظر F، لذا يقابل AC الضلع DF.",
+        difficulty: "easy",
+        page: 102,
+        source: "practice"
+      },
+      {
+        id: 80805202,
+        question: "تساوت زاويتان والضلع المحصور بينهما في مثلث مع نظائرها في مثلث آخر. ما رمز حالة التطابق؟",
+        options: ["SAS","SSS","AAA","ASA"],
+        correct: 3,
+        explanation: "المعطيات مرتبة زاوية ثم ضلع ثم زاوية، فيكون الرمز ASA.",
+        difficulty: "medium",
+        page: 103,
+        source: "practice",
+        diagram_id: "diag_math_triangle_congruence"
+      },
+      {
+        id: 80805203,
+        question: "أي معطيات لا تكفي وحدها لإثبات تطابق مثلثين؟",
+        options: ["تساوي ضلعين والزاوية المحصورة بينهما ونظائرها","تساوي زاويتين والضلع المحصور بينهما ونظائرها","تساوي الزوايا الثلاث المتناظرة","تساوي الأضلاع الثلاثة المتناظرة"],
+        correct: 2,
+        explanation: "يمكن تكبير مثلث مع بقاء زواياه دون تغيير. فتساوي الزوايا يثبت التشابه فقط.",
+        difficulty: "hard",
+        page: 103,
+        source: "practice"
+      }
+    ]
+  },
+  8053: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805301,
+        question: "في مثلث متساوي الساقين قياس زاوية القاعدة 54°. كم قياس زاوية الرأس؟",
+        options: ["54°","72°","63°","126°"],
+        correct: 1,
+        explanation: "زاويتا القاعدة متساويتان. نطرح مجموعهما 108° من 180°.",
+        difficulty: "easy",
+        page: 106,
+        source: "practice",
+        diagram_id: "diag_math_triangle_properties"
+      },
+      {
+        id: 80805302,
+        question: "محيط مثلث متساوي الساقين 38 سم وقاعدته 10 سم. ما طول إحدى الساقين؟",
+        options: ["14 سم","28 سم","19 سم","12 سم"],
+        correct: 0,
+        explanation: "نطرح القاعدة فيبقى 28 سم للساقين المتساويتين. نصفها 14 سم.",
+        difficulty: "medium",
+        page: 106,
+        source: "practice"
+      },
+      {
+        id: 80805303,
+        question: "رُسم ارتفاع من رأس مثلث متساوي الأضلاع طول ضلعه 12 سم إلى الضلع المقابل. ما طول الارتفاع؟",
+        options: ["6 سم","12√3 سم","9 سم","6√3 سم"],
+        correct: 3,
+        explanation: "ينصف الارتفاع القاعدة فيكون نصفها 6. مربع الارتفاع 144 − 36 = 108 وجذره 6√3.",
+        difficulty: "hard",
+        page: 107,
+        source: "practice"
+      }
+    ]
+  },
+  8054: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805401,
+        question: "إحدى زوايا متوازي أضلاع تساوي 112°. ما قياس الزاوية المجاورة لها؟",
+        options: ["78°","56°","68°","112°"],
+        correct: 2,
+        explanation: "كل زاويتين متجاورتين في متوازي الأضلاع متكاملتان. الفرق 180 − 112 = 68.",
+        difficulty: "easy",
+        page: 110,
+        source: "practice",
+        diagram_id: "diag_math_quadrilaterals"
+      },
+      {
+        id: 80805402,
+        question: "يلتقي قطرا متوازي الأضلاع ABCD في O. إذا كان AO = 7 سم فما طول AC؟",
+        options: ["21 سم","14 سم","7 سم","3.5 سم"],
+        correct: 1,
+        explanation: "ينصف كل قطر الآخر، فيكون OC = AO. نجمع النصفين.",
+        difficulty: "medium",
+        page: 110,
+        source: "practice"
+      },
+      {
+        id: 80805403,
+        question: "طول ضلع معين 13 سم وأحد قطريه 10 سم. كم طول القطر الآخر؟",
+        options: ["24 سم","12 سم","26 سم","16 سم"],
+        correct: 0,
+        explanation: "ينصف القطران أحدهما الآخر ويتعامدان. نصف القطر الثاني √(169 − 25) = 12، والطول الكامل 24 سم.",
+        difficulty: "hard",
+        page: 111,
+        source: "practice"
+      }
+    ]
+  },
+  8055: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805501,
+        question: "إذا قطع مستقيم خطين متوازيين وكانت زاوية قياسها 76° فما قياس الزاوية المناظرة لها؟",
+        options: ["104°","14°","152°","76°"],
+        correct: 3,
+        explanation: "تتساوى الزوايا المتناظرة بين المستقيمين المتوازيين.",
+        difficulty: "easy",
+        page: 122,
+        source: "practice"
+      },
+      {
+        id: 80805502,
+        question: "مثلثان متطابقان. أطوال أضلاع الأول 5 و7 و9 سم. ما محيط الثاني؟",
+        options: ["16 سم","19 سم","21 سم","42 سم"],
+        correct: 2,
+        explanation: "للمثلثين الأطوال نفسها. نجمع 5 + 7 + 9 = 21.",
+        difficulty: "medium",
+        page: 122,
+        source: "practice"
+      },
+      {
+        id: 80805503,
+        question: "مساحة شبه منحرف 60 سم² وارتفاعه 6 سم وطول إحدى القاعدتين 8 سم. ما طول الأخرى؟",
+        options: ["14 سم","12 سم","10 سم","20 سم"],
+        correct: 1,
+        explanation: "مجموع القاعدتين يساوي ضعف المساحة مقسوماً على الارتفاع أي 20. نطرح 8 فيبقى 12.",
+        difficulty: "medium",
+        page: 122,
+        source: "practice"
+      },
+      {
+        id: 80805504,
+        question: "خزان أسطواني حجمه 200π م³ ونصف قطره 5 م. ما ارتفاعه؟",
+        options: ["8 م","40 م","10 م","4 م"],
+        correct: 0,
+        explanation: "نقسم الحجم على مساحة القاعدة 25π. الناتج 200π ÷ (25π) = 8.",
+        difficulty: "hard",
+        page: 122,
+        source: "practice"
+      },
+      {
+        id: 80805505,
+        question: "لافتة على شكل مستطيل أبعاده 9 م و4 م يعلوه مثلث قاعدته 9 م وارتفاعه 2 م. ما مساحتها بالمتر المربع؟",
+        options: ["54","36","27","45"],
+        correct: 3,
+        explanation: "مساحة المستطيل 36 ومساحة المثلث 9. لا يوجد تداخل فنجمعهما.",
+        difficulty: "hard",
+        page: 122,
+        source: "practice"
+      }
+    ]
+  },
+  8056: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805601,
+        question: "أسطوانة نصف قطر قاعدتها 3 سم وارتفاعها 5 سم. ما حجمها بالسنتيمتر المكعب؟",
+        options: ["45π","15π","90π","30π"],
+        correct: 0,
+        explanation: "مساحة القاعدة 9π، وبضربها في الارتفاع 5 نحصل على 45π.",
+        difficulty: "easy",
+        page: 114,
+        source: "practice"
+      },
+      {
+        id: 80805602,
+        question: "كرة قطرها 10 سم. ما مساحة سطحها بالسنتيمتر المربع؟",
+        options: ["400π","25π","50π","100π"],
+        correct: 3,
+        explanation: "نصف القطر 5. نضرب مربع نصف القطر في 4π فنجد 100π.",
+        difficulty: "medium",
+        page: 115,
+        source: "practice"
+      },
+      {
+        id: 80805603,
+        question: "إذا تضاعف نصف قطر أسطوانة ونُصّف ارتفاعها، فكيف يتغير حجمها؟",
+        options: ["يصبح أربعة أمثاله","ينخفض إلى النصف","يتضاعف","يبقى ثابتاً"],
+        correct: 2,
+        explanation: "مساحة القاعدة تصبح أربعة أمثالها لأن نصف القطر يُربّع. عامل تغير الحجم 4 × 1/2 = 2.",
+        difficulty: "hard",
+        page: 114,
+        source: "practice",
+        diagram_id: "diag_math_cylinder_sphere"
+      },
+      {
+        id: 80805604,
+        question: "ما حجم كرة نصف قطرها 3 سم بالسنتيمتر المكعب؟",
+        options: ["9π","36π","27π","12π"],
+        correct: 1,
+        explanation: "مكعب نصف القطر 27. نضربه في 4π/3 فيصبح الحجم 36π.",
+        difficulty: "medium",
+        page: 115,
+        source: "practice"
+      }
+    ]
+  },
+  8057: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80805701,
+        question: "أُلصق مربع ضلعه 4 سم بمستطيل بعداه 4 و7 سم دون تداخل. ما المساحة الكلية بالسنتيمتر المربع؟",
+        options: ["56","44","28","32"],
+        correct: 1,
+        explanation: "مساحة المربع 16 ومساحة المستطيل 28. نجمع المساحتين دون طرح.",
+        difficulty: "easy",
+        page: 118,
+        source: "practice",
+        diagram_id: "diag_math_composite_shapes"
+      },
+      {
+        id: 80805702,
+        question: "حديقة مستطيلة أبعادها 12 م و8 م قُطع من ركنها مستطيل أبعاده 5 م و3 م. ما المساحة المتبقية بالمتر المربع؟",
+        options: ["81","111","35","78"],
+        correct: 0,
+        explanation: "المساحة الأصلية 96 ومساحة الجزء المقطوع 15. الفرق 81.",
+        difficulty: "medium",
+        page: 119,
+        source: "practice"
+      },
+      {
+        id: 80805703,
+        question: "نافذة مستطيلة عرضها 6 م وارتفاعها 4 م يعلوها نصف دائرة قطرها يساوي العرض. ما مساحتها بالمتر المربع؟",
+        options: ["24 + 9π","24 + 18π","24 + 3π","24 + 4.5π"],
+        correct: 3,
+        explanation: "المستطيل مساحته 24. نصف القطر 3 فتكون مساحة نصف الدائرة 9π ÷ 2.",
+        difficulty: "medium",
+        page: 118,
+        source: "practice"
+      },
+      {
+        id: 80805704,
+        question: "أُحيطت صورة مستطيلة أبعادها 8 سم و6 سم بإطار خارجي عرضه 1 سم من الجهات الأربع. ما مساحة الإطار وحده بالسنتيمتر المربع؟",
+        options: ["28","80","32","15"],
+        correct: 2,
+        explanation: "نزيد كل بعد بمقدار 2، فالمساحة الخارجية 10 × 8 = 80. نطرح مساحة الصورة 48.",
+        difficulty: "hard",
+        page: 119,
+        source: "practice"
+      },
+      {
+        id: 80805705,
+        question: "رُسمت دائرة داخل مربع ضلعُه 10 سم فمسّت أضلاعه الأربعة. ما مساحة الجزء خارج الدائرة وداخل المربع بالسنتيمتر المربع؟",
+        options: ["25π","100 − 25π","100 − 10π","100 − 100π"],
+        correct: 1,
+        explanation: "قطر الدائرة 10 ونصف قطرها 5. نطرح مساحة الدائرة 25π من مساحة المربع 100.",
+        difficulty: "hard",
+        page: 118,
+        source: "practice"
+      }
+    ]
+  },
+  8060: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80806001,
+        question: "في الزوج المرتب (−2, 7) ما قيمة الإحداثي الصادي؟",
+        options: ["7","−2","2","−7"],
+        correct: 0,
+        explanation: "الإحداثي الصادي هو العدد الثاني في الزوج المرتب.",
+        difficulty: "easy",
+        page: 124,
+        source: "practice"
+      },
+      {
+        id: 80806002,
+        question: "ما إحداثيا نقطة تقاطع المحورين؟",
+        options: ["(1, 1)","(0, 1)","(1, 0)","(0, 0)"],
+        correct: 3,
+        explanation: "تسمى نقطة التقاطع نقطة الأصل، وفيها يكون الإحداثيان صفراً.",
+        difficulty: "easy",
+        page: 124,
+        source: "practice"
+      },
+      {
+        id: 80806003,
+        question: "أي نقطة تنتمي إلى محور السينات؟",
+        options: ["(−5, 1)","(5, −5)","(−5, 0)","(0, −5)"],
+        correct: 2,
+        explanation: "كل نقطة على محور السينات يكون إحداثيها الصادي صفراً.",
+        difficulty: "medium",
+        page: 124,
+        source: "practice"
+      },
+      {
+        id: 80806004,
+        question: "إذا كان y = x − 4 فأي زوج مرتب يحقق العلاقة؟",
+        options: ["(4, 4)","(2, −2)","(2, 2)","(−2, 2)"],
+        correct: 1,
+        explanation: "عند التعويض عن x بالعدد 2 نحصل على y = 2 − 4 = −2. بقية الأزواج لا تحقق العلاقة.",
+        difficulty: "medium",
+        page: 124,
+        source: "practice"
+      }
+    ]
+  },
+  8061: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80806101,
+        question: "في جدول، تقابل المدخلات 1 و2 و3 المخرجات 5 و7 و9 بالترتيب. ما النقطة الثانية؟",
+        options: ["(3, 7)","(2, 7)","(7, 2)","(2, 5)"],
+        correct: 1,
+        explanation: "نأخذ القيمتين في العمود الثاني، ونكتب المدخلة أولاً ثم المخرجة.",
+        difficulty: "easy",
+        page: 125,
+        source: "practice"
+      },
+      {
+        id: 80806102,
+        question: "ما شكل المستقيم المار بالنقاط (2, 1) و (2, 4) و (2, 7)؟",
+        options: ["رأسي موازٍ لمحور الصادات","أفقي موازٍ لمحور السينات","مائل يمر بنقطة الأصل","منطبق على محور الصادات"],
+        correct: 0,
+        explanation: "قيمة x ثابتة وتساوي 2 بينما تتغير y، فيبعد الخط وحدتين يمين محور الصادات.",
+        difficulty: "medium",
+        page: 126,
+        source: "practice",
+        diagram_id: "diag_math_coordinate_plane"
+      },
+      {
+        id: 80806103,
+        question: "أي نقطة تمثل الانتقال أربع وحدات يسار الأصل وثلاث وحدات إلى الأعلى؟",
+        options: ["(4, −3)","(−3, 4)","(3, −4)","(−4, 3)"],
+        correct: 3,
+        explanation: "الاتجاه يساراً يجعل x سالباً، والصعود يجعل y موجباً.",
+        difficulty: "medium",
+        page: 125,
+        source: "practice"
+      },
+      {
+        id: 80806104,
+        question: "في جدول نقاط على خط أفقي يمر بالنقطة (5, −2)، أي نقطة تكمل الجدول عند x = −3؟",
+        options: ["(−2, −3)","(−3, 2)","(−3, −2)","(−3, 5)"],
+        correct: 2,
+        explanation: "الخط الأفقي يحافظ على الإحداثي الصادي −2 مهما تغير الإحداثي السيني.",
+        difficulty: "hard",
+        page: 126,
+        source: "practice"
+      }
+    ]
+  },
+  8062: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80806201,
+        question: "أي مجموعة أزواج لا تمثّل دالة من x إلى y؟",
+        options: ["{(1, 1), (2, 2)}","{(0, 1), (1, 0)}","{(1, 2), (1, 3)}","{(1, 2), (3, 2)}"],
+        correct: 2,
+        explanation: "في المجموعة {(1, 2), (1, 3)} تقابل المدخلة 1 مخرجتين مختلفتين هما 2 و3، وهذا يخالف شرط الدالة.",
+        difficulty: "easy",
+        page: 129,
+        source: "practice"
+      },
+      {
+        id: 80806202,
+        question: "إذا كانت قاعدة الدالة y = 3x − 2 وكانت المخرجة 13، فما المدخلة؟",
+        options: ["15","5","3","11"],
+        correct: 1,
+        explanation: "نكتب 3x − 2 = 13. نضيف 2 ثم نقسم 15 على 3.",
+        difficulty: "medium",
+        page: 130,
+        source: "practice"
+      },
+      {
+        id: 80806203,
+        question: "مدخلات دالة التربيع هي −2 و0 و2. ما مجموعة المخرجات المختلفة؟",
+        options: ["{0, 4}","{−4, 0, 4}","{0, 2}","{−2, 0, 2}"],
+        correct: 0,
+        explanation: "مربعا −2 و2 يساويان 4 ومربع الصفر صفر. لا نكرر العنصر في المجموعة.",
+        difficulty: "hard",
+        page: 130,
+        source: "practice"
+      }
+    ]
+  },
+  8063: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80806301,
+        question: "في الدالة y = 4x − 7 ما قيمة y عند x = 0؟",
+        options: ["4","7","0","−7"],
+        correct: 3,
+        explanation: "نضرب 4 في صفر فيبقى الحد الثابت −7.",
+        difficulty: "easy",
+        page: 133,
+        source: "practice"
+      },
+      {
+        id: 80806302,
+        question: "عند زيادة x بمقدار وحدة في الدالة y = −3x + 5، كيف تتغير y؟",
+        options: ["تزداد 5","تنقص 5","تنقص 3","تزداد 3"],
+        correct: 2,
+        explanation: "معامل x هو −3. الحد الثابت لا يتغير، فيكون التغير −3 لكل وحدة.",
+        difficulty: "medium",
+        page: 133,
+        source: "practice",
+        diagram_id: "diag_math_linear_functions"
+      },
+      {
+        id: 80806303,
+        question: "أي نقطة تقع على المستقيم y = 2x − 3؟",
+        options: ["(1, 1)","(3, 3)","(2, 2)","(0, 3)"],
+        correct: 1,
+        explanation: "عند x = 3 نجد y = 6 − 3 = 3، فنحصل على الزوج (3, 3).",
+        difficulty: "medium",
+        page: 134,
+        source: "practice"
+      },
+      {
+        id: 80806304,
+        question: "تقابل المدخلات 0 و1 و2 المخرجات 4 و7 و10 بالترتيب. ما قاعدة الدالة الخطية؟",
+        options: ["y = 3x + 4","y = 4x + 3","y = 3x − 4","y = 7x − 3"],
+        correct: 0,
+        explanation: "تزيد المخرجة 3 لكل وحدة، وقيمتها عند الصفر 4. هذان هما المعامل والحد الثابت.",
+        difficulty: "hard",
+        page: 133,
+        source: "practice"
+      }
+    ]
+  },
+  8064: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80806401,
+        question: "أي نقطة تبقى ثابتة عند الانعكاس حول محور السينات؟",
+        options: ["(6, 0)","(0, 6)","(6, 6)","(−6, 2)"],
+        correct: 0,
+        explanation: "الانعكاس يغيّر إشارة الصادي فقط. لا يتغير الصفر فتثبت النقاط على محور السينات.",
+        difficulty: "medium",
+        page: 137,
+        source: "practice",
+        diagram_id: "diag_math_reflection_rotation"
+      },
+      {
+        id: 80806402,
+        question: "دارت النقطة (1, −3) حول الأصل ربع دورة باتجاه عقارب الساعة. أين تقع صورتها؟",
+        options: ["(3, 1)","(−1, 3)","(1, 3)","(−3, −1)"],
+        correct: 3,
+        explanation: "قاعدة الدوران 90° مع عقارب الساعة هي (x, y) ↦ (y, −x). بالتعويض نحصل على (−3, −1).",
+        difficulty: "hard",
+        page: 138,
+        source: "practice"
+      }
+    ]
+  },
+  8065: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80806501,
+        question: "أي زوج مرتب يحقق y = 5 − x عند x = 8؟",
+        options: ["(8, 13)","(8, −3)","(−3, 8)","(8, 3)"],
+        correct: 1,
+        explanation: "نطرح 8 من 5 فنجد −3 ونضع الناتج في الموضع الثاني.",
+        difficulty: "easy",
+        page: 145,
+        source: "practice"
+      },
+      {
+        id: 80806502,
+        question: "ما صورة (−2, −5) بالانعكاس حول محور الصادات؟",
+        options: ["(2, −5)","(−2, 5)","(2, 5)","(−5, −2)"],
+        correct: 0,
+        explanation: "نبدّل إشارة الإحداثي السيني فقط فيصبح 2.",
+        difficulty: "medium",
+        page: 145,
+        source: "practice"
+      },
+      {
+        id: 80806503,
+        question: "أي دالة خطية تمر بنقطة الأصل؟",
+        options: ["y = x + 1","y = 2x − 1","y = 4x + 2","y = −2x"],
+        correct: 3,
+        explanation: "نعوض x = 0. لا يساوي الناتج صفراً إلا عندما يكون الحد الثابت صفراً.",
+        difficulty: "medium",
+        page: 145,
+        source: "practice"
+      },
+      {
+        id: 80806504,
+        question: "تحركت نقطة من (1, 2) ثلاث وحدات يميناً ثم انعكست حول محور السينات. ما موقعها النهائي؟",
+        options: ["(1, −5)","(−2, −2)","(4, −2)","(−4, 2)"],
+        correct: 2,
+        explanation: "بعد الانسحاب نحصل على (4, 2). بالانعكاس تتغير إشارة الصادي فيصبح −2.",
+        difficulty: "hard",
+        page: 145,
+        source: "practice"
+      }
+    ]
+  },
+  8066: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80806601,
+        question: "ما صورة النقطة (−5, 3) بعد انسحاب أفقي 7 وحدات يميناً؟",
+        options: ["(−5, 10)","(3, 2)","(2, 3)","(−12, 3)"],
+        correct: 2,
+        explanation: "نضيف 7 إلى السيني فيصبح 2، ولا نغيّر الصادي.",
+        difficulty: "easy",
+        page: 141,
+        source: "practice"
+      },
+      {
+        id: 80806602,
+        question: "انتقلت نقطة من (2, 5) إلى (−1, 9). ما متجه الانسحاب؟",
+        options: ["(−4, 3)","(−3, 4)","(3, −4)","(1, 14)"],
+        correct: 1,
+        explanation: "نطرح إحداثيي البداية من النهاية. الفرقان −1 − 2 = −3 و 9 − 5 = 4.",
+        difficulty: "medium",
+        page: 142,
+        source: "practice"
+      },
+      {
+        id: 80806603,
+        question: "أصبحت صورة نقطة بعد انسحاب بالمتجه (4, −2) هي (7, 1). ما النقطة الأصلية؟",
+        options: ["(3, 3)","(11, −1)","(3, −1)","(11, 3)"],
+        correct: 0,
+        explanation: "نعكس الانسحاب بطرح 4 من السيني وإضافة 2 إلى الصادي.",
+        difficulty: "hard",
+        page: 142,
+        source: "practice"
+      },
+      {
+        id: 80806604,
+        question: "ما الذي يبقى ثابتاً عند انسحاب قطعة مستقيمة 5 وحدات إلى الأعلى؟",
+        options: ["الصادي لكل طرف","مجموع الإحداثيين الصاديين للطرفين","موقع منتصف القطعة","طول القطعة"],
+        correct: 3,
+        explanation: "يتحرك الطرفان بالمقدار والاتجاه نفسيهما. يبقى الفرق بين إحداثياتهما ثابتاً فلا يتغير الطول.",
+        difficulty: "medium",
+        page: 141,
+        source: "practice",
+        diagram_id: "diag_math_translation"
+      }
+    ]
+  },
+  8070: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807001,
+        question: "ما مجموع تكرارات فئات تضم 4 و7 و9 طلاب إذا انتمى كل طالب إلى فئة واحدة؟",
+        options: ["16","7","20","9"],
+        correct: 2,
+        explanation: "نجمع أعداد الفئات المنفصلة 4 + 7 + 9 = 20.",
+        difficulty: "easy",
+        page: 147,
+        source: "practice"
+      },
+      {
+        id: 80807002,
+        question: "أكمل النسبة المئوية المكافئة للكسر 3/5.",
+        options: ["80%","60%","30%","35%"],
+        correct: 1,
+        explanation: "نضرب البسط والمقام في 20 فنحصل على 60/100.",
+        difficulty: "easy",
+        page: 147,
+        source: "practice"
+      },
+      {
+        id: 80807003,
+        question: "ما الترتيب التصاعدي الصحيح للقيم 0.6 و 1/2 و 75%؟",
+        options: ["1/2، 0.6، 75%","0.6، 1/2، 75%","75%، 0.6، 1/2","1/2، 75%، 0.6"],
+        correct: 0,
+        explanation: "نوحّد الصيغة إلى نسب مئوية فنجد 50% ثم 60% ثم 75%.",
+        difficulty: "medium",
+        page: 147,
+        source: "practice"
+      },
+      {
+        id: 80807004,
+        question: "سجّل متجر مبيعات 12 و18 و15 و15 دفتراً خلال أربعة أيام. كم دفتراً باع في المتوسط يومياً؟",
+        options: ["16","18","60","15"],
+        correct: 3,
+        explanation: "المجموع 60 دفتراً. نقسمه على 4 أيام فيكون المعدل 15.",
+        difficulty: "medium",
+        page: 147,
+        source: "practice"
+      },
+      {
+        id: 80807005,
+        question: "شارك ربع طلاب صف عدده 32 في مسابقة. كم طالباً لم يشارك؟",
+        options: ["28","16","24","8"],
+        correct: 2,
+        explanation: "عدد المشاركين 32 ÷ 4 = 8. نطرحهم من 32 فيبقى 24.",
+        difficulty: "hard",
+        page: 147,
+        source: "practice"
+      }
+    ]
+  },
+  8071: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807101,
+        question: "المتوسط الحسابي لأربع درجات هو 15. ثلاث منها 12 و14 و18. ما الدرجة الرابعة؟",
+        options: ["15","14","17","16"],
+        correct: 3,
+        explanation: "مجموع الدرجات 4 × 15 = 60. مجموع المعلوم 44، فالفرق 16.",
+        difficulty: "hard",
+        page: 149,
+        source: "practice"
+      },
+      {
+        id: 80807102,
+        question: "ما وسيط القيم 12 و3 و7 و5؟",
+        options: ["5","6.75","6","7"],
+        correct: 2,
+        explanation: "نرتب القيم 3، 5، 7، 12. عددها زوجي فنأخذ متوسط 5 و7.",
+        difficulty: "medium",
+        page: 148,
+        source: "practice"
+      }
+    ]
+  },
+  8072: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807201,
+        question: "في بيان الشاربين، أي قيمتين تمثلان طرفي الصندوق نفسه؟",
+        options: ["الربيع الأدنى والربيع الأعلى","القيمة الصغرى والقيمة العظمى","الوسط الحسابي والمنوال","الوسيط والقيمة العظمى"],
+        correct: 0,
+        explanation: "يبدأ الصندوق عند الربيع الأدنى وينتهي عند الأعلى. يقع خط الوسيط داخله أو على حدّه.",
+        difficulty: "easy",
+        page: 152,
+        source: "practice",
+        diagram_id: "diag_math_stats_box_pie"
+      },
+      {
+        id: 80807202,
+        question: "الربيع الأدنى 12 والأعلى 21. ما المدى الربيعي؟",
+        options: ["33","16.5","12","9"],
+        correct: 3,
+        explanation: "نطرح الربيع الأدنى من الأعلى. الفرق 21 − 12 = 9.",
+        difficulty: "medium",
+        page: 152,
+        source: "practice"
+      },
+      {
+        id: 80807203,
+        question: "القيم الخمس لبيان الشاربين بالترتيب هي 4، 7، 10، 15، 22. ما المدى الكلي؟",
+        options: ["11","22","18","8"],
+        correct: 2,
+        explanation: "نطرح أصغر قيمة من أكبر قيمة. الناتج 22 − 4 = 18، أما 8 فهو طول الصندوق.",
+        difficulty: "medium",
+        page: 153,
+        source: "practice"
+      },
+      {
+        id: 80807204,
+        question: "لصفّين الوسيط نفسه. يمتد صندوق الأول من 5 إلى 13 وصندوق الثاني من 7 إلى 11. أيهما أقل تشتتاً في النصف الأوسط؟",
+        options: ["لا يمكن المقارنة دون المنوال","الصف الثاني","الصف الأول","كلاهما متساويان حتماً"],
+        correct: 1,
+        explanation: "طول الصندوق الأول 8 والثاني 4. المدى الربيعي الأصغر يدل على تشتت أقل في النصف الأوسط.",
+        difficulty: "hard",
+        page: 153,
+        source: "practice"
+      }
+    ]
+  },
+  8073: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807301,
+        question: "كم نتيجة ممكنة لرمي قطعة نقد مرتين مع مراعاة الترتيب؟",
+        options: ["8","4","2","3"],
+        correct: 1,
+        explanation: "لكل رمية نتيجتان. يتفرع كل فرع في الرمية الأولى إلى اثنين في الثانية، فنحصل على 4.",
+        difficulty: "easy",
+        page: 156,
+        source: "practice",
+        diagram_id: "diag_math_probability_tree"
+      },
+      {
+        id: 80807302,
+        question: "من بين نتائج رمي حجر نرد، ما الحدث الذي يمثّل ظهور عدد أولي؟",
+        options: ["{2, 3, 5}","{1, 3, 5}","{2, 4, 6}","{1, 2, 3, 5}"],
+        correct: 0,
+        explanation: "الأعداد الأولية لها قاسمان موجبان فقط. العدد 1 ليس أولياً.",
+        difficulty: "medium",
+        page: 156,
+        source: "practice"
+      },
+      {
+        id: 80807303,
+        question: "لمطعم نوعان من الخبز وثلاث حشوات ونوعان من المشروبات. كم وجبة مختلفة باختيار واحد من كل فئة؟",
+        options: ["7","6","8","12"],
+        correct: 3,
+        explanation: "لكل نوع خبز 3 حشوات ولكل ساندويتش مشروبان. نضرب 2 × 3 × 2.",
+        difficulty: "medium",
+        page: 157,
+        source: "practice"
+      },
+      {
+        id: 80807304,
+        question: "كم عدداً من رقمين مختلفين يمكن تشكيله بالأرقام 1 و2 و3 و4 دون تكرار؟",
+        options: ["8","6","12","16"],
+        correct: 2,
+        explanation: "للعشرات 4 اختيارات، وبعد اختيارها تبقى 3 للآحاد. حاصل الضرب 12.",
+        difficulty: "hard",
+        page: 157,
+        source: "practice"
+      }
+    ]
+  },
+  8074: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807401,
+        question: "ما العلاقة بين نتيجة رمي قطعة نقد ونتيجة رمي حجر نرد منفصل عنها؟",
+        options: ["حدثان متتامان","حدثان مستحيلان","حدثان مستقلان","حدثان مترابطان"],
+        correct: 2,
+        explanation: "نتيجة القطعة لا تغيّر فرص ظهور أي وجه للحجر، وهذا معنى الاستقلال.",
+        difficulty: "easy",
+        page: 160,
+        source: "practice"
+      },
+      {
+        id: 80807402,
+        question: "في كيس 3 كرات حمراء و5 صفراء. سُحبت حمراء ولم تُعَد. ما احتمال سحب صفراء في المرة الثانية؟",
+        options: ["3/7","5/7","5/8","4/7"],
+        correct: 1,
+        explanation: "بقيت 7 كرات منها 5 صفراء. تغيّر الاحتمال لأن السحب كان دون إرجاع.",
+        difficulty: "medium",
+        page: 161,
+        source: "practice"
+      },
+      {
+        id: 80807403,
+        question: "سحبنا كرة من صندوق فيه كرتان زرقاوان و4 خضراء ثم أعدناها وخلطنا الكرات. ما احتمال ظهور زرقاء في السحبة التالية؟",
+        options: ["1/3","1/5","2/5","2/3"],
+        correct: 0,
+        explanation: "أعاد الإرجاع تركيب الصندوق إلى حاله. احتمال الأزرق 2/6 = 1/3.",
+        difficulty: "medium",
+        page: 161,
+        source: "practice"
+      },
+      {
+        id: 80807404,
+        question: "عند رمي حجري نرد مختلفي اللون، كم زوجاً مرتباً يعطي مجموعاً يساوي 5؟",
+        options: ["5","2","6","4"],
+        correct: 3,
+        explanation: "الأزواج هي (1, 4) و (2, 3) و (3, 2) و (4, 1). يميز اللون نتيجة كل حجر.",
+        difficulty: "medium",
+        page: 160,
+        source: "practice"
+      },
+      {
+        id: 80807405,
+        question: "في رمية واحدة لحجر نرد، أي حدثين لا يمكن وقوعهما معاً؟",
+        options: ["ظهور عدد أولي وظهور 3","ظهور عدد أكبر من 4 وظهور 6","ظهور عدد زوجي وظهور عدد فردي","ظهور عدد زوجي وظهور 4"],
+        correct: 2,
+        explanation: "لا يمكن للعدد نفسه أن يكون زوجياً وفردياً، بينما يحقق كل مثال آخر الشرطين معاً.",
+        difficulty: "easy",
+        page: 160,
+        source: "practice"
+      },
+      {
+        id: 80807406,
+        question: "في كيس كرتان حمراوان وثلاث بيضاء. ما احتمال سحب كرتين حمراوين متتاليتين دون إرجاع؟",
+        options: ["1/5","1/10","4/25","2/5"],
+        correct: 1,
+        explanation: "احتمال الأولى 2/5، وبعد نجاحها تبقى حمراء واحدة بين أربع. نضرب 2/5 في 1/4.",
+        difficulty: "hard",
+        page: 161,
+        source: "practice"
+      },
+      {
+        id: 80807407,
+        question: "ما احتمال ظهور صورة في رمية قطعة نقد عادلة وعدد أكبر من 4 عند رمي حجر نرد منتظم معها؟",
+        options: ["1/6","1/3","1/2","2/3"],
+        correct: 0,
+        explanation: "احتمال الصورة 1/2 واحتمال 5 أو 6 هو 2/6. نضرب الاحتمالين لاستقلال الحدثين.",
+        difficulty: "medium",
+        page: 160,
+        source: "practice"
+      },
+      {
+        id: 80807408,
+        question: "يوجد في صندوق 4 بطاقات مختلفة. أي إجراء يجعل سحب البطاقة نفسها مرتين ممكناً ويحافظ على فرصها في السحبتين؟",
+        options: ["تركها خارج الصندوق","إزالة بطاقة أخرى معها","سحب بطاقتين معاً","إعادتها والخلط قبل السحبة الثانية"],
+        correct: 3,
+        explanation: "إعادة البطاقة والخلط يعيدان الخيارات الأربعة نفسها، فيبقى احتمال كل بطاقة 1/4.",
+        difficulty: "hard",
+        page: 161,
+        source: "practice"
+      }
+    ]
+  },
+  8075: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807501,
+        question: "ما المنوال للقيم 4، 6، 4، 9، 6، 4؟",
+        options: ["6","9","5","4"],
+        correct: 3,
+        explanation: "تكرر العدد 4 ثلاث مرات والعدد 6 مرتين والعدد 9 مرة، فالمنوال 4.",
+        difficulty: "easy",
+        page: 174,
+        source: "practice"
+      },
+      {
+        id: 80807502,
+        question: "لنادٍ 3 مرشحين للرئاسة ومرشحان آخران لأمانة السر. كم تشكيلاً ممكناً باختيار شخص لكل منصب؟",
+        options: ["3","9","6","5"],
+        correct: 2,
+        explanation: "لكل واحد من الرؤساء الثلاثة خياران للأمانة. عدد التشكيلات 3 × 2.",
+        difficulty: "medium",
+        page: 174,
+        source: "practice"
+      },
+      {
+        id: 80807503,
+        question: "في 80 تجربة نجح جهاز 68 مرة. ما الاحتمال التجريبي للفشل؟",
+        options: ["20%","15%","85%","12%"],
+        correct: 1,
+        explanation: "عدد مرات الفشل 80 − 68 = 12. النسبة 12/80 = 0.15.",
+        difficulty: "medium",
+        page: 174,
+        source: "practice"
+      },
+      {
+        id: 80807504,
+        question: "متوسط خمسة أعداد هو 12. إذا حُذف منها العدد 20، فما متوسط الأعداد الباقية؟",
+        options: ["10","8","12","16"],
+        correct: 0,
+        explanation: "المجموع الأصلي 5 × 12 = 60. بعد حذف 20 يتبقى 40 لأربعة أعداد، فالمتوسط 10.",
+        difficulty: "hard",
+        page: 174,
+        source: "practice"
+      }
+    ]
+  },
+  8076: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807601,
+        question: "أي عدد لا يمكن أن يمثّل احتمال حدث؟",
+        options: ["1.2","0.8","1","0"],
+        correct: 0,
+        explanation: "الاحتمال محصور بين الصفر والواحد شاملين الطرفين. القيمة 1.2 تتجاوز الواحد.",
+        difficulty: "easy",
+        page: 164,
+        source: "practice"
+      },
+      {
+        id: 80807602,
+        question: "في كيس 12 كرة منها 5 خضراء. ما احتمال سحب كرة غير خضراء عشوائياً؟",
+        options: ["5/12","5/7","1/12","7/12"],
+        correct: 3,
+        explanation: "عدد الكرات غير الخضراء 12 − 5 = 7. نقسمه على العدد الكلي.",
+        difficulty: "medium",
+        page: 165,
+        source: "practice"
+      },
+      {
+        id: 80807603,
+        question: "إذا كان احتمال فوز فريق 0.5 واحتمال تعادله 0.3، فما احتمال خسارته إذا كانت هذه النتائج الوحيدة؟",
+        options: ["0.5","0.3","0.2","0.8"],
+        correct: 2,
+        explanation: "الفوز والتعادل نتيجتان لا تجتمعان، ومجموع احتماليهما 0.8. احتمال الخسارة 1 − 0.8 = 0.2.",
+        difficulty: "hard",
+        page: 165,
+        source: "practice"
+      }
+    ]
+  },
+  8077: {
+    currId: 8,
+    replaceAutoLevel3: true,
+    questions: [
+      {
+        id: 80807701,
+        question: "ظهرت الكتابة في 18 رمية من 30 رمية لقطعة نقد. ما احتمالها التجريبي؟",
+        options: ["1/18","3/5","1/2","2/5"],
+        correct: 1,
+        explanation: "نقسم عدد مرات ظهور الكتابة على عدد الرميات 18/30 ثم نختزل إلى 3/5.",
+        difficulty: "easy",
+        page: 168,
+        source: "practice"
+      },
+      {
+        id: 80807702,
+        question: "صندوق فيه 20 كرة حمراء من أصل 50. ما الاحتمال النظري لسحب حمراء عشوائياً؟",
+        options: ["2/5","3/5","1/5","2/3"],
+        correct: 0,
+        explanation: "من تركيب الصندوق نحسب 20/50 = 2/5 دون إجراء تجربة.",
+        difficulty: "medium",
+        page: 169,
+        source: "practice"
+      },
+      {
+        id: 80807703,
+        question: "ظهر الرقم 6 خمس عشرة مرة عند رمي حجر نرد منتظم 60 مرة. بكم يزيد الاحتمال التجريبي على النظري؟",
+        options: ["1/6","1/4","5/12","1/12"],
+        correct: 3,
+        explanation: "التجريبي 15/60 = 1/4 والنظري 1/6. الفرق 3/12 − 2/12 = 1/12.",
+        difficulty: "hard",
+        page: 168,
+        source: "practice"
+      },
+      {
+        id: 80807704,
+        question: "نجح لاعب في 36 رمية من 60. إذا استمر بالمعدل نفسه فكم نجاحاً نتوقع في 100 رمية؟",
+        options: ["40","64","60","36"],
+        correct: 2,
+        explanation: "نسبة النجاح 36/60 = 0.6. نضربها في 100 لتقدير عدد النجاحات.",
+        difficulty: "medium",
+        page: 169,
+        source: "practice"
+      }
+    ]
+  },
   261: {
     currId: 3,
     questions: [
