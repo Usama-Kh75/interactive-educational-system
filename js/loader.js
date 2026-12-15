@@ -643,18 +643,57 @@ window.CurriculumLoader = (() => {
     }
   }
 
+  function sanitizeRemediationMapLight(raw) {
+    return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  }
+
+  function sanitizeLessonBreakdownLight(list, currId, gradeId) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    list.forEach((item) => {
+      if (!item || item.unlinked || item.chapterOnly) return;
+      if (item.lessonId === undefined || item.lessonId === null) return;
+      const lessonId = String(item.lessonId).trim();
+      if (!lessonId) return;
+      const correct = Math.max(0, Number(item.correct) || 0);
+      const wrong = Math.max(0, Number(item.wrong) || 0);
+      const skipped = Math.max(0, Number(item.skipped) || 0);
+      const answered = correct + wrong;
+      const total = Math.max(answered + skipped, Number(item.total) || 0);
+      if (total <= 0) return;
+      const qIds = Array.isArray(item.qIds)
+        ? [...new Set(item.qIds.map((x) => Number(x)).filter((n) => Number.isFinite(n) && n > 0))].slice(0, 20)
+        : [];
+      out.push({
+        gradeId: String(item.gradeId || gradeId || 'g8'),
+        currId: Number(item.currId || currId) || 3,
+        chapterId: item.chapterId ? Number(item.chapterId) : null,
+        lessonId,
+        lessonTitle: String(item.lessonTitle || '').trim().slice(0, 140),
+        total,
+        answered,
+        correct,
+        wrong,
+        skipped,
+        qIds
+      });
+    });
+    return out;
+  }
+
   function getProgressDataLight() {
     try {
       const raw = safeLsGet(PROGRESS_KEY);
-      if (!raw) return { visitedLessons: {}, quizHistory: [], updatedAt: null };
+      if (!raw) return { visitedLessons: {}, quizHistory: [], remediation: {}, updatedAt: null };
       const parsed = JSON.parse(raw);
       return {
         visitedLessons: (parsed && typeof parsed.visitedLessons === 'object' && parsed.visitedLessons) ? parsed.visitedLessons : {},
         quizHistory: Array.isArray(parsed && parsed.quizHistory) ? parsed.quizHistory : [],
+        remediation: sanitizeRemediationMapLight(parsed && parsed.remediation),
         updatedAt: (parsed && parsed.updatedAt) || null
       };
     } catch {
-      return { visitedLessons: {}, quizHistory: [], updatedAt: null };
+      return { visitedLessons: {}, quizHistory: [], remediation: {}, updatedAt: null };
     }
   }
 
@@ -676,9 +715,15 @@ window.CurriculumLoader = (() => {
   function recordQuizResultLight(entry) {
     if (!entry) return;
     const data = getProgressDataLight();
+    const prevId = Number(data.quizHistory[0] && data.quizHistory[0].id) || 0;
+    const nowMs = Date.now();
+    const recId = nowMs <= prevId ? prevId + 1 : nowMs;
+    const gradeId = String(entry.gradeId || 'g8').trim() || 'g8';
+    const currId = Number(entry.currId) || 3;
     const record = {
-      id: Date.now(),
-      currId: Number(entry.currId) || 3,
+      id: recId,
+      gradeId,
+      currId,
       chapterId: entry.chapterId ? Number(entry.chapterId) : null,
       subjectName: String(entry.subjectName || ''),
       title: String(entry.title || 'اختبار تفاعلي'),
@@ -689,6 +734,10 @@ window.CurriculumLoader = (() => {
       skippedCount: Number(entry.skippedCount) || 0,
       date: new Date().toISOString()
     };
+    if (Array.isArray(entry.lessonBreakdown)) {
+      record.lessonBreakdown = sanitizeLessonBreakdownLight(entry.lessonBreakdown, currId, gradeId);
+      record.unlinkedCount = Math.max(0, Number(entry.unlinkedCount) || 0);
+    }
     data.quizHistory.unshift(record);
     if (data.quizHistory.length > MAX_QUIZ_HISTORY) {
       data.quizHistory = data.quizHistory.slice(0, MAX_QUIZ_HISTORY);
@@ -697,8 +746,85 @@ window.CurriculumLoader = (() => {
     saveProgressDataLight(data);
   }
 
+  function recordRemediationCheckLight(payload) {
+    if (!payload || payload.lessonId === undefined || payload.lessonId === null) return null;
+    const lessonId = String(payload.lessonId).trim();
+    if (!lessonId) return null;
+    const gradeId = String(payload.gradeId || 'g8').trim() || 'g8';
+    const currId = Number(payload.currId) || 3;
+    const key = `${gradeId}::${currId}::${lessonId}`;
+    const data = getProgressDataLight();
+    const rem = sanitizeRemediationMapLight(data.remediation);
+    const prev = (rem[key] && typeof rem[key] === 'object') ? rem[key] : null;
+    const correct = Math.max(0, Number(payload.correct) || 0);
+    const wrong = Math.max(0, Number(payload.wrong) || 0);
+    const skipped = Math.max(0, Number(payload.skipped) || 0);
+    const answered = correct + wrong;
+    const total = Math.max(answered + skipped, Number(payload.total) || 0);
+    if (total <= 0) return null;
+
+    const pctOfAnswered = answered > 0 ? Math.round((correct / answered) * 100) : null;
+    const isShortSample = answered < 3;
+    const parsedDate = payload.date ? new Date(payload.date) : new Date();
+    const nowMs = isNaN(parsedDate.getTime()) ? Date.now() : parsedDate.getTime();
+    const nowIso = new Date(nowMs).toISOString();
+
+    const prevStreak = Number(prev && prev.streak) || 0;
+    let streak = 0;
+    let intervalDays = 1;
+    if (!isShortSample && pctOfAnswered !== null && pctOfAnswered >= 85) {
+      streak = prevStreak + 1;
+      intervalDays = streak === 1 ? 3 : (streak === 2 ? 7 : 14);
+    } else if (answered >= 2 && pctOfAnswered !== null && pctOfAnswered >= 70) {
+      intervalDays = 2;
+    }
+    const nextReviewAt = payload.nextReviewAt || new Date(nowMs + intervalDays * 86400000).toISOString();
+
+    const checkRec = {
+      date: nowIso,
+      total,
+      answered,
+      correct,
+      wrong,
+      skipped,
+      pctOfAnswered,
+      baselinePct: payload.baselinePct === null || payload.baselinePct === undefined ? null : Number(payload.baselinePct),
+      baselineAnswered: Math.max(0, Number(payload.baselineAnswered) || 0),
+      baselineTotal: Math.max(0, Number(payload.baselineTotal) || 0),
+      baselineSkipped: Math.max(0, Number(payload.baselineSkipped) || 0),
+      baselineSource: payload.baselineSource === 'check' ? 'check' : 'quiz',
+      repeatedCount: Math.max(0, Number(payload.repeatedCount) || 0),
+      isShortSample
+    };
+
+    const prevChecks = Array.isArray(prev && prev.checks) ? prev.checks : [];
+    const prevSeen = Array.isArray(prev && prev.seenQIds) ? prev.seenQIds : [];
+    const newSeen = Array.isArray(payload.qIds)
+      ? payload.qIds.map((x) => Number(x)).filter((n) => Number.isFinite(n) && n > 0)
+      : [];
+
+    rem[key] = {
+      gradeId,
+      currId,
+      chapterId: payload.chapterId ? Number(payload.chapterId) : (prev && prev.chapterId ? Number(prev.chapterId) : null),
+      lessonId,
+      lessonTitle: String(payload.lessonTitle || (prev && prev.lessonTitle) || '').trim().slice(0, 140),
+      checks: [checkRec, ...prevChecks].slice(0, 10),
+      lastCheckDate: nowIso,
+      nextReviewAt,
+      reviewIntervalDays: intervalDays,
+      streak,
+      seenQIds: [...new Set([...newSeen, ...prevSeen])].slice(0, 30)
+    };
+    data.remediation = rem;
+    data.updatedAt = nowIso;
+    saveProgressDataLight(data);
+    return rem[key];
+  }
+
   function clearProgressDataLight() {
-    saveProgressDataLight({ visitedLessons: {}, quizHistory: [], updatedAt: null });
+    saveProgressDataLight({ visitedLessons: {}, quizHistory: [], remediation: {}, updatedAt: null });
+    window.QuizDiagnostics?.render();
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
       window.A11yManager.announce('تم مسح سجل التقدم والاختبارات المحلي');
     }
@@ -722,6 +848,7 @@ window.CurriculumLoader = (() => {
       getProgressData: getProgressDataLight,
       recordLessonVisit: recordLessonVisitLight,
       recordQuizResult: recordQuizResultLight,
+      recordRemediationCheck: recordRemediationCheckLight,
       clearProgressData: clearProgressDataLight,
       closeModal() {
         const modal = document.getElementById('reportsCenterModal');

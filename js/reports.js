@@ -5,8 +5,6 @@
 
 window.ReportManager = (() => {
   const PROFILE_KEY = 'student_profile';
-  const PROGRESS_KEY = 'progress_v1';
-  const MAX_QUIZ_HISTORY = 50;
   const SIGNATURE_TEXT = 'إعداد المهندس أسامة خليل هاشم';
 
   // الأعداد الفعلية لصفحات الكتب المصورة وسجل التدقيق مشتقة تلقائياً من SUBJECT_REGISTRY
@@ -129,76 +127,16 @@ window.ReportManager = (() => {
     });
   }
 
-  function getProgressData() {
-    try {
-      const raw = safeLsGet(PROGRESS_KEY);
-      if (!raw) return { visitedLessons: {}, quizHistory: [], updatedAt: null };
-      const parsed = JSON.parse(raw);
-      return {
-        visitedLessons: (parsed && typeof parsed.visitedLessons === 'object' && parsed.visitedLessons) ? parsed.visitedLessons : {},
-        quizHistory: Array.isArray(parsed?.quizHistory) ? parsed.quizHistory : [],
-        updatedAt: parsed?.updatedAt || null
-      };
-    } catch {
-      return { visitedLessons: {}, quizHistory: [], updatedAt: null };
-    }
-  }
-
-  function saveProgressData(data) {
-    try {
-      safeLsSet(PROGRESS_KEY, JSON.stringify(data));
-    } catch (e) {
-      console.warn('[ReportManager] Unable to persist progress:', e);
-    }
-  }
-
-  function recordLessonVisit(currId, lessonId) {
-    const cId = String(Number(currId) || 3);
-    const lId = Number(lessonId);
-    if (!lId) return;
-    const data = getProgressData();
-    if (!Array.isArray(data.visitedLessons[cId])) {
-      data.visitedLessons[cId] = [];
-    }
-    if (!data.visitedLessons[cId].includes(lId)) {
-      data.visitedLessons[cId].push(lId);
-    }
-    data.updatedAt = new Date().toISOString();
-    saveProgressData(data);
-  }
-
-  function recordQuizResult(entry) {
-    if (!entry) return;
-    const data = getProgressData();
-    const record = {
-      id: Date.now(),
-      currId: Number(entry.currId) || 3,
-      chapterId: entry.chapterId ? Number(entry.chapterId) : null,
-      subjectName: String(entry.subjectName || ''),
-      title: String(entry.title || 'اختبار تفاعلي'),
-      score: Number(entry.score) || 0,
-      total: Number(entry.total) || 10,
-      pct: Number(entry.pct) || 0,
-      wrongCount: Number(entry.wrongCount) || 0,
-      skippedCount: Number(entry.skippedCount) || 0,
-      date: new Date().toISOString()
-    };
-    data.quizHistory.unshift(record);
-    if (data.quizHistory.length > MAX_QUIZ_HISTORY) {
-      data.quizHistory = data.quizHistory.slice(0, MAX_QUIZ_HISTORY);
-    }
-    data.updatedAt = record.date;
-    saveProgressData(data);
-  }
+  // Keep the same local progress store before and after lazy loading reports.
+  const { getProgressData, recordLessonVisit, recordQuizResult, recordRemediationCheck,
+    clearProgressData: clearStoredProgress } = window.ReportManager;
 
   function clearProgressData() {
-    saveProgressData({ visitedLessons: {}, quizHistory: [], updatedAt: null });
+    clearStoredProgress();
     if (activeReportTab === 'progress') {
       renderReportsModalBody();
     }
-    if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
-      window.A11yManager.announce('تم مسح سجل التقدم والاختبارات المحلي');
-    }
+
   }
 
   // -----------------------------------------------------------------------
@@ -2154,6 +2092,7 @@ window.ReportManager = (() => {
     getProgressData,
     recordLessonVisit,
     recordQuizResult,
+    recordRemediationCheck,
     clearProgressData,
     runCurriculumAudit,
     triggerPrint,

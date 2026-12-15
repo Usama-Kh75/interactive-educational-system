@@ -17,6 +17,12 @@ let instantFeedbackMode = true;
 let quizLoadToken = 0;
 let quizSubmitted = false;
 let practiceOrigin = null;
+let activeRemediation = null;
+let lastNormalQuizSnapshot = null;
+let expandedRemediationKey = null;
+let lastDiagnosticsCurrId = null;
+const remediationSessionSeen = {};
+const remediationDrawerCache = {};
 
 var currentQuizMeta = {
   currId: 3,
@@ -86,6 +92,8 @@ async function onQuizSubjectChanged() {
   const currId = Number(subSelect.value) || 3;
   appData.currentCurriculumId = currId;
   saveData();
+  expandedRemediationKey = null;
+  renderLessonDiagnosticsPanel(currId);
   if (!(await ensureQuizzesReady(reqToken))) return;
   populateQuizChaptersDropdown(currId);
   const chapSelect = document.getElementById('quizChapterSelect');
@@ -150,12 +158,17 @@ async function startRandomSubjectQuiz(specificCurrId = null) {
     await CurriculumLoader.ensureDiagramsLoaded(diagSubjKey, { silent: true });
     if (reqToken !== quizLoadToken) return;
   }
+  if (window.CurriculumLoader && typeof window.CurriculumLoader.isCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(currId)) {
+    await CurriculumLoader.ensureCurriculumLoaded(currId, { includeDiagrams: false, silent: true });
+    if (reqToken !== quizLoadToken) return;
+  }
 
   populateQuizChaptersDropdown(currId);
 
-  const qs = (typeof getRandomQuestionsForCurriculum === 'function')
+  const rawQs = (typeof getRandomQuestionsForCurriculum === 'function')
     ? getRandomQuestionsForCurriculum(currId, 10)
     : [];
+  const qs = enrichQuestionsLessonMeta(currId, null, rawQs);
 
   if (!qs || qs.length === 0) {
     alert('لا تتوفر أسئلة عشوائية لهذه المادة حالياً.');
@@ -191,8 +204,8 @@ async function loadChapterQuiz(currId, chapterId) {
   }
 
   const enrichedQuestions = (window.CustomQuizBuilder && typeof window.CustomQuizBuilder.enrichBankQuestions === 'function')
-    ? window.CustomQuizBuilder.enrichBankQuestions(cId, chId, quizData.questions)
-    : quizData.questions;
+    ? enrichQuestionsLessonMeta(cId, chId, window.CustomQuizBuilder.enrichBankQuestions(cId, chId, quizData.questions))
+    : enrichQuestionsLessonMeta(cId, chId, quizData.questions);
 
   const subjName = QUIZ_SUBJECT_NAMES[cId] || 'المادة الدراسية';
   setupQuizData(enrichedQuestions, quizData.title, subjName, cId, chId);
@@ -247,13 +260,17 @@ function prepareShuffledQuizQuestions(rawQuestions) {
 
 // تهيئة بيانات الاختبار وتحديث الواجهة
 function setupQuizData(questions, title, subjectName, currId = 3, chapterId = null, options = {}) {
-  const checked = prepareShuffledQuizQuestions(questions);
+  const checked = options.resume ? questions : prepareShuffledQuizQuestions(questions);
   if (!checked.length) {
     alert('لا توجد أسئلة صالحة لهذا الاختيار.');
     return;
   }
   quizSubmitted = false;
   practiceOrigin = options.practiceOrigin || null;
+  activeRemediation = options.remediation || null;
+  if (!activeRemediation && !practiceOrigin) {
+    lastNormalQuizSnapshot = null;
+  }
   for (const id of ['btnToggleQuizTimer', 'btnToggleInstantFeedback']) {
     const control = document.getElementById(id);
     if (control) control.disabled = false;
@@ -275,7 +292,10 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
   };
 
   currentQuizTimerDurationSeconds = customTimerSecs;
-  if (options.mode === 'timed') {
+  if (activeRemediation) {
+    instantFeedbackMode = activeRemediation.mode === 'practice';
+    quizTimerActive = false;
+  } else if (options.mode === 'timed') {
     instantFeedbackMode = false;
     quizTimerActive = true;
   } else if (options.mode === 'instant') {
@@ -332,9 +352,10 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
   // إعادة ضبط المؤقت
   resetQuizTimer();
 
-  // رسم الأسئلة وشريط التقدم وشبكة القفز
+  // رسم الأسئلة وشريط التقدم وشبكة القفز ولوحة التشخيص والعلاج
   renderQuizQuestions();
   updateQuizProgressUI();
+  renderLessonDiagnosticsPanel(currentQuizMeta.currId);
 }
 
 // رسم أسئلة الاختبار في الحاوية التفاعلية
@@ -547,7 +568,7 @@ function updateQuizProgressUI() {
 }
 
 // تسليم الاختبار وحساب الدرجة وإظهار شهادة الإنجاز
-function submitQuiz() {
+function submitQuiz(restoring = false) {
   if (quizSubmitted || !currentQuizQuestions.length) return;
   quizSubmitted = true;
   stopQuizTimer();
@@ -616,12 +637,20 @@ function submitQuiz() {
 
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
 
-  // حساب تحليل الأداء حسب الموضوع / الدرس
+  // حساب تحليل الأداء حسب الموضوع / الدرس وفصل الأسئلة غير المرتبطة دون تخمين
+  const gradeId = getCurrentGradeId();
+  const lessonLookup = buildLessonLookupForSubject(currentQuizMeta.currId);
   const topicMap = new Map();
+  const linkedLessonMap = new Map();
+  let unlinkedCount = 0;
+
   currentQuizQuestions.forEach((q) => {
-    const tTitle = q.lessonTitle || q.topic || currentQuizMeta.title || 'موضوع عام';
-    const tId = q.lessonId !== undefined && q.lessonId !== null ? q.lessonId : null;
-    const key = tId !== null ? `id_${tId}` : `title_${tTitle}`;
+    const hasLinkedId = !q.chapterOnly && q.lessonId !== undefined && q.lessonId !== null && String(q.lessonId).trim() !== '';
+    const linkedIdStr = hasLinkedId && lessonLookup.has(String(q.lessonId).trim()) ? String(q.lessonId).trim() : null;
+    const info = linkedIdStr ? lessonLookup.get(linkedIdStr) : null;
+    const tTitle = q.lessonTitle || (info && info.lesson && info.lesson.title) || q.topic || currentQuizMeta.title || 'موضوع عام';
+    const tId = linkedIdStr !== null ? q.lessonId : null;
+    const key = linkedIdStr !== null ? `id_${linkedIdStr}` : `title_${tTitle}`;
     if (!topicMap.has(key)) {
       topicMap.set(key, { lessonId: tId, lessonTitle: tTitle, total: 0, correct: 0, wrong: 0, skipped: 0 });
     }
@@ -629,17 +658,73 @@ function submitQuiz() {
     entry.total++;
     const userAns = selectedQuizAnswers[q.id];
     const correctTarget = (q.correct !== undefined) ? q.correct : q.answer;
-    if (userAns === correctTarget) entry.correct++;
-    else if (userAns === undefined) entry.skipped++;
+    const isOk = userAns === correctTarget;
+    const isSkipped = userAns === undefined;
+    if (isOk) entry.correct++;
+    else if (isSkipped) entry.skipped++;
     else entry.wrong++;
+
+    if (linkedIdStr !== null) {
+      if (!linkedLessonMap.has(linkedIdStr)) {
+        linkedLessonMap.set(linkedIdStr, {
+          gradeId,
+          currId: currentQuizMeta.currId,
+          chapterId: q.chapterId ? Number(q.chapterId) : (info ? Number(info.chapterId) : currentQuizMeta.chapterId),
+          lessonId: linkedIdStr,
+          lessonTitle: tTitle,
+          total: 0,
+          answered: 0,
+          correct: 0,
+          wrong: 0,
+          skipped: 0,
+          qIds: []
+        });
+      }
+      const lEntry = linkedLessonMap.get(linkedIdStr);
+      lEntry.total++;
+      if (isOk) { lEntry.correct++; lEntry.answered++; }
+      else if (isSkipped) { lEntry.skipped++; }
+      else { lEntry.wrong++; lEntry.answered++; }
+      const qNumId = Number(q.id);
+      if (Number.isFinite(qNumId) && qNumId > 0) lEntry.qIds.push(qNumId);
+    } else {
+      unlinkedCount++;
+    }
   });
   const topicBreakdown = Array.from(topicMap.values()).map((item) => ({
     ...item,
+    answered: item.correct + item.wrong,
     pct: item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0
   }));
+  const lessonBreakdown = Array.from(linkedLessonMap.values());
 
-  if (!practiceOrigin && window.ReportManager && typeof window.ReportManager.recordQuizResult === 'function') {
+  let savedVerifyResult = null;
+  if (activeRemediation) {
+    markRemediationQuestionsSeen(activeRemediation.key, currentQuizQuestions);
+    delete remediationDrawerCache[activeRemediation.key];
+    if (activeRemediation.mode === 'verify') {
+      savedVerifyResult = window.ReportManager.recordRemediationCheck({
+        gradeId: activeRemediation.gradeId,
+        currId: activeRemediation.currId,
+        chapterId: activeRemediation.chapterId,
+        lessonId: activeRemediation.lessonId,
+        lessonTitle: activeRemediation.lessonTitle,
+        total,
+        correct: score,
+        wrong: wrongQuestions.length - skipped,
+        skipped,
+        baselinePct: activeRemediation.baseline ? activeRemediation.baseline.pct : null,
+        baselineAnswered: activeRemediation.baseline ? activeRemediation.baseline.answered : 0,
+        baselineTotal: activeRemediation.baseline ? activeRemediation.baseline.total : 0,
+        baselineSkipped: activeRemediation.baseline ? activeRemediation.baseline.skipped : 0,
+        baselineSource: activeRemediation.baseline ? activeRemediation.baseline.source : 'quiz',
+        repeatedCount: activeRemediation.repeatedCount || 0,
+        qIds: currentQuizQuestions.map((q) => Number(q.id)).filter((n) => Number.isFinite(n) && n > 0)
+      });
+    }
+  } else if (!practiceOrigin && !restoring) {
     window.ReportManager.recordQuizResult({
+      gradeId,
       currId: currentQuizMeta.currId,
       chapterId: currentQuizMeta.chapterId,
       subjectName: currentQuizMeta.subjectName,
@@ -649,14 +734,27 @@ function submitQuiz() {
       pct,
       wrongCount: wrongQuestions.length - skipped,
       skippedCount: skipped,
-      topicBreakdown
+      topicBreakdown,
+      lessonBreakdown,
+      unlinkedCount
     });
+    Object.keys(remediationDrawerCache).forEach((k) => delete remediationDrawerCache[k]);
   }
 
   // عرض تحليل الأداء حسب الموضوع داخل بطاقة النتيجة
   const breakdownBox = document.getElementById('quizTopicBreakdownContainer');
   if (breakdownBox) {
-    if (topicBreakdown.length > 0 && (topicBreakdown.some(t => t.lessonId !== null) || topicBreakdown.length > 1)) {
+    if (activeRemediation) {
+      breakdownBox.innerHTML = renderRemediationOutcomeHTML(activeRemediation, {
+        score,
+        wrong: wrongQuestions.length - skipped,
+        skipped,
+        total,
+        savedRecord: savedVerifyResult
+      });
+      breakdownBox.classList.remove('hidden');
+      bindRemediationBreakdownActions(breakdownBox);
+    } else if (topicBreakdown.length > 0 && (topicBreakdown.some(t => t.lessonId !== null) || topicBreakdown.length > 1)) {
       breakdownBox.innerHTML = `
         <div class="quiz-topic-breakdown-head">
           <span>📊 تحليل النتيجة والإتقان حسب الموضوع</span>
@@ -664,24 +762,32 @@ function submitQuiz() {
         </div>
         <div class="quiz-topic-breakdown-list">
           ${topicBreakdown.map((t) => {
-            const tier = t.pct >= 85 ? 'high' : (t.pct >= 60 ? 'mid' : 'low');
-            const statusText = t.pct >= 85 ? 'متقن' : (t.pct >= 60 ? 'جيد' : 'يحتاج تقوية');
-            const lessonIdLiteral = typeof t.lessonId === 'number' ? t.lessonId : `'${escapeHtml(String(t.lessonId))}'`;
-            const reviewBtn = t.lessonId !== null
+            const ansCnt = t.correct + t.wrong;
+            const accPct = ansCnt > 0 ? Math.round((t.correct / ansCnt) * 100) : null;
+            const tier = ansCnt === 0 ? 'mid' : (ansCnt < 3 ? (accPct >= 60 ? 'mid' : 'low') : (accPct >= 85 ? 'high' : (accPct >= 60 ? 'mid' : 'low')));
+            const statusText = ansCnt === 0
+              ? 'لم يُجب بعد'
+              : (ansCnt < 3
+                ? (accPct >= 85 ? 'صحيح · عينة قصيرة' : (accPct >= 60 ? 'متوسط · عينة قصيرة' : 'يحتاج مراجعة · عينة قصيرة'))
+                : (accPct >= 85 ? 'متقن' : (accPct >= 60 ? 'جيد' : 'يحتاج تقوية')));
+            const pctBadgeLabel = accPct !== null ? `${accPct}% (${statusText})` : statusText;
+            const barWidth = accPct !== null ? accPct : 0;
+            const lessonIdLiteral = Number(t.lessonId);
+            const reviewBtn = Number.isSafeInteger(lessonIdLiteral) && lessonIdLiteral > 0
               ? `<button type="button" class="btn btn-secondary btn-sm quiz-topic-review-btn" onclick="openLessonForReview(${currentQuizMeta.currId}, ${lessonIdLiteral})">📖 مراجعة الدرس</button>`
               : '';
             return `
               <div class="quiz-topic-row tier-${tier}">
                 <div class="quiz-topic-row-main">
-                  <div class="quiz-topic-row-title">${escapeHtml(t.lessonTitle)}</div>
+                  <div class="quiz-topic-row-title">${safeDiagEsc(t.lessonTitle)}</div>
                   <div class="quiz-topic-row-stats">
                     <span class="quiz-topic-stat-ok">✓ ${t.correct} صح</span>
                     <span class="quiz-topic-stat-bad">✗ ${t.wrong} خطأ</span>
                     ${t.skipped ? `<span>بلا إجابة ${t.skipped}</span>` : ''}
-                    <span class="quiz-topic-pct-badge tier-${tier}">${t.pct}% (${statusText})</span>
+                    <span class="quiz-topic-pct-badge tier-${tier}">${pctBadgeLabel}</span>
                   </div>
                   <div class="quiz-topic-bar-track">
-                    <div class="quiz-topic-bar-fill tier-${tier}" style="width: ${t.pct}%;"></div>
+                    <div class="quiz-topic-bar-fill tier-${tier}" style="width: ${barWidth}%;"></div>
                   </div>
                 </div>
                 ${reviewBtn}
@@ -709,9 +815,28 @@ function submitQuiz() {
     medalIcon.textContent = pct >= 90 ? '🏆' : (pct >= 75 ? '🥇' : (pct >= 50 ? '🎖️' : '📚'));
   }
 
+  const answeredNow = total - skipped;
+  const pctOfAnsweredNow = answeredNow > 0 ? Math.round((score / answeredNow) * 100) : null;
   const gradeBadge = document.getElementById('quizGradeBadge');
   if (gradeBadge) {
-    if (pct >= 90) {
+    if (activeRemediation) {
+      if (answeredNow === 0) {
+        gradeBadge.textContent = 'لم تُجب عن أسئلة التحقق';
+        gradeBadge.style.background = '#64748b';
+      } else if (answeredNow < 3) {
+        gradeBadge.textContent = `${pctOfAnsweredNow}% (عينة قصيرة: ${answeredNow} سؤال)`;
+        gradeBadge.style.background = pctOfAnsweredNow >= 70 ? '#4f46e5' : '#d97706';
+      } else if (pctOfAnsweredNow >= 85) {
+        gradeBadge.textContent = `نتيجة مرتفعة (${pctOfAnsweredNow}%)`;
+        gradeBadge.style.background = '#059669';
+      } else if (pctOfAnsweredNow >= 70) {
+        gradeBadge.textContent = `نتيجة جيدة (${pctOfAnsweredNow}%)`;
+        gradeBadge.style.background = '#4f46e5';
+      } else {
+        gradeBadge.textContent = `يحتاج مراجعة إضافية (${pctOfAnsweredNow}%)`;
+        gradeBadge.style.background = '#dc2626';
+      }
+    } else if (pct >= 90) {
       gradeBadge.textContent = `ممتاز (${pct}%)`;
       gradeBadge.style.background = '#059669';
     } else if (pct >= 75) {
@@ -728,7 +853,11 @@ function submitQuiz() {
 
   const scoreTitle = document.getElementById('quizScoreTitle');
   if (scoreTitle) {
-    if (pct >= 90) scoreTitle.textContent = 'ممتاز جداً! أداء استثنائي متكامل';
+    if (activeRemediation) {
+      scoreTitle.textContent = activeRemediation.mode === 'verify'
+        ? `نتيجة اختبار التحقق القصير — ${activeRemediation.lessonTitle}`
+        : `نتيجة التدريب العلاجي — ${activeRemediation.lessonTitle}`;
+    } else if (pct >= 90) scoreTitle.textContent = 'ممتاز جداً! أداء استثنائي متكامل';
     else if (pct >= 75) scoreTitle.textContent = 'أحسنت! إتقان متقدم لمفاهيم الفصل';
     else if (pct >= 50) scoreTitle.textContent = 'جيد! تم اجتياز الاختبار بنجاح';
     else scoreTitle.textContent = 'تحتاج لمراجعة مفاهيم هذا الفصل مجدداً';
@@ -736,20 +865,33 @@ function submitQuiz() {
 
   const scoreText = document.getElementById('quizScoreText');
   if (scoreText) {
-    scoreText.textContent = `نتيجة التدريب في ${currentQuizMeta.subjectName} — ${currentQuizMeta.title}: درجتك ${score} من ${total} (${pct}%)`;
+    if (activeRemediation) {
+      const modeName = activeRemediation.mode === 'verify' ? 'اختبار التحقق القصير' : 'التدريب العلاجي';
+      const accTxt = pctOfAnsweredNow !== null ? `${pctOfAnsweredNow}% من المجاب عنه` : 'لا توجد إجابات مجابة';
+      scoreText.textContent = `${modeName} لدرس «${activeRemediation.lessonTitle}»: صحيحة ${score} من ${answeredNow} مجاب (${accTxt}) · إجمالي الأسئلة ${total}`;
+    } else {
+      scoreText.textContent = `نتيجة التدريب في ${currentQuizMeta.subjectName} — ${currentQuizMeta.title}: درجتك ${score} من ${total} (${pct}%)`;
+    }
   }
 
   const pedagogicalFeedback = document.getElementById('quizPedagogicalFeedback');
   if (pedagogicalFeedback) {
-    const note = practiceOrigin
-      ? `درجتك الأصلية ${practiceOrigin.score} من ${practiceOrigin.questions.length} محفوظة دون تغيير. ${wrongQuestions.length ? 'تابع التدريب على ما تبقّى.' : 'أتممت جميع أسئلة المراجعة بنجاح.'}`
-      : 'تدخل الأسئلة بلا إجابة في مجموع الاختبار.';
+    let note;
+    if (activeRemediation) {
+      const shortWarn = answeredNow > 0 && answeredNow < 3 ? ' عينة الأسئلة قصيرة ولا تكفي وحدها لإثبات الإتقان.' : '';
+      note = `هذا النشاط العلاجي لا يدخل في متوسط الاختبارات الأصلية وسجل الدرجات محفوظ دون تغيير.${shortWarn}`;
+    } else if (practiceOrigin) {
+      note = `درجتك الأصلية ${practiceOrigin.score} من ${practiceOrigin.questions.length} محفوظة دون تغيير. ${wrongQuestions.length ? 'تابع التدريب على ما تبقّى.' : 'أتممت جميع أسئلة المراجعة بنجاح.'}`;
+    } else {
+      note = 'تدخل الأسئلة بلا إجابة في مجموع الاختبار.';
+    }
     pedagogicalFeedback.textContent = `صحيحة ${score} · خاطئة ${wrongQuestions.length - skipped} · بلا إجابة ${skipped}. ${note} إعداد المهندس أسامة خليل هاشم.`;
   }
 
   const retry = document.getElementById('btnPracticeMissed');
   if (retry) {
-    retry.classList.toggle('hidden', !wrongQuestions.length);
+    const hideRetry = !wrongQuestions.length || (activeRemediation && activeRemediation.mode === 'verify');
+    retry.classList.toggle('hidden', hideRetry);
     retry.textContent = `تدرّب على ما فاتك (${wrongQuestions.length})`;
   }
   const filter = document.getElementById('btnFilterMistakes');
@@ -759,9 +901,10 @@ function submitQuiz() {
     filter.textContent = 'عرض ما فاتك فقط';
   }
 
-  // إخفاء زر التسليم
+  // إخفاء زر التسليم وتحديث لوحة التشخيص
   const submitBtn = document.getElementById('submitQuizBtn');
   if (submitBtn) submitBtn.classList.add('hidden');
+  renderLessonDiagnosticsPanel(currentQuizMeta.currId);
 }
 
 // Keep the full attempt in memory across progressively smaller practice rounds.
@@ -781,16 +924,18 @@ function practiceMissedQuestions() {
   if (!pending.length) return;
   const origin = practiceOrigin || captureQuizOrigin();
   const meta = origin.meta;
+  const remOpts = activeRemediation ? { remediation: { ...activeRemediation, mode: 'practice' } } : {};
   setupQuizData(pending, `تدريب إضافي دون تغيير الدرجة — ${meta.title}`,
-    meta.subjectName, meta.currId, meta.chapterId, { ...meta, mode: 'instant', practiceOrigin: origin });
+    meta.subjectName, meta.currId, meta.chapterId, { ...meta, mode: 'instant', practiceOrigin: origin, ...remOpts });
   document.getElementById('interactiveQuizViewContainer')?.scrollIntoView({ block: 'start' });
 }
 
 function resetCurrentQuiz() {
   const origin = practiceOrigin || captureQuizOrigin();
   const meta = origin.meta;
+  const remOpts = activeRemediation ? { remediation: activeRemediation } : {};
   setupQuizData(origin.questions, meta.title, meta.subjectName, meta.currId, meta.chapterId,
-    { ...meta, timerSeconds: origin.timerSeconds, restoreSettings: origin.settings });
+    { ...meta, timerSeconds: origin.timerSeconds, restoreSettings: origin.settings, ...remOpts });
   document.getElementById('interactiveQuizViewContainer')?.scrollIntoView({ block: 'start' });
 }
 
@@ -958,3 +1103,974 @@ async function generateQuizForCurrentLesson() {
 
   alert('تعذّر تحديد الدرس. افتح الدرس من الفهرس وأعد المحاولة.');
 }
+
+// =========================================================================
+// المرحلة الخامسة: التشخيص والتعلّم العلاجي عبر الجلسات
+// إعداد المهندس أسامة خليل هاشم
+// =========================================================================
+
+function safeDiagEsc(val) {
+  if (typeof escapeHtml === 'function') return escapeHtml(val);
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getCurrentGradeId() {
+  if (typeof appData !== 'undefined' && appData && appData.gradeId) {
+    return String(appData.gradeId).trim() || 'g8';
+  }
+  return 'g8';
+}
+
+function makeLessonDiagKey(gradeId, currId, lessonId) {
+  return `${String(gradeId || 'g8').trim() || 'g8'}::${Number(currId) || 3}::${String(lessonId).trim()}`;
+}
+
+function buildLessonLookupForSubject(currId) {
+  const lookup = new Map();
+  const chapters = getCurriculumChapters(currId);
+  chapters.forEach((ch) => {
+    (ch && Array.isArray(ch.lessons) ? ch.lessons : []).forEach((les) => {
+      if (les && les.id !== undefined && les.id !== null) {
+        lookup.set(String(les.id), { lesson: les, chapterId: ch.id, chapterTitle: ch.title || '' });
+      }
+    });
+  });
+  return lookup;
+}
+
+function enrichQuestionsLessonMeta(currId, chapterId, questions) {
+  if (!Array.isArray(questions) || !questions.length) return [];
+  const lookup = buildLessonLookupForSubject(currId);
+  return questions.map((q) => {
+    if (!q) return q;
+    if (q.chapterOnly || q.lessonId === undefined || q.lessonId === null || String(q.lessonId).trim() === '') {
+      return { ...q, lessonId: null };
+    }
+    const info = lookup.get(String(q.lessonId).trim());
+    return {
+      ...q,
+      chapterId: q.chapterId != null ? Number(q.chapterId) : (info ? Number(info.chapterId) : (chapterId ? Number(chapterId) : null)),
+      lessonTitle: q.lessonTitle || (info && info.lesson && info.lesson.title) || q.topic || ''
+    };
+  });
+}
+
+function cleanRemediationDedupKey(txt) {
+  return String(txt || '').toLowerCase()
+    .replace(/[\u064b-\u065f\u0670ـ]/g, '')
+    .replace(/[إأآ]/g, 'ا')
+    .replace(/[^\w\u0600-\u06ff]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function markRemediationQuestionsSeen(key, questions) {
+  if (!key || !Array.isArray(questions)) return;
+  if (!remediationSessionSeen[key]) remediationSessionSeen[key] = new Set();
+  questions.forEach((q) => {
+    const dk = cleanRemediationDedupKey(q && q.question);
+    if (dk) remediationSessionSeen[key].add(dk);
+    const qId = Number(q && q.id);
+    if (Number.isFinite(qId) && qId > 0) remediationSessionSeen[key].add(`id:${qId}`);
+  });
+}
+
+function formatDiagShortDateAr(isoStr) {
+  if (!isoStr) return 'غير محدد';
+  const d = new Date(isoStr);
+  if (isNaN(d.getTime())) return String(isoStr);
+  try {
+    return d.toLocaleDateString('ar-IQ', { year: 'numeric', month: 'short', day: 'numeric' });
+  } catch {
+    return isoStr.slice(0, 10);
+  }
+}
+
+function computeSubjectDiagnostics(currId, gradeId = getCurrentGradeId()) {
+  const cId = Number(currId) || 3;
+  const gId = String(gradeId || 'g8').trim() || 'g8';
+  const progress = window.ReportManager.getProgressData();
+  const lookup = buildLessonLookupForSubject(cId);
+  const lessonsMap = new Map();
+  let legacyAttempts = 0;
+  let unlinkedQuestionsCount = 0;
+
+  progress.quizHistory.forEach((rec) => {
+    if (!rec) return;
+    if (Number(rec.currId) !== cId) return;
+    const recGrade = String(rec.gradeId || 'g8').trim() || 'g8';
+    if (recGrade !== gId) return;
+
+    if (!Array.isArray(rec.lessonBreakdown)) {
+      legacyAttempts++;
+      return;
+    }
+    unlinkedQuestionsCount += Math.max(0, Number(rec.unlinkedCount) || 0);
+
+    rec.lessonBreakdown.forEach((lb) => {
+      if (!lb || lb.unlinked || lb.chapterOnly) return;
+      if (lb.lessonId === undefined || lb.lessonId === null) return;
+      const lId = String(lb.lessonId).trim();
+      if (!lId) return;
+      const lbCurr = Number(lb.currId || cId);
+      const lbGrade = String(lb.gradeId || recGrade);
+      if (lbCurr !== cId || lbGrade !== gId) return;
+
+      const key = makeLessonDiagKey(gId, cId, lId);
+      const info = lookup.get(lId);
+      if (!lessonsMap.has(key)) {
+        lessonsMap.set(key, {
+          key,
+          gradeId: gId,
+          currId: cId,
+          chapterId: lb.chapterId ? Number(lb.chapterId) : (info ? Number(info.chapterId) : null),
+          lessonId: lId,
+          rawLessonId: info ? info.lesson.id : (/^\d+$/.test(lId) ? Number(lId) : lId),
+          lessonTitle: lb.lessonTitle || (info && info.lesson && info.lesson.title) || `درس #${lId}`,
+          attempts: 0,
+          failedAttempts: 0,
+          total: 0,
+          answered: 0,
+          correct: 0,
+          wrong: 0,
+          skipped: 0,
+          lastAttemptDate: rec.date || null,
+          seenQIds: new Set()
+        });
+      }
+      const agg = lessonsMap.get(key);
+      const c = Math.max(0, Number(lb.correct) || 0);
+      const w = Math.max(0, Number(lb.wrong) || 0);
+      const s = Math.max(0, Number(lb.skipped) || 0);
+      const a = c + w;
+      const t = Math.max(a + s, Number(lb.total) || 0);
+      agg.attempts++;
+      agg.total += t;
+      agg.answered += a;
+      agg.correct += c;
+      agg.wrong += w;
+      agg.skipped += s;
+      if (a > 0 && (w > 0 && Math.round((c / a) * 100) < 75)) agg.failedAttempts++;
+      if (!agg.chapterId && lb.chapterId) agg.chapterId = Number(lb.chapterId);
+      if ((!agg.lessonTitle || agg.lessonTitle.startsWith('درس #')) && lb.lessonTitle) agg.lessonTitle = lb.lessonTitle;
+      if (rec.date && (!agg.lastAttemptDate || Date.parse(rec.date) > Date.parse(agg.lastAttemptDate))) {
+        agg.lastAttemptDate = rec.date;
+      }
+      if (Array.isArray(lb.qIds)) {
+        lb.qIds.forEach((qid) => {
+          const n = Number(qid);
+          if (Number.isFinite(n) && n > 0) agg.seenQIds.add(n);
+        });
+      }
+    });
+  });
+
+  const nowMs = Date.now();
+  let dueCount = 0;
+  const items = Array.from(lessonsMap.values()).map((agg) => {
+    const rem = (progress.remediation && progress.remediation[agg.key]) || null;
+    if (rem && Array.isArray(rem.seenQIds)) {
+      rem.seenQIds.forEach((qid) => {
+        const n = Number(qid);
+        if (Number.isFinite(n) && n > 0) agg.seenQIds.add(n);
+      });
+    }
+    const accuracyPct = agg.answered > 0 ? Math.round((agg.correct / agg.answered) * 100) : null;
+    const latestCheck = rem && Array.isArray(rem.checks) && rem.checks.length > 0 ? rem.checks[0] : null;
+    const nextReviewAt = (rem && rem.nextReviewAt) || null;
+    const nextMs = nextReviewAt ? Date.parse(nextReviewAt) : NaN;
+    const isDue = Number.isFinite(nextMs) && nowMs >= nextMs;
+    if (isDue) dueCount++;
+
+    let status = 'needs_review';
+    let statusLabel = 'يحتاج تثبيتاً ومراجعة';
+    let tier = 'mid';
+    let priorityRank = 2;
+
+    if (agg.answered === 0) {
+      status = 'unanswered';
+      statusLabel = 'لم يُجب عن أسئلته';
+      tier = 'mid';
+      priorityRank = 3;
+    } else if ((agg.attempts >= 2 && agg.wrong >= 2 && accuracyPct < 75) || (agg.answered >= 3 && agg.wrong >= 2 && accuracyPct < 70)) {
+      status = 'repeated_struggle';
+      statusLabel = agg.attempts >= 2 ? 'تعثر متكرر' : 'تعثر متكرر في عدة أسئلة';
+      tier = 'low';
+      priorityRank = 1;
+    } else if (agg.answered < 3 || agg.seenQIds.size < 3) {
+      status = 'low_evidence';
+      statusLabel = agg.wrong > 0 ? 'قلة أدلة (تحتاج أسئلة إضافية)' : 'قلة أدلة (عينة قصيرة)';
+      tier = 'mid';
+      priorityRank = agg.wrong > 0 ? 4 : 5;
+    } else if (accuracyPct < 85) {
+      status = 'needs_review';
+      statusLabel = 'يحتاج تثبيتاً ومراجعة';
+      tier = 'mid';
+      priorityRank = 2;
+    } else {
+      status = 'strong';
+      statusLabel = 'أداء قوي';
+      tier = 'high';
+      priorityRank = 6;
+    }
+
+    const effectiveRank = isDue
+      ? (status === 'repeated_struggle' ? 0 : (status === 'strong' ? 2.5 : priorityRank - 0.5))
+      : priorityRank;
+
+    return {
+      ...agg,
+      accuracyPct,
+      remediation: rem,
+      latestCheck,
+      nextReviewAt,
+      isDue,
+      status,
+      statusLabel,
+      tier,
+      priorityRank,
+      effectiveRank
+    };
+  });
+
+  items.sort((a, b) => {
+    if (a.effectiveRank !== b.effectiveRank) return a.effectiveRank - b.effectiveRank;
+    if (a.isDue !== b.isDue) return a.isDue ? -1 : 1;
+    const accA = a.accuracyPct === null ? 101 : a.accuracyPct;
+    const accB = b.accuracyPct === null ? 101 : b.accuracyPct;
+    if (accA !== accB) return accA - accB;
+    if (a.wrong !== b.wrong) return b.wrong - a.wrong;
+    if (a.skipped !== b.skipped) return b.skipped - a.skipped;
+    return (Date.parse(b.lastAttemptDate || 0) || 0) - (Date.parse(a.lastAttemptDate || 0) || 0);
+  });
+
+  return { gradeId: gId, currId: cId, items, legacyAttempts, unlinkedQuestionsCount, dueCount };
+}
+
+function extractLessonVerifiedPage(lesson, poolQuestions) {
+  if (lesson && Array.isArray(lesson.chunks)) {
+    const sb = [];
+    const ab = [];
+    lesson.chunks.forEach((ck) => {
+      if (!ck) return;
+      if (ck.is_activity_book || ck.activity_book) {
+        const p = Number(ck.activity_book_page || ck.page || 0);
+        if (p > 0) ab.push(p);
+      } else if (ck.page) {
+        const p = Number(ck.page);
+        if (p > 0) sb.push(p);
+      }
+    });
+    if (Array.isArray(lesson.activity_book_pages)) {
+      lesson.activity_book_pages.forEach((p) => {
+        const n = Number(p);
+        if (n > 0) ab.push(n);
+      });
+    }
+    const uSb = [...new Set(sb)].sort((a, b) => a - b);
+    const uAb = [...new Set(ab)].sort((a, b) => a - b);
+    if (uSb.length > 0) {
+      return {
+        page: uSb[0],
+        bookType: 'student',
+        rangeLabel: uSb.length > 1 ? `ص ${uSb[0]}–${uSb[uSb.length - 1]}` : `ص ${uSb[0]}`
+      };
+    }
+    if (uAb.length > 0) {
+      return {
+        page: uAb[0],
+        bookType: 'activity',
+        rangeLabel: uAb.length > 1 ? `كراس النشاط ص ${uAb[0]}–${uAb[uAb.length - 1]}` : `كراس النشاط ص ${uAb[0]}`
+      };
+    }
+    return null;
+  }
+  const qWithPage = (poolQuestions || []).find((q) => q && Number(q.page) > 0);
+  if (qWithPage) {
+    const p = Number(qWithPage.page);
+    return {
+      page: p,
+      bookType: qWithPage.activityBook ? 'activity' : 'student',
+      rangeLabel: qWithPage.activityBook ? `كراس النشاط ص ${p}` : `ص ${p}`
+    };
+  }
+  return null;
+}
+
+function extractLessonSimpleExplanation(lesson, poolQuestions) {
+  const parts = [];
+  if (lesson && lesson.summary && String(lesson.summary).trim()) {
+    parts.push(cleanQuizText(lesson.summary));
+  }
+  if (lesson && Array.isArray(lesson.chunks)) {
+    for (const ck of lesson.chunks) {
+      if (!ck || ck.is_activity_book) continue;
+      const body = cleanQuizText(ck.content_text || ck.text || ck.display_text_before_exercises || '');
+      if (body && body.length >= 20) {
+        const snippet = body.length > 220 ? body.slice(0, 217).trim() + '...' : body;
+        const head = ck.heading ? `${cleanQuizText(ck.heading)}: ` : '';
+        parts.push(head + snippet);
+      }
+      if (parts.length >= 2) break;
+    }
+  }
+  if (!parts.length && Array.isArray(poolQuestions)) {
+    const seen = new Set();
+    for (const q of poolQuestions) {
+      const exp = cleanQuizText(q && q.explanation);
+      if (exp && exp.length >= 15 && !seen.has(exp)) {
+        seen.add(exp);
+        parts.push(exp);
+      }
+      if (parts.length >= 2) break;
+    }
+  }
+  return parts;
+}
+
+async function collectLessonRemediationBundle(item) {
+  const cId = Number(item.currId) || 3;
+  const lId = String(item.lessonId);
+  if (window.CurriculumLoader) {
+    try {
+      if (typeof window.CurriculumLoader.ensureQuizzesLoaded === 'function' && !window.CurriculumLoader.isQuizzesLoaded()) {
+        await window.CurriculumLoader.ensureQuizzesLoaded({ silent: true });
+      }
+      if (typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(cId)) {
+        await window.CurriculumLoader.ensureCurriculumLoaded(cId, { includeDiagrams: false, silent: true });
+      }
+      if (!window.CustomQuizBuilder && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
+        await window.CurriculumLoader.ensureModuleLoaded('quiz_builder', { silent: true });
+      }
+    } catch {}
+  }
+
+  const lookup = buildLessonLookupForSubject(cId);
+  const info = lookup.get(lId) || null;
+  const lesson = info ? info.lesson : null;
+  const resolvedChapterId = item.chapterId || (info ? Number(info.chapterId) : null);
+  const rawList = [];
+
+  if (window.CustomQuizBuilder && typeof window.CustomQuizBuilder.extractChapterPools === 'function' && resolvedChapterId) {
+    try {
+      const extracted = window.CustomQuizBuilder.extractChapterPools(cId, resolvedChapterId);
+      if (extracted && extracted.poolsByLesson) {
+        let matchedPool = extracted.poolsByLesson.get(item.rawLessonId) || extracted.poolsByLesson.get(lId);
+        if (!matchedPool) {
+          for (const [k, v] of extracted.poolsByLesson.entries()) {
+            if (String(k) === lId) { matchedPool = v; break; }
+          }
+        }
+        if (matchedPool) {
+          rawList.push(...(matchedPool.level1 || []), ...(matchedPool.level2 || []), ...(matchedPool.level3 || []));
+        }
+      }
+    } catch {}
+  }
+
+  const chaptersMap = window.CHAPTER_QUIZZES ? window.CHAPTER_QUIZZES[cId] : null;
+  if (chaptersMap) {
+    Object.entries(chaptersMap).forEach(([chKey, chQuiz]) => {
+      if (!chQuiz || !Array.isArray(chQuiz.questions)) return;
+      chQuiz.questions.forEach((q) => {
+        if (!q || q.chapterOnly || q.lessonId === undefined || q.lessonId === null) return;
+        if (String(q.lessonId).trim() !== lId) return;
+        rawList.push({
+          ...q,
+          chapterId: Number(chKey) || resolvedChapterId,
+          lessonId: lesson ? lesson.id : item.rawLessonId,
+          lessonTitle: (lesson && lesson.title) || item.lessonTitle,
+          source: q.source || 'bank'
+        });
+      });
+    });
+  }
+
+  if (lesson && Array.isArray(lesson.quiz)) {
+    lesson.quiz.forEach((lq) => {
+      if (!lq) return;
+      rawList.push({
+        ...lq,
+        chapterId: resolvedChapterId,
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        source: 'lesson_quiz'
+      });
+    });
+  }
+
+  if (lesson && Array.isArray(lesson.chunks) && !window.CustomQuizBuilder) {
+    lesson.chunks.forEach((ck) => {
+      if (!ck || !Array.isArray(ck.exercises)) return;
+      const ckPage = Number(ck.is_activity_book ? (ck.activity_book_page || ck.page) : ck.page) || null;
+      ck.exercises.forEach((ex) => {
+        (ex && Array.isArray(ex.questions) ? ex.questions : []).forEach((qItem) => {
+          if (!qItem || !qItem.q || !qItem.a || !Array.isArray(qItem.options) || qItem.options.length < 2) return;
+          const ansNorm = cleanQuizText(String(qItem.a).replace(/^\s*(?:الحل النموذجي|الجواب|الإجابة|Answer)\s*[:：\-–]?\s*/i, ''));
+          const opts = qItem.options.map(cleanQuizText);
+          const idx = opts.indexOf(ansNorm);
+          if (idx < 0) return;
+          rawList.push({
+            question: cleanQuizText(qItem.q),
+            options: opts,
+            correct: idx,
+            answer: idx,
+            explanation: cleanQuizText(qItem.a),
+            page: ckPage,
+            activityBook: Boolean(ck.is_activity_book),
+            chapterId: resolvedChapterId,
+            lessonId: lesson.id,
+            lessonTitle: lesson.title,
+            source: 'exercise'
+          });
+        });
+      });
+    });
+  }
+
+  if (window.LESSON_PRACTICE && window.LESSON_PRACTICE[item.rawLessonId]) {
+    const p = window.LESSON_PRACTICE[item.rawLessonId];
+    if (Array.isArray(p) && Number(p[0]) === cId) {
+      rawList.push({
+        page: p[1],
+        question: p[2],
+        options: [p[3], p[4], p[5]],
+        correct: 0,
+        explanation: p[6] || '',
+        activityBook: Boolean(p[7]),
+        chapterId: resolvedChapterId,
+        lessonId: lesson ? lesson.id : item.rawLessonId,
+        lessonTitle: (lesson && lesson.title) || item.lessonTitle,
+        source: 'practice'
+      });
+    }
+  }
+
+  const deduped = [];
+  const seenKeys = new Set();
+  const assignedIds = new Set();
+  let syntheticId = 960000;
+  rawList.forEach((raw) => {
+    const valid = validateQuizQuestion(raw);
+    if (!valid) return;
+    const dk = cleanRemediationDedupKey(valid.question);
+    if (!dk || seenKeys.has(dk)) return;
+    seenKeys.add(dk);
+    let numId = Number(valid.id);
+    if (!Number.isSafeInteger(numId) || numId <= 0 || assignedIds.has(numId)) {
+      do { numId = ++syntheticId; } while (assignedIds.has(numId));
+    }
+    assignedIds.add(numId);
+    deduped.push({
+      ...valid,
+      id: numId,
+      chapterId: valid.chapterId || resolvedChapterId,
+      lessonId: lesson ? lesson.id : item.rawLessonId,
+      lessonTitle: (lesson && lesson.title) || item.lessonTitle
+    });
+  });
+
+  const sessionSet = remediationSessionSeen[item.key] || new Set();
+  const seenIds = item.seenQIds || new Set();
+  const isSeen = (q) => seenIds.has(Number(q.id)) || sessionSet.has(`id:${q.id}`) || sessionSet.has(cleanRemediationDedupKey(q.question));
+  const unseen = deduped.filter((q) => !isSeen(q));
+  const seen = deduped.filter(isSeen);
+
+  return {
+    lesson,
+    chapterId: resolvedChapterId,
+    pageInfo: extractLessonVerifiedPage(lesson, deduped),
+    explanationParts: extractLessonSimpleExplanation(lesson, deduped),
+    pool: deduped,
+    unseen,
+    seen
+  };
+}
+
+function selectRemediationQuestions(bundle, mode, itemKey) {
+  const desired = mode === 'verify' ? 3 : 4;
+  const pool = bundle.pool || [];
+  if (!pool.length) {
+    return {
+      questions: [],
+      freshCount: 0,
+      repeatedCount: 0,
+      totalPool: 0,
+      isShortSample: true,
+      honestyNote: 'لا تتوفر أسئلة مرتبطة بهذا الدرس في البنك المحلي حالياً.'
+    };
+  }
+  const sessionSet = remediationSessionSeen[itemKey] || new Set();
+  const usedInSession = (q) => sessionSet.has(`id:${q.id}`) || sessionSet.has(cleanRemediationDedupKey(q.question));
+
+  const trulyFresh = pool.filter((q) => !usedInSession(q) && bundle.unseen.includes(q));
+  const priorOnly = pool.filter((q) => !usedInSession(q) && !trulyFresh.includes(q));
+  const sessionUsed = pool.filter((q) => usedInSession(q));
+  const repeatPool = [...priorOnly, ...sessionUsed];
+
+  const pickedFresh = trulyFresh.slice(0, desired);
+  const needMore = Math.max(0, Math.min(desired, pool.length) - pickedFresh.length);
+  const pickedRepeat = needMore > 0 ? repeatPool.slice(0, needMore) : [];
+  const chosen = [...pickedFresh, ...pickedRepeat].map((q, idx) => ({
+    ...q,
+    id: Number.isFinite(Number(q.id)) && Number(q.id) > 0 ? Number(q.id) : (970000 + idx)
+  }));
+
+  const notes = [];
+  if (pickedRepeat.length > 0 && pickedFresh.length > 0) {
+    notes.push(`توفّر ${pickedFresh.length} سؤال جديد فقط لهذا الدرس، وأُضيف ${pickedRepeat.length} من أسئلة سابقة بخيارات معاد خلطها.`);
+  } else if (pickedRepeat.length > 0 && pickedFresh.length === 0) {
+    notes.push(`لا توجد أسئلة جديدة غير مكررة لهذا الدرس حالياً؛ ستُعرض ${chosen.length} أسئلة من بنك الدرس بخيارات معاد خلطها.`);
+  } else {
+    notes.push(`أسئلة جديدة من نطاق الدرس نفسه (${pickedFresh.length} أسئلة).`);
+  }
+  if (chosen.length < 3) {
+    notes.push(`عدد الأسئلة المتاح محدود (${chosen.length} فقط)، ولا يُوصف الأداء بالإتقان الكامل من عينة قصيرة.`);
+  }
+
+  return {
+    questions: chosen,
+    freshCount: pickedFresh.length,
+    repeatedCount: pickedRepeat.length,
+    totalPool: pool.length,
+    isShortSample: chosen.length < 3,
+    honestyNote: notes.join(' ')
+  };
+}
+
+function renderRemediationOutcomeHTML(rem, stats) {
+  const answered = stats.total - stats.skipped;
+  const pctNow = answered > 0 ? Math.round((stats.score / answered) * 100) : null;
+  const isVerify = rem.mode === 'verify';
+  const base = rem.baseline || null;
+  let comparisonLine = '';
+  if (isVerify) {
+    const prevLabel = base && base.source === 'check' ? 'التحقق السابق' : 'نتيجة الدرس السابقة';
+    if (base && base.pct !== null && pctNow !== null) {
+      const delta = pctNow - base.pct;
+      const sign = `${delta > 0 ? '+' : ''}${delta} نقطة مئوية`;
+      comparisonLine = `التحقق الآن: <strong>${pctNow}%</strong> (${stats.score} من ${answered} إجابة${stats.skipped ? ` · متروك ${stats.skipped}` : ''}) مقارنة بـ ${prevLabel}: <strong>${base.pct}%</strong> (${base.answered} إجابة${base.skipped ? ` · متروك ${base.skipped}` : ''}) — التغيّر: <strong>${sign}</strong>.`;
+    } else if (base && base.answered === 0 && pctNow !== null) {
+      comparisonLine = `التحقق الآن: <strong>${pctNow}%</strong> (${stats.score} من ${answered} إجابة). كان الدرس سابقاً بلا إجابات (${base.skipped} متروك).`;
+    } else {
+      comparisonLine = `التحقق الآن: ${pctNow !== null ? `<strong>${pctNow}%</strong> (${stats.score} من ${answered} إجابة)` : `لم تُجب عن الأسئلة (${stats.skipped} بلا إجابة)`}.`;
+    }
+  }
+  const nextAt = stats.savedRecord && stats.savedRecord.nextReviewAt ? formatDiagShortDateAr(stats.savedRecord.nextReviewAt) : null;
+  const intervalDays = stats.savedRecord && stats.savedRecord.reviewIntervalDays ? stats.savedRecord.reviewIntervalDays : null;
+  const shortSampleNote = answered > 0 && answered < 3
+    ? `<div style="margin-top:0.35rem;color:#92400e;font-weight:700;">⚠️ عينة التحقق قصيرة (${answered} سؤال) ولا تكفي وحدها لوصف الدرس بأنه متقن.</div>`
+    : '';
+  const repeatNote = rem.honestyNote
+    ? `<div style="margin-top:0.3rem;font-size:0.78rem;color:var(--slate-600);">ℹ️ ${safeDiagEsc(rem.honestyNote)}</div>`
+    : '';
+
+  return `
+    <div class="quiz-topic-breakdown-head">
+      <span>${isVerify ? '✅ مقارنة نتيجة التحقق على نفس الدرس' : '🛠️ ملخص التدريب العلاجي للدرس'}</span>
+      <small>${safeDiagEsc(rem.lessonTitle)}</small>
+    </div>
+    <div style="padding:0.75rem;text-align:right;font-size:0.84rem;line-height:1.65;">
+      ${isVerify ? `<div>${comparisonLine}</div>` : `<div>أنهيت التدريب العلاجي (${stats.score} صحيحة · ${stats.wrong} خاطئة · ${stats.skipped} بلا إجابة). يمكنك الآن الانتقال إلى اختبار التحقق القصير لقياس التحسّن.</div>`}
+      ${nextAt ? `<div style="margin-top:0.35rem;font-weight:700;color:var(--primary);">📅 موعد المراجعة اللاحقة: ${safeDiagEsc(nextAt)} (بعد ${intervalDays} ${intervalDays === 1 ? 'يوم' : 'أيام'})</div>` : ''}
+      ${shortSampleNote}
+      ${repeatNote}
+      <div class="u-flex-wrap u-gap-xs" style="margin-top:0.75rem;">
+        ${!isVerify ? `<button type="button" class="btn btn-primary btn-sm" data-rem-out-action="start-verify" data-lesson-key="${safeDiagEsc(rem.key)}">✅ بدء اختبار التحقق القصير</button>` : ''}
+        <button type="button" class="btn btn-secondary btn-sm" data-rem-out-action="focus-diagnostics">📋 العودة لقائمة الأولويات</button>
+        ${lastNormalQuizSnapshot ? `<button type="button" class="btn btn-secondary btn-sm" data-rem-out-action="return-normal">↩️ العودة للاختبار الأصلي</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function bindRemediationBreakdownActions(container) {
+  if (!container || container.dataset.remBound === '1') return;
+  container.dataset.remBound = '1';
+  container.addEventListener('click', (ev) => {
+    const btn = ev.target && ev.target.closest ? ev.target.closest('[data-rem-out-action]') : null;
+    if (!btn) return;
+    const action = btn.getAttribute('data-rem-out-action');
+    if (action === 'start-verify') {
+      startLessonRemediationMode(btn.getAttribute('data-lesson-key'), 'verify');
+    } else if (action === 'focus-diagnostics') {
+      const card = document.getElementById('quizDiagnosticsCard');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (action === 'return-normal') {
+      returnFromRemediationToOriginalQuiz();
+    }
+  });
+}
+
+function ensureQuizDiagnosticsContainer() {
+  const container = document.getElementById('interactiveQuizViewContainer');
+  if (!container) return null;
+  let card = document.getElementById('quizDiagnosticsCard');
+  if (!card) {
+    card = document.createElement('section');
+    card.id = 'quizDiagnosticsCard';
+    card.className = 'card quiz-controls-no-print no-print';
+    card.setAttribute('dir', 'rtl');
+    card.setAttribute('aria-label', 'تشخيص أولويات الدروس والتعلّم العلاجي');
+    card.style.marginTop = '0.9rem';
+    card.style.marginBottom = '0.9rem';
+    const setupCard = container.querySelector('.quiz-setup-card');
+    if (setupCard) {
+      setupCard.insertAdjacentElement('afterend', card);
+    } else {
+      container.prepend(card);
+    }
+    card.addEventListener('click', onDiagnosticsCardClick);
+  }
+  return card;
+}
+
+function onDiagnosticsCardClick(ev) {
+  const btn = ev.target && ev.target.closest ? ev.target.closest('[data-diag-action]') : null;
+  if (!btn) return;
+  const action = btn.getAttribute('data-diag-action');
+  const key = btn.getAttribute('data-lesson-key') || '';
+  if (action === 'toggle-drawer') {
+    toggleRemediationDrawer(key);
+  } else if (action === 'open-lesson') {
+    const cId = Number(btn.getAttribute('data-curr-id')) || currentQuizMeta.currId || 3;
+    const lIdRaw = btn.getAttribute('data-lesson-id') || '';
+    const lId = /^\d+$/.test(lIdRaw) ? Number(lIdRaw) : lIdRaw;
+    if (typeof openLessonForReview === 'function') {
+      openLessonForReview(cId, lId);
+    } else if (typeof appData !== 'undefined' && appData) {
+      appData.currentCurriculumId = cId;
+      appData.currentLessonId = lId;
+      if (typeof saveData === 'function') saveData();
+      if (typeof switchTab === 'function') switchTab('study');
+    }
+  } else if (action === 'open-page') {
+    const pageNum = Number(btn.getAttribute('data-book-page'));
+    const bookType = btn.getAttribute('data-book-type') || 'student';
+    const cId = Number(btn.getAttribute('data-curr-id')) || currentQuizMeta.currId || 3;
+    if (pageNum > 0 && typeof openBookPageModal === 'function') {
+      openBookPageModal(pageNum, btn.dataset.lessonTitle || '', bookType, cId);
+    }
+  } else if (action === 'start-practice') {
+    startLessonRemediationMode(key, 'practice');
+  } else if (action === 'start-verify') {
+    startLessonRemediationMode(key, 'verify');
+  } else if (action === 'return-normal') {
+    returnFromRemediationToOriginalQuiz();
+  }
+}
+
+function parseDiagKey(key) {
+  const parts = String(key || '').split('::');
+  if (parts.length < 3) return null;
+  return { gradeId: parts[0] || getCurrentGradeId(), currId: Number(parts[1]) || getActiveDiagnosticsCurrId(), lessonId: parts.slice(2).join('::') };
+}
+
+async function toggleRemediationDrawer(key) {
+  if (!key) return;
+  const parsed = parseDiagKey(key);
+  const targetCurrId = parsed ? parsed.currId : getActiveDiagnosticsCurrId();
+  if (expandedRemediationKey === key) {
+    expandedRemediationKey = null;
+    renderLessonDiagnosticsPanel(targetCurrId);
+    return;
+  }
+  expandedRemediationKey = key;
+  renderLessonDiagnosticsPanel(targetCurrId);
+
+  const diag = computeSubjectDiagnostics(targetCurrId, parsed ? parsed.gradeId : getCurrentGradeId());
+  const item = diag.items.find((x) => x.key === key);
+  if (!item) return;
+  const bundle = await collectLessonRemediationBundle(item);
+  remediationDrawerCache[key] = bundle;
+  if (expandedRemediationKey === key) {
+    renderLessonDiagnosticsPanel(item.currId);
+  }
+}
+
+function getActiveDiagnosticsCurrId() {
+  if (lastDiagnosticsCurrId) return Number(lastDiagnosticsCurrId);
+  const subSel = document.getElementById('quizSubjectSelect');
+  if (subSel && subSel.value) return Number(subSel.value);
+  if (currentQuizMeta && currentQuizMeta.currId) return Number(currentQuizMeta.currId);
+  if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) return Number(appData.currentCurriculumId);
+  return 3;
+}
+
+function returnFromRemediationToOriginalQuiz() {
+  if (!lastNormalQuizSnapshot) {
+    activeRemediation = null;
+    renderLessonDiagnosticsPanel();
+    return;
+  }
+  const snap = lastNormalQuizSnapshot;
+  lastNormalQuizSnapshot = null;
+  setupQuizData(snap.questions, snap.meta.title, snap.meta.subjectName, snap.meta.currId, snap.meta.chapterId, {
+    ...snap.meta,
+    timerSeconds: snap.timerSeconds,
+    restoreSettings: snap.settings, resume: true, practiceOrigin: snap.practiceOrigin
+  });
+  quizTimerSecondsRemaining = snap.remaining;
+  for (const q of currentQuizQuestions) {
+    if (snap.answers[q.id] !== undefined) selectQuizAnswer(q.id, snap.answers[q.id]);
+  }
+  if (snap.submitted) submitQuiz(true);
+  document.getElementById(snap.submitted ? 'quizResultBanner' : 'quizQuestionsContainer')?.scrollIntoView();
+}
+
+async function startLessonRemediationMode(key, mode) {
+  if (!key) return;
+  const parsed = parseDiagKey(key);
+  const currId = parsed ? parsed.currId : getActiveDiagnosticsCurrId();
+  const diag = computeSubjectDiagnostics(currId, parsed ? parsed.gradeId : getCurrentGradeId());
+  const item = diag.items.find((x) => x.key === key);
+  if (!item) return;
+
+  const token = quizLoadToken;
+  const bundle = await collectLessonRemediationBundle(item);
+  if (token !== quizLoadToken || getActiveDiagnosticsCurrId() !== currId) return;
+  remediationDrawerCache[key] = bundle;
+  const selection = selectRemediationQuestions(bundle, mode, key);
+  if (!selection.questions.length) {
+    alert(selection.honestyNote);
+    return;
+  }
+
+  if (!activeRemediation && currentQuizQuestions.length) {
+    lastNormalQuizSnapshot = { ...captureQuizOrigin(), practiceOrigin,
+      answers: { ...selectedQuizAnswers }, submitted: quizSubmitted, remaining: quizTimerSecondsRemaining };
+  }
+
+  const useCheckBaseline = Boolean(
+    item.latestCheck &&
+    item.latestCheck.date &&
+    (!item.lastAttemptDate || Date.parse(item.latestCheck.date) >= Date.parse(item.lastAttemptDate))
+  );
+  const baseline = useCheckBaseline
+    ? {
+        pct: item.latestCheck.pctOfAnswered,
+        answered: item.latestCheck.answered,
+        total: item.latestCheck.total,
+        skipped: item.latestCheck.skipped,
+        source: 'check'
+      }
+    : {
+        pct: item.accuracyPct,
+        answered: item.answered,
+        total: item.total,
+        skipped: item.skipped,
+        source: 'quiz'
+      };
+
+  const subjName = QUIZ_SUBJECT_NAMES[item.currId] || currentQuizMeta.subjectName || 'المادة الدراسية';
+  const titlePrefix = mode === 'verify' ? 'اختبار تحقق قصير' : 'تدريب علاجي';
+  setupQuizData(
+    selection.questions,
+    `${titlePrefix}: ${item.lessonTitle}`,
+    subjName,
+    item.currId,
+    bundle.chapterId || item.chapterId,
+    {
+      mode: 'instant',
+      remediation: {
+        mode,
+        key: item.key,
+        gradeId: item.gradeId,
+        currId: item.currId,
+        chapterId: bundle.chapterId || item.chapterId,
+        lessonId: item.lessonId,
+        lessonTitle: item.lessonTitle,
+        baseline,
+        repeatedCount: selection.repeatedCount,
+        isShortSample: selection.isShortSample,
+        honestyNote: selection.honestyNote
+      }
+    }
+  );
+  document.getElementById('quizQuestionsContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderRemediationDrawerHTML(item, bundle) {
+  if (!bundle) {
+    return `<div style="margin-top:0.65rem;padding:0.65rem;border-top:1px dashed var(--slate-200);font-size:0.8rem;color:var(--slate-500);">جارٍ تجهيز الشرح وأسئلة الدرس المتاحة...</div>`;
+  }
+  const pracPreview = selectRemediationQuestions(bundle, 'practice', item.key);
+  const verPreview = selectRemediationQuestions(bundle, 'verify', item.key);
+  const canOpenPage = Boolean(bundle.pageInfo && typeof openBookPageModal === 'function');
+  const explHtml = bundle.explanationParts.length
+    ? bundle.explanationParts.map((p) => `<p style="margin:0.25rem 0;">${safeDiagEsc(p)}</p>`).join('')
+    : '<p style="margin:0.25rem 0;color:var(--slate-500);">لا يتوفر نص شرح تفصيلي لهذا الدرس في البيانات المحمّلة حالياً.</p>';
+
+  return `
+    <div class="quiz-remediation-drawer" style="margin-top:0.7rem;padding-top:0.7rem;border-top:1px dashed var(--slate-300);font-size:0.82rem;line-height:1.65;">
+      <div style="font-weight:800;color:var(--primary);margin-bottom:0.25rem;">💡 شرح مبسّط من محتوى الدرس</div>
+      <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:0.55rem 0.75rem;color:var(--slate-800);">
+        ${explHtml}
+      </div>
+
+      <div class="u-flex-wrap u-gap-xs" style="margin-top:0.6rem;align-items:center;">
+        <button type="button" class="btn btn-secondary btn-sm" data-diag-action="open-lesson" data-curr-id="${item.currId}" data-lesson-id="${safeDiagEsc(item.lessonId)}">
+          📖 فتح الدرس
+        </button>
+        ${canOpenPage ? `
+          <button type="button" class="btn btn-secondary btn-sm" data-diag-action="open-page" data-lesson-title="${safeDiagEsc(item.lessonTitle)}" data-curr-id="${item.currId}" data-book-page="${bundle.pageInfo.page}" data-book-type="${safeDiagEsc(bundle.pageInfo.bookType)}">
+            📄 فتح صفحة الكتاب (${safeDiagEsc(bundle.pageInfo.rangeLabel)})
+          </button>
+        ` : (bundle.pageInfo ? `<span class="quiz-page-pill">📖 مرجع الكتاب الموثّق: ${safeDiagEsc(bundle.pageInfo.rangeLabel)}</span>` : `<span class="quiz-page-pill">📖 صفحة الكتاب غير محددة لهذا الدرس</span>`)}
+      </div>
+
+      <div style="margin-top:0.65rem;padding:0.55rem 0.75rem;border-radius:8px;background:var(--slate-50);border:1px solid var(--slate-200);">
+        <div style="font-weight:800;color:var(--slate-800);margin-bottom:0.3rem;">
+          🎯 التدريب العلاجي والتحقق القصير (متاح ${bundle.pool.length} سؤال · جديدة: ${bundle.unseen.length})
+        </div>
+        <div style="font-size:0.78rem;color:var(--slate-600);margin-bottom:0.5rem;">
+          <div>• التدريب: ${safeDiagEsc(pracPreview.honestyNote)}</div>
+          <div>• التحقق: ${safeDiagEsc(verPreview.honestyNote)}</div>
+        </div>
+        <div class="u-flex-wrap u-gap-xs">
+          <button type="button" class="btn btn-secondary btn-sm" data-diag-action="start-practice" data-lesson-key="${safeDiagEsc(item.key)}" ${pracPreview.questions.length ? '' : 'disabled'}>
+            🛠️ تدريب بأسئلة الدرس (${pracPreview.questions.length})
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" data-diag-action="start-verify" data-lesson-key="${safeDiagEsc(item.key)}" ${verPreview.questions.length ? '' : 'disabled'}>
+            ✅ اختبار تحقق قصير (${verPreview.questions.length})
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderLessonDiagnosticsPanel(currId = null) {
+  const card = ensureQuizDiagnosticsContainer();
+  if (!card) return;
+  const targetCurrId = Number(currId || getActiveDiagnosticsCurrId()) || 3;
+  lastDiagnosticsCurrId = targetCurrId;
+  const subjName = QUIZ_SUBJECT_NAMES[targetCurrId] || (currentQuizMeta && currentQuizMeta.subjectName) || 'المادة المختارة';
+  const diag = computeSubjectDiagnostics(targetCurrId, getCurrentGradeId());
+  const previousPanel = card.querySelector('[aria-live="polite"]');
+  const scrollPosition = previousPanel?.scrollTop || 0;
+  const focused = card.contains(document.activeElement) ? document.activeElement : null;
+
+  const activeBannerHtml = activeRemediation ? `
+    <div style="margin-bottom:0.75rem;padding:0.65rem 0.85rem;border-radius:10px;background:#eef2ff;border:1px solid #c7d2fe;font-size:0.82rem;line-height:1.6;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <strong>${activeRemediation.mode === 'verify' ? '✅ اختبار تحقق قصير نشط' : '🛠️ تدريب علاجي نشط'}: ${safeDiagEsc(activeRemediation.lessonTitle)}</strong>
+        ${lastNormalQuizSnapshot ? `<button type="button" class="btn btn-secondary btn-sm" data-diag-action="return-normal">↩️ العودة للاختبار الأصلي</button>` : ''}
+      </div>
+      <div style="color:var(--slate-700);margin-top:0.25rem;">${safeDiagEsc(activeRemediation.honestyNote || '')} لا يدخل هذا النشاط في متوسط الاختبارات الأصلية.</div>
+    </div>
+  ` : '';
+
+  const notes = [];
+  if (diag.legacyAttempts > 0) {
+    notes.push(`توجد ${diag.legacyAttempts} محاولة سابقة قبل حفظ تفصيل الدروس؛ لا تُقدّر نتائج الدروس من الدرجة العامة.`);
+  }
+  if (diag.unlinkedQuestionsCount > 0) {
+    notes.push(`هناك ${diag.unlinkedQuestionsCount} سؤال غير مرتبط بدرس محدد، ولا يُنسب إلى درس بالتخمين.`);
+  }
+
+  let bodyHtml = '';
+  if (!diag.items.length) {
+    bodyHtml = `
+      <div style="padding:0.7rem 0.85rem;border-radius:8px;background:var(--slate-50);border:1px dashed var(--slate-300);font-size:0.82rem;color:var(--slate-600);line-height:1.65;">
+        لا توجد بعد نتائج مفصّلة على مستوى الدروس لمادة <strong>${safeDiagEsc(subjName)}</strong>.
+        سلّم اختباراً واحداً لتظهر هنا أولويات المراجعة والعلاج تلقائياً وتُحفظ عبر الجلسات.
+        ${notes.length ? `<div style="margin-top:0.35rem;">${notes.map(safeDiagEsc).join(' ')}</div>` : ''}
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="quiz-topic-breakdown-list">
+        ${diag.items.map((item) => {
+          const isOpen = expandedRemediationKey === item.key;
+          const accText = item.accuracyPct !== null ? `${item.accuracyPct}%` : 'لا توجد إجابات بعد';
+          const barWidth = item.accuracyPct !== null ? item.accuracyPct : 0;
+          const lc = item.latestCheck;
+          let checkLine = '';
+          if (lc) {
+            const lcPct = lc.pctOfAnswered !== null ? `${lc.pctOfAnswered}%` : 'بلا إجابة';
+            let deltaTxt = '';
+            if (lc.baselinePct !== null && lc.pctOfAnswered !== null) {
+              const d = lc.pctOfAnswered - lc.baselinePct;
+              deltaTxt = ` · مقارنة بالسابق (${lc.baselinePct}% من ${lc.baselineAnswered}): ${d > 0 ? '+' + d : d} نقطة مئوية`;
+            } else if (lc.baselineAnswered === 0 && lc.baselineSkipped > 0) {
+              deltaTxt = ` · كان سابقاً بلا إجابات (${lc.baselineSkipped} متروك)`;
+            }
+            const shortTag = lc.isShortSample ? ' · عينة قصيرة لا تثبت الإتقان' : '';
+            const duePart = item.isDue
+              ? `<span class="quiz-topic-pct-badge tier-low">⏰ مستحق للمراجعة الآن (${safeDiagEsc(formatDiagShortDateAr(item.nextReviewAt))})</span>`
+              : (item.nextReviewAt ? `<span class="quiz-page-pill">📅 المراجعة القادمة: ${safeDiagEsc(formatDiagShortDateAr(item.nextReviewAt))}</span>` : '');
+            checkLine = `
+              <div class="quiz-q-meta-pills" style="margin-top:0.35rem;">
+                <span class="quiz-topic-pill">✅ آخر تحقق: ${lcPct} (${lc.correct}/${lc.answered} إجابة${lc.skipped ? ` · متروك ${lc.skipped}` : ''}${deltaTxt}${shortTag})</span>
+                ${duePart}
+              </div>
+            `;
+          }
+
+          return `
+            <div class="quiz-topic-row tier-${item.tier}" data-diag-lesson-key="${safeDiagEsc(item.key)}" style="flex-direction:column;align-items:stretch;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.6rem;flex-wrap:wrap;">
+                <div class="quiz-topic-row-main" style="min-width:0;flex:1 1 220px;">
+                  <div class="quiz-topic-row-title">
+                    ${safeDiagEsc(item.lessonTitle)}
+                    ${item.isDue ? ' <span class="quiz-topic-pct-badge tier-low">⏰ مستحق الآن</span>' : ''}
+                  </div>
+                  <div class="quiz-topic-row-stats" style="flex-wrap:wrap;">
+                    <span>المجاب: <strong>${item.answered}</strong></span>
+                    <span class="quiz-topic-stat-ok">✓ ${item.correct} صح</span>
+                    <span class="quiz-topic-stat-bad">✗ ${item.wrong} خطأ</span>
+                    <span>بلا إجابة: <strong>${item.skipped}</strong></span>
+                    <span>المحاولات: ${item.attempts}</span>
+                    <span class="quiz-topic-pct-badge tier-${item.tier}">${accText} (${safeDiagEsc(item.statusLabel)})</span>
+                  </div>
+                  <div class="quiz-topic-bar-track">
+                    <div class="quiz-topic-bar-fill tier-${item.tier}" style="width:${barWidth}%;"></div>
+                  </div>
+                  ${checkLine}
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm quiz-topic-review-btn" data-diag-action="toggle-drawer" data-lesson-key="${safeDiagEsc(item.key)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                  ${isOpen ? 'إخفاء خطة العلاج' : '🎯 خطة العلاج'}
+                </button>
+              </div>
+              ${isOpen ? renderRemediationDrawerHTML(item, remediationDrawerCache[item.key] || null) : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+      ${notes.length ? `<div style="margin-top:0.55rem;font-size:0.76rem;color:var(--slate-500);">${notes.map(safeDiagEsc).join(' ')}</div>` : ''}
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="quiz-topic-breakdown-head" style="margin-bottom:0.65rem;">
+      <span>🧭 أولويات الدروس والتعلّم العلاجي — ${safeDiagEsc(subjName)}</span>
+      <small>
+        ${diag.items.length} درس مرصود${diag.dueCount > 0 ? ` · ⏰ مستحق للمراجعة: ${diag.dueCount}` : ''}
+      </small>
+    </div>
+    ${activeBannerHtml}
+    <div aria-live="polite" style="max-height:55dvh;overflow:auto;overscroll-behavior:contain">${bodyHtml}</div>
+  `;
+  const panel = card.querySelector('[aria-live="polite"]');
+  panel.scrollTop = scrollPosition;
+  if (focused?.dataset.lessonKey) {
+    const replacement = Array.from(card.querySelectorAll('button[data-lesson-key]')).find(btn =>
+      btn.dataset.lessonKey === focused.dataset.lessonKey && btn.dataset.diagAction === focused.dataset.diagAction);
+    replacement?.focus({preventScroll: true});
+  }
+}
+
+window.QuizDiagnostics = {
+  render: renderLessonDiagnosticsPanel,
+  getSubjectDiagnostics: computeSubjectDiagnostics,
+  openDrawer: toggleRemediationDrawer,
+  startPractice: (key) => startLessonRemediationMode(key, 'practice'),
+  startVerify: (key) => startLessonRemediationMode(key, 'verify'),
+  returnToOriginalQuiz: returnFromRemediationToOriginalQuiz
+};
