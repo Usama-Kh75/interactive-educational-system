@@ -1446,11 +1446,61 @@ button.chapter-quiz-tree-item {
     display: flex !important;
   }
 
+  #studyChaptersPanel.mobile-drawer-open {
+    top: var(--drawer-top, 0px);
+    bottom: auto;
+    height: var(--drawer-height, 100dvh);
+    max-height: var(--drawer-height, 100dvh);
+  }
+
   #aiChatPanel.mobile-drawer-open {
+    bottom: calc(100% - var(--drawer-top, 0px) - var(--drawer-height, 100dvh));
+    height: min(calc(var(--drawer-height, 100dvh) * .9), 680px);
+    max-height: var(--drawer-height, 100dvh);
     transform: translateY(0);
     visibility: visible;
     pointer-events: auto;
     transition: transform 0.25s ease, visibility 0s linear 0s;
+  }
+
+  #aiChatPanel.compact-study-drawer.mobile-drawer-open {
+    height: var(--drawer-height, 100dvh);
+    border-radius: 0;
+  }
+
+  #aiChatPanel.compact-study-drawer .chat-footer,
+  #aiChatPanel.compact-study-drawer .panel-header,
+  #studyChaptersPanel.compact-study-drawer .panel-header {
+    padding-block: 2px;
+  }
+
+  #aiChatPanel.compact-study-drawer:has(#chatInput:focus) .suggested-chips {
+    display: none;
+  }
+
+  #aiChatPanel .chat-input,
+  #studyChaptersPanel .study-tree-search-input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  #aiChatPanel .chat-footer {
+    padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+  }
+
+  #aiChatPanel .chat-footer .btn,
+  #aiChatPanel .ai-panel-hide-btn,
+  #studyChaptersPanel .mobile-drawer-close-btn,
+  #studyChaptersPanel .tree-item,
+  .study-mobile-toolbar .study-mobile-tool-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  #aiChatPanel .chat-messages,
+  #chaptersTreeContainer {
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
   }
 
   #toggleChaptersPanelBtn,

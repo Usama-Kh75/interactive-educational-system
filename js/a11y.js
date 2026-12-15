@@ -316,6 +316,34 @@ window.A11yManager = (() => {
     }
   }
 
+  // Keep both study drawers inside the visible region when the keyboard opens.
+  function fitStudyDrawer() {
+    if (!activeDrawerPanel || window.innerWidth > 1100) return;
+    const panel = document.querySelector('.mobile-drawer-open');
+    if (!panel) return;
+    const view = window.visualViewport;
+    const normalScale = view && Math.abs(view.scale - 1) < 0.01;
+    const height = normalScale ? view.height : window.innerHeight;
+    const top = normalScale ? view.offsetTop : 0;
+    const chat = panel.querySelector('#chatMessages');
+    const atEnd = chat && chat.scrollHeight - chat.scrollTop - chat.clientHeight < 8;
+    panel.style.setProperty('--drawer-height', height + 'px');
+    panel.style.setProperty('--drawer-top', top + 'px');
+    panel.classList.toggle('compact-study-drawer', height <= 500);
+    if (atEnd) chat.scrollTop = chat.scrollHeight;
+  }
+
+  function revealCurrentLesson(panel) {
+    const tree = panel.querySelector('#chaptersTreeContainer');
+    const lesson = tree && tree.querySelector('[aria-current="page"]');
+    if (!lesson || !lesson.offsetHeight) return;
+    const box = tree.getBoundingClientRect();
+    const row = lesson.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) {
+      tree.scrollTop += row.top - box.top - Math.max(0, (tree.clientHeight - row.height) / 2);
+    }
+  }
+
   function toggleMobileStudyDrawer(panelType, forceState) {
     if (window.innerWidth > 1100) return false;
     const chaptersPanel = document.getElementById('studyChaptersPanel');
@@ -365,6 +393,7 @@ window.A11yManager = (() => {
 
     targetPanel.classList.add('mobile-drawer-open');
     activeDrawerPanel = panelType;
+    fitStudyDrawer();
 
     if (backdrop) backdrop.classList.remove('hidden');
     if (btnChapters) btnChapters.setAttribute('aria-expanded', panelType === 'chapters' ? 'true' : 'false');
@@ -373,6 +402,8 @@ window.A11yManager = (() => {
     syncModalStackState();
 
     requestAnimationFrame(() => {
+      if (activeDrawerPanel !== panelType) return;
+      if (panelType === 'chapters') revealCurrentLesson(targetPanel);
       if (!targetPanel.hasAttribute('tabindex')) {
         targetPanel.setAttribute('tabindex', '-1');
       }
@@ -477,7 +508,12 @@ window.A11yManager = (() => {
       handleTablistArrows(e);
     }, true);
 
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', fitStudyDrawer);
+      window.visualViewport.addEventListener('scroll', fitStudyDrawer);
+    }
     window.addEventListener('resize', () => {
+      fitStudyDrawer();
       if (window.innerWidth > 1100 && activeDrawerPanel) {
         closeMobileStudyDrawers(false);
       }
