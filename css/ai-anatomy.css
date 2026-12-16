@@ -51,15 +51,17 @@
 .suggested-chips {
   display: flex;
   gap: 0.4rem;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  max-height: min(18dvh, 7rem);
+  overflow: auto;
   padding: 0.4rem 0.75rem;
   background: var(--slate-50);
   border-top: 1px solid var(--slate-200);
-  white-space: nowrap;
 }
 
 .chip-btn {
-  flex-shrink: 0;
+  max-inline-size: 100%;
+  white-space: normal;
   background: white;
   border: 1px solid var(--slate-300);
   color: var(--slate-700);
@@ -439,6 +441,7 @@
   background: #4338ca;
 }
 
+.tutor-step-prev-btn,
 .tutor-step-all-btn {
   background: #ffffff;
   color: #334155;
@@ -451,6 +454,12 @@
   font-family: inherit;
 }
 
+.tutor-stepper-controls button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.tutor-step-prev-btn:hover,
 .tutor-step-all-btn:hover {
   background: #f1f5f9;
 }

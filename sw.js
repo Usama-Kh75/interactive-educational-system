@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.8.15';
+const CACHE_NAME = 'interactive-edu-pwa-v7.8.16';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -43,6 +43,7 @@ const APP_SHELL_ASSETS = [
   './book_images/atmosphere_classroom.webp',
   './book_images/atmosphere_library.webp',
   './book_images/atmosphere_exam.webp',
+  './book_images/atmosphere_daily_plan.webp',
   './book_images/atmosphere_digital_library.webp'
 ];
 

@@ -1456,12 +1456,14 @@ function renderPortalStage(activePortalId) {
   const portalMetaMap = (window.NavManager && window.NavManager.PORTAL_CONFIG) ? window.NavManager.PORTAL_CONFIG : {};
   const isExpanded = Boolean(activePortalId && portalMetaMap[activePortalId]);
 
+  const isPlan = activePortalId === 'plan';
+  stage.classList.toggle('hidden', isPlan);
   stage.setAttribute('data-stage-mode', isExpanded ? 'expanded' : 'home');
   if (homeHeader) homeHeader.classList.toggle('hidden', isExpanded);
   if (statsSection) statsSection.classList.toggle('hidden', isExpanded);
   if (dailyPlanSec) {
-    dailyPlanSec.classList.toggle('hidden', isExpanded);
-    if (!isExpanded && window.DailyPlanManager && typeof window.DailyPlanManager.render === 'function') {
+    dailyPlanSec.classList.toggle('hidden', !isPlan);
+    if ((!isExpanded || isPlan) && window.DailyPlanManager && typeof window.DailyPlanManager.render === 'function') {
       window.DailyPlanManager.render();
     }
   }
@@ -1478,7 +1480,7 @@ function renderPortalStage(activePortalId) {
     card.setAttribute('aria-expanded', isThis ? 'true' : 'false');
   });
 
-  if (!isExpanded) {
+  if (!isExpanded || isPlan) {
     wavePanel.classList.add('hidden');
     waveGrid.innerHTML = '';
     return;
@@ -2121,12 +2123,18 @@ window.DailyPlanManager = (() => {
   }
 
   function render() {
-    const host = document.getElementById('dailyPlanSection');
+    const host = document.getElementById('dailyPlanContent');
     if (!host) return;
     bindEvents(host);
 
     const snap = buildPlanSnapshot();
     updateHeaderBadge(snap.selected.length);
+    const summary = document.getElementById('dailyPlanPortalSummary');
+    if (summary) {
+      const total = snap.completedEntries.length + snap.selected.length;
+      const progress = total ? Math.round(100 * snap.completedEntries.length / total) : 0;
+      summary.textContent = `المهام المتبقية: ${snap.selected.length} · الإنجاز: ${progress}٪ · الوقت المتبقي: ${snap.remainingBudget} د`;
+    }
 
     const esc = (v) => (typeof escapeHtml === 'function' ? escapeHtml(v) : String(v ?? ''));
     const subjects = getRegistrySubjects();
@@ -2603,22 +2611,21 @@ window.DailyPlanManager = (() => {
     render();
   }
 
-  function focusSection() {
-    if (window.activeVisualPortal && typeof goHomeNav === 'function') {
-      goHomeNav();
-    }
-    const sec = document.getElementById('dailyPlanSection');
-    if (sec) {
-      sec.classList.remove('hidden');
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const firstCtrl = sec.querySelector('.dp-time-btn, button');
-      if (firstCtrl) firstCtrl.focus({ preventScroll: true });
-    }
+  async function focusSection() {
+    await openVisualPortal('plan');
+    const section = document.getElementById('dailyPlanSection');
+    if (section && !section.classList.contains('hidden')) section.focus({ preventScroll: true });
+  }
+
+  async function closeSection() {
+    await goHomeNav();
+    document.getElementById('portalCard-plan')?.focus();
   }
 
   return {
     render,
     focusSection,
+    closeSection,
     getSnapshot: buildPlanSnapshot,
     setAvailableMinutes,
     setSubjectFilter,

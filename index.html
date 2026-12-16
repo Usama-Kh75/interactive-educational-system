@@ -63,7 +63,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.15 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" onclick="showWhatsNewModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showWhatsNewModal();}" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.16 ✨</span></h1>
           <p class="brand-author">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -210,7 +210,10 @@
       <div id="portalResumeStrip" class="portal-resume-strip hidden" aria-live="polite"></div>
 
       <!-- خطة الطالب اليومية (المرحلة السادسة) -->
-      <section id="dailyPlanSection" class="daily-plan-section" aria-label="خطة الطالب اليومية"></section>
+      <section id="dailyPlanSection" class="daily-plan-section hidden" aria-label="خطة الطالب اليومية" tabindex="-1">
+        <button type="button" class="btn btn-secondary btn-sm daily-plan-back" onclick="DailyPlanManager.closeSection()">العودة إلى كل البوابات</button>
+        <div id="dailyPlanContent"></div>
+      </section>
 
       <!-- مسرح البوابات الصورية + لوحة المناهج المتموجة -->
       <div id="visualPortalsStage" class="visual-portals-stage" data-stage-mode="home">
@@ -286,6 +289,16 @@
               </div>
             </div>
           </button>
+          <button type="button" class="portal-card" id="portalCard-plan" data-portal="plan" aria-controls="dailyPlanSection" aria-expanded="false" onclick="DailyPlanManager.focusSection()">
+            <img src="./book_images/atmosphere_daily_plan.webp" alt="" loading="eager">
+            <div class="portal-card-scrim" aria-hidden="true"></div>
+            <div class="portal-card-top"><span class="portal-card-chip-icon" aria-hidden="true">📅</span></div>
+            <div class="portal-card-bottom">
+              <h3>خطتي اليومية</h3>
+              <p id="dailyPlanPortalSummary"></p>
+              <span class="portal-card-cta">افتح الخطة <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
+            </div>
+          </button>
         </div>
 
         <!-- لوحة ظهور المناهج والمواد بحركة موجية بجانب الصورة المختارة -->
@@ -295,7 +308,7 @@
               <h3 id="portalWavePanelTitle">اختر المادة الدراسية</h3>
               <p id="portalWavePanelSubtitle">انقر على المادة للدخول في وضع التركيز الكامل</p>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm portal-wave-close-btn" onclick="goHomeNav()" title="إغلاق البوابة والعودة للبوابات الأربع">
+            <button type="button" class="btn btn-secondary btn-sm portal-wave-close-btn" onclick="goHomeNav()" title="إغلاق البوابة والعودة إلى كل البوابات">
               <span>✕</span> كل البوابات
             </button>
           </div>
@@ -545,6 +558,7 @@
               <span class="ai-panel-title">🤖 المعلم الذكي الموثق</span>
               <span class="ai-panel-badge">موثق بالصفحة</span>
             </div>
+            <button type="button" id="tutorExpandBtn" class="btn btn-secondary btn-sm" aria-pressed="false" onclick="toggleTutorExpanded()">تكبير</button>
             <button type="button" class="btn btn-ghost btn-sm ai-panel-hide-btn" onclick="toggleAiChatPanel(false)" aria-label="إغلاق لوحة المعلم الذكي" title="إغلاق">
               ✕
             </button>
@@ -1041,7 +1055,7 @@
                 <div class="settings-card-sub">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
               </div>
             </div>
-            <span class="version-badge settings-version-badge-lg" id="settingsVersionBadge2">الإصدار الحالي: v7.8.15</span>
+            <span class="version-badge settings-version-badge-lg" id="settingsVersionBadge2">الإصدار الحالي: v7.8.16</span>
           </div>
           
           <p class="settings-desc-md">
@@ -1066,7 +1080,7 @@
         <div class="settings-version-box">
           <div class="u-flex-between u-mb-xs">
             <span class="u-font-bold">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge">v7.8.15</span>
+            <span class="version-badge" id="settingsVersionBadge">v7.8.16</span>
           </div>
           <div class="u-flex-between u-mb-sm u-text-muted">
             <span>المهندس المعد للنظام:</span>
@@ -1095,7 +1109,7 @@
       <div class="footer-brand">
         <span class="footer-dot"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v7.8.15</span>
+        <span class="version-badge" id="footerVersionBadge">v7.8.16</span>
       </div>
       <div class="footer-author-pill">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1612,7 +1626,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.15</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.16</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" onclick="dismissUpdateBanner()" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1640,13 +1654,13 @@
         <button type="button" class="whatsnew-close-btn" onclick="closeWhatsNewModal()" aria-label="إغلاق نافذة ما الجديد" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.15؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.16؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.15</span>
+          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.16</span>
         </div>
       </div>
 

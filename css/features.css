@@ -3323,6 +3323,10 @@ html[data-reduced-motion="true"] .fc-card-3d,
   font-weight: 800;
 }
 
+.daily-plan-back {
+  margin-block-end: 1rem;
+}
+
 .daily-plan-section {
   margin-bottom: 1.25rem;
 }

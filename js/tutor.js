@@ -1000,6 +1000,28 @@ function formatTutorRichText(raw) {
   return html;
 }
 
+function scrollTutorTo(target, alignStart = false) {
+  const chat = document.getElementById('chatMessages');
+  if (!chat || !target || !chat.contains(target)) return;
+  const viewport = chat.getBoundingClientRect();
+  const bounds = target.getBoundingClientRect();
+  const top = bounds.top - viewport.top;
+  const bottom = bounds.bottom - viewport.bottom;
+  if (alignStart || top < 0 || bounds.height > chat.clientHeight) {
+    chat.scrollTop += top - 8;
+  } else if (bottom > 0) {
+    chat.scrollTop += bottom + 8;
+  }
+}
+
+function toggleTutorExpanded() {
+  const panel = document.getElementById('aiChatPanel');
+  const button = document.getElementById('tutorExpandBtn');
+  const expanded = panel.classList.toggle('tutor-expanded');
+  button.setAttribute('aria-pressed', String(expanded));
+  button.textContent = expanded ? 'تصغير' : 'تكبير';
+}
+
 function renderBotResponse(botDiv, content, sources = [], speakText = '', explicitDiagrams = null, originalQuery = '', extraMeta = {}) {
   const meta = extraMeta || {};
   if (meta.uncertain) window.__tutorSessionState.lastContext = null;
@@ -1055,6 +1077,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
       const ctrl = document.createElement('div');
       ctrl.className = 'tutor-stepper-controls';
       ctrl.innerHTML = `
+        <button type="button" class="tutor-step-prev-btn" aria-disabled="true" onclick="advanceTutorStepper('${stepperId}', -1)">السابق</button>
         <button type="button" class="tutor-step-next-btn" onclick="advanceTutorStepper('${stepperId}')">الخطوة التالية ⬅️ (2 من ${meta.steps.length})</button>
         <button type="button" class="tutor-step-all-btn" onclick="revealAllTutorSteps('${stepperId}')">إظهار كل الخطوات</button>
       `;
@@ -1259,8 +1282,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     botDiv.appendChild(followBar);
   }
 
-  const chatMessages = document.getElementById('chatMessages');
-  chatMessages.scrollTop = chatMessages.scrollHeight;
+  scrollTutorTo(botDiv, true);
 }
 
 
@@ -3088,7 +3110,10 @@ function detectCommonMistakeForTopic(subjectKey, text) {
   if (subjectKey === 'math') {
     if (clean.includes('متباين')) return 'عند ضرب أو قسمة طرفي المتباينة على عدد سالب يجب عكس اتجاه رمز التباين (< تصبح > والعكس)، والانتباه إلى الدائرة المغلقة ● مع (≥ ، ≤) والمفتوحة ○ مع (> ، <).';
     if (clean.includes('فيثاغورس') || clean.includes('وتر')) return 'انتبه: الوتر هو دائماً الضلع الأطول المقابل للزاوية القائمة؛ فإذا كان المجهول ضلعاً قائماً نطرح (a² = c² - b²) ولا نجمع!';
-    if (clean.includes('x²') || clean.includes('مقدار') || clean.includes('حدود') || /[a-zA-Z]\s*[\^²³]/.test(text || '')) return 'انتبه: عند جمع أو طرح الحدود المتشابهة نجمع المعاملات فقط وتبقى الأسس كما هي (لا نجمع الأسس إلا عند الضرب!).';
+    if (/(?:جمع|طرح).{0,35}(?:الكسور|الاعداد النسبيه)|توحيد المقامات/.test(clean)) {
+      return 'عند جمع كسرين أو طرحهما بمقامين مختلفين، وحّد المقامين أولاً ثم اجمع البسطين أو اطرحهما مع إبقاء المقام المشترك.';
+    }
+    if (clean.includes('x²') || clean.includes('مقدار جبري') || clean.includes('الحدود المتشابهه') || /[a-zA-Z]\s*[\^²³]/.test(text || '')) return 'انتبه: عند جمع أو طرح الحدود المتشابهة نجمع المعاملات فقط وتبقى الأسس كما هي (لا نجمع الأسس إلا عند الضرب!).';
     if (clean.includes('معادل')) return 'انتبه لتغيير إشارة الحد عند نقله للطرف الآخر (الموجب يصبح سالباً والعكس)، ولا تنسَ القسمة على معامل المتغير في النهاية.';
     if (clean.includes('فرق بين مربعين') || clean.includes('تحليل')) return 'تأكد أولاً من وجود عامل مشترك أكبر (G.C.F) قبل التحليل، ولا تحلل مجموع مربعين (a² + b²) فهو لا يتحلل في الأعداد الحقيقية.';
     if (clean.includes('ميل') || clean.includes('مسافه')) return 'احرص على توحيد ترتيب النقطتين في البسط والمقام: (y₂ - y₁) / (x₂ - x₁) دون عكس الترتيب بين الأعلى والأسفل.';
@@ -3549,36 +3574,28 @@ function adaptAnswerByLevel(result, level, ctx = {}) {
 // -------------------------------------------------------------
 // تحليل وتفكيك حلول التمارين إلى خطوات مبسطة مع "لماذا؟"
 // -------------------------------------------------------------
-function explainMathStepTransition(prevLine, currLine, qText) {
-  const prev = toEnglishDigits(prevLine || '');
-  const curr = toEnglishDigits(currLine || '');
-  const full = toEnglishDigits(`${qText || ''} ${curr}`);
-
-  if (/\([^)]+\)\s*\+\s*\([^)]+\)/.test(curr)) {
-    return 'جمعنا الحدود المتشابهة معاً داخل أقواس (الحدود التي لها نفس المتغيرات ونفس الأسس تماماً) ووضعنا الأعداد الثابتة في قوس مستقل.';
+function explainMathStepTransition(line) {
+  const step = toEnglishDigits(line || '');
+  const division = step.match(/(-?\d+)\s*\/\s*(-?\d+)\s*=\s*(-?\d+)(?!\d|\.\d|\s*\/)/);
+  if (division) {
+    const [, numerator, denominator, result] = division;
+    if (Number(denominator) !== 0 && Number(numerator) / Number(denominator) === Number(result)) {
+      return `قسمة ${numerator} على ${denominator} تساوي ${result}.`;
+    }
   }
-  if (/(\d+)\s*\/\s*(\d+)/.test(prev) && /(\d+)\s*\/\s*(\d+)/.test(curr) && !curr.includes('+')) {
-    return 'جمعنا بسوط الكسور ذات المقام الموحد وأبقينا المقام كما هو تمهيداً لتبسيط الكسر.';
+  if (/نوحد المقامات|نوحّد المقامات|المضاعف المشترك الأصغر/.test(step)) {
+    return 'نحوّل الكسور إلى كسور مكافئة لها مقام مشترك حتى نستطيع جمعها أو طرحها.';
   }
-  if (/\/\s*2\b/.test(prev) && !/\/\s*2\b/.test(curr)) {
-    return 'بسّطنا الكسر بقسمة البسط على المقام، وجمعنا المعاملات العددية للحدود المتشابهة مع بقاء المتغيرات والأسس كما هي.';
+  const sum = step.match(/(-?\d+)\s*\/\s*(\d+)\s*([+−-])\s*(\d+)\s*\/\s*(\d+)\s*=\s*(-?\d+)\s*\/\s*(\d+)/);
+  if (sum) {
+    const [, left, denominator, operation, right, otherDenominator, result, resultDenominator] = sum;
+    const isAddition = operation === '+';
+    const expected = Number(left) + (isAddition ? Number(right) : -Number(right));
+    if (Number(denominator) > 0 && denominator === otherDenominator && denominator === resultDenominator && expected === Number(result)) {
+      return isAddition ? 'نجمع البسطين ونُبقي المقام المشترك.' : 'نطرح البسط الثاني من الأول ونُبقي المقام المشترك.';
+    }
   }
-  if (prev && curr && prev.includes('(') && !curr.includes('(')) {
-    return 'تخلّصنا من الأقواس بتطبيق خاصية التوزيع أو تنفيذ العمليات داخل كل قوس (جمع المعاملات المتشابهة فقط).';
-  }
-  if (full.includes('فيثاغورس') || full.includes('√(') || full.includes('c²')) {
-    return 'نطبّق مبرهنة فيثاغورس: نربع القيم ثم نجمع (لإيجاد الوتر) أو نطرح (لإيجاد ضلع قائم)، ثم نأخذ الجذر التربيعي الموجب.';
-  }
-  if (full.includes('≥') || full.includes('≤') || full.includes('>=') || full.includes('<=')) {
-    return 'نعزل المتغير في طرف والأعداد في الطرف الآخر؛ وإذا ضربنا أو قسمنا على عدد سالب نعكس اتجاه رمز التباين.';
-  }
-  if (curr.includes('(') && curr.includes(')') && (full.includes('تحليل') || full.includes('G.C.F') || full.includes('فرق'))) {
-    return 'حلّلنا المقدار بإخراج العامل المشترك الأكبر أو تطبيق قاعدة الفرق بين مربعين a² - b² = (a - b)(a + b).';
-  }
-  if (curr.includes('=') && !prev.includes('=')) {
-    return 'رتّبنا المعطيات بصورة متكافئة تمهيداً لتبسيط القيم وحساب الناتج النهائي.';
-  }
-  return 'أجرينا التبسيط الحسابي أو الجبري المباشر للانتقال إلى صورة أبسط وأوضح.';
+  return '';
 }
 
 function analyzeSolutionSteps(subjectKey, qObj, ex, chunk, lesson) {
@@ -3616,12 +3633,11 @@ function analyzeSolutionSteps(subjectKey, qObj, ex, chunk, lesson) {
         const cleanSt = st.replace(/^(الحل\s*:?\s*)/, '').trim();
         const isLast = idx === rawSteps.length - 1;
         let title = `الخطوة ${idx + 1}`;
-        if (idx === 0 && cleanSt.includes('(') && cleanSt.includes('+') && rawSteps.length > 1) title = 'ترتيب وتجميع الحدود المتشابهة';
-        else if (isLast && rawSteps.length > 1) title = 'التبسيط والنتيجة النهائية';
+        if (isLast && rawSteps.length > 1) title = 'التبسيط والنتيجة النهائية';
         return {
           title,
           body: cleanSt,
-          why: explainMathStepTransition(idx > 0 ? rawSteps[idx - 1] : qText, cleanSt, contextText)
+          why: explainMathStepTransition(cleanSt)
         };
       });
     }
@@ -3960,38 +3976,41 @@ function askTutorAboutSelection(selectedText, chunkIdx = 0) {
 }
 
 // التحكم بالخطوات المتدرجة (Stepper)
-function advanceTutorStepper(stepperId) {
+function advanceTutorStepper(stepperId, direction = 1) {
   const wrap = document.getElementById(stepperId);
   if (!wrap) return;
-  const total = Number(wrap.dataset.totalCount || 0);
-  let visible = Number(wrap.dataset.visibleCount || 1);
-  if (visible < total) {
-    visible++;
-    wrap.dataset.visibleCount = String(visible);
-    const items = wrap.querySelectorAll('.tutor-step-item');
-    items.forEach((el, idx) => {
-      if (idx < visible) el.classList.remove('is-locked');
-    });
-    const nextBtn = wrap.querySelector('.tutor-step-next-btn');
-    const ctrl = wrap.querySelector('.tutor-stepper-controls');
-    if (visible >= total) {
-      if (ctrl) ctrl.remove();
-    } else if (nextBtn) {
-      nextBtn.textContent = `الخطوة التالية ⬅️ (${visible + 1} من ${total})`;
-    }
-    const chatMessages = document.getElementById('chatMessages');
-    if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
+  const total = Number(wrap.dataset.totalCount);
+  const current = Number(wrap.dataset.visibleCount);
+  const visible = Math.min(total, Math.max(1, current + direction));
+  if (visible === current) return;
+  updateTutorSteps(wrap, visible);
+  scrollTutorTo(wrap.querySelector(`[data-step-index="${visible - 1}"]`));
+}
+
+function updateTutorSteps(wrap, visible) {
+  const total = Number(wrap.dataset.totalCount);
+  wrap.dataset.visibleCount = String(visible);
+  wrap.querySelectorAll('.tutor-step-item').forEach((item, index) => {
+    item.classList.toggle('is-locked', index >= visible);
+  });
+  const next = wrap.querySelector('.tutor-step-next-btn');
+  next.setAttribute('aria-disabled', String(visible === total));
+  next.textContent = visible === total ? 'اكتملت الخطوات' : `التالي (${visible + 1} من ${total})`;
+  wrap.querySelector('.tutor-step-prev-btn').setAttribute('aria-disabled', String(visible === 1));
+  wrap.querySelector('.tutor-step-all-btn').setAttribute('aria-disabled', String(visible === total));
 }
 
 function revealAllTutorSteps(stepperId) {
   const wrap = document.getElementById(stepperId);
   if (!wrap) return;
-  const total = Number(wrap.dataset.totalCount || 0);
-  wrap.dataset.visibleCount = String(total);
-  wrap.querySelectorAll('.tutor-step-item').forEach(el => el.classList.remove('is-locked'));
-  const ctrl = wrap.querySelector('.tutor-stepper-controls');
-  if (ctrl) ctrl.remove();
+  const total = Number(wrap.dataset.totalCount);
+  const visible = Number(wrap.dataset.visibleCount);
+  if (visible >= total) return;
+  const chat = document.getElementById('chatMessages');
+  const anchor = wrap.querySelector(`[data-step-index="${visible - 1}"]`);
+  const before = anchor.getBoundingClientRect().top;
+  updateTutorSteps(wrap, total);
+  chat.scrollTop += anchor.getBoundingClientRect().top - before;
 }
 
 // توليد اختبار مصغر تفاعلي للمتابعة

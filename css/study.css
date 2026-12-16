@@ -2208,3 +2208,22 @@ mark.ans-blank-highlight {
   color: #115e59;
 }
 
+
+@media (min-width: 1101px) {
+  #aiChatPanel.tutor-expanded {
+    position: fixed;
+    inset: 1rem auto 1rem 1rem;
+    width: min(52rem, calc(100vw - 2rem));
+    height: auto;
+    max-height: none;
+    z-index: 90;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (max-width: 1100px) {
+  #aiChatPanel.tutor-expanded.mobile-drawer-open {
+    height: var(--drawer-height, 100dvh);
+    border-radius: 0;
+  }
+}
