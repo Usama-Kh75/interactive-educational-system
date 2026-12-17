@@ -1052,6 +1052,23 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     botDiv.appendChild(hintEl);
   }
 
+  if (meta.nextHint) {
+    const revealButton = document.createElement('button');
+    revealButton.type = 'button';
+    revealButton.className = 'tutor-followup-btn tutor-next-hint-btn';
+    revealButton.textContent = 'تلميح إضافي';
+    botDiv.appendChild(revealButton);
+    revealButton.addEventListener('click', () => {
+      const next = document.createElement('div');
+      next.className = 'tutor-box-block tutor-hint-box';
+      next.tabIndex = -1;
+      next.textContent = '💡 التلميح الثاني. ' + meta.nextHint;
+      revealButton.replaceWith(next);
+      next.focus({ preventScroll: true });
+      scrollTutorTo(next);
+    }, { once: true });
+  }
+
   // مكون الخطوات المتدرجة (Stepper)
   if (Array.isArray(meta.steps) && meta.steps.length > 0) {
     const stepperId = `tutorStepper_${++window.__tutorSessionState.msgSeq}`;
@@ -1215,7 +1232,8 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     const speakBtn = document.createElement('button');
     speakBtn.type = 'button';
     speakBtn.className = 'mini-listen-btn';
-    speakBtn.textContent = meta.contextKind === 'hint' ? '🔊 استمع للسؤال' : '🔊 استمع للإجابة والشرح';
+    speakBtn.textContent = meta.sectionRef ? '🔊 استمع للنشاط'
+      : meta.contextKind === 'hint' ? '🔊 استمع للسؤال' : '🔊 استمع للإجابة والشرح';
     speakBtn.onclick = () => speakSnippet(audioToSpeak, 'en');
     actionRow.appendChild(speakBtn);
   }
@@ -1254,11 +1272,16 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     const isSci = ['math', 'physics', 'chemistry'].includes(subjectKey);
 
     let followButtons = [];
-    if (meta.contextKind === 'hint' && meta.exerciseRef) {
+    if (meta.contextKind === 'hint' && meta.sectionRef) {
+      const { chunkIdx, sectionIdx } = meta.sectionRef;
+      followButtons = [
+        { label: '📖 اعرض الشرح', onclick: `askTutorForEnglishSection(${chunkIdx}, ${sectionIdx}, true)` }
+      ];
+    } else if (meta.contextKind === 'hint' && meta.exerciseRef) {
       const r = meta.exerciseRef;
       followButtons = [
         { label: '🪜 ابدأ بالخطوة الأولى', onclick: `askTutorForExercise(${r.chunkIdx}, ${r.exIdx}, ${r.qIdx}, 'step_by_step')` },
-        { label: '🤖 بسّط الحل كاملاً', onclick: `askTutorForExercise(${r.chunkIdx}, ${r.exIdx}, ${r.qIdx}, 'simplify')` },
+        { label: '🤖 اعرض الحل كاملاً', onclick: `askTutorForExercise(${r.chunkIdx}, ${r.exIdx}, ${r.qIdx}, 'simplify')` },
         { label: '❓ اختبرني بسؤال سريع', action: 'quick_quiz' }
       ];
     } else if (isSci) {
@@ -3820,10 +3843,14 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
   const isProgressive = mode === 'step_by_step' || (mode !== 'hint' && levelSelectVal === 'step_by_step');
 
   if (mode === 'hint') {
+    const exerciseHints = ref && window.ENGLISH_UNIT_ONE_EXERCISE_HINTS?.[ex.id];
+    const questionHints = window.ENGLISH_UNIT_ONE_QUESTION_HINTS?.[ex.id + ':' + qIdx];
+    const guidance = exerciseHints && { ...exerciseHints, ...questionHints };
+    const hintSource = guidance?.track ? { ...source, label: source.label + '، المقطع ' + guidance.track } : source;
     renderBotResponse(
       botDiv,
       ref ? '💡 **تلميح للتمرين ' + ref.identifier + '**' : `💡 **تلميح موجّه للتمرين (${exNum}):**\nحاول حل المسألة بنفسك باستخدام مفتاح البداية أدناه قبل كشف الحل النهائي!`,
-      [source],
+      [hintSource],
       ref ? qObj.q : '',
       null,
       qObj.q,
@@ -3831,12 +3858,13 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
         subjectKey,
         contextKind: 'hint',
         exerciseRef: { chunkIdx, exIdx, qIdx },
-        ruleBox: analysis.ruleText,
-        hintBox: analysis.hintText,
-        mistakeBox: analysis.mistakeBox,
+        ruleBox: guidance ? null : analysis.ruleText,
+        hintBox: guidance?.hint || analysis.hintText,
+        nextHint: guidance?.nextHint,
+        mistakeBox: guidance ? null : analysis.mistakeBox,
         skipAutoDiagram: true,
         sourceQuestion: qObj.q,
-        sourceAnswer: qObj.a
+        sourceAnswer: guidance ? null : qObj.a
       }
     );
     return;
@@ -3868,6 +3896,35 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
       skipAutoDiagram: diags.length === 0
     }
   );
+}
+
+function askTutorForEnglishSection(chunkIdx, sectionIdx, showExplanation = false) {
+  const ctx = window.__currentStudyContext;
+  if (!ctx || !isEnglishCurriculum(ctx.currId)) return;
+  const chunk = ctx.chunks?.[chunkIdx];
+  const section = chunk?.sections?.[sectionIdx];
+  const guidance = window.ENGLISH_UNIT_ONE_SECTION_HINTS?.[chunk?.id + ':' + sectionIdx];
+  const chat = document.getElementById('chatMessages');
+  if (!section || section.kind !== 'questions' || !guidance || !chat) return;
+
+  ensureAiPanelVisible();
+  const page = chunk.page || chunk.page_number;
+  const pages = guidance.endPage ? 'من ص ' + page + ' إلى ' + guidance.endPage : 'ص ' + page;
+  const label = 'كتاب الطالب، ' + pages + (guidance.track ? '، المقطع ' + guidance.track : '');
+  setTutorContextStrip('📌 ' + label);
+  const reply = document.createElement('div');
+  reply.className = 'message assistant';
+  chat.appendChild(reply);
+  const content = showExplanation ? '**شرح النشاط**\n' + guidance.explanation : '**تلميح لنشاط كتاب الطالب**';
+  renderBotResponse(reply, content, [{ page, label, heading: section.title }], section.text, null, section.text, {
+    subjectKey: 'english',
+    contextKind: showExplanation ? 'exercise' : 'hint',
+    sectionRef: { chunkIdx, sectionIdx },
+    hintBox: showExplanation ? '' : guidance.hint,
+    nextHint: showExplanation ? '' : guidance.nextHint,
+    disableFollowups: showExplanation,
+    skipAutoDiagram: true
+  });
 }
 
 function askTutorForChunk(chunkIdx, mode = 'simplify') {

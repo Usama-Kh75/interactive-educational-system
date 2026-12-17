@@ -1419,6 +1419,12 @@ window.CurriculumLoader = (() => {
       return window.askTutorForExercise(chunkIdx, exIdx, qIdx, mode);
     };
 
+    window.askTutorForEnglishSection = async (chunkIdx, sectionIdx, showExplanation = false) => {
+      const ok = await ensureTutorBeforeInvoke();
+      if (!ok || typeof window.askTutorForEnglishSection !== 'function') return;
+      return window.askTutorForEnglishSection(chunkIdx, sectionIdx, showExplanation);
+    };
+
     window.askTutorForChunk = async (chunkIdx, mode = 'simplify') => {
       const ok = await ensureTutorBeforeInvoke();
       if (!ok || typeof window.askTutorForChunk !== 'function') return;

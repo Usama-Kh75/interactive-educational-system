@@ -658,7 +658,7 @@ function getEnglishChunkReadableText(ch) {
   return (ch.content_text || ch.text || '').trim();
 }
 
-function renderEnglishSectionsHTML(ch, isEnCurr) {
+function renderEnglishSectionsHTML(ch, isEnCurr, chunkIdx) {
   const sections = Array.isArray(ch.sections) ? ch.sections : [];
   if (sections.length === 0) return '';
   const hasPrimary = sections.some(s => s && ENGLISH_PRIMARY_READABLE_KINDS.has(s.kind) && s.text);
@@ -675,13 +675,14 @@ function renderEnglishSectionsHTML(ch, isEnCurr) {
     tips:       { icon: '✨', label: 'إرشادات ومهارات', btn: '🔊 استماع للإرشادات' }
   };
 
-  return `<div class="chunk-sections-stack">` + sections.map((sec) => {
+  return `<div class="chunk-sections-stack">` + sections.map((sec, sectionIdx) => {
     const kind = sec.kind || 'reading';
     const meta = kindMeta[kind] || kindMeta.reading;
     const isReadable = ENGLISH_PRIMARY_READABLE_KINDS.has(kind) || (!hasPrimary && ENGLISH_SECONDARY_READABLE_KINDS.has(kind));
     const secText = sec.text || '';
     const formatted = formatTextHighlights(secText, isEnCurr);
     const isLtr = isEnCurr && /[a-zA-Z]{2,}/.test(secText);
+    const guided = isEnCurr && kind === 'questions' && window.ENGLISH_UNIT_ONE_SECTION_HINTS?.[ch.id + ':' + sectionIdx];
     const titleStr = sec.title && sec.title !== meta.label ? sec.title : meta.label;
 
     return `
@@ -696,6 +697,7 @@ function renderEnglishSectionsHTML(ch, isEnCurr) {
               ${meta.btn}
             </button>
           ` : ''}
+          ${guided ? `<button type="button" class="ex-tutor-btn ex-tutor-hint-btn" onclick="askTutorForEnglishSection(${chunkIdx}, ${sectionIdx})">💡 تلميح للنشاط</button>` : ''}
         </div>
         <div class="chunk-content-text ${isReadable ? 'chunk-reading-body' : ''}" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${isLtr ? 'ltr' : 'rtl'}; text-align: ${isLtr ? 'left' : 'right'}; unicode-bidi: plaintext;">${formatted}</div>
       </div>
@@ -1021,7 +1023,7 @@ async function renderCurrentLessonContent(currId, chapters) {
     const hasStructuredSections = isEnCurr && !isActivity && !ch.hide_text_when_exercises && Array.isArray(ch.sections) && ch.sections.length > 0;
     let textContentHtml = '';
     if (hasStructuredSections) {
-      textContentHtml = renderEnglishSectionsHTML(ch, isEnCurr);
+      textContentHtml = renderEnglishSectionsHTML(ch, isEnCurr, idx);
     } else if (!hasExercises || (ch.display_text_before_exercises && ch.display_text_before_exercises.trim())) {
       const displayText = hasExercises ? ch.display_text_before_exercises : text;
       const formattedChunkText = useSciMathFmt
