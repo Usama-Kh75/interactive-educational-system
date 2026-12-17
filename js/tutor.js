@@ -807,6 +807,11 @@ const TutorDirect = (() => {
       for (const ex of chunk.exercises || []) {
         for (const item of ex.questions || []) {
           if (!item.a || !item.q || key(item.q)!==wanted) continue;
+          if (Number(scope.currId) === 3) {
+            const ref = englishExerciseReference(chunk, ex, chunk.exercises.indexOf(ex));
+            hits.push({ content: '**حل ' + ref.title + '**\n' + item.a, sources: [ref], meta: {direct:true, skipAutoDiagram:true} });
+            continue;
+          }
           const page = chunk.is_activity_book ?
             Number(String(ex.num || '').match(/Page\s*(\d+)/i)?.[1]) || chunk.activity_book_page : chunk.page;
           hits.push(answer('**حل تمرين الدرس**\n'+item.a, page, chunk.is_activity_book ? 'كراس النشاط' : chunk.heading,{skipAutoDiagram:true}));
@@ -1067,7 +1072,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
             <span class="tutor-step-badge">${idx + 1}</span>
             <span>${escapeHtml(st.title || `الخطوة ${idx + 1}`)}</span>
           </div>
-          <div class="tutor-step-body">${bodyHtml}</div>
+          <div class="tutor-step-body" dir="auto">${bodyHtml}</div>
           ${whyHtml}
         </div>
       `;
@@ -1210,7 +1215,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     const speakBtn = document.createElement('button');
     speakBtn.type = 'button';
     speakBtn.className = 'mini-listen-btn';
-    speakBtn.innerHTML = '🔊 استمع للإجابة والشرح';
+    speakBtn.textContent = meta.contextKind === 'hint' ? '🔊 استمع للسؤال' : '🔊 استمع للإجابة والشرح';
     speakBtn.onclick = () => speakSnippet(audioToSpeak, 'en');
     actionRow.appendChild(speakBtn);
   }
@@ -1219,7 +1224,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     sources.forEach(s => {
       const tag = document.createElement('span');
       tag.className = 'source-tag';
-      tag.innerText = `📄 ص ${s.page || s.page_number || 1} (${s.heading || 'المنهج'})`;
+      tag.innerText = s.label ? '📄 ' + s.label : `📄 ص ${s.page || s.page_number || 1} (${s.heading || 'المنهج'})`;
       actionRow.appendChild(tag);
     });
   }
@@ -3086,6 +3091,14 @@ function getTutorRuleBankForSubject(subjectKey) {
 function findMatchingRuleForContext(subjectKey, text) {
   const rules = getTutorRuleBankForSubject(subjectKey);
   if (!Array.isArray(rules) || rules.length === 0) return null;
+  if (subjectKey === 'english') {
+    const query = String(text || '').toLowerCase().trim();
+    return rules.find(rule => {
+      const title = String(rule.title || '').trim().toLowerCase();
+      const term = title.match(/\(([^()]+)\)/)?.[1];
+      return (title.length >= 5 && query.includes(title)) || (term && term.length >= 5 && query === term);
+    }) || null;
+  }
   const clean = normalizeArabicSearchText(text || '');
   const words = clean.split(/\s+/).filter(w => w.length > 2);
   let best = null;
@@ -3598,10 +3611,53 @@ function explainMathStepTransition(line) {
   return '';
 }
 
+function englishExerciseReference(chunk, ex, index) {
+  const raw = String(ex.num || '');
+  const pages = raw.match(/\(Pages?\s+(\d+)(?:\s*[-–]\s*(\d+))?\)/i);
+  const number = raw.replace(/\(Pages?[^)]*\)/i, '').replace(/^(Exercise|Student Book)\s*/i, '')
+    .replace(/Topic /i, 'الموضوع ').replace(/\s*&\s*/g, ' و').replace(/,\s*/g, '، ').trim();
+  const identifier = number || index + 1;
+  const title = 'التمرين ' + identifier;
+  const page = Number(pages?.[1] || chunk.activity_book_page || chunk.page || chunk.page_number);
+  const book = chunk.is_activity_book ? 'كراس النشاط' : 'كتاب الطالب';
+  const range = pages?.[2] ? 'من ص ' + page + ' إلى ' + pages[2] : 'ص ' + page;
+  return { title, identifier, page, heading: title, label: page ? book + '، ' + range : book };
+}
+
+function englishExerciseGuidance(ex, question) {
+  const instruction = String(ex.title || '');
+  if (/\bin common\b/i.test(instruction + ' ' + question)) {
+    const different = /\b(?:not|don['’]t)\b/i.test(question);
+    return 'اكتب اسم كل شخصية في عمود، وقارن العمر والبلد واللغات والخبرات. ' +
+      (different ? 'انتبه للنفي واختر الصفوف التي تختلف فيها المعلومات.' : 'ابحث عن معلومة تنطبق على جميع الشخصيات.');
+  }
+  if (/\blisten\b/i.test(instruction)) return 'اقرأ المطلوب قبل الاستماع، ثم ركّز على الكلمات التي تجيب عنه وأعد الاستماع للتحقق.';
+  if (/\b(?:read|passage|story|interview|article)\b/i.test(instruction)) {
+    return 'حدّد الكلمة الأساسية في السؤال، وابحث عنها أو عن مرادفها في النص. اقرأ الجملة المحيطة بها لتحدّد الإجابة.';
+  }
+  if (/\bmatch(?:ing)?\b/i.test(instruction)) return 'ابدأ بالزوج الذي تتأكد من معناه، ثم قارن الخيارات المتبقية واحداً واحداً.';
+  if (/\b(?:complete|fill|choose|gap|brackets)\b/i.test(instruction)) {
+    return 'اقرأ الجملة كاملة وحدّد ما ينقصها. جرّب كل اختيار في موضعه وتحقق من المعنى والصيغة.';
+  }
+  if (/\b(?:write|describe|conversation)\b/i.test(instruction)) return 'حدّد ما يُطلب منك التعبير عنه، واجمع الكلمات المناسبة ثم صغ جملة قصيرة وراجعها.';
+  return 'حدّد المطلوب في تعليمات التمرين، ثم استعن بالمثال أو بالمقطع المرتبط بالسؤال في الدرس.';
+}
+
 function analyzeSolutionSteps(subjectKey, qObj, ex, chunk, lesson) {
   const qText = String((qObj && qObj.q) || '').trim();
   const aText = String((qObj && qObj.a) || '').trim();
   const contextText = `${(lesson && lesson.title) || ''} ${(ex && ex.title) || ''} ${qText} ${aText}`;
+  if (subjectKey === 'english') {
+    const rule = findMatchingRuleForContext(subjectKey, ex.title);
+    const steps = aText.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+      .map((body, i) => ({ title: 'جزء الإجابة ' + (i + 1), body }));
+    return {
+      ruleText: rule ? rule.title + ' — ' + (rule.summary || '') : '',
+      steps,
+      hintText: englishExerciseGuidance(ex, qText),
+      mistakeBox: ''
+    };
+  }
   const matchedRule = findMatchingRuleForContext(subjectKey, contextText);
   const mistakeBox = detectCommonMistakeForTopic(subjectKey, contextText);
 
@@ -3667,12 +3723,6 @@ function analyzeSolutionSteps(subjectKey, qObj, ex, chunk, lesson) {
       body: st,
       why: 'نحدد موقع الكلمة أو نوع الأسلوب أولاً ثم نطبق علامة الإعراب أو القاعدة الإملائية المناسبة.'
     }));
-  } else if (subjectKey === 'english') {
-    steps = rawSteps.map((st, idx) => ({
-      title: `خطوة الحل ${idx + 1}`,
-      body: st,
-      why: 'ننظر إلى زمن الجملة والكلمات الدالة والمفرد/الجمع لنختار الصيغة اللغوية الصحيحة.'
-    }));
   } else {
     steps = rawSteps.map((st, idx) => ({
       title: `نقطة الفهم ${idx + 1}`,
@@ -3703,8 +3753,6 @@ function analyzeSolutionSteps(subjectKey, qObj, ex, chunk, lesson) {
     hintText = matchedRule && matchedRule.summary
       ? `اعتمد على: ${matchedRule.summary}`
       : 'ابدأ بتحديد العدد الذري أو نوع التفاعل / الصيغة، ثم طبّق القاعدة العلمية الخاصة بالفصل.';
-  } else if (subjectKey === 'english') {
-    hintText = 'اقرأ الجملة كاملة وابحث عن الكلمة الدالة على الزمن أو القاعدة (مثل yesterday, since, should, used to) قبل اختيار الصيغة.';
   } else if (subjectKey === 'arabic') {
     hintText = 'حدّد نوع الجملة (اسمية أم فعلية) وموقع الكلمة في المعنى قبل تطبيق الحركة الإعرابية أو القاعدة.';
   } else {
@@ -3729,9 +3777,11 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
   if (!chatMessages) return;
 
   const subjectKey = getCurrentTutorSubjectKey();
-  const exNum = ex.num || `تمرين ${exIdx + 1}`;
+  const ref = subjectKey === 'english' ? englishExerciseReference(chunk, ex, exIdx) : null;
+  const exNum = ref?.title || ex.num || 'تمرين ' + (exIdx + 1);
   const pageNum = chunk.activity_book_page || chunk.page || chunk.page_number || 1;
-  setTutorContextStrip(`📌 ${exNum} • ص ${pageNum}`);
+  const source = ref || { page: pageNum, heading: ex.title || exNum };
+  setTutorContextStrip('📌 ' + exNum + (ref ? '، ' + ref.label : ' • ص ' + pageNum));
 
   const modeTitle = mode === 'hint'
     ? '💡 أطلب تلميحاً قبل الحل:'
@@ -3739,7 +3789,11 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
 
   const userDiv = document.createElement('div');
   userDiv.className = 'message user';
-  userDiv.innerText = `${modeTitle}\n${qObj.q}`;
+  userDiv.innerText = modeTitle;
+  const question = document.createElement('div');
+  question.dir = 'auto';
+  question.textContent = qObj.q;
+  userDiv.appendChild(question);
   chatMessages.appendChild(userDiv);
 
   const botDiv = document.createElement('div');
@@ -3768,9 +3822,9 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
   if (mode === 'hint') {
     renderBotResponse(
       botDiv,
-      `💡 **تلميح موجّه للتمرين (${exNum}):**\nحاول حل المسألة بنفسك باستخدام مفتاح البداية أدناه قبل كشف الحل النهائي!`,
-      [{ page: pageNum, heading: ex.title || exNum }],
-      '',
+      ref ? '💡 **تلميح للتمرين ' + ref.identifier + '**' : `💡 **تلميح موجّه للتمرين (${exNum}):**\nحاول حل المسألة بنفسك باستخدام مفتاح البداية أدناه قبل كشف الحل النهائي!`,
+      [source],
+      ref ? qObj.q : '',
       null,
       qObj.q,
       {
@@ -3788,14 +3842,16 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
     return;
   }
 
-  const introMsg = isProgressive
+  const introMsg = ref
+    ? (isProgressive ? '🪜 **خطوات حل ' : '🤖 **شرح حل ') + exNum + '**'
+    : isProgressive
     ? `🪜 **تفكيك الحل خطوة بخطوة (${exNum}):**\nاتبع الخطوات بالتدريج واضغط «الخطوة التالية» لتفهم كل انتقال:`
     : `🤖 **شرح مبسّط وواضح للتمرين (${exNum}):**\nإليك تفكيك الحل النموذجي مع سبب كل خطوة:`;
 
   renderBotResponse(
     botDiv,
     introMsg,
-    [{ page: pageNum, heading: ex.title || exNum }],
+    [source],
     isEnglishCurriculum(ctx.currId) ? `${qObj.q}. ${qObj.a}` : '',
     diags,
     `${qObj.q} ${qObj.a}`,
@@ -3825,9 +3881,12 @@ function askTutorForChunk(chunkIdx, mode = 'simplify') {
   if (!chatMessages) return;
 
   const subjectKey = getCurrentTutorSubjectKey();
-  const heading = chunk.heading || `المقطع ${chunkIdx + 1}`;
-  const pageNum = chunk.page || chunk.page_number || 1;
-  setTutorContextStrip(`📖 ${heading} • ص ${pageNum}`);
+  const heading = (subjectKey === 'english' && chunk.is_activity_book ? 'تمارين كراس النشاط' : chunk.heading) || `المقطع ${chunkIdx + 1}`;
+  const pageNum = chunk.activity_book_page || chunk.page || chunk.page_number || 1;
+  const chunkRef = subjectKey === 'english' && chunk.is_activity_book
+    ? { page: pageNum, label: 'كراس النشاط، ص ' + pageNum, heading: 'تمارين كراس النشاط' }
+    : null;
+  setTutorContextStrip(chunkRef ? '📖 ' + chunkRef.label : `📖 ${heading} • ص ${pageNum}`);
 
   const rawText = String(chunk.content_text || chunk.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const preview = rawText.length > 90 ? `${rawText.slice(0, 90)}...` : rawText;
@@ -3859,7 +3918,7 @@ function askTutorForChunk(chunkIdx, mode = 'simplify') {
   renderBotResponse(
     botDiv,
     `📖 **تبسيط فقرة «${heading}» في نقاط مركّزة:**`,
-    [{ page: pageNum, heading }],
+    [chunkRef || { page: pageNum, heading }],
     isEnglishCurriculum(ctx.currId) ? rawText.slice(0, 450) : '',
     null,
     `${heading} ${preview}`,
@@ -3869,7 +3928,7 @@ function askTutorForChunk(chunkIdx, mode = 'simplify') {
       ruleBox: matchedRule ? `${matchedRule.title}: ${matchedRule.summary || ''}` : null,
       steps: steps.length ? steps : [{ title: 'ملخص الفقرة', body: rawText, why: '' }],
       progressive: levelSelectVal === 'step_by_step',
-      mistakeBox: detectCommonMistakeForTopic(subjectKey, `${heading} ${rawText}`)
+      mistakeBox: subjectKey === 'english' ? '' : detectCommonMistakeForTopic(subjectKey, `${heading} ${rawText}`)
     }
   );
 }
@@ -3884,7 +3943,7 @@ function askTutorAboutSelection(selectedText, chunkIdx = 0) {
 
   const ctx = window.__currentStudyContext || {};
   const chunk = (ctx.chunks && ctx.chunks[chunkIdx]) || null;
-  const pageNum = (chunk && (chunk.page || chunk.page_number)) || 1;
+  const pageNum = (chunk && (chunk.activity_book_page || chunk.page || chunk.page_number)) || 1;
   const subjectKey = getCurrentTutorSubjectKey();
   setTutorContextStrip(`🔍 شرح التحديد: ${cleanSel.slice(0, 32)}${cleanSel.length > 32 ? '...' : ''}`);
 
@@ -3932,11 +3991,12 @@ function askTutorAboutSelection(selectedText, chunkIdx = 0) {
       const ex = chunk.exercises[eIdx];
       const qIdx = (ex.questions || []).findIndex(q => (q.q && q.q.includes(cleanSel)) || (q.a && q.a.includes(cleanSel)));
       if (qIdx !== -1) {
+        const ref = subjectKey === 'english' ? englishExerciseReference(chunk, ex, eIdx) : null;
         const analysis = analyzeSolutionSteps(subjectKey, ex.questions[qIdx], ex, chunk, ctx.lesson);
         renderBotResponse(
           botDiv,
-          `🤖 **توضيح الجزء المحدد ضمن التمرين (${ex.num || ex.title || ''}):**`,
-          [{ page: pageNum, heading: ex.title || 'تمرين الدرس' }],
+          ref ? '🤖 **توضيح الجزء المحدد من ' + ref.title + '**' : `🤖 **توضيح الجزء المحدد ضمن التمرين (${ex.num || ex.title || ''}):**`,
+          [ref || { page: pageNum, heading: ex.title || 'تمرين الدرس' }],
           '',
           null,
           cleanSel,
