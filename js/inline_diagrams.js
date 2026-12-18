@@ -1989,7 +1989,7 @@ window.InlineDiagramEngine = (() => {
       }
       if (score > 0) {
         const diag = findBankDiagram(subjectKey, r.id);
-        if (diag) scored.push({ diag, score });
+        if (diag && !diag.referenceOnly) scored.push({ diag, score });
       }
     }
     scored.sort((a, b) => b.score - a.score);
@@ -2009,8 +2009,10 @@ window.InlineDiagramEngine = (() => {
 
     if (explicitDiagramId) {
       const explicit = findBankDiagram(subjectKey, explicitDiagramId);
-      if (explicit) return { ...explicit, subjectKey, isDynamic: false };
+      if (explicit) return explicit.referenceOnly ? null : { ...explicit, subjectKey, isDynamic: false };
     }
+
+    if (subjectKey === 'english' && (context === 'exercise' || context === 'tutor')) return null;
 
     // 1. الأولوية للمولدات الديناميكية المطابقة لبيانات المسألة نفسها (ما لم يُطلب البنك مباشرة للبطاقات)
     if (!preferBank) {
@@ -2093,7 +2095,7 @@ window.InlineDiagramEngine = (() => {
     if (lessonId && hasVisualCue(query)) {
       const list = getBankList(subjectKey);
       const lid = Number(lessonId);
-      const lessonDiag = list.find(d => d.lessonId === lid || (Array.isArray(d.lessonIds) && d.lessonIds.includes(lid)));
+      const lessonDiag = list.find(d => !d.referenceOnly && (d.lessonId === lid || (Array.isArray(d.lessonIds) && d.lessonIds.includes(lid))));
       if (lessonDiag) results.push({ ...lessonDiag, subjectKey, isDynamic: false });
     }
     return results;

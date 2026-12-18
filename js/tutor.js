@@ -2608,7 +2608,22 @@ function _generateLocalAnswerRaw(query, lessonId) {
   }
 
   // فحص أسئلة محددات الكمية too much, too many, a few, a little
-  if (q.includes('too much') || q.includes('too many') || q.includes('a few') || q.includes('a little') || q.includes('محددات') || q.includes('كميات') || q.includes('quantifier') || q.includes('معدود')) {
+  if (q.includes('too much') || q.includes('too many') || q.includes('a few') || q.includes('a little') || q.includes('a lot of') || q.includes('محددات') || q.includes('كميات') || q.includes('quantifier') || q.includes('معدود')) {
+    const quantities = [
+      ['too much', 'تدل على كمية زائدة مع اسم غير معدود.', 'Too much sugar is bad for your teeth.'],
+      ['too many', 'تدل على عدد زائد مع اسم معدود في الجمع.', 'Too many sweets are bad for your teeth.'],
+      ['a little', 'تدل على كمية قليلة مع اسم غير معدود.', 'Add a little salt.'],
+      ['a few', 'تدل على عدد قليل مع اسم معدود في الجمع.', 'I ate a few biscuits.'],
+      ['a lot of', 'تدل على كثرة. تأتي قبل اسم معدود في الجمع أو اسم غير معدود.', 'I drink a lot of water.']
+    ];
+    const requested = quantities.filter(([phrase]) => q.includes(phrase));
+    if (requested.length) {
+      return {
+        content: requested.map(([phrase, usage, example]) => '**' + phrase + '** — ' + usage + '\n' + example).join('\n\n'),
+        sources: [{ page: 18, heading: 'Eat the right food' }],
+        speakText: requested.map(([, , example]) => example).join(' ')
+      };
+    }
     return {
       content: `📌 **محددات الكمية مع المعدود وغير المعدود (Quantifiers - صفحة 18 و 111):**\n` +
                `1. **مع الأسماء غير المعدودة (Uncountable: sugar, salt, fat, water):**\n` +
@@ -3842,15 +3857,15 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
   const levelSelectVal = (document.getElementById('explanationLevelSelect') || {}).value || getSavedTutorExplanationLevel();
   const isProgressive = mode === 'step_by_step' || (mode !== 'hint' && levelSelectVal === 'step_by_step');
 
+  const exerciseHints = ref && window.ENGLISH_EXERCISE_HINTS?.[ex.id];
+  const questionHints = exerciseHints && window.ENGLISH_QUESTION_HINTS?.[ex.id + ':' + qIdx];
+  const guidance = exerciseHints && { ...exerciseHints, ...questionHints };
+  const exerciseSource = guidance?.track ? { ...source, label: source.label + '، المقطع ' + guidance.track } : source;
   if (mode === 'hint') {
-    const exerciseHints = ref && window.ENGLISH_UNIT_ONE_EXERCISE_HINTS?.[ex.id];
-    const questionHints = window.ENGLISH_UNIT_ONE_QUESTION_HINTS?.[ex.id + ':' + qIdx];
-    const guidance = exerciseHints && { ...exerciseHints, ...questionHints };
-    const hintSource = guidance?.track ? { ...source, label: source.label + '، المقطع ' + guidance.track } : source;
     renderBotResponse(
       botDiv,
       ref ? '💡 **تلميح للتمرين ' + ref.identifier + '**' : `💡 **تلميح موجّه للتمرين (${exNum}):**\nحاول حل المسألة بنفسك باستخدام مفتاح البداية أدناه قبل كشف الحل النهائي!`,
-      [hintSource],
+      [exerciseSource],
       ref ? qObj.q : '',
       null,
       qObj.q,
@@ -3879,7 +3894,7 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
   renderBotResponse(
     botDiv,
     introMsg,
-    [source],
+    [exerciseSource],
     isEnglishCurriculum(ctx.currId) ? `${qObj.q}. ${qObj.a}` : '',
     diags,
     `${qObj.q} ${qObj.a}`,
@@ -3887,7 +3902,7 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
       subjectKey,
       contextKind: 'exercise',
       exerciseRef: { chunkIdx, exIdx, qIdx },
-      ruleBox: analysis.ruleText,
+      ruleBox: guidance ? guidance.focus : analysis.ruleText,
       steps: analysis.steps,
       progressive: isProgressive,
       mistakeBox: analysis.mistakeBox,
@@ -3903,7 +3918,7 @@ function askTutorForEnglishSection(chunkIdx, sectionIdx, showExplanation = false
   if (!ctx || !isEnglishCurriculum(ctx.currId)) return;
   const chunk = ctx.chunks?.[chunkIdx];
   const section = chunk?.sections?.[sectionIdx];
-  const guidance = window.ENGLISH_UNIT_ONE_SECTION_HINTS?.[chunk?.id + ':' + sectionIdx];
+  const guidance = window.ENGLISH_SECTION_HINTS?.[chunk?.id + ':' + sectionIdx];
   const chat = document.getElementById('chatMessages');
   if (!section || section.kind !== 'questions' || !guidance || !chat) return;
 

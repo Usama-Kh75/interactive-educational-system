@@ -682,7 +682,7 @@ function renderEnglishSectionsHTML(ch, isEnCurr, chunkIdx) {
     const secText = sec.text || '';
     const formatted = formatTextHighlights(secText, isEnCurr);
     const isLtr = isEnCurr && /[a-zA-Z]{2,}/.test(secText);
-    const guided = isEnCurr && kind === 'questions' && window.ENGLISH_UNIT_ONE_SECTION_HINTS?.[ch.id + ':' + sectionIdx];
+    const guided = isEnCurr && kind === 'questions' && window.ENGLISH_SECTION_HINTS?.[ch.id + ':' + sectionIdx];
     const titleStr = sec.title && sec.title !== meta.label ? sec.title : meta.label;
 
     return `
@@ -1201,6 +1201,8 @@ async function renderCurrentLessonContent(currId, chapters) {
             const solHeaderColor = isEnCurr ? '#0d9488' : (isBioCurr ? '#15803d' : (isChemCurr ? '#065f46' : (isSocCurr ? '#92400e' : (isArCurr ? '#059669' : (isMathCurr ? '#7e22ce' : '#0284c7')))));
             const solBodyColor = isEnCurr ? '#065f46' : (isBioCurr ? '#14532d' : (isChemCurr ? '#064e3b' : (isSocCurr ? '#78350f' : (isArCurr ? '#064e3b' : (isMathCurr ? '#701a75' : '#0c4a6e')))));
 
+            const focusNote = isEnCurr && (window.ENGLISH_QUESTION_HINTS?.[ex.id + ':' + qIdx]?.focus
+              || window.ENGLISH_EXERCISE_HINTS?.[ex.id]?.focus);
             let inlineSvgHtml = '';
             if (useInlineSvg) {
               const ansDiag = window.InlineDiagramEngine.resolveForAnswer({
@@ -1246,6 +1248,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                     <button type="button" class="sol-tutor-simplify-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'step_by_step')">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
                   <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qTrimmed, aTrimmed, { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt }) : (useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed)}</div>
+                  ${focusNote ? `<p class="exercise-focus-note"><strong>قاعدة هذا البند</strong> ${escapeHtml(focusNote)}</p>` : ''}
                   ${inlineSvgHtml}
                 </div>
               </div>

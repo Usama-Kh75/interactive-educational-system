@@ -9,6 +9,7 @@ window.ENGLISH_DIAGRAMS = [
   // =====================================================================
   {
     id: 'diag_en_tenses_master_timeline',
+    referenceOnly: true,
     currId: 3,
     lessonId: 313,
     lessonIds: [264, 269, 280, 291, 2986, 313, 317],
@@ -319,6 +320,7 @@ window.ENGLISH_DIAGRAMS = [
   },
   {
     id: 'diag_en_passive_voice_suite',
+    referenceOnly: true,
     currId: 3,
     lessonId: 2965,
     lessonIds: [2964, 2965, 2966, 2967, 2969, 316],
@@ -406,6 +408,7 @@ window.ENGLISH_DIAGRAMS = [
   },
   {
     id: 'diag_en_future_going_to_when',
+    referenceOnly: true,
     currId: 3,
     lessonId: 2986,
     lessonIds: [2986, 2987, 2988, 2989, 3002, 317],
@@ -478,6 +481,7 @@ window.ENGLISH_DIAGRAMS = [
   // =====================================================================
   {
     id: 'diag_en_possessive_s_likes_who',
+    referenceOnly: true,
     currId: 3,
     lessonId: 261,
     lessonIds: [261, 262, 264, 2981, 2984, 313],
@@ -568,6 +572,7 @@ window.ENGLISH_DIAGRAMS = [
   },
   {
     id: 'diag_en_advice_obligation_modals',
+    referenceOnly: true,
     currId: 3,
     lessonId: 3006,
     lessonIds: [265, 272, 2982, 3005, 3006, 3007, 3009, 313, 318],
@@ -656,6 +661,7 @@ window.ENGLISH_DIAGRAMS = [
   },
   {
     id: 'diag_en_quantifiers_healthy_diet',
+    referenceOnly: true,
     currId: 3,
     lessonId: 273,
     lessonIds: [272, 273, 274, 275, 280, 314],
@@ -790,6 +796,7 @@ window.ENGLISH_DIAGRAMS = [
   },
   {
     id: 'diag_en_dictionary_communication_skills',
+    referenceOnly: true,
     currId: 3,
     lessonId: 2963,
     lessonIds: [2961, 2962, 2963, 2968, 2985, 3001],
@@ -883,6 +890,7 @@ window.ENGLISH_DIAGRAMS = [
   },
   {
     id: 'diag_en_writing_punctuation_intonation',
+    referenceOnly: true,
     currId: 3,
     lessonId: 2952,
     lessonIds: [277, 278, 279, 294, 295, 2951, 2952, 3021, 3022, 3023, 3024],
