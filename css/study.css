@@ -1044,6 +1044,24 @@
   color: #991b1b;
 }
 
+.grammar-quiz-feedback:not(:empty) {
+  margin-top: 0.4rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.grammar-quiz-feedback.is-correct {
+  background: var(--success-light);
+  color: #065f46;
+}
+
+.grammar-quiz-feedback.is-wrong {
+  background: var(--danger-light);
+  color: #991b1b;
+}
+
 /* أنماط شريط التقدم وأزرار التنقل السريع والمؤقت للاختبارات التفاعلية المتقدمة */
 .quiz-progress-track {
   width: 100%;

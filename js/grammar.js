@@ -875,13 +875,13 @@ async function renderGrammarRules() {
         <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary); margin-bottom: 0.35rem;">✍️ تمرين سريع: تحقق من فهمك</div>
         <div style="font-size: 0.8rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.4rem; direction: ltr; text-align: left;">${rule.quiz.question}</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem;">
-          ${rule.quiz.options.map((opt, oIdx) => `
-            <button type="button" class="quiz-option" id="gquiz-${rule.id}-${oIdx}" style="padding: 0.35rem 0.5rem; font-size: 0.75rem; text-align: center; direction: ltr;" onclick="checkGrammarQuiz('${rule.id}', ${oIdx}, ${rule.quiz.correct}, '${escapeForAttribute(rule.quiz.explanation)}')">
-              ${opt}
+          ${rule.quiz.options.map((opt, index) => `
+            <button type="button" class="quiz-option" data-grammar-option="${index}" style="padding: 0.35rem 0.5rem; font-size: 0.75rem; text-align: center; direction: ltr;">
+              <span class="grammar-answer-mark" aria-hidden="true"></span>${escapeHtml(opt)}
             </button>
           `).join('')}
         </div>
-        <div id="gquiz-exp-${rule.id}" class="hidden" style="margin-top: 0.4rem; font-size: 0.72rem; padding: 0.35rem 0.5rem; border-radius: 4px;"></div>
+        <div class="grammar-quiz-feedback" role="status" aria-atomic="true"></div>
       </div>
       ${(() => {
         let diag = null;
@@ -901,6 +901,28 @@ async function renderGrammarRules() {
         ` : '';
       })()}
     `;
+    const quiz = card.querySelector('.grammar-quick-test');
+    const options = [...quiz.querySelectorAll('[data-grammar-option]')];
+    const feedback = quiz.querySelector('.grammar-quiz-feedback');
+    options.forEach((button, selectedIndex) => {
+      button.addEventListener('click', () => {
+        const correct = selectedIndex === Number(rule.quiz.correct);
+        options.forEach((option, index) => {
+          const isAnswer = index === Number(rule.quiz.correct);
+          const isWrong = index === selectedIndex && !correct;
+          option.classList.toggle('correct', isAnswer);
+          option.classList.toggle('wrong', isWrong);
+          option.querySelector('.grammar-answer-mark').textContent = isAnswer ? '✓ ' : isWrong ? '✗ ' : '';
+        });
+        const answer = rule.quiz.options[rule.quiz.correct];
+        const explanation = rule.quiz.explanation || '';
+        feedback.classList.toggle('is-correct', correct);
+        feedback.classList.toggle('is-wrong', !correct);
+        feedback.textContent = correct
+          ? '✓ إجابة صحيحة. ' + explanation
+          : '✗ إجابة غير صحيحة. الإجابة الصحيحة هي ' + answer + ' ' + explanation;
+      });
+    });
     container.appendChild(card);
   });
 }
@@ -912,29 +934,4 @@ function filterGrammarByUnit(unit, btn) {
 
 function filterGrammarRules() {
   renderGrammarRules();
-}
-
-function checkGrammarQuiz(ruleId, selectedIdx, correctIdx, explanation) {
-  const expDiv = document.getElementById(`gquiz-exp-${ruleId}`);
-  const isCorrect = selectedIdx === correctIdx;
-
-  for (let i = 0; i < 4; i++) {
-    const btn = document.getElementById(`gquiz-${ruleId}-${i}`);
-    if (btn) {
-      btn.classList.remove('selected', 'correct', 'wrong');
-      if (i === correctIdx) btn.classList.add('correct');
-      else if (i === selectedIdx && !isCorrect) btn.classList.add('wrong');
-    }
-  }
-
-  expDiv.classList.remove('hidden');
-  if (isCorrect) {
-    expDiv.style.background = 'var(--success-light)';
-    expDiv.style.color = '#065f46';
-    expDiv.innerHTML = `<strong>إجابة صحيحة ممتاز! 🎉</strong> ${explanation}`;
-  } else {
-    expDiv.style.background = 'var(--danger-light)';
-    expDiv.style.color = '#991b1b';
-    expDiv.innerHTML = `<strong>حاول مرة أخرى:</strong> ${explanation}`;
-  }
 }

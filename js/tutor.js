@@ -1129,10 +1129,10 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
       <div class="tutor-mini-quiz-opts">
         ${meta.miniQuiz.options.map((opt, oi) => {
           const optHtml = useSciFmt ? formatPhysicsMath(escapeHtml(opt)) : escapeHtml(opt);
-          return `<button type="button" class="tutor-mini-quiz-opt" onclick="handleTutorMiniQuizAnswer(${qzId}, ${oi}, this)">${optHtml}</button>`;
+          return `<button type="button" class="tutor-mini-quiz-opt" onclick="handleTutorMiniQuizAnswer(${qzId}, ${oi}, this)"><span class="tutor-mini-quiz-mark" aria-hidden="true"></span>${optHtml}</button>`;
         }).join('')}
       </div>
-      <div class="tutor-mini-quiz-reveal hidden" id="tutorMiniQuizReveal_${qzId}"></div>
+      <div class="tutor-mini-quiz-reveal" role="status" aria-atomic="true" id="tutorMiniQuizReveal_${qzId}"></div>
     `;
     botDiv.appendChild(qzWrap);
   }
@@ -4166,16 +4166,23 @@ function handleTutorMiniQuizAnswer(quizId, selectedIdx, btnEl) {
   if (!quiz || !wrap) return;
 
   const buttons = wrap.querySelectorAll('.tutor-mini-quiz-opt');
-  buttons.forEach((b, idx) => {
-    b.disabled = true;
-    if (idx === Number(quiz.correct)) b.classList.add('is-correct');
-    else if (idx === Number(selectedIdx)) b.classList.add('is-wrong');
+  const correctIndex = Number(quiz.correct);
+  const isRight = Number(selectedIdx) === correctIndex;
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+    const isAnswer = index === correctIndex;
+    const isWrong = index === Number(selectedIdx) && !isRight;
+    button.classList.toggle('is-correct', isAnswer);
+    button.classList.toggle('is-wrong', isWrong);
+    button.querySelector('.tutor-mini-quiz-mark').textContent = isAnswer ? '✓ ' : isWrong ? '✗ ' : '';
   });
 
   if (reveal) {
-    const isRight = Number(selectedIdx) === Number(quiz.correct);
-    reveal.classList.remove('hidden');
-    reveal.innerHTML = `<strong>${isRight ? '🎉 أحسنت! إجابة صحيحة.' : '💡 ليس تماماً — إليك التوضيح:'}</strong> ${escapeHtml(quiz.explanation || '')}`;
+    const result = isRight ? '✓ إجابة صحيحة.' : '✗ إجابة غير صحيحة.';
+    const answer = isRight ? '' : ' الإجابة الصحيحة هي ' + quiz.options[correctIndex] + '.';
+    reveal.classList.toggle('is-wrong', !isRight);
+    reveal.textContent = result + answer + (quiz.explanation ? ' ' + quiz.explanation : '');
+    scrollTutorTo(reveal);
   }
 }
 
