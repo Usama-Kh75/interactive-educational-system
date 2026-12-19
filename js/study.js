@@ -670,7 +670,7 @@ function renderEnglishSectionsHTML(ch, isEnCurr, chunkIdx) {
     dialogue:   { icon: '💬', label: 'الحوار (Dialogue)', btn: '🔊 استماع للحوار' },
     transcript: { icon: '🎙️', label: 'نص الاستماع (Transcript)', btn: '🔊 استماع للنص' },
     questions:  { icon: '❓', label: 'أسئلة ونشاطات الكتاب', btn: '🔊 قراءة الأسئلة' },
-    grammar:    { icon: '💡', label: 'قاعدة وملاحظة لغوية', btn: '🔊 استماع للقاعدة' },
+    grammar:    { icon: '💡', label: 'ملاحظة لغوية', btn: '🔊 استماع للملاحظة' },
     vocabulary: { icon: '📝', label: 'مفردات ومعاني الدرس', btn: '🔊 استماع للمفردات' },
     tips:       { icon: '✨', label: 'إرشادات ومهارات', btn: '🔊 استماع للإرشادات' }
   };
@@ -680,25 +680,30 @@ function renderEnglishSectionsHTML(ch, isEnCurr, chunkIdx) {
     const meta = kindMeta[kind] || kindMeta.reading;
     const isReadable = ENGLISH_PRIMARY_READABLE_KINDS.has(kind) || (!hasPrimary && ENGLISH_SECONDARY_READABLE_KINDS.has(kind));
     const secText = sec.text || '';
-    const formatted = formatTextHighlights(secText, isEnCurr);
+    const languageNote = isEnCurr && kind === 'grammar' && window.ENGLISH_LANGUAGE_NOTES?.[ch.id + ':' + sectionIdx];
+    const formatted = languageNote ? escapeHtml(secText) : formatTextHighlights(secText, isEnCurr);
     const isLtr = isEnCurr && /[a-zA-Z]{2,}/.test(secText);
     const guided = isEnCurr && kind === 'questions' && window.ENGLISH_SECTION_HINTS?.[ch.id + ':' + sectionIdx];
-    const titleStr = sec.title && sec.title !== meta.label ? sec.title : meta.label;
+    const sectionTitle = sec.title || '';
+    const titleStr = kind === 'grammar'
+      ? languageNote?.title || sectionTitle.replace(/^(?:القاعدة\s*\/\s*)?(?:الملاحظة اللغوية|قاعدة وملاحظة لغوية|ملاحظة لغوية)\s*:?\s*/, '')
+      : sectionTitle.includes(meta.label.split(' ')[0]) ? '' : sectionTitle;
 
     return `
       <div class="chunk-section-card kind-${escapeHtml(kind)} ${isReadable ? 'chunk-speech-reading' : 'chunk-speech-nonreading'}">
         <div class="chunk-section-header">
           <div class="chunk-section-title-group">
-            <span class="chunk-section-badge kind-${escapeHtml(kind)}">${meta.icon} ${escapeHtml(meta.label)}</span>
-            ${(sec.title && !sec.title.includes(meta.label.split(' ')[0])) ? `<span class="chunk-section-subtitle">${escapeHtml(titleStr)}</span>` : ''}
+            <span class="chunk-section-badge kind-${escapeHtml(kind)}">${meta.icon} ${escapeHtml(languageNote?.category || meta.label)}</span>
+            ${titleStr ? `<span class="chunk-section-subtitle">${escapeHtml(titleStr)}</span>` : ''}
           </div>
           ${isEnCurr ? `
             <button type="button" class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(secText)}\`, 'en')">
-              ${meta.btn}
+              ${languageNote ? '🔊 استماع لنص الكتاب' : meta.btn}
             </button>
           ` : ''}
           ${guided ? `<button type="button" class="ex-tutor-btn ex-tutor-hint-btn" onclick="askTutorForEnglishSection(${chunkIdx}, ${sectionIdx})">💡 تلميح للنشاط</button>` : ''}
         </div>
+        ${languageNote ? `<p class="english-language-note" dir="rtl">${escapeHtml(languageNote.summary)}</p>` : ''}
         <div class="chunk-content-text ${isReadable ? 'chunk-reading-body' : ''}" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${isLtr ? 'ltr' : 'rtl'}; text-align: ${isLtr ? 'left' : 'right'}; unicode-bidi: plaintext;">${formatted}</div>
       </div>
     `;

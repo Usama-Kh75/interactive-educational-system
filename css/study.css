@@ -850,6 +850,13 @@
   background: #ecfeff;
 }
 
+.english-language-note {
+  margin: 0 0 0.55rem;
+  text-align: start;
+  color: var(--slate-800);
+  line-height: 1.75;
+}
+
 .chunk-section-header {
   display: flex;
   justify-content: space-between;
