@@ -298,23 +298,24 @@
 
     rememberSubject(portalId, value) {
       if (!portalId || value === undefined || value === null) return;
-      try {
-        const raw = localStorage.getItem(LAST_PORTAL_SUBJECTS_KEY);
-        const map = raw ? JSON.parse(raw) : {};
+      const store = window.StorageService;
+      if (store) {
+        const map = store.getJSON(LAST_PORTAL_SUBJECTS_KEY, {}) || {};
         map[portalId] = value;
-        localStorage.setItem(LAST_PORTAL_SUBJECTS_KEY, JSON.stringify(map));
-      } catch (_) {}
+        store.setJSON(LAST_PORTAL_SUBJECTS_KEY, map);
+      } else if (typeof lsGetJSON === 'function' && typeof lsSetJSON === 'function') {
+        const map = lsGetJSON(LAST_PORTAL_SUBJECTS_KEY, {}) || {};
+        map[portalId] = value;
+        lsSetJSON(LAST_PORTAL_SUBJECTS_KEY, map);
+      }
     },
 
     getRememberedSubject(portalId) {
-      try {
-        const raw = localStorage.getItem(LAST_PORTAL_SUBJECTS_KEY);
-        if (!raw) return null;
-        const map = JSON.parse(raw);
-        return (map && map[portalId] !== undefined) ? map[portalId] : null;
-      } catch (_) {
-        return null;
-      }
+      const store = window.StorageService;
+      const map = store
+        ? store.getJSON(LAST_PORTAL_SUBJECTS_KEY, null)
+        : (typeof lsGetJSON === 'function' ? lsGetJSON(LAST_PORTAL_SUBJECTS_KEY, null) : null);
+      return (map && map[portalId] !== undefined) ? map[portalId] : null;
     },
 
     navigate(nextRoute, options = {}) {
@@ -574,7 +575,7 @@
       if (bcEl) {
         const crumbs = [];
         if (portalMeta) {
-          crumbs.push(`<button type="button" class="ctx-crumb-link" onclick="openVisualPortal('${portalMeta.id}')">${portalMeta.icon} ${portalMeta.title}</button>`);
+          crumbs.push(`<button type="button" class="ctx-crumb-link" data-action="open-visual-portal" data-arg="${portalMeta.id}">${portalMeta.icon} ${portalMeta.title}</button>`);
           crumbs.push(`<span class="ctx-crumb-sep" aria-hidden="true">‹</span>`);
         }
         crumbs.push(`<span class="ctx-crumb-current">${getSubjectDisplayLabel(r.subjectId, r.mode)}</span>`);
@@ -614,17 +615,17 @@
           const meta = SUBJECT_META_BY_ID[cid] || SUBJECT_META_BY_ID[3];
           const links = [];
           if (r.view !== 'study') {
-            links.push(`<button type="button" class="ctx-cross-pill" onclick="openSubjectTab(${cid})" title="الانتقال إلى قاعة المذاكرة لهذه المادة">📖 قاعة المذاكرة</button>`);
+            links.push(`<button type="button" class="ctx-cross-pill" data-action="open-subject-tab" data-arg="${cid}" title="الانتقال إلى قاعة المذاكرة لهذه المادة">📖 قاعة المذاكرة</button>`);
           }
           if (r.view !== 'grammar' && meta) {
-            links.push(`<button type="button" class="ctx-cross-pill" onclick="NavManager.navigate({ view: 'grammar', mode: '${meta.grammarMode}' })" title="فتح قواعد ومفاهيم هذه المادة">💡 القواعد</button>`);
+            links.push(`<button type="button" class="ctx-cross-pill" data-action="nav-grammar" data-arg="${meta.grammarMode}" title="فتح قواعد ومفاهيم هذه المادة">💡 القواعد</button>`);
           }
           if (r.view !== 'exams' && meta) {
-            links.push(`<button type="button" class="ctx-cross-pill" onclick="NavManager.navigate({ view: 'exams', mode: '${meta.examMode}' })" title="فتح امتحانات هذه المادة">📝 الامتحانات</button>`);
+            links.push(`<button type="button" class="ctx-cross-pill" data-action="nav-exams" data-arg="${meta.examMode}" title="فتح امتحانات هذه المادة">📝 الامتحانات</button>`);
           }
           if (meta) {
-            links.push(`<button type="button" class="ctx-cross-pill" onclick="openFlashcardsModal({ currId: ${cid} })" title="فتح بطاقات المراجعة الذكية لهذه المادة">🗂️ بطاقات المادة</button>`);
-            links.push(`<button type="button" class="ctx-cross-pill" onclick="openDigitalLibraryReader(${cid}, ${meta.bookPage}, '${meta.bookType}')" title="تصفح الكتاب المصور الأصلي">📚 الكتاب المصور</button>`);
+            links.push(`<button type="button" class="ctx-cross-pill" data-action="open-flashcards" data-curr-id="${cid}" title="فتح بطاقات المراجعة الذكية لهذه المادة">🗂️ بطاقات المادة</button>`);
+            links.push(`<button type="button" class="ctx-cross-pill" data-action="open-digital-library-reader" data-curr-id="${cid}" data-page="${meta.bookPage}" data-book-type="${meta.bookType}" title="تصفح الكتاب المصور الأصلي">📚 الكتاب المصور</button>`);
           }
           crossEl.innerHTML = links.join('');
           crossEl.classList.remove('hidden');

@@ -778,7 +778,7 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
         const ex = exams[k];
         const label = ex.badge || ex.title;
         return `
-          <button class="btn btn-sm btn-secondary" id="examFilter_${k}" onclick="selectPastExam('${k}')" style="font-size: 0.75rem; font-weight: 700;">
+          <button class="btn btn-sm btn-secondary" id="examFilter_${k}" data-action="select-past-exam" data-arg="${k}" style="font-size: 0.75rem; font-weight: 700;">
             ${label}
           </button>
         `;
@@ -904,11 +904,11 @@ function renderPastExam(examId) {
             <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
               <span class="exam-q-marks">${q.marks}</span>
               ${(q.passage && isEnglish) ? `
-                <button class="exam-listen-btn" onclick="speakExamPassage(this.getAttribute('data-passage'))" data-passage="${q.passage.replace(/"/g, '&quot;')}" title="استمع لنص القطعة بالصوت البشري">
+                <button class="exam-listen-btn" data-action="speak-exam-passage" data-passage="${q.passage.replace(/"/g, '&quot;')}" title="استمع لنص القطعة بالصوت البشري">
                   <span>🔊</span> استمع للنص
                 </button>
               ` : ''}
-              <button class="exam-toggle-sol-btn" id="solBtn_${q.id}" onclick="toggleExamSolution('${q.id}')">
+              <button class="exam-toggle-sol-btn" id="solBtn_${q.id}" data-action="toggle-exam-solution" data-arg="${q.id}">
                 <span>👁️</span> الحل النموذجي
               </button>
             </div>

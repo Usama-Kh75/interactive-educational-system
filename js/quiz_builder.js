@@ -839,7 +839,7 @@ window.CustomQuizBuilder = (() => {
           const availCls = avail === 0 ? 'zero' : '';
           return `
             <label class="cqb-topic-item ${isChecked ? 'selected' : ''} ${avail === 0 ? 'no-questions' : ''}">
-              <input type="checkbox" value="${esc(les.id)}" ${isChecked ? 'checked' : ''} onchange="CustomQuizBuilder.toggleLesson('${esc(String(les.id))}', this.checked)">
+              <input type="checkbox" value="${esc(les.id)}" ${isChecked ? 'checked' : ''} data-change-action="cqb-toggle-lesson" data-arg="${esc(String(les.id))}">
               <span class="cqb-topic-main">
                 <span class="cqb-topic-title">${idx + 1}. ${esc(les.title)}</span>
                 <span class="cqb-topic-meta">

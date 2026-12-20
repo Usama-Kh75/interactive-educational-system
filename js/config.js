@@ -960,7 +960,7 @@ const SubjectRegistry = {
       grammarBar.innerHTML =
         '<span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.35rem;">اختر المادة:</span>' +
         SUBJECT_PRIMARY_GROUPS.map(s =>
-          `<button type="button" id="btnGrammarSubject_${s.grammarMode}" class="btn btn-sm btn-secondary" onclick="setGrammarSubjectMode('${s.grammarMode}')" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">${s.grammar.btnLabel}</button>`
+          `<button type="button" id="btnGrammarSubject_${s.grammarMode}" class="btn btn-sm btn-secondary" data-action="set-grammar-subject-mode" data-arg="${s.grammarMode}" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">${s.grammar.btnLabel}</button>`
         ).join('');
     }
 
@@ -969,7 +969,7 @@ const SubjectRegistry = {
       examsBar.innerHTML =
         '<span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.5rem;">اختر المادة الامتحانية:</span>' +
         SUBJECT_PRIMARY_GROUPS.map(s =>
-          `<button type="button" id="${s.examBtnId}" class="btn btn-sm btn-secondary" onclick="setExamSubjectMode('${s.examMode}')" style="font-weight: 800; font-size: 0.78rem;">${s.exams.btnLabel}</button>`
+          `<button type="button" id="${s.examBtnId}" class="btn btn-sm btn-secondary" data-action="set-exam-subject-mode" data-arg="${s.examMode}" style="font-weight: 800; font-size: 0.78rem;">${s.exams.btnLabel}</button>`
         ).join('');
     }
 
@@ -1020,10 +1020,10 @@ window.SUBJECT_REGISTRY_BY_KEY = SUBJECT_REGISTRY_BY_KEY;
 window.SUBJECT_PRIMARY_GROUPS = SUBJECT_PRIMARY_GROUPS;
 window.SubjectRegistry = SubjectRegistry;
 window.populateSubjectDerivedUI = populateSubjectDerivedUI;
-const CURRENT_VERSION = '7.8.29';
-const CURRENT_VERSION_LABEL = 'v7.8.29';
+const CURRENT_VERSION = '7.8.30';
+const CURRENT_VERSION_LABEL = 'v7.8.30';
 const CURRENT_FEATURES_VERSION = '7.8.29';
-const SYSTEM_VERSION = 'v7.8.29';
+const SYSTEM_VERSION = 'v7.8.30';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -1037,7 +1037,12 @@ const IS_LOCAL_SERVER = (
 
 // (تُشتق BUILTIN_CURRICULA_META تلقائياً من SUBJECT_REGISTRY أعلاه)
 
+const _configMemoryStore = new Map();
+
 function escapeHtml(value) {
+  if (typeof window !== 'undefined' && window.SecurityUtils && typeof window.SecurityUtils.escapeHtml === 'function') {
+    return window.SecurityUtils.escapeHtml(value);
+  }
   if (value === null || value === undefined) return '';
   return String(value)
     .replace(/&/g, '&amp;')
@@ -1048,25 +1053,73 @@ function escapeHtml(value) {
 }
 
 function escapeForAttribute(str) {
-  return (str || '').replace(/"/g, '&quot;').replace(/`/g, '\\`').replace(/\n/g, ' ');
+  if (typeof window !== 'undefined' && window.SecurityUtils && typeof window.SecurityUtils.escapeAttr === 'function') {
+    return window.SecurityUtils.escapeAttr(str);
+  }
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/`/g, '&#96;')
+    .replace(/\r?\n/g, ' ');
 }
 
 function lsGet(name, legacyKey = null) {
-  const v = localStorage.getItem(LS_PREFIX + name);
-  if (v !== null) return v;
-  if (legacyKey) {
-    const oldVal = localStorage.getItem(legacyKey);
-    if (oldVal !== null) {
-      localStorage.setItem(LS_PREFIX + name, oldVal);
-      localStorage.removeItem(legacyKey);
-      return oldVal;
-    }
+  if (typeof window !== 'undefined' && window.StorageService && typeof window.StorageService.get === 'function') {
+    return window.StorageService.get(name, { legacyKey });
+  }
+  const fullKey = LS_PREFIX + name;
+  if (_configMemoryStore.has(fullKey)) return _configMemoryStore.get(fullKey);
+  if (legacyKey && _configMemoryStore.has(legacyKey)) {
+    const oldVal = _configMemoryStore.get(legacyKey);
+    _configMemoryStore.set(fullKey, oldVal);
+    _configMemoryStore.delete(legacyKey);
+    return oldVal;
   }
   return null;
 }
 
 function lsSet(name, val) {
-  localStorage.setItem(LS_PREFIX + name, String(val));
+  if (typeof window !== 'undefined' && window.StorageService && typeof window.StorageService.set === 'function') {
+    return window.StorageService.set(name, val);
+  }
+  _configMemoryStore.set(LS_PREFIX + name, String(val));
+  return true;
+}
+
+function lsRemove(name) {
+  if (typeof window !== 'undefined' && window.StorageService && typeof window.StorageService.remove === 'function') {
+    window.StorageService.remove(name);
+    return;
+  }
+  _configMemoryStore.delete(LS_PREFIX + name);
+}
+
+function lsGetJSON(name, fallback = null, legacyKey = null) {
+  if (typeof window !== 'undefined' && window.StorageService && typeof window.StorageService.getJSON === 'function') {
+    return window.StorageService.getJSON(name, fallback, { legacyKey });
+  }
+  const raw = lsGet(name, legacyKey);
+  if (raw === null || raw === undefined || raw === '') return fallback;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+function lsSetJSON(name, val) {
+  if (typeof window !== 'undefined' && window.StorageService && typeof window.StorageService.setJSON === 'function') {
+    return window.StorageService.setJSON(name, val);
+  }
+  try {
+    return lsSet(name, JSON.stringify(val));
+  } catch {
+    return false;
+  }
 }
 
 // التحقق مما إذا كان المنهج الحالي هو منهج اللغة الإنجليزية حصراً (المؤهل للقراءة الصوتية)

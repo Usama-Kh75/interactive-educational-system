@@ -79,13 +79,15 @@ window.FlashcardsEngine = (() => {
   // أدوات التخزين والنصوص والحسابات الحتمية
   // -----------------------------------------------------------------------
   function safeGet(key) {
+    if (window.StorageService && typeof window.StorageService.get === 'function') return window.StorageService.get(key);
     if (typeof lsGet === 'function') return lsGet(key);
-    return localStorage.getItem('interactive_edu_' + key);
+    return null;
   }
 
   function safeSet(key, val) {
+    if (window.StorageService && typeof window.StorageService.set === 'function') return window.StorageService.set(key, val);
     if (typeof lsSet === 'function') return lsSet(key, val);
-    localStorage.setItem('interactive_edu_' + key, String(val));
+    return false;
   }
 
   function esc(val) {
@@ -1571,7 +1573,7 @@ window.FlashcardsEngine = (() => {
               <div class="fc-kpi-lbl">هدف اليوم (${goalPct}%)</div>
               <div class="fc-mini-progress"><span style="width:${goalPct}%"></span></div>
             </div>
-            <select class="fc-goal-select" aria-label="تحديد هدف البطاقات اليومي" onchange="FlashcardsEngine.setDailyGoal(this.value)">
+            <select class="fc-goal-select" aria-label="تحديد هدف البطاقات اليومي" data-change-action="fc-set-daily-goal">
               ${[10, 20, 30, 50].map((g) => `<option value="${g}" ${stats.dailyGoal === g ? 'selected' : ''}>${g}</option>`).join('')}
             </select>
           </div>
@@ -1594,13 +1596,13 @@ window.FlashcardsEngine = (() => {
         </div>
 
         <div class="fc-hub-quick-bar">
-          <button type="button" class="btn btn-primary" onclick="FlashcardsEngine.quickStartTodayReview()" style="font-weight:800;">
+          <button type="button" class="btn btn-primary" data-action="fc-quick-start-today" style="font-weight:800;">
             <span>🚀</span> مراجعة اليوم الذكية ${totalDue > 0 ? `(${totalDue} مستحقة)` : ''}
           </button>
-          <button type="button" class="btn btn-secondary" onclick="FlashcardsEngine.quickOpenStarred()" style="font-weight:800;">
+          <button type="button" class="btn btn-secondary" data-action="fc-quick-open-starred" style="font-weight:800;">
             <span>⭐</span> البطاقات المميزة (${stats.bookmarks.length})
           </button>
-          <button type="button" class="btn btn-secondary" onclick="FlashcardsEngine.openEditor()" style="font-weight:800;">
+          <button type="button" class="btn btn-secondary" data-action="fc-open-editor" style="font-weight:800;">
             <span>➕</span> إنشاء بطاقة مخصصة
           </button>
         </div>
@@ -1620,7 +1622,7 @@ window.FlashcardsEngine = (() => {
               : (b.totalTracked > 0 ? Math.round((b.mastered / b.totalTracked) * 100) : 0);
 
             return `
-              <button type="button" class="fc-subject-card" style="--fc-accent:${spec.accent}; --fc-soft:${spec.soft};" onclick="FlashcardsEngine.selectSubjectFromHub(${spec.id})">
+              <button type="button" class="fc-subject-card" style="--fc-accent:${spec.accent}; --fc-soft:${spec.soft};" data-action="fc-select-subject-hub" data-arg="${spec.id}">
                 <div class="fc-subject-card-top">
                   <span class="fc-subject-icon" aria-hidden="true">${spec.icon}</span>
                   ${b.due > 0
@@ -1661,12 +1663,12 @@ window.FlashcardsEngine = (() => {
     return `
       <div class="fc-setup-wrap">
         <div class="fc-subview-nav">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.openView('hub')">← كل المواد (9)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-view" data-arg="hub">← كل المواد (9)</button>
           <div class="fc-subview-title">${spec.icon} ${esc(spec.fullName)}</div>
           <div class="fc-subview-actions">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.openView('browse')">📋 تصفح وبحث (${counts.total})</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.openEditor()">➕ بطاقة مخصصة</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.printCurrentDeckA4()">🖨️ طباعة A4</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-view" data-arg="browse">📋 تصفح وبحث (${counts.total})</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-editor">➕ بطاقة مخصصة</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="fc-print-deck">🖨️ طباعة A4</button>
           </div>
         </div>
 
@@ -1674,7 +1676,7 @@ window.FlashcardsEngine = (() => {
           <div class="fc-setup-panel">
             <div class="fc-field">
               <label for="fcSetupCurrSelect">1. المادة الدراسية:</label>
-              <select id="fcSetupCurrSelect" class="form-control" onchange="FlashcardsEngine.changeSetupSubject(this.value)">
+              <select id="fcSetupCurrSelect" class="form-control" data-change-action="fc-change-setup-subject">
                 ${SUBJECT_SPECS.map((s) => `<option value="${s.id}" ${s.id === id ? 'selected' : ''}>${s.icon} ${esc(s.fullName)}</option>`).join('')}
               </select>
             </div>
@@ -1682,7 +1684,7 @@ window.FlashcardsEngine = (() => {
             <div class="fc-field-row">
               <div class="fc-field">
                 <label for="fcSetupChapSelect">2. الفصل / الوحدة:</label>
-                <select id="fcSetupChapSelect" class="form-control" onchange="FlashcardsEngine.changeSetupChapter(this.value)">
+                <select id="fcSetupChapSelect" class="form-control" data-change-action="fc-change-setup-chapter">
                   <option value="all" ${uiState.chapterId === 'all' ? 'selected' : ''}>جميع الفصول والوحدات (${chapters.length})</option>
                   ${chapters.map((ch) => `<option value="${esc(ch.id)}" ${String(uiState.chapterId) === String(ch.id) ? 'selected' : ''}>${esc(ch.title)}</option>`).join('')}
                 </select>
@@ -1690,7 +1692,7 @@ window.FlashcardsEngine = (() => {
 
               <div class="fc-field">
                 <label for="fcSetupLesSelect">3. الدرس (اختياري):</label>
-                <select id="fcSetupLesSelect" class="form-control" ${lessonsInChapter.length === 0 ? 'disabled' : ''} onchange="FlashcardsEngine.changeSetupLesson(this.value)">
+                <select id="fcSetupLesSelect" class="form-control" ${lessonsInChapter.length === 0 ? 'disabled' : ''} data-change-action="fc-change-setup-lesson">
                   <option value="all" ${uiState.lessonId === 'all' ? 'selected' : ''}>كل دروس النطاق</option>
                   ${lessonsInChapter.map((l) => `<option value="${esc(l.id)}" ${String(uiState.lessonId) === String(l.id) ? 'selected' : ''}>${esc(l.title)}</option>`).join('')}
                 </select>
@@ -1701,7 +1703,7 @@ window.FlashcardsEngine = (() => {
               <label>4. نوع ومصدر البطاقات:</label>
               <div class="fc-pills-row">
                 ${Object.entries(SOURCE_LABELS).map(([key, label]) => `
-                  <button type="button" class="fc-pill-btn ${uiState.sourceFilter === key ? 'active' : ''}" onclick="FlashcardsEngine.setSourceFilter('${key}')">${label}</button>
+                  <button type="button" class="fc-pill-btn ${uiState.sourceFilter === key ? 'active' : ''}" data-action="fc-set-source-filter" data-arg="${key}">${label}</button>
                 `).join('')}
               </div>
             </div>
@@ -1710,12 +1712,12 @@ window.FlashcardsEngine = (() => {
               <label>5. نمط الجلسة وعدد البطاقات:</label>
               <div class="fc-pills-row" style="margin-bottom:0.55rem;">
                 ${Object.entries(MODE_LABELS).map(([key, label]) => `
-                  <button type="button" class="fc-pill-btn ${uiState.mode === key ? 'active' : ''}" onclick="FlashcardsEngine.setStudyMode('${key}')">${label}</button>
+                  <button type="button" class="fc-pill-btn ${uiState.mode === key ? 'active' : ''}" data-action="fc-set-study-mode" data-arg="${key}">${label}</button>
                 `).join('')}
               </div>
               <div class="fc-pills-row">
                 ${[10, 15, 25, 40].map((num) => `
-                  <button type="button" class="fc-pill-btn ${Number(uiState.limit) === num ? 'active' : ''}" onclick="FlashcardsEngine.setSessionLimit(${num})">${num} بطاقة</button>
+                  <button type="button" class="fc-pill-btn ${Number(uiState.limit) === num ? 'active' : ''}" data-action="fc-set-session-limit" data-arg="${num}">${num} بطاقة</button>
                 `).join('')}
               </div>
             </div>
@@ -1736,7 +1738,7 @@ window.FlashcardsEngine = (() => {
               <span>عند قلب البطاقة، قيّم تذكرك لها (أعدها / صعبة / جيدة / سهلة) ليُجدول النظام ظهورها التالي تلقائياً قبل لحظة النسيان — أوفلاين بالكامل.</span>
             </div>
 
-            <button type="button" class="btn btn-primary fc-start-btn" onclick="FlashcardsEngine.startSession()" ${counts.total === 0 ? 'disabled' : ''}>
+            <button type="button" class="btn btn-primary fc-start-btn" data-action="fc-start-session" ${counts.total === 0 ? 'disabled' : ''}>
               <span>🚀</span> بدء جلسة المراجعة الذكية (${Math.min(counts.total, Number(uiState.limit) || 20)} بطاقة)
             </button>
           </div>
@@ -1766,7 +1768,7 @@ window.FlashcardsEngine = (() => {
     return `
       <div class="fc-study-wrap">
         <div class="fc-study-topbar">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.openView('setup')">✕ إنهاء الجلسة</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-view" data-arg="setup">✕ إنهاء الجلسة</button>
           <div class="fc-study-progress-box">
             <div class="fc-study-progress-meta">
               <span>${spec.icon} ${esc(spec.name)} — ${esc(MODE_LABELS[sess.mode] || '')}</span>
@@ -1775,12 +1777,12 @@ window.FlashcardsEngine = (() => {
             <div class="fc-study-progress-track"><span style="width:${progressPct}%"></span></div>
           </div>
           <div class="fc-study-topbar-actions">
-            ${uiState.lastUndoSnapshot ? `<button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.undoLastRating()" title="تراجع عن آخر تقييم (Z)">↩️ تراجع</button>` : ''}
+            ${uiState.lastUndoSnapshot ? `<button type="button" class="btn btn-secondary btn-sm" data-action="fc-undo-last-rating" title="تراجع عن آخر تقييم (Z)">↩️ تراجع</button>` : ''}
           </div>
         </div>
 
         <div class="fc-stage">
-          <div id="fcCard3D" class="fc-card-3d ${sess.flipped ? 'is-flipped' : ''}" onclick="if(!event.target.closest('button')){FlashcardsEngine.flipCard();}">
+          <div id="fcCard3D" class="fc-card-3d ${sess.flipped ? 'is-flipped' : ''}" data-action="fc-flip-card-bg">
             <!-- الوجه الأمامي -->
             <div class="fc-card-face fc-card-front">
               <div class="fc-card-meta-row">
@@ -1792,8 +1794,8 @@ window.FlashcardsEngine = (() => {
                   ${srs.lapses >= 3 ? `<span class="fc-badge fc-badge-leech">⚠️ تحتاج تركيزاً (${srs.lapses})</span>` : ''}
                 </div>
                 <div class="fc-card-tools">
-                  <button type="button" id="fcStarBtn" class="fc-icon-btn ${isStarred ? 'is-starred' : ''}" aria-pressed="${isStarred ? 'true' : 'false'}" onclick="event.stopPropagation(); FlashcardsEngine.toggleBookmark('${esc(card.id)}')" title="تمييز بنجمة">${isStarred ? '⭐' : '☆'}</button>
-                  <button type="button" class="fc-icon-btn" onclick="event.stopPropagation(); FlashcardsEngine.speakCardFront()" title="قراءة السؤال صوتياً">🔊</button>
+                  <button type="button" id="fcStarBtn" class="fc-icon-btn ${isStarred ? 'is-starred' : ''}" aria-pressed="${isStarred ? 'true' : 'false'}" data-action="fc-toggle-bookmark" data-arg="${esc(card.id)}" data-stop-propagation="true" title="تمييز بنجمة">${isStarred ? '⭐' : '☆'}</button>
+                  <button type="button" class="fc-icon-btn" data-action="fc-speak-front" data-stop-propagation="true" title="قراءة السؤال صوتياً">🔊</button>
                 </div>
               </div>
 
@@ -1808,7 +1810,7 @@ window.FlashcardsEngine = (() => {
                 ` : ''}
                 ${card.hint ? `
                   <div style="margin-top:0.75rem;">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); FlashcardsEngine.toggleHint()">💡 ${sess.hintOpen ? 'إخفاء التلميح' : 'إظهار تلميح'}</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="fc-toggle-hint" data-stop-propagation="true">💡 ${sess.hintOpen ? 'إخفاء التلميح' : 'إظهار تلميح'}</button>
                     <div id="fcHintBox" class="fc-hint-box ${sess.hintOpen ? '' : 'hidden'}">${esc(card.hint)}</div>
                   </div>
                 ` : ''}
@@ -1825,8 +1827,8 @@ window.FlashcardsEngine = (() => {
                   ${card.lessonTitle ? `<span class="fc-badge fc-badge-chap">${esc(card.lessonTitle)}</span>` : ''}
                 </div>
                 <div class="fc-card-tools">
-                  <button type="button" class="fc-icon-btn" onclick="event.stopPropagation(); FlashcardsEngine.speakCardBack()" title="قراءة الإجابة صوتياً">🔊</button>
-                  ${card.lessonId ? `<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); FlashcardsEngine.openSourceLesson(${card.currId}, ${card.lessonId})">📖 الدرس الأصلي</button>` : ''}
+                  <button type="button" class="fc-icon-btn" data-action="fc-speak-back" data-stop-propagation="true" title="قراءة الإجابة صوتياً">🔊</button>
+                  ${card.lessonId ? `<button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-source-lesson" data-curr-id="${card.currId}" data-lesson-id="${card.lessonId}" data-stop-propagation="true">📖 الدرس الأصلي</button>` : ''}
                 </div>
               </div>
 
@@ -1855,29 +1857,29 @@ window.FlashcardsEngine = (() => {
         </div>
 
         <div id="fcPreFlipPrompt" class="fc-pre-flip-bar ${sess.flipped ? 'hidden' : ''}">
-          <button type="button" class="btn btn-primary fc-flip-main-btn" onclick="FlashcardsEngine.flipCard(true)">
+          <button type="button" class="btn btn-primary fc-flip-main-btn" data-action="fc-flip-card" data-arg="true">
             🔄 إظهار الإجابة النموذجية (<kbd>Space</kbd>)
           </button>
         </div>
 
         <div id="fcRatingsWrap" class="fc-ratings-wrap ${sess.flipped ? '' : 'hidden'}">
           <div class="fc-rating-grid">
-            <button type="button" class="fc-rate-btn is-again" onclick="FlashcardsEngine.rateCurrentCard(1)">
+            <button type="button" class="fc-rate-btn is-again" data-action="fc-rate-card" data-arg="1">
               <span class="fc-rate-title">🔁 أعدها</span>
               <span class="fc-rate-time">${intervals[1]}</span>
               <kbd>1</kbd>
             </button>
-            <button type="button" class="fc-rate-btn is-hard" onclick="FlashcardsEngine.rateCurrentCard(3)">
+            <button type="button" class="fc-rate-btn is-hard" data-action="fc-rate-card" data-arg="3">
               <span class="fc-rate-title">🟠 صعبة</span>
               <span class="fc-rate-time">${intervals[3]}</span>
               <kbd>2</kbd>
             </button>
-            <button type="button" class="fc-rate-btn is-good" onclick="FlashcardsEngine.rateCurrentCard(4)">
+            <button type="button" class="fc-rate-btn is-good" data-action="fc-rate-card" data-arg="4">
               <span class="fc-rate-title">🟢 جيدة</span>
               <span class="fc-rate-time">${intervals[4]}</span>
               <kbd>3</kbd>
             </button>
-            <button type="button" class="fc-rate-btn is-easy" onclick="FlashcardsEngine.rateCurrentCard(5)">
+            <button type="button" class="fc-rate-btn is-easy" data-action="fc-rate-card" data-arg="5">
               <span class="fc-rate-title">🔵 سهلة جداً</span>
               <span class="fc-rate-time">${intervals[5]}</span>
               <kbd>4</kbd>
@@ -1920,9 +1922,9 @@ window.FlashcardsEngine = (() => {
         </div>
 
         <div class="fc-summary-actions">
-          <button type="button" class="btn btn-primary" onclick="FlashcardsEngine.openView('setup')" style="font-weight:800;">📚 بدء جلسة أخرى</button>
-          <button type="button" class="btn btn-secondary" onclick="FlashcardsEngine.openView('hub')" style="font-weight:800;">🏠 مركز البطاقات</button>
-          <button type="button" class="btn btn-secondary" onclick="FlashcardsEngine.close(); if(typeof openReportsCenterModal==='function') openReportsCenterModal('progress');" style="font-weight:800;">📊 عرض في التقارير</button>
+          <button type="button" class="btn btn-primary" data-action="fc-open-view" data-arg="setup" style="font-weight:800;">📚 بدء جلسة أخرى</button>
+          <button type="button" class="btn btn-secondary" data-action="fc-open-view" data-arg="hub" style="font-weight:800;">🏠 مركز البطاقات</button>
+          <button type="button" class="btn btn-secondary" data-action="fc-open-reports" style="font-weight:800;">📊 عرض في التقارير</button>
         </div>
       </div>
     `;
@@ -1957,16 +1959,16 @@ window.FlashcardsEngine = (() => {
     return `
       <div class="fc-browse-wrap">
         <div class="fc-subview-nav">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.openView('setup')">← العودة لإعداد الجلسة</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-view" data-arg="setup">← العودة لإعداد الجلسة</button>
           <div class="fc-subview-title">📋 متصفح بطاقات ${spec.icon} ${esc(spec.name)} (${filtered.length})</div>
           <div class="fc-subview-actions">
-            <button type="button" class="btn btn-primary btn-sm" onclick="FlashcardsEngine.openEditor()">➕ بطاقة مخصصة</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.printCurrentDeckA4()">🖨️ طباعة A4</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="fc-open-editor">➕ بطاقة مخصصة</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="fc-print-deck">🖨️ طباعة A4</button>
           </div>
         </div>
 
         <div class="fc-browse-toolbar">
-          <input type="search" id="fcBrowseSearchInput" class="form-control" placeholder="ابحث في الأسئلة أو الإجابات أو الصفحات..." value="${esc(uiState.browseSearch)}" oninput="FlashcardsEngine.setBrowseSearch(this.value)">
+          <input type="search" id="fcBrowseSearchInput" class="form-control" placeholder="ابحث في الأسئلة أو الإجابات أو الصفحات..." value="${esc(uiState.browseSearch)}" data-input-action="fc-set-browse-search">
           <div class="fc-pills-row">
             ${[
               ['all', 'الكل'],
@@ -1975,7 +1977,7 @@ window.FlashcardsEngine = (() => {
               ['starred', 'مميزة ⭐'],
               ['custom', 'بطاقاتي ✍️']
             ].map(([k, lbl]) => `
-              <button type="button" class="fc-pill-btn ${uiState.browseStatus === k ? 'active' : ''}" onclick="FlashcardsEngine.setBrowseStatus('${k}')">${lbl}</button>
+              <button type="button" class="fc-pill-btn ${uiState.browseStatus === k ? 'active' : ''}" data-action="fc-set-browse-status" data-arg="${k}">${lbl}</button>
             `).join('')}
           </div>
         </div>
@@ -1994,11 +1996,11 @@ window.FlashcardsEngine = (() => {
                     <span class="fc-badge fc-badge-state is-${s.state}">${STATE_LABELS[s.state] || 'جديدة'}</span>
                   </div>
                   <div class="fc-browse-item-actions">
-                    <button type="button" class="fc-icon-btn ${starred ? 'is-starred' : ''}" onclick="FlashcardsEngine.toggleBookmark('${esc(c.id)}')" title="نجمة">${starred ? '⭐' : '☆'}</button>
-                    ${s.state !== 'new' ? `<button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.resetCardSRS('${esc(c.id)}')" title="إعادة جدولة البطاقة كجديدة">↺</button>` : ''}
+                    <button type="button" class="fc-icon-btn ${starred ? 'is-starred' : ''}" data-action="fc-toggle-bookmark" data-arg="${esc(c.id)}" title="نجمة">${starred ? '⭐' : '☆'}</button>
+                    ${s.state !== 'new' ? `<button type="button" class="btn btn-secondary btn-sm" data-action="fc-reset-card-srs" data-arg="${esc(c.id)}" title="إعادة جدولة البطاقة كجديدة">↺</button>` : ''}
                     ${c.source === 'custom' ? `
-                      <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.openEditor('${esc(c.id)}')">✏️</button>
-                      <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.deleteCustomCard('${esc(c.id)}')" style="color:var(--danger);">🗑️</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-editor" data-arg="${esc(c.id)}">✏️</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-action="fc-delete-custom-card" data-arg="${esc(c.id)}" style="color:var(--danger);">🗑️</button>
                     ` : ''}
                   </div>
                 </div>
@@ -2024,7 +2026,7 @@ window.FlashcardsEngine = (() => {
     return `
       <div class="fc-editor-wrap">
         <div class="fc-subview-nav">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="FlashcardsEngine.openView('setup')">← إلغاء وعودة</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="fc-open-view" data-arg="setup">← إلغاء وعودة</button>
           <div class="fc-subview-title">${existing ? '✏️ تعديل بطاقة مخصصة' : '➕ إضافة بطاقة مراجعة مخصصة'}</div>
           <div></div>
         </div>
@@ -2062,8 +2064,8 @@ window.FlashcardsEngine = (() => {
           </div>
 
           <div class="fc-editor-actions">
-            <button type="button" class="btn btn-primary" onclick="FlashcardsEngine.saveCustomCardFromForm()" style="font-weight:800;">💾 حفظ البطاقة وإدراجها في التكرار المتباعد</button>
-            <button type="button" class="btn btn-secondary" onclick="FlashcardsEngine.openView('setup')">إلغاء</button>
+            <button type="button" class="btn btn-primary" data-action="fc-save-custom-card" style="font-weight:800;">💾 حفظ البطاقة وإدراجها في التكرار المتباعد</button>
+            <button type="button" class="btn btn-secondary" data-action="fc-open-view" data-arg="setup">إلغاء</button>
           </div>
         </div>
       </div>

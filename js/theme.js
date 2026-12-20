@@ -17,7 +17,7 @@ window.ThemeManager = (() => {
   let mediaQueryList = null;
 
   function getMode() {
-    const stored = (typeof lsGet === 'function') ? lsGet(THEME_MODE_KEY) : localStorage.getItem('interactive_edu_' + THEME_MODE_KEY);
+    const stored = window.StorageService ? window.StorageService.get(THEME_MODE_KEY) : (typeof lsGet === 'function' ? lsGet(THEME_MODE_KEY) : null);
     return VALID_MODES.includes(stored) ? stored : 'light';
   }
 
@@ -37,7 +37,7 @@ window.ThemeManager = (() => {
   }
 
   function getDarkDimMedia() {
-    const raw = (typeof lsGet === 'function') ? lsGet(DARK_DIM_MEDIA_KEY) : localStorage.getItem('interactive_edu_' + DARK_DIM_MEDIA_KEY);
+    const raw = window.StorageService ? window.StorageService.get(DARK_DIM_MEDIA_KEY) : (typeof lsGet === 'function' ? lsGet(DARK_DIM_MEDIA_KEY) : null);
     return raw !== 'false';
   }
 
@@ -126,10 +126,10 @@ window.ThemeManager = (() => {
 
   function setMode(mode) {
     const next = VALID_MODES.includes(mode) ? mode : 'light';
-    if (typeof lsSet === 'function') {
+    if (window.StorageService) {
+      window.StorageService.set(THEME_MODE_KEY, next);
+    } else if (typeof lsSet === 'function') {
       lsSet(THEME_MODE_KEY, next);
-    } else {
-      localStorage.setItem('interactive_edu_' + THEME_MODE_KEY, next);
     }
     const effective = applyTheme();
     const msg = next === 'auto'
@@ -147,10 +147,10 @@ window.ThemeManager = (() => {
 
   function toggleDarkDimMedia(force) {
     const next = typeof force === 'boolean' ? force : !getDarkDimMedia();
-    if (typeof lsSet === 'function') {
+    if (window.StorageService) {
+      window.StorageService.set(DARK_DIM_MEDIA_KEY, next ? 'true' : 'false');
+    } else if (typeof lsSet === 'function') {
       lsSet(DARK_DIM_MEDIA_KEY, next ? 'true' : 'false');
-    } else {
-      localStorage.setItem('interactive_edu_' + DARK_DIM_MEDIA_KEY, next ? 'true' : 'false');
     }
     applyTheme();
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
@@ -160,12 +160,12 @@ window.ThemeManager = (() => {
   }
 
   function resetPreferences() {
-    if (typeof lsSet === 'function') {
+    if (window.StorageService) {
+      window.StorageService.set(THEME_MODE_KEY, 'light');
+      window.StorageService.set(DARK_DIM_MEDIA_KEY, 'true');
+    } else if (typeof lsSet === 'function') {
       lsSet(THEME_MODE_KEY, 'light');
       lsSet(DARK_DIM_MEDIA_KEY, 'true');
-    } else {
-      localStorage.setItem('interactive_edu_' + THEME_MODE_KEY, 'light');
-      localStorage.setItem('interactive_edu_' + DARK_DIM_MEDIA_KEY, 'true');
     }
     applyTheme();
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {

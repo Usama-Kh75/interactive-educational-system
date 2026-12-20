@@ -529,9 +529,34 @@ window.CurriculumLoader = (() => {
     `;
   }
 
-  function renderErrorHTML(label, retryOnClick) {
-    const retryBtn = retryOnClick
-      ? `<button type="button" class="btn btn-primary btn-sm" onclick="${retryOnClick}">🔄 إعادة المحاولة</button>`
+  function parseLegacyRetrySpec(spec) {
+    if (!spec) return null;
+    if (typeof spec === 'object' && spec.action) {
+      return { action: String(spec.action), args: Array.isArray(spec.args) ? spec.args : [] };
+    }
+    const raw = String(spec).trim();
+    const m = raw.match(/^([a-zA-Z0-9_]+)\(([\s\S]*)\)$/);
+    if (!m) return null;
+    const fnName = m[1];
+    const argsStr = m[2].trim();
+    if (!argsStr) return { action: fnName, args: [] };
+    const args = [];
+    const argRe = /'([^']*)'|"([^"]*)"|(true|false|-?\d+(?:\.\d+)?)/g;
+    let am;
+    while ((am = argRe.exec(argsStr)) !== null) {
+      if (am[1] !== undefined) args.push(am[1]);
+      else if (am[2] !== undefined) args.push(am[2]);
+      else if (am[3] === 'true') args.push(true);
+      else if (am[3] === 'false') args.push(false);
+      else args.push(Number(am[3]));
+    }
+    return { action: fnName, args };
+  }
+
+  function renderErrorHTML(label, retrySpec) {
+    const parsed = parseLegacyRetrySpec(retrySpec);
+    const retryBtn = parsed
+      ? `<button type="button" class="btn btn-primary btn-sm" data-action="loader-retry" data-retry-action="${escapeHtml(parsed.action)}" data-retry-args="${escapeHtml(JSON.stringify(parsed.args))}">🔄 إعادة المحاولة</button>`
       : '';
     return `
       <div class="lazy-loading-card" style="border-color: #fca5a5; background: #fef2f2;">
@@ -570,13 +595,15 @@ window.CurriculumLoader = (() => {
 // =========================================================================
 (() => {
   function safeLsGet(key) {
+    if (window.StorageService && typeof window.StorageService.get === 'function') return window.StorageService.get(key);
     if (typeof lsGet === 'function') return lsGet(key);
-    try { return localStorage.getItem('interactive_edu_' + key); } catch { return null; }
+    return null;
   }
 
   function safeLsSet(key, val) {
+    if (window.StorageService && typeof window.StorageService.set === 'function') return window.StorageService.set(key, val);
     if (typeof lsSet === 'function') return lsSet(key, val);
-    try { localStorage.setItem('interactive_edu_' + key, String(val)); } catch {}
+    return false;
   }
 
   // -----------------------------------------------------------------------

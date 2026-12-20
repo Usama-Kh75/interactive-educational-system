@@ -93,7 +93,7 @@ function renderDashboardCurriculaQuickBar() {
       : `<span style="background: ${c.soft}; color: ${c.accentText}; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">${escapeHtml(s.quickBadge || 'معتمد')}</span>`;
 
     return `
-    <button type="button" aria-pressed="${isActive ? 'true' : 'false'}" class="curr-nav-btn ${s.navBtnClass} ${isActive ? 'active-curr' : ''}" onclick="selectCurriculumInDashboard(${s.id})" title="تحديد منهج ${escapeHtml(s.shortName)}">
+    <button type="button" aria-pressed="${isActive ? 'true' : 'false'}" class="curr-nav-btn ${s.navBtnClass} ${isActive ? 'active-curr' : ''}" data-action="select-curriculum-dashboard" data-arg="${s.id}" title="تحديد منهج ${escapeHtml(s.shortName)}">
       <div class="curr-btn-icon-box" style="font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; background: ${c.soft}; color: ${c.accentText}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${s.icon}</div>
       <div style="flex: 1; min-width: 0;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;">
@@ -125,7 +125,7 @@ function renderCurriculaTabsNav() {
       ? `background: ${c.tabBadgeBg}; color: ${c.tabBadgeText};`
       : 'background: #e2e8f0; color: #475569;';
     return `
-    <button type="button" role="tab" aria-selected="${isAct ? 'true' : 'false'}" class="curricula-tab-btn ${isAct ? 'active ' + s.curriculaTabClass : ''}" onclick="setCurriculumViewTab(${tabArg})">
+    <button type="button" role="tab" aria-selected="${isAct ? 'true' : 'false'}" class="curricula-tab-btn ${isAct ? 'active ' + s.curriculaTabClass : ''}" data-action="set-curriculum-view-tab" data-arg="${tabArg}">
       <span>${s.groupIcon || s.icon}</span>
       <span>${escapeHtml(s.tabLabel || s.shortName)}</span>
       <span class="curr-pill-badge" style="font-size:0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; ${badgeStyle}">${escapeHtml(s.tabBadge)}</span>
@@ -133,7 +133,7 @@ function renderCurriculaTabsNav() {
   }).join('');
 
   nav.innerHTML = tabsHtml + `
-    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 'all' ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 'all' ? 'active all' : ''}" onclick="setCurriculumViewTab('all')">
+    <button type="button" role="tab" aria-selected="${currentCurriculumViewTab === 'all' ? 'true' : 'false'}" class="curricula-tab-btn ${currentCurriculumViewTab === 'all' ? 'active all' : ''}" data-action="set-curriculum-view-tab" data-arg="'all'">
       <span>🌐</span>
       <span>عرض كافة المناهج</span>
     </button>
@@ -237,8 +237,8 @@ function renderCurriculumsList() {
     div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1px solid var(--slate-200); box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease; grid-column: 1 / -1; margin-bottom: 1.5rem;';
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: stretch; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); flex-wrap: wrap;">
-        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${engCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${engCurr.id}, 1, 'student');}" title="انقر لتصفح صفحات كتاب اللغة الإنجليزية" aria-label="تصفح صفحات ${escapeHtml(engCurr.name)}" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #1e1b4b;">
-          <img src="./book_images/page_1.webp" alt="${escapeHtml(engCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="${engCurr.id}" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح صفحات كتاب اللغة الإنجليزية" aria-label="تصفح صفحات ${escapeHtml(engCurr.name)}" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #1e1b4b;">
+          <img src="./book_images/page_1.webp" alt="${escapeHtml(engCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
         </div>
         <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
@@ -262,19 +262,19 @@ function renderCurriculumsList() {
           </div>
           
           <div style="display: flex; gap: 0.6rem; border-top: 1px solid var(--slate-100); padding-top: 0.85rem; margin-top: 0.5rem; flex-wrap: wrap;">
-            <button class="btn btn-primary" onclick="openSubjectTab(${engCurr.id})" style="font-weight: 800; background: linear-gradient(135deg, #4338ca, #6366f1); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(67, 56, 202, 0.3);">
+            <button class="btn btn-primary" data-action="open-subject-tab" data-arg="${engCurr.id}" style="font-weight: 800; background: linear-gradient(135deg, #4338ca, #6366f1); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(67, 56, 202, 0.3);">
               📖 دخول قاعة المذاكرة والدروس ⮞
             </button>
-            <button class="btn btn-secondary" onclick="openEnglishReviewsModal()" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+            <button class="btn btn-secondary" data-action="open-reviews-modal" data-arg="english" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
               🎯 تمارين الكراس والمراجعات (8 وحدات)
             </button>
-            <button class="btn btn-secondary" onclick="openPastExamsTab('midyear')" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+            <button class="btn btn-secondary" data-action="open-past-exams-tab" data-arg="midyear" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
               📝 نماذج الامتحانات والأسئلة
             </button>
-            <button class="btn btn-secondary" onclick="switchTab('grammar')" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+            <button class="btn btn-secondary" data-action="switch-tab" data-arg="grammar" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
               💡 بنك القواعد النحوية
             </button>
-            <button class="btn btn-secondary" onclick="openAllEnglishDiagramsGallery()" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+            <button class="btn btn-secondary" data-action="open-diagrams-gallery" data-subject="english" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
               🎨 المخططات والقصص (18 لوحة)
             </button>
           </div>
@@ -339,8 +339,8 @@ function renderCurriculumsList() {
           <!-- الفرع الأول: كتاب الجزء الأول -->
           <div class="arabic-branch-card ${appData.currentCurriculumId === 4 ? 'active-card' : ''}">
             <div style="display: flex; gap: 1rem; align-items: stretch;">
-              <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(4, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(4, 1, 'student');}" title="انقر لتصفح كتاب اللغة العربية - الجزء الأول" aria-label="تصفح كتاب اللغة العربية الجزء الأول" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(5,150,105,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
-                <img src="./book_images/arabic_p1/page_1.webp" alt="غلاف الجزء الأول" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+              <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="4" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب اللغة العربية - الجزء الأول" aria-label="تصفح كتاب اللغة العربية الجزء الأول" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(5,150,105,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
+                <img src="./book_images/arabic_p1/page_1.webp" alt="غلاف الجزء الأول" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
               </div>
               <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
@@ -364,16 +364,16 @@ function renderCurriculumsList() {
             </div>
             
             <div style="border-top: 1px solid #e2e8f0; padding-top: 0.85rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <button type="button" class="btn btn-primary" onclick="openSubjectTab(4)" style="flex: 1; min-width: 140px; font-weight: 800; background: linear-gradient(135deg, #059669, #10b981); border: none; padding: 0.55rem 1rem; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
+              <button type="button" class="btn btn-primary" data-action="open-subject-tab" data-arg="4" style="flex: 1; min-width: 140px; font-weight: 800; background: linear-gradient(135deg, #059669, #10b981); border: none; padding: 0.55rem 1rem; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
                 📖 مذاكرة الجزء الأول ⮞
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openArabicP1ReviewsModal()" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.55rem 0.85rem;" title="مراجعات وحلول الوحدات">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-reviews-modal" data-arg="arabic_p1" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.55rem 0.85rem;" title="مراجعات وحلول الوحدات">
                 🎯 المراجعات والحلول (9 وحدات)
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="selectCurriculumForStudy(4); switchTab('grammar');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="قواعد الجزء الأول">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-subject-grammar" data-curr-id="4" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="قواعد الجزء الأول">
                 💡 القواعد
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openAllArabicDiagramsGallery('قواعد الجزء الأول')" style="background: #fffbeb; color: #b45309; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="المخططات النحوية والإملائية">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagrams-gallery" data-subject="arabic" data-filter="قواعد الجزء الأول" style="background: #fffbeb; color: #b45309; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="المخططات النحوية والإملائية">
                 🎨 المخططات النحوية (16)
               </button>
             </div>
@@ -382,8 +382,8 @@ function renderCurriculumsList() {
           <!-- الفرع الثاني: كتاب الجزء الثاني -->
           <div class="arabic-branch-card ${appData.currentCurriculumId === 5 ? 'active-card' : ''}">
             <div style="display: flex; gap: 1rem; align-items: stretch;">
-              <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(5, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(5, 1, 'student');}" title="انقر لتصفح كتاب اللغة العربية - الجزء الثاني" aria-label="تصفح كتاب اللغة العربية الجزء الثاني" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(4,120,87,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
-                <img src="./book_images/arabic_p2/page_1.webp" alt="غلاف الجزء الثاني" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+              <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="5" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب اللغة العربية - الجزء الثاني" aria-label="تصفح كتاب اللغة العربية الجزء الثاني" style="width: 105px; height: 152px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 14px rgba(4,120,87,0.2), 0 0 0 1px rgba(0,0,0,0.06); background: #064e3b;">
+                <img src="./book_images/arabic_p2/page_1.webp" alt="غلاف الجزء الثاني" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
               </div>
               <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
@@ -407,16 +407,16 @@ function renderCurriculumsList() {
             </div>
             
             <div style="border-top: 1px solid #e2e8f0; padding-top: 0.85rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <button type="button" class="btn btn-primary" onclick="openSubjectTab(5)" style="flex: 1; min-width: 140px; font-weight: 800; background: linear-gradient(135deg, #047857, #059669); border: none; padding: 0.55rem 1rem; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);">
+              <button type="button" class="btn btn-primary" data-action="open-subject-tab" data-arg="5" style="flex: 1; min-width: 140px; font-weight: 800; background: linear-gradient(135deg, #047857, #059669); border: none; padding: 0.55rem 1rem; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);">
                 📖 مذاكرة الجزء الثاني ⮞
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openArabicP2ReviewsModal()" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.55rem 0.85rem;" title="مراجعات وحلول الوحدات">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-reviews-modal" data-arg="arabic_p2" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.55rem 0.85rem;" title="مراجعات وحلول الوحدات">
                 🎯 المراجعات والحلول (9 وحدات)
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="selectCurriculumForStudy(5); switchTab('grammar');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="قواعد الجزء الثاني">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-subject-grammar" data-curr-id="5" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="قواعد الجزء الثاني">
                 💡 القواعد
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openAllArabicDiagramsGallery('قواعد الجزء الثاني')" style="background: #fffbeb; color: #b45309; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="المخططات النحوية">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagrams-gallery" data-subject="arabic" data-filter="قواعد الجزء الثاني" style="background: #fffbeb; color: #b45309; border-color: #fde68a; font-weight: 800; padding: 0.55rem 0.85rem;" title="المخططات النحوية">
                 🎨 المخططات النحوية (16)
               </button>
             </div>
@@ -426,7 +426,7 @@ function renderCurriculumsList() {
 
         <!-- شريط الأدوات المشترك لمادة اللغة العربية -->
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1.5px dashed #e2e8f0;">
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(4); switchTab('grammar');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; font-size: 0.88rem; padding: 0.6rem 1.2rem;">
+          <button class="btn btn-secondary" data-action="open-subject-grammar" data-curr-id="4" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; font-size: 0.88rem; padding: 0.6rem 1.2rem;">
             💡 بنك قواعد اللغة العربية الشامل لكلا الجزأين (18 قاعدة تفصيلية) ⮞
           </button>
           <span style="font-size: 0.8rem; color: #047857; font-weight: 800; display: inline-flex; align-items: center; gap: 0.35rem;">
@@ -452,7 +452,7 @@ function renderCurriculumsList() {
         <div style="flex: 1 1 380px;">
           <h3>${escapeHtml(curr.name)}</h3>
           <p>${escapeHtml(curr.description || '')}</p>
-          <button class="btn btn-primary" onclick="openSubjectTab(${Number(curr.id)})">📖 دخول قاعة المذاكرة والدروس ⮞</button>
+          <button class="btn btn-primary" data-action="open-subject-tab" data-arg="${Number(curr.id)}">📖 دخول قاعة المذاكرة والدروس ⮞</button>
         </div>
       </div>
     `;
@@ -498,8 +498,8 @@ function renderCurriculumsList() {
 
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
-          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(6, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(6, 1, 'student');}" title="انقر لتصفح كتاب التربية الإسلامية" aria-label="تصفح كتاب التربية الإسلامية" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(13,148,136,0.2); background: #134e4a;">
-            <img src="./book_images/islamic/page_1.webp" alt="كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="6" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب التربية الإسلامية" aria-label="تصفح كتاب التربية الإسلامية" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(13,148,136,0.2); background: #134e4a;">
+            <img src="./book_images/islamic/page_1.webp" alt="كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #0f766e; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
@@ -508,19 +508,19 @@ function renderCurriculumsList() {
         </div>
 
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <button class="btn btn-primary" onclick="openSubjectTab(6)" style="font-weight: 800; background: linear-gradient(135deg, #0d9488, #0f766e); border: none; padding: 0.65rem 1.25rem; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);">
+          <button class="btn btn-primary" data-action="open-subject-tab" data-arg="6" style="font-weight: 800; background: linear-gradient(135deg, #0d9488, #0f766e); border: none; padding: 0.65rem 1.25rem; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);">
             📖 دخول قاعة المذاكرة والدروس ⮞
           </button>
-          <button class="btn btn-secondary" onclick="openIslamicReviewsModal()" style="background: #f0fdfa; color: #0d9488; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-reviews-modal" data-arg="islamic" style="background: #f0fdfa; color: #0d9488; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎯 مناقشات ومراجعات الفصول والحلول النموذجية (6 وحدات)
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(6); switchTab('grammar'); setGrammarSubjectMode('is');" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-grammar" data-curr-id="6" data-mode="is" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             💡 بنك أحكام وقواعد التربية الإسلامية
           </button>
-          <button class="btn btn-secondary" onclick="openAllIslamicDiagramsGallery()" style="background: #ecfdf5; color: #047857; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-diagrams-gallery" data-subject="islamic" style="background: #ecfdf5; color: #047857; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🕌 المخططات الإسلامية والتجويدية (12 لوحة)
           </button>
-          <button class="btn btn-secondary" onclick="openDigitalLibraryReader(6, 4)" style="background: #ffffff; color: #0f766e; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-digital-library-reader" data-curr-id="6" data-page="4" style="background: #ffffff; color: #0f766e; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             📖 تصفح صفحات الكتاب (120 صفحة)
           </button>
         </div>
@@ -568,8 +568,8 @@ function renderCurriculumsList() {
 
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
-          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${phyCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${phyCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الفيزياء" aria-label="تصفح كتاب الفيزياء" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(2,132,199,0.2); background: #0c4a6e;">
-            <img src="./book_images/physics/page_1.webp" alt="كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="${phyCardCurr.id}" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب الفيزياء" aria-label="تصفح كتاب الفيزياء" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(2,132,199,0.2); background: #0c4a6e;">
+            <img src="./book_images/physics/page_1.webp" alt="كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #0369a1; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
@@ -579,16 +579,16 @@ function renderCurriculumsList() {
         </div>
 
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <button class="btn btn-primary" onclick="openSubjectTab(${phyCardCurr.id})" style="font-weight: 800; background: linear-gradient(135deg, #0284c7, #0369a1); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);">
+          <button class="btn btn-primary" data-action="open-subject-tab" data-arg="${phyCardCurr.id}" style="font-weight: 800; background: linear-gradient(135deg, #0284c7, #0369a1); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);">
             📖 دخول قاعة المذاكرة والدروس ⮞
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${phyCardCurr.id}); switchTab('grammar'); setGrammarSubjectMode('phy');" style="background: #f0f9ff; color: #0369a1; border-color: #7dd3fc; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-grammar" data-curr-id="${phyCardCurr.id}" data-mode="phy" style="background: #f0f9ff; color: #0369a1; border-color: #7dd3fc; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             💡 بنك القوانين والمفاهيم
           </button>
-          <button class="btn btn-secondary" onclick="openPhysicsReviewsModal()" style="background: #e0f2fe; color: #0284c7; border-color: #bae6fd; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-reviews-modal" data-arg="physics" style="background: #e0f2fe; color: #0284c7; border-color: #bae6fd; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎯 مراجعات الدروس والفصول (259 سؤالاً)
           </button>
-          <button class="btn btn-secondary" onclick="openDigitalLibraryReader(${phyCardCurr.id}, 1)" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-digital-library-reader" data-curr-id="${phyCardCurr.id}" data-page="1" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             📖 تصفح الكتاب الأصلي
           </button>
         </div>
@@ -637,8 +637,8 @@ function renderCurriculumsList() {
 
       <div style="padding: 1.25rem 1.75rem; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="display: flex; gap: 1rem; align-items: center;">
-          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${mathCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${mathCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الرياضيات" aria-label="تصفح كتاب الرياضيات" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(126,34,206,0.2); background: #581c87;">
-            <img src="./book_images/math/page_1.webp" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="${mathCardCurr.id}" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب الرياضيات" aria-label="تصفح كتاب الرياضيات" style="width: 75px; height: 105px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: -3px 4px 10px rgba(126,34,206,0.2); background: #581c87;">
+            <img src="./book_images/math/page_1.webp" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           </div>
           <div>
             <div style="font-weight: 900; font-size: 1.05rem; color: #581c87; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد (كتاب موحد • 196 صفحة • 7 فصول)</div>
@@ -648,22 +648,22 @@ function renderCurriculumsList() {
         </div>
 
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <button class="btn btn-primary" onclick="openSubjectTab(${mathCardCurr.id})" style="font-weight: 800; background: linear-gradient(135deg, #7e22ce, #6b21a8); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(126, 34, 206, 0.3);">
+          <button class="btn btn-primary" data-action="open-subject-tab" data-arg="${mathCardCurr.id}" style="font-weight: 800; background: linear-gradient(135deg, #7e22ce, #6b21a8); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(126, 34, 206, 0.3);">
             📖 دخول قاعة المذاكرة والدروس ⮞
           </button>
-          <button class="btn btn-secondary" onclick="openDigitalLibraryReader(${mathCardCurr.id}, 1, 'student')" style="background: #ffffff; color: #581c87; border-color: #d8b4fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-digital-library-reader" data-curr-id="${mathCardCurr.id}" data-page="1" data-book-type="student" style="background: #ffffff; color: #581c87; border-color: #d8b4fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             📖 تصفح الكتاب (196 صفحة)
           </button>
-          <button class="btn btn-secondary" onclick="openAllMathDiagramsGallery()" style="background: #ffffff; color: #7e22ce; border-color: #d8b4fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-diagrams-gallery" data-subject="math" style="background: #ffffff; color: #7e22ce; border-color: #d8b4fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎨 الرسوم الهندسية SVG (17 لوحة)
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${mathCardCurr.id}); switchTab('grammar'); setGrammarSubjectMode('math');" style="background: #faf5ff; color: #6b21a8; border-color: #d8b4fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-grammar" data-curr-id="${mathCardCurr.id}" data-mode="math" style="background: #faf5ff; color: #6b21a8; border-color: #d8b4fe; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             💡 بنك القوانين والنظريات
           </button>
-          <button class="btn btn-secondary" onclick="openMathReviewsModal()" style="background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-reviews-modal" data-arg="math" style="background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎯 مراجعات الفصول والحلول النموذجية (7 فصول)
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${mathCardCurr.id}); switchTab('exams'); setExamSubjectMode('math');" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-exams" data-curr-id="${mathCardCurr.id}" data-mode="math" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             📝 الامتحانات الوزارية
           </button>
         </div>
@@ -682,8 +682,8 @@ function renderCurriculumsList() {
     div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1.5px solid #fde68a; box-shadow: 0 10px 25px -5px rgba(180, 83, 9, 0.15); grid-column: 1 / -1; margin-bottom: 1.75rem; background: #ffffff;';
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.75rem; align-items: stretch; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); flex-wrap: wrap;">
-        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${socCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${socCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الاجتماعيات" aria-label="تصفح كتاب الاجتماعيات" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(180,83,9,0.3); background: #78350f; position: relative;">
-          <img src="./book_images/social/page_1.webp" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="${socCardCurr.id}" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب الاجتماعيات" aria-label="تصفح كتاب الاجتماعيات" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(180,83,9,0.3); background: #78350f; position: relative;">
+          <img src="./book_images/social/page_1.webp" alt="غلاف كتاب الاجتماعيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(120,53,15,0.95), transparent); padding: 0.5rem; text-align: center;">
             <span style="color: white; font-size: 0.72rem; font-weight: 800;">140 صفحة أصلية</span>
           </div>
@@ -739,19 +739,19 @@ function renderCurriculumsList() {
         </div>
 
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <button class="btn btn-primary" onclick="openSubjectTab(${socCardCurr.id})" style="font-weight: 800; background: linear-gradient(135deg, #b45309, #92400e); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(180, 83, 9, 0.3);">
+          <button class="btn btn-primary" data-action="open-subject-tab" data-arg="${socCardCurr.id}" style="font-weight: 800; background: linear-gradient(135deg, #b45309, #92400e); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(180, 83, 9, 0.3);">
             📖 دخول قاعة المذاكرة والدروس ⮞
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${socCardCurr.id}); switchTab('grammar'); setGrammarSubjectMode('social');" style="background: #fffbeb; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-grammar" data-curr-id="${socCardCurr.id}" data-mode="social" style="background: #fffbeb; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             💡 بنك المصطلحات والمفاهيم
           </button>
-          <button class="btn btn-secondary" onclick="openAllSocialDiagramsGallery()" style="background: #f0fdfa; color: #0f766e; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-diagrams-gallery" data-subject="social" style="background: #f0fdfa; color: #0f766e; border-color: #99f6e4; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🗺️ الخرائط والمخططات التفاعلية (14 لوحة)
           </button>
-          <button class="btn btn-secondary" onclick="openSocialReviewsModal()" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-reviews-modal" data-arg="social" style="background: #fef3c7; color: #92400e; border-color: #fde68a; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎯 مراجعات الدروس والفصول (164 سؤالاً)
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${socCardCurr.id}); switchTab('exams'); setExamSubjectMode('soc');" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-exams" data-curr-id="${socCardCurr.id}" data-mode="soc" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             📝 الامتحانات الوزارية والشهرية
           </button>
         </div>
@@ -770,8 +770,8 @@ function renderCurriculumsList() {
     div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1.5px solid #a7f3d0; box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.15); grid-column: 1 / -1; margin-bottom: 1.75rem; background: #ffffff;';
     div.innerHTML = `
       <div style="display: flex; gap: 1.5rem; padding: 1.75rem; align-items: stretch; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); flex-wrap: wrap;">
-        <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(${chemCardCurr.id}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${chemCardCurr.id}, 1, 'student');}" title="انقر لتصفح كتاب الكيمياء" aria-label="تصفح كتاب الكيمياء" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(5,150,105,0.3); background: #064e3b; position: relative;">
-          <img src="./book_images/chemistry/page_1.webp" alt="غلاف كتاب الكيمياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+        <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="${chemCardCurr.id}" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب الكيمياء" aria-label="تصفح كتاب الكيمياء" style="width: 135px; height: 195px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: -4px 6px 16px rgba(5,150,105,0.3); background: #064e3b; position: relative;">
+          <img src="./book_images/chemistry/page_1.webp" alt="غلاف كتاب الكيمياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(6,78,59,0.95), transparent); padding: 0.5rem; text-align: center;">
             <span style="color: white; font-size: 0.72rem; font-weight: 800;">96 صفحة أصلية</span>
           </div>
@@ -831,19 +831,19 @@ function renderCurriculumsList() {
         </div>
 
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <button class="btn btn-primary" onclick="openSubjectTab(${chemCardCurr.id})" style="font-weight: 800; background: linear-gradient(135deg, #059669, #047857); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);">
+          <button class="btn btn-primary" data-action="open-subject-tab" data-arg="${chemCardCurr.id}" style="font-weight: 800; background: linear-gradient(135deg, #059669, #047857); border: none; padding: 0.65rem 1.4rem; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);">
             📖 دخول قاعة المذاكرة والدروس ⮞
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${chemCardCurr.id}); switchTab('grammar'); setGrammarSubjectMode('chem');" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-grammar" data-curr-id="${chemCardCurr.id}" data-mode="chem" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             💡 بنك المفاهيم والقواعد (24)
           </button>
-          <button class="btn btn-secondary" onclick="openChemistryReviewsModal()" style="background: #d1fae5; color: #064e3b; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-reviews-modal" data-arg="chemistry" style="background: #d1fae5; color: #064e3b; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎯 مراجعات الدروس والفصول (203 سؤالاً)
           </button>
-          <button class="btn btn-secondary" onclick="openAllChemistryDiagramsGallery()" style="background: #ffffff; color: #059669; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-diagrams-gallery" data-subject="chemistry" style="background: #ffffff; color: #059669; border-color: #a7f3d0; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             🎨 الرسوم التوضيحية (16 لوحة)
           </button>
-          <button class="btn btn-secondary" onclick="selectCurriculumForStudy(${chemCardCurr.id}); switchTab('exams'); setExamSubjectMode('chem');" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+          <button class="btn btn-secondary" data-action="open-subject-exams" data-curr-id="${chemCardCurr.id}" data-mode="chem" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
             📝 الامتحانات الوزارية والشهرية
           </button>
         </div>
@@ -862,8 +862,8 @@ function renderCurriculumsList() {
       div.style.cssText = 'padding: 0; overflow: hidden; border-radius: 18px; border: 1px solid var(--slate-200); box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease; grid-column: 1 / -1; margin-bottom: 1.5rem;';
       div.innerHTML = `
         <div style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: stretch; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); flex-wrap: wrap;">
-          <div class="book-cover-clickable" role="button" tabindex="0" onclick="openDigitalLibraryReader(11, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(11, 1, 'student');}" title="انقر لتصفح كتاب علم الأحياء" aria-label="تصفح كتاب علم الأحياء" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #14532d;">
-            <img src="./book_images/biology/page_1.webp" alt="${escapeHtml(bioCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';">
+          <div class="book-cover-clickable" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="11" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح كتاب علم الأحياء" aria-label="تصفح كتاب علم الأحياء" style="width: 125px; height: 180px; border-radius: 10px; overflow: hidden; flex-shrink: 0; box-shadow: -8px 10px 22px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06); background: #14532d;">
+            <img src="./book_images/biology/page_1.webp" alt="${escapeHtml(bioCurr.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           </div>
           <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
@@ -878,16 +878,16 @@ function renderCurriculumsList() {
               </p>
             </div>
             <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
-              <button class="btn btn-primary" onclick="openSubjectTab(11)" style="font-weight: 800; padding: 0.65rem 1.25rem; font-size: 0.88rem; background: #15803d; border-color: #14532d;">
+              <button class="btn btn-primary" data-action="open-subject-tab" data-arg="11" style="font-weight: 800; padding: 0.65rem 1.25rem; font-size: 0.88rem; background: #15803d; border-color: #14532d;">
                 🚀 فتح ودراسة علم الأحياء
               </button>
-              <button class="btn btn-secondary" onclick="openAllBiologyDiagramsGallery()" style="background: #dcfce7; color: #14532d; border-color: #86efac; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+              <button class="btn btn-secondary" data-action="open-diagrams-gallery" data-subject="biology" style="background: #dcfce7; color: #14532d; border-color: #86efac; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
                 🔬 أطلس الرسوم الحيوية (17 لوحة)
               </button>
-              <button class="btn btn-secondary" onclick="openBiologyReviewsModal()" style="background: #dcfce7; color: #14532d; border-color: #86efac; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
+              <button class="btn btn-secondary" data-action="open-reviews-modal" data-arg="biology" style="background: #dcfce7; color: #14532d; border-color: #86efac; font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
                 🎯 مراجعات الدروس والفصول (260 سؤالاً)
               </button>
-              <button class="btn btn-secondary" onclick="openBookPageModal(1, 'غلاف كتاب علم الأحياء', 'student', 11)" style="font-weight: 800; padding: 0.65rem 1rem; font-size: 0.85rem;">
+              <button class="btn btn-secondary" data-action="open-book-page-modal" data-page="1" data-title="غلاف كتاب علم الأحياء" data-book-type="student" data-curr-id="11" style="font-weight: 800; padding: 0.65rem 1rem; font-size: 0.85rem;">
                 📖 تصفح الكتاب الأصلي (92 ص)
               </button>
             </div>
@@ -934,12 +934,12 @@ function selectCurriculumInDashboard(currId) {
 const SUBJECT_SHOWCASE_EXTRAS = {
   3: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والكراس (8 وحدات)', onclick: 'openEnglishReviewsModal()', title: 'عرض تمارين كراس النشاط ومراجعات الوحدات' },
-      { icon: '📖', label: 'كتاب الطالب (120 ص)', onclick: "openDigitalLibraryReader(3, 4, 'student')", title: 'تصفح صفحات كتاب الطالب الأصلية' },
-      { icon: '📝', label: 'كراس النشاط (127 ص)', onclick: "openDigitalLibraryReader(3, 4, 'activity')", title: 'تصفح صفحات كراس النشاط الأصلية' },
-      { icon: '🎨', label: 'المخططات والقصص (18 لوحة)', onclick: 'openAllEnglishDiagramsGallery()', title: 'فتح أطلس المخططات والبطاقات المتجهية للغة الإنجليزية' },
-      { icon: '💡', label: 'القواعد (43)', onclick: "switchTab('grammar')", title: 'فتح بنك القواعد والوظائف اللغوية' },
-      { icon: '📝', label: 'الامتحانات', onclick: "openPastExamsTab('final')", title: 'فتح نماذج الامتحانات الوزارية' }
+      { icon: '🎯', label: 'المراجعات والكراس (8 وحدات)', action: 'open-reviews-modal', arg: 'english', title: 'عرض تمارين كراس النشاط ومراجعات الوحدات' },
+      { icon: '📖', label: 'كتاب الطالب (120 ص)', action: 'open-digital-library-reader', arg: '3', arg2: '4', arg3: 'student', title: 'تصفح صفحات كتاب الطالب الأصلية' },
+      { icon: '📝', label: 'كراس النشاط (127 ص)', action: 'open-digital-library-reader', arg: '3', arg2: '4', arg3: 'activity', title: 'تصفح صفحات كراس النشاط الأصلية' },
+      { icon: '🎨', label: 'المخططات والقصص (18 لوحة)', action: 'open-diagrams-gallery', arg: 'english', title: 'فتح أطلس المخططات والبطاقات المتجهية للغة الإنجليزية' },
+      { icon: '💡', label: 'القواعد (43)', action: 'switch-tab', arg: 'grammar', title: 'فتح بنك القواعد والوظائف اللغوية' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-past-exams-tab', arg: 'final', title: 'فتح نماذج الامتحانات الوزارية' }
     ],
     metrics: [
       { label: 'الوحدات والمحتوى', value: '10 وحدات (100%)' },
@@ -950,11 +950,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   4: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', onclick: 'openArabicP1ReviewsModal()', title: 'عرض حلول مراجعات الجزء الأول' },
-      { icon: '📖', label: 'تصفح الكتاب (136 ص)', onclick: "openDigitalLibraryReader(4, 1, 'student')", title: 'تصفح صفحات الكتاب الأصلي' },
-      { icon: '🎨', label: 'المخططات النحوية (16 لوحة)', onclick: "openAllArabicDiagramsGallery('قواعد الجزء الأول')", title: 'فتح أطلس المخططات النحوية والإملائية' },
-      { icon: '💡', label: 'القواعد (18)', onclick: "selectCurriculumForStudy(4); switchTab('grammar');", title: 'فتح بنك قواعد اللغة العربية' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(4); switchTab('exams');", title: 'فتح مركز الامتحانات' }
+      { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', action: 'open-reviews-modal', arg: 'arabic_p1', title: 'عرض حلول مراجعات الجزء الأول' },
+      { icon: '📖', label: 'تصفح الكتاب (136 ص)', action: 'open-digital-library-reader', arg: '4', arg2: '1', arg3: 'student', title: 'تصفح صفحات الكتاب الأصلي' },
+      { icon: '🎨', label: 'المخططات النحوية (16 لوحة)', action: 'open-diagrams-gallery', arg: 'arabic', arg2: 'قواعد الجزء الأول', title: 'فتح أطلس المخططات النحوية والإملائية' },
+      { icon: '💡', label: 'القواعد (18)', action: 'open-subject-grammar', arg: '4', title: 'فتح بنك قواعد اللغة العربية' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '4', title: 'فتح مركز الامتحانات' }
     ],
     metrics: [
       { label: 'الوحدات المقررة', value: '10 وحدات دراسية' },
@@ -965,11 +965,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   5: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', onclick: 'openArabicP2ReviewsModal()', title: 'عرض حلول مراجعات الجزء الثاني' },
-      { icon: '📖', label: 'تصفح الكتاب (136 ص)', onclick: "openDigitalLibraryReader(5, 1, 'student')", title: 'تصفح صفحات الكتاب الأصلي' },
-      { icon: '🎨', label: 'المخططات النحوية (16 لوحة)', onclick: "openAllArabicDiagramsGallery('قواعد الجزء الثاني')", title: 'فتح أطلس المخططات النحوية والإملائية' },
-      { icon: '💡', label: 'القواعد (18)', onclick: "selectCurriculumForStudy(5); switchTab('grammar');", title: 'فتح بنك قواعد اللغة العربية' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(5); switchTab('exams');", title: 'فتح مركز الامتحانات' }
+      { icon: '🎯', label: 'المراجعات والحلول (9 وحدات)', action: 'open-reviews-modal', arg: 'arabic_p2', title: 'عرض حلول مراجعات الجزء الثاني' },
+      { icon: '📖', label: 'تصفح الكتاب (136 ص)', action: 'open-digital-library-reader', arg: '5', arg2: '1', arg3: 'student', title: 'تصفح صفحات الكتاب الأصلي' },
+      { icon: '🎨', label: 'المخططات النحوية (16 لوحة)', action: 'open-diagrams-gallery', arg: 'arabic', arg2: 'قواعد الجزء الثاني', title: 'فتح أطلس المخططات النحوية والإملائية' },
+      { icon: '💡', label: 'القواعد (18)', action: 'open-subject-grammar', arg: '5', title: 'فتح بنك قواعد اللغة العربية' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '5', title: 'فتح مركز الامتحانات' }
     ],
     metrics: [
       { label: 'الوحدات المقررة', value: '10 وحدات دراسية' },
@@ -980,11 +980,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   6: {
     actions: [
-      { icon: '🎯', label: 'المناقشات والحلول (6 وحدات)', onclick: 'openIslamicReviewsModal()', title: 'عرض حلول مناقشات الوحدات الست' },
-      { icon: '📖', label: 'تصفح الكتاب (120 ص)', onclick: "openDigitalLibraryReader(6, 4, 'student')", title: 'تصفح صفحات كتاب التربية الإسلامية' },
-      { icon: '🕌', label: 'المخططات الإسلامية (12 لوحة)', onclick: 'openAllIslamicDiagramsGallery()', title: 'فتح أطلس المخططات الإسلامية والتجويدية' },
-      { icon: '💡', label: 'الأحكام والقواعد (15)', onclick: "selectCurriculumForStudy(6); switchTab('grammar'); setGrammarSubjectMode('is');", title: 'فتح بنك الأحكام والقواعد' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(6); switchTab('exams');", title: 'فتح مركز الامتحانات' }
+      { icon: '🎯', label: 'المناقشات والحلول (6 وحدات)', action: 'open-reviews-modal', arg: 'islamic', title: 'عرض حلول مناقشات الوحدات الست' },
+      { icon: '📖', label: 'تصفح الكتاب (120 ص)', action: 'open-digital-library-reader', arg: '6', arg2: '4', arg3: 'student', title: 'تصفح صفحات كتاب التربية الإسلامية' },
+      { icon: '🕌', label: 'المخططات الإسلامية (12 لوحة)', action: 'open-diagrams-gallery', arg: 'islamic', title: 'فتح أطلس المخططات الإسلامية والتجويدية' },
+      { icon: '💡', label: 'الأحكام والقواعد (15)', action: 'open-subject-grammar', arg: '6', arg2: 'is', title: 'فتح بنك الأحكام والقواعد' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '6', title: 'فتح مركز الامتحانات' }
     ],
     metrics: [
       { label: 'الوحدات الدراسية', value: '6 وحدات شاملة' },
@@ -995,11 +995,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   7: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والحلول (259 سؤالاً)', onclick: 'openPhysicsReviewsModal()', title: 'عرض حلول مراجعات الفصول الستة' },
-      { icon: '📖', label: 'تصفح الكتاب (88 ص)', onclick: "openDigitalLibraryReader(7, 1, 'student')", title: 'تصفح صفحات كتاب الفيزياء' },
-      { icon: '🎨', label: 'الرسوم العلمية (15 لوحة)', onclick: 'openAllPhysicsDiagramsGallery()', title: 'فتح معرض الرسوم التوضيحية للفيزياء' },
-      { icon: '💡', label: 'القوانين (18)', onclick: "selectCurriculumForStudy(7); switchTab('grammar'); setGrammarSubjectMode('phy');", title: 'فتح بنك القوانين الفيزيائية' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(7); switchTab('exams');", title: 'فتح مركز الامتحانات' }
+      { icon: '🎯', label: 'المراجعات والحلول (259 سؤالاً)', action: 'open-reviews-modal', arg: 'physics', title: 'عرض حلول مراجعات الفصول الستة' },
+      { icon: '📖', label: 'تصفح الكتاب (88 ص)', action: 'open-digital-library-reader', arg: '7', arg2: '1', arg3: 'student', title: 'تصفح صفحات كتاب الفيزياء' },
+      { icon: '🎨', label: 'الرسوم العلمية (15 لوحة)', action: 'open-diagrams-gallery', arg: 'physics', title: 'فتح معرض الرسوم التوضيحية للفيزياء' },
+      { icon: '💡', label: 'القوانين (18)', action: 'open-subject-grammar', arg: '7', arg2: 'phy', title: 'فتح بنك القوانين الفيزيائية' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '7', title: 'فتح مركز الامتحانات' }
     ],
     metrics: [
       { label: 'الوحدات والفصول', value: '3 وحدات • 6 فصول' },
@@ -1010,11 +1010,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   8: {
     actions: [
-      { icon: '🎯', label: 'مراجعات الفصول (7 فصول)', onclick: 'openMathReviewsModal()', title: 'عرض حلول مراجعات فصول الرياضيات' },
-      { icon: '📖', label: 'تصفح الكتاب (196 ص)', onclick: "openDigitalLibraryReader(8, 1, 'student')", title: 'تصفح صفحات كتاب الرياضيات' },
-      { icon: '🎨', label: 'الرسوم الهندسية (17 لوحة)', onclick: 'openAllMathDiagramsGallery()', title: 'فتح معرض الرسوم الهندسية والبيانية' },
-      { icon: '💡', label: 'القوانين والنظريات (22)', onclick: "selectCurriculumForStudy(8); switchTab('grammar'); setGrammarSubjectMode('math');", title: 'فتح بنك القوانين والنظريات' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(8); switchTab('exams'); setExamSubjectMode('math');", title: 'فتح امتحانات الرياضيات' }
+      { icon: '🎯', label: 'مراجعات الفصول (7 فصول)', action: 'open-reviews-modal', arg: 'math', title: 'عرض حلول مراجعات فصول الرياضيات' },
+      { icon: '📖', label: 'تصفح الكتاب (196 ص)', action: 'open-digital-library-reader', arg: '8', arg2: '1', arg3: 'student', title: 'تصفح صفحات كتاب الرياضيات' },
+      { icon: '🎨', label: 'الرسوم الهندسية (17 لوحة)', action: 'open-diagrams-gallery', arg: 'math', title: 'فتح معرض الرسوم الهندسية والبيانية' },
+      { icon: '💡', label: 'القوانين والنظريات (22)', action: 'open-subject-grammar', arg: '8', arg2: 'math', title: 'فتح بنك القوانين والنظريات' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '8', arg2: 'math', title: 'فتح امتحانات الرياضيات' }
     ],
     metrics: [
       { label: 'الفصول المعتمدة', value: '7 فصول شاملة' },
@@ -1025,11 +1025,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   9: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والحلول (164 سؤالاً)', onclick: 'openSocialReviewsModal()', title: 'عرض حلول مراجعات فصول الاجتماعيات' },
-      { icon: '📖', label: 'تصفح الكتاب (140 ص)', onclick: "openDigitalLibraryReader(9, 1, 'student')", title: 'تصفح صفحات كتاب الاجتماعيات' },
-      { icon: '🗺️', label: 'الخرائط والمخططات (14 لوحة)', onclick: 'openAllSocialDiagramsGallery()', title: 'فتح أطلس الخرائط والمخططات التفاعلية للاجتماعيات' },
-      { icon: '💡', label: 'المصطلحات (13)', onclick: "selectCurriculumForStudy(9); switchTab('grammar'); setGrammarSubjectMode('social');", title: 'فتح بنك المصطلحات الجغرافية والتاريخية' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(9); switchTab('exams'); setExamSubjectMode('soc');", title: 'فتح امتحانات الاجتماعيات' }
+      { icon: '🎯', label: 'المراجعات والحلول (164 سؤالاً)', action: 'open-reviews-modal', arg: 'social', title: 'عرض حلول مراجعات فصول الاجتماعيات' },
+      { icon: '📖', label: 'تصفح الكتاب (140 ص)', action: 'open-digital-library-reader', arg: '9', arg2: '1', arg3: 'student', title: 'تصفح صفحات كتاب الاجتماعيات' },
+      { icon: '🗺️', label: 'الخرائط والمخططات (14 لوحة)', action: 'open-diagrams-gallery', arg: 'social', title: 'فتح أطلس الخرائط والمخططات التفاعلية للاجتماعيات' },
+      { icon: '💡', label: 'المصطلحات (13)', action: 'open-subject-grammar', arg: '9', arg2: 'social', title: 'فتح بنك المصطلحات الجغرافية والتاريخية' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '9', arg2: 'soc', title: 'فتح امتحانات الاجتماعيات' }
     ],
     metrics: [
       { label: 'الفصول المعتمدة', value: '6 فصول (بابان)' },
@@ -1040,11 +1040,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   10: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والحلول (203 سؤالاً)', onclick: 'openChemistryReviewsModal()', title: 'عرض حلول مراجعات فصول الكيمياء' },
-      { icon: '📖', label: 'تصفح الكتاب (96 ص)', onclick: "openDigitalLibraryReader(10, 4, 'student')", title: 'تصفح صفحات كتاب الكيمياء' },
-      { icon: '🎨', label: 'الرسوم العلمية (16 لوحة)', onclick: 'openAllChemistryDiagramsGallery()', title: 'فتح معرض الرسوم التوضيحية للكيمياء' },
-      { icon: '💡', label: 'المفاهيم والقواعد (24)', onclick: "selectCurriculumForStudy(10); switchTab('grammar'); setGrammarSubjectMode('chem');", title: 'فتح بنك المفاهيم الكيميائية' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(10); switchTab('exams'); setExamSubjectMode('chem');", title: 'فتح امتحانات الكيمياء' }
+      { icon: '🎯', label: 'المراجعات والحلول (203 سؤالاً)', action: 'open-reviews-modal', arg: 'chemistry', title: 'عرض حلول مراجعات فصول الكيمياء' },
+      { icon: '📖', label: 'تصفح الكتاب (96 ص)', action: 'open-digital-library-reader', arg: '10', arg2: '4', arg3: 'student', title: 'تصفح صفحات كتاب الكيمياء' },
+      { icon: '🎨', label: 'الرسوم العلمية (16 لوحة)', action: 'open-diagrams-gallery', arg: 'chemistry', title: 'فتح معرض الرسوم التوضيحية للكيمياء' },
+      { icon: '💡', label: 'المفاهيم والقواعد (24)', action: 'open-subject-grammar', arg: '10', arg2: 'chem', title: 'فتح بنك المفاهيم الكيميائية' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '10', arg2: 'chem', title: 'فتح امتحانات الكيمياء' }
     ],
     metrics: [
       { label: 'الوحدات والفصول', value: '3 وحدات • 6 فصول' },
@@ -1055,11 +1055,11 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   11: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والحلول (260 سؤالاً)', onclick: 'openBiologyReviewsModal()', title: 'عرض حلول مراجعات فصول علم الأحياء' },
-      { icon: '📖', label: 'تصفح الكتاب (92 ص)', onclick: "openDigitalLibraryReader(11, 4, 'student')", title: 'تصفح صفحات كتاب علم الأحياء' },
-      { icon: '🎨', label: 'الرسوم الحيوية (17 لوحة)', onclick: 'openAllBiologyDiagramsGallery()', title: 'فتح أطلس الرسوم الحيوية' },
-      { icon: '💡', label: 'المفاهيم البيولوجية (28)', onclick: "selectCurriculumForStudy(11); switchTab('grammar'); setGrammarSubjectMode('bio');", title: 'فتح بنك المفاهيم البيولوجية' },
-      { icon: '📝', label: 'الامتحانات', onclick: "selectCurriculumForStudy(11); switchTab('exams');", title: 'فتح امتحانات علم الأحياء' }
+      { icon: '🎯', label: 'المراجعات والحلول (260 سؤالاً)', action: 'open-reviews-modal', arg: 'biology', title: 'عرض حلول مراجعات فصول علم الأحياء' },
+      { icon: '📖', label: 'تصفح الكتاب (92 ص)', action: 'open-digital-library-reader', arg: '11', arg2: '4', arg3: 'student', title: 'تصفح صفحات كتاب علم الأحياء' },
+      { icon: '🎨', label: 'الرسوم الحيوية (17 لوحة)', action: 'open-diagrams-gallery', arg: 'biology', title: 'فتح أطلس الرسوم الحيوية' },
+      { icon: '💡', label: 'المفاهيم البيولوجية (28)', action: 'open-subject-grammar', arg: '11', arg2: 'bio', title: 'فتح بنك المفاهيم البيولوجية' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '11', title: 'فتح امتحانات علم الأحياء' }
     ],
     metrics: [
       { label: 'الوحدات والفصول', value: '3 وحدات • 7 فصول' },
@@ -1126,7 +1126,7 @@ function renderActiveSubjectShowcase() {
   updateGlobalSubjectContextBars(curr);
 
   const closePreviewBtnHtml = `
-    <button type="button" class="unified-subject-close-btn" onclick="clearDashboardCurriculumSelection()" title="إغلاق معاينة المادة والعودة للوضع المحايد" aria-label="إغلاق معاينة المادة">
+    <button type="button" class="unified-subject-close-btn" data-action="clear-dashboard-curriculum" title="إغلاق معاينة المادة والعودة للوضع المحايد" aria-label="إغلاق معاينة المادة">
       <span aria-hidden="true">✕</span> إغلاق المعاينة
     </button>
   `;
@@ -1151,7 +1151,7 @@ function renderActiveSubjectShowcase() {
             <h3 class="unified-subject-title"><span>📘</span><span>${escapeHtml(curr.name)}</span></h3>
             <p class="unified-subject-desc">${escapeHtml(curr.description || 'منهج دراسي مضاف محلياً جاهز للمذاكرة.')}</p>
             <div class="unified-subject-actions">
-              <button type="button" class="btn unified-subject-primary-btn" onclick="openSubjectTab(${Number(curr.id)})">
+              <button type="button" class="btn unified-subject-primary-btn" data-action="open-subject-tab" data-arg="${Number(curr.id)}">
                 📖 دخول قاعة المذاكرة والدروس ⮞
               </button>
             </div>
@@ -1165,17 +1165,17 @@ function renderActiveSubjectShowcase() {
 
   const arabicSwitcherHtml = cfg.isArabic ? `
     <div class="arabic-part-switcher" role="group" aria-label="اختيار جزء اللغة العربية">
-      <button type="button" class="branch-pill-btn ${cfg.activePartNum === 1 ? 'active-branch' : ''}" onclick="selectCurriculumInDashboard(4)">
+      <button type="button" class="branch-pill-btn ${cfg.activePartNum === 1 ? 'active-branch' : ''}" data-action="select-curriculum-dashboard" data-arg="4">
         <span>📙</span> <strong>الجزء الأول</strong> ${cfg.activePartNum === 1 ? '✓' : ''}
       </button>
-      <button type="button" class="branch-pill-btn ${cfg.activePartNum === 2 ? 'active-branch' : ''}" onclick="selectCurriculumInDashboard(5)">
+      <button type="button" class="branch-pill-btn ${cfg.activePartNum === 2 ? 'active-branch' : ''}" data-action="select-curriculum-dashboard" data-arg="5">
         <span>📗</span> <strong>الجزء الثاني</strong> ${cfg.activePartNum === 2 ? '✓' : ''}
       </button>
     </div>
   ` : '';
 
   const secondaryActionsHtml = cfg.actions.map(act => `
-    <button type="button" class="btn btn-secondary btn-sm unified-subject-secondary-btn" onclick="${act.onclick}" title="${escapeHtml(act.title || act.label)}">
+    <button type="button" class="btn btn-secondary btn-sm unified-subject-secondary-btn" data-action="${act.action}"${act.arg !== undefined ? ` data-arg="${escapeHtml(String(act.arg))}"` : ''}${act.arg2 !== undefined ? ` data-arg2="${escapeHtml(String(act.arg2))}"` : ''}${act.arg3 !== undefined ? ` data-arg3="${escapeHtml(String(act.arg3))}"` : ''} title="${escapeHtml(act.title || act.label)}">
       <span>${act.icon}</span>
       <span>${escapeHtml(act.label)}</span>
     </button>
@@ -1203,8 +1203,8 @@ function renderActiveSubjectShowcase() {
       </div>
 
       <div class="unified-subject-body">
-        <div class="book-cover-clickable unified-subject-cover" role="button" tabindex="0" onclick="openDigitalLibraryReader(${Number(curr.id)}, 1, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDigitalLibraryReader(${Number(curr.id)}, 1, 'student');}" title="انقر لتصفح ${escapeHtml(cfg.title)}" aria-label="تصفح ${escapeHtml(cfg.title)}">
-          <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" onerror="this.style.display='none';">
+        <div class="book-cover-clickable unified-subject-cover" role="button" tabindex="0" data-action="open-digital-library-reader" data-curr-id="${Number(curr.id)}" data-page="1" data-book-type="student" data-activate-keys="true" title="انقر لتصفح ${escapeHtml(cfg.title)}" aria-label="تصفح ${escapeHtml(cfg.title)}">
+          <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" data-hide-on-error="true">
           <div class="unified-cover-caption">${escapeHtml(cfg.coverPagesText)}</div>
         </div>
 
@@ -1218,7 +1218,7 @@ function renderActiveSubjectShowcase() {
           </div>
 
           <div class="unified-subject-actions">
-            <button type="button" class="btn unified-subject-primary-btn" onclick="openSubjectTab(${Number(curr.id)})">
+            <button type="button" class="btn unified-subject-primary-btn" data-action="open-subject-tab" data-arg="${Number(curr.id)}">
               <span>📖</span> دخول قاعة المذاكرة والدروس ⮞
             </button>
             ${secondaryActionsHtml}
@@ -1349,9 +1349,11 @@ const PORTAL_EXAMS_CARDS = (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJ
 const PORTAL_BOOK_IDS = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => s.id);
 
 function clearLastResumeState() {
-  try {
-    localStorage.removeItem(LAST_RESUME_STORAGE_KEY);
-  } catch (_) {}
+  if (window.StorageService) {
+    window.StorageService.remove(LAST_RESUME_STORAGE_KEY);
+  } else if (typeof lsRemove === 'function') {
+    lsRemove(LAST_RESUME_STORAGE_KEY);
+  }
   const strip = document.getElementById('portalResumeStrip');
   if (strip) {
     strip.classList.add('hidden');
@@ -1376,15 +1378,19 @@ function saveLastResumeState(info) {
       unitTitle: String(info.unitTitle || ''),
       ts: Date.now()
     };
-    localStorage.setItem(LAST_RESUME_STORAGE_KEY, JSON.stringify(payload));
+    if (window.StorageService) {
+      window.StorageService.setJSON(LAST_RESUME_STORAGE_KEY, payload);
+    } else if (typeof lsSetJSON === 'function') {
+      lsSetJSON(LAST_RESUME_STORAGE_KEY, payload);
+    }
   } catch (_) {}
 }
 
 function getLastResumeState() {
   try {
-    const raw = localStorage.getItem(LAST_RESUME_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
+    const parsed = window.StorageService
+      ? window.StorageService.getJSON(LAST_RESUME_STORAGE_KEY, null)
+      : (typeof lsGetJSON === 'function' ? lsGetJSON(LAST_RESUME_STORAGE_KEY, null) : null);
     if (!parsed || !parsed.currId) return null;
     return parsed;
   } catch (_) {
@@ -1431,10 +1437,10 @@ function renderPortalResumeStrip() {
       <span class="resume-strip-label">هل تريد العودة إلى آخر درس توقفت عنده؟ (${subjIcon} <strong>${escapeHtml(subjName)}</strong>${lessonPart})</span>
     </div>
     <div class="resume-strip-actions">
-      <button type="button" class="btn btn-primary btn-sm resume-strip-btn" onclick="resumeLastStudyPosition()">
+      <button type="button" class="btn btn-primary btn-sm resume-strip-btn" data-action="resume-last-study">
         <span>✓ نعم، العودة للدرس</span>
       </button>
-      <button type="button" class="btn btn-secondary btn-sm resume-strip-dismiss-btn" onclick="dismissLastResumePrompt()" title="إنهاء التنبيه والبقاء في وضع الاستعداد">
+      <button type="button" class="btn btn-secondary btn-sm resume-strip-dismiss-btn" data-action="dismiss-last-resume" title="إنهاء التنبيه والبقاء في وضع الاستعداد">
         <span>✕ لا، البقاء في الرئيسية</span>
       </button>
     </div>
@@ -1526,9 +1532,9 @@ function renderPortalStage(activePortalId) {
     cardsHtml = items.map((item, idx) => {
       const isLast = Number(remembered) === Number(item.id);
       return `
-        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" onclick="selectSubjectFromPortal('study', ${item.id})">
+        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" data-action="select-subject-portal" data-portal="study" data-arg="${item.id}">
           <div class="portal-wave-card-thumb">
-            ${item.coverSrc ? `<img src="${item.coverSrc}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none';">` : `<span>${item.icon}</span>`}
+            ${item.coverSrc ? `<img src="${item.coverSrc}" alt="${escapeHtml(item.title)}" loading="lazy" data-hide-on-error="true">` : `<span>${item.icon}</span>`}
           </div>
           <div class="portal-wave-card-body">
             <div class="portal-wave-card-top">
@@ -1544,7 +1550,7 @@ function renderPortalStage(activePortalId) {
     cardsHtml = PORTAL_GRAMMAR_CARDS.map((item, idx) => {
       const isLast = remembered === item.mode;
       return `
-        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" onclick="selectSubjectFromPortal('grammar', '${item.mode}')">
+        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" data-action="select-subject-portal" data-portal="grammar" data-arg="${item.mode}">
           <div class="portal-wave-card-icon">${item.icon}</div>
           <div class="portal-wave-card-body">
             <div class="portal-wave-card-top">
@@ -1560,7 +1566,7 @@ function renderPortalStage(activePortalId) {
     cardsHtml = PORTAL_EXAMS_CARDS.map((item, idx) => {
       const isLast = remembered === item.mode;
       return `
-        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" onclick="selectSubjectFromPortal('exams', '${item.mode}')">
+        <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" data-action="select-subject-portal" data-portal="exams" data-arg="${item.mode}">
           <div class="portal-wave-card-icon">${item.icon}</div>
           <div class="portal-wave-card-body">
             <div class="portal-wave-card-top">
@@ -1580,9 +1586,9 @@ function renderPortalStage(activePortalId) {
       const defaultPage = (regEntry && regEntry.defaultBookPage) || 1;
       const isEng = (id === 3);
       return `
-        <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" onclick="selectLibraryBookFromPortal(${id}, ${defaultPage}, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLibraryBookFromPortal(${id}, ${defaultPage}, 'student');}">
+        <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" data-action="select-library-book-portal" data-curr-id="${id}" data-page="${defaultPage}" data-book-type="student" data-activate-keys="true">
           <div class="portal-wave-card-thumb">
-            <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" loading="lazy" onerror="this.style.display='none';">
+            <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" loading="lazy" data-hide-on-error="true">
           </div>
           <div class="portal-wave-card-body">
             <div class="portal-wave-card-top">
@@ -1592,8 +1598,8 @@ function renderPortalStage(activePortalId) {
             <div class="portal-wave-card-sub">${isEng ? 'كتاب الطالب (SB) وكراس النشاط (AB)' : 'تصفح صفحات الكتاب الأصلية بالصوت والتكبير'}</div>
             ${isEng ? `
               <div class="wave-lib-subbtns">
-                <button type="button" class="wave-lib-pill" onclick="event.stopPropagation(); selectLibraryBookFromPortal(3, 4, 'student')">📖 الطالب SB</button>
-                <button type="button" class="wave-lib-pill" onclick="event.stopPropagation(); selectLibraryBookFromPortal(3, 4, 'activity')">📝 الكراس AB</button>
+                <button type="button" class="wave-lib-pill" data-action="select-library-book-portal" data-curr-id="3" data-page="4" data-book-type="student" data-stop-propagation="true">📖 الطالب SB</button>
+                <button type="button" class="wave-lib-pill" data-action="select-library-book-portal" data-curr-id="3" data-page="4" data-book-type="activity" data-stop-propagation="true">📝 الكراس AB</button>
               </div>
             ` : ''}
           </div>
@@ -1641,10 +1647,10 @@ function renderStudySubjectTools(currId) {
   }
   // عرض أزرار الأدوات المتخصصة للمادة (المراجعات، الأطلس، الكتاب) داخل شريط سياق قاعة المذاكرة
   const relevant = cfg.actions.filter(a =>
-    a && a.onclick && !a.onclick.includes("switchTab('grammar')") && !a.onclick.includes("switchTab('exams')")
+    a && a.action && a.action !== 'switch-tab' && a.action !== 'open-subject-grammar' && a.action !== 'open-subject-exams' && a.action !== 'open-past-exams-tab'
   );
   strip.innerHTML = relevant.map(act => `
-    <button type="button" class="btn btn-ghost btn-sm study-tool-pill" onclick="${act.onclick}" title="${escapeHtml(act.title || act.label)}">
+    <button type="button" class="btn btn-ghost btn-sm study-tool-pill" data-action="${act.action}"${act.arg !== undefined ? ` data-arg="${escapeHtml(String(act.arg))}"` : ''}${act.arg2 !== undefined ? ` data-arg2="${escapeHtml(String(act.arg2))}"` : ''}${act.arg3 !== undefined ? ` data-arg3="${escapeHtml(String(act.arg3))}"` : ''} title="${escapeHtml(act.title || act.label)}">
       <span>${act.icon}</span>
       <span>${escapeHtml(act.label)}</span>
     </button>

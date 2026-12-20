@@ -149,13 +149,13 @@ async function renderGrammarRules() {
     const filtersContainer = document.getElementById('grammarUnitFilters');
     if (filtersContainer) {
       filtersContainer.innerHTML = `
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'all' ? 'active' : ''}" onclick="filterGrammarByUnit('all')">كل المفاهيم (${bioRules.length})</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'taxonomy' ? 'active' : ''}" onclick="filterGrammarByUnit('taxonomy')">علم التصنيف</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'protista_fungi' ? 'active' : ''}" onclick="filterGrammarByUnit('protista_fungi')">الطليعيات والفطريات</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'plants' ? 'active' : ''}" onclick="filterGrammarByUnit('plants')">مملكة النبات</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'animals' ? 'active' : ''}" onclick="filterGrammarByUnit('animals')">مملكة الحيوان</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'ecology' ? 'active' : ''}" onclick="filterGrammarByUnit('ecology')">البيئة والتوازن</button>
-        <button class="btn btn-sm" onclick="openAllBiologyDiagramsGallery()" style="background: #16a34a; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(22,163,74,0.3); margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🔬 أطلس الرسوم (17)</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'all' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="all">كل المفاهيم (${bioRules.length})</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'taxonomy' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="taxonomy">علم التصنيف</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'protista_fungi' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="protista_fungi">الطليعيات والفطريات</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'plants' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="plants">مملكة النبات</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'animals' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="animals">مملكة الحيوان</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'ecology' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="ecology">البيئة والتوازن</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="biology" style="background: #16a34a; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(22,163,74,0.3); margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🔬 أطلس الرسوم (17)</button>
       `;
     }
 
@@ -195,7 +195,7 @@ async function renderGrammarRules() {
               });
             }
             return (diag && !diag.isDynamic && diag.id) ? `
-              <button type="button" class="btn btn-sm" onclick="openBiologyDiagramModal('${diag.id}')" style="background: #16a34a; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
+              <button type="button" class="btn btn-sm" data-action="open-diagram-modal" data-subject="biology" data-id="${diag.id}" style="background: #16a34a; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
                 <span>🧬</span> عرض الرسم التوضيحي (${escapeHtml(diag.title.substring(0, 32))}...)
               </button>
             ` : '';
@@ -234,14 +234,14 @@ async function renderGrammarRules() {
     const filtersContainer = document.getElementById('grammarUnitFilters');
     if (filtersContainer) {
       filtersContainer.innerHTML = `
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'all' ? 'active' : ''}" onclick="filterGrammarByUnit('all')">جميع المفاهيم والقواعد (${chemRules.length})</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'bonding' ? 'active' : ''}" onclick="filterGrammarByUnit('bonding')">⚛️ البناء الذري والترابط</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'compounds' ? 'active' : ''}" onclick="filterGrammarByUnit('compounds')">🧪 المركبات وقوى الجذب</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'reactions' ? 'active' : ''}" onclick="filterGrammarByUnit('reactions')">🔥 المعادلات والتفاعلات</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'solutions' ? 'active' : ''}" onclick="filterGrammarByUnit('solutions')">💧 المحاليل والذوبان</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'acids' ? 'active' : ''}" onclick="filterGrammarByUnit('acids')">🍋 الحوامض والقواعد</button>
-        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'salts' ? 'active' : ''}" onclick="filterGrammarByUnit('salts')">⚗️ الأملاح والـ pH</button>
-        <button class="btn btn-sm" onclick="openAllChemistryDiagramsGallery()" style="background: #059669; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(5,150,105,0.3); margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 بنك الرسوم (16)</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'all' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="all">جميع المفاهيم والقواعد (${chemRules.length})</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'bonding' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="bonding">⚛️ البناء الذري والترابط</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'compounds' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="compounds">🧪 المركبات وقوى الجذب</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'reactions' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="reactions">🔥 المعادلات والتفاعلات</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'solutions' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="solutions">💧 المحاليل والذوبان</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'acids' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="acids">🍋 الحوامض والقواعد</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'salts' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="salts">⚗️ الأملاح والـ pH</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="chemistry" style="background: #059669; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(5,150,105,0.3); margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 بنك الرسوم (16)</button>
       `;
     }
 
@@ -292,7 +292,7 @@ async function renderGrammarRules() {
               else if (t.includes('المختبرية')) diag = window.CHEMISTRY_DIAGRAMS.find(d => d.id === 'diag_laboratory_glassware');
             }
             return diag ? `
-              <button class="btn btn-sm" onclick="openChemistryDiagramModal('${diag.id}')" style="background: #059669; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
+              <button class="btn btn-sm" data-action="open-diagram-modal" data-subject="chemistry" data-id="${diag.id}" style="background: #059669; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
                 <span>🧪</span> عرض الرسم التوضيحي (${diag.title.substring(0, 32)}...)
               </button>
             ` : '';
@@ -315,84 +315,84 @@ async function renderGrammarRules() {
   if (filtersEl) {
     if (currentMode === 'en') {
       filtersEl.innerHTML = `
-        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('all', this)">جميع القواعد (43)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'tenses' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('tenses', this)" style="border: 1px solid #c7d2fe;">⏱️ قواعد الأزمنة (Tenses)</button>
-        <button class="btn ${currentActiveGrammarFilter == 1 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(1, this)">الوحدة 1</button>
-        <button class="btn ${currentActiveGrammarFilter == 2 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(2, this)">الوحدة 2</button>
-        <button class="btn ${currentActiveGrammarFilter == 3 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(3, this)">الوحدة 3</button>
-        <button class="btn ${currentActiveGrammarFilter == 4 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(4, this)">الوحدة 4</button>
-        <button class="btn ${currentActiveGrammarFilter == 5 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(5, this)">الوحدة 5</button>
-        <button class="btn ${currentActiveGrammarFilter == 6 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(6, this)">الوحدة 6</button>
-        <button class="btn ${currentActiveGrammarFilter == 7 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(7, this)">الوحدة 7</button>
-        <button class="btn ${currentActiveGrammarFilter == 8 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(8, this)">الوحدة 8</button>
-        <button class="btn btn-sm" onclick="openAllEnglishDiagramsGallery()" style="background: #4f46e5; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(79,70,229,0.3); margin-right: 0.5rem;">🎨 استعراض أطلس المخططات والقصص (18 لوحة)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="all">جميع القواعد (43)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'tenses' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="tenses" style="border: 1px solid #c7d2fe;">⏱️ قواعد الأزمنة (Tenses)</button>
+        <button class="btn ${currentActiveGrammarFilter == 1 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="1">الوحدة 1</button>
+        <button class="btn ${currentActiveGrammarFilter == 2 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="2">الوحدة 2</button>
+        <button class="btn ${currentActiveGrammarFilter == 3 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="3">الوحدة 3</button>
+        <button class="btn ${currentActiveGrammarFilter == 4 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="4">الوحدة 4</button>
+        <button class="btn ${currentActiveGrammarFilter == 5 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="5">الوحدة 5</button>
+        <button class="btn ${currentActiveGrammarFilter == 6 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="6">الوحدة 6</button>
+        <button class="btn ${currentActiveGrammarFilter == 7 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="7">الوحدة 7</button>
+        <button class="btn ${currentActiveGrammarFilter == 8 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="8">الوحدة 8</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="english" style="background: #4f46e5; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(79,70,229,0.3); margin-right: 0.5rem;">🎨 استعراض أطلس المخططات والقصص (18 لوحة)</button>
       `;
     } else if (currentMode === 'ar') {
       filtersEl.innerHTML = `
-        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('all', this)">جميع قواعد العربية (18)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'p1' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('p1', this)">📙 قواعد الجزء الأول (9)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'p2' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('p2', this)">📗 قواعد الجزء الثاني (9)</button>
-        <button class="btn ${currentActiveGrammarFilter == 1 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(1, this)">الوحدة 1</button>
-        <button class="btn ${currentActiveGrammarFilter == 2 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(2, this)">الوحدة 2</button>
-        <button class="btn ${currentActiveGrammarFilter == 3 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(3, this)">الوحدة 3</button>
-        <button class="btn ${currentActiveGrammarFilter == 4 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(4, this)">الوحدة 4</button>
-        <button class="btn ${currentActiveGrammarFilter == 5 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(5, this)">الوحدة 5</button>
-        <button class="btn ${currentActiveGrammarFilter == 6 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(6, this)">الوحدة 6</button>
-        <button class="btn ${currentActiveGrammarFilter == 7 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(7, this)">الوحدة 7</button>
-        <button class="btn ${currentActiveGrammarFilter == 8 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(8, this)">الوحدة 8</button>
-        <button class="btn ${currentActiveGrammarFilter == 9 ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit(9, this)">الوحدة 9</button>
-        <button class="btn btn-sm" onclick="openAllArabicDiagramsGallery()" style="background: #b45309; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(180,83,9,0.3); margin-right: 0.5rem;">🎨 استعراض بنك المخططات النحوية (16 لوحة)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="all">جميع قواعد العربية (18)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'p1' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="p1">📙 قواعد الجزء الأول (9)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'p2' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="p2">📗 قواعد الجزء الثاني (9)</button>
+        <button class="btn ${currentActiveGrammarFilter == 1 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="1">الوحدة 1</button>
+        <button class="btn ${currentActiveGrammarFilter == 2 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="2">الوحدة 2</button>
+        <button class="btn ${currentActiveGrammarFilter == 3 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="3">الوحدة 3</button>
+        <button class="btn ${currentActiveGrammarFilter == 4 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="4">الوحدة 4</button>
+        <button class="btn ${currentActiveGrammarFilter == 5 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="5">الوحدة 5</button>
+        <button class="btn ${currentActiveGrammarFilter == 6 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="6">الوحدة 6</button>
+        <button class="btn ${currentActiveGrammarFilter == 7 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="7">الوحدة 7</button>
+        <button class="btn ${currentActiveGrammarFilter == 8 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="8">الوحدة 8</button>
+        <button class="btn ${currentActiveGrammarFilter == 9 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="9">الوحدة 9</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="arabic" style="background: #b45309; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(180,83,9,0.3); margin-right: 0.5rem;">🎨 استعراض بنك المخططات النحوية (16 لوحة)</button>
       `;
     } else if (currentMode === 'is') {
       filtersEl.innerHTML = `
-        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('all', this)">جميع الأحكام والقواعد (15)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'tilawa' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('tilawa', this)">📖 أحكام التلاوة والتجويد</button>
-        <button class="btn ${currentActiveGrammarFilter === 'aqeeda' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('aqeeda', this)">🌟 العقيدة والمعجزات</button>
-        <button class="btn ${currentActiveGrammarFilter === 'hadith' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('hadith', this)">📜 الحديث النبوي الشريف</button>
-        <button class="btn ${currentActiveGrammarFilter === 'fiqh' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('fiqh', this)">🕌 الفقه والعبادات</button>
-        <button class="btn ${currentActiveGrammarFilter === 'seerah' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('seerah', this)">🕊️ السيرة والآداب الإسلامية</button>
-        <button class="btn btn-sm" onclick="openAllIslamicDiagramsGallery()" style="background: #047857; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(4,120,87,0.3); margin-right: 0.5rem;">🎨 استعراض بنك المخططات الإسلامية (12 لوحة)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="all">جميع الأحكام والقواعد (15)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'tilawa' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="tilawa">📖 أحكام التلاوة والتجويد</button>
+        <button class="btn ${currentActiveGrammarFilter === 'aqeeda' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="aqeeda">🌟 العقيدة والمعجزات</button>
+        <button class="btn ${currentActiveGrammarFilter === 'hadith' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="hadith">📜 الحديث النبوي الشريف</button>
+        <button class="btn ${currentActiveGrammarFilter === 'fiqh' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="fiqh">🕌 الفقه والعبادات</button>
+        <button class="btn ${currentActiveGrammarFilter === 'seerah' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="seerah">🕊️ السيرة والآداب الإسلامية</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="islamic" style="background: #047857; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(4,120,87,0.3); margin-right: 0.5rem;">🎨 استعراض بنك المخططات الإسلامية (12 لوحة)</button>
       `;
     } else if (currentMode === 'phy') {
       filtersEl.innerHTML = `
-        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('all', this)">جميع قوانين ومفاهيم الفيزياء (18)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'motion' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('motion', this)">🏃‍♂️ الحركة والقياس (فصل 1)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'newton' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('newton', this)">🎯 قوانين نيوتن والجاذبية (فصل 2)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'energy' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('energy', this)">⚙️ الشغل والقدرة والطاقة (فصل 3)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'machines' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('machines', this)">🏗️ الآلات البسيطة والعتلات (فصل 4)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'sound' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('sound', this)">🌊 الموجات والصوت (فصل 5)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'light' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('light', this)">💡 الضوء والمرايا والعدسات (فصل 6)</button>
-        <button class="btn btn-sm" onclick="openAllPhysicsDiagramsGallery()" style="background: #0284c7; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(2,132,199,0.3); margin-right: 0.5rem;">🎨 استعراض بنك الرسوم التوضيحية (15 لوحة)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="all">جميع قوانين ومفاهيم الفيزياء (18)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'motion' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="motion">🏃‍♂️ الحركة والقياس (فصل 1)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'newton' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="newton">🎯 قوانين نيوتن والجاذبية (فصل 2)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'energy' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="energy">⚙️ الشغل والقدرة والطاقة (فصل 3)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'machines' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="machines">🏗️ الآلات البسيطة والعتلات (فصل 4)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'sound' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="sound">🌊 الموجات والصوت (فصل 5)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'light' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="light">💡 الضوء والمرايا والعدسات (فصل 6)</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="physics" style="background: #0284c7; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(2,132,199,0.3); margin-right: 0.5rem;">🎨 استعراض بنك الرسوم التوضيحية (15 لوحة)</button>
       `;
     } else if (currentMode === 'math') {
       filtersEl.innerHTML = `
-        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('all', this)">جميع القوانين والنظريات (22)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'numbers' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('numbers', this)">🔢 الأعداد والعمليات (فصل 1 و 2)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'algebra' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('algebra', this)">🔣 الجبر والحدوديات (فصل 3)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'equations' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('equations', this)">⚖️ المعادلات والمتباينات (فصل 4)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'geometry' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('geometry', this)">📐 الهندسة والقياس (فصل 5)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'coord' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('coord', this)">📈 الهندسة الإحداثية والميل (فصل 6)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'stats' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('stats', this)">📊 الإحصاء والاحتمالات (فصل 7)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="all">جميع القوانين والنظريات (22)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'numbers' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="numbers">🔢 الأعداد والعمليات (فصل 1 و 2)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'algebra' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="algebra">🔣 الجبر والحدوديات (فصل 3)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'equations' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="equations">⚖️ المعادلات والمتباينات (فصل 4)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'geometry' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="geometry">📐 الهندسة والقياس (فصل 5)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'coord' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="coord">📈 الهندسة الإحداثية والميل (فصل 6)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'stats' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="stats">📊 الإحصاء والاحتمالات (فصل 7)</button>
       `;
     } else if (currentMode === 'social') {
       filtersEl.innerHTML = `
-        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('all', this)">جميع المفاهيم والمصطلحات (13)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'geo' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('geo', this)">🗺️ جغرافية وطبيعة (فصل 1)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'econ' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('econ', this)">📈 سكان واقتصاد (فصل 2)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'history' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('history', this)">🏺 شبه الجزيرة ومكة (فصل 3 و 4)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'seerah' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('seerah', this)">🕊️ السيرة النبوية والغزوات (فصل 5 و 6)</button>
-        <button class="btn btn-sm" onclick="openAllSocialDiagramsGallery()" style="background: #0f766e; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(15,118,110,0.3); margin-right: 0.5rem;">🗺️ استعراض الخرائط والمخططات التفاعلية (14 لوحة)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="all">جميع المفاهيم والمصطلحات (13)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'geo' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="geo">🗺️ جغرافية وطبيعة (فصل 1)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'econ' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="econ">📈 سكان واقتصاد (فصل 2)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'history' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="history">🏺 شبه الجزيرة ومكة (فصل 3 و 4)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'seerah' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="seerah">🕊️ السيرة النبوية والغزوات (فصل 5 و 6)</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="social" style="background: #0f766e; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(15,118,110,0.3); margin-right: 0.5rem;">🗺️ استعراض الخرائط والمخططات التفاعلية (14 لوحة)</button>
       `;
     } else if (currentMode === 'chem') {
       filtersEl.innerHTML = `
-        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('all', this)">جميع المفاهيم والقواعد (24)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'bonding' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('bonding', this)">⚛️ البناء الذري والترابط (فصل 1)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'compounds' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('compounds', this)">🧪 المركبات وقوى الجذب (فصل 2)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'reactions' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('reactions', this)">🔥 الصيغ والمعادلات والتفاعلات (فصل 3)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'solutions' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('solutions', this)">💧 المحاليل والذوبان (فصل 4)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'acids' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('acids', this)">🍋 الحوامض والقواعد (فصل 5)</button>
-        <button class="btn ${currentActiveGrammarFilter === 'salts' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterGrammarByUnit('salts', this)">⚗️ الدلائل والأملاح والـ pH (فصل 6)</button>
-        <button class="btn btn-sm" onclick="openAllChemistryDiagramsGallery()" style="background: #059669; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(5,150,105,0.3); margin-right: 0.5rem;">🎨 استعراض بنك الرسوم التوضيحية (16 لوحة)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="all">جميع المفاهيم والقواعد (24)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'bonding' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="bonding">⚛️ البناء الذري والترابط (فصل 1)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'compounds' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="compounds">🧪 المركبات وقوى الجذب (فصل 2)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'reactions' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="reactions">🔥 الصيغ والمعادلات والتفاعلات (فصل 3)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'solutions' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="solutions">💧 المحاليل والذوبان (فصل 4)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'acids' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="acids">🍋 الحوامض والقواعد (فصل 5)</button>
+        <button class="btn ${currentActiveGrammarFilter === 'salts' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-grammar-unit" data-arg="salts">⚗️ الدلائل والأملاح والـ pH (فصل 6)</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="chemistry" style="background: #059669; color: #ffffff; font-weight: 800; border: none; box-shadow: 0 2px 6px rgba(5,150,105,0.3); margin-right: 0.5rem;">🎨 استعراض بنك الرسوم التوضيحية (16 لوحة)</button>
       `;
     }
   }
@@ -454,7 +454,7 @@ async function renderGrammarRules() {
               });
             }
             return (diag && !diag.isDynamic && diag.id) ? `
-              <button type="button" class="btn btn-sm" onclick="openSocialDiagramModal('${diag.id}')" style="background: #0f766e; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
+              <button type="button" class="btn btn-sm" data-action="open-diagram-modal" data-subject="social" data-id="${diag.id}" style="background: #0f766e; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
                 <span>🗺️</span> عرض الخريطة / المخطط (${escapeHtml(diag.title.substring(0, 32))}...)
               </button>
             ` : '';
@@ -462,7 +462,7 @@ async function renderGrammarRules() {
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; margin-top: 0.4rem;">
           <span style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700;">الصف الثاني المتوسط • مقرر وزاري</span>
-          <button class="btn btn-sm btn-secondary" onclick="selectCurriculumForStudy(9); switchTab('study');" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; color: #b45309; border-color: #fde68a; font-weight: 700;">
+          <button class="btn btn-sm btn-secondary" data-action="open-subject-tab" data-arg="9" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; color: #b45309; border-color: #fde68a; font-weight: 700;">
             📖 استعراض في الدروس
           </button>
         </div>
@@ -525,7 +525,7 @@ async function renderGrammarRules() {
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; margin-top: 0.4rem;">
           <span style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700;">الصف الثاني المتوسط • مقرر وزاري</span>
-          <button class="btn btn-sm btn-secondary" onclick="selectCurriculumForStudy(8); switchTab('study');" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; color: #7e22ce; border-color: #d8b4fe; font-weight: 700;">
+          <button class="btn btn-sm btn-secondary" data-action="open-subject-tab" data-arg="8" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; color: #7e22ce; border-color: #d8b4fe; font-weight: 700;">
             📖 تطبيق في الدروس
           </button>
         </div>
@@ -606,7 +606,7 @@ async function renderGrammarRules() {
               else if (t.includes('البادئات') || t.includes('القياس')) diag = window.PHYSICS_DIAGRAMS.find(d => d.id === 'diag_measurement_prefixes');
             }
             return diag ? `
-              <button class="btn btn-sm" onclick="openPhysicsDiagramModal('${diag.id}')" style="background: #0284c7; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(2,132,199,0.3);">
+              <button class="btn btn-sm" data-action="open-diagram-modal" data-subject="physics" data-id="${diag.id}" style="background: #0284c7; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(2,132,199,0.3);">
                 <span>🔬</span> عرض الرسم التوضيحي للظاهرة (${diag.title.substring(0, 32)}...)
               </button>
             ` : '';
@@ -678,7 +678,7 @@ async function renderGrammarRules() {
               });
             }
             return (diag && !diag.isDynamic && diag.id) ? `
-              <button type="button" class="btn btn-sm" onclick="openIslamicDiagramModal('${diag.id}')" style="background: #047857; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
+              <button type="button" class="btn btn-sm" data-action="open-diagram-modal" data-subject="islamic" data-id="${diag.id}" style="background: #047857; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
                 <span>🕌</span> عرض المخطط التوضيحي (${escapeHtml(diag.title.substring(0, 32))}...)
               </button>
             ` : '';
@@ -747,7 +747,7 @@ async function renderGrammarRules() {
               });
             }
             return (diag && !diag.isDynamic && diag.id) ? `
-              <button type="button" class="btn btn-sm" onclick="openArabicDiagramModal('${diag.id}')" style="background: #b45309; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
+              <button type="button" class="btn btn-sm" data-action="open-diagram-modal" data-subject="arabic" data-id="${diag.id}" style="background: #b45309; color: white; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
                 <span>🖋️</span> عرض المخطط النحوي (${escapeHtml(diag.title.substring(0, 32))}...)
               </button>
             ` : '';
@@ -863,7 +863,7 @@ async function renderGrammarRules() {
                 <div style="font-weight: 700; color: #1e1b4b; direction: ltr; text-align: left;">${ex.en}</div>
                 <div style="font-size: 0.75rem; color: var(--slate-500);">${ex.ar}</div>
               </div>
-              <button class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(ex.en)}\`, 'en')">
+              <button class="mini-listen-btn" data-action="speak-snippet" data-text="${escapeForAttribute(ex.en)}" data-lang="en">
                 🔊 استمع
               </button>
             </div>
@@ -895,7 +895,7 @@ async function renderGrammarRules() {
           });
         }
         return (diag && !diag.isDynamic && diag.id) ? `
-          <button type="button" class="btn btn-sm" onclick="openEnglishDiagramModal('${diag.id}')" style="background: #4f46e5; color: #ffffff; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(79,70,229,0.3); align-self: flex-start;">
+          <button type="button" class="btn btn-sm" data-action="open-diagram-modal" data-subject="english" data-id="${diag.id}" style="background: #4f46e5; color: #ffffff; border: none; font-size: 0.74rem; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; cursor: pointer; box-shadow: 0 1px 3px rgba(79,70,229,0.3); align-self: flex-start;">
             <span>📘</span> عرض المخطط التوضيحي (${escapeHtml(diag.title.substring(0, 32))}...)
           </button>
         ` : '';

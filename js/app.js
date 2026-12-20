@@ -111,7 +111,11 @@ function saveData() {
       currentLessonId: appData.currentLessonId || null,
       customCurriculums
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(compactState));
+    if (window.StorageService) {
+      window.StorageService.setJSON(STORAGE_KEY, compactState);
+    } else {
+      lsSetJSON(STORAGE_KEY, compactState);
+    }
   } catch (e) {
     console.error('Save error', e);
   }
@@ -138,11 +142,17 @@ async function checkBackendConnection() {
   if (updateOfflineStatusBadge()) {
     return;
   }
-  if (!IS_LOCAL_SERVER) {
-    if (statusEl) statusEl.innerText = 'أوفلاين PWA';
+  const shouldProbeLocalBackend = IS_LOCAL_SERVER && (
+    window.location.port === '8000' ||
+    new URLSearchParams(window.location.search).get('backend') === '1'
+  );
+  if (!shouldProbeLocalBackend) {
+    if (statusEl) statusEl.innerText = IS_LOCAL_SERVER ? 'أوفلاين محلي' : 'أوفلاين PWA';
     if (badgeEl) {
       badgeEl.style.borderColor = 'var(--primary)';
-      badgeEl.title = 'وضع الويب السحابي التفاعلي (PWA أوفلاين 100%)';
+      badgeEl.title = IS_LOCAL_SERVER
+        ? 'الوضع المحلي المستقل (أوفلاين 100%)'
+        : 'وضع الويب السحابي التفاعلي (PWA أوفلاين 100%)';
     }
     return;
   }
@@ -313,8 +323,8 @@ function initApp() {
       Number(c.id) !== 1 &&
       !(c.name && (c.name.includes('دليل وثيقة') || c.name.includes('وثيقة النظام')));
 
-    const savedCompact = localStorage.getItem(STORAGE_KEY);
-    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    const savedCompact = window.StorageService ? window.StorageService.getRaw(STORAGE_KEY) : lsGet(STORAGE_KEY);
+    const legacyRaw = window.StorageService ? window.StorageService.getRaw(LEGACY_STORAGE_KEY) : null;
 
     if (savedCompact) {
       const parsed = JSON.parse(savedCompact);
@@ -336,8 +346,8 @@ function initApp() {
       }
     }
 
-    if (legacyRaw !== null) {
-      localStorage.removeItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw !== null && window.StorageService) {
+      window.StorageService.removeRaw(LEGACY_STORAGE_KEY);
     }
   } catch (e) {
     console.warn('LocalStorage read error', e);
@@ -578,8 +588,14 @@ function importDataBackup(e) {
   const reader = new FileReader();
   reader.onload = function(event) {
     try {
-      const imported = JSON.parse(event.target.result);
-      if (imported.curriculums) {
+      const rawImported = JSON.parse(event.target.result);
+      const check = (window.SecurityUtils && typeof window.SecurityUtils.validateBackupPayload === 'function')
+        ? window.SecurityUtils.validateBackupPayload(rawImported)
+        : (rawImported && Array.isArray(rawImported.curriculums)
+          ? { ok: true, data: rawImported }
+          : { ok: false, error: 'ملف النسخة الاحتياطية غير صالح.' });
+      if (check.ok) {
+        const imported = check.data;
         appData = {
           curriculums: imported.curriculums,
           currentCurriculumId: imported.currentCurriculumId || 3,
@@ -606,7 +622,7 @@ function importDataBackup(e) {
         initApp();
         alert('تم استعادة النسخة الاحتياطية بنجاح!');
       } else {
-        alert('ملف النسخة الاحتياطية غير صالح.');
+        alert(check.error || 'ملف النسخة الاحتياطية غير صالح.');
       }
     } catch (err) {
       alert('خطأ أثناء قراءة ملف النسخة الاحتياطية.');
@@ -669,7 +685,7 @@ function dismissUpdateBanner() {
   const banner = document.getElementById('pwaUpdateNotification');
   if (banner) banner.classList.add('hidden');
   if (pendingUpdateData && pendingUpdateData.version) {
-    localStorage.setItem(DISMISSED_UPDATE_KEY, String(pendingUpdateData.version));
+    lsSet(DISMISSED_UPDATE_KEY, String(pendingUpdateData.version));
   }
 }
 
@@ -815,7 +831,7 @@ async function checkForSystemUpdate(isManual = false) {
       const verData = await res.json();
 
       const isNewer = compareVersions(verData.version, CURRENT_VERSION) > 0;
-      const dismissedVer = localStorage.getItem(DISMISSED_UPDATE_KEY);
+      const dismissedVer = lsGet(DISMISSED_UPDATE_KEY);
 
       if (isNewer) {
         if (isManual || dismissedVer !== String(verData.version)) {
@@ -1182,12 +1198,12 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
 function closeWhatsNewModal() {
   const modal = document.getElementById('whatsNewModal');
   if (modal) modal.classList.add('hidden');
-  localStorage.setItem(LAST_SEEN_VERSION_KEY, CURRENT_VERSION);
+  lsSet(LAST_SEEN_VERSION_KEY, CURRENT_VERSION);
 
   if (_updateBannerPausedByWhatsNew) {
     _updateBannerPausedByWhatsNew = false;
     const banner = document.getElementById('pwaUpdateNotification');
-    const dismissedVer = localStorage.getItem(DISMISSED_UPDATE_KEY);
+    const dismissedVer = lsGet(DISMISSED_UPDATE_KEY);
     if (
       banner &&
       !_isApplyingSystemUpdate &&
@@ -1217,11 +1233,11 @@ function checkWhatsNewOnStartup() {
   const targetFeaturesVer = (typeof CURRENT_FEATURES_VERSION !== 'undefined' && CURRENT_FEATURES_VERSION)
     ? CURRENT_FEATURES_VERSION
     : CURRENT_VERSION;
-  const lastSeen = localStorage.getItem(LAST_SEEN_VERSION_KEY);
+  const lastSeen = lsGet(LAST_SEEN_VERSION_KEY);
   if (!lastSeen || compareVersions(targetFeaturesVer, lastSeen) > 0) {
     _whatsNewStartupScheduled = true;
     setTimeout(() => {
-      const currentLastSeen = localStorage.getItem(LAST_SEEN_VERSION_KEY);
+      const currentLastSeen = lsGet(LAST_SEEN_VERSION_KEY);
       if (!currentLastSeen || compareVersions(targetFeaturesVer, currentLastSeen) > 0) {
         showWhatsNewModal();
       }

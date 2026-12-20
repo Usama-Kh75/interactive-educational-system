@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.8.29';
+const CACHE_NAME = 'interactive-edu-pwa-v7.8.30';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -15,7 +15,10 @@ const APP_SHELL_ASSETS = [
   './css/features.css',
   './css/themes.css',
   './css/print.css',
+  './js/storage.js',
+  './js/security.js',
   './js/config.js',
+  './js/events.js',
   './js/loader.js',
   './js/inline_diagrams.js',
   './js/interactive_anatomy.js',

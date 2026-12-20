@@ -1099,9 +1099,9 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
       const ctrl = document.createElement('div');
       ctrl.className = 'tutor-stepper-controls';
       ctrl.innerHTML = `
-        <button type="button" class="tutor-step-prev-btn" aria-disabled="true" onclick="advanceTutorStepper('${stepperId}', -1)">السابق</button>
-        <button type="button" class="tutor-step-next-btn" onclick="advanceTutorStepper('${stepperId}')">الخطوة التالية ⬅️ (2 من ${meta.steps.length})</button>
-        <button type="button" class="tutor-step-all-btn" onclick="revealAllTutorSteps('${stepperId}')">إظهار كل الخطوات</button>
+        <button type="button" class="tutor-step-prev-btn" aria-disabled="true" data-action="advance-tutor-stepper" data-stepper-id="${stepperId}" data-delta="-1">السابق</button>
+        <button type="button" class="tutor-step-next-btn" data-action="advance-tutor-stepper" data-stepper-id="${stepperId}">الخطوة التالية ⬅️ (2 من ${meta.steps.length})</button>
+        <button type="button" class="tutor-step-all-btn" data-action="reveal-all-tutor-steps" data-stepper-id="${stepperId}">إظهار كل الخطوات</button>
       `;
       stepperWrap.appendChild(ctrl);
     }
@@ -1129,7 +1129,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
       <div class="tutor-mini-quiz-opts">
         ${meta.miniQuiz.options.map((opt, oi) => {
           const optHtml = useSciFmt ? formatPhysicsMath(escapeHtml(opt)) : escapeHtml(opt);
-          return `<button type="button" class="tutor-mini-quiz-opt" onclick="handleTutorMiniQuizAnswer(${qzId}, ${oi}, this)"><span class="tutor-mini-quiz-mark" aria-hidden="true"></span>${optHtml}</button>`;
+          return `<button type="button" class="tutor-mini-quiz-opt" data-action="tutor-mini-quiz-answer" data-quiz-id="${qzId}" data-opt-idx="${oi}"><span class="tutor-mini-quiz-mark" aria-hidden="true"></span>${optHtml}</button>`;
         }).join('')}
       </div>
       <div class="tutor-mini-quiz-reveal" role="status" aria-atomic="true" id="tutorMiniQuizReveal_${qzId}"></div>
@@ -1275,13 +1275,13 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     if (meta.contextKind === 'hint' && meta.sectionRef) {
       const { chunkIdx, sectionIdx } = meta.sectionRef;
       followButtons = [
-        { label: '📖 اعرض الشرح', onclick: `askTutorForEnglishSection(${chunkIdx}, ${sectionIdx}, true)` }
+        { label: '📖 اعرض الشرح', attrs: `data-action="ask-tutor-en-section" data-chunk-idx="${chunkIdx}" data-section-idx="${sectionIdx}" data-reveal="true"` }
       ];
     } else if (meta.contextKind === 'hint' && meta.exerciseRef) {
       const r = meta.exerciseRef;
       followButtons = [
-        { label: '🪜 ابدأ بالخطوة الأولى', onclick: `askTutorForExercise(${r.chunkIdx}, ${r.exIdx}, ${r.qIdx}, 'step_by_step')` },
-        { label: '🤖 اعرض الحل كاملاً', onclick: `askTutorForExercise(${r.chunkIdx}, ${r.exIdx}, ${r.qIdx}, 'simplify')` },
+        { label: '🪜 ابدأ بالخطوة الأولى', attrs: `data-action="ask-tutor-exercise" data-chunk-idx="${r.chunkIdx}" data-ex-idx="${r.exIdx}" data-q-idx="${r.qIdx}" data-mode="step_by_step"` },
+        { label: '🤖 اعرض الحل كاملاً', attrs: `data-action="ask-tutor-exercise" data-chunk-idx="${r.chunkIdx}" data-ex-idx="${r.exIdx}" data-q-idx="${r.qIdx}" data-mode="simplify"` },
         { label: '❓ اختبرني بسؤال سريع', action: 'quick_quiz' }
       ];
     } else if (isSci) {
@@ -1301,10 +1301,10 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
     }
 
     followBar.innerHTML = followButtons.map(b => {
-      if (b.onclick) {
-        return `<button type="button" class="tutor-followup-btn" onclick="${b.onclick}">${b.label}</button>`;
+      if (b.attrs) {
+        return `<button type="button" class="tutor-followup-btn" ${b.attrs}>${b.label}</button>`;
       }
-      return `<button type="button" class="tutor-followup-btn" onclick="triggerTutorFollowup(${ctxId}, '${b.action}')">${b.label}</button>`;
+      return `<button type="button" class="tutor-followup-btn" data-action="tutor-followup" data-ctx-id="${ctxId}" data-followup-action="${b.action}">${b.label}</button>`;
     }).join('');
 
     botDiv.appendChild(followBar);

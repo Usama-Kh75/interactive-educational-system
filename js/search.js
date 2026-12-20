@@ -744,7 +744,7 @@ window.GlobalSearch = (() => {
       const isActive = currentTypeFilter === key;
       const badgeHtml = currentQuery.trim() ? ` <span class="search-type-count">${cnt}</span>` : '';
       return `
-        <button type="button" class="search-type-pill ${isActive ? 'active' : ''}" aria-pressed="${isActive ? 'true' : 'false'}" onclick="GlobalSearch.setTypeFilter('${key}')">
+        <button type="button" class="search-type-pill ${isActive ? 'active' : ''}" aria-pressed="${isActive ? 'true' : 'false'}" data-action="gs-type-filter" data-arg="${key}">
           <span>${label}</span>${badgeHtml}
         </button>
       `;
@@ -759,7 +759,7 @@ window.GlobalSearch = (() => {
     if (statusEl) {
       statusEl.innerHTML = allReady
         ? `<span>✅ الفهرس الشامل مكتمل (${indexedCount.toLocaleString('en-US')} عنصراً عبر المواد الـ 9 وبنك الأسئلة).</span>`
-        : `<span>⚡ المفهرس حالياً: <strong>${indexedCount.toLocaleString('en-US')}</strong> عنصراً • <button type="button" class="search-inline-link" onclick="GlobalSearch.indexAllNow()">تحميل وفهرسة كافة المواد الـ 9 الآن</button></span>`;
+        : `<span>⚡ المفهرس حالياً: <strong>${indexedCount.toLocaleString('en-US')}</strong> عنصراً • <button type="button" class="search-inline-link" data-action="gs-index-all">تحميل وفهرسة كافة المواد الـ 9 الآن</button></span>`;
     }
 
     const recent = getRecentSearches();
@@ -770,11 +770,11 @@ window.GlobalSearch = (() => {
         <div class="search-idle-section">
           <div class="search-idle-header">
             <span>🕒 عمليات البحث الأخيرة</span>
-            <button type="button" class="search-inline-link" onclick="GlobalSearch.clearRecent()">مسح السجل</button>
+            <button type="button" class="search-inline-link" data-action="gs-clear-recent">مسح السجل</button>
           </div>
           <div class="search-chips-wrap">
             ${recent.map(term => `
-              <button type="button" class="search-suggestion-chip" data-term="${escapeHtml(term)}" onclick="GlobalSearch.applyQuery(this.getAttribute('data-term'))">
+              <button type="button" class="search-suggestion-chip" data-term="${escapeHtml(term)}" data-action="gs-apply-query">
                 <span>🔍</span> ${escapeHtml(term)}
               </button>
             `).join('')}
@@ -790,7 +790,7 @@ window.GlobalSearch = (() => {
         </div>
         <div class="search-chips-wrap">
           ${QUICK_SUGGESTIONS.map(term => `
-            <button type="button" class="search-suggestion-chip" data-term="${escapeHtml(term)}" onclick="GlobalSearch.applyQuery(this.getAttribute('data-term'))">
+            <button type="button" class="search-suggestion-chip" data-term="${escapeHtml(term)}" data-action="gs-apply-query">
               <span>⚡</span> ${escapeHtml(term)}
             </button>
           `).join('')}
@@ -827,7 +827,7 @@ window.GlobalSearch = (() => {
     if (statusEl) {
       const activeCurrId = Number((typeof appData !== 'undefined' && appData && appData.currentCurriculumId) || 3);
       const enQuickFilter = (currentSubjectFilter === 'all' && activeCurrId === 3)
-        ? ` • <button type="button" class="search-inline-link" onclick="GlobalSearch.setSubjectFilter('3')">📘 حصر النتائج في الإنجليزية فقط</button>`
+        ? ` • <button type="button" class="search-inline-link" data-action="gs-subject-filter-btn" data-arg="3">📘 حصر النتائج في الإنجليزية فقط</button>`
         : '';
       if (isBatchLoading) {
         statusEl.innerHTML = `<span>⏳ جارٍ استكمال فهرسة بقية المواد... النتائج المعروضة حتى الآن: <strong>${items.length}</strong>${enQuickFilter}</span>`;
@@ -885,7 +885,7 @@ window.GlobalSearch = (() => {
           aria-selected="${isSelected ? 'true' : 'false'}"
           data-type="${escapeHtml(item.type)}"
           data-result-idx="${idx}"
-          onclick="GlobalSearch.openResult(${idx})">
+          data-action="gs-open-result" data-arg="${idx}">
           <div class="search-result-top">
             <div class="search-result-badges">
               <span class="search-subj-badge" style="background: ${subj.bg}; color: ${subj.color}; border-color: ${subj.color}33;">

@@ -560,21 +560,21 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
           <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
             ${cfg.showChunkBookBtn ? (
               (ch.is_activity_book && ch.activity_book_page) ? `
-                <button class="btn btn-sm" onclick="openBookPageModal(${ch.activity_book_page}, \`${escapeForAttribute(lesson.title)}\`, 'activity', ${cfg.currId})" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 5px;">
+                <button class="btn btn-sm" data-action="open-book-page-modal" data-page="${ch.activity_book_page}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="activity" data-curr-id="${cfg.currId}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 5px;">
                   📝 صورة النشاط (${ch.activity_book_page})
                 </button>
                 ${ch.page ? `
-                  <button class="btn btn-sm" onclick="openBookPageModal(${ch.page}, \`${escapeForAttribute(lesson.title)}\`, 'student', ${cfg.currId})" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; font-weight: 700; border-radius: 5px;">
+                  <button class="btn btn-sm" data-action="open-book-page-modal" data-page="${ch.page}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="student" data-curr-id="${cfg.currId}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; font-weight: 700; border-radius: 5px;">
                     📖 كتاب الطالب (${ch.page})
                   </button>
                 ` : ''}
               ` : `
-                <button class="btn btn-sm" onclick="openBookPageModal(${pageNum}, \`${escapeForAttribute(lesson.title)}\`, 'student', ${cfg.currId})" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; font-weight: 700; border-radius: 5px;">
+                <button class="btn btn-sm" data-action="open-book-page-modal" data-page="${pageNum}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="student" data-curr-id="${cfg.currId}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; font-weight: 700; border-radius: 5px;">
                   📖 صورة صفحة (${pageNum})
                 </button>
               `
             ) : ''}
-            <button class="btn btn-sm" onclick="toggleAllActivitySolutions('${listPrefix}')" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.primary}; color: #ffffff; border: none; font-weight: 700; border-radius: 5px;">
+            <button class="btn btn-sm" data-action="toggle-all-activity-solutions" data-arg="${listPrefix}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.primary}; color: #ffffff; border: none; font-weight: 700; border-radius: 5px;">
               👁️ إظهار/إخفاء حلول هذا المقطع
             </button>
           </div>
@@ -654,7 +654,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
                 <h4 style="display: inline; font-size: 0.92rem; font-weight: 800; margin-inline-start: 0.4rem; color: var(--slate-900);">${formatReviewText(cfg, ex.title || '')}</h4>
                 ${ex.title_ar ? `<div style="font-size: 0.78rem; color: ${t.accentText}; margin-top: 0.15rem; font-weight: 600;">${ex.title_ar}</div>` : ''}
               </div>
-              <button class="unified-sol-toggle-btn exam-toggle-sol-btn" id="btn_sol_${exId}" onclick="toggleActivityCardSolutions('${exId}', ${(ex.questions || []).length})" style="background: ${t.lightBg}; color: ${t.accentText}; border: 1px solid ${t.border};">
+              <button class="unified-sol-toggle-btn exam-toggle-sol-btn" id="btn_sol_${exId}" data-action="toggle-activity-card-solutions" data-arg="${exId}" data-count="${(ex.questions || []).length}" style="background: ${t.lightBg}; color: ${t.accentText}; border: 1px solid ${t.border};">
                 ${toggleBtnText}
               </button>
             </div>
@@ -727,7 +727,7 @@ function renderChapterReviewsModal() {
       const isActive = meta.itemKey === activeMeta.itemKey;
       const navLabel = meta.shortNavTitle || meta.title;
       return `
-        <button type="button" aria-pressed="${isActive ? 'true' : 'false'}" class="btn btn-sm" onclick="switchChapterReviewsItem(${meta.itemKey})" style="font-size: 0.78rem; padding: 0.35rem 0.85rem; font-weight: 800; border-radius: 8px; ${isActive ? `background: ${t.primary}; color: white; border: none; box-shadow: 0 2px 6px ${t.shadowRgba};` : `background: ${t.lightBg}; color: ${t.accentText}; border: 1px solid ${t.border};`}">
+        <button type="button" aria-pressed="${isActive ? 'true' : 'false'}" class="btn btn-sm" data-action="switch-chapter-reviews-item" data-arg="${meta.itemKey}" style="font-size: 0.78rem; padding: 0.35rem 0.85rem; font-weight: 800; border-radius: 8px; ${isActive ? `background: ${t.primary}; color: white; border: none; box-shadow: 0 2px 6px ${t.shadowRgba};` : `background: ${t.lightBg}; color: ${t.accentText}; border: 1px solid ${t.border};`}">
           <span>${navLabel}</span>
           ${meta.pages ? `<span style="font-size: 0.68rem; margin-inline-start: 0.3rem; opacity: 0.85;">(ص ${meta.pages})</span>` : ''}
         </button>
@@ -754,7 +754,7 @@ function renderChapterReviewsModal() {
               <span style="font-size: 1rem;">${cfg.icon}</span>
               <strong style="color: ${t.darkText}; font-size: 0.92rem;">${sec.title}</strong>
             </div>
-            <button class="btn btn-sm unified-sec-toggle-btn" id="btnToggleUnifiedSec_${secIdx}" onclick="toggleUnifiedReviewSection(${secIdx})" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; font-weight: 800; border-radius: 5px;">
+            <button class="btn btn-sm unified-sec-toggle-btn" id="btnToggleUnifiedSec_${secIdx}" data-action="toggle-unified-review-section" data-arg="${secIdx}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; font-weight: 800; border-radius: 5px;">
               ${secBtnLabel}
             </button>
           </div>
@@ -821,7 +821,7 @@ function renderChapterReviewsModal() {
       <div style="background: ${t.lightBg}; border: 1px solid ${t.border}; border-radius: 10px; padding: 0.6rem 0.85rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;">
         <strong style="font-size: 0.8rem; color: ${t.darkText}; margin-inline-end: 0.3rem;">📖 صفحات كتاب الطالب للوحدة:</strong>
         ${sortedSb.map(p => `
-          <button type="button" class="btn btn-sm" onclick="openBookPageModal(${p}, \`${unitTitleAttr}\`, 'student', 3)" style="font-size: 0.72rem; padding: 0.15rem 0.45rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; border-radius: 5px; font-weight: 700;">
+          <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${p}" data-title="${unitTitleAttr}" data-book-type="student" data-curr-id="3" style="font-size: 0.72rem; padding: 0.15rem 0.45rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; border-radius: 5px; font-weight: 700;">
             ص ${p}
           </button>
         `).join('')}
@@ -1399,7 +1399,7 @@ async function openDiagramsGalleryModal(subjectKey, filterCat = 'all') {
       ? [...cfg.categories, ['__anatomy__', `🧩 المنظومات التفاعلية (${anatomyListForSub.length})`]]
       : cfg.categories;
     tabsEl.innerHTML = catsWithAnatomy.map(([cat, label]) => `
-      <button type="button" aria-pressed="${activeDiagramsFilter === cat ? 'true' : 'false'}" class="btn ${activeDiagramsFilter === cat ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterUnifiedDiagrams('${cat}', this)">${label}</button>
+      <button type="button" aria-pressed="${activeDiagramsFilter === cat ? 'true' : 'false'}" class="btn ${activeDiagramsFilter === cat ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-unified-diagrams" data-arg="${cat}">${label}</button>
     `).join('');
   }
 
@@ -1465,7 +1465,7 @@ function renderUnifiedDiagramsGrid() {
             ✨ يضم وضع الاستكشاف بالنقر + محاكاة آلية العمل والخطوات + اختبار تحديد الأجزاء.
           </div>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openInteractiveAnatomyModal('${anat.id}')" style="width:100%;font-weight:800;">
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-interactive-anatomy" data-arg="${anat.id}" style="width:100%;font-weight:800;">
           🧩 تشغيل التشريح التفاعلي الكامل
         </button>
       </div>
@@ -1496,7 +1496,7 @@ function renderUnifiedDiagramsGrid() {
       </div>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
         ${anatomyList.map(anat => `
-          <button type="button" class="btn btn-primary btn-sm" onclick="openInteractiveAnatomyModal('${anat.id}')" style="font-size:0.78rem;font-weight:700;">
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-interactive-anatomy" data-arg="${anat.id}" style="font-size:0.78rem;font-weight:700;">
             ${anat.icon} ${escapeHtml(anat.title)}
           </button>
         `).join('')}
@@ -1510,17 +1510,17 @@ function renderUnifiedDiagramsGrid() {
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
           <span class="badge" style="background: ${cfg.badgeBg}; color: ${cfg.badgeText}; font-size: 0.7rem; font-weight: 800;">${diag.category}</span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openDiagramViewerModal('${cfg.key}', '${diag.id}')" style="font-size: 0.7rem; padding: 0.15rem 0.5rem; color: ${cfg.accentColor};">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagram-viewer" data-subject="${cfg.key}" data-id="${diag.id}" style="font-size: 0.7rem; padding: 0.15rem 0.5rem; color: ${cfg.accentColor};">
             🔍 تكبير
           </button>
         </div>
         <h4 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; line-height: 1.35;">${diag.title}</h4>
-        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeHtml(diag.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiagramViewerModal('${cfg.key}', '${diag.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.6rem; cursor: pointer;" onclick="openDiagramViewerModal('${cfg.key}', '${diag.id}')" title="انقر لتكبير الرسم">
+        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeHtml(diag.title)}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.6rem; cursor: pointer;" data-action="open-diagram-viewer" data-subject="${cfg.key}" data-id="${diag.id}" title="انقر لتكبير الرسم">
           ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg}
         </div>
         <p style="margin: 0 0 0.5rem 0; font-size: 0.77rem; color: #475569; line-height: 1.5;">${useGridMathFmt ? formatPhysicsMath(diag.summary) : diag.summary}</p>
       </div>
-      <button type="button" class="btn btn-sm" onclick="openDiagramViewerModal('${cfg.key}', '${diag.id}')" style="background: ${cfg.accentColor}; color: white; width: 100%; font-size: 0.75rem; padding: 0.3rem 0.5rem; font-weight: 700; border: none; border-radius: 6px;">
+      <button type="button" class="btn btn-sm" data-action="open-diagram-viewer" data-subject="${cfg.key}" data-id="${diag.id}" style="background: ${cfg.accentColor}; color: white; width: 100%; font-size: 0.75rem; padding: 0.3rem 0.5rem; font-weight: 700; border: none; border-radius: 6px;">
         ${cfg.viewerIcon} فحص اللوحة والشرح الكامل
       </button>
     </div>
@@ -1687,7 +1687,7 @@ async function openAnatomyHubModal(subjectFilter) {
       if (item.key !== 'all' && cnt === 0) return '';
       const isAct = activeAnatomyHubSubject === item.key;
       return `
-        <button type="button" role="tab" aria-selected="${isAct ? 'true' : 'false'}" class="btn ${isAct ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="filterAnatomyHubBySubject('${item.key}', this)">
+        <button type="button" role="tab" aria-selected="${isAct ? 'true' : 'false'}" class="btn ${isAct ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-anatomy-hub" data-arg="${item.key}">
           ${item.label} (${cnt})
         </button>
       `;
@@ -1760,7 +1760,7 @@ function renderAnatomyHubGrid() {
             <span>🎯 اختبر نفسك</span>
           </div>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openInteractiveAnatomyModal('${m.id}')" style="width:100%;font-weight:800;">
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-interactive-anatomy" data-arg="${m.id}" style="width:100%;font-weight:800;">
           🧩 فتح المختبر التفاعلي
         </button>
       </div>

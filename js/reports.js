@@ -38,13 +38,15 @@ window.ReportManager = (() => {
   let printSafetyTimer = null;
 
   function safeLsGet(key) {
+    if (window.StorageService && typeof window.StorageService.get === 'function') return window.StorageService.get(key);
     if (typeof lsGet === 'function') return lsGet(key);
-    return localStorage.getItem('interactive_edu_' + key);
+    return null;
   }
 
   function safeLsSet(key, val) {
+    if (window.StorageService && typeof window.StorageService.set === 'function') return window.StorageService.set(key, val);
     if (typeof lsSet === 'function') return lsSet(key, val);
-    localStorage.setItem('interactive_edu_' + key, String(val));
+    return false;
   }
 
   function getEscaped(val) {
@@ -2016,21 +2018,21 @@ window.ReportManager = (() => {
             <input type="text" id="reportStudentNameInput" class="form-control" placeholder="اسم الطالب (اختياري للتقارير والشهادات)" value="${getEscaped(p.name)}">
             <input type="text" id="reportStudentSectionInput" class="form-control" placeholder="الصف / الشعبة (مثال: الثاني متوسط - أ)" value="${getEscaped(p.section)}">
             <input type="text" id="reportStudentSchoolInput" class="form-control" placeholder="اسم المدرسة (اختياري)" value="${getEscaped(p.school)}">
-            <button type="button" class="btn btn-primary btn-sm" onclick="ReportManager.saveProfileFromInputs('report')">💾 حفظ البيانات</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="report-save-profile" data-arg="report">💾 حفظ البيانات</button>
           </div>
         `;
       } else if (activeReportTab === 'audit') {
         controlsEl.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
             <span style="font-size:0.8rem;color:var(--slate-600);font-weight:700;">مقارنة حية لبيانات الملفات الـ 9 ومجلد <code>book_images/</code> مع الإحصائيات المعروضة</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="ReportManager.refreshAudit()">🔄 إعادة الفحص الحي</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="report-refresh-audit">🔄 إعادة الفحص الحي</button>
           </div>
         `;
       } else if (activeReportTab === 'lesson') {
         controlsEl.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
             <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:700;cursor:pointer;">
-              <input type="checkbox" ${includeSolutionsInLessonReport ? 'checked' : ''} onchange="ReportManager.setIncludeLessonSolutions(this.checked)">
+              <input type="checkbox" ${includeSolutionsInLessonReport ? 'checked' : ''} data-change-action="report-set-include-solutions">
               <span>تضمين الحلول النموذجية للتمارين داخل الملخص والتصدير</span>
             </label>
           </div>

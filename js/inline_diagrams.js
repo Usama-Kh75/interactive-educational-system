@@ -2113,18 +2113,18 @@ window.InlineDiagramEngine = (() => {
     const isDynamic = Boolean(diagram.isDynamic);
     const scopedSvg = scopeSvgIds(diagram.svg);
 
-    let openAction = '';
+    let openAttrs = '';
     if (isDynamic) {
       const token = diagram.token || registerCustomSvg({ ...diagram, subjectKey });
-      openAction = `openInlineSvgInViewer('${token}')`;
+      openAttrs = `data-action="open-inline-svg" data-token="${escHtmlStr(token)}"`;
     } else {
-      openAction = `openDiagramViewerModal('${subjectKey}', '${diagram.id}')`;
+      openAttrs = `data-action="open-diagram-viewer" data-subject="${escHtmlStr(subjectKey)}" data-id="${escHtmlStr(diagram.id)}"`;
     }
 
     if (mode === 'compact-pill') {
       return `
         <div class="inline-svg-pill-wrap">
-          <button type="button" class="inline-svg-pill-btn" onclick="${openAction}" style="border-color: ${meta.border}; background: ${meta.bg}; color: ${meta.dark};">
+          <button type="button" class="inline-svg-pill-btn" ${openAttrs} style="border-color: ${meta.border}; background: ${meta.bg}; color: ${meta.dark};">
             <span>${meta.icon}</span>
             <span>معاينة الرسم التوضيحي المرافق: ${escHtmlStr(diagram.title)}</span>
             <span class="inline-svg-pill-zoom">🔍 تكبير</span>
@@ -2159,17 +2159,9 @@ window.InlineDiagramEngine = (() => {
       `;
     }
 
-    const galleryMap = {
-      english: 'openAllEnglishDiagramsGallery()',
-      arabic: 'openAllArabicDiagramsGallery()',
-      islamic: 'openAllIslamicDiagramsGallery()',
-      physics: 'openAllPhysicsDiagramsGallery()',
-      math: 'openAllMathDiagramsGallery()',
-      social: 'openAllSocialDiagramsGallery()',
-      chemistry: 'openAllChemistryDiagramsGallery()',
-      biology: 'openAllBiologyDiagramsGallery()'
-    };
-    const galleryAction = galleryMap[subjectKey] || 'openAllMathDiagramsGallery()';
+    const gallerySubject = ['english', 'arabic', 'islamic', 'physics', 'math', 'social', 'chemistry', 'biology'].includes(subjectKey)
+      ? subjectKey
+      : 'math';
     const badgeLabel = isDynamic ? 'رسم تفاعلي مخصص SVG' : 'لوحة توضيحية معتمدة SVG';
     const formulaLabelMap = {
       english: '📘 القاعدة / الصيغة (Formula):',
@@ -2191,17 +2183,17 @@ window.InlineDiagramEngine = (() => {
             </div>
           </div>
           <div class="inline-svg-actions">
-            <button type="button" class="inline-svg-zoom-btn" onclick="${openAction}" style="color: ${meta.dark}; border-color: ${meta.border};">
+            <button type="button" class="inline-svg-zoom-btn" ${openAttrs} style="color: ${meta.dark}; border-color: ${meta.border};">
               🔍 تكبير
             </button>
             ${mode === 'tutor' ? `
-              <button type="button" class="inline-svg-zoom-btn" onclick="${galleryAction}" style="color: ${meta.dark}; border-color: ${meta.border};">
+              <button type="button" class="inline-svg-zoom-btn" data-action="open-diagrams-gallery" data-subject="${gallerySubject}" style="color: ${meta.dark}; border-color: ${meta.border};">
                 🎨 المعرض
               </button>
             ` : ''}
           </div>
         </div>
-        <div class="inline-svg-canvas" role="button" tabindex="0" onclick="${openAction}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openAction};}" title="انقر لتكبير وفحص الرسم التوضيحي">
+        <div class="inline-svg-canvas" role="button" tabindex="0" ${openAttrs} data-activate-keys="true" title="انقر لتكبير وفحص الرسم التوضيحي">
           ${scopedSvg}
         </div>
         ${diagram.formula ? `

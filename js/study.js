@@ -260,8 +260,8 @@ function applyStudyTreeFilter() {
           const sbTitle = firstSbMatchItem.getAttribute('data-lesson-title') || 'الدرس المطابق';
           jumpRows.push(`
             <div class="study-quick-jump-row">
-              <button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(sbLesId)}', 'student', ${pageInfo.pageNum})">📖 كتاب الطالب ص ${pageInfo.pageNum}: ${escapeHtml(sbTitle)}</button>
-              <button type="button" class="study-quick-jump-img-btn sb" onclick="openBookPageModal(${pageInfo.pageNum}, \`${escapeForAttribute(sbTitle)}\`, 'student', 3)" title="فتح صورة صفحة كتاب الطالب (${pageInfo.pageNum})" aria-label="فتح صورة صفحة كتاب الطالب">🖼️</button>
+              <button type="button" class="study-quick-jump-btn sb" data-action="jump-study-tree-lesson" data-lesson-id="${escapeForAttribute(sbLesId)}" data-book-type="student" data-page="${pageInfo.pageNum}">📖 كتاب الطالب ص ${pageInfo.pageNum}: ${escapeHtml(sbTitle)}</button>
+              <button type="button" class="study-quick-jump-img-btn sb" data-action="open-book-page-modal" data-page="${pageInfo.pageNum}" data-title="${escapeForAttribute(sbTitle)}" data-book-type="student" data-curr-id="3" title="فتح صورة صفحة كتاب الطالب (${pageInfo.pageNum})" aria-label="فتح صورة صفحة كتاب الطالب">🖼️</button>
             </div>
           `);
         }
@@ -270,8 +270,8 @@ function applyStudyTreeFilter() {
           const abTitle = firstAbMatchItem.getAttribute('data-lesson-title') || 'الدرس المطابق';
           jumpRows.push(`
             <div class="study-quick-jump-row">
-              <button type="button" class="study-quick-jump-btn ab" onclick="jumpToStudyTreeLesson('${escapeForAttribute(abLesId)}', 'activity', ${pageInfo.pageNum})">📝 كتاب النشاط ص ${pageInfo.pageNum}: ${escapeHtml(abTitle)}</button>
-              <button type="button" class="study-quick-jump-img-btn ab" onclick="openBookPageModal(${pageInfo.pageNum}, \`${escapeForAttribute(abTitle)}\`, 'activity', 3)" title="فتح صورة صفحة كتاب النشاط (${pageInfo.pageNum})" aria-label="فتح صورة صفحة كتاب النشاط">🖼️</button>
+              <button type="button" class="study-quick-jump-btn ab" data-action="jump-study-tree-lesson" data-lesson-id="${escapeForAttribute(abLesId)}" data-book-type="activity" data-page="${pageInfo.pageNum}">📝 كتاب النشاط ص ${pageInfo.pageNum}: ${escapeHtml(abTitle)}</button>
+              <button type="button" class="study-quick-jump-img-btn ab" data-action="open-book-page-modal" data-page="${pageInfo.pageNum}" data-title="${escapeForAttribute(abTitle)}" data-book-type="activity" data-curr-id="3" title="فتح صورة صفحة كتاب النشاط (${pageInfo.pageNum})" aria-label="فتح صورة صفحة كتاب النشاط">🖼️</button>
             </div>
           `);
         }
@@ -281,13 +281,13 @@ function applyStudyTreeFilter() {
         } else {
           const targetLesId = firstVisibleItem.getAttribute('data-lesson-id') || '';
           const targetTitle = firstVisibleItem.getAttribute('data-lesson-title') || 'الدرس المطابق في النظام';
-          quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(targetLesId)}')">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
+          quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" data-action="jump-study-tree-lesson" data-lesson-id="${escapeForAttribute(targetLesId)}">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
           quickBar.classList.remove('hidden');
         }
       } else {
         const targetLesId = firstVisibleItem.getAttribute('data-lesson-id') || '';
         const targetTitle = firstVisibleItem.getAttribute('data-lesson-title') || 'الدرس المطابق في النظام';
-        quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" onclick="jumpToStudyTreeLesson('${escapeForAttribute(targetLesId)}', 'student', ${pageInfo.pageNum})">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
+        quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn sb" data-action="jump-study-tree-lesson" data-lesson-id="${escapeForAttribute(targetLesId)}" data-book-type="student" data-page="${pageInfo.pageNum}">📖 فتح الدرس والشرح في النظام: ${escapeHtml(targetTitle)}</button>`;
         quickBar.classList.remove('hidden');
       }
     } else if (pageInfo && !firstVisibleItem) {
@@ -311,7 +311,7 @@ function applyStudyTreeFilter() {
         const fbId = fallbackItem.getAttribute('data-lesson-id') || '';
         const fbTitle = fallbackItem.getAttribute('data-lesson-title') || 'أول درس في المنهج';
         const fbBook = pageInfo.bookType === 'activity' ? 'activity' : 'student';
-        quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn ${fbBook === 'activity' ? 'ab' : 'sb'}" onclick="jumpToStudyTreeLesson('${escapeForAttribute(fbId)}', '${fbBook}', ${pageInfo.pageNum})">📖 الانتقال إلى أقرب موضوع في النظام: ${escapeHtml(fbTitle)}</button>`;
+        quickBar.innerHTML = `<button type="button" class="study-quick-jump-btn ${fbBook === 'activity' ? 'ab' : 'sb'}" data-action="jump-study-tree-lesson" data-lesson-id="${escapeForAttribute(fbId)}" data-book-type="${fbBook}" data-page="${pageInfo.pageNum}">📖 الانتقال إلى أقرب موضوع في النظام: ${escapeHtml(fbTitle)}</button>`;
         quickBar.classList.remove('hidden');
       } else {
         quickBar.innerHTML = '';
@@ -697,11 +697,11 @@ function renderEnglishSectionsHTML(ch, isEnCurr, chunkIdx) {
             ${titleStr ? `<span class="chunk-section-subtitle">${escapeHtml(titleStr)}</span>` : ''}
           </div>
           ${isEnCurr ? `
-            <button type="button" class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(secText)}\`, 'en')">
+            <button type="button" class="mini-listen-btn" data-action="speak-snippet" data-text="${escapeForAttribute(secText)}" data-lang="en">
               ${languageNote ? '🔊 استماع لنص الكتاب' : meta.btn}
             </button>
           ` : ''}
-          ${guided ? `<button type="button" class="ex-tutor-btn ex-tutor-hint-btn" onclick="askTutorForEnglishSection(${chunkIdx}, ${sectionIdx})">💡 تلميح للنشاط</button>` : ''}
+          ${guided ? `<button type="button" class="ex-tutor-btn ex-tutor-hint-btn" data-action="ask-tutor-en-section" data-chunk-idx="${chunkIdx}" data-section-idx="${sectionIdx}">💡 تلميح للنشاط</button>` : ''}
         </div>
         ${languageNote ? `<p class="english-language-note" dir="rtl">${escapeHtml(languageNote.summary)}</p>` : ''}
         <div class="chunk-content-text ${isReadable ? 'chunk-reading-body' : ''}" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${isLtr ? 'ltr' : 'rtl'}; text-align: ${isLtr ? 'left' : 'right'}; unicode-bidi: plaintext;">${formatted}</div>
@@ -904,65 +904,65 @@ async function renderCurrentLessonContent(currId, chapters) {
         </div>
         <div class="compact-lesson-actions">
           ${(!isEnCurr || pages.length > 0) ? `
-            <button type="button" class="btn btn-primary btn-sm" onclick="openBookPageModal(${pages[0] || 4}, \`${escapeForAttribute(lessonTitle)}\`, 'student')" style="font-size: 0.74rem; padding: 0.24rem 0.65rem;">
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-book-page-modal" data-page="${pages[0] || 4}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="student" style="font-size: 0.74rem; padding: 0.24rem 0.65rem;">
               🔍 فتح الكتاب (${pages[0] || 4})
             </button>
           ` : ''}
           ${hasActPages ? `
-            <button type="button" class="btn btn-sm" onclick="openBookPageModal(${actPages[0]}, \`${escapeForAttribute(lessonTitle)}\`, 'activity')" style="font-size: 0.74rem; padding: 0.24rem 0.65rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px; box-shadow: 0 1px 3px rgba(13,148,136,0.3);">
+            <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${actPages[0]}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="activity" style="font-size: 0.74rem; padding: 0.24rem 0.65rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px; box-shadow: 0 1px 3px rgba(13,148,136,0.3);">
               📝 كراس النشاط (${actPages.join(', ')})
             </button>
           ` : ''}
-          <button type="button" class="btn btn-ghost btn-sm" id="toggleVisualBtn" onclick="toggleMediaSection('lessonMediaVisualContainer')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem;">
+          <button type="button" class="btn btn-ghost btn-sm" id="toggleVisualBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" style="font-size: 0.74rem; padding: 0.24rem 0.6rem;">
             🎨 المعرض البصري
           </button>
           ${(appData.currentCurriculumId === 3 && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleEnglishDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'englishDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
+            <button type="button" class="btn btn-sm" id="toggleEnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="englishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
               📘 المخطط التفاعلي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 7 && window.getPhysicsDiagram && window.getPhysicsDiagram(activeLesson.id)) ? `
-            <button type="button" class="btn btn-sm" id="togglePhysicsDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'physicsDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(2,132,199,0.3);">
+            <button type="button" class="btn btn-sm" id="togglePhysicsDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="physicsDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(2,132,199,0.3);">
               🔬 الرسم التوضيحي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 8 && window.getMathDiagramsForLesson && window.getMathDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleMathDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'mathDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #7e22ce; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(126,34,206,0.3);">
+            <button type="button" class="btn btn-sm" id="toggleMathDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="mathDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #7e22ce; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(126,34,206,0.3);">
               📐 الرسم الهندسي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 10 && window.getChemistryDiagramsForLesson && window.getChemistryDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleChemistryDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'chemistryDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
+            <button type="button" class="btn btn-sm" id="toggleChemistryDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="chemistryDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
               🧪 الرسم التوضيحي
             </button>
           ` : ''}
           ${((appData.currentCurriculumId === 4 || appData.currentCurriculumId === 5) && window.getArabicDiagramsForLesson && window.getArabicDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleArabicDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'arabicDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
+            <button type="button" class="btn btn-sm" id="toggleArabicDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="arabicDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
               🖋️ المخطط النحوي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 6 && window.getIslamicDiagramsForLesson && window.getIslamicDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleIslamicDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'islamicDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #047857; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
+            <button type="button" class="btn btn-sm" id="toggleIslamicDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="islamicDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #047857; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
               🕌 المخطط التوضيحي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 9 && window.getSocialDiagramsForLesson && window.getSocialDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleSocialDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'socialDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0f766e; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
+            <button type="button" class="btn btn-sm" id="toggleSocialDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="socialDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0f766e; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
               🗺️ الخريطة التفاعلية
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 11 && window.getBiologyDiagramsForLesson && window.getBiologyDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleBiologyDiagramBtn" onclick="toggleMediaSection('lessonMediaVisualContainer', 'biologyDiagramSec')" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #16a34a; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
+            <button type="button" class="btn btn-sm" id="toggleBiologyDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="biologyDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #16a34a; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
               🧬 الرسم التوضيحي
             </button>
           ` : ''}
           ${((window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) || (!window.InteractiveAnatomyEngine && window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id))) ? `
-            <button type="button" class="btn btn-sm" id="scrollToLessonAnatomyBtn" onclick="(function(){ var host=document.getElementById('lessonAnatomyContainer'); var body=document.getElementById('lessonAnatomyMountBody'); var btn=document.getElementById('lessonAnatomyToggleBtn'); if(body && body.classList.contains('hidden')){ body.classList.remove('hidden'); if(btn){ btn.setAttribute('aria-expanded','true'); btn.innerHTML='🔽 طي المختبر'; } } if(host){ host.scrollIntoView({behavior:'smooth', block:'start'}); } })()" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: linear-gradient(135deg, #4338ca, #0284c7); color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 4px rgba(67,56,202,0.35);">
+            <button type="button" class="btn btn-sm" id="scrollToLessonAnatomyBtn" data-action="scroll-to-lesson-anatomy" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: linear-gradient(135deg, #4338ca, #0284c7); color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 4px rgba(67,56,202,0.35);">
               🧩 التشريح التفاعلي
             </button>
           ` : ''}
           ${(chunks || []).filter(ch => ch.exercises && ch.exercises.length > 0).length > 1 ? `
-            <button type="button" class="btn btn-sm" id="toggleAllChunkReviewSolsBtn" onclick="toggleAllReviewSolutionsInPage()" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 3px rgba(2,132,199,0.3); border-radius: 6px;">
+            <button type="button" class="btn btn-sm" id="toggleAllChunkReviewSolsBtn" data-action="toggle-all-review-solutions-in-page" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 3px rgba(2,132,199,0.3); border-radius: 6px;">
               🎯 إظهار كافة الحلول
             </button>
           ` : ''}
@@ -1055,7 +1055,7 @@ async function renderCurrentLessonContent(currId, chapters) {
             <span style="font-size: 0.82rem; font-weight: 800; color: #0d9488;">
               🎯 تمارين كتاب النشاط الرسمية والحلول النموذجية المعتمدة
             </span>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; font-weight: 700; background: white;">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; font-weight: 700; background: white;">
               👁️ إظهار / إخفاء جميع الحلول
             </button>
           </div>
@@ -1071,7 +1071,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ✨ حل نموذجي وزاري معتمد
               </span>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: ${isArP2 ? '#047857' : '#059669'}; border: 1px solid #a7f3d0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: ${isArP2 ? '#047857' : '#059669'}; border: 1px solid #a7f3d0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               👁️ إظهار / إخفاء كافة حلول التمرينات
             </button>
           </div>
@@ -1087,7 +1087,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ✨ حل نموذجي وزاري معتمد
               </span>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #7e22ce; border: 1px solid #d8b4fe; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #7e22ce; border: 1px solid #d8b4fe; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               👁️ إظهار / إخفاء كافة الحلول
             </button>
           </div>
@@ -1103,7 +1103,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ✨ حل نموذجي وزاري معتمد
               </span>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #92400e; border: 1px solid #fde68a; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #92400e; border: 1px solid #fde68a; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               👁️ إظهار / إخفاء كافة الحلول
             </button>
           </div>
@@ -1119,7 +1119,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ✨ حل نموذجي وزاري معتمد
               </span>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #065f46; border: 1px solid #a7f3d0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #065f46; border: 1px solid #a7f3d0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               👁️ إظهار / إخفاء كافة الحلول
             </button>
           </div>
@@ -1135,7 +1135,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ✨ حل نموذجي وزاري معتمد
               </span>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #15803d; border: 1px solid #86efac; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #15803d; border: 1px solid #86efac; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               👁️ إظهار / إخفاء كافة الحلول
             </button>
           </div>
@@ -1151,7 +1151,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ✨ حل نموذجي وزاري معتمد
               </span>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #0284c7; border: 1px solid #7dd3fc; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #0284c7; border: 1px solid #7dd3fc; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               👁️ إظهار / إخفاء كافة حلول المراجعة
             </button>
           </div>
@@ -1162,7 +1162,7 @@ async function renderCurrentLessonContent(currId, chapters) {
             <span style="font-size: 0.82rem; font-weight: 800; color: var(--slate-800);">
               🎯 الأسئلة والحلول النموذجية المعتمدة
             </span>
-            <button class="btn btn-secondary btn-sm" onclick="toggleAllActivitySolutions('${idx}')" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; font-weight: 700; background: white;">
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; font-weight: 700; background: white;">
               👁️ إظهار / إخفاء جميع الحلول
             </button>
           </div>
@@ -1244,13 +1244,13 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ` : ''}
                 ${qObj.q_ar ? `<div style="font-size: 0.76rem; color: var(--slate-500); margin-top: 0.15rem;">${useMathFmt ? formatPhysicsMath(qObj.q_ar) : qObj.q_ar}</div>` : ''}
                 <div class="ex-tutor-actions">
-                  <button type="button" class="ex-tutor-btn ex-tutor-hint-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'hint')">💡 تلميح</button>
-                  <button type="button" class="ex-tutor-btn ex-tutor-simplify-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'simplify')">🤖 بسّط الحل</button>
+                  <button type="button" class="ex-tutor-btn ex-tutor-hint-btn" data-action="ask-tutor-exercise" data-chunk-idx="${idx}" data-ex-idx="${exIdx}" data-q-idx="${qIdx}" data-mode="hint">💡 تلميح</button>
+                  <button type="button" class="ex-tutor-btn ex-tutor-simplify-btn" data-action="ask-tutor-exercise" data-chunk-idx="${idx}" data-ex-idx="${exIdx}" data-q-idx="${qIdx}" data-mode="simplify">🤖 بسّط الحل</button>
                 </div>
                 <div class="exam-model-answer-box hidden" id="sol_${exId}_${qIdx}" style="margin-top: 0.45rem; padding: 0.6rem 0.85rem; font-size: 0.85rem; border-left: 3.5px solid ${solBorderColor}; background: ${solBgColor}; border-radius: 6px;">
                   <div class="sol-tutor-header-row" style="color: ${solHeaderColor};">
                     <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span>✅</span> الحل النموذجي المعتمد والشرح:</span>
-                    <button type="button" class="sol-tutor-simplify-btn" onclick="if(typeof askTutorForExercise==='function') askTutorForExercise(${idx}, ${exIdx}, ${qIdx}, 'step_by_step')">🪜 فكّك الخطوات مع المعلم</button>
+                    <button type="button" class="sol-tutor-simplify-btn" data-action="ask-tutor-exercise" data-chunk-idx="${idx}" data-ex-idx="${exIdx}" data-q-idx="${qIdx}" data-mode="step_by_step">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
                   <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qTrimmed, aTrimmed, { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt }) : (useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed)}</div>
                   ${focusNote ? `<p class="exercise-focus-note"><strong>قاعدة هذا البند</strong> ${escapeHtml(focusNote)}</p>` : ''}
@@ -1275,11 +1275,11 @@ async function renderCurrentLessonContent(currId, chapters) {
                 ${ex.title_ar ? `<div style="font-size: 0.78rem; color: ${isBioCurr ? '#15803d' : (isChemCurr ? '#065f46' : (isSocCurr ? '#92400e' : (isArCurr ? '#059669' : (isMathCurr ? '#6b21a8' : 'var(--slate-500)'))))}; margin-top: 0.15rem; font-weight: 600;">${ex.title_ar}</div>` : ''}
               </div>
               <div style="display: flex; gap: 0.35rem; align-items: center;">
-                <button class="exam-toggle-sol-btn" id="btn_sol_${exId}" onclick="toggleActivityCardSolutions('${exId}', ${ex.questions ? ex.questions.length : 0})" ${isBioCurr ? 'style="background: #f0fdf4; color: #15803d; border: 1px solid #86efac;"' : (isChemCurr ? 'style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;"' : (isSocCurr ? 'style="background: #fffbeb; color: #92400e; border: 1px solid #fde68a;"' : (isArCurr ? 'style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;"' : (isMathCurr ? 'style="background: #faf5ff; color: #6b21a8; border: 1px solid #d8b4fe;"' : ''))))}>
+                <button class="exam-toggle-sol-btn" id="btn_sol_${exId}" data-action="toggle-activity-card-solutions" data-arg="${exId}" data-count="${ex.questions ? ex.questions.length : 0}" ${isBioCurr ? 'style="background: #f0fdf4; color: #15803d; border: 1px solid #86efac;"' : (isChemCurr ? 'style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;"' : (isSocCurr ? 'style="background: #fffbeb; color: #92400e; border: 1px solid #fde68a;"' : (isArCurr ? 'style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;"' : (isMathCurr ? 'style="background: #faf5ff; color: #6b21a8; border: 1px solid #d8b4fe;"' : ''))))}>
                   <span>👁️</span> إظهار الحل
                 </button>
                 ${isEnCurr ? `
-                  <button class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(ex.title + '. ' + (ex.questions || []).map(q => q.q).join(' '))}\`, 'en')">
+                  <button class="mini-listen-btn" data-action="speak-snippet" data-text="${escapeForAttribute(ex.title + '. ' + (ex.questions || []).map(q => q.q).join(' '))}" data-lang="en">
                     🔊 استماع
                   </button>
                 ` : ''}
@@ -1327,21 +1327,21 @@ async function renderCurrentLessonContent(currId, chapters) {
         const isMathDiag = did.startsWith('diag_math_') || cid === 8;
         const isPhysicsDiag = did.startsWith('diag_phy_') || cid === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === did));
         const themeCfg = isEnDiag
-          ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#3730a3', icon: '📘', diagTypeLabel: 'مخطط / بطاقة إنجليزية معتمدة', diagExplainLabel: '💡 الخلاصة اللغوية والتطبيقية: ', openModalFn: `openEnglishDiagramModal('${diag.id}')` }
+          ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#3730a3', icon: '📘', diagTypeLabel: 'مخطط / بطاقة إنجليزية معتمدة', diagExplainLabel: '💡 الخلاصة اللغوية والتطبيقية: ', openSubject: 'english' }
           : isSocDiag
-          ? { borderCol: '#0f766e', bgLight: '#f0fdfa', textDark: '#115e59', icon: '🗺️', diagTypeLabel: 'خريطة / لوحة تفاعلية معتمدة', diagExplainLabel: '💡 الخلاصة الجغرافية / التاريخية: ', openModalFn: `openSocialDiagramModal('${diag.id}')` }
+          ? { borderCol: '#0f766e', bgLight: '#f0fdfa', textDark: '#115e59', icon: '🗺️', diagTypeLabel: 'خريطة / لوحة تفاعلية معتمدة', diagExplainLabel: '💡 الخلاصة الجغرافية / التاريخية: ', openSubject: 'social' }
           : isIsDiag
-          ? { borderCol: '#047857', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🕌', diagTypeLabel: 'لوحة إسلامية وتجويدية معتمدة', diagExplainLabel: '💡 الخلاصة الشرعية المرافقة: ', openModalFn: `openIslamicDiagramModal('${diag.id}')` }
+          ? { borderCol: '#047857', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🕌', diagTypeLabel: 'لوحة إسلامية وتجويدية معتمدة', diagExplainLabel: '💡 الخلاصة الشرعية المرافقة: ', openSubject: 'islamic' }
           : isArDiag
-          ? { borderCol: '#b45309', bgLight: '#fffbeb', textDark: '#92400e', icon: '🖋️', diagTypeLabel: 'مخطط نحوي / إملائي معتمد', diagExplainLabel: '💡 الخلاصة النحوية المرافقة: ', openModalFn: `openArabicDiagramModal('${diag.id}')` }
+          ? { borderCol: '#b45309', bgLight: '#fffbeb', textDark: '#92400e', icon: '🖋️', diagTypeLabel: 'مخطط نحوي / إملائي معتمد', diagExplainLabel: '💡 الخلاصة النحوية المرافقة: ', openSubject: 'arabic' }
           : isMathDiag
-          ? { borderCol: '#7e22ce', bgLight: '#faf5ff', textDark: '#581c87', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية معتمدة', diagExplainLabel: '💡 الشرح الهندسي المرافق للرسم: ', openModalFn: `openMathDiagramModal('${diag.id}')` }
+          ? { borderCol: '#7e22ce', bgLight: '#faf5ff', textDark: '#581c87', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية معتمدة', diagExplainLabel: '💡 الشرح الهندسي المرافق للرسم: ', openSubject: 'math' }
           : isPhysicsDiag
-          ? { borderCol: '#0284c7', bgLight: '#f0f9ff', textDark: '#0369a1', icon: '⚛️', diagTypeLabel: 'لوحة توضيحية فيزيائية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openModalFn: `openPhysicsDiagramModal('${diag.id}')` }
+          ? { borderCol: '#0284c7', bgLight: '#f0f9ff', textDark: '#0369a1', icon: '⚛️', diagTypeLabel: 'لوحة توضيحية فيزيائية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'physics' }
           : isBioDiag
-          ? { borderCol: '#16a34a', bgLight: '#f0fdf4', textDark: '#166534', icon: '🧬', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openModalFn: `openBiologyDiagramModal('${diag.id}')` }
-          : { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🧪', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openModalFn: `openChemistryDiagramModal('${diag.id}')` };
-        const { borderCol, bgLight, textDark, icon, diagTypeLabel, diagExplainLabel, openModalFn } = themeCfg;
+          ? { borderCol: '#16a34a', bgLight: '#f0fdf4', textDark: '#166534', icon: '🧬', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'biology' }
+          : { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🧪', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'chemistry' };
+        const { borderCol, bgLight, textDark, icon, diagTypeLabel, diagExplainLabel, openSubject } = themeCfg;
         const scopedChunkSvg = window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg;
 
         chunkDiagramHtml = `
@@ -1354,11 +1354,11 @@ async function renderCurrentLessonContent(currId, chapters) {
                   <div style="font-size: 0.72rem; color: ${textDark}; font-weight: 700;">${diagTypeLabel} • ${diag.category}</div>
                 </div>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="${openModalFn}" style="font-size: 0.74rem; padding: 0.25rem 0.65rem; background: ${bgLight}; border: 1px solid ${borderCol}; color: ${textDark}; font-weight: 800; flex-shrink: 0;">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagram-modal" data-subject="${openSubject}" data-id="${diag.id}" style="font-size: 0.74rem; padding: 0.25rem 0.65rem; background: ${bgLight}; border: 1px solid ${borderCol}; color: ${textDark}; font-weight: 800; flex-shrink: 0;">
                 🔍 تكبير وفحص اللوحة التوضيحية
               </button>
             </div>
-            <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${openModalFn};}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer; min-width: 0; max-width: 100%; overflow: hidden;" onclick="${openModalFn}" title="انقر لتكبير وفحص اللوحة التوضيحية">
+            <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title)}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer; min-width: 0; max-width: 100%; overflow: hidden;" data-action="open-diagram-modal" data-subject="${openSubject}" data-id="${diag.id}" title="انقر لتكبير وفحص اللوحة التوضيحية">
               <div style="width: 100%; max-width: 650px; min-width: 0; overflow: hidden;">
                 ${scopedChunkSvg}
               </div>
@@ -1373,8 +1373,8 @@ async function renderCurrentLessonContent(currId, chapters) {
 
     const pageLabel = isActivity ? `كراس النشاط ص (${ch.activity_book_page || page})` : `كتاب الطالب ص (${page})`;
     const pageImgBtn = isActivity
-      ? `<button class="mini-listen-btn" style="background: #0d9488; color: #ffffff; font-weight: 700;" onclick="openBookPageModal(${ch.activity_book_page || page}, \`${escapeForAttribute(activeLesson.title)}\`, 'activity')">📝 صورة صفحة النشاط (${ch.activity_book_page || page})</button>`
-      : `<button class="mini-listen-btn" style="background: var(--slate-200); color: var(--slate-700);" onclick="openBookPageModal(${page}, \`${escapeForAttribute(activeLesson.title)}\`, 'student')">📖 صورة صفحة (${page})</button>`;
+      ? `<button class="mini-listen-btn" style="background: #0d9488; color: #ffffff; font-weight: 700;" data-action="open-book-page-modal" data-page="${ch.activity_book_page || page}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="activity">📝 صورة صفحة النشاط (${ch.activity_book_page || page})</button>`
+      : `<button class="mini-listen-btn" style="background: var(--slate-200); color: var(--slate-700);" data-action="open-book-page-modal" data-page="${page}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="student">📖 صورة صفحة (${page})</button>`;
 
     const chunkReadableText = isEnCurr ? getEnglishChunkReadableText(ch) : '';
     const hasReadableAudio = isEnCurr && !isActivity && /[a-zA-Z]{3,}/.test(chunkReadableText);
@@ -1392,12 +1392,12 @@ async function renderCurrentLessonContent(currId, chapters) {
         </div>
         <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
           ${canSimplifyChunk ? `
-            <button type="button" class="chunk-tutor-btn" onclick="if(typeof askTutorForChunk==='function') askTutorForChunk(${idx}, 'simplify')">
+            <button type="button" class="chunk-tutor-btn" data-action="ask-tutor-chunk" data-chunk-idx="${idx}" data-mode="simplify">
               🤖 بسّط الفقرة
             </button>
           ` : ''}
           ${hasReadableAudio ? `
-            <button class="mini-listen-btn" onclick="speakSnippet(\`${escapeForAttribute(chunkReadableText)}\`, 'en')">
+            <button class="mini-listen-btn" data-action="speak-snippet" data-text="${escapeForAttribute(chunkReadableText)}" data-lang="en">
               🔊 قراءة نصوص القطعة
             </button>
           ` : ''}
@@ -1423,13 +1423,13 @@ async function renderCurrentLessonContent(currId, chapters) {
         </div>
       </div>
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-        <button type="button" class="btn btn-primary" style="background: #4f46e5; font-size: 0.85rem; padding: 0.6rem 1.15rem; font-weight: 800; border-radius: 8px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);" onclick="openCustomQuizBuilder(${currId}, ${activeChapter.id})">
+        <button type="button" class="btn btn-primary" style="background: #4f46e5; font-size: 0.85rem; padding: 0.6rem 1.15rem; font-weight: 800; border-radius: 8px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);" data-action="open-custom-quiz-builder" data-curr-id="${currId}" data-chapter-id="${activeChapter.id}">
           🛠️ تخصيص وبدء اختبار الفصل
         </button>
-        <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.55rem 0.9rem; font-weight: 800; border-radius: 8px;" onclick="startChapterQuiz(${currId}, ${activeChapter.id})">
+        <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.55rem 0.9rem; font-weight: 800; border-radius: 8px;" data-action="start-chapter-quiz" data-curr-id="${currId}" data-chapter-id="${activeChapter.id}">
           ⚡ اختبار سريع (10 أسئلة)
         </button>
-        <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.55rem 0.9rem; font-weight: 800; border-radius: 8px; background: #ffffff; color: #3730a3; border-color: #a5b4fc;" onclick="openFlashcardsModal({ currId: ${currId}, chapterId: ${JSON.stringify(activeChapter.id)} })">
+        <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.55rem 0.9rem; font-weight: 800; border-radius: 8px; background: #ffffff; color: #3730a3; border-color: #a5b4fc;" data-action="open-flashcards" data-curr-id="${currId}" data-chapter-id="${escapeHtml(String(activeChapter.id))}">
           🗂️ بطاقات مراجعة الفصل (SRS)
         </button>
       </div>
@@ -1645,7 +1645,7 @@ function renderDigitalLibraryPage(lessonTitle = '') {
       if (missingDesc) missingDesc.innerText = 'تأكد من الاتصال بالإنترنت عند فتح الصفحة لأول مرة ليتم تخزينها محلياً، أو انتقل لقاعة المذاكرة لقراءة النص الكامل.';
       if (missingActions) {
         missingActions.innerHTML = `
-          <button type="button" class="btn btn-primary btn-sm" onclick="closeBookPageModal(); selectCurriculumForStudy(${currId}); scrollToStudyContent();">📚 الانتقال لقاعة المذاكرة</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="book-modal-goto-study" data-curr-id="${currId}">📚 الانتقال لقاعة المذاكرة</button>
         `;
       }
       missingNotice.classList.remove('hidden');
@@ -2059,12 +2059,12 @@ function renderGalleryDiagramCardsHtml(list, cfg) {
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
             <span style="font-size: 0.68rem; background: ${cfg.bgSoft}; color: ${cfg.dark}; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">لوحة متجهية تفاعلية</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="${cfg.openFn}('${diag.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: ${cfg.bgSoft}; border: 1px solid ${cfg.accent}; color: ${cfg.dark}; font-weight: 700;">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagram-modal" data-open-fn="${cfg.openFn}" data-id="${diag.id}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: ${cfg.bgSoft}; border: 1px solid ${cfg.accent}; color: ${cfg.dark}; font-weight: 700;">
               🔍 تكبير وفحص اللوحة
             </button>
           </div>
         </div>
-        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title || '')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${cfg.openFn}('${diag.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="${cfg.openFn}('${diag.id}')" title="انقر لتكبير وفحص اللوحة">
+        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(diag.title || '')}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" data-action="open-diagram-modal" data-open-fn="${cfg.openFn}" data-id="${diag.id}" title="انقر لتكبير وفحص اللوحة">
           <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
             ${scopedSvg}
           </div>
@@ -2135,52 +2135,52 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       <div style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap;">
         <span style="font-size: 0.72rem; color: var(--slate-500); margin-left: 0.25rem;">إعداد م. أسامة خليل هاشم</span>
         ${pages.length > 0 ? `
-          <button class="btn btn-secondary btn-sm" onclick="toggleMediaSection('bookPagesSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
+          <button class="btn btn-secondary btn-sm" data-action="toggle-media-section" data-target="bookPagesSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
             📖 صور الكتاب (${pages.join(', ')})
           </button>
         ` : ''}
         ${cardData ? `
-          <button class="btn btn-primary btn-sm" onclick="toggleMediaSection('topicCardSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: ${cardData.themeColor || 'var(--primary)'};">
+          <button class="btn btn-primary btn-sm" data-action="toggle-media-section" data-target="topicCardSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: ${cardData.themeColor || 'var(--primary)'};">
             ✨ بطاقة المفهوم المصورة
           </button>
         ` : ''}
         ${(isEnglish && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(lesson.id).length > 0) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('englishDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #4f46e5; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="englishDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #4f46e5; color: #ffffff; font-weight: 700;">
             📘 المخططات والبطاقات
           </button>
         ` : ''}
         ${(isPhysics && window.getPhysicsDiagram && window.getPhysicsDiagram(lesson.id)) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('physicsDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #0284c7; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="physicsDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #0284c7; color: #ffffff; font-weight: 700;">
             🔬 الرسم التوضيحي
           </button>
         ` : ''}
         ${(isMath && mathDiagramsList.length > 0) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('mathDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #7e22ce; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="mathDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #7e22ce; color: #ffffff; font-weight: 700;">
             📐 الرسوم الهندسية
           </button>
         ` : ''}
         ${(isChemistry && window.getChemistryDiagramsForLesson && window.getChemistryDiagramsForLesson(lesson.id).length > 0) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('chemistryDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #059669; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="chemistryDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #059669; color: #ffffff; font-weight: 700;">
             🧪 الرسوم التوضيحية
           </button>
         ` : ''}
         ${((isP1 || isP2) && window.getArabicDiagramsForLesson && window.getArabicDiagramsForLesson(lesson.id).length > 0) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('arabicDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #b45309; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="arabicDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #b45309; color: #ffffff; font-weight: 700;">
             🖋️ المخططات النحوية
           </button>
         ` : ''}
         ${(isIslamic && window.getIslamicDiagramsForLesson && window.getIslamicDiagramsForLesson(lesson.id).length > 0) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('islamicDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #047857; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="islamicDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #047857; color: #ffffff; font-weight: 700;">
             🕌 المخططات الإسلامية
           </button>
         ` : ''}
         ${(isSocial && window.getSocialDiagramsForLesson && window.getSocialDiagramsForLesson(lesson.id).length > 0) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('socialDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #0f766e; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="socialDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #0f766e; color: #ffffff; font-weight: 700;">
             🗺️ الخرائط والمخططات
           </button>
         ` : ''}
         ${(isBiology && window.getBiologyDiagram && window.getBiologyDiagram(lesson.id)) ? `
-          <button class="btn btn-sm" onclick="toggleMediaSection('biologyDiagramSec')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #16a34a; color: #ffffff; font-weight: 700;">
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="biologyDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #16a34a; color: #ffffff; font-weight: 700;">
             🧬 الرسوم التوضيحية
           </button>
         ` : ''}
@@ -2194,16 +2194,16 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   pages.forEach((p, idx) => {
     html += `
       <div ${idx === 0 ? 'id="bookPagesSec"' : ''} class="book-pages-media-card" style="background: white; border: 1px solid var(--slate-200); border-radius: 10px; padding: 0.6rem; display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-        <div class="lesson-thumb-clickable" role="button" tabindex="0" onclick="openBookPageModal(${p}, \`${escapeForAttribute(lesson.title)}\`, 'student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookPageModal(${p}, \`${escapeForAttribute(lesson.title)}\`, 'student');}" title="انقر لتكبير صفحة ${p}" aria-label="تكبير صفحة ${p}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid var(--slate-300);">
-          <img src="book_images/${imgFolder}page_${p}.webp" alt="صفحة ${p}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
+        <div class="lesson-thumb-clickable" role="button" tabindex="0" data-action="open-book-page-modal" data-page="${p}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="student" data-activate-keys="true" title="انقر لتكبير صفحة ${p}" aria-label="تكبير صفحة ${p}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid var(--slate-300);">
+          <img src="book_images/${imgFolder}page_${p}.webp" alt="صفحة ${p}" style="width: 100%; height: 100%; object-fit: cover;" data-fallback-src="icons/icon-192.png">
         </div>
         <div style="flex: 1;">
           <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
             <span class="badge" style="background: var(--primary-light); color: var(--primary); font-size: 0.7rem; font-weight: 700;">صفحة ${p}</span>
-            <span style="font-size: 0.72rem; color: var(--slate-500);">${bookLabel}</span>
+            <span style="font-size: 0.72rem; color: var(--slate-500);">${escapeHtml(bookLabel)}</span>
           </div>
-          <p style="font-size: 0.78rem; font-weight: 700; color: var(--slate-800); margin: 0 0 0.45rem 0; line-height: 1.3;">${lesson.title}</p>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openBookPageModal(${p}, \`${escapeForAttribute(lesson.title)}\`, 'student')" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; width: 100%;">
+          <p style="font-size: 0.78rem; font-weight: 700; color: var(--slate-800); margin: 0 0 0.45rem 0; line-height: 1.3;">${escapeHtml(lesson.title)}</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="open-book-page-modal" data-page="${p}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="student" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; width: 100%;">
             🔍 تكبير ومطالعة الصفحة
           </button>
         </div>
@@ -2216,8 +2216,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
     lesson.activity_book_pages.forEach((abP, abIdx) => {
       html += `
         <div ${abIdx === 0 ? 'id="activityBookPagesSec"' : ''} class="activity-book-media-card" style="background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.6rem; display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 1px 3px rgba(13,148,136,0.06);">
-          <div class="lesson-thumb-clickable" role="button" tabindex="0" onclick="openBookPageModal(${abP}, \`${escapeForAttribute(lesson.title)}\`, 'activity')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookPageModal(${abP}, \`${escapeForAttribute(lesson.title)}\`, 'activity');}" title="انقر لتكبير كراس النشاط ص ${abP}" aria-label="تكبير كراس النشاط صفحة ${abP}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid #5eead4;">
-            <img src="book_images/english_activity/page_${abP}.webp" alt="كراس النشاط ص ${abP}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='icons/icon-192.png'">
+          <div class="lesson-thumb-clickable" role="button" tabindex="0" data-action="open-book-page-modal" data-page="${abP}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="activity" data-activate-keys="true" title="انقر لتكبير كراس النشاط ص ${abP}" aria-label="تكبير كراس النشاط صفحة ${abP}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid #5eead4;">
+            <img src="book_images/english_activity/page_${abP}.webp" alt="كراس النشاط ص ${abP}" style="width: 100%; height: 100%; object-fit: cover;" data-fallback-src="icons/icon-192.png">
           </div>
           <div style="flex: 1;">
             <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
@@ -2225,7 +2225,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
               <span style="font-size: 0.72rem; color: #0d9488; font-weight: 700;">Activity Book</span>
             </div>
             <p style="font-size: 0.78rem; font-weight: 700; color: var(--slate-800); margin: 0 0 0.45rem 0; line-height: 1.3;">تمارين وتطبيقات الدرس</p>
-            <button type="button" class="btn btn-sm" onclick="openBookPageModal(${abP}, \`${escapeForAttribute(lesson.title)}\`, 'activity')" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; width: 100%; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px;">
+            <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${abP}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="activity" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; width: 100%; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px;">
               🔍 تكبير ومطالعة النشاط
             </button>
           </div>
@@ -2251,14 +2251,14 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             <span class="badge" style="background: #e0f2fe; color: #0369a1; font-size: 0.7rem; font-weight: 800;">
               رسم فيزيائي دقيق
             </span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openPhysicsDiagramModal('${physDiagram.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #f0f9ff; border: 1px solid #bae6fd; color: #0284c7; font-weight: 700;">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagram-modal" data-subject="physics" data-id="${physDiagram.id}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #f0f9ff; border: 1px solid #bae6fd; color: #0284c7; font-weight: 700;">
               🔍 تكبير وفحص الرسم
             </button>
           </div>
         </div>
 
         <!-- SVG Container -->
-        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(physDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhysicsDiagramModal('${physDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openPhysicsDiagramModal('${physDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(physDiagram.title)}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" data-action="open-diagram-modal" data-subject="physics" data-id="${physDiagram.id}" title="انقر لتكبير وفحص الرسم التوضيحي">
           <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
             ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(physDiagram.svg) : physDiagram.svg}
           </div>
@@ -2305,14 +2305,14 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             </div>
             <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
               <span style="font-size: 0.68rem; background: #dcfce7; color: #166534; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">رسم متجهي دقيق</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openBiologyDiagramModal('${bioDiagram.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-weight: 700;">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagram-modal" data-subject="biology" data-id="${bioDiagram.id}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-weight: 700;">
                 🔍 تكبير وفحص الرسم
               </button>
             </div>
           </div>
 
           <!-- SVG Container -->
-          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(bioDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBiologyDiagramModal('${bioDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openBiologyDiagramModal('${bioDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(bioDiagram.title)}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" data-action="open-diagram-modal" data-subject="biology" data-id="${bioDiagram.id}" title="انقر لتكبير وفحص الرسم التوضيحي">
             <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
               ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(bioDiagram.svg) : bioDiagram.svg}
             </div>
@@ -2362,14 +2362,14 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             <span class="badge" style="background: #ecfdf5; color: #065f46; font-size: 0.7rem; font-weight: 800;">
               رسم كيميائي متجهي دقيق
             </span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openChemistryDiagramModal('${chemDiagram.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; font-weight: 700;">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagram-modal" data-subject="chemistry" data-id="${chemDiagram.id}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; font-weight: 700;">
               🔍 تكبير وفحص الرسم
             </button>
           </div>
         </div>
 
         <!-- SVG Container -->
-        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(chemDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChemistryDiagramModal('${chemDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openChemistryDiagramModal('${chemDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+        <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(chemDiagram.title)}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" data-action="open-diagram-modal" data-subject="chemistry" data-id="${chemDiagram.id}" title="انقر لتكبير وفحص الرسم التوضيحي">
           <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
             ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(chemDiagram.svg) : chemDiagram.svg}
           </div>
@@ -2415,13 +2415,13 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             </div>
             <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
               <span style="font-size: 0.68rem; background: #f3e8ff; color: #581c87; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">رسم متجهي دقيق</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openMathDiagramModal('${mathDiagram.id}')" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #faf5ff; border: 1px solid #d8b4fe; color: #7e22ce; font-weight: 700;">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagram-modal" data-subject="math" data-id="${mathDiagram.id}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #faf5ff; border: 1px solid #d8b4fe; color: #7e22ce; font-weight: 700;">
                 🔍 تكبير وفحص الرسم
               </button>
             </div>
           </div>
 
-          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(mathDiagram.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMathDiagramModal('${mathDiagram.id}');}" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" onclick="openMathDiagramModal('${mathDiagram.id}')" title="انقر لتكبير وفحص الرسم التوضيحي">
+          <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeForAttribute(mathDiagram.title)}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; cursor: pointer; padding: 0.4rem; min-width: 0; max-width: 100%;" data-action="open-diagram-modal" data-subject="math" data-id="${mathDiagram.id}" title="انقر لتكبير وفحص الرسم التوضيحي">
             <div style="width: 100%; max-width: 680px; min-width: 0; overflow: hidden;">
               ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(mathDiagram.svg) : mathDiagram.svg}
             </div>
@@ -2587,16 +2587,17 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
 function formatTextHighlights(text, highlightEnglish = true) {
   if (!text) return '';
   // تنقية النص من الرموز والتشكيلات المركبة غير المتوافقة مع خطوط العرض (مثل سهم المتجهات U+20D7)
-  const clean = text.replace(/\u20d7/g, '');
+  let clean = String(text).replace(/\u20d7/g, '');
+  if (typeof window !== 'undefined' && window.SecurityUtils && typeof window.SecurityUtils.sanitizeHtml === 'function') {
+    clean = window.SecurityUtils.sanitizeHtml(clean);
+  }
   if (!highlightEnglish) return clean;
-  // إبراز الكلمات المفتاحية النحوية بأسلوب جمالي
-  return clean
-    .replace(/\b(Possessive 's'|A school magazine|article|cover|edit|editor|print|printer|report|reporter|for|since|used to|should|shouldn't|too much|too many|a few|a little|a lot of|headache|stomach ache|toothache|earache|painkiller|dentist|appendicitis|limerick|limericks|Stonehenge|healthy|unfit|exercise|regularly|fried|grilled|baked|boiled|starters|desserts|curry|marshmallow|marshmallows|ambulance|must|mustn't|play|go|do|passive|be going to)\b/gi, 
+  // إبراز الكلمات المفتاحية النحوية بأسلوب جمالي دون المساس بسمات HTML
+  return clean.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, txt) => {
+    if (tag) return tag;
+    return txt.replace(/\b(Possessive 's'|A school magazine|article|cover|edit|editor|print|printer|report|reporter|for|since|used to|should|shouldn't|too much|too many|a few|a little|a lot of|headache|stomach ache|toothache|earache|painkiller|dentist|appendicitis|limerick|limericks|Stonehenge|healthy|unfit|exercise|regularly|fried|grilled|baked|boiled|starters|desserts|curry|marshmallow|marshmallows|ambulance|must|mustn't|play|go|do|passive|be going to)\b/gi,
       '<span style="background: #fef3c7; color: #92400e; font-weight: 700; padding: 0.05rem 0.25rem; border-radius: 3px;">$1</span>');
-}
-
-function escapeForAttribute(str) {
-  return (str || '').replace(/"/g, '&quot;').replace(/`/g, '\\`').replace(/\n/g, ' ');
+  });
 }
 
 // تنبيه القواعد المرتبطة بالدرس

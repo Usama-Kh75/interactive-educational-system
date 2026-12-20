@@ -433,7 +433,7 @@ function renderQuizQuestions() {
           <span id="q-status-badge-${q.id}" style="font-size: 0.72rem; font-weight: 700; color: var(--slate-400);">لم يُجب بعد</span>
         </div>
         ${!isArabicText ? `
-          <button type="button" class="mini-listen-btn" onclick="speakQuizQuestion(${q.id})" style="font-size: 0.72rem; padding: 0.2rem 0.6rem;" title="استمع للسؤال باللغة الإنجليزية">
+          <button type="button" class="mini-listen-btn" data-action="speak-quiz-question" data-arg="${q.id}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem;" title="استمع للسؤال باللغة الإنجليزية">
             🔊 استمع للسؤال
           </button>
         ` : ''}
@@ -452,7 +452,7 @@ function renderQuizQuestions() {
 
       <div class="options-group">
         ${q.options.map((opt, optIdx) => `
-          <button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}" onclick="selectQuizAnswer(${q.id}, ${optIdx})" style="direction: ${textDir}; text-align: ${textAlign}; font-size: 0.88rem; font-weight: 600;">
+          <button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}" data-action="select-quiz-answer" data-qid="${q.id}" data-opt-idx="${optIdx}" style="direction: ${textDir}; text-align: ${textAlign}; font-size: 0.88rem; font-weight: 600;">
             <span style="display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: rgba(0,0,0,0.06); font-size: 0.72rem; font-weight: 800; margin-left: 0.5rem; margin-right: 0.5rem;">
               ${optionLetters[optIdx] || String.fromCharCode(65 + optIdx)}
             </span>
@@ -834,7 +834,7 @@ function submitQuiz(restoring = false) {
             const barWidth = accPct !== null ? accPct : 0;
             const lessonIdLiteral = Number(t.lessonId);
             const reviewBtn = Number.isSafeInteger(lessonIdLiteral) && lessonIdLiteral > 0
-              ? `<button type="button" class="btn btn-secondary btn-sm quiz-topic-review-btn" onclick="openLessonForReview(${currentQuizMeta.currId}, ${lessonIdLiteral})">📖 مراجعة الدرس</button>`
+              ? `<button type="button" class="btn btn-secondary btn-sm quiz-topic-review-btn" data-action="open-lesson-for-review" data-curr-id="${currentQuizMeta.currId}" data-lesson-id="${lessonIdLiteral}">📖 مراجعة الدرس</button>`
               : '';
             return `
               <div class="quiz-topic-row tier-${tier}">
