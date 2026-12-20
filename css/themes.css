@@ -1573,6 +1573,17 @@ html[data-theme="dark"] .header-flashcards-btn {
   border-color: #4f46e5;
 }
 
+@media (max-width: 768px) {
+  html[data-theme="dark"] .header-anatomy-btn,
+  html[data-theme="dark"] .header-flashcards-btn,
+  html[data-theme="dark"] .header-utility-capsule .header-theme-btn,
+  html[data-theme="dark"] .header-utility-capsule .header-tool-icon-btn {
+    background: var(--surface);
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+}
+
 html[data-theme="dark"] .fc-modal-header {
   background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
   border-bottom-color: #334155;
@@ -1712,14 +1723,12 @@ html[data-contrast="high"] mark.ans-blank-highlight {
   html[data-theme="dark"] .filter-bar-card,
   html[data-theme="dark"] .settings-card-panel,
   html[data-theme="dark"] .settings-updates-card,
-  html[data-theme="dark"] .settings-version-note,
   html[data-theme="dark"] .book-page-missing-notice,
   html[data-theme="dark"] .btn-review-book {
     background: var(--surface-elevated);
     border-color: var(--border-default);
     color: var(--text-secondary);
   }
-  html[data-theme="dark"] .settings-version-box,
   html[data-theme="dark"] .quiz-progress-box,
   html[data-theme="dark"] .unified-review-header-bar,
   html[data-theme="dark"] .diagram-viewer-svg-wrap,
@@ -1828,7 +1837,6 @@ html[data-contrast="high"] mark.ans-blank-highlight {
 @media screen {
   html[data-theme="dark"] .settings-desc-sm,
   html[data-theme="dark"] .settings-desc-md,
-  html[data-theme="dark"] .settings-version-note-text,
   html[data-theme="dark"] .modal-dropzone-text,
   html[data-theme="dark"] .book-missing-desc,
   html[data-theme="dark"] .studio-field-lbl,

@@ -63,7 +63,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.32 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.33 ✨</span></h1>
           <p class="brand-author">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -1012,7 +1012,7 @@
           يمكنك تصدير كافة المناهج والأسئلة كملف JSON محلي لاستعادتها في أي وقت دون فقدان أي بيانات.
         </p>
 
-        <div class="u-flex-wrap u-gap-md">
+        <div class="u-flex-wrap u-gap-md settings-backup-actions">
           <button type="button" class="btn btn-secondary btn-sm" data-action="export-backup">
             💾 تصدير نسخة احتياطية
           </button>
@@ -1024,31 +1024,24 @@
 
         <hr class="settings-divider">
 
-        <!-- بطاقة معلومات الإصدار والتحديثات الحية الفورية -->
+        <!-- بطاقة تحديثات النظام الحية -->
         <div class="settings-updates-card">
-          <div class="u-flex-between u-mb-sm">
-            <div class="u-flex u-gap-sm">
-              <span class="u-icon-md">🔄</span>
-              <div>
-                <h4 class="settings-card-title">معلومات الإصدار والتحديثات الحية (Live Updates)</h4>
-                <div class="settings-card-sub">التحقق التلقائي واليدوي من توفر إصدارات جديدة واستعراض سجل المزايا</div>
-              </div>
+          <div class="settings-updates-head">
+            <div class="settings-updates-title-row">
+              <span class="settings-updates-icon" aria-hidden="true">🔄</span>
+              <h4 class="settings-card-title">تحديثات النظام الحية</h4>
             </div>
-            <span class="version-badge settings-version-badge-lg" id="settingsVersionBadge">v7.8.32</span>
           </div>
+          <div class="settings-card-sub settings-updates-sub">التحقق التلقائي واليدوي من توفر إصدارات جديدة للنظام</div>
 
           <p class="settings-desc-md">
-            يتميز النظام التعليمي التفاعلي بالقدرة على الكشف التلقائي عن التحديثات عند اتصالك بالإنترنت ونشر إصدارات جديدة، كما يمكنك فحص التحديثات يدوياً في أي وقت للاطلاع على أحدث المزايا وسجل التطوير المستمر.
+            يتميز النظام التعليمي التفاعلي بالقدرة على الكشف التلقائي عن التحديثات عند اتصالك بالإنترنت، كما يمكنك فحص التحديثات يدوياً في أي وقت.
           </p>
 
-          <div class="u-flex-wrap u-gap-md">
-            <button type="button" class="btn btn-primary" data-action="check-system-update" data-arg="true">
+          <div class="settings-updates-actions">
+            <button type="button" class="btn btn-primary settings-update-check-btn" data-action="check-system-update" data-arg="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
               فحص التحديثات الآن
-            </button>
-            <button type="button" class="btn btn-secondary" data-action="show-whats-new">
-              <span>💡</span>
-              استعراض ما الجديد في النظام
             </button>
             <span id="updateCheckStatus" class="settings-update-status" aria-live="polite"></span>
           </div>
@@ -1065,7 +1058,6 @@
       <div class="footer-brand">
         <span class="footer-dot"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v7.8.32</span>
       </div>
       <div class="footer-author-pill">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1582,7 +1574,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.32</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.33</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" data-action="dismiss-update-banner" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1610,13 +1602,13 @@
         <button type="button" class="whatsnew-close-btn" data-action="close-whats-new" aria-label="إغلاق نافذة ما الجديد" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.32؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.33؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.32</span>
+          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.33</span>
         </div>
       </div>
 
