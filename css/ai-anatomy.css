@@ -1177,31 +1177,6 @@ html[data-reduced-motion="true"] .anat-wiggle {
   border-color: #6366f1;
 }
 
-@media (max-width: 768px) {
-  .header-anatomy-btn {
-    display: none !important;
-  }
-}
-
-.portal-home-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-}
-
-.portal-anatomy-hub-btn {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  font-weight: 900;
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
-}
-
-.portal-anatomy-hub-btn:hover {
-  filter: brightness(1.06);
-}
-
 .anatomy-hub-toolbar {
   display: flex;
   flex-direction: column;

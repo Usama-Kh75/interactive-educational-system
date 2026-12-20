@@ -1647,7 +1647,7 @@ function renderStudySubjectTools(currId) {
   }
   // عرض أزرار الأدوات المتخصصة للمادة (المراجعات، الأطلس، الكتاب) داخل شريط سياق قاعة المذاكرة
   const relevant = cfg.actions.filter(a =>
-    a && a.action && a.action !== 'switch-tab' && a.action !== 'open-subject-grammar' && a.action !== 'open-subject-exams' && a.action !== 'open-past-exams-tab'
+    a && a.action && a.action !== 'switch-tab' && a.action !== 'open-subject-grammar' && a.action !== 'open-subject-exams' && a.action !== 'open-past-exams-tab' && a.action !== 'open-digital-library-reader'
   );
   strip.innerHTML = relevant.map(act => `
     <button type="button" class="btn btn-ghost btn-sm study-tool-pill" data-action="${act.action}"${act.arg !== undefined ? ` data-arg="${escapeHtml(String(act.arg))}"` : ''}${act.arg2 !== undefined ? ` data-arg2="${escapeHtml(String(act.arg2))}"` : ''}${act.arg3 !== undefined ? ` data-arg3="${escapeHtml(String(act.arg3))}"` : ''} title="${escapeHtml(act.title || act.label)}">
@@ -2120,10 +2120,10 @@ window.DailyPlanManager = (() => {
     const badge = document.getElementById('homeDailyPlanBadge');
     if (!badge) return;
     if (count > 0) {
-      badge.textContent = String(count);
+      badge.textContent = count === 1 ? 'مهمة واحدة اليوم' : `${count} مهام اليوم`;
       badge.classList.remove('hidden');
     } else {
-      badge.textContent = '0';
+      badge.textContent = '';
       badge.classList.add('hidden');
     }
   }

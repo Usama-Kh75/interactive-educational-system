@@ -925,7 +925,7 @@ window.FlashcardsEngine = (() => {
 
   function syncDueBadges() {
     const { totalDue } = countTotalDueAcrossStorage();
-    const badgeIds = ['headerFlashcardsDueBadge', 'homeFlashcardsDueBadge'];
+    const badgeIds = ['headerFlashcardsDueBadge'];
     badgeIds.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;

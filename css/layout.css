@@ -221,17 +221,6 @@ main {
   }
 }
 
-.mobile-header-actions {
-  display: none;
-}
-
-.mobile-icon-btn {
-  padding: 0.35rem 0.55rem;
-  min-width: 38px;
-  min-height: 38px;
-  font-size: 1rem;
-}
-
 .grammar-search-wrap {
   width: min(100%, 340px);
 }
@@ -251,12 +240,6 @@ main {
   gap: 0.35rem;
   font-weight: 800;
   min-height: 34px;
-}
-
-@media (max-width: 768px) {
-  .header-theme-btn {
-    display: none !important;
-  }
 }
 
 
@@ -406,8 +389,7 @@ main {
 
 @media (max-width: 1240px) and (min-width: 1121px) {
   #systemStatusBadge,
-  .header-anatomy-btn > span:not([aria-hidden]),
-  .header-flashcards-btn > span:not([aria-hidden]):not(.fc-due-pill) {
+  .header-action-label {
     display: none;
   }
   .brand-icon {
@@ -425,9 +407,21 @@ main {
 }
 
 @media (max-width: 1120px) {
-  .header-quick-portals,
-  .header-tool-icon-btn {
+  .header-quick-portals {
     display: none !important;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 769px) {
+  .kbd-hint,
+  .header-search-label,
+  .header-theme-label,
+  .header-action-label,
+  #systemStatusText {
+    display: none;
+  }
+  .status-badge {
+    padding: 0.34rem;
   }
 }
 
@@ -578,12 +572,6 @@ main {
   background: var(--primary-light);
   border-color: #c7d2fe;
   color: var(--primary);
-}
-
-@media (max-width: 768px) {
-  .header-utility-capsule {
-    display: none !important;
-  }
 }
 
 .study-sidebar-footer-actions {

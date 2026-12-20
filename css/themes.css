@@ -1857,12 +1857,6 @@ html[data-contrast="high"] mark.ans-blank-highlight {
     border-color: var(--border-default);
   }
 
-  html[data-theme="dark"] .portal-daily-plan-btn {
-    background: var(--primary-light);
-    color: #c7d2fe;
-    border-color: var(--primary-border);
-  }
-
   html[data-theme="dark"] .dp-task-title,
   html[data-theme="dark"] .dp-task-todo,
   html[data-theme="dark"] .dp-sublist-name,

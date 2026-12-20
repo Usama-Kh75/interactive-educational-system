@@ -63,7 +63,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.31 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.32 ✨</span></h1>
           <p class="brand-author">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -106,13 +106,13 @@
         <!-- زر مختبر المنظومات التفاعلية الموحّد -->
         <button type="button" class="btn btn-secondary btn-sm header-anatomy-btn" id="headerAnatomyHubBtn" data-action="open-anatomy-hub" aria-label="مختبر المنظومات التفاعلية الشامل" title="مختبر المنظومات التفاعلية للمواد الثماني">
           <span aria-hidden="true">🧩</span>
-          <span>المنظومات</span>
+          <span class="header-action-label">المنظومات</span>
         </button>
 
         <!-- زر بطاقات المراجعة الذكية بالتكرار المتباعد -->
         <button type="button" class="btn btn-secondary btn-sm header-flashcards-btn" id="headerFlashcardsBtn" data-action="open-flashcards" aria-label="بطاقات المراجعة الذكية بالتكرار المتباعد" title="بطاقات المراجعة الذكية (التكرار المتباعد أوفلاين)">
           <span aria-hidden="true">🗂️</span>
-          <span>البطاقات</span>
+          <span class="header-action-label">البطاقات</span>
           <span id="headerFlashcardsDueBadge" class="fc-due-pill hidden">0</span>
         </button>
 
@@ -131,15 +131,6 @@
           <button type="button" class="btn btn-secondary btn-sm header-tool-icon-btn" id="tabBtn-settings" data-action="nav-settings" aria-label="الإعدادات" title="الإعدادات وإمكانية الوصول">
             <span aria-hidden="true">⚙️</span>
           </button>
-        </div>
-
-        <!-- أزرار سريعة مصغرة للجوال -->
-        <div class="mobile-header-actions">
-          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" data-action="open-flashcards" aria-label="بطاقات المراجعة الذكية" title="بطاقات المراجعة الذكية">🗂️</button>
-          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" data-action="open-anatomy-hub" aria-label="مختبر المنظومات التفاعلية" title="مختبر المنظومات التفاعلية">🧩</button>
-          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" id="mobileThemeToggleBtn" data-action="toggle-theme-quick" aria-pressed="false" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي / النهاري">🌙</button>
-          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" data-action="open-reports-center" data-arg="progress" aria-label="مركز التقارير" title="التقارير">📊</button>
-          <button type="button" class="btn btn-secondary btn-sm mobile-icon-btn" data-action="nav-settings" aria-label="الإعدادات وإمكانية الوصول" title="الإعدادات">⚙️</button>
         </div>
 
         <!-- زر إيقاف الصوت السريع الطارئ (يظهر أثناء القراءة فقط) -->
@@ -189,20 +180,6 @@
           </div>
           <h2>اختر بوابتك التعليمية للانطلاق</h2>
           <p>انقر على أي صورة أدناه لتنساب أمامك المناهج والمواد بحركة متناغمة، ثم اختر مادتك للتركيز الكامل دون تشتيت.</p>
-        </div>
-        <div class="portal-home-header-actions">
-          <button type="button" class="btn btn-sm portal-daily-plan-btn" id="homeDailyPlanJumpBtn" data-action="daily-plan-focus">
-            <span>📅</span> خطتي اليومية <span id="homeDailyPlanBadge" class="dp-header-pill hidden">0</span>
-          </button>
-          <button type="button" class="btn btn-sm portal-flashcards-btn" data-action="open-flashcards">
-            <span>🗂️</span> بطاقات المراجعة الذكية <span id="homeFlashcardsDueBadge" class="fc-due-pill hidden">0</span>
-          </button>
-          <button type="button" class="btn btn-sm portal-anatomy-hub-btn" data-action="open-anatomy-hub">
-            <span>🧩</span> مختبر المنظومات التفاعلية (14)
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm portal-reports-btn" data-action="open-reports-center" data-arg="progress">
-            <span>📊</span> مركز التقارير والتصدير
-          </button>
         </div>
       </div>
 
@@ -292,7 +269,10 @@
           <button type="button" class="portal-card" id="portalCard-plan" data-portal="plan" aria-controls="dailyPlanSection" aria-expanded="false" data-action="daily-plan-focus">
             <img src="./book_images/atmosphere_daily_plan.webp" alt="" loading="eager">
             <div class="portal-card-scrim" aria-hidden="true"></div>
-            <div class="portal-card-top"><span class="portal-card-chip-icon" aria-hidden="true">📅</span></div>
+            <div class="portal-card-top">
+              <span id="homeDailyPlanBadge" class="portal-card-badge hidden"></span>
+              <span class="portal-card-chip-icon" aria-hidden="true">📅</span>
+            </div>
             <div class="portal-card-bottom">
               <h3>خطتي اليومية</h3>
               <p id="dailyPlanPortalSummary"></p>
@@ -1020,7 +1000,6 @@
 
           <div class="u-flex-wrap u-gap-sm">
             <button type="button" class="btn btn-primary btn-sm" data-action="save-student-profile-settings">💾 حفظ بيانات الطالب</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-action="open-reports-center" data-arg="progress">📊 فتح مركز التقارير</button>
             <button type="button" class="btn btn-secondary btn-sm" data-action="open-reports-center" data-arg="audit">🔍 تقرير مقارنة المناهج</button>
             <button type="button" class="btn btn-secondary btn-sm u-text-danger" data-action="clear-student-progress">🗑️ مسح سجل التقدم</button>
           </div>
@@ -1045,19 +1024,19 @@
 
         <hr class="settings-divider">
 
-        <!-- بطاقة إدارة التحديثات الحية الفورية -->
+        <!-- بطاقة معلومات الإصدار والتحديثات الحية الفورية -->
         <div class="settings-updates-card">
           <div class="u-flex-between u-mb-sm">
             <div class="u-flex u-gap-sm">
               <span class="u-icon-md">🔄</span>
               <div>
-                <h4 class="settings-card-title">مركز تحديثات النظام الفوري (Live Updates)</h4>
-                <div class="settings-card-sub">التحقق التلقائي واليدوي من توفر إصدارات جديدة لنظامك</div>
+                <h4 class="settings-card-title">معلومات الإصدار والتحديثات الحية (Live Updates)</h4>
+                <div class="settings-card-sub">التحقق التلقائي واليدوي من توفر إصدارات جديدة واستعراض سجل المزايا</div>
               </div>
             </div>
-            <span class="version-badge settings-version-badge-lg" id="settingsVersionBadge2">الإصدار الحالي: v7.8.31</span>
+            <span class="version-badge settings-version-badge-lg" id="settingsVersionBadge">v7.8.32</span>
           </div>
-          
+
           <p class="settings-desc-md">
             يتميز النظام التعليمي التفاعلي بالقدرة على الكشف التلقائي عن التحديثات عند اتصالك بالإنترنت ونشر إصدارات جديدة، كما يمكنك فحص التحديثات يدوياً في أي وقت للاطلاع على أحدث المزايا وسجل التطوير المستمر.
           </p>
@@ -1075,29 +1054,6 @@
           </div>
         </div>
 
-        <!-- بطاقة إصدار النظام وسجل التحديثات -->
-        <h3 class="settings-section-h3">معلومات الإصدار وسجل الإضافات</h3>
-        <div class="settings-version-box">
-          <div class="u-flex-between u-mb-xs">
-            <span class="u-font-bold">الإصدار الحالي للنظام:</span>
-            <span class="version-badge" id="settingsVersionBadge">v7.8.31</span>
-          </div>
-          <div class="u-flex-between u-mb-sm u-text-muted">
-            <span>المهندس المعد للنظام:</span>
-            <strong class="u-text-primary">إعداد المهندس أسامة خليل هاشم</strong>
-          </div>
-          
-          <div class="settings-version-note">
-            <div class="settings-version-note-text">
-              <strong class="u-text-primary">آخر تحديث (v7.8.4):</strong> المرحلة 4 من التحسين الهيكلي: تفكيك الأنماط إلى 9 وحدات CSS معيارية مع متغيرات التصميم، تقليل !important والأنماط المضمّنة، وإصلاح تكرار زر التحديث.</div>
-            <div>
-              <button type="button" class="btn btn-secondary btn-sm" data-action="show-whats-new">
-                📜 عرض أبرز مزايا وإضافات النظام (ما الجديد؟)
-              </button>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -1109,7 +1065,7 @@
       <div class="footer-brand">
         <span class="footer-dot"></span>
         <span>النظام التعليمي التفاعلي</span>
-        <span class="version-badge" id="footerVersionBadge">v7.8.31</span>
+        <span class="version-badge" id="footerVersionBadge">v7.8.32</span>
       </div>
       <div class="footer-author-pill">
         ✨ إعداد وتطوير: المهندس أسامة خليل هاشم
@@ -1626,7 +1582,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.31</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.32</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" data-action="dismiss-update-banner" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1654,13 +1610,13 @@
         <button type="button" class="whatsnew-close-btn" data-action="close-whats-new" aria-label="إغلاق نافذة ما الجديد" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.31؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.32؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.31</span>
+          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.32</span>
         </div>
       </div>
 

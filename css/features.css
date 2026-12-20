@@ -800,7 +800,7 @@ svg {
 
   #mainHeaderNavTabs,
   #systemStatusBadge,
-  .header-flashcards-btn {
+  .header-search-btn {
     display: none !important;
   }
 
@@ -810,19 +810,36 @@ svg {
     gap: 0.35rem;
   }
 
-  .kbd-hint {
+  .kbd-hint,
+  .header-action-label,
+  .header-theme-label {
     display: none;
   }
 
-  .mobile-header-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
+  .header-utility-capsule {
+    display: contents;
   }
 
-  .header-search-btn {
+  .header-anatomy-btn,
+  .header-flashcards-btn,
+  .header-utility-capsule .header-theme-btn,
+  .header-utility-capsule .header-tool-icon-btn {
+    min-width: 38px;
     min-height: 38px;
-    padding: 0.35rem 0.6rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 1rem;
+    justify-content: center;
+    position: relative;
+  }
+
+  .header-flashcards-btn .fc-due-pill {
+    position: absolute;
+    top: -4px;
+    inset-inline-start: -4px;
+    min-width: 1.05rem;
+    height: 1.05rem;
+    padding: 0 0.25rem;
+    font-size: 0.62rem;
   }
 
   main {
@@ -1150,37 +1167,25 @@ svg {
 
   .header-actions-group {
     width: 100%;
-    gap: 0.3rem;
-    flex-wrap: wrap;
-  }
-
-  .header-search-btn {
-    flex: 1 1 0;
-    min-width: 40px;
-    min-height: 36px;
-    padding: 0.3rem 0.4rem;
-    justify-content: center;
-  }
-
-  .mobile-header-actions {
-    flex: 5 1 0;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.3rem;
-    min-width: 0;
+    gap: 0.35rem;
   }
 
-  .mobile-icon-btn {
+  .header-anatomy-btn,
+  .header-flashcards-btn,
+  .header-utility-capsule .header-theme-btn,
+  .header-utility-capsule .header-tool-icon-btn {
     width: 100%;
     min-width: 0;
-    min-height: 36px;
+    min-height: 38px;
     padding: 0.3rem 0.2rem;
     justify-content: center;
   }
 
   .btn-emergency-stop,
   .btn-pwa-install {
-    flex: 1 1 100%;
+    grid-column: 1 / -1;
     justify-content: center;
   }
 
@@ -2476,21 +2481,6 @@ html[data-contrast="high"] .quiz-topic-row {
   border-color: #818cf8;
 }
 
-.portal-flashcards-btn {
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
-  color: #ffffff;
-  border: 1px solid #4338ca;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
-}
-
-.portal-flashcards-btn:hover {
-  filter: brightness(1.06);
-}
-
 .fc-modal-box {
   max-width: 1020px;
   width: 96vw;
@@ -3381,31 +3371,6 @@ html[data-reduced-motion="true"] .fc-card-3d,
 /* =========================================================================
    خطة الطالب اليومية — المرحلة السادسة (Daily Student Plan)
    ========================================================================= */
-.portal-daily-plan-btn {
-  background: linear-gradient(135deg, #eff6ff, #eef2ff);
-  color: var(--primary-hover);
-  border: 1px solid var(--primary-border);
-  font-weight: 800;
-}
-
-.portal-daily-plan-btn:hover {
-  background: var(--primary-light);
-}
-
-.dp-header-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.3rem;
-  height: 1.3rem;
-  padding: 0 0.35rem;
-  border-radius: var(--radius-full);
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-
 .daily-plan-back {
   margin-block-end: 1rem;
 }

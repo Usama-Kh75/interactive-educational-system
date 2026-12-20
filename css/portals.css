@@ -2017,17 +2017,6 @@
   line-height: 1.55;
 }
 
-.portal-reports-btn {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  font-weight: 800;
-}
-
-.portal-reports-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
-}
-
 .portal-resume-strip {
   display: flex;
   align-items: center;

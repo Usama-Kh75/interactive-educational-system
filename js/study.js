@@ -903,9 +903,9 @@ async function renderCurrentLessonContent(currId, chapters) {
           ${bookCoordHtml}
         </div>
         <div class="compact-lesson-actions">
-          ${(!isEnCurr || pages.length > 0) ? `
+          ${(!isEnCurr || pages.length > 0 || !hasActPages) ? `
             <button type="button" class="btn btn-primary btn-sm" data-action="open-book-page-modal" data-page="${pages[0] || 4}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="student" style="font-size: 0.74rem; padding: 0.24rem 0.65rem;">
-              🔍 فتح الكتاب (${pages[0] || 4})
+              📖 فتح الكتاب (${pages[0] || 4})
             </button>
           ` : ''}
           ${hasActPages ? `

@@ -1196,7 +1196,7 @@ window.CurriculumLoader = (() => {
 
   function syncFcDueBadgesLight() {
     const { totalDue } = countFcDueLight();
-    ['headerFlashcardsDueBadge', 'homeFlashcardsDueBadge'].forEach((id) => {
+    ['headerFlashcardsDueBadge'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       if (totalDue > 0) {

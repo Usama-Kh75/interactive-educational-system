@@ -61,14 +61,6 @@ window.ThemeManager = (() => {
         : '<span aria-hidden="true">🌙</span><span class="header-theme-label">ليلي</span>';
     }
 
-    const mobileBtn = document.getElementById('mobileThemeToggleBtn');
-    if (mobileBtn) {
-      mobileBtn.setAttribute('aria-pressed', isDarkNow ? 'true' : 'false');
-      mobileBtn.setAttribute('title', isDarkNow ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
-      mobileBtn.setAttribute('aria-label', isDarkNow ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي');
-      mobileBtn.textContent = isDarkNow ? '☀️' : '🌙';
-    }
-
     const modeBtnMap = {
       light: document.getElementById('themeModeLightBtn'),
       dark: document.getElementById('themeModeDarkBtn'),
