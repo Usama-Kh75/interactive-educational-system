@@ -819,6 +819,126 @@ async function main() {
       await new Promise((r) => setTimeout(r, 100));
       const ch4Hint2Matches = Boolean(lastMsg4 && lastMsg4.textContent.includes('التلميح الثاني') && lastMsg4.textContent.includes(ch4Q6Guidance.nextHint));
 
+      const ch5BaseMcq53 = window.MATH_EXERCISE_HINTS?.math_ch5_mcq_5_3;
+      const ch5Q5Guidance = window.getExerciseGuidance('math', 'math_ch5_mcq_5_3', 5);
+      const ch5OverrideDistinct = Boolean(
+        ch5BaseMcq53 && ch5Q5Guidance
+        && ch5Q5Guidance.hint !== ch5BaseMcq53.hint
+        && ch5Q5Guidance.focus.includes('فيثاغورس')
+      );
+
+      if (typeof window.openLessonForReview === 'function') {
+        await window.openLessonForReview(8, 8055);
+      } else {
+        throw new Error('openLessonForReview is not available');
+      }
+      await new Promise((r) => setTimeout(r, 300));
+      const ctx5 = window.__currentStudyContext;
+      let m53ChunkIdx = -1;
+      let m53ExIdx = -1;
+      (ctx5?.chunks || []).forEach((ch, ci) => {
+        (ch.exercises || []).forEach((ex, ei) => {
+          if (ex && ex.id === 'math_ch5_mcq_5_3' && m53ChunkIdx === -1) {
+            m53ChunkIdx = ci;
+            m53ExIdx = ei;
+          }
+        });
+      });
+      if (m53ChunkIdx === -1 || m53ExIdx === -1) {
+        throw new Error('Exercise math_ch5_mcq_5_3 not found in lesson 8055 study context');
+      }
+      window.askTutorForExercise(m53ChunkIdx, m53ExIdx, 5, 'hint');
+      await new Promise((r) => setTimeout(r, 150));
+      const msgs5 = document.querySelectorAll('#chatMessages .message.assistant');
+      const lastMsg5 = msgs5[msgs5.length - 1];
+      const ch5HintBox = lastMsg5 ? lastMsg5.querySelector('.tutor-hint-box') : null;
+      const ch5Hint1Matches = Boolean(ch5HintBox && ch5HintBox.textContent.includes(ch5Q5Guidance.hint));
+      const ch5NextBtn = lastMsg5 ? lastMsg5.querySelector('.tutor-next-hint-btn') : null;
+      const ch5HasNextBtn = Boolean(ch5NextBtn);
+      if (ch5NextBtn) ch5NextBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const ch5Hint2Matches = Boolean(lastMsg5 && lastMsg5.textContent.includes('التلميح الثاني') && lastMsg5.textContent.includes(ch5Q5Guidance.nextHint));
+
+      const ch6BaseMcq64 = window.MATH_EXERCISE_HINTS?.math_ch6_mcq_6_4;
+      const ch6Q3Guidance = window.getExerciseGuidance('math', 'math_ch6_mcq_6_4', 3);
+      const ch6OverrideDistinct = Boolean(
+        ch6BaseMcq64 && ch6Q3Guidance
+        && ch6Q3Guidance.hint !== ch6BaseMcq64.hint
+        && ch6Q3Guidance.focus.includes('عقارب الساعة')
+      );
+
+      if (typeof window.openLessonForReview === 'function') {
+        await window.openLessonForReview(8, 8065);
+      } else {
+        throw new Error('openLessonForReview is not available');
+      }
+      await new Promise((r) => setTimeout(r, 300));
+      const ctx6 = window.__currentStudyContext;
+      let m64ChunkIdx = -1;
+      let m64ExIdx = -1;
+      (ctx6?.chunks || []).forEach((ch, ci) => {
+        (ch.exercises || []).forEach((ex, ei) => {
+          if (ex && ex.id === 'math_ch6_mcq_6_4' && m64ChunkIdx === -1) {
+            m64ChunkIdx = ci;
+            m64ExIdx = ei;
+          }
+        });
+      });
+      if (m64ChunkIdx === -1 || m64ExIdx === -1) {
+        throw new Error('Exercise math_ch6_mcq_6_4 not found in lesson 8065 study context');
+      }
+      window.askTutorForExercise(m64ChunkIdx, m64ExIdx, 3, 'hint');
+      await new Promise((r) => setTimeout(r, 150));
+      const msgs6 = document.querySelectorAll('#chatMessages .message.assistant');
+      const lastMsg6 = msgs6[msgs6.length - 1];
+      const ch6HintBox = lastMsg6 ? lastMsg6.querySelector('.tutor-hint-box') : null;
+      const ch6Hint1Matches = Boolean(ch6HintBox && ch6HintBox.textContent.includes(ch6Q3Guidance.hint));
+      const ch6NextBtn = lastMsg6 ? lastMsg6.querySelector('.tutor-next-hint-btn') : null;
+      const ch6HasNextBtn = Boolean(ch6NextBtn);
+      if (ch6NextBtn) ch6NextBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const ch6Hint2Matches = Boolean(lastMsg6 && lastMsg6.textContent.includes('التلميح الثاني') && lastMsg6.textContent.includes(ch6Q3Guidance.nextHint));
+
+      const ch7BaseMcq75 = window.MATH_EXERCISE_HINTS?.math_ch7_mcq_7_5;
+      const ch7Q0Guidance = window.getExerciseGuidance('math', 'math_ch7_mcq_7_5', 0);
+      const ch7OverrideDistinct = Boolean(
+        ch7BaseMcq75 && ch7Q0Guidance
+        && ch7Q0Guidance.hint !== ch7BaseMcq75.hint
+        && ch7Q0Guidance.focus.includes('دون إرجاع')
+      );
+
+      if (typeof window.openLessonForReview === 'function') {
+        await window.openLessonForReview(8, 8075);
+      } else {
+        throw new Error('openLessonForReview is not available');
+      }
+      await new Promise((r) => setTimeout(r, 300));
+      const ctx7 = window.__currentStudyContext;
+      let m75ChunkIdx = -1;
+      let m75ExIdx = -1;
+      (ctx7?.chunks || []).forEach((ch, ci) => {
+        (ch.exercises || []).forEach((ex, ei) => {
+          if (ex && ex.id === 'math_ch7_mcq_7_5' && m75ChunkIdx === -1) {
+            m75ChunkIdx = ci;
+            m75ExIdx = ei;
+          }
+        });
+      });
+      if (m75ChunkIdx === -1 || m75ExIdx === -1) {
+        throw new Error('Exercise math_ch7_mcq_7_5 not found in lesson 8075 study context');
+      }
+      window.askTutorForExercise(m75ChunkIdx, m75ExIdx, 0, 'hint');
+      await new Promise((r) => setTimeout(r, 150));
+      const msgs7 = document.querySelectorAll('#chatMessages .message.assistant');
+      const lastMsg7 = msgs7[msgs7.length - 1];
+      const ch7HintBox = lastMsg7 ? lastMsg7.querySelector('.tutor-hint-box') : null;
+      const ch7Hint1Matches = Boolean(ch7HintBox && ch7HintBox.textContent.includes(ch7Q0Guidance.hint));
+      const ch7NextBtn = lastMsg7 ? lastMsg7.querySelector('.tutor-next-hint-btn') : null;
+      const ch7HasNextBtn = Boolean(ch7NextBtn);
+      if (ch7NextBtn) ch7NextBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const ch7Hint2Matches = Boolean(lastMsg7 && lastMsg7.textContent.includes('التلميح الثاني') && lastMsg7.textContent.includes(ch7Q0Guidance.nextHint));
+
       // SRS Flashcards -> DailyPlanManager
       const now = Date.now();
       window.FlashcardsEngine.importState({
@@ -861,6 +981,18 @@ async function main() {
         ch4Hint1Matches,
         ch4HasNextBtn,
         ch4Hint2Matches,
+        ch5OverrideDistinct,
+        ch5Hint1Matches,
+        ch5HasNextBtn,
+        ch5Hint2Matches,
+        ch6OverrideDistinct,
+        ch6Hint1Matches,
+        ch6HasNextBtn,
+        ch6Hint2Matches,
+        ch7OverrideDistinct,
+        ch7Hint1Matches,
+        ch7HasNextBtn,
+        ch7Hint2Matches,
         srsTaskFound: Boolean(srsTask),
         dueCount: srsTask ? srsTask.dueCount : 0,
         dueBtnFound: Boolean(dueBtn),
@@ -873,9 +1005,12 @@ async function main() {
     assert(groupD.ch2OverrideDistinct && groupD.ch2Hint1Matches && groupD.ch2HasNextBtn && groupD.ch2Hint2Matches, `Math Ch 2 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.ch3OverrideDistinct && groupD.ch3Hint1Matches && groupD.ch3HasNextBtn && groupD.ch3Hint2Matches, `Math Ch 3 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.ch4OverrideDistinct && groupD.ch4Hint1Matches && groupD.ch4HasNextBtn && groupD.ch4Hint2Matches, `Math Ch 4 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
+    assert(groupD.ch5OverrideDistinct && groupD.ch5Hint1Matches && groupD.ch5HasNextBtn && groupD.ch5Hint2Matches, `Math Ch 5 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
+    assert(groupD.ch6OverrideDistinct && groupD.ch6Hint1Matches && groupD.ch6HasNextBtn && groupD.ch6Hint2Matches, `Math Ch 6 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
+    assert(groupD.ch7OverrideDistinct && groupD.ch7Hint1Matches && groupD.ch7HasNextBtn && groupD.ch7Hint2Matches, `Math Ch 7 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.srsTaskFound && groupD.dueCount === 2 && groupD.dueBtnFound && groupD.studyBtnHidden, `DailyPlan SRS task check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.completedSrsFound, `DailyPlan SRS completion check failed: ${JSON.stringify(groupD)}`);
-    console.log('✓ Group D (v7.8.37: Math Ch 1–4 progressive hints/overrides & SRS DailyPlan integration) passed');
+    console.log('✓ Group D (v7.8.38: Math Ch 1–7 (100%) progressive hints/overrides & SRS DailyPlan integration) passed');
 
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
     assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);
