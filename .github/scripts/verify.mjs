@@ -421,7 +421,7 @@ function runVerification() {
     fail('[Hints] Missing or empty MATH_EXERCISE_HINTS');
   } else if (Array.isArray(w.MATH_CURRICULUM)) {
     const mathExQuestionCounts = new Map();
-    const requiredMathChapters = new Set([801, 802]);
+    const requiredMathChapters = new Set([801, 802, 803, 804]);
     const requiredMathExIds = new Set();
     for (const ch of w.MATH_CURRICULUM) {
       const chId = Number(ch.id);
@@ -438,7 +438,7 @@ function runVerification() {
     }
     for (const exId of requiredMathExIds) {
       if (!Object.prototype.hasOwnProperty.call(w.MATH_EXERCISE_HINTS, exId)) {
-        fail(`[Hints] MATH_EXERCISE_HINTS missing required exercise (Ch 1/2): ${exId}`);
+        fail(`[Hints] MATH_EXERCISE_HINTS missing required exercise (Ch 1/2/3/4): ${exId}`);
       }
     }
     for (const [key, val] of Object.entries(w.MATH_EXERCISE_HINTS)) {
