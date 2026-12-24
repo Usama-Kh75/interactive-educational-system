@@ -489,6 +489,78 @@ function runVerification() {
     }
   }
 
+  if (!w.PHYSICS_EXERCISE_HINTS || typeof w.PHYSICS_EXERCISE_HINTS !== 'object' || Object.keys(w.PHYSICS_EXERCISE_HINTS).length === 0) {
+    fail('[Hints] Missing or empty PHYSICS_EXERCISE_HINTS');
+  } else if (Array.isArray(w.PHYSICS_CURRICULUM)) {
+    const physicsExQuestionCounts = new Map();
+    const requiredPhysicsChapters = new Set([701, 702, 703, 704, 705, 706]);
+    const requiredPhysicsExIds = new Set();
+    for (const ch of w.PHYSICS_CURRICULUM) {
+      const chId = Number(ch.id);
+      for (const l of (ch.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              physicsExQuestionCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (requiredPhysicsChapters.has(chId)) requiredPhysicsExIds.add(ex.id);
+            }
+          }
+        }
+      }
+    }
+    for (const exId of requiredPhysicsExIds) {
+      if (!Object.prototype.hasOwnProperty.call(w.PHYSICS_EXERCISE_HINTS, exId)) {
+        fail(`[Hints] PHYSICS_EXERCISE_HINTS missing required exercise (Ch 1–6): ${exId}`);
+      }
+    }
+    for (const [key, val] of Object.entries(w.PHYSICS_EXERCISE_HINTS)) {
+      if (!physicsExQuestionCounts.has(key)) {
+        fail(`[Hints] PHYSICS_EXERCISE_HINTS has unknown exercise id: ${key}`);
+      }
+      if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
+        fail(`[Hints] PHYSICS_EXERCISE_HINTS.${key} missing non-empty "hint"`);
+      }
+      if (!val || typeof val.nextHint !== 'string' || !val.nextHint.trim()) {
+        fail(`[Hints] PHYSICS_EXERCISE_HINTS.${key} missing non-empty "nextHint"`);
+      }
+      if (!val || typeof val.focus !== 'string' || !val.focus.trim()) {
+        fail(`[Hints] PHYSICS_EXERCISE_HINTS.${key} missing non-empty "focus"`);
+      }
+    }
+
+    if (w.PHYSICS_QUESTION_HINTS && typeof w.PHYSICS_QUESTION_HINTS === 'object') {
+      for (const [qKey, val] of Object.entries(w.PHYSICS_QUESTION_HINTS)) {
+        const match = qKey.match(/^(.+):(\d+)$/);
+        if (!match) {
+          fail(`[Hints] PHYSICS_QUESTION_HINTS has invalid key format (expected exId:qIdx): ${qKey}`);
+          continue;
+        }
+        const exId = match[1];
+        const qIdx = Number(match[2]);
+        if (!physicsExQuestionCounts.has(exId)) {
+          fail(`[Hints] PHYSICS_QUESTION_HINTS references unknown exercise id: ${qKey}`);
+          continue;
+        }
+        const qCount = physicsExQuestionCounts.get(exId);
+        if (!Number.isInteger(qIdx) || qIdx < 0 || qIdx >= qCount) {
+          fail(`[Hints] PHYSICS_QUESTION_HINTS index out of range (${qIdx} not in 0..${qCount - 1}): ${qKey}`);
+          continue;
+        }
+        if (!val || typeof val !== 'object') {
+          fail(`[Hints] PHYSICS_QUESTION_HINTS.${qKey} must be an object`);
+          continue;
+        }
+        for (const field of ['hint', 'nextHint', 'focus']) {
+          if (Object.prototype.hasOwnProperty.call(val, field)) {
+            if (typeof val[field] !== 'string' || !val[field].trim()) {
+              fail(`[Hints] PHYSICS_QUESTION_HINTS.${qKey} has empty "${field}"`);
+            }
+          }
+        }
+      }
+    }
+  }
+
   const diagramNames = [
     'ENGLISH_DIAGRAMS',
     'ARABIC_DIAGRAMS',

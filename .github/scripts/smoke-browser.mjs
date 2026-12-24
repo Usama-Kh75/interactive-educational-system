@@ -939,6 +939,64 @@ async function main() {
       await new Promise((r) => setTimeout(r, 100));
       const ch7Hint2Matches = Boolean(lastMsg7 && lastMsg7.textContent.includes('التلميح الثاني') && lastMsg7.textContent.includes(ch7Q0Guidance.nextHint));
 
+      // Physics Ch 1–6 (100%) progressive hints, item overrides, and focus note in DOM
+      const physicsSamples = [
+        { ch: 1, lessonId: 7014, exId: 'phy_ch1_ex2', qIdx: 5 },
+        { ch: 2, lessonId: 7023, exId: 'phy_ch2_ex4', qIdx: 1 },
+        { ch: 3, lessonId: 7033, exId: 'phy_ch3_ex4', qIdx: 3 },
+        { ch: 4, lessonId: 7043, exId: 'phy_ch4_ex4', qIdx: 2 },
+        { ch: 5, lessonId: 7053, exId: 'phy_ch5_ex4', qIdx: 1 },
+        { ch: 6, lessonId: 7064, exId: 'phy_ch6_ex3', qIdx: 6 }
+      ];
+      const physicsResults = [];
+      for (const sample of physicsSamples) {
+        await window.openLessonForReview(7, sample.lessonId);
+        await new Promise((r) => setTimeout(r, 300));
+        const baseHint = window.PHYSICS_EXERCISE_HINTS?.[sample.exId];
+        const qGuidance = window.getExerciseGuidance('physics', sample.exId, sample.qIdx);
+        const overrideDistinct = Boolean(
+          baseHint && qGuidance
+          && qGuidance.hint !== baseHint.hint
+          && qGuidance.focus && qGuidance.focus !== baseHint.focus
+        );
+        const pCtx = window.__currentStudyContext;
+        let pChunkIdx = -1;
+        let pExIdx = -1;
+        (pCtx?.chunks || []).forEach((ch, ci) => {
+          (ch.exercises || []).forEach((ex, ei) => {
+            if (ex && ex.id === sample.exId && pChunkIdx === -1) {
+              pChunkIdx = ci;
+              pExIdx = ei;
+            }
+          });
+        });
+        if (pChunkIdx === -1 || pExIdx === -1) {
+          throw new Error('Exercise ' + sample.exId + ' not found in Physics lesson ' + sample.lessonId);
+        }
+        const focusEl = document.getElementById('sol_' + sample.exId + '_' + sample.qIdx)?.querySelector('.exercise-focus-note');
+        const focusRendered = Boolean(focusEl && qGuidance && focusEl.textContent.includes(qGuidance.focus));
+        window.askTutorForExercise(pChunkIdx, pExIdx, sample.qIdx, 'hint');
+        await new Promise((r) => setTimeout(r, 150));
+        const pMsgs = document.querySelectorAll('#chatMessages .message.assistant');
+        const pLastMsg = pMsgs[pMsgs.length - 1];
+        const pHintBox = pLastMsg ? pLastMsg.querySelector('.tutor-hint-box') : null;
+        const pHint1Matches = Boolean(pHintBox && qGuidance && pHintBox.textContent.includes(qGuidance.hint));
+        const pNextBtn = pLastMsg ? pLastMsg.querySelector('.tutor-next-hint-btn') : null;
+        const pHasNextBtn = Boolean(pNextBtn);
+        if (pNextBtn) pNextBtn.click();
+        await new Promise((r) => setTimeout(r, 100));
+        const pHint2Matches = Boolean(pLastMsg && qGuidance && pLastMsg.textContent.includes('التلميح الثاني') && pLastMsg.textContent.includes(qGuidance.nextHint));
+        physicsResults.push({
+          ch: sample.ch,
+          exId: sample.exId,
+          overrideDistinct,
+          focusRendered,
+          hint1Matches: pHint1Matches,
+          hasNextBtn: pHasNextBtn,
+          hint2Matches: pHint2Matches
+        });
+      }
+
       // SRS Flashcards -> DailyPlanManager
       const now = Date.now();
       window.FlashcardsEngine.importState({
@@ -993,6 +1051,7 @@ async function main() {
         ch7Hint1Matches,
         ch7HasNextBtn,
         ch7Hint2Matches,
+        physicsResults,
         srsTaskFound: Boolean(srsTask),
         dueCount: srsTask ? srsTask.dueCount : 0,
         dueBtnFound: Boolean(dueBtn),
@@ -1008,9 +1067,10 @@ async function main() {
     assert(groupD.ch5OverrideDistinct && groupD.ch5Hint1Matches && groupD.ch5HasNextBtn && groupD.ch5Hint2Matches, `Math Ch 5 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.ch6OverrideDistinct && groupD.ch6Hint1Matches && groupD.ch6HasNextBtn && groupD.ch6Hint2Matches, `Math Ch 6 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.ch7OverrideDistinct && groupD.ch7Hint1Matches && groupD.ch7HasNextBtn && groupD.ch7Hint2Matches, `Math Ch 7 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
+    assert(Array.isArray(groupD.physicsResults) && groupD.physicsResults.length === 6 && groupD.physicsResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Physics Ch 1–6 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.physicsResults)}`);
     assert(groupD.srsTaskFound && groupD.dueCount === 2 && groupD.dueBtnFound && groupD.studyBtnHidden, `DailyPlan SRS task check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.completedSrsFound, `DailyPlan SRS completion check failed: ${JSON.stringify(groupD)}`);
-    console.log('✓ Group D (v7.8.38: Math Ch 1–7 (100%) progressive hints/overrides & SRS DailyPlan integration) passed');
+    console.log('✓ Group D (v7.8.39: Math Ch 1–7 & Physics Ch 1–6 (100%) progressive hints/overrides/focus & SRS DailyPlan integration) passed');
 
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
     assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);
