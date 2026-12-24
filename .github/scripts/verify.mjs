@@ -1,0 +1,461 @@
+#!/usr/bin/env node
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..', '..');
+
+const SW_BEGIN_MARKER = '// BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)';
+const SW_END_MARKER = '// END DATA_ASSET_REVISIONS';
+
+function readText(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+}
+
+function fileExists(relPath) {
+  const full = path.join(ROOT, relPath);
+  return fs.existsSync(full) && fs.statSync(full).isFile();
+}
+
+function sha256Short(relPath) {
+  const full = path.join(ROOT, relPath);
+  const buf = fs.readFileSync(full);
+  return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12);
+}
+
+function evaluateServiceWorker(swSource) {
+  const sandbox = {
+    self: {
+      addEventListener() {},
+      location: { href: 'https://example.com/sw.js', origin: 'https://example.com' },
+      clients: { claim: () => Promise.resolve() },
+      skipWaiting: () => Promise.resolve()
+    },
+    URL,
+    console: { log() {}, warn() {}, error() {} },
+    Request: class Request {},
+    Response: class Response {},
+    caches: {},
+    fetch: () => Promise.reject(new Error('fetch disabled in static verify'))
+  };
+  vm.createContext(sandbox);
+  const wrapped = `${swSource}\n;({ CACHE_NAME, DATA_CACHE_NAME, IMAGES_CACHE_NAME, APP_SHELL_ASSETS, CURRICULUM_DATA_ASSETS, DATA_ASSET_REVISIONS });`;
+  return vm.runInContext(wrapped, sandbox, { filename: 'sw.js' });
+}
+
+function syncSwHashes() {
+  const swPath = path.join(ROOT, 'sw.js');
+  const swSource = fs.readFileSync(swPath, 'utf8');
+  const beginIdx = swSource.indexOf(SW_BEGIN_MARKER);
+  const endIdx = swSource.indexOf(SW_END_MARKER);
+  if (beginIdx === -1 || endIdx === -1 || endIdx < beginIdx) {
+    console.error('❌ Could not find DATA_ASSET_REVISIONS markers in sw.js');
+    process.exit(1);
+  }
+
+  const swMeta = evaluateServiceWorker(swSource);
+  const lines = [];
+  const entries = [];
+  for (const asset of swMeta.CURRICULUM_DATA_ASSETS) {
+    const cleanRel = asset.replace(/^\.\//, '');
+    if (!fileExists(cleanRel)) {
+      console.error(`❌ Missing curriculum data asset listed in sw.js: ${asset}`);
+      process.exit(1);
+    }
+    const hash = sha256Short(cleanRel);
+    lines.push(`  '${asset}': '${hash}'`);
+    entries.push([asset, hash]);
+  }
+
+  const replacement = `${SW_BEGIN_MARKER}\nconst DATA_ASSET_REVISIONS = Object.freeze({\n${lines.join(',\n')}\n});\n${SW_END_MARKER}`;
+  const updated = swSource.slice(0, beginIdx) + replacement + swSource.slice(endIdx + SW_END_MARKER.length);
+  fs.writeFileSync(swPath, updated, 'utf8');
+
+  console.log(`✅ Synced ${entries.length} curriculum data hashes in sw.js:`);
+  for (const [asset, hash] of entries) {
+    console.log(`   ${asset}: ${hash}`);
+  }
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function extractElementInnerTextById(html, id) {
+  const re = new RegExp(`id="${escapeRegExp(id)}"[^>]*>([^<]*)<`);
+  const match = html.match(re);
+  return match ? match[1] : null;
+}
+
+function runVerification() {
+  const errors = [];
+  const fail = (msg) => errors.push(msg);
+
+  // 1. JSON syntax + version consistency across 5 files
+  let versionData = null;
+  let manifestData = null;
+  try {
+    versionData = JSON.parse(readText('version.json'));
+  } catch (e) {
+    fail(`[JSON] Invalid version.json: ${e.message}`);
+  }
+  try {
+    manifestData = JSON.parse(readText('manifest.json'));
+    if (!manifestData || typeof manifestData !== 'object') {
+      fail('[JSON] manifest.json must be a JSON object');
+    }
+  } catch (e) {
+    fail(`[JSON] Invalid manifest.json: ${e.message}`);
+  }
+
+  const configSource = readText('js/config.js');
+  const swSource = readText('sw.js');
+  const indexHtml = readText('index.html');
+  const readmeText = readText('README.md');
+
+  let swMeta = null;
+  try {
+    swMeta = evaluateServiceWorker(swSource);
+  } catch (e) {
+    fail(`[SW] Failed to evaluate sw.js in sandbox: ${e.message}`);
+  }
+
+  if (versionData && swMeta) {
+    const ver = versionData.version;
+    const expectedLabel = `v${ver}`;
+    if (!ver || typeof ver !== 'string') {
+      fail('[Version] version.json missing string field "version"');
+    }
+    if (versionData.versionLabel !== expectedLabel) {
+      fail(`[Version] version.json versionLabel (${versionData.versionLabel}) !== ${expectedLabel}`);
+    }
+    if (!versionData.featuresVersion || typeof versionData.featuresVersion !== 'string') {
+      fail('[Version] version.json missing string field "featuresVersion"');
+    }
+
+    const extractConst = (name) => {
+      const m = configSource.match(new RegExp(`const\\s+${name}\\s*=\\s*'([^']+)'`));
+      return m ? m[1] : null;
+    };
+    const cfgVer = extractConst('CURRENT_VERSION');
+    const cfgLabel = extractConst('CURRENT_VERSION_LABEL');
+    const cfgFeat = extractConst('CURRENT_FEATURES_VERSION');
+    const cfgSys = extractConst('SYSTEM_VERSION');
+
+    if (cfgVer !== ver) fail(`[Version] js/config.js CURRENT_VERSION (${cfgVer}) !== ${ver}`);
+    if (cfgLabel !== expectedLabel) fail(`[Version] js/config.js CURRENT_VERSION_LABEL (${cfgLabel}) !== ${expectedLabel}`);
+    if (cfgFeat !== versionData.featuresVersion) {
+      fail(`[Version] js/config.js CURRENT_FEATURES_VERSION (${cfgFeat}) !== ${versionData.featuresVersion}`);
+    }
+    if (cfgSys !== expectedLabel) fail(`[Version] js/config.js SYSTEM_VERSION (${cfgSys}) !== ${expectedLabel}`);
+
+    const expectedCacheName = `interactive-edu-pwa-v${ver}`;
+    if (swMeta.CACHE_NAME !== expectedCacheName) {
+      fail(`[Version] sw.js CACHE_NAME (${swMeta.CACHE_NAME}) !== ${expectedCacheName}`);
+    }
+
+    for (const id of ['headerVersionBadge', 'updateNewVersionBadge', 'whatsNewModalTitle', 'whatsNewModalVersionBadge']) {
+      const txt = extractElementInnerTextById(indexHtml, id);
+      if (!txt || !txt.includes(expectedLabel)) {
+        fail(`[Version] index.html #${id} text (${txt}) does not include ${expectedLabel}`);
+      }
+    }
+
+    const readmeTop = readmeText.split(/\r?\n/).slice(0, 10).join('\n');
+    if (!readmeTop.includes(`\`${expectedLabel}\``)) {
+      fail(`[Version] README.md header does not include \`${expectedLabel}\``);
+    }
+  }
+  console.log('✓ Check 1: Version consistency & JSON parsing checked');
+
+  // 2. JavaScript syntax integrity
+  const jsFiles = fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js')).sort().map((f) => `js/${f}`);
+  const curriculumFiles = fs.readdirSync(ROOT).filter((f) => /^curriculum_.*\.js$/.test(f)).sort();
+  const syntaxTargets = ['sw.js', ...jsFiles, ...curriculumFiles];
+  for (const rel of syntaxTargets) {
+    try {
+      new vm.Script(readText(rel), { filename: rel });
+    } catch (e) {
+      fail(`[Syntax] ${rel}: ${e.message}`);
+    }
+  }
+  console.log(`✓ Check 2: JS syntax validated across ${syntaxTargets.length} files`);
+
+  // 3. Service Worker cache integrity & SHA-256 hash parity
+  if (swMeta) {
+    const shellSet = new Set(swMeta.APP_SHELL_ASSETS);
+    for (const asset of swMeta.APP_SHELL_ASSETS) {
+      if (asset === './') continue;
+      const cleanRel = asset.replace(/^\.\//, '');
+      if (!fileExists(cleanRel)) {
+        fail(`[SW] APP_SHELL_ASSETS missing file on disk: ${asset}`);
+      }
+    }
+
+    const htmlCssRefs = [...indexHtml.matchAll(/href="(css\/[^"]+)"/g)].map((m) => `./${m[1]}`);
+    const htmlJsRefs = [...indexHtml.matchAll(/src="(js\/[^"]+)"/g)].map((m) => `./${m[1]}`);
+    const loaderSource = readText('js/loader.js');
+    const lazyMatch = loaderSource.match(/const\s+OPTIONAL_MODULES\s*=\s*\{([\s\S]*?)\n  \};/);
+    const lazyRefs = lazyMatch
+      ? [...lazyMatch[1].matchAll(/src:\s*'((?:js|css)\/[^']+)'/g)].map((m) => `./${m[1]}`)
+      : [];
+    if (!lazyMatch) {
+      fail('[SW] Could not parse OPTIONAL_MODULES in js/loader.js');
+    }
+
+    for (const ref of new Set([...htmlCssRefs, ...htmlJsRefs, ...lazyRefs])) {
+      if (!shellSet.has(ref)) {
+        fail(`[SW] Asset referenced by index.html/loader.js missing from APP_SHELL_ASSETS: ${ref}`);
+      }
+    }
+
+    const dataSet = new Set(swMeta.CURRICULUM_DATA_ASSETS);
+    for (const asset of swMeta.CURRICULUM_DATA_ASSETS) {
+      const cleanRel = asset.replace(/^\.\//, '');
+      if (!fileExists(cleanRel)) {
+        fail(`[SW] CURRICULUM_DATA_ASSETS missing file on disk: ${asset}`);
+        continue;
+      }
+      const actualHash = sha256Short(cleanRel);
+      const declaredHash = swMeta.DATA_ASSET_REVISIONS && swMeta.DATA_ASSET_REVISIONS[asset];
+      if (!declaredHash) {
+        fail(`[SW] Missing DATA_ASSET_REVISIONS entry for ${asset}. Run: node .github/scripts/verify.mjs --sync-sw-hashes`);
+      } else if (declaredHash !== actualHash) {
+        fail(`[SW] Hash mismatch for ${asset}: sw.js has ${declaredHash}, actual is ${actualHash}. Run: node .github/scripts/verify.mjs --sync-sw-hashes`);
+      }
+    }
+
+    for (const f of curriculumFiles) {
+      const asset = `./${f}`;
+      if (!dataSet.has(asset)) {
+        fail(`[SW] Root curriculum file missing from CURRICULUM_DATA_ASSETS: ${asset}`);
+      }
+    }
+
+    if (swMeta.DATA_ASSET_REVISIONS) {
+      for (const revKey of Object.keys(swMeta.DATA_ASSET_REVISIONS)) {
+        if (!dataSet.has(revKey)) {
+          fail(`[SW] Extra key in DATA_ASSET_REVISIONS not in CURRICULUM_DATA_ASSETS: ${revKey}`);
+        }
+      }
+    }
+  }
+  console.log('✓ Check 3: Service Worker cache manifest & SHA-256 hashes checked');
+
+  // 4. Curriculum data, quiz banks, hints, and diagrams integrity
+  const sandbox = { window: {} };
+  sandbox.globalThis = sandbox;
+  sandbox.self = sandbox;
+  vm.createContext(sandbox);
+  for (const f of curriculumFiles) {
+    try {
+      vm.runInContext(readText(f), sandbox, { filename: f });
+    } catch (e) {
+      fail(`[Curriculum] Runtime load error in ${f}: ${e.message}`);
+    }
+  }
+  const w = sandbox.window;
+  const curriculumMap = {
+    3: ['CURRICULUM_DATA', w.CURRICULUM_DATA],
+    4: ['ARABIC_CURRICULUM_P1', w.ARABIC_CURRICULUM_P1],
+    5: ['ARABIC_CURRICULUM_P2', w.ARABIC_CURRICULUM_P2],
+    6: ['ISLAMIC_CURRICULUM', w.ISLAMIC_CURRICULUM],
+    7: ['PHYSICS_CURRICULUM', w.PHYSICS_CURRICULUM],
+    8: ['MATH_CURRICULUM', w.MATH_CURRICULUM],
+    9: ['SOCIAL_CURRICULUM', w.SOCIAL_CURRICULUM],
+    10: ['CHEMISTRY_CURRICULUM', w.CHEMISTRY_CURRICULUM],
+    11: ['BIOLOGY_CURRICULUM', w.BIOLOGY_CURRICULUM]
+  };
+
+  const validChapters = new Map();
+  const validLessons = new Map();
+
+  for (const [idStr, [globalName, chapters]] of Object.entries(curriculumMap)) {
+    const currId = Number(idStr);
+    if (!Array.isArray(chapters) || chapters.length === 0) {
+      fail(`[Curriculum] ${globalName} (id=${currId}) must be a non-empty array`);
+      continue;
+    }
+    const chIds = new Set();
+    const lIds = new Set();
+    for (const ch of chapters) {
+      if (ch == null || ch.id == null) {
+        fail(`[Curriculum] ${globalName} has chapter without id`);
+        continue;
+      }
+      const chId = Number(ch.id);
+      if (chIds.has(chId)) {
+        fail(`[Curriculum] ${globalName} has duplicate chapter id: ${chId}`);
+      }
+      chIds.add(chId);
+      if (!Array.isArray(ch.lessons) || ch.lessons.length === 0) {
+        fail(`[Curriculum] ${globalName} chapter ${chId} has no lessons`);
+        continue;
+      }
+      for (const l of ch.lessons) {
+        if (l == null || l.id == null) {
+          fail(`[Curriculum] ${globalName} chapter ${chId} has lesson without id`);
+          continue;
+        }
+        const lid = Number(l.id);
+        if (lIds.has(lid)) {
+          fail(`[Curriculum] ${globalName} has duplicate lesson id: ${lid}`);
+        }
+        lIds.add(lid);
+      }
+    }
+    validChapters.set(currId, chIds);
+    validLessons.set(currId, lIds);
+  }
+
+  const seenQuestionIds = new Set();
+  const validateQuestion = (label, q) => {
+    if (!q || typeof q.question !== 'string' || !q.question.trim()) {
+      fail(`[Quiz] ${label}: missing or empty question text`);
+      return;
+    }
+    if (!Array.isArray(q.options) || q.options.length < 2) {
+      fail(`[Quiz] ${label}: options must be an array with at least 2 items`);
+      return;
+    }
+    if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.options.length) {
+      fail(`[Quiz] ${label}: invalid correct index (${q.correct}) for ${q.options.length} options`);
+    }
+    if (q.id != null) {
+      if (seenQuestionIds.has(q.id)) {
+        fail(`[Quiz] ${label}: duplicate question id ${q.id}`);
+      }
+      seenQuestionIds.add(q.id);
+    }
+  };
+
+  if (!w.CHAPTER_QUIZZES || typeof w.CHAPTER_QUIZZES !== 'object') {
+    fail('[Quiz] Missing CHAPTER_QUIZZES');
+  } else {
+    for (let currId = 3; currId <= 11; currId++) {
+      const chMap = w.CHAPTER_QUIZZES[currId] || w.CHAPTER_QUIZZES[String(currId)];
+      if (!chMap || typeof chMap !== 'object' || Object.keys(chMap).length === 0) {
+        fail(`[Quiz] CHAPTER_QUIZZES missing subject ${currId}`);
+        continue;
+      }
+      for (const [chIdStr, chObj] of Object.entries(chMap)) {
+        const chId = Number(chIdStr);
+        if (!validChapters.get(currId)?.has(chId)) {
+          fail(`[Quiz] CHAPTER_QUIZZES[${currId}][${chIdStr}]: unknown chapter id`);
+        }
+        const qs = chObj && chObj.questions;
+        if (!Array.isArray(qs)) {
+          fail(`[Quiz] CHAPTER_QUIZZES[${currId}][${chIdStr}]: questions must be an array`);
+          continue;
+        }
+        qs.forEach((q, idx) => {
+          const label = `CHAPTER_QUIZZES[${currId}][${chIdStr}].questions[${idx}] (id=${q?.id})`;
+          validateQuestion(label, q);
+          if (q && q.lessonId != null && !validLessons.get(currId)?.has(Number(q.lessonId))) {
+            fail(`[Quiz] ${label}: unknown lessonId ${q.lessonId}`);
+          }
+        });
+      }
+    }
+  }
+
+  if (!w.LESSON_QUESTION_BANK || typeof w.LESSON_QUESTION_BANK !== 'object') {
+    fail('[Quiz] Missing LESSON_QUESTION_BANK');
+  } else {
+    for (const [lidStr, entry] of Object.entries(w.LESSON_QUESTION_BANK)) {
+      const lid = Number(lidStr);
+      const currId = Number(entry && entry.currId);
+      if (!validLessons.get(currId)?.has(lid)) {
+        fail(`[Quiz] LESSON_QUESTION_BANK[${lidStr}]: unknown lesson id for currId=${currId}`);
+      }
+      const qs = entry && entry.questions;
+      if (!Array.isArray(qs)) {
+        fail(`[Quiz] LESSON_QUESTION_BANK[${lidStr}]: questions must be an array`);
+        continue;
+      }
+      qs.forEach((q, idx) => {
+        validateQuestion(`LESSON_QUESTION_BANK[${lidStr}].questions[${idx}] (id=${q?.id})`, q);
+      });
+    }
+  }
+
+  if (!w.LESSON_PRACTICE || typeof w.LESSON_PRACTICE !== 'object') {
+    fail('[Quiz] Missing LESSON_PRACTICE');
+  } else {
+    for (const [lidStr, item] of Object.entries(w.LESSON_PRACTICE)) {
+      const lid = Number(lidStr);
+      if (!Array.isArray(item) || item.length < 7) {
+        fail(`[Quiz] LESSON_PRACTICE[${lidStr}]: expected tuple array of length >= 7`);
+        continue;
+      }
+      const currId = Number(item[0]);
+      const question = item[2];
+      const options = [item[3], item[4], item[5]];
+      if (!validLessons.get(currId)?.has(lid)) {
+        fail(`[Quiz] LESSON_PRACTICE[${lidStr}]: unknown lesson id for currId=${currId}`);
+      }
+      if (typeof question !== 'string' || !question.trim()) {
+        fail(`[Quiz] LESSON_PRACTICE[${lidStr}]: empty question text`);
+      }
+      if (options.some((opt) => typeof opt !== 'string' || !opt.trim())) {
+        fail(`[Quiz] LESSON_PRACTICE[${lidStr}]: options must be non-empty strings`);
+      }
+    }
+  }
+
+  if (!w.ENGLISH_EXERCISE_HINTS || typeof w.ENGLISH_EXERCISE_HINTS !== 'object' || Object.keys(w.ENGLISH_EXERCISE_HINTS).length === 0) {
+    fail('[Hints] Missing or empty ENGLISH_EXERCISE_HINTS');
+  } else {
+    for (const [key, val] of Object.entries(w.ENGLISH_EXERCISE_HINTS)) {
+      if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
+        fail(`[Hints] ENGLISH_EXERCISE_HINTS.${key} missing non-empty "hint"`);
+      }
+    }
+  }
+
+  const diagramNames = [
+    'ENGLISH_DIAGRAMS',
+    'ARABIC_DIAGRAMS',
+    'ISLAMIC_DIAGRAMS',
+    'PHYSICS_DIAGRAMS',
+    'MATH_DIAGRAMS',
+    'SOCIAL_DIAGRAMS',
+    'CHEMISTRY_DIAGRAMS',
+    'BIOLOGY_DIAGRAMS'
+  ];
+  for (const name of diagramNames) {
+    const val = w[name];
+    const size = Array.isArray(val) ? val.length : (val && typeof val === 'object' ? Object.keys(val).length : 0);
+    if (size === 0) {
+      fail(`[Diagrams] ${name} is missing or empty`);
+    }
+  }
+  console.log('✓ Check 4: Curricula, quiz banks, hints, and diagrams integrity checked');
+
+  // 5. Phase 5 security guard: no inline event handlers in index.html
+  const inlineHandlerMatches = [...indexHtml.matchAll(/\bon(?:click|change|input|submit|keydown|keyup)\s*=/gi)];
+  if (inlineHandlerMatches.length > 0) {
+    fail(`[Security] index.html contains ${inlineHandlerMatches.length} inline event handler(s): ${inlineHandlerMatches.map((m) => m[0]).join(', ')}`);
+  }
+  console.log('✓ Check 5: Security guard (no inline handlers in index.html) checked');
+
+  if (errors.length > 0) {
+    console.error(`\n❌ Verification failed with ${errors.length} error(s):`);
+    for (const err of errors) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
+  }
+
+  console.log(`\n🎉 All 5 static verification checks passed (v${versionData.version}, ${seenQuestionIds.size} unique quiz IDs).`);
+}
+
+if (process.argv.includes('--sync-sw-hashes')) {
+  syncSwHashes();
+} else {
+  runVerification();
+}

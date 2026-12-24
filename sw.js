@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.8.33';
+const CACHE_NAME = 'interactive-edu-pwa-v7.8.34';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -70,6 +70,28 @@ const CURRICULUM_DATA_ASSETS = [
   './curriculum_data_biology.js'
 ];
 
+// BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)
+const DATA_ASSET_REVISIONS = Object.freeze({
+  './curriculum_chapter_quizzes.js': 'cf5ea52c849d',
+  './curriculum_data.js': '123c43f9e91a',
+  './curriculum_diagrams_english.js': '145834232c5f',
+  './curriculum_data_arabic.js': 'b14f88435286',
+  './curriculum_diagrams_arabic.js': '0de7a8cd6449',
+  './curriculum_data_islamic.js': '187790325cb1',
+  './curriculum_diagrams_islamic.js': '37060f9527f7',
+  './curriculum_data_physics.js': '4e67cc9e1234',
+  './curriculum_diagrams_physics.js': 'c414b8745164',
+  './curriculum_data_math.js': '6d17ec61003a',
+  './curriculum_diagrams_math.js': '18241ee210e6',
+  './curriculum_data_social.js': 'b52eb2af6f51',
+  './curriculum_diagrams_social.js': 'e2beb42bcba7',
+  './curriculum_diagrams_chemistry.js': 'c7a19f993f89',
+  './curriculum_data_chemistry.js': '01270e871851',
+  './curriculum_diagrams_biology.js': '57fc7caa7525',
+  './curriculum_data_biology.js': '88e02afe9072'
+});
+// END DATA_ASSET_REVISIONS
+
 const SHELL_REFRESH_ASSETS = APP_SHELL_ASSETS.filter(
   (u) => u === './index.html' || u.startsWith('./css/') || u.startsWith('./js/')
 );
@@ -78,16 +100,51 @@ function isCurriculumDataPath(pathname) {
   return /\/curriculum_(?:data|diagrams|chapter_quizzes)[^/]*\.js$/i.test(pathname);
 }
 
+function canonicalDataPath(pathname) {
+  const match = String(pathname || '').match(/\/(curriculum_(?:data|diagrams|chapter_quizzes)[^/]*\.js)$/i);
+  return match ? `./${match[1]}` : null;
+}
+
+function getVersionedDataUrl(canonicalPath) {
+  if (!canonicalPath) return null;
+  const rev = DATA_ASSET_REVISIONS[canonicalPath];
+  return rev ? `${canonicalPath}?_rev=${encodeURIComponent(rev)}` : null;
+}
+
+async function pruneOldDataRevisions(dataCache, canonicalPath, keepRevUrl) {
+  try {
+    const targetPathname = new URL(canonicalPath, self.location.href).pathname;
+    const keepHref = new URL(keepRevUrl, self.location.href).href;
+    const keys = await dataCache.keys();
+    await Promise.all(
+      keys.map((req) => {
+        const reqUrl = new URL(req.url);
+        if (reqUrl.pathname === targetPathname && reqUrl.href !== keepHref) {
+          return dataCache.delete(req);
+        }
+        return Promise.resolve(false);
+      })
+    );
+  } catch (e) {
+    console.warn('[Service Worker] Data cache prune error:', e);
+  }
+}
+
 async function warmCurriculumDataCache() {
   try {
     const dataCache = await caches.open(DATA_CACHE_NAME);
     await Promise.allSettled(
       CURRICULUM_DATA_ASSETS.map(async (url) => {
-        const existing = await dataCache.match(url);
-        if (existing) return;
-        const res = await fetch(new Request(url, { cache: 'no-cache' }));
-        if (res.ok) {
-          await dataCache.put(url, res);
+        const revUrl = getVersionedDataUrl(url) || url;
+        const existing = await dataCache.match(revUrl);
+        if (existing) {
+          await pruneOldDataRevisions(dataCache, url, revUrl);
+          return;
+        }
+        const res = await fetch(new Request(revUrl, { cache: 'no-store' }));
+        if (res && res.ok && res.status === 200 && res.type === 'basic') {
+          await dataCache.put(revUrl, res);
+          await pruneOldDataRevisions(dataCache, url, revUrl);
         }
       })
     );
@@ -100,10 +157,16 @@ async function warmCurriculumDataCache() {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const shellCache = await caches.open(CACHE_NAME);
-    // تجهيز بنك الأسئلة المتغيّر قبل التفعيل، من دون حذف المناهج أو صور الكتب المحفوظة.
-    const bank = await fetch('./curriculum_chapter_quizzes.js?_sw=' + CACHE_NAME, { cache: 'no-store' });
-    if (!bank.ok) throw new Error('Quiz bank refresh failed');
-    await shellCache.put('./curriculum_chapter_quizzes.js', bank);
+    const dataCache = await caches.open(DATA_CACHE_NAME);
+    // تجهيز بنك الأسئلة المتغيّر قبل التفعيل فقط إذا تغيّرت بصمته، من دون حذف النسخ القديمة أثناء install.
+    const quizPath = './curriculum_chapter_quizzes.js';
+    const quizRevUrl = getVersionedDataUrl(quizPath) || quizPath;
+    const cachedQuiz = await dataCache.match(quizRevUrl);
+    if (!cachedQuiz) {
+      const bank = await fetch(new Request(quizRevUrl, { cache: 'no-store' }));
+      if (!bank.ok) throw new Error('Quiz bank refresh failed');
+      await dataCache.put(quizRevUrl, bank);
+    }
     console.log('[Service Worker] Caching core PWA shell with no-store:', CACHE_NAME);
     await Promise.all(
       APP_SHELL_ASSETS.map((url) => {
@@ -143,19 +206,15 @@ self.addEventListener('message', (event) => {
         ok = true;
       } catch { }
       event.ports[0].postMessage(ok);
+      await warmCurriculumDataCache();
     })());
   }
 });
 
-// تفعيل وإزالة الكاش القديم فوراً ثم تدفئة بيانات المناهج في الخلفية دون إبطاء التثبيت
+// تفعيل وإزالة الكاش القديم فوراً ثم تدفئة بيانات المناهج المتغيرة فقط وتنظيف بصماتها القديمة بأمان
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    (async () => {
-      const path = './curriculum_chapter_quizzes.js';
-      const bank = await caches.match(path, { cacheName: CACHE_NAME });
-      if (bank) await (await caches.open(DATA_CACHE_NAME)).put(path, bank);
-      return caches.keys();
-    })().then((cacheNames) => {
+    caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cache) => {
           // المخازن مشتركة بين كل تطبيقات usama-kh75.github.io: يُحذف القديم من مخازن هذا التطبيق وحده مع الحفاظ على مخزني البيانات والصور الثابتين
@@ -246,8 +305,41 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // لملفات بيانات المناهج والرسوم التوضيحية وبنوك الاختبارات: المخزن المستقل DATA_CACHE_NAME (Cache-First)
+  // لملفات بيانات المناهج والرسوم التوضيحية وبنوك الاختبارات: المخزن المستقل DATA_CACHE_NAME (تحديث انتقائي بالبصمة)
   if (isCurriculumDataPath(url.pathname)) {
+    const canonical = canonicalDataPath(url.pathname);
+    const revUrl = getVersionedDataUrl(canonical);
+    if (revUrl) {
+      event.respondWith(
+        caches.match(revUrl, { cacheName: DATA_CACHE_NAME })
+          .then((cachedResponse) => {
+            if (cachedResponse) {
+              return cachedResponse;
+            }
+            return fetch(new Request(revUrl, { cache: 'no-store' })).then((networkResponse) => {
+              if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+                return networkResponse;
+              }
+              const responseToCache = networkResponse.clone();
+              const cacheWork = caches.open(DATA_CACHE_NAME).then(async (cache) => {
+                await cache.put(revUrl, responseToCache);
+                await pruneOldDataRevisions(cache, canonical, revUrl);
+              }).catch((err) => {
+                console.warn('[Service Worker] Data cache update error:', err);
+              });
+              event.waitUntil(cacheWork);
+              return networkResponse;
+            });
+          })
+          .catch(() => {
+            return caches.match(canonical, { cacheName: DATA_CACHE_NAME, ignoreSearch: true })
+              .then((fallback) => fallback || caches.match(event.request, { cacheName: CACHE_NAME, ignoreSearch: true }))
+              .then((fallback) => fallback || new Response('', { status: 503, statusText: 'Offline' }));
+          })
+      );
+      return;
+    }
+
     event.respondWith(
       caches.match(event.request, { cacheName: DATA_CACHE_NAME })
         .then((cached) => cached || caches.match(event.request, { cacheName: CACHE_NAME }))

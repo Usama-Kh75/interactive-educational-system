@@ -1,0 +1,667 @@
+#!/usr/bin/env node
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..', '..');
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.ico': 'image/x-icon'
+};
+
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function readExpectedSwRevisions() {
+  const swSource = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const sandbox = {
+    self: {
+      addEventListener() {},
+      location: { href: 'https://example.com/sw.js', origin: 'https://example.com' },
+      clients: { claim: () => Promise.resolve() },
+      skipWaiting: () => Promise.resolve()
+    },
+    URL,
+    console: { log() {}, warn() {}, error() {} },
+    Request: class Request {},
+    Response: class Response {},
+    caches: {},
+    fetch: () => Promise.reject(new Error('disabled'))
+  };
+  vm.createContext(sandbox);
+  return vm.runInContext(`${swSource}\n;({ DATA_CACHE_NAME, IMAGES_CACHE_NAME, DATA_ASSET_REVISIONS });`, sandbox, { filename: 'sw.js' });
+}
+
+function startStaticServer() {
+  const requestCounts = new Map();
+  const abortedPaths = new Set();
+
+  const server = http.createServer((req, res) => {
+    const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+    const pathname = decodeURIComponent(reqUrl.pathname);
+
+    if (pathname === '/__test/abort-path') {
+      const target = reqUrl.searchParams.get('path');
+      if (target) abortedPaths.add(target);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, aborted: [...abortedPaths] }));
+      return;
+    }
+
+    if (pathname === '/__test/clear-abort') {
+      abortedPaths.clear();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true }));
+      return;
+    }
+
+    if (abortedPaths.has(pathname)) {
+      req.socket.destroy();
+      return;
+    }
+
+    requestCounts.set(pathname, (requestCounts.get(pathname) || 0) + 1);
+
+    let filePath = path.resolve(ROOT, pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, ''));
+    if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
+    if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+
+    const ext = path.extname(filePath).toLowerCase();
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': 'no-cache'
+    });
+    fs.createReadStream(filePath).pipe(res);
+  });
+
+  return new Promise((resolve, reject) => {
+    server.on('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      if (addr.port === 8000) {
+        server.close(() => startStaticServer().then(resolve, reject));
+        return;
+      }
+      resolve({ server, port: addr.port, requestCounts, abortedPaths });
+    });
+  });
+}
+
+function findChromeBinary() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    'google-chrome',
+    'chromium',
+    'chromium-browser'
+  ].filter(Boolean);
+  return candidates;
+}
+
+function launchChrome(tmpDir) {
+  const candidates = findChromeBinary();
+  const args = [
+    '--headless=new',
+    '--no-sandbox',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${tmpDir}`,
+    'about:blank'
+  ];
+
+  return new Promise((resolve, reject) => {
+    let idx = 0;
+
+    const tryNext = () => {
+      if (idx >= candidates.length) {
+        reject(new Error(`Could not find Chrome/Chromium binary. Tried: ${candidates.join(', ')}`));
+        return;
+      }
+      const bin = candidates[idx++];
+      const proc = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+      let stderrBuf = '';
+      let settled = false;
+
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          proc.kill('SIGKILL');
+          reject(new Error(`Timed out waiting for Chrome DevTools endpoint (${bin}): ${stderrBuf}`));
+        }
+      }, 15000);
+
+      proc.on('error', (err) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (err.code === 'ENOENT') {
+          tryNext();
+        } else {
+          reject(err);
+        }
+      });
+
+      proc.stderr.on('data', (chunk) => {
+        if (settled) return;
+        stderrBuf += chunk.toString();
+        const match = stderrBuf.match(/DevTools listening on (ws:\/\/127\.0\.0\.1:(\d+)\/[^\s]+)/);
+        if (match) {
+          settled = true;
+          clearTimeout(timer);
+          resolve({ proc, port: Number(match[2]), browserWsUrl: match[1] });
+        }
+      });
+
+      proc.on('exit', (code) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          reject(new Error(`Chrome (${bin}) exited early with code ${code}: ${stderrBuf}`));
+        }
+      });
+    };
+
+    tryNext();
+  });
+}
+
+async function connectCdpPage(debugPort) {
+  let target = null;
+  for (let i = 0; i < 20; i++) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
+      const list = await res.json();
+      target = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
+      if (target) break;
+    } catch {}
+    await sleep(150);
+  }
+  assert(target, 'No CDP page target found');
+
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    ws.addEventListener('open', resolve, { once: true });
+    ws.addEventListener('error', reject, { once: true });
+  });
+
+  let nextId = 1;
+  const pending = new Map();
+  const eventHandlers = new Map();
+
+  ws.addEventListener('message', (event) => {
+    const msg = JSON.parse(String(event.data));
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) {
+        reject(new Error(msg.error.message || JSON.stringify(msg.error)));
+      } else {
+        resolve(msg.result);
+      }
+      return;
+    }
+    if (msg.method && eventHandlers.has(msg.method)) {
+      for (const fn of eventHandlers.get(msg.method)) {
+        fn(msg.params);
+      }
+    }
+  });
+
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+
+  const on = (method, fn) => {
+    if (!eventHandlers.has(method)) eventHandlers.set(method, []);
+    eventHandlers.get(method).push(fn);
+  };
+
+  const evaluate = async (expression) => {
+    const result = await send('Runtime.evaluate', {
+      expression,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (result.exceptionDetails) {
+      const details = result.exceptionDetails;
+      const text = details.exception?.description || details.text || 'Evaluation failed';
+      throw new Error(text);
+    }
+    return result.result?.value;
+  };
+
+  return { ws, send, on, evaluate };
+}
+
+async function closeChromeCleanly(chromeProc, ws, debugPort, tmpDir) {
+  const exitPromise = new Promise((resolve) => {
+    if (chromeProc.exitCode !== null || chromeProc.signalCode !== null) {
+      resolve();
+      return;
+    }
+    chromeProc.once('exit', resolve);
+  });
+
+  try {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.close();
+    }
+  } catch {}
+
+  try {
+    const res = await fetch(`http://127.0.0.1:${debugPort}/json/version`);
+    const info = await res.json();
+    if (info.webSocketDebuggerUrl) {
+      const browserWs = new WebSocket(info.webSocketDebuggerUrl);
+      await new Promise((resolve) => {
+        const t = setTimeout(resolve, 1000);
+        browserWs.addEventListener('open', () => {
+          clearTimeout(t);
+          browserWs.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
+          resolve();
+        }, { once: true });
+        browserWs.addEventListener('error', () => {
+          clearTimeout(t);
+          resolve();
+        }, { once: true });
+      });
+      setTimeout(() => { try { browserWs.close(); } catch {} }, 100);
+    }
+  } catch {}
+
+  await Promise.race([
+    exitPromise,
+    sleep(3000).then(() => {
+      try { chromeProc.kill('SIGTERM'); } catch {}
+    })
+  ]);
+  await Promise.race([
+    exitPromise,
+    sleep(2000).then(() => {
+      try { chromeProc.kill('SIGKILL'); } catch {}
+    })
+  ]);
+
+  try {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  } catch (err) {
+    console.warn(`Warning: failed to remove temp dir ${tmpDir}: ${err.message}`);
+  }
+}
+
+async function main() {
+  const versionData = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'));
+  const expectedVerLabel = `v${versionData.version}`;
+  const swMeta = readExpectedSwRevisions();
+  const expectedCurriculumHash = swMeta.DATA_ASSET_REVISIONS['./curriculum_data.js'];
+  assert(expectedCurriculumHash, 'Missing ./curriculum_data.js hash in sw.js');
+
+  const { server, port, requestCounts } = await startStaticServer();
+  const baseUrl = `http://127.0.0.1:${port}`;
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'interactive-edu-smoke-'));
+
+  let chromeProc = null;
+  let debugPort = null;
+  let ws = null;
+
+  const exceptions = [];
+  const consoleErrors = [];
+  const httpErrors = [];
+  let expectedAbortPaths = new Set();
+
+  try {
+    const launched = await launchChrome(tmpDir);
+    chromeProc = launched.proc;
+    debugPort = launched.port;
+
+    const cdp = await connectCdpPage(debugPort);
+    ws = cdp.ws;
+    const { send, on, evaluate } = cdp;
+
+    await send('Page.enable');
+    await send('Runtime.enable');
+    await send('Network.enable');
+
+    on('Runtime.exceptionThrown', (params) => {
+      const desc = params.exceptionDetails?.exception?.description || params.exceptionDetails?.text || 'Unknown exception';
+      exceptions.push(desc);
+    });
+
+    on('Runtime.consoleAPICalled', (params) => {
+      if (params.type === 'error') {
+        const text = (params.args || []).map((a) => a.value ?? a.description ?? '').join(' ');
+        if (expectedAbortPaths.size > 0 && /ERR_EMPTY_RESPONSE|ERR_FAILED|Failed to fetch|Failed to load resource/i.test(text)) {
+          return;
+        }
+        consoleErrors.push(text);
+      }
+    });
+
+    on('Network.responseReceived', (params) => {
+      const res = params.response;
+      if (!res || !res.url.startsWith(baseUrl)) return;
+      const pathname = new URL(res.url).pathname;
+      if (pathname.startsWith('/__test/')) return;
+      if (expectedAbortPaths.has(pathname)) return;
+      if (res.status >= 400) {
+        httpErrors.push(`${res.status} ${res.url}`);
+      }
+    });
+
+    const waitForPageLoad = async (timeoutMs = 15000) => {
+      await new Promise((resolve, reject) => {
+        const t = setTimeout(() => reject(new Error('Timed out waiting for Page.loadEventFired')), timeoutMs);
+        on('Page.loadEventFired', () => {
+          clearTimeout(t);
+          resolve();
+        });
+      });
+    };
+
+    // Group A: Desktop 1280x800
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 1280,
+      height: 800,
+      deviceScaleFactor: 1,
+      mobile: false
+    });
+
+    const loadPromiseA = waitForPageLoad();
+    await send('Page.navigate', { url: `${baseUrl}/` });
+    await loadPromiseA;
+
+    // Wait for initApp and startup What's New timer (1200ms)
+    await evaluate(`(async () => {
+      const deadline = Date.now() + 8000;
+      while (Date.now() < deadline) {
+        if (window.SUBJECT_REGISTRY && window.CurriculumLoader && document.getElementById('headerVersionBadge')) {
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      await new Promise((r) => setTimeout(r, 1500));
+    })()`);
+
+    const groupA = await evaluate(`(async () => {
+      const badge = document.getElementById('headerVersionBadge');
+      const badgeText = badge ? badge.textContent.trim() : '';
+      const noHorizontalOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+      const globalsReady = {
+        storage: Boolean(window.StorageService),
+        security: Boolean(window.SecurityUtils),
+        registryCount: Array.isArray(window.SUBJECT_REGISTRY) ? window.SUBJECT_REGISTRY.length : 0,
+        loader: Boolean(window.CurriculumLoader)
+      };
+
+      const modal = document.getElementById('whatsNewModal');
+      if (modal && modal.classList.contains('hidden') && badge) {
+        badge.click();
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      const modalOpened = Boolean(modal && !modal.classList.contains('hidden'));
+      const closeBtn = modal ? modal.querySelector('[data-action="close-whats-new"]') : null;
+      if (closeBtn) closeBtn.click();
+      await new Promise((r) => setTimeout(r, 150));
+      const modalClosed = Boolean(modal && modal.classList.contains('hidden'));
+
+      const studyPortalBtn = document.querySelector('[data-action="open-visual-portal"][data-arg="study"]');
+      if (studyPortalBtn) studyPortalBtn.click();
+      await new Promise((r) => setTimeout(r, 200));
+
+      const currLoaded = await window.CurriculumLoader.ensureCurriculumLoaded(3);
+      const hasEnglish = Array.isArray(window.CURRICULUM_DATA) && window.CURRICULUM_DATA.length > 0 && Boolean(window.ENGLISH_EXERCISE_HINTS);
+
+      const quizzesLoaded = await window.CurriculumLoader.ensureQuizzesLoaded();
+      const hasQuizzes = Boolean(window.CHAPTER_QUIZZES && Object.keys(window.CHAPTER_QUIZZES).length === 9);
+
+      const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder'];
+      const lazyResults = {};
+      for (const key of lazyKeys) {
+        lazyResults[key] = Boolean(await window.CurriculumLoader.ensureModuleLoaded(key));
+      }
+
+      return {
+        badgeText,
+        noHorizontalOverflow,
+        globalsReady,
+        modalOpened,
+        modalClosed,
+        studyPortalFound: Boolean(studyPortalBtn),
+        currLoaded,
+        hasEnglish,
+        quizzesLoaded,
+        hasQuizzes,
+        lazyResults
+      };
+    })()`);
+
+    assert(groupA.badgeText.includes(expectedVerLabel), `Header version badge "${groupA.badgeText}" missing ${expectedVerLabel}`);
+    assert(groupA.noHorizontalOverflow, 'Desktop 1280x800 has horizontal overflow');
+    assert(groupA.globalsReady.storage && groupA.globalsReady.security && groupA.globalsReady.loader, `Core globals missing: ${JSON.stringify(groupA.globalsReady)}`);
+    assert(groupA.globalsReady.registryCount === 9, `Expected 9 subjects in SUBJECT_REGISTRY, got ${groupA.globalsReady.registryCount}`);
+    assert(groupA.modalOpened && groupA.modalClosed, `What's New modal toggle failed: opened=${groupA.modalOpened}, closed=${groupA.modalClosed}`);
+    assert(groupA.studyPortalFound, 'Study portal trigger button not found');
+    assert(groupA.currLoaded && groupA.hasEnglish, 'English curriculum / hints failed to load');
+    assert(groupA.quizzesLoaded && groupA.hasQuizzes, 'CHAPTER_QUIZZES failed to load');
+    for (const [k, ok] of Object.entries(groupA.lazyResults)) {
+      assert(ok, `Lazy module "${k}" failed to load`);
+    }
+    console.log('✓ Group A (Desktop 1280x800, modal, English, quizzes, 5 lazy modules) passed');
+
+    // Group B: Mobile 390x844
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 2,
+      mobile: true
+    });
+
+    const groupB = await evaluate(`(async () => {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await new Promise((r) => setTimeout(r, 200));
+      const scrollWidth = document.documentElement.scrollWidth;
+      const innerWidth = window.innerWidth;
+      const header = document.querySelector('header');
+      const visibleControls = [];
+      if (header) {
+        const candidates = header.querySelectorAll('button, a, [role="button"]');
+        for (const el of candidates) {
+          if (el.offsetParent === null) continue;
+          const style = getComputedStyle(el);
+          if (style.visibility === 'hidden' || style.display === 'none' || Number(style.opacity) === 0) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) continue;
+          visibleControls.push({ el, rect, label: (el.id || el.textContent || '').trim().slice(0, 40) });
+        }
+      }
+      const overlaps = [];
+      for (let i = 0; i < visibleControls.length; i++) {
+        for (let j = i + 1; j < visibleControls.length; j++) {
+          const a = visibleControls[i];
+          const b = visibleControls[j];
+          if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+          const r1 = a.rect;
+          const r2 = b.rect;
+          const intersects = (r1.left + 1 < r2.right) && (r1.right - 1 > r2.left) && (r1.top + 1 < r2.bottom) && (r1.bottom - 1 > r2.top);
+          if (intersects) {
+            overlaps.push([a.label, b.label]);
+          }
+        }
+      }
+      return {
+        scrollWidth,
+        innerWidth,
+        noHorizontalOverflow: scrollWidth <= innerWidth + 1,
+        visibleControlCount: visibleControls.length,
+        overlaps
+      };
+    })()`);
+
+    assert(groupB.noHorizontalOverflow, `Mobile 390x844 has horizontal overflow: scrollWidth=${groupB.scrollWidth} > innerWidth=${groupB.innerWidth}`);
+    assert(groupB.overlaps.length === 0, `Mobile header button overlaps detected: ${JSON.stringify(groupB.overlaps)}`);
+    console.log(`✓ Group B (Mobile 390x844, ${groupB.visibleControlCount} header controls, 0 overlaps) passed`);
+
+    // Group C: Service Worker selective cache upgrade, pruning, Cache-First, offline fallback, image cache preservation
+    let hasController = await evaluate(`(async () => {
+      if (!('serviceWorker' in navigator)) throw new Error('Service Worker unavailable');
+      await navigator.serviceWorker.ready;
+      return Boolean(navigator.serviceWorker.controller);
+    })()`);
+
+    if (!hasController) {
+      const reloadPromise = waitForPageLoad();
+      await send('Page.reload', { ignoreCache: false });
+      await reloadPromise;
+      hasController = await evaluate(`(async () => {
+        await navigator.serviceWorker.ready;
+        const deadline = Date.now() + 5000;
+        while (!navigator.serviceWorker.controller && Date.now() < deadline) {
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        return Boolean(navigator.serviceWorker.controller);
+      })()`);
+    }
+    assert(hasController, 'Service Worker controller did not become active');
+
+    // Step C1-C4: Seed legacy stale cache + image cache, verify upgrade & pruning
+    const upgradeRes = await evaluate(`(async () => {
+      const dataCache = await caches.open(${JSON.stringify(swMeta.DATA_CACHE_NAME)});
+      const imgCache = await caches.open(${JSON.stringify(swMeta.IMAGES_CACHE_NAME)});
+
+      for (const req of await dataCache.keys()) {
+        if (new URL(req.url).pathname.endsWith('/curriculum_data.js')) {
+          await dataCache.delete(req);
+        }
+      }
+      await dataCache.put('./curriculum_data.js', new Response('/* LEGACY_STALE_DATA */', {
+        status: 200,
+        headers: { 'Content-Type': 'application/javascript' }
+      }));
+
+      await imgCache.put('./book_images/__sw_smoke_keep__.webp', new Response('KEEP_IMAGE', {
+        status: 200,
+        headers: { 'Content-Type': 'image/webp' }
+      }));
+
+      const res1 = await fetch('./curriculum_data.js');
+      const text1 = await res1.text();
+      await new Promise((r) => setTimeout(r, 350));
+
+      const dataKeysAfter = (await dataCache.keys()).map((req) => {
+        const u = new URL(req.url);
+        return u.pathname + u.search;
+      }).filter((k) => k.startsWith('/curriculum_data.js'));
+
+      return {
+        status1: res1.status,
+        hasLegacy: text1.includes('LEGACY_STALE_DATA'),
+        hasHints: text1.includes('ENGLISH_EXERCISE_HINTS'),
+        dataKeysAfter
+      };
+    })()`);
+
+    assert(upgradeRes.status1 === 200, `Expected 200 for upgraded curriculum_data.js, got ${upgradeRes.status1}`);
+    assert(!upgradeRes.hasLegacy, 'SW returned LEGACY_STALE_DATA instead of upgrading');
+    assert(upgradeRes.hasHints, 'Upgraded curriculum_data.js missing ENGLISH_EXERCISE_HINTS');
+    const expectedKey = `/curriculum_data.js?_rev=${expectedCurriculumHash}`;
+    assert(upgradeRes.dataKeysAfter.includes(expectedKey), `Missing versioned cache key ${expectedKey}; found: ${JSON.stringify(upgradeRes.dataKeysAfter)}`);
+    assert(!upgradeRes.dataKeysAfter.includes('/curriculum_data.js'), `Legacy unversioned key was not pruned: ${JSON.stringify(upgradeRes.dataKeysAfter)}`);
+
+    // Step C5: Cache-First second fetch (0 new server requests)
+    const serverHitsBefore = requestCounts.get('/curriculum_data.js') || 0;
+    const secondFetch = await evaluate(`(async () => {
+      const r = await fetch('./curriculum_data.js');
+      const t = await r.text();
+      return { status: r.status, length: t.length };
+    })()`);
+    const serverHitsAfter = requestCounts.get('/curriculum_data.js') || 0;
+    assert(secondFetch.status === 200 && secondFetch.length > 0, 'Second Cache-First fetch failed');
+    assert(serverHitsAfter === serverHitsBefore, `Expected 0 new server hits for Cache-First fetch, got ${serverHitsAfter - serverHitsBefore}`);
+
+    // Step C6: Offline fallback using seeded unversioned entry in DATA_CACHE_NAME
+    await evaluate(`(async () => {
+      const dataCache = await caches.open(${JSON.stringify(swMeta.DATA_CACHE_NAME)});
+      for (const req of await dataCache.keys()) {
+        if (new URL(req.url).pathname.endsWith('/curriculum_diagrams_islamic.js')) {
+          await dataCache.delete(req);
+        }
+      }
+      await dataCache.put('./curriculum_diagrams_islamic.js', new Response('/* OFFLINE_FALLBACK_OK */', {
+        status: 200,
+        headers: { 'Content-Type': 'application/javascript' }
+      }));
+    })()`);
+
+    expectedAbortPaths = new Set(['/curriculum_diagrams_islamic.js']);
+    await fetch(`${baseUrl}/__test/abort-path?path=${encodeURIComponent('/curriculum_diagrams_islamic.js')}`);
+    let fallbackRes;
+    try {
+      fallbackRes = await evaluate(`(async () => {
+        const r = await fetch('./curriculum_diagrams_islamic.js');
+        return { status: r.status, text: await r.text() };
+      })()`);
+    } finally {
+      await fetch(`${baseUrl}/__test/clear-abort`);
+      expectedAbortPaths.clear();
+    }
+    assert(fallbackRes.status === 200 && fallbackRes.text === '/* OFFLINE_FALLBACK_OK */', `Offline fallback failed: ${JSON.stringify(fallbackRes)}`);
+
+    // Step C7: Image cache preserved untouched
+    const imgKeep = await evaluate(`(async () => {
+      const imgCache = await caches.open(${JSON.stringify(swMeta.IMAGES_CACHE_NAME)});
+      const hit = await imgCache.match('./book_images/__sw_smoke_keep__.webp');
+      return hit ? await hit.text() : null;
+    })()`);
+    assert(imgKeep === 'KEEP_IMAGE', `Image cache entry was not preserved: ${imgKeep}`);
+    console.log('✓ Group C (SW upgrade, pruning, Cache-First 0 hits, offline fallback, image cache preserved) passed');
+
+    assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
+    assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);
+    assert(httpErrors.length === 0, `HTTP errors detected:\n${httpErrors.join('\n')}`);
+
+    console.log('\n🎉 All browser & Service Worker smoke tests passed (0 console errors, 0 exceptions, 0 HTTP errors).');
+  } finally {
+    if (chromeProc && debugPort) {
+      await closeChromeCleanly(chromeProc, ws, debugPort, tmpDir);
+    } else {
+      try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+    }
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+main().catch((err) => {
+  console.error(`\n❌ Smoke test failed: ${err.message}`);
+  process.exit(1);
+});
