@@ -997,6 +997,64 @@ async function main() {
         });
       }
 
+      // Chemistry Ch 1–6 (100%) progressive hints, item overrides, and focus note in DOM
+      const chemistrySamples = [
+        { ch: 1, lessonId: 10013, exId: 'chem_rev_chap1_s2', qIdx: 2 },
+        { ch: 2, lessonId: 10023, exId: 'chem_rev_chap2_s3_s5', qIdx: 1 },
+        { ch: 3, lessonId: 10034, exId: 'chem_rev_chap3_s2', qIdx: 3 },
+        { ch: 4, lessonId: 10043, exId: 'chem_rev_chap4_s2', qIdx: 2 },
+        { ch: 5, lessonId: 10053, exId: 'chem_rev_chap5_s1', qIdx: 3 },
+        { ch: 6, lessonId: 10065, exId: 'chem_rev_chap6_s2', qIdx: 4 }
+      ];
+      const chemistryResults = [];
+      for (const sample of chemistrySamples) {
+        await window.openLessonForReview(10, sample.lessonId);
+        await new Promise((r) => setTimeout(r, 300));
+        const baseHint = window.CHEMISTRY_EXERCISE_HINTS?.[sample.exId];
+        const qGuidance = window.getExerciseGuidance('chemistry', sample.exId, sample.qIdx);
+        const overrideDistinct = Boolean(
+          baseHint && qGuidance
+          && qGuidance.hint !== baseHint.hint
+          && qGuidance.focus && qGuidance.focus !== baseHint.focus
+        );
+        const cCtx = window.__currentStudyContext;
+        let cChunkIdx = -1;
+        let cExIdx = -1;
+        (cCtx?.chunks || []).forEach((ch, ci) => {
+          (ch.exercises || []).forEach((ex, ei) => {
+            if (ex && ex.id === sample.exId && cChunkIdx === -1) {
+              cChunkIdx = ci;
+              cExIdx = ei;
+            }
+          });
+        });
+        if (cChunkIdx === -1 || cExIdx === -1) {
+          throw new Error('Exercise ' + sample.exId + ' not found in Chemistry lesson ' + sample.lessonId);
+        }
+        const focusEl = document.getElementById('sol_' + sample.exId + '_' + sample.qIdx)?.querySelector('.exercise-focus-note');
+        const focusRendered = Boolean(focusEl && qGuidance && focusEl.textContent.includes(qGuidance.focus));
+        window.askTutorForExercise(cChunkIdx, cExIdx, sample.qIdx, 'hint');
+        await new Promise((r) => setTimeout(r, 150));
+        const cMsgs = document.querySelectorAll('#chatMessages .message.assistant');
+        const cLastMsg = cMsgs[cMsgs.length - 1];
+        const cHintBox = cLastMsg ? cLastMsg.querySelector('.tutor-hint-box') : null;
+        const cHint1Matches = Boolean(cHintBox && qGuidance && cHintBox.textContent.includes(qGuidance.hint));
+        const cNextBtn = cLastMsg ? cLastMsg.querySelector('.tutor-next-hint-btn') : null;
+        const cHasNextBtn = Boolean(cNextBtn);
+        if (cNextBtn) cNextBtn.click();
+        await new Promise((r) => setTimeout(r, 100));
+        const cHint2Matches = Boolean(cLastMsg && qGuidance && cLastMsg.textContent.includes('التلميح الثاني') && cLastMsg.textContent.includes(qGuidance.nextHint));
+        chemistryResults.push({
+          ch: sample.ch,
+          exId: sample.exId,
+          overrideDistinct,
+          focusRendered,
+          hint1Matches: cHint1Matches,
+          hasNextBtn: cHasNextBtn,
+          hint2Matches: cHint2Matches
+        });
+      }
+
       // SRS Flashcards -> DailyPlanManager
       const now = Date.now();
       window.FlashcardsEngine.importState({
@@ -1052,6 +1110,7 @@ async function main() {
         ch7HasNextBtn,
         ch7Hint2Matches,
         physicsResults,
+        chemistryResults,
         srsTaskFound: Boolean(srsTask),
         dueCount: srsTask ? srsTask.dueCount : 0,
         dueBtnFound: Boolean(dueBtn),
@@ -1068,9 +1127,10 @@ async function main() {
     assert(groupD.ch6OverrideDistinct && groupD.ch6Hint1Matches && groupD.ch6HasNextBtn && groupD.ch6Hint2Matches, `Math Ch 6 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.ch7OverrideDistinct && groupD.ch7Hint1Matches && groupD.ch7HasNextBtn && groupD.ch7Hint2Matches, `Math Ch 7 progressive hints & item override check failed: ${JSON.stringify(groupD)}`);
     assert(Array.isArray(groupD.physicsResults) && groupD.physicsResults.length === 6 && groupD.physicsResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Physics Ch 1–6 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.physicsResults)}`);
+    assert(Array.isArray(groupD.chemistryResults) && groupD.chemistryResults.length === 6 && groupD.chemistryResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Chemistry Ch 1–6 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.chemistryResults)}`);
     assert(groupD.srsTaskFound && groupD.dueCount === 2 && groupD.dueBtnFound && groupD.studyBtnHidden, `DailyPlan SRS task check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.completedSrsFound, `DailyPlan SRS completion check failed: ${JSON.stringify(groupD)}`);
-    console.log('✓ Group D (v7.8.39: Math Ch 1–7 & Physics Ch 1–6 (100%) progressive hints/overrides/focus & SRS DailyPlan integration) passed');
+    console.log('✓ Group D (v7.8.40: Math Ch 1–7, Physics Ch 1–6 & Chemistry Ch 1–6 (100%) progressive hints/overrides/focus & SRS DailyPlan integration) passed');
 
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
     assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);

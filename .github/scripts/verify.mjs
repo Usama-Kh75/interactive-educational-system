@@ -561,6 +561,78 @@ function runVerification() {
     }
   }
 
+  if (!w.CHEMISTRY_EXERCISE_HINTS || typeof w.CHEMISTRY_EXERCISE_HINTS !== 'object' || Object.keys(w.CHEMISTRY_EXERCISE_HINTS).length === 0) {
+    fail('[Hints] Missing or empty CHEMISTRY_EXERCISE_HINTS');
+  } else if (Array.isArray(w.CHEMISTRY_CURRICULUM)) {
+    const chemistryExQuestionCounts = new Map();
+    const requiredChemistryChapters = new Set([1001, 1002, 1003, 1004, 1005, 1006]);
+    const requiredChemistryExIds = new Set();
+    for (const ch of w.CHEMISTRY_CURRICULUM) {
+      const chId = Number(ch.id);
+      for (const l of (ch.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              chemistryExQuestionCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (requiredChemistryChapters.has(chId)) requiredChemistryExIds.add(ex.id);
+            }
+          }
+        }
+      }
+    }
+    for (const exId of requiredChemistryExIds) {
+      if (!Object.prototype.hasOwnProperty.call(w.CHEMISTRY_EXERCISE_HINTS, exId)) {
+        fail(`[Hints] CHEMISTRY_EXERCISE_HINTS missing required exercise (Ch 1–6): ${exId}`);
+      }
+    }
+    for (const [key, val] of Object.entries(w.CHEMISTRY_EXERCISE_HINTS)) {
+      if (!chemistryExQuestionCounts.has(key)) {
+        fail(`[Hints] CHEMISTRY_EXERCISE_HINTS has unknown exercise id: ${key}`);
+      }
+      if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
+        fail(`[Hints] CHEMISTRY_EXERCISE_HINTS.${key} missing non-empty "hint"`);
+      }
+      if (!val || typeof val.nextHint !== 'string' || !val.nextHint.trim()) {
+        fail(`[Hints] CHEMISTRY_EXERCISE_HINTS.${key} missing non-empty "nextHint"`);
+      }
+      if (!val || typeof val.focus !== 'string' || !val.focus.trim()) {
+        fail(`[Hints] CHEMISTRY_EXERCISE_HINTS.${key} missing non-empty "focus"`);
+      }
+    }
+
+    if (w.CHEMISTRY_QUESTION_HINTS && typeof w.CHEMISTRY_QUESTION_HINTS === 'object') {
+      for (const [qKey, val] of Object.entries(w.CHEMISTRY_QUESTION_HINTS)) {
+        const match = qKey.match(/^(.+):(\d+)$/);
+        if (!match) {
+          fail(`[Hints] CHEMISTRY_QUESTION_HINTS has invalid key format (expected exId:qIdx): ${qKey}`);
+          continue;
+        }
+        const exId = match[1];
+        const qIdx = Number(match[2]);
+        if (!chemistryExQuestionCounts.has(exId)) {
+          fail(`[Hints] CHEMISTRY_QUESTION_HINTS references unknown exercise id: ${qKey}`);
+          continue;
+        }
+        const qCount = chemistryExQuestionCounts.get(exId);
+        if (!Number.isInteger(qIdx) || qIdx < 0 || qIdx >= qCount) {
+          fail(`[Hints] CHEMISTRY_QUESTION_HINTS index out of range (${qIdx} not in 0..${qCount - 1}): ${qKey}`);
+          continue;
+        }
+        if (!val || typeof val !== 'object') {
+          fail(`[Hints] CHEMISTRY_QUESTION_HINTS.${qKey} must be an object`);
+          continue;
+        }
+        for (const field of ['hint', 'nextHint', 'focus']) {
+          if (Object.prototype.hasOwnProperty.call(val, field)) {
+            if (typeof val[field] !== 'string' || !val[field].trim()) {
+              fail(`[Hints] CHEMISTRY_QUESTION_HINTS.${qKey} has empty "${field}"`);
+            }
+          }
+        }
+      }
+    }
+  }
+
   const diagramNames = [
     'ENGLISH_DIAGRAMS',
     'ARABIC_DIAGRAMS',
