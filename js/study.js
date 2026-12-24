@@ -1206,8 +1206,10 @@ async function renderCurrentLessonContent(currId, chapters) {
             const solHeaderColor = isEnCurr ? '#0d9488' : (isBioCurr ? '#15803d' : (isChemCurr ? '#065f46' : (isSocCurr ? '#92400e' : (isArCurr ? '#059669' : (isMathCurr ? '#7e22ce' : '#0284c7')))));
             const solBodyColor = isEnCurr ? '#065f46' : (isBioCurr ? '#14532d' : (isChemCurr ? '#064e3b' : (isSocCurr ? '#78350f' : (isArCurr ? '#064e3b' : (isMathCurr ? '#701a75' : '#0c4a6e')))));
 
-            const focusNote = isEnCurr && (window.ENGLISH_QUESTION_HINTS?.[ex.id + ':' + qIdx]?.focus
-              || window.ENGLISH_EXERCISE_HINTS?.[ex.id]?.focus);
+            const focusNote = (typeof window.getExerciseGuidance === 'function')
+              ? window.getExerciseGuidance(appData.currentCurriculumId, ex.id, qIdx)?.focus
+              : (isEnCurr && (window.ENGLISH_QUESTION_HINTS?.[ex.id + ':' + qIdx]?.focus
+                  || window.ENGLISH_EXERCISE_HINTS?.[ex.id]?.focus));
             let inlineSvgHtml = '';
             if (useInlineSvg) {
               const ansDiag = window.InlineDiagramEngine.resolveForAnswer({

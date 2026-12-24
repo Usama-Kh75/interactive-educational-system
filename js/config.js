@@ -1020,10 +1020,40 @@ window.SUBJECT_REGISTRY_BY_KEY = SUBJECT_REGISTRY_BY_KEY;
 window.SUBJECT_PRIMARY_GROUPS = SUBJECT_PRIMARY_GROUPS;
 window.SubjectRegistry = SubjectRegistry;
 window.populateSubjectDerivedUI = populateSubjectDerivedUI;
-const CURRENT_VERSION = '7.8.34';
-const CURRENT_VERSION_LABEL = 'v7.8.34';
-const CURRENT_FEATURES_VERSION = '7.8.29';
-const SYSTEM_VERSION = 'v7.8.34';
+
+function getExerciseGuidance(currIdOrKey, exId, qIdx) {
+  if (!exId) return null;
+  const entry = (typeof SubjectRegistry !== 'undefined' && SubjectRegistry && typeof SubjectRegistry.getByKey === 'function')
+    ? SubjectRegistry.getByKey(currIdOrKey)
+    : null;
+  const rawKey = (entry && entry.key) ? entry.key : String(currIdOrKey || '').toLowerCase().trim();
+  const prefixMap = {
+    english: 'ENGLISH',
+    arabic: 'ARABIC',
+    arabic_p1: 'ARABIC',
+    arabic_p2: 'ARABIC',
+    islamic: 'ISLAMIC',
+    physics: 'PHYSICS',
+    math: 'MATH',
+    social: 'SOCIAL',
+    chemistry: 'CHEMISTRY',
+    biology: 'BIOLOGY'
+  };
+  const prefix = prefixMap[rawKey];
+  if (!prefix || typeof window === 'undefined') return null;
+  const exMap = window[`${prefix}_EXERCISE_HINTS`];
+  const qMap = window[`${prefix}_QUESTION_HINTS`];
+  const exHints = exMap && exMap[exId];
+  const qHints = (qIdx !== undefined && qIdx !== null && qMap) ? qMap[`${exId}:${qIdx}`] : null;
+  if (!exHints && !qHints) return null;
+  return { ...(exHints || {}), ...(qHints || {}) };
+}
+window.getExerciseGuidance = getExerciseGuidance;
+
+const CURRENT_VERSION = '7.8.35';
+const CURRENT_VERSION_LABEL = 'v7.8.35';
+const CURRENT_FEATURES_VERSION = '7.8.35';
+const SYSTEM_VERSION = 'v7.8.35';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

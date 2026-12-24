@@ -417,6 +417,44 @@ function runVerification() {
     }
   }
 
+  if (!w.MATH_EXERCISE_HINTS || typeof w.MATH_EXERCISE_HINTS !== 'object' || Object.keys(w.MATH_EXERCISE_HINTS).length === 0) {
+    fail('[Hints] Missing or empty MATH_EXERCISE_HINTS');
+  } else if (Array.isArray(w.MATH_CURRICULUM)) {
+    const allMathExIds = new Set();
+    const ch1MathExIds = new Set();
+    for (const ch of w.MATH_CURRICULUM) {
+      for (const l of (ch.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              allMathExIds.add(ex.id);
+              if (Number(ch.id) === 801) ch1MathExIds.add(ex.id);
+            }
+          }
+        }
+      }
+    }
+    for (const exId of ch1MathExIds) {
+      if (!Object.prototype.hasOwnProperty.call(w.MATH_EXERCISE_HINTS, exId)) {
+        fail(`[Hints] MATH_EXERCISE_HINTS missing Chapter 1 exercise: ${exId}`);
+      }
+    }
+    for (const [key, val] of Object.entries(w.MATH_EXERCISE_HINTS)) {
+      if (!allMathExIds.has(key)) {
+        fail(`[Hints] MATH_EXERCISE_HINTS has unknown exercise id: ${key}`);
+      }
+      if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
+        fail(`[Hints] MATH_EXERCISE_HINTS.${key} missing non-empty "hint"`);
+      }
+      if (!val || typeof val.nextHint !== 'string' || !val.nextHint.trim()) {
+        fail(`[Hints] MATH_EXERCISE_HINTS.${key} missing non-empty "nextHint"`);
+      }
+      if (!val || typeof val.focus !== 'string' || !val.focus.trim()) {
+        fail(`[Hints] MATH_EXERCISE_HINTS.${key} missing non-empty "focus"`);
+      }
+    }
+  }
+
   const diagramNames = [
     'ENGLISH_DIAGRAMS',
     'ARABIC_DIAGRAMS',

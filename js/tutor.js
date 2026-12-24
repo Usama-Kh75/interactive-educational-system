@@ -3857,9 +3857,11 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
   const levelSelectVal = (document.getElementById('explanationLevelSelect') || {}).value || getSavedTutorExplanationLevel();
   const isProgressive = mode === 'step_by_step' || (mode !== 'hint' && levelSelectVal === 'step_by_step');
 
-  const exerciseHints = ref && window.ENGLISH_EXERCISE_HINTS?.[ex.id];
-  const questionHints = exerciseHints && window.ENGLISH_QUESTION_HINTS?.[ex.id + ':' + qIdx];
-  const guidance = exerciseHints && { ...exerciseHints, ...questionHints };
+  const guidance = (typeof window.getExerciseGuidance === 'function')
+    ? window.getExerciseGuidance(subjectKey || ctx.currId, ex.id, qIdx)
+    : (ref && window.ENGLISH_EXERCISE_HINTS?.[ex.id]
+        ? { ...window.ENGLISH_EXERCISE_HINTS[ex.id], ...(window.ENGLISH_QUESTION_HINTS?.[ex.id + ':' + qIdx] || {}) }
+        : null);
   const exerciseSource = guidance?.track ? { ...source, label: source.label + '، المقطع ' + guidance.track } : source;
   if (mode === 'hint') {
     renderBotResponse(
@@ -3902,7 +3904,7 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
       subjectKey,
       contextKind: 'exercise',
       exerciseRef: { chunkIdx, exIdx, qIdx },
-      ruleBox: guidance ? guidance.focus : analysis.ruleText,
+      ruleBox: ref ? (guidance ? guidance.focus : analysis.ruleText) : (guidance?.focus || analysis.ruleText),
       steps: analysis.steps,
       progressive: isProgressive,
       mistakeBox: analysis.mistakeBox,

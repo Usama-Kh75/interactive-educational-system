@@ -646,6 +646,96 @@ async function main() {
     assert(imgKeep === 'KEEP_IMAGE', `Image cache entry was not preserved: ${imgKeep}`);
     console.log('✓ Group C (SW upgrade, pruning, Cache-First 0 hits, offline fallback, image cache preserved) passed');
 
+    // Group D: v7.8.35 features (Math Ch 1 progressive hints + SRS due flashcards in DailyPlanManager)
+    const groupD = await evaluate(`(async () => {
+      const mathLoaded = await window.CurriculumLoader.ensureCurriculumLoaded(8);
+      if (!mathLoaded) throw new Error('Math curriculum failed to load');
+      const guidance = window.getExerciseGuidance('math', 'math_1_1_taakad_1', 0);
+      if (!guidance || !guidance.hint || !guidance.nextHint || !guidance.focus) {
+        throw new Error('getExerciseGuidance missing fields for math_1_1_taakad_1');
+      }
+
+      if (typeof window.openLessonForReview === 'function') {
+        await window.openLessonForReview(8, 8011);
+      } else {
+        throw new Error('openLessonForReview is not available');
+      }
+      await new Promise((r) => setTimeout(r, 300));
+
+      const ctx = window.__currentStudyContext;
+      if (!ctx || !Array.isArray(ctx.chunks)) {
+        throw new Error('Study context unavailable after opening Math lesson 8011');
+      }
+      let targetChunkIdx = -1;
+      let targetExIdx = -1;
+      ctx.chunks.forEach((ch, ci) => {
+        (ch.exercises || []).forEach((ex, ei) => {
+          if (ex && ex.id === 'math_1_1_taakad_1' && targetChunkIdx === -1) {
+            targetChunkIdx = ci;
+            targetExIdx = ei;
+          }
+        });
+      });
+      if (targetChunkIdx === -1 || targetExIdx === -1) {
+        throw new Error('Exercise math_1_1_taakad_1 not found in lesson 8011 study context');
+      }
+
+      window.askTutorForExercise(targetChunkIdx, targetExIdx, 0, 'hint');
+      await new Promise((r) => setTimeout(r, 150));
+
+      const msgs = document.querySelectorAll('#chatMessages .message.assistant');
+      const lastMsg = msgs[msgs.length - 1];
+      const hintBox = lastMsg ? lastMsg.querySelector('.tutor-hint-box') : null;
+      const hint1Matches = Boolean(hintBox && hintBox.textContent.includes(guidance.hint));
+      const nextBtn = lastMsg ? lastMsg.querySelector('.tutor-next-hint-btn') : null;
+      const hasNextBtn = Boolean(nextBtn);
+      if (nextBtn) nextBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const hint2Matches = Boolean(lastMsg && lastMsg.textContent.includes('التلميح الثاني') && lastMsg.textContent.includes(guidance.nextHint));
+
+      // SRS Flashcards -> DailyPlanManager
+      const now = Date.now();
+      window.FlashcardsEngine.importState({
+        srs: {
+          fc_native_8_test1: { r: 1, i: 1, e: 2.5, l: 0, d: now - 60000, lr: now - 86400000, s: 'review', c: 8 },
+          fc_native_8_test2: { r: 1, i: 1, e: 2.5, l: 0, d: now - 120000, lr: now - 86400000, s: 'review', c: 8 }
+        }
+      });
+      window.DailyPlanManager.render();
+      const snapBefore = window.DailyPlanManager.getSnapshot();
+      const srsTask = (snapBefore.selected || []).find((t) => t.kind === 'srs_flashcards' && Number(t.currId) === 8);
+      const dueBtn = document.querySelector('[data-dp-action="flashcards_due"][data-curr-id="8"]');
+      const cardEl = srsTask ? document.querySelector(\`[data-task-key="\${srsTask.taskKey}"]\`) : null;
+      const studyBtnHidden = Boolean(cardEl && !cardEl.querySelector('[data-dp-action="study"]'));
+
+      window.DailyPlanManager.onFlashcardsReviewed({
+        currId: 8,
+        remainingDue: 0,
+        reviewedInSession: 2,
+        sessionCompleted: true
+      });
+      const snapAfter = window.DailyPlanManager.getSnapshot();
+      const completedSrs = (snapAfter.completedEntries || []).find(
+        (c) => srsTask && c.taskKey === srsTask.taskKey && c.source === 'flashcards'
+      );
+
+      return {
+        hint1Matches,
+        hasNextBtn,
+        hint2Matches,
+        srsTaskFound: Boolean(srsTask),
+        dueCount: srsTask ? srsTask.dueCount : 0,
+        dueBtnFound: Boolean(dueBtn),
+        studyBtnHidden,
+        completedSrsFound: Boolean(completedSrs)
+      };
+    })()`);
+
+    assert(groupD.hint1Matches && groupD.hasNextBtn && groupD.hint2Matches, `Math Ch 1 progressive hints check failed: ${JSON.stringify(groupD)}`);
+    assert(groupD.srsTaskFound && groupD.dueCount === 2 && groupD.dueBtnFound && groupD.studyBtnHidden, `DailyPlan SRS task check failed: ${JSON.stringify(groupD)}`);
+    assert(groupD.completedSrsFound, `DailyPlan SRS completion check failed: ${JSON.stringify(groupD)}`);
+    console.log('✓ Group D (v7.8.35: Math Ch 1 progressive hints & SRS DailyPlan integration) passed');
+
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
     assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);
     assert(httpErrors.length === 0, `HTTP errors detected:\n${httpErrors.join('\n')}`);

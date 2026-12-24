@@ -1895,6 +1895,58 @@ window.DailyPlanManager = (() => {
     };
   }
 
+  function buildSrsFlashcardTasks(gradeId, subjectFilter, priorDeferredMap) {
+    const fcSummary = (window.FlashcardsEngine && typeof window.FlashcardsEngine.getSummaryForReport === 'function')
+      ? window.FlashcardsEngine.getSummaryForReport()
+      : null;
+    if (!fcSummary || !Array.isArray(fcSummary.subjectRows)) return [];
+    const tasks = [];
+    fcSummary.subjectRows.forEach((row) => {
+      const dueCount = Number(row && row.due) || 0;
+      const cid = Number(row && row.id);
+      if (!cid || dueCount <= 0) return;
+      if (subjectFilter !== 'all' && Number(subjectFilter) !== cid) return;
+      const subj = getSubjectInfo(cid);
+      const taskKey = `srs_flashcards::${gradeId}::${cid}`;
+      const lessonKey = `${gradeId}::${cid}::srs_due`;
+      const carryover = priorDeferredMap[taskKey] || priorDeferredMap[lessonKey] || null;
+      const isCarryover = Boolean(carryover);
+      const estimatedMinutes = Math.min(8, Math.max(3, Math.ceil(dueCount / 3)));
+      const countLabel = dueCount === 1
+        ? 'بطاقة واحدة'
+        : (dueCount === 2 ? 'بطاقتان' : (dueCount <= 10 ? `${dueCount} بطاقات` : `${dueCount} بطاقة`));
+      tasks.push({
+        taskKey,
+        lessonKey,
+        gradeId,
+        currId: cid,
+        chapterId: null,
+        lessonId: 'srs_due',
+        rawLessonId: 'srs_due',
+        subjectName: subj.shortName,
+        subjectIcon: subj.icon,
+        title: `مراجعة بطاقات ${subj.shortName} (${countLabel})`,
+        kind: 'srs_flashcards',
+        tierClass: 'tier-due',
+        badgeClass: 'is-due',
+        badgeLabel: '🗂️ بطاقات مستحقة',
+        estimatedMinutes,
+        priorityGroup: 1,
+        isCarryover,
+        carryoverFromDate: carryover ? carryover.fromDate : null,
+        innerRank: [1, isCarryover ? 0 : 1, 102, -dueCount, 0],
+        primaryAction: 'flashcards_due',
+        primaryLabel: '🗂️ راجع البطاقات الآن',
+        reasonText: `لديك ${countLabel} مستحقة للمراجعة بالتكرار المتباعد (SRS) في ${subj.shortName} لتثبيتها قبل نسيانها.`,
+        todoText: 'افتح جلسة البطاقات المستحقة وقيّم استرجاعك لكل بطاقة؛ تُعدّ المهمة منجزة تلقائياً عند إنهاء المستحق.',
+        limitedWarning: '',
+        isStarter: false,
+        dueCount
+      });
+    });
+    return tasks;
+  }
+
   function buildStarterTasks(gradeId, subjectFilter, priorDeferredMap) {
     const progress = window.ReportManager ? window.ReportManager.getProgressData() : { visitedLessons: {} };
     const lastResume = (typeof getLastResumeState === 'function') ? getLastResumeState() : null;
@@ -2043,8 +2095,9 @@ window.DailyPlanManager = (() => {
       const task = buildTaskFromDiagnostic(item, priorDeferred);
       if (task) rawCandidates.push(task);
     });
+    rawCandidates.push(...buildSrsFlashcardTasks(gradeId, subjectFilter, priorDeferred));
 
-    const isStarterMode = !hasAnyDiagHistory || (subjectFilter !== 'all' && rawCandidates.length === 0);
+    const isStarterMode = rawCandidates.length === 0;
     if (isStarterMode && rawCandidates.length === 0) {
       rawCandidates.push(...buildStarterTasks(gradeId, subjectFilter, priorDeferred));
     }
@@ -2160,7 +2213,7 @@ window.DailyPlanManager = (() => {
             const limitNotice = task.limitedWarning
               ? `<div class="dp-task-notice">⚠️ ${esc(task.limitedWarning)}</div>`
               : '';
-            const showSecondaryStudy = task.primaryAction !== 'study';
+            const showSecondaryStudy = task.primaryAction !== 'study' && task.primaryAction !== 'flashcards_due';
             return `
               <article class="dp-task-card ${esc(task.tierClass)}" data-task-key="${esc(task.taskKey)}">
                 <div>
@@ -2242,7 +2295,7 @@ window.DailyPlanManager = (() => {
                 ${snap.completedEntries.map((c) => `
                   <div class="dp-sublist-row">
                     <span class="dp-sublist-name">${esc(c.subjectIcon || '📘')} ${esc(c.title || c.taskKey)} (${Number(c.estimatedMinutes) || 0} د)</span>
-                    <span class="dp-badge is-starter">${c.source === 'verify' ? 'تحقق' : (c.source === 'practice' ? 'تدريب' : (c.source === 'quiz' ? 'اختبار' : 'منجز'))}</span>
+                    <span class="dp-badge is-starter">${c.source === 'flashcards' ? 'بطاقات' : (c.source === 'verify' ? 'تحقق' : (c.source === 'practice' ? 'تدريب' : (c.source === 'quiz' ? 'اختبار' : 'منجز')))}</span>
                   </div>
                 `).join('')}
               </div>
@@ -2319,7 +2372,7 @@ window.DailyPlanManager = (() => {
 
         <div class="dp-summary-strip">
           <span class="dp-honesty-note">
-            ترتيب الأولوية: المراجعة المستحقة ← التعثر المتكرر ← التثبيت ← المتروك ← استكمال الأدلة ← البداية المقترحة. جميع المدد تقديرية.
+            ترتيب الأولوية: المراجعة المستحقة والبطاقات ← التعثر المتكرر ← التثبيت ← المتروك ← استكمال الأدلة ← البداية المقترحة. جميع المدد تقديرية.
           </span>
         </div>
 
@@ -2533,6 +2586,16 @@ window.DailyPlanManager = (() => {
       return;
     }
 
+    if (action === 'flashcards_due') {
+      recordOpenedOnly(taskKey, task || { gradeId: getGradeId(), lessonKey });
+      if (window.FlashcardsEngine && typeof window.FlashcardsEngine.open === 'function') {
+        await window.FlashcardsEngine.open({ currId: cId, mode: 'srs', autoStart: true });
+      } else if (typeof openFlashcardsModal === 'function') {
+        await openFlashcardsModal({ currId: cId, mode: 'srs', autoStart: true });
+      }
+      return;
+    }
+
     if (action === 'chapter_quiz') {
       const dailyPlanTask = task ? {
         taskKey: task.taskKey,
@@ -2617,6 +2680,38 @@ window.DailyPlanManager = (() => {
     render();
   }
 
+  function onFlashcardsReviewed(info = {}) {
+    const currId = Number(info && info.currId);
+    const remainingDue = Number(info && info.remainingDue);
+    if (currId && remainingDue === 0) {
+      const gradeId = getGradeId();
+      const dateKey = getLocalDateKey();
+      const taskKey = `srs_flashcards::${gradeId}::${currId}`;
+      const state = (window.ReportManager && typeof window.ReportManager.getDailyPlanState === 'function')
+        ? window.ReportManager.getDailyPlanState(gradeId, dateKey)
+        : null;
+      const alreadyDone = Boolean(state && state.day && state.day.completed && state.day.completed[taskKey]);
+      if (!alreadyDone) {
+        const snap = buildPlanSnapshot();
+        const matching = snap.eligible.find((t) => t.taskKey === taskKey)
+          || snap.selected.find((t) => t.taskKey === taskKey);
+        const subj = getSubjectInfo(currId);
+        const fallbackMeta = {
+          taskKey,
+          lessonKey: `${gradeId}::${currId}::srs_due`,
+          gradeId,
+          currId,
+          title: `مراجعة بطاقات ${subj.shortName}`,
+          subjectIcon: subj.icon,
+          estimatedMinutes: 5
+        };
+        markTaskCompleted(taskKey, 'flashcards', matching || fallbackMeta);
+        return;
+      }
+    }
+    render();
+  }
+
   async function focusSection() {
     await openVisualPortal('plan');
     const section = document.getElementById('dailyPlanSection');
@@ -2640,6 +2735,7 @@ window.DailyPlanManager = (() => {
     restoreDeferredTask,
     onRemediationSubmitted,
     onQuizSubmitted,
+    onFlashcardsReviewed,
     setNowProvider(fn) {
       nowProvider = typeof fn === 'function' ? fn : null;
     },

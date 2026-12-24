@@ -1226,6 +1226,16 @@ window.FlashcardsEngine = (() => {
     }
 
     syncDueBadges();
+    if (window.DailyPlanManager && typeof window.DailyPlanManager.onFlashcardsReviewed === 'function') {
+      const dueSummary = countTotalDueAcrossStorage();
+      const remainingDue = Number((dueSummary.bySubject && dueSummary.bySubject[card.currId] && dueSummary.bySubject[card.currId].due) || 0);
+      window.DailyPlanManager.onFlashcardsReviewed({
+        currId: card.currId,
+        remainingDue,
+        reviewedInSession: sess.reviewedCount,
+        sessionCompleted: sess.index >= sess.queue.length
+      });
+    }
     renderModalBody();
   }
 
