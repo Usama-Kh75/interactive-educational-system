@@ -633,6 +633,78 @@ function runVerification() {
     }
   }
 
+  if (!w.BIOLOGY_EXERCISE_HINTS || typeof w.BIOLOGY_EXERCISE_HINTS !== 'object' || Object.keys(w.BIOLOGY_EXERCISE_HINTS).length === 0) {
+    fail('[Hints] Missing or empty BIOLOGY_EXERCISE_HINTS');
+  } else if (Array.isArray(w.BIOLOGY_CURRICULUM)) {
+    const biologyExQuestionCounts = new Map();
+    const requiredBiologyChapters = new Set([1101, 1102, 1103, 1104, 1105, 1106, 1107]);
+    const requiredBiologyExIds = new Set();
+    for (const ch of w.BIOLOGY_CURRICULUM) {
+      const chId = Number(ch.id);
+      for (const l of (ch.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              biologyExQuestionCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (requiredBiologyChapters.has(chId)) requiredBiologyExIds.add(ex.id);
+            }
+          }
+        }
+      }
+    }
+    for (const exId of requiredBiologyExIds) {
+      if (!Object.prototype.hasOwnProperty.call(w.BIOLOGY_EXERCISE_HINTS, exId)) {
+        fail(`[Hints] BIOLOGY_EXERCISE_HINTS missing required exercise (Ch 1–7): ${exId}`);
+      }
+    }
+    for (const [key, val] of Object.entries(w.BIOLOGY_EXERCISE_HINTS)) {
+      if (!biologyExQuestionCounts.has(key)) {
+        fail(`[Hints] BIOLOGY_EXERCISE_HINTS has unknown exercise id: ${key}`);
+      }
+      if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
+        fail(`[Hints] BIOLOGY_EXERCISE_HINTS.${key} missing non-empty "hint"`);
+      }
+      if (!val || typeof val.nextHint !== 'string' || !val.nextHint.trim()) {
+        fail(`[Hints] BIOLOGY_EXERCISE_HINTS.${key} missing non-empty "nextHint"`);
+      }
+      if (!val || typeof val.focus !== 'string' || !val.focus.trim()) {
+        fail(`[Hints] BIOLOGY_EXERCISE_HINTS.${key} missing non-empty "focus"`);
+      }
+    }
+
+    if (w.BIOLOGY_QUESTION_HINTS && typeof w.BIOLOGY_QUESTION_HINTS === 'object') {
+      for (const [qKey, val] of Object.entries(w.BIOLOGY_QUESTION_HINTS)) {
+        const match = qKey.match(/^(.+):(\d+)$/);
+        if (!match) {
+          fail(`[Hints] BIOLOGY_QUESTION_HINTS has invalid key format (expected exId:qIdx): ${qKey}`);
+          continue;
+        }
+        const exId = match[1];
+        const qIdx = Number(match[2]);
+        if (!biologyExQuestionCounts.has(exId)) {
+          fail(`[Hints] BIOLOGY_QUESTION_HINTS references unknown exercise id: ${qKey}`);
+          continue;
+        }
+        const qCount = biologyExQuestionCounts.get(exId);
+        if (!Number.isInteger(qIdx) || qIdx < 0 || qIdx >= qCount) {
+          fail(`[Hints] BIOLOGY_QUESTION_HINTS index out of range (${qIdx} not in 0..${qCount - 1}): ${qKey}`);
+          continue;
+        }
+        if (!val || typeof val !== 'object') {
+          fail(`[Hints] BIOLOGY_QUESTION_HINTS.${qKey} must be an object`);
+          continue;
+        }
+        for (const field of ['hint', 'nextHint', 'focus']) {
+          if (Object.prototype.hasOwnProperty.call(val, field)) {
+            if (typeof val[field] !== 'string' || !val[field].trim()) {
+              fail(`[Hints] BIOLOGY_QUESTION_HINTS.${qKey} has empty "${field}"`);
+            }
+          }
+        }
+      }
+    }
+  }
+
   const diagramNames = [
     'ENGLISH_DIAGRAMS',
     'ARABIC_DIAGRAMS',
