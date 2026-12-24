@@ -23,8 +23,8 @@ function fileExists(relPath) {
 
 function sha256Short(relPath) {
   const full = path.join(ROOT, relPath);
-  const buf = fs.readFileSync(full);
-  return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12);
+  const text = fs.readFileSync(full, 'utf8').replace(/\r\n/g, '\n');
+  return crypto.createHash('sha256').update(text, 'utf8').digest('hex').slice(0, 12);
 }
 
 function evaluateServiceWorker(swSource) {
@@ -420,27 +420,29 @@ function runVerification() {
   if (!w.MATH_EXERCISE_HINTS || typeof w.MATH_EXERCISE_HINTS !== 'object' || Object.keys(w.MATH_EXERCISE_HINTS).length === 0) {
     fail('[Hints] Missing or empty MATH_EXERCISE_HINTS');
   } else if (Array.isArray(w.MATH_CURRICULUM)) {
-    const allMathExIds = new Set();
-    const ch1MathExIds = new Set();
+    const mathExQuestionCounts = new Map();
+    const requiredMathChapters = new Set([801, 802]);
+    const requiredMathExIds = new Set();
     for (const ch of w.MATH_CURRICULUM) {
+      const chId = Number(ch.id);
       for (const l of (ch.lessons || [])) {
         for (const c of (l.chunks || [])) {
           for (const ex of (c.exercises || [])) {
             if (ex && ex.id) {
-              allMathExIds.add(ex.id);
-              if (Number(ch.id) === 801) ch1MathExIds.add(ex.id);
+              mathExQuestionCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (requiredMathChapters.has(chId)) requiredMathExIds.add(ex.id);
             }
           }
         }
       }
     }
-    for (const exId of ch1MathExIds) {
+    for (const exId of requiredMathExIds) {
       if (!Object.prototype.hasOwnProperty.call(w.MATH_EXERCISE_HINTS, exId)) {
-        fail(`[Hints] MATH_EXERCISE_HINTS missing Chapter 1 exercise: ${exId}`);
+        fail(`[Hints] MATH_EXERCISE_HINTS missing required exercise (Ch 1/2): ${exId}`);
       }
     }
     for (const [key, val] of Object.entries(w.MATH_EXERCISE_HINTS)) {
-      if (!allMathExIds.has(key)) {
+      if (!mathExQuestionCounts.has(key)) {
         fail(`[Hints] MATH_EXERCISE_HINTS has unknown exercise id: ${key}`);
       }
       if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
@@ -451,6 +453,38 @@ function runVerification() {
       }
       if (!val || typeof val.focus !== 'string' || !val.focus.trim()) {
         fail(`[Hints] MATH_EXERCISE_HINTS.${key} missing non-empty "focus"`);
+      }
+    }
+
+    if (w.MATH_QUESTION_HINTS && typeof w.MATH_QUESTION_HINTS === 'object') {
+      for (const [qKey, val] of Object.entries(w.MATH_QUESTION_HINTS)) {
+        const match = qKey.match(/^(.+):(\d+)$/);
+        if (!match) {
+          fail(`[Hints] MATH_QUESTION_HINTS has invalid key format (expected exId:qIdx): ${qKey}`);
+          continue;
+        }
+        const exId = match[1];
+        const qIdx = Number(match[2]);
+        if (!mathExQuestionCounts.has(exId)) {
+          fail(`[Hints] MATH_QUESTION_HINTS references unknown exercise id: ${qKey}`);
+          continue;
+        }
+        const qCount = mathExQuestionCounts.get(exId);
+        if (!Number.isInteger(qIdx) || qIdx < 0 || qIdx >= qCount) {
+          fail(`[Hints] MATH_QUESTION_HINTS index out of range (${qIdx} not in 0..${qCount - 1}): ${qKey}`);
+          continue;
+        }
+        if (!val || typeof val !== 'object') {
+          fail(`[Hints] MATH_QUESTION_HINTS.${qKey} must be an object`);
+          continue;
+        }
+        for (const field of ['hint', 'nextHint', 'focus']) {
+          if (Object.prototype.hasOwnProperty.call(val, field)) {
+            if (typeof val[field] !== 'string' || !val[field].trim()) {
+              fail(`[Hints] MATH_QUESTION_HINTS.${qKey} has empty "${field}"`);
+            }
+          }
+        }
       }
     }
   }
