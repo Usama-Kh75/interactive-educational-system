@@ -705,6 +705,78 @@ function runVerification() {
     }
   }
 
+  if (!w.SOCIAL_EXERCISE_HINTS || typeof w.SOCIAL_EXERCISE_HINTS !== 'object' || Object.keys(w.SOCIAL_EXERCISE_HINTS).length === 0) {
+    fail('[Hints] Missing or empty SOCIAL_EXERCISE_HINTS');
+  } else if (Array.isArray(w.SOCIAL_CURRICULUM)) {
+    const socialExQuestionCounts = new Map();
+    const requiredSocialChapters = new Set([901, 902, 903, 904, 905, 906]);
+    const requiredSocialExIds = new Set();
+    for (const ch of w.SOCIAL_CURRICULUM) {
+      const chId = Number(ch.id);
+      for (const l of (ch.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              socialExQuestionCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (requiredSocialChapters.has(chId)) requiredSocialExIds.add(ex.id);
+            }
+          }
+        }
+      }
+    }
+    for (const exId of requiredSocialExIds) {
+      if (!Object.prototype.hasOwnProperty.call(w.SOCIAL_EXERCISE_HINTS, exId)) {
+        fail(`[Hints] SOCIAL_EXERCISE_HINTS missing required exercise (Ch 1–6): ${exId}`);
+      }
+    }
+    for (const [key, val] of Object.entries(w.SOCIAL_EXERCISE_HINTS)) {
+      if (!socialExQuestionCounts.has(key)) {
+        fail(`[Hints] SOCIAL_EXERCISE_HINTS has unknown exercise id: ${key}`);
+      }
+      if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
+        fail(`[Hints] SOCIAL_EXERCISE_HINTS.${key} missing non-empty "hint"`);
+      }
+      if (!val || typeof val.nextHint !== 'string' || !val.nextHint.trim()) {
+        fail(`[Hints] SOCIAL_EXERCISE_HINTS.${key} missing non-empty "nextHint"`);
+      }
+      if (!val || typeof val.focus !== 'string' || !val.focus.trim()) {
+        fail(`[Hints] SOCIAL_EXERCISE_HINTS.${key} missing non-empty "focus"`);
+      }
+    }
+
+    if (w.SOCIAL_QUESTION_HINTS && typeof w.SOCIAL_QUESTION_HINTS === 'object') {
+      for (const [qKey, val] of Object.entries(w.SOCIAL_QUESTION_HINTS)) {
+        const match = qKey.match(/^(.+):(\d+)$/);
+        if (!match) {
+          fail(`[Hints] SOCIAL_QUESTION_HINTS has invalid key format (expected exId:qIdx): ${qKey}`);
+          continue;
+        }
+        const exId = match[1];
+        const qIdx = Number(match[2]);
+        if (!socialExQuestionCounts.has(exId)) {
+          fail(`[Hints] SOCIAL_QUESTION_HINTS references unknown exercise id: ${qKey}`);
+          continue;
+        }
+        const qCount = socialExQuestionCounts.get(exId);
+        if (!Number.isInteger(qIdx) || qIdx < 0 || qIdx >= qCount) {
+          fail(`[Hints] SOCIAL_QUESTION_HINTS index out of range (${qIdx} not in 0..${qCount - 1}): ${qKey}`);
+          continue;
+        }
+        if (!val || typeof val !== 'object') {
+          fail(`[Hints] SOCIAL_QUESTION_HINTS.${qKey} must be an object`);
+          continue;
+        }
+        for (const field of ['hint', 'nextHint', 'focus']) {
+          if (Object.prototype.hasOwnProperty.call(val, field)) {
+            if (typeof val[field] !== 'string' || !val[field].trim()) {
+              fail(`[Hints] SOCIAL_QUESTION_HINTS.${qKey} has empty "${field}"`);
+            }
+          }
+        }
+      }
+    }
+  }
+
   const diagramNames = [
     'ENGLISH_DIAGRAMS',
     'ARABIC_DIAGRAMS',
