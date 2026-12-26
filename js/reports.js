@@ -31,8 +31,11 @@ window.ReportManager = (() => {
     return spec;
   });
 
-  let activeReportTab = 'progress'; // 'progress' | 'audit' | 'lesson' | 'quiz'
+  let activeReportTab = 'progress'; // 'progress' | 'guardian' | 'audit' | 'lesson' | 'quiz'
   let includeSolutionsInLessonReport = true;
+  let guardianWeekOffset = 0; // 0 = الأسبوع الحالي (آخر 7 أيام) | 1 = الأسبوع السابق (8–14 يوماً)
+  let guardianSubjectFilter = 'all';
+  let guardianHideIdentity = false;
   let lastAuditResult = null;
   let auditLoading = false;
   let printSafetyTimer = null;
@@ -136,10 +139,878 @@ window.ReportManager = (() => {
 
   function clearProgressData() {
     clearStoredProgress();
-    if (activeReportTab === 'progress') {
+    if (activeReportTab === 'progress' || activeReportTab === 'guardian') {
       renderReportsModalBody();
     }
+  }
 
+  // -----------------------------------------------------------------------
+  // 1.5 محرك متابعة ولي الأمر — الملخص الأسبوعي المحلي (المرحلة التاسعة)
+  // -----------------------------------------------------------------------
+  function shiftLocalDateKey(dateKey, daysDelta) {
+    const parts = String(dateKey || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) {
+      const fallbackMs = Date.now() + daysDelta * 86400000;
+      return getLocalDateKey(fallbackMs);
+    }
+    const dt = new Date(parts[0], parts[1] - 1, parts[2] + daysDelta);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function getGuardianWindowKeys(nowMs = Date.now(), weekOffset = 0) {
+    const safeOffset = Math.max(0, Math.min(4, Math.round(Number(weekOffset) || 0)));
+    const todayKey = getLocalDateKey(nowMs);
+    const endKey = shiftLocalDateKey(todayKey, -safeOffset * 7);
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      days.push(shiftLocalDateKey(endKey, -i));
+    }
+    return days;
+  }
+
+  function formatShortArabicDayLabel(dateKey) {
+    const parts = String(dateKey || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) {
+      return { weekdayLabel: '', shortDateLabel: String(dateKey || '') };
+    }
+    try {
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return {
+        weekdayLabel: dt.toLocaleDateString('ar-IQ', { weekday: 'short' }),
+        shortDateLabel: `${parts[2]}/${parts[1]}`
+      };
+    } catch {
+      return { weekdayLabel: '', shortDateLabel: `${parts[2]}/${parts[1]}` };
+    }
+  }
+
+  function formatGuardianDateAr(dateKey) {
+    const parts = String(dateKey || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return String(dateKey || '');
+    try {
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString('ar-IQ', { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch {
+      return String(dateKey || '');
+    }
+  }
+
+  function safeParseTimestampToDateKey(rawDate) {
+    if (!rawDate) return null;
+    if (typeof rawDate === 'number' && Number.isFinite(rawDate)) return getLocalDateKey(rawDate);
+    const ms = Date.parse(String(rawDate));
+    return Number.isFinite(ms) ? getLocalDateKey(ms) : null;
+  }
+
+  function readFlashcardsWeeklySource(nowMs = Date.now()) {
+    let summary = null;
+    if (window.FlashcardsEngine && typeof window.FlashcardsEngine.getSummaryForReport === 'function') {
+      try { summary = window.FlashcardsEngine.getSummaryForReport(); } catch {}
+    }
+    let srsByDate = (summary && summary.srsLastReviewedByDate && typeof summary.srsLastReviewedByDate === 'object')
+      ? summary.srsLastReviewedByDate
+      : null;
+    let subjectDueMap = {};
+    if (summary && Array.isArray(summary.subjectRows)) {
+      summary.subjectRows.forEach((r) => {
+        if (r && r.id !== undefined) subjectDueMap[Number(r.id)] = Math.max(0, Number(r.due) || 0);
+      });
+    }
+    let srsByDateAndSubject = {};
+    let hasComputedSrsDue = false;
+    try {
+      const rawSrs = safeLsGet('flashcards_srs_v1');
+      if (rawSrs) {
+        const srsMap = JSON.parse(rawSrs);
+        if (srsMap && typeof srsMap === 'object' && !Array.isArray(srsMap)) {
+          const computedByDate = {};
+          const computedDueBySubject = {};
+          hasComputedSrsDue = true;
+          Object.entries(srsMap).forEach(([cardId, rec]) => {
+            if (!rec || typeof rec !== 'object') return;
+            const m = String(cardId || '').match(/^fc_(?:native|rule|quiz|ex|custom)_(\d+)/);
+            const cid = Number(rec.c) || (m ? Number(m[1]) : 3);
+            if ((Number(rec.d) || 0) <= nowMs) {
+              computedDueBySubject[cid] = (computedDueBySubject[cid] || 0) + 1;
+            }
+            const lr = Number(rec.lr) || 0;
+            if (lr > 0) {
+              const dk = getLocalDateKey(lr);
+              computedByDate[dk] = (computedByDate[dk] || 0) + 1;
+              if (!srsByDateAndSubject[dk]) srsByDateAndSubject[dk] = {};
+              srsByDateAndSubject[dk][cid] = (srsByDateAndSubject[dk][cid] || 0) + 1;
+            }
+          });
+          if (!srsByDate) srsByDate = computedByDate;
+          if (hasComputedSrsDue) subjectDueMap = computedDueBySubject;
+        }
+      }
+    } catch {}
+    return {
+      dailyReviews: (summary && summary.dailyReviews && typeof summary.dailyReviews === 'object') ? summary.dailyReviews : {},
+      srsLastReviewedByDate: srsByDate || {},
+      srsByDateAndSubject,
+      subjectDueMap,
+      streakDays: summary ? Math.max(0, Number(summary.streakDays) || 0) : 0
+    };
+  }
+
+  function collectFallbackDiagnosticsForSubject(progress, currId, gradeId, nowMs) {
+    const cid = Number(currId);
+    const byLesson = new Map();
+    const history = Array.isArray(progress.quizHistory) ? progress.quizHistory : [];
+    let legacyAttempts = 0;
+    let unlinkedQuestionsCount = 0;
+
+    history.forEach((rec) => {
+      if (!rec) return;
+      const recGrade = String(rec.gradeId || 'g8').trim() || 'g8';
+      if (recGrade !== gradeId || Number(rec.currId) !== cid) return;
+      if (!Array.isArray(rec.lessonBreakdown)) {
+        legacyAttempts++;
+        return;
+      }
+      unlinkedQuestionsCount += Math.max(0, Number(rec.unlinkedCount) || 0);
+      rec.lessonBreakdown.forEach((b) => {
+        if (!b || b.lessonId === undefined || b.lessonId === null) return;
+        const lid = String(b.lessonId).trim();
+        if (!lid) return;
+        const key = `${gradeId}::${cid}::${lid}`;
+        if (!byLesson.has(key)) {
+          byLesson.set(key, {
+            key,
+            gradeId,
+            currId: cid,
+            lessonId: lid,
+            lessonTitle: String(b.lessonTitle || `درس #${lid}`).trim(),
+            answered: 0,
+            correct: 0,
+            wrong: 0,
+            skipped: 0,
+            attempts: 0,
+            latestCheck: null,
+            nextReviewAt: null,
+            isDue: false,
+            status: 'low_evidence'
+          });
+        }
+        const entry = byLesson.get(key);
+        entry.attempts++;
+        entry.correct += Math.max(0, Number(b.correct) || 0);
+        entry.wrong += Math.max(0, Number(b.wrong) || 0);
+        entry.skipped += Math.max(0, Number(b.skipped) || 0);
+        entry.answered = entry.correct + entry.wrong;
+      });
+    });
+
+    const remMap = (progress.remediation && typeof progress.remediation === 'object') ? progress.remediation : {};
+    Object.entries(remMap).forEach(([key, rem]) => {
+      if (!rem || typeof rem !== 'object') return;
+      const rGrade = String(rem.gradeId || 'g8').trim() || 'g8';
+      if (rGrade !== gradeId || Number(rem.currId) !== cid) return;
+      const lid = String(rem.lessonId || '').trim();
+      if (!lid) return;
+      if (!byLesson.has(key)) {
+        byLesson.set(key, {
+          key,
+          gradeId,
+          currId: cid,
+          lessonId: lid,
+          lessonTitle: String(rem.lessonTitle || `درس #${lid}`).trim(),
+          answered: 0,
+          correct: 0,
+          wrong: 0,
+          skipped: 0,
+          attempts: 0,
+          latestCheck: null,
+          nextReviewAt: null,
+          isDue: false,
+          status: 'low_evidence'
+        });
+      }
+      const entry = byLesson.get(key);
+      if (Array.isArray(rem.checks) && rem.checks.length > 0) entry.latestCheck = rem.checks[0];
+      if (rem.nextReviewAt) {
+        entry.nextReviewAt = rem.nextReviewAt;
+        const dueMs = Date.parse(rem.nextReviewAt);
+        entry.isDue = Number.isFinite(dueMs) && dueMs <= nowMs;
+      }
+    });
+
+    const items = [];
+    byLesson.forEach((entry) => {
+      const acc = entry.answered > 0 ? Math.round((entry.correct / entry.answered) * 100) : null;
+      entry.accuracyPct = acc;
+      if (entry.answered === 0 && entry.skipped > 0) {
+        entry.status = 'unanswered';
+      } else if (entry.answered < 3) {
+        entry.status = 'low_evidence';
+      } else if (entry.attempts >= 2 && acc !== null && acc < 65) {
+        entry.status = 'repeated_struggle';
+      } else if (acc !== null && acc < 80) {
+        entry.status = 'needs_review';
+      } else {
+        entry.status = 'strong';
+      }
+      items.push(entry);
+    });
+
+    return { items, legacyAttempts, unlinkedQuestionsCount };
+  }
+
+  function computeGuardianPeriodMetrics(progress, fcSource, dayKeys, gradeId, filterCurrId, nowMs) {
+    const daySet = new Set(dayKeys);
+    const dayBuckets = {};
+    dayKeys.forEach((dk) => {
+      const labels = formatShortArabicDayLabel(dk);
+      dayBuckets[dk] = {
+        dateKey: dk,
+        weekdayLabel: labels.weekdayLabel,
+        shortDateLabel: labels.shortDateLabel,
+        quizzes: 0,
+        remediationChecks: 0,
+        planTasks: 0,
+        planMinutes: 0,
+        lessons: 0,
+        flashcards: 0,
+        totalEvents: 0,
+        isActive: false
+      };
+    });
+
+    const bySubject = {};
+    SUBJECT_AUDIT_SPECS.forEach((spec) => {
+      bySubject[spec.id] = {
+        quizzesCount: 0,
+        quizPctSum: 0,
+        quizScoreSum: 0,
+        quizTotalSum: 0,
+        wrongCount: 0,
+        skippedCount: 0,
+        remediationChecksCount: 0,
+        remediationDeltaSum: 0,
+        remediationDeltaCount: 0,
+        planTasksCount: 0,
+        planMinutes: 0,
+        lessonsVisitedWeek: new Set(),
+        flashcardsWeek: 0
+      };
+    });
+
+    const matchSubject = (cid) => filterCurrId === null || Number(cid) === filterCurrId;
+
+    let legacyQuizzesCount = 0;
+    let totalQuizzes = 0;
+    let quizPctSum = 0;
+    let totalQuizScore = 0;
+    let totalQuizQuestions = 0;
+    let totalWrong = 0;
+    let totalSkipped = 0;
+
+    (Array.isArray(progress.quizHistory) ? progress.quizHistory : []).forEach((q) => {
+      if (!q) return;
+      const qGrade = String(q.gradeId || 'g8').trim() || 'g8';
+      if (qGrade !== gradeId) return;
+      const cid = Number(q.currId) || 3;
+      if (!matchSubject(cid)) return;
+      if (!Array.isArray(q.lessonBreakdown)) legacyQuizzesCount++;
+      const dk = safeParseTimestampToDateKey(q.date);
+      if (!dk || !daySet.has(dk)) return;
+      totalQuizzes++;
+      const pct = Number(q.pct) || 0;
+      quizPctSum += pct;
+      totalQuizScore += Math.max(0, Number(q.score) || 0);
+      totalQuizQuestions += Math.max(0, Number(q.total) || 0);
+      totalWrong += Math.max(0, Number(q.wrongCount) || 0);
+      totalSkipped += Math.max(0, Number(q.skippedCount) || 0);
+      dayBuckets[dk].quizzes++;
+      if (bySubject[cid]) {
+        bySubject[cid].quizzesCount++;
+        bySubject[cid].quizPctSum += pct;
+        bySubject[cid].quizScoreSum += Math.max(0, Number(q.score) || 0);
+        bySubject[cid].quizTotalSum += Math.max(0, Number(q.total) || 0);
+        bySubject[cid].wrongCount += Math.max(0, Number(q.wrongCount) || 0);
+        bySubject[cid].skippedCount += Math.max(0, Number(q.skippedCount) || 0);
+      }
+    });
+
+    let totalRemediationChecks = 0;
+    let improvedChecksCount = 0;
+    const remMap = (progress.remediation && typeof progress.remediation === 'object') ? progress.remediation : {};
+    Object.values(remMap).forEach((rem) => {
+      if (!rem || typeof rem !== 'object') return;
+      const rGrade = String(rem.gradeId || 'g8').trim() || 'g8';
+      if (rGrade !== gradeId) return;
+      const cid = Number(rem.currId) || 3;
+      if (!matchSubject(cid)) return;
+      (Array.isArray(rem.checks) ? rem.checks : []).forEach((ck) => {
+        if (!ck || typeof ck !== 'object') return;
+        const dk = safeParseTimestampToDateKey(ck.date);
+        if (!dk || !daySet.has(dk)) return;
+        totalRemediationChecks++;
+        dayBuckets[dk].remediationChecks++;
+        if (bySubject[cid]) bySubject[cid].remediationChecksCount++;
+        if (ck.baselinePct !== null && ck.baselinePct !== undefined && ck.pctOfAnswered !== null && ck.pctOfAnswered !== undefined) {
+          const delta = Number(ck.pctOfAnswered) - Number(ck.baselinePct);
+          if (delta > 0) improvedChecksCount++;
+          if (bySubject[cid]) {
+            bySubject[cid].remediationDeltaSum += delta;
+            bySubject[cid].remediationDeltaCount++;
+          }
+        }
+      });
+    });
+
+    let totalPlanTasks = 0;
+    let totalPlanMinutes = 0;
+    let totalPlanDeferred = 0;
+    const gradePlan = progress.dailyPlan && progress.dailyPlan[gradeId];
+    const planDays = (gradePlan && gradePlan.days && typeof gradePlan.days === 'object') ? gradePlan.days : {};
+    dayKeys.forEach((dk) => {
+      const pDay = planDays[dk];
+      if (!pDay || typeof pDay !== 'object') return;
+      Object.values(pDay.completed || {}).forEach((item) => {
+        if (!item || typeof item !== 'object') return;
+        const cid = Number(item.currId) || 3;
+        if (!matchSubject(cid)) return;
+        const mins = Math.max(0, Number(item.estimatedMinutes) || 0);
+        totalPlanTasks++;
+        totalPlanMinutes += mins;
+        dayBuckets[dk].planTasks++;
+        dayBuckets[dk].planMinutes += mins;
+        if (bySubject[cid]) {
+          bySubject[cid].planTasksCount++;
+          bySubject[cid].planMinutes += mins;
+        }
+      });
+      Object.values(pDay.deferred || {}).forEach((item) => {
+        if (!item || typeof item !== 'object') return;
+        const cid = Number(item.currId) || 3;
+        if (!matchSubject(cid)) return;
+        totalPlanDeferred++;
+      });
+    });
+
+    const uniqueLessonsWeek = new Set();
+    const visitsByDate = (progress.lessonVisitsByDate && typeof progress.lessonVisitsByDate === 'object')
+      ? progress.lessonVisitsByDate
+      : {};
+    dayKeys.forEach((dk) => {
+      const list = Array.isArray(visitsByDate[dk]) ? visitsByDate[dk] : [];
+      const seenDay = new Set();
+      list.forEach((visitKey) => {
+        const parts = String(visitKey || '').split('::');
+        if (parts.length !== 2) return;
+        const cid = Number(parts[0]);
+        if (!matchSubject(cid)) return;
+        uniqueLessonsWeek.add(visitKey);
+        seenDay.add(visitKey);
+        if (bySubject[cid]) bySubject[cid].lessonsVisitedWeek.add(visitKey);
+      });
+      dayBuckets[dk].lessons = seenDay.size;
+    });
+
+    let totalFlashcards = 0;
+    dayKeys.forEach((dk) => {
+      let dayCount = 0;
+      if (filterCurrId === null) {
+        const explicitCount = Math.max(0, Number(fcSource.dailyReviews[dk]) || 0);
+        const srsCount = Math.max(0, Number(fcSource.srsLastReviewedByDate[dk]) || 0);
+        dayCount = explicitCount > 0 ? explicitCount : srsCount;
+      } else {
+        const perSubj = (fcSource.srsByDateAndSubject[dk] && Number(fcSource.srsByDateAndSubject[dk][filterCurrId])) || 0;
+        dayCount = Math.max(0, perSubj);
+      }
+      dayBuckets[dk].flashcards = dayCount;
+      totalFlashcards += dayCount;
+
+      const subjMapForDay = fcSource.srsByDateAndSubject[dk] || {};
+      Object.entries(subjMapForDay).forEach(([cidStr, cnt]) => {
+        const cid = Number(cidStr);
+        if (bySubject[cid] && matchSubject(cid)) {
+          bySubject[cid].flashcardsWeek += Math.max(0, Number(cnt) || 0);
+        }
+      });
+    });
+
+    const dailyActivity = dayKeys.map((dk) => {
+      const b = dayBuckets[dk];
+      b.totalEvents = b.quizzes + b.remediationChecks + b.planTasks + b.lessons + (b.flashcards > 0 ? 1 : 0);
+      b.isActive = b.totalEvents > 0;
+      return b;
+    });
+
+    const activeDaysCount = dailyActivity.filter((d) => d.isActive).length;
+    const avgQuizPct = totalQuizzes > 0 ? Math.round(quizPctSum / totalQuizzes) : null;
+
+    return {
+      dayKeys,
+      dailyActivity,
+      activeDaysCount,
+      totalQuizzes,
+      avgQuizPct,
+      totalQuizScore,
+      totalQuizQuestions,
+      totalWrong,
+      totalSkipped,
+      totalRemediationChecks,
+      improvedChecksCount,
+      totalPlanTasks,
+      totalPlanMinutes,
+      totalPlanDeferred,
+      uniqueLessonsCount: uniqueLessonsWeek.size,
+      totalFlashcards,
+      legacyQuizzesCount,
+      bySubject
+    };
+  }
+
+  function buildGuardianWeeklySnapshot(options = {}) {
+    const nowMs = (options && Number.isFinite(Number(options.nowMs))) ? Number(options.nowMs) : Date.now();
+    const weekOffset = options && options.weekOffset !== undefined ? Math.max(0, Math.min(4, Math.round(Number(options.weekOffset) || 0))) : guardianWeekOffset;
+    const gradeId = String((options && options.gradeId) || 'g8').trim() || 'g8';
+    const rawFilter = (options && options.subjectFilter !== undefined) ? options.subjectFilter : guardianSubjectFilter;
+    const filterCurrId = (rawFilter && rawFilter !== 'all' && Number(rawFilter) > 0) ? Number(rawFilter) : null;
+
+    const progress = getProgressData();
+    const fcSource = readFlashcardsWeeklySource(nowMs);
+    const windowDays = getGuardianWindowKeys(nowMs, weekOffset);
+    const current = computeGuardianPeriodMetrics(progress, fcSource, windowDays, gradeId, filterCurrId, nowMs);
+
+    let comparison = null;
+    if (weekOffset === 0) {
+      const prevDays = getGuardianWindowKeys(nowMs, 1);
+      const prev = computeGuardianPeriodMetrics(progress, fcSource, prevDays, gradeId, filterCurrId, nowMs);
+      comparison = {
+        prevActiveDays: prev.activeDaysCount,
+        activeDaysDelta: current.activeDaysCount - prev.activeDaysCount,
+        prevQuizzes: prev.totalQuizzes,
+        quizzesDelta: current.totalQuizzes - prev.totalQuizzes,
+        prevAvgQuizPct: prev.avgQuizPct,
+        avgQuizDeltaPoints: (current.avgQuizPct !== null && prev.avgQuizPct !== null)
+          ? (current.avgQuizPct - prev.avgQuizPct)
+          : null,
+        prevPlanTasks: prev.totalPlanTasks,
+        planTasksDelta: current.totalPlanTasks - prev.totalPlanTasks
+      };
+    }
+
+    const datedKeysSet = new Set();
+    Object.values(progress.lessonVisitsByDate || {}).forEach((arr) => {
+      if (Array.isArray(arr)) arr.forEach((k) => datedKeysSet.add(String(k)));
+    });
+    let legacyVisitedOnlyCount = 0;
+    let totalDueFlashcards = 0;
+    let totalDueLessons = 0;
+    let unlinkedQuestionsCount = 0;
+    let legacyDiagAttempts = 0;
+
+    const allStruggleItems = [];
+    const allDueLessonItems = [];
+    const allLowEvidenceItems = [];
+    const allUnansweredItems = [];
+
+    const specsToShow = filterCurrId !== null
+      ? SUBJECT_AUDIT_SPECS.filter((s) => s.id === filterCurrId)
+      : SUBJECT_AUDIT_SPECS;
+
+    const subjectRows = specsToShow.map((spec) => {
+      const m = current.bySubject[spec.id] || {
+        quizzesCount: 0, quizPctSum: 0, quizScoreSum: 0, quizTotalSum: 0,
+        wrongCount: 0, skippedCount: 0, remediationChecksCount: 0,
+        remediationDeltaSum: 0, remediationDeltaCount: 0,
+        planTasksCount: 0, planMinutes: 0, lessonsVisitedWeek: new Set(), flashcardsWeek: 0
+      };
+      const visitedAll = Array.isArray(progress.visitedLessons && progress.visitedLessons[String(spec.id)])
+        ? progress.visitedLessons[String(spec.id)]
+        : [];
+      visitedAll.forEach((lid) => {
+        if (!datedKeysSet.has(`${spec.id}::${lid}`)) legacyVisitedOnlyCount++;
+      });
+
+      let diag = null;
+      if (window.QuizDiagnostics && typeof window.QuizDiagnostics.getSubjectDiagnostics === 'function') {
+        try { diag = window.QuizDiagnostics.getSubjectDiagnostics(spec.id, gradeId, nowMs); } catch {}
+      }
+      if (!diag) {
+        diag = collectFallbackDiagnosticsForSubject(progress, spec.id, gradeId, nowMs);
+      }
+      legacyDiagAttempts += Math.max(0, Number(diag.legacyAttempts) || 0);
+      unlinkedQuestionsCount += Math.max(0, Number(diag.unlinkedQuestionsCount) || 0);
+
+      let struggleCount = 0;
+      let needsReviewCount = 0;
+      let dueLessonsCount = 0;
+      let lowEvidenceCount = 0;
+      let unansweredCount = 0;
+      (Array.isArray(diag.items) ? diag.items : []).forEach((item) => {
+        const enriched = { ...item, subjectName: spec.shortName, subjectIcon: spec.icon };
+        if (item.isDue) { dueLessonsCount++; allDueLessonItems.push(enriched); }
+        if (item.status === 'repeated_struggle') { struggleCount++; allStruggleItems.push(enriched); }
+        else if (item.status === 'needs_review') { needsReviewCount++; allStruggleItems.push(enriched); }
+        else if (item.status === 'low_evidence') { lowEvidenceCount++; allLowEvidenceItems.push(enriched); }
+        else if (item.status === 'unanswered') { unansweredCount++; allUnansweredItems.push(enriched); }
+      });
+
+      totalDueLessons += dueLessonsCount;
+      const dueFlashcards = Math.max(0, Number(fcSource.subjectDueMap[spec.id]) || 0);
+      totalDueFlashcards += dueFlashcards;
+
+      const avgQuizPct = m.quizzesCount > 0 ? Math.round(m.quizPctSum / m.quizzesCount) : null;
+      const hasWeekActivity = (
+        m.quizzesCount > 0 ||
+        m.remediationChecksCount > 0 ||
+        m.planTasksCount > 0 ||
+        m.lessonsVisitedWeek.size > 0 ||
+        m.flashcardsWeek > 0
+      );
+
+      let statusLabel = 'لا نشاط هذا الأسبوع';
+      let statusTone = 'neutral';
+      if (struggleCount > 0 || (avgQuizPct !== null && avgQuizPct < 60)) {
+        statusLabel = 'يحتاج متابعة';
+        statusTone = 'bad';
+      } else if (dueLessonsCount > 0 || needsReviewCount > 0 || (avgQuizPct !== null && avgQuizPct < 75)) {
+        statusLabel = 'تثبيت ومراجعة';
+        statusTone = 'warn';
+      } else if (avgQuizPct !== null && avgQuizPct >= 75) {
+        statusLabel = 'تقدّم جيّد';
+        statusTone = 'ok';
+      } else if (hasWeekActivity) {
+        statusLabel = 'نشاط مراجعة';
+        statusTone = 'ok';
+      } else if (lowEvidenceCount > 0) {
+        statusLabel = 'أدلة محدودة';
+        statusTone = 'warn';
+      }
+
+      return {
+        id: spec.id,
+        icon: spec.icon,
+        name: spec.name,
+        shortName: spec.shortName,
+        quizzesCount: m.quizzesCount,
+        avgQuizPct,
+        wrongCount: m.wrongCount,
+        skippedCount: m.skippedCount,
+        remediationChecksCount: m.remediationChecksCount,
+        planTasksCount: m.planTasksCount,
+        planMinutes: m.planMinutes,
+        lessonsWeekCount: m.lessonsVisitedWeek.size,
+        lessonsTotalVisited: visitedAll.length,
+        flashcardsWeek: m.flashcardsWeek,
+        dueFlashcards,
+        dueLessonsCount,
+        struggleCount,
+        needsReviewCount,
+        lowEvidenceCount,
+        unansweredCount,
+        hasWeekActivity,
+        statusLabel,
+        statusTone
+      };
+    });
+
+    // نقاط القوة (مبنية حصراً على بيانات حقيقية موثقة)
+    const strengths = [];
+    if (current.activeDaysCount >= 3) {
+      strengths.push(`انتظام ملموس: ${current.activeDaysCount} أيام نشاط من أصل 7 أيام في هذه الفترة.`);
+    }
+    const topQuizSubjects = subjectRows.filter((r) => r.avgQuizPct !== null && r.avgQuizPct >= 75)
+      .sort((a, b) => b.avgQuizPct - a.avgQuizPct);
+    if (topQuizSubjects.length > 0) {
+      const top = topQuizSubjects[0];
+      strengths.push(`أداء متميز في ${top.shortName}: معدل ${top.avgQuizPct}% خلال ${top.quizzesCount} اختبار.`);
+    }
+    if (current.improvedChecksCount > 0) {
+      strengths.push(`تحسن موثق في ${current.improvedChecksCount} جولة تحقق علاجي مقارنة بالمحاولة السابقة.`);
+    }
+    if (current.totalPlanTasks > 0) {
+      strengths.push(`إتمام ${current.totalPlanTasks} مهام من الخطة اليومية (~${current.totalPlanMinutes} دقيقة تقديرياً).`);
+    }
+    if (current.totalFlashcards > 0) {
+      strengths.push(`مراجعة ${current.totalFlashcards} بطاقة ذكية بالتكرار المتباعد${fcSource.streakDays > 0 ? ` (سلسلة ${fcSource.streakDays} أيام)` : ''}.`);
+    }
+    if (strengths.length === 0 && current.uniqueLessonsCount > 0) {
+      strengths.push(`مطالعة ${current.uniqueLessonsCount} دروس خلال الأسبوع — خطوة أولى طيبة قبل بدء الاختبارات القصيرة.`);
+    }
+
+    // نقاط المتابعة
+    const focusAreas = [];
+    const repeatedStruggles = allStruggleItems.filter((x) => x.status === 'repeated_struggle');
+    if (repeatedStruggles.length > 0) {
+      const s = repeatedStruggles[0];
+      focusAreas.push(`تعثر متكرر في «${s.lessonTitle}» (${s.subjectName}) — يُنصح بمراجعته بهدوء مع التلميحات المتدرجة.`);
+    } else if (allStruggleItems.length > 0) {
+      const s = allStruggleItems[0];
+      focusAreas.push(`درس «${s.lessonTitle}» (${s.subjectName}) يحتاج تثبيتاً إضافياً بعد مراجعة الأخطاء.`);
+    }
+    if (totalDueLessons > 0) {
+      focusAreas.push(`توجد ${totalDueLessons} مراجعات دروس مستحقة الموعد الآن لقياس تثبيت الفهم.`);
+    }
+    if (totalDueFlashcards > 0) {
+      focusAreas.push(`توجد ${totalDueFlashcards} بطاقة مراجعة ذكية مستحقة بالتكرار المتباعد.`);
+    }
+    if (current.totalSkipped >= 3) {
+      focusAreas.push(`تُرِك ${current.totalSkipped} أسئلة دون إجابة في اختبارات الأسبوع — شجّع الطالب على تجربة التلميح الأول قبل ترك السؤال.`);
+    }
+    if (allLowEvidenceItems.length > 0 && repeatedStruggles.length === 0) {
+      focusAreas.push(`توجد ${allLowEvidenceItems.length} دروس بأدلة محدودة (أقل من 3 إجابات) — لا يُحكم عليها بالضعف قبل حل أسئلة إضافية.`);
+    }
+
+    // الأنشطة المنزلية المقترحة (1 إلى 3 أنشطة عملية قصيرة لولي الأمر والطالب)
+    const suggestedActivities = [];
+    if (allStruggleItems.length > 0 || allDueLessonItems.length > 0) {
+      const target = repeatedStruggles[0] || allDueLessonItems[0] || allStruggleItems[0];
+      suggestedActivities.push({
+        id: 'act_remediation',
+        badge: target.status === 'repeated_struggle' ? 'أولوية قصوى' : (target.isDue ? 'مراجعة مستحقة' : 'تثبيت فهم'),
+        title: `جلسة فهم متدرج: ${target.lessonTitle}`,
+        durationLabel: '10–15 دقيقة',
+        subjectName: target.subjectName,
+        subjectIcon: target.subjectIcon,
+        reason: target.status === 'repeated_struggle'
+          ? 'تكرر التعثر في هذا الدرس في أكثر من محاولة.'
+          : (target.isDue ? 'حان موعد المراجعة الدورية للدرس.' : 'يساعد هذا النشاط على تحويل الخطأ إلى فهم راسخ.'),
+        parentTip: 'اطلب من الطالب أن يشرح الفكرة الأساسية بكلماته، ثم حلا سؤالين باستخدام التلميح الأول والثاني فقط قبل فتح الحل النموذجي، واختما باختبار تحقق قصير.',
+        action: {
+          kind: 'exams_remediation',
+          currId: target.currId,
+          lessonId: target.lessonId,
+          lessonKey: target.key,
+          label: '🎯 فتح التدريب العلاجي'
+        }
+      });
+    }
+
+    if (totalDueFlashcards > 0 && suggestedActivities.length < 3) {
+      const topDueSubj = [...subjectRows].sort((a, b) => b.dueFlashcards - a.dueFlashcards)[0];
+      if (topDueSubj && topDueSubj.dueFlashcards > 0) {
+        suggestedActivities.push({
+          id: 'act_flashcards',
+          badge: 'نشاط تفاعلي',
+          title: `تحدي البطاقات الشفهي — ${topDueSubj.shortName}`,
+          durationLabel: '5–10 دقائق',
+          subjectName: topDueSubj.shortName,
+          subjectIcon: topDueSubj.icon,
+          reason: `هناك ${topDueSubj.dueFlashcards} بطاقة مستحقة اليوم لتنشيط الذاكرة طويلة المدى.`,
+          parentTip: 'اقرأ وجه البطاقة بصوت مسموع واترك للطالب 10 ثوانٍ للإجابة قبل قلبها. امدح المحاولة الصحيحة واجعل البطاقات الصعبة تُعاد بهدوء.',
+          action: {
+            kind: 'flashcards_due',
+            currId: topDueSubj.id,
+            label: '🗂️ فتح البطاقات المستحقة'
+          }
+        });
+      }
+    }
+
+    if ((current.totalSkipped >= 3 || allUnansweredItems.length > 0) && suggestedActivities.length < 3) {
+      const skipSubj = [...subjectRows].sort((a, b) => (b.skippedCount + b.unansweredCount) - (a.skippedCount + a.unansweredCount))[0];
+      if (skipSubj) {
+        suggestedActivities.push({
+          id: 'act_skipped',
+          badge: 'بناء الثقة',
+          title: `جلسة كسر التردد في الأسئلة المتروكة (${skipSubj.shortName})`,
+          durationLabel: '10 دقائق',
+          subjectName: skipSubj.shortName,
+          subjectIcon: skipSubj.icon,
+          reason: current.totalSkipped >= 3
+            ? `تُرِكت ${current.totalSkipped} أسئلة بلا إجابة خلال الأسبوع.`
+            : 'توجد دروس لم تُجب عن أسئلتها بعد.',
+          parentTip: 'اتفق مع الطالب على قاعدة بسيطة: لا يُترك سؤال قبل قراءته مرتين واستبعاد خيار خاطئ واحد على الأقل باستخدام التلميح الأول.',
+          action: {
+            kind: 'chapter_quiz',
+            currId: skipSubj.id,
+            label: '📝 بدء اختبار قصير'
+          }
+        });
+      }
+    }
+
+    if (suggestedActivities.length < 3 && topQuizSubjects.length > 0 && current.activeDaysCount >= 1) {
+      const star = topQuizSubjects[0];
+      suggestedActivities.push({
+        id: 'act_celebrate',
+        badge: 'تعزيز وإتقان',
+        title: `تبادل الأدوار: «علّمني» درساً في ${star.shortName}`,
+        durationLabel: '8 دقائق',
+        subjectName: star.shortName,
+        subjectIcon: star.icon,
+        reason: `حقّق الطالب معدل ${star.avgQuizPct}% في ${star.shortName} هذا الأسبوع.`,
+        parentTip: 'دع الطالب يقوم بدور المعلم ويشرح لك مثالاً أو قاعدة يتقنها في دقيقتين؛ فالشرح للآخرين من أقوى أساليب تثبيت الفهم وتعزيز الدافعية.',
+        action: {
+          kind: 'daily_plan',
+          currId: star.id,
+          label: '📅 فتح خطتي اليومية'
+        }
+      });
+    }
+
+    if (suggestedActivities.length === 0) {
+      const starterSubj = specsToShow[0] || { id: 3, shortName: 'اللغة الإنجليزية', icon: '📘' };
+      suggestedActivities.push({
+        id: 'act_starter',
+        badge: 'بداية هادئة',
+        title: 'ضبط روتين يومي بسيط (15 دقيقة)',
+        durationLabel: '15 دقيقة',
+        subjectName: starterSubj.shortName,
+        subjectIcon: starterSubj.icon,
+        reason: 'لا توجد بيانات نشاط كافية في هذه الفترة بعد — نبدأ بخطوة خفيفة دون أي ضغط.',
+        parentTip: 'افتح «خطتي اليومية» واضبط الوقت على 15 دقيقة، واقرأا معاً درساً واحداً ثم أكملا اختباراً قصيراً لتبدأ الخريطة التعليمية في الظهور تلقائياً.',
+        action: {
+          kind: 'daily_plan',
+          currId: starterSubj.id,
+          label: '📅 فتح خطتي اليومية'
+        }
+      });
+    }
+
+    // ملاحظات الشفافية والخصوصية
+    const transparencyNotes = [
+      '🔒 تُحسب جميع الإحصائيات محلياً على هذا الجهاز فقط دون أي إرسال شبكي أو مشاركة تلقائية.',
+      '⚖️ تُعرض تمارين العلاج ومهام الخطة اليومية منفصلة عن متوسط درجات الاختبارات الأصلية.'
+    ];
+    if (legacyVisitedOnlyCount > 0) {
+      transparencyNotes.push(`ℹ️ هناك ${legacyVisitedOnlyCount} زيارة درس مسجلة سابقاً قبل تفعيل التتبع الزمني اليومي؛ لا تُحسب ضمن نشاط هذا الأسبوع التقديري.`);
+    }
+    if (legacyDiagAttempts > 0) {
+      transparencyNotes.push(`ℹ️ توجد ${legacyDiagAttempts} محاولة اختبار قديمة قبل حفظ تفصيل الدروس؛ لا تُقدّر منها نتائج الدروس بالتخمين.`);
+    }
+    if (unlinkedQuestionsCount > 0) {
+      transparencyNotes.push(`ℹ️ توجد ${unlinkedQuestionsCount} إجابة لأسئلة غير مرتبطة بدرس محدد ولم تُنسب لأي درس بالتخمين.`);
+    }
+
+    const startDateKey = windowDays[0];
+    const endDateKey = windowDays[windowDays.length - 1];
+    return {
+      generatedAt: new Date(nowMs).toISOString(),
+      gradeId,
+      weekOffset,
+      subjectFilter: filterCurrId === null ? 'all' : String(filterCurrId),
+      subjectFilterLabel: filterCurrId === null ? 'جميع المواد (9 كتب)' : ((specsToShow[0] && specsToShow[0].shortName) || ''),
+      periodLabel: weekOffset === 0 ? 'الأسبوع الحالي (آخر 7 أيام)' : 'الأسبوع السابق (8–14 يوماً)',
+      startDateKey,
+      endDateKey,
+      startDateLabel: formatGuardianDateAr(startDateKey),
+      endDateLabel: formatGuardianDateAr(endDateKey),
+      metrics: {
+        activeDaysCount: current.activeDaysCount,
+        totalQuizzes: current.totalQuizzes,
+        avgQuizPct: current.avgQuizPct,
+        totalQuizScore: current.totalQuizScore,
+        totalQuizQuestions: current.totalQuizQuestions,
+        totalWrong: current.totalWrong,
+        totalSkipped: current.totalSkipped,
+        totalRemediationChecks: current.totalRemediationChecks,
+        improvedChecksCount: current.improvedChecksCount,
+        totalPlanTasks: current.totalPlanTasks,
+        totalPlanMinutes: current.totalPlanMinutes,
+        totalPlanDeferred: current.totalPlanDeferred,
+        uniqueLessonsCount: current.uniqueLessonsCount,
+        totalFlashcards: current.totalFlashcards,
+        totalDueFlashcards,
+        totalDueLessons,
+        streakDays: fcSource.streakDays
+      },
+      comparison,
+      dailyActivity: current.dailyActivity,
+      subjectRows,
+      strengths,
+      focusAreas,
+      suggestedActivities: suggestedActivities.slice(0, 3),
+      transparencyNotes
+    };
+  }
+
+  function buildGuardianHeaderMetaHTML(snap, hideIdentity = false) {
+    const parts = [];
+    if (!hideIdentity) {
+      const p = getStudentProfile();
+      if (p.name) parts.push(`<span><strong>الطالب:</strong> ${getEscaped(p.name)}</span>`);
+      if (p.section) parts.push(`<span><strong>الصف/الشعبة:</strong> ${getEscaped(p.section)}</span>`);
+      if (p.school) parts.push(`<span><strong>المدرسة:</strong> ${getEscaped(p.school)}</span>`);
+    }
+    parts.push(`<span><strong>الفترة:</strong> ${getEscaped(snap.startDateLabel)} — ${getEscaped(snap.endDateLabel)}</span>`);
+    parts.push(`<span><strong>النطاق:</strong> ${getEscaped(snap.subjectFilterLabel)}</span>`);
+    return parts.join(' <span style="opacity:0.45;">|</span> ');
+  }
+
+  function buildGuardianPlainTextSummary(options = {}) {
+    const snap = options.snapshot || buildGuardianWeeklySnapshot(options);
+    const hideIdentity = options.hideIdentity !== undefined ? Boolean(options.hideIdentity) : guardianHideIdentity;
+    const m = snap.metrics;
+    const lines = [
+      'ملخص متابعة ولي الأمر الأسبوعي — النظام التعليمي التفاعلي الشامل',
+      `الفترة: ${snap.periodLabel} (${snap.startDateLabel} إلى ${snap.endDateLabel})`,
+      `النطاق: ${snap.subjectFilterLabel}`
+    ];
+    if (!hideIdentity) {
+      const p = getStudentProfile();
+      if (p.name) lines.push(`الطالب: ${p.name}`);
+      if (p.section) lines.push(`الصف/الشعبة: ${p.section}`);
+      if (p.school) lines.push(`المدرسة: ${p.school}`);
+    }
+    lines.push(
+      '',
+      'أبرز المؤشرات الأسبوعية:',
+      `- أيام النشاط: ${m.activeDaysCount} من 7 أيام`,
+      `- الاختبارات الأصلية: ${m.totalQuizzes}${m.avgQuizPct !== null ? ` (المعدل: ${m.avgQuizPct}%)` : ''}${m.totalSkipped > 0 ? ` — بلا إجابة: ${m.totalSkipped}` : ''}`,
+      `- الدروس المطالَعة: ${m.uniqueLessonsCount} • مهام الخطة اليومية: ${m.totalPlanTasks} (~${m.totalPlanMinutes} د)`,
+      `- البطاقات الذكية: ${m.totalFlashcards} مراجعة (مستحقة الآن: ${m.totalDueFlashcards})`,
+      `- جولات التحقق العلاجي (منفصلة عن المتوسط): ${m.totalRemediationChecks}`
+    );
+    if (snap.strengths.length > 0) {
+      lines.push('', 'نقاط القوة:');
+      snap.strengths.forEach((s) => lines.push(`• ${s}`));
+    }
+    if (snap.focusAreas.length > 0) {
+      lines.push('', 'نقاط المتابعة:');
+      snap.focusAreas.forEach((f) => lines.push(`• ${f}`));
+    }
+    if (snap.suggestedActivities.length > 0) {
+      lines.push('', 'أنشطة منزلية مقترحة:');
+      snap.suggestedActivities.forEach((a, idx) => {
+        lines.push(`${idx + 1}. ${a.title} (${a.durationLabel}) — ${a.parentTip}`);
+      });
+    }
+    lines.push(
+      '',
+      '🔒 هذا الملخص محلي بالكامل على الجهاز ولا يُشارك تلقائياً.',
+      SIGNATURE_TEXT
+    );
+    return lines.join('\n');
+  }
+
+  async function copyGuardianTextSummary(btnEl = null) {
+    const text = buildGuardianPlainTextSummary({ hideIdentity: guardianHideIdentity });
+    let copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {}
+    if (!copied && typeof document !== 'undefined' && document.body) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.className = 'sr-only';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        ta.remove();
+      } catch {}
+    }
+    if (btnEl) {
+      const orig = btnEl.textContent;
+      btnEl.textContent = copied ? '✓ تم نسخ الملخص' : 'تعذر النسخ';
+      setTimeout(() => { btnEl.textContent = orig; }, 2200);
+    }
+    if (copied && window.A11yManager && typeof window.A11yManager.announce === 'function') {
+      window.A11yManager.announce('تم نسخ ملخص متابعة ولي الأمر الأسبوعي إلى الحافظة');
+    }
+    return copied;
   }
 
   // -----------------------------------------------------------------------
@@ -763,6 +1634,181 @@ window.ReportManager = (() => {
 
         <div class="report-doc-footer">
           <span>تقرير مولّد محلياً بدون إنترنت • النظام التعليمي التفاعلي</span>
+          <strong>${SIGNATURE_TEXT}</strong>
+        </div>
+      `;
+    }
+
+    if (type === 'guardian') {
+      const hideIdentity = options.hideIdentity !== undefined ? Boolean(options.hideIdentity) : guardianHideIdentity;
+      const forExport = Boolean(options.forExport);
+      const snap = options.snapshot || buildGuardianWeeklySnapshot({
+        weekOffset: guardianWeekOffset,
+        subjectFilter: guardianSubjectFilter
+      });
+      const m = snap.metrics;
+      const comp = snap.comparison;
+      const maxDayEvents = Math.max(1, ...snap.dailyActivity.map((d) => d.totalEvents));
+
+      const formatDeltaPill = (val, unit = '') => {
+        if (val === null || val === undefined || val === 0) return '';
+        const cls = val > 0 ? 'ok' : 'warn';
+        const sign = val > 0 ? '+' : '';
+        return `<span class="guardian-delta ${cls}">${sign}${val}${unit} عن الأسبوع السابق</span>`;
+      };
+
+      const activeSubjectRows = snap.subjectRows.filter((r) => (
+        r.hasWeekActivity || r.dueFlashcards > 0 || r.dueLessonsCount > 0 || r.struggleCount > 0 || r.needsReviewCount > 0 || r.lowEvidenceCount > 0 || snap.subjectFilter !== 'all'
+      ));
+
+      return `
+        <div class="report-doc-header">
+          <div>
+            <div class="report-doc-kicker">جمهورية العراق • الصف الثاني المتوسط • متابعة ولي الأمر</div>
+            <h2>الملخص الأسبوعي لتقدم الطالب والأنشطة المقترحة</h2>
+            <div class="report-doc-meta">${buildGuardianHeaderMetaHTML(snap, hideIdentity)}</div>
+          </div>
+          <div class="report-doc-brand">
+            <div>${getEscaped(snap.periodLabel)}</div>
+            <small>${SIGNATURE_TEXT}</small>
+          </div>
+        </div>
+
+        <div class="guardian-privacy-banner">
+          <span>🔒</span>
+          <span><strong>ملخص محلي آمن:</strong> تُحسب هذه البيانات على هذا الجهاز فقط ولا تُشارك تلقائياً. التصدير أو الطباعة أو النسخ يتم باختيارك اليدوي فقط.</span>
+        </div>
+
+        <div class="report-kpi-grid">
+          <div class="report-kpi-card">
+            <div class="report-kpi-val">${m.activeDaysCount} / 7</div>
+            <div class="report-kpi-lbl">أيام النشاط في الأسبوع</div>
+            ${comp ? formatDeltaPill(comp.activeDaysDelta, ' يوم') : ''}
+          </div>
+          <div class="report-kpi-card">
+            <div class="report-kpi-val">${m.avgQuizPct !== null ? m.avgQuizPct + '%' : '—'}</div>
+            <div class="report-kpi-lbl">معدل ${m.totalQuizzes} اختبار أصلي${m.totalSkipped > 0 ? ` (متروك: ${m.totalSkipped})` : ''}</div>
+            ${comp ? formatDeltaPill(comp.avgQuizDeltaPoints, ' ن.م') : ''}
+          </div>
+          <div class="report-kpi-card">
+            <div class="report-kpi-val">${m.totalPlanTasks}</div>
+            <div class="report-kpi-lbl">مهام الخطة اليومية (~${m.totalPlanMinutes} د)</div>
+            ${comp ? formatDeltaPill(comp.planTasksDelta) : ''}
+          </div>
+          <div class="report-kpi-card">
+            <div class="report-kpi-val">${m.totalFlashcards}</div>
+            <div class="report-kpi-lbl">مراجعات البطاقات (مستحق: ${m.totalDueFlashcards})</div>
+            ${m.totalRemediationChecks > 0 ? `<span class="guardian-delta ok">تحقق علاجي: ${m.totalRemediationChecks}</span>` : ''}
+          </div>
+        </div>
+
+        <h3 class="report-sec-title">📅 النشاط اليومي خلال الأيام السبعة</h3>
+        <div class="guardian-week-grid">
+          ${snap.dailyActivity.map((d) => {
+            const pct = d.totalEvents > 0 ? Math.max(16, Math.round((d.totalEvents / maxDayEvents) * 100)) : 6;
+            const detailParts = [];
+            if (d.lessons > 0) detailParts.push(`${d.lessons} درس`);
+            if (d.quizzes > 0) detailParts.push(`${d.quizzes} اختبار`);
+            if (d.remediationChecks > 0) detailParts.push(`${d.remediationChecks} تحقق`);
+            if (d.planTasks > 0) detailParts.push(`${d.planTasks} مهمة`);
+            if (d.flashcards > 0) detailParts.push(`${d.flashcards} بطاقة`);
+            return `
+              <div class="guardian-day-card ${d.isActive ? 'is-active' : 'is-empty'}">
+                <div class="guardian-day-name">${getEscaped(d.weekdayLabel)}</div>
+                <div class="guardian-day-date">${getEscaped(d.shortDateLabel)}</div>
+                <div class="guardian-day-bar-track">
+                  <div class="guardian-day-bar-fill" style="height:${pct}%;"></div>
+                </div>
+                <div class="guardian-day-summary">${detailParts.length > 0 ? getEscaped(detailParts.join(' • ')) : 'راحة'}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="guardian-insights-grid">
+          <div class="guardian-insight-card is-strength">
+            <h4>🌟 أبرز نقاط القوة</h4>
+            ${snap.strengths.length > 0
+              ? `<ul>${snap.strengths.map((s) => `<li>${getEscaped(s)}</li>`).join('')}</ul>`
+              : '<p class="guardian-muted-text">ستظهر نقاط القوة هنا تلقائياً مع أول دروس أو اختبارات أسبوعية.</p>'}
+          </div>
+          <div class="guardian-insight-card is-focus">
+            <h4>🎯 نقاط المتابعة الهادئة</h4>
+            ${snap.focusAreas.length > 0
+              ? `<ul>${snap.focusAreas.map((f) => `<li>${getEscaped(f)}</li>`).join('')}</ul>`
+              : '<p class="guardian-muted-text">لا توجد تعثرات متكررة أو مراجعات مستحقة متراكمة حالياً.</p>'}
+          </div>
+        </div>
+
+        <h3 class="report-sec-title">🏠 أنشطة منزلية مقترحة للأسبوع القادم</h3>
+        <div class="guardian-activities-grid">
+          ${snap.suggestedActivities.map((act) => `
+            <div class="guardian-activity-card">
+              <div class="guardian-activity-top">
+                <span class="report-pill ok">${getEscaped(act.badge)}</span>
+                <span class="guardian-activity-meta">${getEscaped(act.subjectIcon)} ${getEscaped(act.subjectName)} • ⏱ ${getEscaped(act.durationLabel)}</span>
+              </div>
+              <div class="guardian-activity-title">${getEscaped(act.title)}</div>
+              <p class="guardian-activity-reason"><strong>السبب:</strong> ${getEscaped(act.reason)}</p>
+              <p class="guardian-activity-tip"><strong>طريقة التنفيذ:</strong> ${getEscaped(act.parentTip)}</p>
+              ${(!forExport && act.action) ? `
+                <div class="guardian-activity-actions no-print">
+                  <button type="button" class="btn btn-secondary btn-sm"
+                    data-action="guardian-open-activity"
+                    data-kind="${getEscaped(act.action.kind)}"
+                    data-curr-id="${getEscaped(act.action.currId || '')}"
+                    data-lesson-id="${getEscaped(act.action.lessonId || '')}"
+                    data-lesson-key="${getEscaped(act.action.lessonKey || '')}">
+                    ${getEscaped(act.action.label)}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+
+        <h3 class="report-sec-title">📚 ملخص التقدم حسب المواد</h3>
+        ${activeSubjectRows.length === 0 ? `
+          <div class="report-empty-note">لا يوجد نشاط مسجّل في المواد خلال هذه الفترة حتى الآن. ابدأ بدرس واحد أو اختبار قصير من «خطتي اليومية».</div>
+        ` : `
+          <table class="report-table report-table-compact">
+            <thead>
+              <tr>
+                <th>المادة</th>
+                <th>اختبارات الأسبوع</th>
+                <th>المعدل</th>
+                <th>متروك</th>
+                <th>دروس الأسبوع</th>
+                <th>مهام الخطة</th>
+                <th>بطاقات (مستحق)</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${activeSubjectRows.map((r) => `
+                <tr>
+                  <td><strong>${r.icon} ${getEscaped(r.shortName)}</strong></td>
+                  <td>${r.quizzesCount}</td>
+                  <td>${r.avgQuizPct !== null ? r.avgQuizPct + '%' : '—'}</td>
+                  <td>${r.skippedCount}</td>
+                  <td>${r.lessonsWeekCount}</td>
+                  <td>${r.planTasksCount}</td>
+                  <td>${r.flashcardsWeek}${r.dueFlashcards > 0 ? ` (${r.dueFlashcards})` : ''}</td>
+                  <td><span class="report-pill ${r.statusTone === 'ok' ? 'ok' : (r.statusTone === 'bad' ? 'bad' : (r.statusTone === 'warn' ? 'warn' : ''))}">${getEscaped(r.statusLabel)}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `}
+
+        <div class="guardian-transparency-box">
+          <ul>
+            ${snap.transparencyNotes.map((note) => `<li>${getEscaped(note)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="report-doc-footer">
+          <span>ملخص أسبوعي محلّي بالكامل بدون إنترنت • لا توجد مشاركة تلقائية</span>
           <strong>${SIGNATURE_TEXT}</strong>
         </div>
       `;
@@ -1676,10 +2722,14 @@ window.ReportManager = (() => {
   async function printActiveReport() {
     if (activeReportTab === 'audit' && !lastAuditResult) {
       await runCurriculumAudit();
-    } else {
+    } else if (activeReportTab !== 'guardian') {
       await ensureDiagramsForReportType(activeReportTab);
     }
-    const html = buildReportDocumentBodyHTML(activeReportTab, { withSolutions: includeSolutionsInLessonReport });
+    const html = buildReportDocumentBodyHTML(activeReportTab, {
+      withSolutions: includeSolutionsInLessonReport,
+      forExport: true,
+      hideIdentity: guardianHideIdentity
+    });
     printPrintableReportDocument(html);
   }
 
@@ -1760,6 +2810,34 @@ window.ReportManager = (() => {
       .phy-formula { direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; color: #1e40af; padding: 0 0.25rem; }
       .math-ltr { direction: ltr; unicode-bidi: isolate; display: inline; }
       .math-ltr-code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+      .guardian-privacy-banner { display: flex; align-items: flex-start; gap: 0.5rem; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 0.65rem 0.85rem; margin-bottom: 1rem; font-size: 0.82rem; break-inside: avoid; page-break-inside: avoid; }
+      .guardian-delta { display: inline-block; margin-top: 0.25rem; font-size: 0.68rem; font-weight: 800; padding: 0.1rem 0.45rem; border-radius: 9999px; background: #e2e8f0; color: #334155; }
+      .guardian-delta.ok { background: #dcfce7; color: #166534; }
+      .guardian-delta.warn { background: #fef3c7; color: #92400e; }
+      .guardian-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.15rem; }
+      .guardian-day-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.5rem 0.4rem; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+      .guardian-day-card.is-active { border-color: #6366f1; background: #eef2ff; }
+      .guardian-day-name { font-size: 0.78rem; font-weight: 800; color: #0f172a; }
+      .guardian-day-date { font-size: 0.68rem; color: #475569; margin-bottom: 0.35rem; }
+      .guardian-day-bar-track { width: 18px; height: 54px; background: #e2e8f0; border-radius: 9999px; margin: 0 auto 0.35rem; display: flex; align-items: flex-end; overflow: hidden; }
+      .guardian-day-bar-fill { width: 100%; background: #4f46e5; border-radius: 9999px; }
+      .guardian-day-card.is-empty .guardian-day-bar-fill { background: #cbd5e1; }
+      .guardian-day-summary { font-size: 0.66rem; font-weight: 700; color: #334155; line-height: 1.35; }
+      .guardian-insights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+      .guardian-insight-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem 0.9rem; background: #f8fafc; break-inside: avoid; page-break-inside: avoid; }
+      .guardian-insight-card.is-strength { background: #f0fdf4; border-color: #bbf7d0; }
+      .guardian-insight-card.is-focus { background: #fffbeb; border-color: #fde68a; }
+      .guardian-insight-card h4 { margin: 0 0 0.4rem; font-size: 0.9rem; color: #0f172a; }
+      .guardian-insight-card ul { margin: 0; padding-inline-start: 1.1rem; font-size: 0.8rem; color: #1e293b; }
+      .guardian-muted-text { margin: 0; font-size: 0.8rem; color: #475569; }
+      .guardian-activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
+      .guardian-activity-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.8rem 0.9rem; background: #ffffff; break-inside: avoid; page-break-inside: avoid; }
+      .guardian-activity-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+      .guardian-activity-meta { font-size: 0.72rem; font-weight: 700; color: #475569; }
+      .guardian-activity-title { font-weight: 800; font-size: 0.9rem; color: #0f172a; margin-bottom: 0.3rem; }
+      .guardian-activity-reason, .guardian-activity-tip { margin: 0.25rem 0; font-size: 0.79rem; color: #334155; }
+      .guardian-transparency-box { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 0.65rem 0.85rem; margin-top: 0.75rem; font-size: 0.75rem; color: #475569; break-inside: avoid; page-break-inside: avoid; }
+      .guardian-transparency-box ul { margin: 0; padding-inline-start: 1.1rem; }
       @media print {
         body { background: #ffffff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .no-print { display: none !important; }
@@ -1774,12 +2852,17 @@ window.ReportManager = (() => {
   async function exportReportHTML(type = activeReportTab, options = {}) {
     if (type === 'audit' && !lastAuditResult) {
       await runCurriculumAudit();
-    } else {
+    } else if (type !== 'guardian') {
       await ensureDiagramsForReportType(type);
     }
-    const bodyHtml = buildReportDocumentBodyHTML(type, options);
+    const bodyHtml = buildReportDocumentBodyHTML(type, {
+      ...options,
+      forExport: true,
+      hideIdentity: options.hideIdentity !== undefined ? Boolean(options.hideIdentity) : guardianHideIdentity
+    });
     const titleMap = {
       progress: 'تقرير تقدم الطالب والاختبارات',
+      guardian: 'الملخص الأسبوعي لمتابعة ولي الأمر',
       audit: 'تقرير مقارنة المناهج التسعة بالمادة المعروضة',
       lesson: 'ملخص الدرس والتمارين المعتمدة',
       quiz: 'تقرير نتيجة الاختبار التفاعلي',
@@ -1806,7 +2889,8 @@ window.ReportManager = (() => {
 </body>
 </html>`;
     const dateTag = new Date().toISOString().slice(0, 10);
-    downloadBlob(`edu_${type}_report_${dateTag}.html`, fullDoc, 'text/html;charset=utf-8');
+    const filePrefix = type === 'guardian' ? 'edu_guardian_weekly_report' : `edu_${type}_report`;
+    downloadBlob(`${filePrefix}_${dateTag}.html`, fullDoc, 'text/html;charset=utf-8');
   }
 
   function escapeCsvCell(value) {
@@ -1827,6 +2911,28 @@ window.ReportManager = (() => {
 
   async function exportReportCSV(type = activeReportTab) {
     const dateTag = new Date().toISOString().slice(0, 10);
+
+    if (type === 'guardian') {
+      const snap = buildGuardianWeeklySnapshot({
+        weekOffset: guardianWeekOffset,
+        subjectFilter: guardianSubjectFilter
+      });
+      const headers = ['القسم', 'البند / اليوم / المادة', 'القيمة 1', 'القيمة 2', 'القيمة 3', 'التفاصيل / التوصية'];
+      const rows = [
+        ['ملخص الفترة', snap.periodLabel, `${snap.startDateKey} → ${snap.endDateKey}`, `أيام النشاط: ${snap.metrics.activeDaysCount}/7`, `اختبارات: ${snap.metrics.totalQuizzes}`, `المعدل: ${snap.metrics.avgQuizPct !== null ? snap.metrics.avgQuizPct + '%' : '—'} | متروك: ${snap.metrics.totalSkipped}`]
+      ];
+      snap.dailyActivity.forEach((d) => {
+        rows.push(['نشاط يومي', `${d.weekdayLabel} ${d.dateKey}`, `اختبارات: ${d.quizzes}`, `مهام: ${d.planTasks} (${d.planMinutes} د)`, `دروس: ${d.lessons}`, `بطاقات: ${d.flashcards} | تحقق: ${d.remediationChecks}`]);
+      });
+      snap.subjectRows.forEach((r) => {
+        rows.push(['مادة', r.shortName, `اختبارات: ${r.quizzesCount} (${r.avgQuizPct !== null ? r.avgQuizPct + '%' : '—'})`, `متروك: ${r.skippedCount}`, `دروس: ${r.lessonsWeekCount} | مهام: ${r.planTasksCount}`, `بطاقات: ${r.flashcardsWeek} (مستحق: ${r.dueFlashcards}) | ${r.statusLabel}`]);
+      });
+      snap.suggestedActivities.forEach((a) => {
+        rows.push(['نشاط مقترح', a.title, a.subjectName, a.durationLabel, a.badge, a.parentTip]);
+      });
+      downloadBlob(`edu_guardian_weekly_${dateTag}.csv`, buildCsvRows(headers, rows), 'text/csv;charset=utf-8');
+      return;
+    }
 
     if (type === 'audit') {
       if (!lastAuditResult) await runCurriculumAudit();
@@ -1911,7 +3017,12 @@ window.ReportManager = (() => {
   async function exportReportJSON(type = activeReportTab) {
     const dateTag = new Date().toISOString().slice(0, 10);
     let dataPayload = null;
-    if (type === 'audit') {
+    if (type === 'guardian') {
+      dataPayload = buildGuardianWeeklySnapshot({
+        weekOffset: guardianWeekOffset,
+        subjectFilter: guardianSubjectFilter
+      });
+    } else if (type === 'audit') {
       if (!lastAuditResult) await runCurriculumAudit();
       dataPayload = lastAuditResult;
     } else if (type === 'lesson') {
@@ -1932,17 +3043,20 @@ window.ReportManager = (() => {
       dataPayload = getProgressData();
     }
 
+    const isAnonymousGuardian = type === 'guardian' && guardianHideIdentity;
     const envelope = {
       system: 'النظام التعليمي التفاعلي الشامل',
       version: typeof CURRENT_VERSION_LABEL !== 'undefined' ? CURRENT_VERSION_LABEL : 'v6.6.0',
       author: SIGNATURE_TEXT,
       reportType: type,
+      privacyMode: isAnonymousGuardian ? 'anonymous' : 'standard',
       generatedAt: new Date().toISOString(),
-      studentProfile: getStudentProfile(),
+      studentProfile: isAnonymousGuardian ? null : getStudentProfile(),
       data: dataPayload
     };
 
-    downloadBlob(`edu_${type}_report_${dateTag}.json`, JSON.stringify(envelope, null, 2), 'application/json;charset=utf-8');
+    const jsonPrefix = type === 'guardian' ? 'edu_guardian_weekly' : `edu_${type}_report`;
+    downloadBlob(`${jsonPrefix}_${dateTag}.json`, JSON.stringify(envelope, null, 2), 'application/json;charset=utf-8');
   }
 
   // -----------------------------------------------------------------------
@@ -1961,8 +3075,8 @@ window.ReportManager = (() => {
   }
 
   async function switchTab(tab = 'progress') {
-    activeReportTab = ['progress', 'audit', 'lesson', 'quiz'].includes(tab) ? tab : 'progress';
-    const tabs = ['progress', 'audit', 'lesson', 'quiz'];
+    activeReportTab = ['progress', 'guardian', 'audit', 'lesson', 'quiz'].includes(tab) ? tab : 'progress';
+    const tabs = ['progress', 'guardian', 'audit', 'lesson', 'quiz'];
     tabs.forEach(t => {
       const btn = document.getElementById(`reportTabBtn_${t}`);
       if (btn) {
@@ -2011,7 +3125,25 @@ window.ReportManager = (() => {
     if (!bodyEl) return;
 
     if (controlsEl) {
-      if (activeReportTab === 'progress') {
+      if (activeReportTab === 'guardian') {
+        controlsEl.innerHTML = `
+          <div class="guardian-controls-bar">
+            <div class="guardian-period-btns" role="group" aria-label="اختيار الأسبوع">
+              <button type="button" class="btn ${guardianWeekOffset === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="report-guardian-week" data-arg="0" aria-pressed="${guardianWeekOffset === 0 ? 'true' : 'false'}">الأسبوع الحالي (7 أيام)</button>
+              <button type="button" class="btn ${guardianWeekOffset === 1 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="report-guardian-week" data-arg="1" aria-pressed="${guardianWeekOffset === 1 ? 'true' : 'false'}">الأسبوع السابق</button>
+            </div>
+            <select id="guardianSubjectFilterSelect" class="form-control guardian-subject-select" aria-label="تصفية ملخص ولي الأمر حسب المادة" data-change-action="report-guardian-subject">
+              <option value="all" ${guardianSubjectFilter === 'all' ? 'selected' : ''}>جميع المواد (9 كتب)</option>
+              ${SUBJECT_AUDIT_SPECS.map((s) => `<option value="${s.id}" ${String(guardianSubjectFilter) === String(s.id) ? 'selected' : ''}>${s.icon} ${getEscaped(s.shortName)}</option>`).join('')}
+            </select>
+            <label class="guardian-privacy-check">
+              <input type="checkbox" ${guardianHideIdentity ? 'checked' : ''} data-change-action="report-guardian-hide-identity">
+              <span>إخفاء الاسم والمدرسة عند الطباعة والتصدير</span>
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="report-guardian-copy-text">📋 نسخ ملخص نصي</button>
+          </div>
+        `;
+      } else if (activeReportTab === 'progress') {
         const p = getStudentProfile();
         controlsEl.innerHTML = `
           <div class="report-profile-inline">
@@ -2052,7 +3184,7 @@ window.ReportManager = (() => {
       return;
     }
 
-    bodyEl.innerHTML = `<div class="report-sheet report-sheet-preview">${buildReportDocumentBodyHTML(activeReportTab, { withSolutions: includeSolutionsInLessonReport })}</div>`;
+    bodyEl.innerHTML = `<div class="report-sheet report-sheet-preview">${buildReportDocumentBodyHTML(activeReportTab, { withSolutions: includeSolutionsInLessonReport, hideIdentity: guardianHideIdentity, forExport: false })}</div>`;
   }
 
   function saveProfileFromInputs(source = 'report') {
@@ -2065,12 +3197,27 @@ window.ReportManager = (() => {
       section: secEl ? secEl.value : '',
       school: schEl ? schEl.value : ''
     });
-    if (activeReportTab === 'progress') {
+    if (activeReportTab === 'progress' || activeReportTab === 'guardian') {
       renderReportsModalBody();
     }
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
       window.A11yManager.announce('تم حفظ بيانات الطالب للتقارير والطباعة');
     }
+  }
+
+  function setGuardianWeekOffset(offset) {
+    guardianWeekOffset = Number(offset) === 1 ? 1 : 0;
+    if (activeReportTab === 'guardian') renderReportsModalBody();
+  }
+
+  function setGuardianSubjectFilter(val) {
+    guardianSubjectFilter = (val && val !== 'all' && Number(val) > 0) ? String(Number(val)) : 'all';
+    if (activeReportTab === 'guardian') renderReportsModalBody();
+  }
+
+  function setGuardianHideIdentity(val) {
+    guardianHideIdentity = Boolean(val);
+    if (activeReportTab === 'guardian') renderReportsModalBody();
   }
 
   function setIncludeLessonSolutions(val) {
@@ -2117,7 +3264,14 @@ window.ReportManager = (() => {
     closeModal,
     switchTab,
     setIncludeLessonSolutions,
-    refreshAudit
+    refreshAudit,
+    buildGuardianWeeklySnapshot,
+    buildGuardianPlainTextSummary,
+    buildReportDocumentBodyHTML,
+    setGuardianWeekOffset,
+    setGuardianSubjectFilter,
+    setGuardianHideIdentity,
+    copyGuardianTextSummary
   };
 })();
 

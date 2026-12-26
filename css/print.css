@@ -136,9 +136,24 @@
   .report-kpi-card,
   .report-words-box,
   .report-section-card,
-  .chunk-diagram-card {
+  .chunk-diagram-card,
+  .guardian-day-card,
+  .guardian-insight-card,
+  .guardian-activity-card,
+  .guardian-privacy-banner,
+  .guardian-transparency-box {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .guardian-day-card,
+  .guardian-insight-card,
+  .guardian-activity-card,
+  .guardian-privacy-banner,
+  .guardian-transparency-box {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
   }
 
   table {

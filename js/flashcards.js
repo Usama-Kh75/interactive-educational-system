@@ -183,6 +183,20 @@ window.FlashcardsEngine = (() => {
     }
   }
 
+  function sanitizeDailyReviews(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    Object.keys(raw)
+      .filter((dk) => /^\d{4}-\d{2}-\d{2}$/.test(dk))
+      .sort()
+      .slice(-35)
+      .forEach((dk) => {
+        const n = Math.max(0, Math.round(Number(raw[dk]) || 0));
+        if (n > 0) out[dk] = n;
+      });
+    return out;
+  }
+
   function normalizeStats(raw) {
     const today = getLocalDateKey();
     const src = (raw && typeof raw === 'object') ? raw : {};
@@ -195,7 +209,8 @@ window.FlashcardsEngine = (() => {
       todayReviewed: sameDay ? Math.max(0, Number(src.todayReviewed) || 0) : 0,
       totalReviewed: Math.max(0, Number(src.totalReviewed) || 0),
       bookmarks: Array.isArray(src.bookmarks) ? [...new Set(src.bookmarks.map(String))] : [],
-      subjectTotals: (src.subjectTotals && typeof src.subjectTotals === 'object') ? { ...src.subjectTotals } : {}
+      subjectTotals: (src.subjectTotals && typeof src.subjectTotals === 'object') ? { ...src.subjectTotals } : {},
+      dailyReviews: sanitizeDailyReviews(src.dailyReviews)
     };
   }
 
@@ -994,6 +1009,18 @@ window.FlashcardsEngine = (() => {
       totalDue,
       totalMastered,
       masteryPct: totalActive > 0 ? Math.round((totalMastered / totalActive) * 100) : 0,
+      dailyReviews: { ...(stats.dailyReviews || {}) },
+      srsLastReviewedByDate: (() => {
+        const byDate = {};
+        const srs = loadSRSMap();
+        Object.values(srs).forEach((rec) => {
+          const lr = Number(rec && rec.lr) || 0;
+          if (lr <= 0) return;
+          const dk = getLocalDateKey(lr);
+          byDate[dk] = (byDate[dk] || 0) + 1;
+        });
+        return byDate;
+      })(),
       subjectRows
     };
   }
@@ -1201,6 +1228,8 @@ window.FlashcardsEngine = (() => {
     stats.todayDate = today;
     stats.todayReviewed = (stats.todayReviewed || 0) + 1;
     stats.totalReviewed = (stats.totalReviewed || 0) + 1;
+    stats.dailyReviews = sanitizeDailyReviews(stats.dailyReviews);
+    stats.dailyReviews[today] = (Number(stats.dailyReviews[today]) || 0) + 1;
     stats.subjectTotals[card.currId] = (Number(stats.subjectTotals[card.currId]) || 0) + 1;
     saveStats(stats);
 

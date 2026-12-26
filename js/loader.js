@@ -715,13 +715,31 @@ window.CurriculumLoader = (() => {
       const subjectFilter = gradeVal.subjectFilter ? String(gradeVal.subjectFilter) : 'all';
       const rawDays = (gradeVal.days && typeof gradeVal.days === 'object' && !Array.isArray(gradeVal.days)) ? gradeVal.days : {};
       const days = {};
-      Object.keys(rawDays).sort().slice(-14).forEach((dk) => {
+      Object.keys(rawDays).sort().slice(-21).forEach((dk) => {
         if (/^\d{4}-\d{2}-\d{2}$/.test(dk)) {
           days[dk] = sanitizeDailyPlanDayLight(rawDays[dk], dk, minutes);
         }
       });
       out[gId] = { minutes, subjectFilter, days };
     });
+    return out;
+  }
+
+  function sanitizeLessonVisitsByDateLight(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    Object.keys(raw)
+      .filter((dk) => /^\d{4}-\d{2}-\d{2}$/.test(dk) && Array.isArray(raw[dk]))
+      .sort()
+      .slice(-35)
+      .forEach((dk) => {
+        const clean = [...new Set(
+          raw[dk]
+            .map((v) => String(v || '').trim())
+            .filter((v) => /^\d+::\d+$/.test(v))
+        )].slice(0, 120);
+        if (clean.length > 0) out[dk] = clean;
+      });
     return out;
   }
 
@@ -762,17 +780,18 @@ window.CurriculumLoader = (() => {
   function getProgressDataLight() {
     try {
       const raw = safeLsGet(PROGRESS_KEY);
-      if (!raw) return { visitedLessons: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null };
+      if (!raw) return { visitedLessons: {}, lessonVisitsByDate: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null };
       const parsed = JSON.parse(raw);
       return {
         visitedLessons: (parsed && typeof parsed.visitedLessons === 'object' && parsed.visitedLessons) ? parsed.visitedLessons : {},
+        lessonVisitsByDate: sanitizeLessonVisitsByDateLight(parsed && parsed.lessonVisitsByDate),
         quizHistory: Array.isArray(parsed && parsed.quizHistory) ? parsed.quizHistory : [],
         remediation: sanitizeRemediationMapLight(parsed && parsed.remediation),
         dailyPlan: sanitizeDailyPlanMapLight(parsed && parsed.dailyPlan),
         updatedAt: (parsed && parsed.updatedAt) || null
       };
     } catch {
-      return { visitedLessons: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null };
+      return { visitedLessons: {}, lessonVisitsByDate: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null };
     }
   }
 
@@ -787,6 +806,14 @@ window.CurriculumLoader = (() => {
     const data = getProgressDataLight();
     if (!Array.isArray(data.visitedLessons[cId])) data.visitedLessons[cId] = [];
     if (!data.visitedLessons[cId].includes(lId)) data.visitedLessons[cId].push(lId);
+    const todayKey = getLocalDateKeyLight();
+    const visitKey = `${cId}::${lId}`;
+    const byDate = sanitizeLessonVisitsByDateLight(data.lessonVisitsByDate);
+    if (!Array.isArray(byDate[todayKey])) byDate[todayKey] = [];
+    if (!byDate[todayKey].includes(visitKey)) byDate[todayKey].push(visitKey);
+    const trimmedByDate = {};
+    Object.keys(byDate).sort().slice(-35).forEach((k) => { trimmedByDate[k] = byDate[k]; });
+    data.lessonVisitsByDate = trimmedByDate;
     data.updatedAt = new Date().toISOString();
     saveProgressDataLight(data);
   }
@@ -1005,7 +1032,7 @@ window.CurriculumLoader = (() => {
 
     const updatedDays = { ...existingGrade.days, [dKey]: nextDay };
     const trimmedDays = {};
-    Object.keys(updatedDays).sort().slice(-14).forEach((k) => {
+    Object.keys(updatedDays).sort().slice(-21).forEach((k) => {
       trimmedDays[k] = updatedDays[k];
     });
 
@@ -1021,7 +1048,7 @@ window.CurriculumLoader = (() => {
   }
 
   function clearProgressDataLight() {
-    saveProgressDataLight({ visitedLessons: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null });
+    saveProgressDataLight({ visitedLessons: {}, lessonVisitsByDate: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null });
     window.QuizDiagnostics?.render();
     window.DailyPlanManager?.render();
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
@@ -1084,7 +1111,12 @@ window.CurriculumLoader = (() => {
       exportReportJSON: (type) => invokeReportMethod('exportReportJSON', [type]),
       runCurriculumAudit: (onProgress) => invokeReportMethod('runCurriculumAudit', [onProgress]),
       setIncludeLessonSolutions: (val) => invokeReportMethod('setIncludeLessonSolutions', [val]),
-      refreshAudit: () => invokeReportMethod('refreshAudit')
+      refreshAudit: () => invokeReportMethod('refreshAudit'),
+      buildGuardianWeeklySnapshot: (opts) => invokeReportMethod('buildGuardianWeeklySnapshot', [opts]),
+      setGuardianWeekOffset: (offset) => invokeReportMethod('setGuardianWeekOffset', [offset]),
+      setGuardianSubjectFilter: (val) => invokeReportMethod('setGuardianSubjectFilter', [val]),
+      setGuardianHideIdentity: (val) => invokeReportMethod('setGuardianHideIdentity', [val]),
+      copyGuardianTextSummary: (btnEl) => invokeReportMethod('copyGuardianTextSummary', [btnEl])
     };
 
     window.openReportsCenterModal = (tab = 'progress') => window.ReportManager.openModal(tab);
@@ -1133,6 +1165,20 @@ window.CurriculumLoader = (() => {
     } catch { return {}; }
   }
 
+  function sanitizeDailyReviewsLight(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    Object.keys(raw)
+      .filter((dk) => /^\d{4}-\d{2}-\d{2}$/.test(dk))
+      .sort()
+      .slice(-35)
+      .forEach((dk) => {
+        const n = Math.max(0, Math.round(Number(raw[dk]) || 0));
+        if (n > 0) out[dk] = n;
+      });
+    return out;
+  }
+
   function loadFcStats() {
     try {
       const d = new Date();
@@ -1148,10 +1194,11 @@ window.CurriculumLoader = (() => {
         todayReviewed: sameDay ? Math.max(0, Number(src && src.todayReviewed) || 0) : 0,
         totalReviewed: Math.max(0, Number(src && src.totalReviewed) || 0),
         bookmarks: Array.isArray(src && src.bookmarks) ? [...new Set(src.bookmarks.map(String))] : [],
-        subjectTotals: (src && src.subjectTotals && typeof src.subjectTotals === 'object') ? { ...src.subjectTotals } : {}
+        subjectTotals: (src && src.subjectTotals && typeof src.subjectTotals === 'object') ? { ...src.subjectTotals } : {},
+        dailyReviews: sanitizeDailyReviewsLight(src && src.dailyReviews)
       };
     } catch {
-      return { dailyGoal: 20, streakDays: 0, lastStudyDate: null, todayDate: '', todayReviewed: 0, totalReviewed: 0, bookmarks: [], subjectTotals: {} };
+      return { dailyGoal: 20, streakDays: 0, lastStudyDate: null, todayDate: '', todayReviewed: 0, totalReviewed: 0, bookmarks: [], subjectTotals: {}, dailyReviews: {} };
     }
   }
 
@@ -1265,6 +1312,18 @@ window.CurriculumLoader = (() => {
           totalDue,
           totalMastered,
           masteryPct: totalActive > 0 ? Math.round((totalMastered / totalActive) * 100) : 0,
+          dailyReviews: { ...(stats.dailyReviews || {}) },
+          srsLastReviewedByDate: (() => {
+            const byDate = {};
+            const srs = loadFcSRS();
+            Object.values(srs).forEach((rec) => {
+              const lr = Number(rec && rec.lr) || 0;
+              if (lr <= 0) return;
+              const dk = getLocalDateKeyLight(lr);
+              byDate[dk] = (byDate[dk] || 0) + 1;
+            });
+            return byDate;
+          })(),
           subjectRows
         };
       },

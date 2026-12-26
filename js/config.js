@@ -1050,10 +1050,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '7.8.45';
-const CURRENT_VERSION_LABEL = 'v7.8.45';
-const CURRENT_FEATURES_VERSION = '7.8.45';
-const SYSTEM_VERSION = 'v7.8.45';
+const CURRENT_VERSION = '7.8.46';
+const CURRENT_VERSION_LABEL = 'v7.8.46';
+const CURRENT_FEATURES_VERSION = '7.8.46';
+const SYSTEM_VERSION = 'v7.8.46';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

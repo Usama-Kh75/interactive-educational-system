@@ -564,6 +564,43 @@
       const rm = safeObj('ReportManager');
       if (rm && typeof rm.setIncludeLessonSolutions === 'function') rm.setIncludeLessonSolutions(Boolean(el.checked));
     },
+    'report-guardian-week': (el) => {
+      const rm = safeObj('ReportManager');
+      if (rm && typeof rm.setGuardianWeekOffset === 'function') rm.setGuardianWeekOffset(Number(el.dataset.arg) || 0);
+    },
+    'report-guardian-subject': (el) => {
+      const rm = safeObj('ReportManager');
+      if (rm && typeof rm.setGuardianSubjectFilter === 'function') rm.setGuardianSubjectFilter(el.value || 'all');
+    },
+    'report-guardian-hide-identity': (el) => {
+      const rm = safeObj('ReportManager');
+      if (rm && typeof rm.setGuardianHideIdentity === 'function') rm.setGuardianHideIdentity(Boolean(el.checked));
+    },
+    'report-guardian-copy-text': (el) => {
+      const rm = safeObj('ReportManager');
+      if (rm && typeof rm.copyGuardianTextSummary === 'function') rm.copyGuardianTextSummary(el);
+    },
+    'guardian-open-activity': (el) => {
+      const kind = el.dataset.kind || '';
+      const currId = Number(el.dataset.currId) || 3;
+      const lessonId = numOrRaw(el.dataset.lessonId);
+      const lessonKey = el.dataset.lessonKey || '';
+      callGlobal('closeReportsCenterModal');
+      if (kind === 'study' && lessonId) {
+        callGlobal('openLessonForReview', currId, lessonId);
+      } else if (kind === 'daily_plan') {
+        const dp = safeObj('DailyPlanManager');
+        if (dp && typeof dp.focusSection === 'function') dp.focusSection();
+      } else if (kind === 'flashcards_due') {
+        callGlobal('openFlashcardsModal', { currId, studyMode: 'srs' });
+      } else if (kind === 'exams_remediation' && lessonKey) {
+        const qd = safeObj('QuizDiagnostics');
+        if (qd && typeof qd.launchFromDailyPlan === 'function') qd.launchFromDailyPlan(lessonKey, 'practice');
+        else callGlobal('openVisualPortal', 'exams');
+      } else if (kind === 'chapter_quiz') {
+        callGlobal('startRandomSubjectQuiz', currId);
+      }
+    },
 
     // --- بطاقات المراجعة الذكية (Flashcards SRS) ---
     'open-flashcards': (el) => {

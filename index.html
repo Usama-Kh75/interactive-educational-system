@@ -63,7 +63,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.45 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.46 ✨</span></h1>
           <p class="brand-author">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -300,9 +300,14 @@
 
       <!-- إحصائيات المنصة الشاملة (تختفي عند فتح بوابة لتركيز أكبر) -->
       <div id="dashboardStatsSection" class="dashboard-stats-section">
-        <h4 class="section-heading-sm">
-          <span>📊</span> إحصائيات المنظومة التعليمية
-        </h4>
+        <div class="dashboard-stats-head">
+          <h4 class="section-heading-sm">
+            <span>📊</span> إحصائيات المنظومة التعليمية
+          </h4>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="open-reports-center" data-arg="guardian">
+            👨‍👩‍👧 متابعة ولي الأمر (ملخص أسبوعي)
+          </button>
+        </div>
         <div class="stats-grid">
           <div class="card stat-item">
             <div>
@@ -1000,6 +1005,7 @@
 
           <div class="u-flex-wrap u-gap-sm">
             <button type="button" class="btn btn-primary btn-sm" data-action="save-student-profile-settings">💾 حفظ بيانات الطالب</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-reports-center" data-arg="guardian">👨‍👩‍👧 ملخص ولي الأمر الأسبوعي</button>
             <button type="button" class="btn btn-secondary btn-sm" data-action="open-reports-center" data-arg="audit">🔍 تقرير مقارنة المناهج</button>
             <button type="button" class="btn btn-secondary btn-sm u-text-danger" data-action="clear-student-progress">🗑️ مسح سجل التقدم</button>
           </div>
@@ -1574,7 +1580,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.45</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.46</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" data-action="dismiss-update-banner" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1602,13 +1608,13 @@
         <button type="button" class="whatsnew-close-btn" data-action="close-whats-new" aria-label="إغلاق نافذة ما الجديد" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.45؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.46؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.45</span>
+          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.46</span>
         </div>
       </div>
 
@@ -1668,6 +1674,7 @@
 
       <div class="reports-modal-tabs" role="tablist" aria-label="أقسام مركز التقارير">
         <button type="button" role="tab" aria-selected="true" class="btn btn-primary btn-sm" id="reportTabBtn_progress" data-action="switch-report-tab" data-arg="progress">📈 تقدم الطالب</button>
+        <button type="button" role="tab" aria-selected="false" class="btn btn-secondary btn-sm" id="reportTabBtn_guardian" data-action="switch-report-tab" data-arg="guardian">👨‍👩‍👧 متابعة ولي الأمر</button>
         <button type="button" role="tab" aria-selected="false" class="btn btn-secondary btn-sm" id="reportTabBtn_audit" data-action="switch-report-tab" data-arg="audit">🔍 مقارنة المناهج بالمادة المعروضة</button>
         <button type="button" role="tab" aria-selected="false" class="btn btn-secondary btn-sm" id="reportTabBtn_lesson" data-action="switch-report-tab" data-arg="lesson">📖 ملخص الدرس الحالي</button>
         <button type="button" role="tab" aria-selected="false" class="btn btn-secondary btn-sm" id="reportTabBtn_quiz" data-action="switch-report-tab" data-arg="quiz">🎯 تقرير الاختبار</button>

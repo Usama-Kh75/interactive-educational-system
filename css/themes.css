@@ -199,12 +199,51 @@ html[data-theme="dark"] .report-section-card,
 html[data-theme="dark"] .report-options-strip span,
 html[data-theme="dark"] .reports-modal-subcontrols,
 html[data-theme="dark"] .reports-modal-footer,
+html[data-theme="dark"] .guardian-activity-card,
+html[data-theme="dark"] .guardian-day-card,
+html[data-theme="dark"] .guardian-insight-card,
+html[data-theme="dark"] .guardian-transparency-box,
 html[data-theme="dark"] .global-search-controls,
 html[data-theme="dark"] .search-result-item,
 html[data-theme="dark"] .lesson-breadcrumb-banner {
   background-color: #162033;
   background-image: none;
   border-color: #2d3b52;
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .guardian-privacy-banner {
+  background: #064e3b;
+  border-color: #059669;
+  color: #ecfdf5;
+}
+
+html[data-theme="dark"] .guardian-day-card.is-active {
+  background: #1e293b;
+  border-color: #818cf8;
+}
+
+html[data-theme="dark"] .guardian-insight-card.is-strength {
+  background: #0b2e22;
+  border-color: #15803d;
+}
+
+html[data-theme="dark"] .guardian-insight-card.is-focus {
+  background: #33240c;
+  border-color: #b45309;
+}
+
+html[data-theme="dark"] .guardian-insight-card h4,
+html[data-theme="dark"] .guardian-day-name,
+html[data-theme="dark"] .guardian-activity-title {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .guardian-insight-card ul,
+html[data-theme="dark"] .guardian-activity-reason,
+html[data-theme="dark"] .guardian-activity-tip,
+html[data-theme="dark"] .guardian-day-summary,
+html[data-theme="dark"] .guardian-privacy-check {
   color: var(--text-secondary);
 }
 

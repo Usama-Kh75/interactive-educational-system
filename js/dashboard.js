@@ -2381,6 +2381,7 @@ window.DailyPlanManager = (() => {
 
         <div class="dp-footer-note">
           <span>المهام المؤجّلة تختفي لبقية اليوم وتعود تلقائياً في أولويات اليوم التالي. محفوظة محلياً دون اتصال.</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="open-reports-center" data-arg="guardian">👨‍👩‍👧 ملخص ولي الأمر الأسبوعي</button>
           <strong>إعداد المهندس أسامة خليل هاشم</strong>
         </div>
       </div>
