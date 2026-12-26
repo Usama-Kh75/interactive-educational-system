@@ -85,6 +85,12 @@ window.CustomQuizBuilder = (() => {
       const list = getCurriculumChapters(id);
       if (Array.isArray(list) && list.length > 0) return list;
     }
+    const reg = (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.getById === 'function')
+      ? SubjectRegistry.getById(id)
+      : null;
+    if (reg && reg.globalKey && Array.isArray(window[reg.globalKey])) {
+      return window[reg.globalKey];
+    }
     if (id === 4) return window.ARABIC_CURRICULUM_P1 || [];
     if (id === 5) return window.ARABIC_CURRICULUM_P2 || [];
     if (id === 6) return window.ISLAMIC_CURRICULUM || [];
@@ -93,6 +99,7 @@ window.CustomQuizBuilder = (() => {
     if (id === 9) return window.SOCIAL_CURRICULUM || [];
     if (id === 10) return window.CHEMISTRY_CURRICULUM || [];
     if (id === 11) return window.BIOLOGY_CURRICULUM || [];
+    if (id === 501) return window.G5_SCIENCE_CURRICULUM || [];
     return id === 3 ? (window.CURRICULUM_DATA || []) : [];
   }
 

@@ -92,6 +92,40 @@ const REVIEW_MODAL_CONFIGS = {
     })),
     getCurriculum: () => window.MATH_CURRICULUM || []
   },
+  g5_science: {
+    key: 'g5_science',
+    currId: 501,
+    icon: '🌱',
+    title: 'مركز الحلول النموذجية لمراجعات الوحدة الأولى — علوم الخامس الابتدائي',
+    subtitle: 'الصف الخامس الابتدائي (الوحدة الأولى: التصنيف والتنوع • فصلان • 6 دروس • وحدة تجريبية) • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50101,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'الفصل',
+    theme: {
+      primary: '#059669',
+      darkText: '#064e3b',
+      accentText: '#047857',
+      lightBg: '#ecfdf5',
+      softBg: '#d1fae5',
+      border: '#6ee7b7',
+      cardBorder: '#6ee7b7',
+      solBg: '#f0fdf4',
+      solText: '#064e3b',
+      gradient: 'linear-gradient(135deg, #059669, #0d9488)',
+      shadowRgba: 'rgba(5,150,105,0.28)'
+    },
+    getMetaList: () => (window.G5_SCIENCE_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_SCIENCE_CURRICULUM || []
+  },
   biology: {
     key: 'biology',
     currId: 11,
@@ -982,6 +1016,7 @@ function openCurrentModalMathReviewInStudy() { openUnifiedReviewInStudy(); }
 function openCurrentModalMathBookPage() { openUnifiedReviewBookPage(); }
 
 function openBiologyReviewsModal(targetId = 1) { return openChapterReviewsModal('biology', targetId); }
+function openG5ScienceReviewsModal(targetId = 50101) { return openChapterReviewsModal('g5_science', targetId); }
 function closeBiologyReviewsModal() { closeChapterReviewsModal(); }
 function switchBiologyModalReviewChapter(id) { switchChapterReviewsItem(id); }
 function toggleAllBiologyModalSolutions() { toggleAllUnifiedReviewSolutions(); }
@@ -1093,7 +1128,41 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
         ['الدلائل والأملاح والـ pH', 'الدلائل والأملاح والـ pH']
       ]
     },
-    biology: {
+    g5_science: {
+    key: 'g5_science',
+    currId: 501,
+    icon: '🌱',
+    title: 'مركز الحلول النموذجية لمراجعات الوحدة الأولى — علوم الخامس الابتدائي',
+    subtitle: 'الصف الخامس الابتدائي (الوحدة الأولى: التصنيف والتنوع • فصلان • 6 دروس • وحدة تجريبية) • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50101,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'الفصل',
+    theme: {
+      primary: '#059669',
+      darkText: '#064e3b',
+      accentText: '#047857',
+      lightBg: '#ecfdf5',
+      softBg: '#d1fae5',
+      border: '#6ee7b7',
+      cardBorder: '#6ee7b7',
+      solBg: '#f0fdf4',
+      solText: '#064e3b',
+      gradient: 'linear-gradient(135deg, #059669, #0d9488)',
+      shadowRgba: 'rgba(5,150,105,0.28)'
+    },
+    getMetaList: () => (window.G5_SCIENCE_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_SCIENCE_CURRICULUM || []
+  },
+  biology: {
       galleryIcon: '🔬',
       viewerIcon: '🧬',
       galleryTitle: 'أطلس الرسوم واللوحات التوضيحية البيولوجية الشامل',
@@ -1165,6 +1234,25 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
         ['قواعد الجزء الأول', 'قواعد الجزء الأول'],
         ['الإملاء والخط', 'الإملاء والخط'],
         ['قواعد الجزء الثاني', 'قواعد الجزء الثاني']
+      ]
+    },
+    g5_science: {
+      galleryIcon: '🌱',
+      viewerIcon: '🌱',
+      galleryTitle: 'أطلس الرسوم التوضيحية — علوم الخامس الابتدائي (الوحدة الأولى)',
+      gallerySubtitle: '6 لوحات متجهية تغطي النباتات الزهرية واللازهرية والحيوانات الفقرية واللافقرية • إعداد المهندس أسامة خليل هاشم',
+      viewerDefaultTitle: 'لوحة توضيحية — علوم الخامس الابتدائي',
+      viewerSubPrefix: 'علوم الصف الخامس الابتدائي (الوحدة الأولى) • إعداد المهندس أسامة خليل هاشم',
+      summaryLabel: '💡 الخلاصة العلمية للوحة:',
+      formulaIcon: '🌱',
+      formulaLabel: 'القاعدة / التصنيف:',
+      categories: [
+        ['all', 'كل اللوحات (6)'],
+        ['النباتات الزهرية', 'النباتات الزهرية'],
+        ['النباتات اللازهرية', 'النباتات اللازهرية'],
+        ['الحيوانات الفقرية', 'الحيوانات الفقرية'],
+        ['الحيوانات اللافقرية', 'الحيوانات اللافقرية'],
+        ['مراجعة الوحدة الأولى', 'مراجعة الوحدة الأولى']
       ]
     },
     english: {
@@ -1542,6 +1630,9 @@ function openBiologyDiagramModal(diagId) { return openDiagramViewerModal('biolog
 function closeBiologyDiagramModal() { closeDiagramViewerModal(); }
 function openAllBiologyDiagramsGallery(filterCat) { return openDiagramsGalleryModal('biology', filterCat); }
 function closeAllBiologyDiagramsModal() { closeDiagramsGalleryModal(); }
+
+function openG5ScienceDiagramModal(diagId) { return openDiagramViewerModal('g5_science', diagId); }
+function openAllG5ScienceDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_science', filterCat); }
 
 function openMathDiagramModal(diagId) { return openDiagramViewerModal('math', diagId); }
 function closeMathDiagramModal() { closeDiagramViewerModal(); }

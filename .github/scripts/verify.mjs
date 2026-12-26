@@ -268,7 +268,8 @@ function runVerification() {
     8: ['MATH_CURRICULUM', w.MATH_CURRICULUM],
     9: ['SOCIAL_CURRICULUM', w.SOCIAL_CURRICULUM],
     10: ['CHEMISTRY_CURRICULUM', w.CHEMISTRY_CURRICULUM],
-    11: ['BIOLOGY_CURRICULUM', w.BIOLOGY_CURRICULUM]
+    11: ['BIOLOGY_CURRICULUM', w.BIOLOGY_CURRICULUM],
+    501: ['G5_SCIENCE_CURRICULUM', w.G5_SCIENCE_CURRICULUM]
   };
 
   const validChapters = new Map();
@@ -336,7 +337,7 @@ function runVerification() {
   if (!w.CHAPTER_QUIZZES || typeof w.CHAPTER_QUIZZES !== 'object') {
     fail('[Quiz] Missing CHAPTER_QUIZZES');
   } else {
-    for (let currId = 3; currId <= 11; currId++) {
+    for (const currId of Object.keys(curriculumMap).map(Number)) {
       const chMap = w.CHAPTER_QUIZZES[currId] || w.CHAPTER_QUIZZES[String(currId)];
       if (!chMap || typeof chMap !== 'object' || Object.keys(chMap).length === 0) {
         fail(`[Quiz] CHAPTER_QUIZZES missing subject ${currId}`);
@@ -951,8 +952,51 @@ function runVerification() {
     'MATH_DIAGRAMS',
     'SOCIAL_DIAGRAMS',
     'CHEMISTRY_DIAGRAMS',
-    'BIOLOGY_DIAGRAMS'
+    'BIOLOGY_DIAGRAMS',
+    'G5_SCIENCE_DIAGRAMS'
   ];
+  // Grade 5 Primary Science pilot hints coverage check
+  if (!w.G5_SCIENCE_EXERCISE_HINTS || typeof w.G5_SCIENCE_EXERCISE_HINTS !== 'object') {
+    fail('[Hints] Missing G5_SCIENCE_EXERCISE_HINTS');
+  } else if (Array.isArray(w.G5_SCIENCE_CURRICULUM)) {
+    const g5ExCounts = new Map();
+    for (const ch of w.G5_SCIENCE_CURRICULUM) {
+      for (const l of (ch.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              g5ExCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (!Object.prototype.hasOwnProperty.call(w.G5_SCIENCE_EXERCISE_HINTS, ex.id)) {
+                fail(`[Hints] G5_SCIENCE_EXERCISE_HINTS missing exercise: ${ex.id}`);
+              }
+            }
+          }
+        }
+      }
+    }
+    for (const [k, v] of Object.entries(w.G5_SCIENCE_EXERCISE_HINTS)) {
+      if (!g5ExCounts.has(k)) fail(`[Hints] G5_SCIENCE_EXERCISE_HINTS unknown exercise id: ${k}`);
+      if (!v || !v.hint?.trim() || !v.nextHint?.trim() || !v.focus?.trim()) {
+        fail(`[Hints] G5_SCIENCE_EXERCISE_HINTS.${k} missing hint/nextHint/focus`);
+      }
+    }
+    if (w.G5_SCIENCE_QUESTION_HINTS && typeof w.G5_SCIENCE_QUESTION_HINTS === 'object') {
+      for (const [qk, v] of Object.entries(w.G5_SCIENCE_QUESTION_HINTS)) {
+        const m = qk.match(/^(.+):(\d+)$/);
+        if (!m || !g5ExCounts.has(m[1])) {
+          fail(`[Hints] G5_SCIENCE_QUESTION_HINTS invalid key: ${qk}`);
+          continue;
+        }
+        const idx = Number(m[2]);
+        if (idx < 0 || idx >= g5ExCounts.get(m[1])) {
+          fail(`[Hints] G5_SCIENCE_QUESTION_HINTS index out of range: ${qk}`);
+        }
+        if (!v || !v.hint?.trim() || !v.nextHint?.trim() || !v.focus?.trim()) {
+          fail(`[Hints] G5_SCIENCE_QUESTION_HINTS.${qk} missing hint/nextHint/focus`);
+        }
+      }
+    }
+  }
   for (const name of diagramNames) {
     const val = w[name];
     const size = Array.isArray(val) ? val.length : (val && typeof val === 'object' ? Object.keys(val).length : 0);

@@ -9,60 +9,96 @@
 
   const _regAll = typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
   const _regGroups = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
-  const _totalBooks = _regAll.length || 9;
-  const _totalLessons = _regAll.reduce((acc, s) => acc + (s.metaLessonsCount || 0), 0) || 347;
-  const _totalRules = _regAll.reduce((acc, s) => acc + (s.metaRulesCount || 0), 0) || 181;
-  const _totalModels = _regGroups.reduce((acc, s) => acc + ((s.exams && s.exams.modelsCount) || 0), 0) || 26;
-  const _totalBookPages = _regAll.reduce((acc, s) => acc + (s.pagesCount || 0) + (s.activityPagesCount || 0), 0) || 1251;
 
-  const PORTAL_CONFIG = {
-    study: {
-      id: 'study',
-      title: 'بيئة تعليمية',
-      shortTitle: 'المناهج والدروس',
-      badge: `${_totalBooks} كتب • ${_totalLessons} درساً`,
-      img: './book_images/atmosphere_classroom.webp',
-      accent: '#4f46e5',
-      icon: '🎓',
-      instruction: 'اختر الكتاب أو المادة الدراسية للدخول في وضع المذاكرة المركّزة'
-    },
-    grammar: {
-      id: 'grammar',
-      title: 'بنك القواعد',
-      shortTitle: 'القواعد والمفاهيم',
-      badge: `${_totalRules} قاعدة • ${_regGroups.length || 8} مواد`,
-      img: './book_images/atmosphere_library.webp',
-      accent: '#059669',
-      icon: '💡',
-      instruction: 'اختر المادة لاستعراض قواعدها وقوانينها ومفاهيمها في وضع تركيز صافٍ'
-    },
-    exams: {
-      id: 'exams',
-      title: 'مركز الامتحانات',
-      shortTitle: 'الامتحانات والتدريب',
-      badge: `${_totalModels} نموذجاً • 640 سؤالاً`,
-      img: './book_images/atmosphere_exam.webp',
-      accent: '#d97706',
-      icon: '📝',
-      instruction: 'اختر المادة للتدرب على نماذجها الوزارية والشهرية واختباراتها التفاعلية'
-    },
-    plan: {
-      id: 'plan',
-      title: 'خطتي اليومية',
-      shortTitle: 'الخطة اليومية',
-      icon: '📅'
-    },
-    library: {
-      id: 'library',
-      title: 'المكتبة الرقمية',
-      shortTitle: 'المكتبة المصوّرة',
-      badge: `${_totalBooks} كتب • ${_totalBookPages.toLocaleString('en-US')} صفحة`,
-      img: './book_images/atmosphere_digital_library.webp',
-      accent: '#0284c7',
-      icon: '📖',
-      instruction: 'اختر الكتاب المدرسي لفتح صفحاته الأصلية عالية الدقة مع التكبير والاستماع'
+  function getActiveGradeId() {
+    if (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function') {
+      return GradeRegistry.getActiveId();
     }
-  };
+    return 'g8';
+  }
+
+  function getGradeSubjects(gradeId = null) {
+    const gId = gradeId || getActiveGradeId();
+    if (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.forGrade === 'function') {
+      return SubjectRegistry.forGrade(gId);
+    }
+    return _regAll;
+  }
+
+  function getGradeGroups(gradeId = null) {
+    const gId = gradeId || getActiveGradeId();
+    if (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.primaryGroupsForGrade === 'function') {
+      return SubjectRegistry.primaryGroupsForGrade(gId);
+    }
+    return _regGroups;
+  }
+
+  function buildPortalConfig(gradeId = null) {
+    const gId = gradeId || getActiveGradeId();
+    const gSubs = getGradeSubjects(gId);
+    const gGroups = getGradeGroups(gId);
+    const books = gSubs.length || 1;
+    const lessons = gSubs.reduce((acc, s) => acc + (s.metaLessonsCount || 0), 0);
+    const rules = gSubs.reduce((acc, s) => acc + (s.metaRulesCount || 0), 0);
+    const models = gGroups.reduce((acc, s) => acc + ((s.exams && s.exams.modelsCount) || 0), 0);
+    const scannedPages = gSubs.filter(s => s.hasScannedPages !== false).reduce((acc, s) => acc + (s.pagesCount || 0) + (s.activityPagesCount || 0), 0);
+    const isPilotGrade = gId === 'g5';
+
+    return {
+      study: {
+        id: 'study',
+        title: 'بيئة تعليمية',
+        shortTitle: 'المناهج والدروس',
+        badge: isPilotGrade ? `${books} كتاب تجريبي • ${lessons} دروس` : `${books} كتب • ${lessons} درساً`,
+        img: './book_images/atmosphere_classroom.webp',
+        accent: '#4f46e5',
+        icon: '🎓',
+        instruction: isPilotGrade
+          ? 'اختر الوحدة التجريبية للصف الخامس الابتدائي للدخول في وضع المذاكرة المركّزة'
+          : 'اختر الكتاب أو المادة الدراسية للدخول في وضع المذاكرة المركّزة'
+      },
+      grammar: {
+        id: 'grammar',
+        title: isPilotGrade ? 'بنك المفاهيم' : 'بنك القواعد',
+        shortTitle: 'القواعد والمفاهيم',
+        badge: isPilotGrade ? `${rules} مفهوماً • ${gGroups.length} مادة` : `${rules} قاعدة • ${gGroups.length} مواد`,
+        img: './book_images/atmosphere_library.webp',
+        accent: '#059669',
+        icon: '💡',
+        instruction: 'اختر المادة لاستعراض قواعدها وقوانينها ومفاهيمها في وضع تركيز صافٍ'
+      },
+      exams: {
+        id: 'exams',
+        title: 'مركز الامتحانات',
+        shortTitle: 'الامتحانات والتدريب',
+        badge: isPilotGrade ? `${models} نموذج • 24 سؤالاً` : `${models} نموذجاً • 640 سؤالاً`,
+        img: './book_images/atmosphere_exam.webp',
+        accent: '#d97706',
+        icon: '📝',
+        instruction: 'اختر المادة للتدرب على نماذجها واختباراتها التفاعلية'
+      },
+      plan: {
+        id: 'plan',
+        title: 'خطتي اليومية',
+        shortTitle: 'الخطة اليومية',
+        icon: '📅'
+      },
+      library: {
+        id: 'library',
+        title: isPilotGrade ? 'الرسوم والأطلس' : 'المكتبة الرقمية',
+        shortTitle: isPilotGrade ? 'الرسوم التوضيحية' : 'المكتبة المصوّرة',
+        badge: scannedPages > 0 ? `${books} كتب • ${scannedPages.toLocaleString('en-US')} صفحة` : '6 لوحات SVG • PDF قريباً',
+        img: './book_images/atmosphere_digital_library.webp',
+        accent: '#0284c7',
+        icon: '📖',
+        instruction: isPilotGrade
+          ? 'تصفّح اللوحات التوضيحية المتجهية للوحدة الأولى (ستُضاف صور الـ PDF عند توفر الكتاب)'
+          : 'اختر الكتاب المدرسي لفتح صفحاته الأصلية عالية الدقة مع التكبير والاستماع'
+      }
+    };
+  }
+
+  const PORTAL_CONFIG = buildPortalConfig('g8');
 
   // مشتقة تلقائياً من سجل المواد الموحّد SUBJECT_REGISTRY
   const SUBJECT_META_BY_ID = Object.fromEntries(
@@ -254,6 +290,7 @@
     isApplyingRoute: false,
     _pendingPopFallbackTimer: null,
     PORTAL_CONFIG,
+    getPortalConfig: buildPortalConfig,
     SUBJECT_META_BY_ID,
     MODE_TO_CURR_ID,
 
@@ -446,14 +483,24 @@
         } else if (r.view === 'study') {
           window.activeVisualPortal = null;
           const sid = Number(r.subjectId) || 3;
-          this.rememberSubject('study', sid);
+          const targetGrade = (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.getGradeIdForCurr === 'function')
+            ? SubjectRegistry.getGradeIdForCurr(sid)
+            : 'g8';
           if (typeof appData === 'object' && appData) {
+            if (appData.gradeId !== targetGrade) {
+              appData.gradeId = targetGrade;
+              if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI(targetGrade);
+              if (typeof renderGradeSwitcherUI === 'function') renderGradeSwitcherUI();
+              if (typeof populateStudyCurriculumSelect === 'function') populateStudyCurriculumSelect();
+            }
             if (Number(appData.currentCurriculumId) !== sid) {
               appData.currentLessonId = null;
             }
             appData.currentCurriculumId = sid;
             if (typeof saveData === 'function') saveData();
           }
+          this.rememberSubject(`study_${targetGrade}`, sid);
+          this.rememberSubject('study', sid);
           if (typeof switchTab === 'function') {
             await switchTab('study', { skipNavSync: true, skipScroll: true });
           }
@@ -463,6 +510,14 @@
         } else if (r.view === 'grammar') {
           window.activeVisualPortal = null;
           const mode = r.mode || 'en';
+          const mappedCid = (typeof SubjectRegistry !== 'undefined') ? SubjectRegistry.resolveId(mode, 3) : (MODE_TO_CURR_ID[mode] || 3);
+          const targetGrade = (typeof SubjectRegistry !== 'undefined') ? SubjectRegistry.getGradeIdForCurr(mappedCid) : 'g8';
+          if (typeof appData === 'object' && appData && appData.gradeId !== targetGrade) {
+            appData.gradeId = targetGrade;
+            if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI(targetGrade);
+            if (typeof renderGradeSwitcherUI === 'function') renderGradeSwitcherUI();
+          }
+          this.rememberSubject(`grammar_${targetGrade}`, mode);
           this.rememberSubject('grammar', mode);
           if (typeof switchTab === 'function') {
             await switchTab('grammar', { skipNavSync: true, skipGrammarRender: true, skipScroll: true });
@@ -477,6 +532,14 @@
         } else if (r.view === 'exams') {
           window.activeVisualPortal = null;
           const mode = r.mode || 'en';
+          const mappedCid = (typeof SubjectRegistry !== 'undefined') ? SubjectRegistry.resolveId(mode, 3) : (MODE_TO_CURR_ID[mode] || 3);
+          const targetGrade = (typeof SubjectRegistry !== 'undefined') ? SubjectRegistry.getGradeIdForCurr(mappedCid) : 'g8';
+          if (typeof appData === 'object' && appData && appData.gradeId !== targetGrade) {
+            appData.gradeId = targetGrade;
+            if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI(targetGrade);
+            if (typeof renderGradeSwitcherUI === 'function') renderGradeSwitcherUI();
+          }
+          this.rememberSubject(`exams_${targetGrade}`, mode);
           this.rememberSubject('exams', mode);
           if (typeof switchTab === 'function') {
             await switchTab('exams', { skipNavSync: true, skipExamsRender: true, skipScroll: true });
@@ -557,9 +620,12 @@
       if (!isFocused) return;
 
       // الصورة المصغرة للبوابة الحالية في شريط السياق
+      const activeGradeId = getActiveGradeId();
+      const activeGradeDef = (typeof GradeRegistry !== 'undefined' && GradeRegistry.getById) ? GradeRegistry.getById(activeGradeId) : null;
       const thumbEl = document.getElementById('contextPortalThumb');
       const portalKey = r.portal || (r.view === 'settings' ? null : r.view);
-      const portalMeta = portalKey ? PORTAL_CONFIG[portalKey] : null;
+      const portalMetaMap = buildPortalConfig(activeGradeId);
+      const portalMeta = portalKey ? portalMetaMap[portalKey] : null;
       if (thumbEl) {
         if (portalMeta) {
           thumbEl.src = portalMeta.img;
@@ -570,10 +636,14 @@
         }
       }
 
-      // مسار التنقل القابل للنقر (Breadcrumb)
+      // مسار التنقل القابل للنقر (Breadcrumb) مع شارة الصف النشط
       const bcEl = document.getElementById('contextBreadcrumb');
       if (bcEl) {
         const crumbs = [];
+        if (activeGradeDef) {
+          crumbs.push(`<button type="button" class="ctx-crumb-link ctx-grade-pill" data-action="go-home-nav" title="العودة لتبديل الصف الدراسي">${activeGradeDef.icon} ${activeGradeDef.label}</button>`);
+          crumbs.push(`<span class="ctx-crumb-sep" aria-hidden="true">‹</span>`);
+        }
         if (portalMeta) {
           crumbs.push(`<button type="button" class="ctx-crumb-link" data-action="open-visual-portal" data-arg="${portalMeta.id}">${portalMeta.icon} ${portalMeta.title}</button>`);
           crumbs.push(`<span class="ctx-crumb-sep" aria-hidden="true">‹</span>`);
@@ -582,50 +652,57 @@
         bcEl.innerHTML = crumbs.join('');
       }
 
-      // مبدّل المادة السريع
+      // مبدّل المادة السريع (مقيد بمواد الصف النشط)
       const switcherWrap = document.getElementById('contextSubjectSwitcherWrap');
       const switcher = document.getElementById('contextSubjectSwitcher');
       if (switcherWrap && switcher) {
         if (isFocused) {
           switcherWrap.classList.remove('hidden');
+          const gSubs = getGradeSubjects(activeGradeId);
+          const gGroups = getGradeGroups(activeGradeId);
           if (r.view === 'study') {
             const currs = (typeof appData === 'object' && appData && Array.isArray(appData.curriculums)) ? appData.curriculums : [];
             const customCurrs = currs.filter(c => c && typeof BUILTIN_CURRICULUM_IDS !== 'undefined' && !BUILTIN_CURRICULUM_IDS.has(Number(c.id)) && Number(c.id) !== 1);
-            const builtInOpts = Object.values(SUBJECT_META_BY_ID).map(m => `<option value="${m.id}">${m.icon} ${m.label}</option>`);
+            const builtInOpts = gSubs.map(s => `<option value="${s.id}">${s.icon} ${s.navLabel || s.shortName}</option>`);
             const customOpts = customCurrs.map(c => `<option value="${Number(c.id)}">📘 ${typeof escapeHtml === 'function' ? escapeHtml(c.name) : c.name}</option>`);
             switcher.innerHTML = builtInOpts.concat(customOpts).join('');
-            switcher.value = String(r.subjectId || 3);
+            switcher.value = String(r.subjectId || (gSubs[0] ? gSubs[0].id : 3));
           } else if (r.view === 'grammar') {
-            switcher.innerHTML = GRAMMAR_SUBJECT_OPTIONS.map(o => `<option value="${o.mode}">${o.label}</option>`).join('');
-            switcher.value = r.mode || 'en';
+            switcher.innerHTML = gGroups.map(s => `<option value="${s.grammarMode}">${(s.grammar && s.grammar.switcherLabel) || s.shortName}</option>`).join('');
+            switcher.value = r.mode || (gGroups[0] ? gGroups[0].grammarMode : 'en');
           } else if (r.view === 'exams') {
-            switcher.innerHTML = EXAMS_SUBJECT_OPTIONS.map(o => `<option value="${o.mode}">${o.label}</option>`).join('');
-            switcher.value = r.mode || 'en';
+            switcher.innerHTML = gGroups.map(s => `<option value="${s.examMode}">${(s.exams && s.exams.switcherLabel) || s.shortName}</option>`).join('');
+            switcher.value = r.mode || (gGroups[0] ? gGroups[0].examMode : 'en');
           }
         } else {
           switcherWrap.classList.add('hidden');
         }
       }
 
-      // روابط عرضية سريعة بين المذاكرة والقواعد والامتحانات والكتاب لنفس المادة
+      // روابط عرضية سريعة بين المذاكرة والقواعد والامتحانات والكتاب/الأطلس لنفس المادة
       const crossEl = document.getElementById('contextCrossLinks');
       if (crossEl) {
         if (isFocused) {
           const cid = Number(r.subjectId || MODE_TO_CURR_ID[r.mode] || 3);
+          const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(cid) : null;
           const meta = SUBJECT_META_BY_ID[cid] || SUBJECT_META_BY_ID[3];
           const links = [];
           if (r.view !== 'study') {
             links.push(`<button type="button" class="ctx-cross-pill" data-action="open-subject-tab" data-arg="${cid}" title="الانتقال إلى قاعة المذاكرة لهذه المادة">📖 قاعة المذاكرة</button>`);
           }
           if (r.view !== 'grammar' && meta) {
-            links.push(`<button type="button" class="ctx-cross-pill" data-action="nav-grammar" data-arg="${meta.grammarMode}" title="فتح قواعد ومفاهيم هذه المادة">💡 القواعد</button>`);
+            links.push(`<button type="button" class="ctx-cross-pill" data-action="nav-grammar" data-arg="${meta.grammarMode}" title="فتح قواعد ومفاهيم هذه المادة">💡 القواعد والمفاهيم</button>`);
           }
           if (r.view !== 'exams' && meta) {
             links.push(`<button type="button" class="ctx-cross-pill" data-action="nav-exams" data-arg="${meta.examMode}" title="فتح امتحانات هذه المادة">📝 الامتحانات</button>`);
           }
           if (meta) {
             links.push(`<button type="button" class="ctx-cross-pill" data-action="open-flashcards" data-curr-id="${cid}" title="فتح بطاقات المراجعة الذكية لهذه المادة">🗂️ بطاقات المادة</button>`);
-            links.push(`<button type="button" class="ctx-cross-pill" data-action="open-digital-library-reader" data-curr-id="${cid}" data-page="${meta.bookPage}" data-book-type="${meta.bookType}" title="تصفح الكتاب المصور الأصلي">📚 الكتاب المصور</button>`);
+            if (reg && reg.hasScannedPages === false) {
+              links.push(`<button type="button" class="ctx-cross-pill" data-action="open-diagrams-gallery" data-subject="${reg.key}" title="فتح أطلس الرسوم التوضيحية المتجهية">🎨 الرسوم التوضيحية</button>`);
+            } else {
+              links.push(`<button type="button" class="ctx-cross-pill" data-action="open-digital-library-reader" data-curr-id="${cid}" data-page="${meta.bookPage}" data-book-type="${meta.bookType}" title="تصفح الكتاب المصور الأصلي">📚 الكتاب المصور</button>`);
+            }
           }
           crossEl.innerHTML = links.join('');
           crossEl.classList.remove('hidden');

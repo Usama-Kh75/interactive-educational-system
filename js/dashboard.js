@@ -146,14 +146,108 @@ function setCurriculumViewTab(tabMode) {
   renderCurriculumsList();
 }
 
-// تحديث إحصائيات لوحة التحكم الشاملة لكافة مناهج المنظومة
+function getDashboardActiveGradeId() {
+  if (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function') {
+    return GradeRegistry.getActiveId();
+  }
+  return 'g8';
+}
+
+function renderGradeSwitcherUI() {
+  const activeGradeId = getDashboardActiveGradeId();
+  const gradeReg = (typeof GradeRegistry !== 'undefined' && GradeRegistry.all) ? GradeRegistry.all() : [];
+  const gradeDef = (typeof GradeRegistry !== 'undefined' && GradeRegistry.getById) ? GradeRegistry.getById(activeGradeId) : null;
+  const gSubs = (typeof SubjectRegistry !== 'undefined' && SubjectRegistry.forGrade)
+    ? SubjectRegistry.forGrade(activeGradeId)
+    : [];
+  const gGroups = (typeof SubjectRegistry !== 'undefined' && SubjectRegistry.primaryGroupsForGrade)
+    ? SubjectRegistry.primaryGroupsForGrade(activeGradeId)
+    : [];
+
+  const pillsWrap = document.getElementById('gradeSwitcherPills');
+  if (pillsWrap && gradeReg.length > 0) {
+    pillsWrap.innerHTML = gradeReg.map((g) => {
+      const isAct = g.id === activeGradeId;
+      const count = (typeof SubjectRegistry !== 'undefined' && SubjectRegistry.forGrade)
+        ? SubjectRegistry.forGrade(g.id).length
+        : 0;
+      const tagLabel = g.isPilot ? 'تجريبي' : `${count} كتب`;
+      return `
+        <button type="button" class="grade-pill-btn ${isAct ? 'active' : ''}" data-action="select-grade" data-arg="${g.id}" aria-pressed="${isAct ? 'true' : 'false'}">
+          <span>${g.icon}</span><span>${escapeHtml(g.label)}</span><span class="grade-pill-tag ${g.isPilot ? 'is-pilot' : ''}">${escapeHtml(tagLabel)}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  const hintEl = document.getElementById('gradeSwitcherHint');
+  if (hintEl) {
+    if (gradeDef && gradeDef.isPilot) {
+      hintEl.textContent = gradeDef.description;
+      hintEl.classList.remove('hidden');
+    } else {
+      hintEl.textContent = '';
+      hintEl.classList.add('hidden');
+    }
+  }
+
+  const totalLessons = gSubs.reduce((acc, s) => acc + (s.metaLessonsCount || 0), 0);
+  const totalRules = gSubs.reduce((acc, s) => acc + (s.metaRulesCount || 0), 0);
+  const totalModels = gGroups.reduce((acc, s) => acc + ((s.exams && s.exams.modelsCount) || 0), 0);
+  const totalScannedPages = gSubs.filter(s => s.hasScannedPages !== false).reduce((acc, s) => acc + (s.pagesCount || 0) + (s.activityPagesCount || 0), 0);
+  const isPilot = Boolean(gradeDef && gradeDef.isPilot);
+
+  const eyebrowText = document.getElementById('portalHomeEyebrowText');
+  if (eyebrowText) {
+    eyebrowText.textContent = isPilot
+      ? `${gradeDef.fullName} • وحدة تجريبية مستقلة (المرحلة العاشرة) • مع حفظ كامل لنتائج الثاني المتوسط`
+      : `المنظومة الرقمية المعتمدة لوزارة التربية العراقية • ${gradeDef ? gradeDef.fullName : 'الصف الثاني المتوسط'} • ${gSubs.length} كتب • ${totalScannedPages.toLocaleString('en-US')} صفحة`;
+  }
+
+  const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  setTxt('portalStudyBadge', isPilot ? `${gSubs.length} كتاب تجريبي • ${totalLessons} دروس` : `${gSubs.length} كتب • ${totalLessons} درساً`);
+  setTxt('portalStudyTitle', 'بيئة تعليمية');
+  setTxt('portalStudyDesc', isPilot
+    ? 'الوحدة الأولى التجريبية للعلوم (النباتات والحيوانات) بالتمارين المحلولة والتلميحات والرسوم'
+    : 'المناهج الدراسية المعتمدة، القارئ الصوتي، والمعلم الذكي الموثق');
+  setTxt('portalStudyMiniIcons', gGroups.map(s => s.icon).join(' '));
+
+  setTxt('portalGrammarBadge', isPilot ? `${totalRules} مفهوماً • ${gGroups.length} مادة` : `${totalRules} قاعدة • ${gGroups.length} مواد`);
+  setTxt('portalGrammarTitle', isPilot ? 'بنك المفاهيم' : 'بنك القواعد');
+  setTxt('portalGrammarDesc', isPilot
+    ? 'مفاهيم النباتات الزهرية واللازهرية والحيوانات الفقرية واللافقرية مبسّطة ومصنّفة'
+    : 'القواعد النحوية، القوانين الفيزيائية، النظريات الرياضية، والمفاهيم');
+  setTxt('portalGrammarMiniIcons', isPilot ? '🌱 12 مفهوماً موثقاً للوحدة الأولى' : `💡 ${gGroups.map(s => s.metaRulesCount || 0).join('+')}`);
+
+  setTxt('portalExamsBadge', isPilot ? `${totalModels} نموذج • 24 سؤالاً` : `${totalModels} نموذجاً • 640 سؤالاً`);
+  setTxt('portalExamsDesc', isPilot
+    ? 'نموذج اختبار الوحدة الأولى وحلوله النموذجية مع 24 سؤالاً تفاعلياً مستقلاً'
+    : 'نماذج وزارية وشهرية بالحلول النموذجية واختبارات تدريبية فورية');
+  setTxt('portalExamsMiniIcons', isPilot ? '🏆 معرّفات مستقلة (g5 / 501)' : `🏆 ${totalModels} نموذجاً • 640 سؤالاً`);
+
+  setTxt('portalLibraryBadge', totalScannedPages > 0 ? `${gSubs.length} كتب • ${totalScannedPages.toLocaleString('en-US')} صفحة` : '6 لوحات SVG • PDF قريباً');
+  setTxt('portalLibraryTitle', isPilot ? 'الرسوم والأطلس' : 'المكتبة الرقمية');
+  setTxt('portalLibraryDesc', isPilot
+    ? 'استعرض الرسوم التوضيحية المتجهية الستة للوحدة الأولى ريثما يُضاف ملف الكتاب المصوّر'
+    : 'تصفح صفحات الكتب المدرسية الأصلية عالية الدقة مع التكبير والاستماع');
+  setTxt('portalLibraryMiniIcons', isPilot ? '🎨 رسوم SVG جاهزة أوفلاين 100%' : '📚 كتاب الطالب وكراس النشاط');
+}
+window.renderGradeSwitcherUI = renderGradeSwitcherUI;
+
+// تحديث إحصائيات لوحة التحكم الشاملة لمناهج الصف النشط
 function renderDashboard() {
-  const currs = (appData.curriculums || []).filter(c => 
-    c && c.id !== 1 && 
-    !(c.name && (c.name.includes('دليل وثيقة') || c.name.includes('وثيقة النظام'))) && 
-    !(c.subject && (c.subject.includes('هندسة النظم') || c.subject.includes('وثيقة')))
-  );
-  // حساب عدد المواد والمناهج المعتمدة تلقائياً عبر SUBJECT_REGISTRY
+  const activeGradeId = getDashboardActiveGradeId();
+  renderGradeSwitcherUI();
+
+  const currs = (appData.curriculums || []).filter(c => {
+    if (!c || c.id === 1) return false;
+    if (c.name && (c.name.includes('دليل وثيقة') || c.name.includes('وثيقة النظام'))) return false;
+    if (c.subject && (c.subject.includes('هندسة النظم') || c.subject.includes('وثيقة'))) return false;
+    const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(c.id) : null;
+    if (reg) return (reg.gradeId || 'g8') === activeGradeId;
+    return activeGradeId === 'g8';
+  });
+  // حساب عدد المواد والمناهج المعتمدة تلقائياً عبر SUBJECT_REGISTRY للصف النشط
   const officialSubjects = new Set();
   currs.forEach(c => {
     const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(c.id) : null;
@@ -163,7 +257,7 @@ function renderDashboard() {
       officialSubjects.add(c.id);
     }
   });
-  document.getElementById('statCurriculums').innerText = officialSubjects.size || 8;
+  document.getElementById('statCurriculums').innerText = officialSubjects.size || 1;
   
   let totalChapters = 0;
   let totalLessons = 0;
@@ -181,7 +275,9 @@ function renderDashboard() {
     }
   });
 
-  const groupsForRules = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
+  const groupsForRules = (typeof SubjectRegistry !== 'undefined' && SubjectRegistry.primaryGroupsForGrade)
+    ? SubjectRegistry.primaryGroupsForGrade(activeGradeId)
+    : (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : []);
   let totalGrammarCount = 0;
   const ruleBreakdownParts = [];
   groupsForRules.forEach((s) => {
@@ -191,13 +287,13 @@ function renderDashboard() {
     ruleBreakdownParts.push(`${cnt} ${s.compactLabel || s.shortName}`);
   });
 
-  document.getElementById('statChapters').innerText = totalChapters || 42;
-  document.getElementById('statLessons').innerText = totalLessons || 214;
+  document.getElementById('statChapters').innerText = totalChapters || 0;
+  document.getElementById('statLessons').innerText = totalLessons || 0;
   
   const statGrammarEl = document.getElementById('statGrammar');
   if (statGrammarEl) {
     statGrammarEl.innerText = totalGrammarCount + ' قاعدة ومفهوماً';
-    statGrammarEl.title = `إجمالي القواعد والمفاهيم الموثقة في المنظومة: ${ruleBreakdownParts.join(' + ')}`;
+    statGrammarEl.title = `إجمالي القواعد والمفاهيم الموثقة لهذا الصف: ${ruleBreakdownParts.join(' + ')}`;
   }
 
   renderDashboardCurriculaQuickBar();
@@ -1067,6 +1163,20 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { label: 'الرسوم والمفاهيم', value: '17 لوحة • 28 مفهوماً' },
       { label: 'الصفحات الأصلية', value: '92 صفحة مصورة' }
     ]
+  },
+  501: {
+    actions: [
+      { icon: '🎯', label: 'المراجعات والحلول (فصلان)', action: 'open-reviews-modal', arg: 'g5_science', title: 'عرض حلول مراجعات فصلَي الوحدة الأولى' },
+      { icon: '🎨', label: 'الرسوم التوضيحية (6 لوحات)', action: 'open-diagrams-gallery', arg: 'g5_science', title: 'فتح أطلس رسوم علوم الخامس الابتدائي' },
+      { icon: '💡', label: 'المفاهيم العلمية (12)', action: 'open-subject-grammar', arg: '501', arg2: 'g5_sci', title: 'فتح بنك مفاهيم الوحدة الأولى' },
+      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '501', arg2: 'g5_sci', title: 'فتح امتحان الوحدة الأولى التجريبي' }
+    ],
+    metrics: [
+      { label: 'الفصول التجريبية', value: 'فصلان (الوحدة 1)' },
+      { label: 'الدروس التفاعلية', value: '6 دروس شاملة' },
+      { label: 'الرسوم والمفاهيم', value: '6 لوحات SVG • 12 مفهوماً' },
+      { label: 'المعرّفات المستقلة', value: 'g5 • currId: 501' }
+    ]
   }
 };
 
@@ -1348,11 +1458,31 @@ const PORTAL_EXAMS_CARDS = (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJ
 
 const PORTAL_BOOK_IDS = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => s.id);
 
-function clearLastResumeState() {
-  if (window.StorageService) {
-    window.StorageService.remove(LAST_RESUME_STORAGE_KEY);
-  } else if (typeof lsRemove === 'function') {
-    lsRemove(LAST_RESUME_STORAGE_KEY);
+function clearLastResumeState(gradeId = null) {
+  const targetGrade = gradeId || getDashboardActiveGradeId();
+  let map = {};
+  try {
+    const raw = window.StorageService
+      ? window.StorageService.getJSON(LAST_RESUME_STORAGE_KEY, null)
+      : (typeof lsGetJSON === 'function' ? lsGetJSON(LAST_RESUME_STORAGE_KEY, null) : null);
+    if (raw && raw.byGrade && typeof raw.byGrade === 'object') {
+      map = { ...raw.byGrade };
+    } else if (raw && raw.currId) {
+      const legacyGrade = (typeof SubjectRegistry !== 'undefined') ? SubjectRegistry.getGradeIdForCurr(raw.currId) : 'g8';
+      map[legacyGrade] = raw;
+    }
+  } catch (_) {}
+  delete map[targetGrade];
+  if (Object.keys(map).length === 0) {
+    if (window.StorageService) {
+      window.StorageService.remove(LAST_RESUME_STORAGE_KEY);
+    } else if (typeof lsRemove === 'function') {
+      lsRemove(LAST_RESUME_STORAGE_KEY);
+    }
+  } else if (window.StorageService) {
+    window.StorageService.setJSON(LAST_RESUME_STORAGE_KEY, { byGrade: map });
+  } else if (typeof lsSetJSON === 'function') {
+    lsSetJSON(LAST_RESUME_STORAGE_KEY, { byGrade: map });
   }
   const strip = document.getElementById('portalResumeStrip');
   if (strip) {
@@ -1371,28 +1501,50 @@ function dismissLastResumePrompt() {
 function saveLastResumeState(info) {
   if (!info || !info.currId) return;
   try {
-    const payload = {
-      currId: Number(info.currId),
+    const currId = Number(info.currId);
+    const gradeId = (typeof SubjectRegistry !== 'undefined')
+      ? SubjectRegistry.getGradeIdForCurr(currId)
+      : getDashboardActiveGradeId();
+    const raw = window.StorageService
+      ? window.StorageService.getJSON(LAST_RESUME_STORAGE_KEY, null)
+      : (typeof lsGetJSON === 'function' ? lsGetJSON(LAST_RESUME_STORAGE_KEY, null) : null);
+    const byGrade = (raw && raw.byGrade && typeof raw.byGrade === 'object') ? { ...raw.byGrade } : {};
+    if (raw && !raw.byGrade && raw.currId) {
+      const legacyGrade = (typeof SubjectRegistry !== 'undefined') ? SubjectRegistry.getGradeIdForCurr(raw.currId) : 'g8';
+      byGrade[legacyGrade] = raw;
+    }
+    byGrade[gradeId] = {
+      gradeId,
+      currId,
       lessonId: info.lessonId ? Number(info.lessonId) : null,
       lessonTitle: String(info.lessonTitle || ''),
       unitTitle: String(info.unitTitle || ''),
       ts: Date.now()
     };
     if (window.StorageService) {
-      window.StorageService.setJSON(LAST_RESUME_STORAGE_KEY, payload);
+      window.StorageService.setJSON(LAST_RESUME_STORAGE_KEY, { byGrade });
     } else if (typeof lsSetJSON === 'function') {
-      lsSetJSON(LAST_RESUME_STORAGE_KEY, payload);
+      lsSetJSON(LAST_RESUME_STORAGE_KEY, { byGrade });
     }
   } catch (_) {}
 }
 
-function getLastResumeState() {
+function getLastResumeState(gradeId = null) {
   try {
+    const targetGrade = gradeId || getDashboardActiveGradeId();
     const parsed = window.StorageService
       ? window.StorageService.getJSON(LAST_RESUME_STORAGE_KEY, null)
       : (typeof lsGetJSON === 'function' ? lsGetJSON(LAST_RESUME_STORAGE_KEY, null) : null);
-    if (!parsed || !parsed.currId) return null;
-    return parsed;
+    if (!parsed) return null;
+    if (parsed.byGrade && typeof parsed.byGrade === 'object') {
+      const entry = parsed.byGrade[targetGrade];
+      return (entry && entry.currId) ? entry : null;
+    }
+    if (parsed.currId) {
+      const legacyGrade = (typeof SubjectRegistry !== 'undefined') ? SubjectRegistry.getGradeIdForCurr(parsed.currId) : 'g8';
+      return legacyGrade === targetGrade ? parsed : null;
+    }
+    return null;
   } catch (_) {
     return null;
   }
@@ -1459,7 +1611,10 @@ function renderPortalStage(activePortalId) {
   const dailyPlanSec = document.getElementById('dailyPlanSection');
   if (!stage || !wavePanel || !waveGrid) return;
 
-  const portalMetaMap = (window.NavManager && window.NavManager.PORTAL_CONFIG) ? window.NavManager.PORTAL_CONFIG : {};
+  const activeGradeId = getDashboardActiveGradeId();
+  const portalMetaMap = (window.NavManager && typeof window.NavManager.getPortalConfig === 'function')
+    ? window.NavManager.getPortalConfig(activeGradeId)
+    : ((window.NavManager && window.NavManager.PORTAL_CONFIG) ? window.NavManager.PORTAL_CONFIG : {});
   const isExpanded = Boolean(activePortalId && portalMetaMap[activePortalId]);
 
   const isPlan = activePortalId === 'plan';
@@ -1497,16 +1652,30 @@ function renderPortalStage(activePortalId) {
   if (panelSub) panelSub.innerText = portalMeta.instruction;
 
   const remembered = (window.NavManager && typeof window.NavManager.getRememberedSubject === 'function')
-    ? window.NavManager.getRememberedSubject(activePortalId)
+    ? (window.NavManager.getRememberedSubject(`${activePortalId}_${activeGradeId}`) || window.NavManager.getRememberedSubject(activePortalId))
     : null;
+
+  const gradeBookIds = (typeof SubjectRegistry !== 'undefined' && SubjectRegistry.forGrade)
+    ? SubjectRegistry.forGrade(activeGradeId).map(s => s.id)
+    : PORTAL_BOOK_IDS;
+  const gradeGrammarCards = PORTAL_GRAMMAR_CARDS.filter(c => {
+    const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(c.currId) : null;
+    return !reg || (reg.gradeId || 'g8') === activeGradeId;
+  });
+  const gradeExamsCards = PORTAL_EXAMS_CARDS.filter(c => {
+    const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(c.currId) : null;
+    return !reg || (reg.gradeId || 'g8') === activeGradeId;
+  });
 
   let cardsHtml = '';
 
   if (activePortalId === 'study') {
-    const customCurrs = (appData.curriculums || []).filter(c =>
-      c && typeof BUILTIN_CURRICULUM_IDS !== 'undefined' && !BUILTIN_CURRICULUM_IDS.has(Number(c.id)) && Number(c.id) !== 1
-    );
-    const items = PORTAL_BOOK_IDS.map(id => {
+    const customCurrs = activeGradeId === 'g8'
+      ? (appData.curriculums || []).filter(c =>
+          c && typeof BUILTIN_CURRICULUM_IDS !== 'undefined' && !BUILTIN_CURRICULUM_IDS.has(Number(c.id)) && Number(c.id) !== 1
+        )
+      : [];
+    const items = gradeBookIds.map(id => {
       const cfg = SUBJECT_SHOWCASE_CONFIG[id];
       return {
         id,
@@ -1547,7 +1716,7 @@ function renderPortalStage(activePortalId) {
       `;
     }).join('');
   } else if (activePortalId === 'grammar') {
-    cardsHtml = PORTAL_GRAMMAR_CARDS.map((item, idx) => {
+    cardsHtml = gradeGrammarCards.map((item, idx) => {
       const isLast = remembered === item.mode;
       return `
         <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" data-action="select-subject-portal" data-portal="grammar" data-arg="${item.mode}">
@@ -1563,7 +1732,7 @@ function renderPortalStage(activePortalId) {
       `;
     }).join('');
   } else if (activePortalId === 'exams') {
-    cardsHtml = PORTAL_EXAMS_CARDS.map((item, idx) => {
+    cardsHtml = gradeExamsCards.map((item, idx) => {
       const isLast = remembered === item.mode;
       return `
         <button type="button" class="portal-wave-card ${isLast ? 'is-last-visited' : ''}" style="--wave-i: ${idx}; --wave-accent: ${item.accent}; --wave-soft: ${item.soft};" data-action="select-subject-portal" data-portal="exams" data-arg="${item.mode}">
@@ -1579,12 +1748,33 @@ function renderPortalStage(activePortalId) {
       `;
     }).join('');
   } else if (activePortalId === 'library') {
-    cardsHtml = PORTAL_BOOK_IDS.map((id, idx) => {
+    cardsHtml = gradeBookIds.map((id, idx) => {
       const cfg = SUBJECT_SHOWCASE_CONFIG[id];
       const isLast = Number(remembered) === id;
       const regEntry = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(id) : null;
       const defaultPage = (regEntry && regEntry.defaultBookPage) || 1;
       const isEng = (id === 3);
+      const hasScanned = !regEntry || regEntry.hasScannedPages !== false;
+      if (!hasScanned && regEntry) {
+        return `
+          <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" data-action="open-diagrams-gallery" data-subject="${regEntry.key}" data-activate-keys="true">
+            <div class="portal-wave-card-thumb">
+              <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" loading="lazy" data-hide-on-error="true">
+            </div>
+            <div class="portal-wave-card-body">
+              <div class="portal-wave-card-top">
+                <strong>${cfg.icon} ${escapeHtml(cfg.shortName)}</strong>
+                <span class="wave-meta-pill">رسوم SVG • PDF قريباً</span>
+              </div>
+              <div class="portal-wave-card-sub">استعرض الرسوم التوضيحية للوحدة الأولى (لم يُرفق ملف PDF بعد)</div>
+              <div class="wave-lib-subbtns">
+                <button type="button" class="wave-lib-pill" data-action="open-diagrams-gallery" data-subject="${regEntry.key}" data-stop-propagation="true">🎨 أطلس الرسوم (6)</button>
+                <button type="button" class="wave-lib-pill" data-action="open-subject-tab" data-arg="${id}" data-stop-propagation="true">📖 قاعة المذاكرة</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
       return `
         <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" data-action="select-library-book-portal" data-curr-id="${id}" data-page="${defaultPage}" data-book-type="student" data-activate-keys="true">
           <div class="portal-wave-card-thumb">
@@ -1672,7 +1862,8 @@ window.DailyPlanManager = (() => {
     8: { chapterId: 801, lessonId: 8011, lessonTitle: 'الدرس [1-1]: ترتيب العمليات على الأعداد النسبية' },
     9: { chapterId: 901, lessonId: 9011, lessonTitle: 'الدرس 1: الموقع الفلكي والجغرافي وأهمية موقع العالم العربي ومساحته' },
     10: { chapterId: 1001, lessonId: 10011, lessonTitle: 'الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)' },
-    11: { chapterId: 1101, lessonId: 11011, lessonTitle: 'الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)' }
+    11: { chapterId: 1101, lessonId: 11011, lessonTitle: 'الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)' },
+    501: { chapterId: 50101, lessonId: 50111, lessonTitle: 'الدرس 1: النباتات الزهرية' }
   };
 
   function resolveStarterLessonFromCurriculum(currId, seed, fallbackId, fallbackTitle) {
@@ -1745,6 +1936,9 @@ window.DailyPlanManager = (() => {
   }
 
   function getRegistrySubjects() {
+    if (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.forGrade === 'function') {
+      return SubjectRegistry.forGrade(getGradeId());
+    }
     return typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
   }
 
@@ -1897,7 +2091,7 @@ window.DailyPlanManager = (() => {
 
   function buildSrsFlashcardTasks(gradeId, subjectFilter, priorDeferredMap) {
     const fcSummary = (window.FlashcardsEngine && typeof window.FlashcardsEngine.getSummaryForReport === 'function')
-      ? window.FlashcardsEngine.getSummaryForReport()
+      ? window.FlashcardsEngine.getSummaryForReport({ gradeId })
       : null;
     if (!fcSummary || !Array.isArray(fcSummary.subjectRows)) return [];
     const tasks = [];
@@ -1959,10 +2153,11 @@ window.DailyPlanManager = (() => {
       if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
         preferredOrder.push(Number(appData.currentCurriculumId));
       }
-      [3, 7, 4, 8, 6, 9, 10, 11, 5].forEach((id) => preferredOrder.push(id));
+      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501].forEach((id) => preferredOrder.push(id));
     }
 
-    const uniqueIds = [...new Set(preferredOrder)].filter((id) => STARTER_LESSONS_BY_SUBJECT[id]);
+    const gradeSubjectIds = new Set(getRegistrySubjects().map((s) => Number(s.id)));
+    const uniqueIds = [...new Set(preferredOrder)].filter((id) => STARTER_LESSONS_BY_SUBJECT[id] && gradeSubjectIds.has(Number(id)));
     const tasks = [];
 
     uniqueIds.slice(0, subjectFilter === 'all' ? 4 : 1).forEach((cid, idx) => {
@@ -2362,7 +2557,7 @@ window.DailyPlanManager = (() => {
           <div class="dp-filter-group">
             <label class="dp-control-label" for="dpSubjectFilterSelect">📚 المادة:</label>
             <select id="dpSubjectFilterSelect" class="dp-subject-select" aria-label="تصفية الخطة حسب المادة">
-              <option value="all" ${snap.subjectFilter === 'all' ? 'selected' : ''}>جميع المواد (9 كتب)</option>
+              <option value="all" ${snap.subjectFilter === 'all' ? 'selected' : ''}>جميع المواد (${subjects.length} ${subjects.length === 1 ? 'كتاب' : 'كتب'})</option>
               ${subjects.map((s) => `
                 <option value="${s.id}" ${String(snap.subjectFilter) === String(s.id) ? 'selected' : ''}>${s.icon} ${esc(s.shortName)}</option>
               `).join('')}

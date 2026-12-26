@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img" aria-label="غلاف كتاب العلوم للصف الخامس الابتدائي">
+  <defs>
+    <linearGradient id="g5CoverBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="52%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="g5AccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="g5Glow" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="520" rx="22" fill="url(#g5CoverBg)"/>
+  <circle cx="180" cy="220" r="165" fill="url(#g5Glow)"/>
+  <rect x="14" y="14" width="332" height="492" rx="16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+
+  <!-- Top Badge -->
+  <rect x="52" y="34" width="256" height="34" rx="17" fill="url(#g5AccentGrad)"/>
+  <text x="180" y="56" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#451a03" text-anchor="middle">الصف الخامس الابتدائي • وحدة تجريبية</text>
+
+  <!-- Title -->
+  <text x="180" y="120" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="44" font-weight="900" fill="#ffffff" text-anchor="middle">العُـلُـوم</text>
+  <rect x="108" y="136" width="144" height="5" rx="2.5" fill="#fbbf24"/>
+  <text x="180" y="168" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#ecfdf5" text-anchor="middle">الوحدة الأولى: التصنيف والتنوّع</text>
+
+  <!-- Center Illustration Circle -->
+  <circle cx="180" cy="276" r="88" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <circle cx="180" cy="276" r="68" fill="#ffffff" fill-opacity="0.96"/>
+
+  <!-- Stylized Flower -->
+  <g transform="translate(148, 250)">
+    <line x1="0" y1="22" x2="0" y2="54" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-10" cy="40" rx="10" ry="5" transform="rotate(-24 -10 40)" fill="#22c55e"/>
+    <ellipse cx="10" cy="42" rx="10" ry="5" transform="rotate(22 10 42)" fill="#16a34a"/>
+    <circle cx="0" cy="4" r="10" fill="#f43f5e"/>
+    <circle cx="11" cy="12" r="10" fill="#fb7185"/>
+    <circle cx="7" cy="24" r="10" fill="#f43f5e"/>
+    <circle cx="-7" cy="24" r="10" fill="#fb7185"/>
+    <circle cx="-11" cy="12" r="10" fill="#f43f5e"/>
+    <circle cx="0" cy="15" r="8" fill="#facc15"/>
+  </g>
+
+  <!-- Stylized Leaf & Fern -->
+  <g transform="translate(204, 244)">
+    <path d="M0 54 C2 28 16 10 30 4 C32 22 24 44 0 54 Z" fill="#10b981"/>
+    <path d="M0 54 L26 10" stroke="#065f46" stroke-width="2" fill="none"/>
+    <path d="M12 36 L6 30 M16 28 L23 28 M20 20 L14 16" stroke="#065f46" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stylized Fish & Butterfly -->
+  <g transform="translate(182, 296)">
+    <ellipse cx="0" cy="0" rx="18" ry="10" fill="#0284c7"/>
+    <polygon points="16,0 28,-8 28,8" fill="#0369a1"/>
+    <circle cx="-9" cy="-2" r="2.2" fill="#ffffff"/>
+    <circle cx="-9.5" cy="-2" r="1" fill="#0f172a"/>
+  </g>
+  <g transform="translate(182, 232)">
+    <ellipse cx="-8" cy="-4" rx="9" ry="6" transform="rotate(-22 -8 -4)" fill="#f59e0b"/>
+    <ellipse cx="8" cy="-4" rx="9" ry="6" transform="rotate(22 8 -4)" fill="#f59e0b"/>
+    <ellipse cx="-6" cy="4" rx="6" ry="4" fill="#fbbf24"/>
+    <ellipse cx="6" cy="4" rx="6" ry="4" fill="#fbbf24"/>
+    <rect x="-1.5" y="-8" width="3" height="16" rx="1.5" fill="#78350f"/>
+  </g>
+
+  <!-- Chapters Pills -->
+  <rect x="38" y="388" width="284" height="32" rx="10" fill="rgba(6,78,59,0.55)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="180" y="409" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#ecfdf5" text-anchor="middle">النباتات الزهرية واللازهرية • الحيوانات الفقرية واللافقرية</text>
+
+  <rect x="52" y="432" width="256" height="28" rx="8" fill="rgba(255,255,255,0.16)"/>
+  <text x="180" y="451" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fef3c7" text-anchor="middle">فصلان • 6 دروس • 6 لوحات SVG • 24 سؤالاً</text>
+
+  <!-- Author Signature -->
+  <text x="180" y="486" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#d1fae5" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
+</svg>

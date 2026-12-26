@@ -667,6 +667,7 @@ let examsRenderToken = 0;
 
 function inferExamSubjectFromExamId(examId) {
   const id = String(examId || '').toLowerCase();
+  if (id.startsWith('g5_sci_')) return 'g5_sci';
   if (id.startsWith('bio_')) return 'bio';
   if (id.startsWith('chem_')) return 'chem';
   if (id.endsWith('_soc') || id.startsWith('soc_')) return 'soc';
@@ -703,8 +704,19 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
   const examsFocusedVoiceBtn = document.getElementById('examsFocusedVoiceStudioBtn');
   if (examsFocusedVoiceBtn) examsFocusedVoiceBtn.style.display = (mode === 'en') ? 'inline-flex' : 'none';
 
-  // تحديث مظهر أزرار المواد فوراً من السجل الموحّد
-  const groups = typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : [];
+  // تحديث مظهر أزرار المواد فوراً من السجل الموحّد للصف النشط
+  const activeGradeId = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function')
+    ? GradeRegistry.getActiveId()
+    : 'g8';
+  const groups = (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.primaryGroupsForGrade === 'function')
+    ? SubjectRegistry.primaryGroupsForGrade(activeGradeId)
+    : (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : []);
+  const examsBar = document.getElementById('examsSubjectSelectorBar');
+  const needsExamsRebuild = groups.some(s => s.examBtnId && !document.getElementById(s.examBtnId))
+    || (examsBar && examsBar.querySelectorAll('button[data-action="set-exam-subject-mode"]').length !== groups.length);
+  if (needsExamsRebuild && typeof populateSubjectDerivedUI === 'function') {
+    populateSubjectDerivedUI(activeGradeId);
+  }
   groups.forEach((s) => {
     const btn = s.examBtnId ? document.getElementById(s.examBtnId) : null;
     if (btn) {

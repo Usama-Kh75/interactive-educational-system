@@ -5,10 +5,57 @@
 
 const LEGACY_STORAGE_KEY = 'interactive_educational_system_v2';
 const STORAGE_KEY = 'interactive_edu_state_v1';
-// سجل المواد التسعة الموحّد (المصدر الوحيد للحقيقة - المرحلة 3)
+const DEFAULT_GRADE_ID = 'g8';
+const GRADE_REGISTRY = Object.freeze([
+  {
+    id: 'g8',
+    label: 'الثاني متوسط',
+    fullName: 'الصف الثاني المتوسط',
+    stageLabel: 'المرحلة المتوسطة',
+    icon: '🎓',
+    statusBadge: 'مكتمل 100%',
+    isPilot: false,
+    defaultCurriculumId: 3,
+    defaultGrammarMode: 'en',
+    defaultExamMode: 'en',
+    description: 'المنظومة الكاملة المعتمدة لوزارة التربية العراقية — 9 كتب مدرسية و347 درساً و1,251 صفحة مصوّرة.',
+    colors: {
+      accent: '#4f46e5',
+      soft: '#eef2ff',
+      border: '#c7d2fe',
+      text: '#3730a3'
+    }
+  },
+  {
+    id: 'g5',
+    label: 'الخامس الابتدائي',
+    fullName: 'الصف الخامس الابتدائي',
+    stageLabel: 'المرحلة الابتدائية',
+    icon: '🌱',
+    statusBadge: 'وحدة تجريبية',
+    isPilot: true,
+    defaultCurriculumId: 501,
+    defaultGrammarMode: 'g5_sci',
+    defaultExamMode: 'g5_sci',
+    description: 'المرحلة العاشرة — تجربة وحدة التصنيف والتنوع (العلوم) بمعرّفات مستقلة مع حفظ كامل لنتائج الثاني المتوسط.',
+    colors: {
+      accent: '#059669',
+      soft: '#ecfdf5',
+      border: '#a7f3d0',
+      text: '#065f46'
+    }
+  }
+]);
+const GRADE_REGISTRY_BY_ID = Object.freeze(
+  Object.fromEntries(GRADE_REGISTRY.map(g => [g.id, g]))
+);
+
+// سجل المواد الموحّد عبر الصفوف الدراسية (المصدر الوحيد للحقيقة - المرحلة 3 و 10)
 const SUBJECT_REGISTRY = Object.freeze([
   {
     id: 3,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'english',
     aliases: ['3', 'en', 'english'],
     grammarMode: 'en',
@@ -104,6 +151,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 4,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'arabic',
     aliases: ['4', 'ar', 'arabic', 'arabic_p1'],
     grammarMode: 'ar',
@@ -199,6 +248,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 5,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'arabic',
     aliases: ['5', 'arabic_p2'],
     grammarMode: 'ar',
@@ -294,6 +345,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 6,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'islamic',
     aliases: ['6', 'is', 'islamic'],
     grammarMode: 'is',
@@ -389,6 +442,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 7,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'physics',
     aliases: ['7', 'phy', 'physics'],
     grammarMode: 'phy',
@@ -484,6 +539,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 8,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'math',
     aliases: ['8', 'math'],
     grammarMode: 'math',
@@ -579,6 +636,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 9,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'social',
     aliases: ['9', 'soc', 'social'],
     grammarMode: 'social',
@@ -674,6 +733,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 10,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'chemistry',
     aliases: ['10', 'chem', 'chemistry'],
     grammarMode: 'chem',
@@ -769,6 +830,8 @@ const SUBJECT_REGISTRY = Object.freeze([
   },
   {
     id: 11,
+    gradeId: 'g8',
+    hasScannedPages: true,
     key: 'biology',
     aliases: ['11', 'bio', 'biology'],
     grammarMode: 'bio',
@@ -861,6 +924,103 @@ const SUBJECT_REGISTRY = Object.freeze([
       modelsCount: 2
     },
     flashcards: { promptStyle: 'concept', approxCards: '440+' }
+  },
+  {
+    id: 501,
+    gradeId: 'g5',
+    hasScannedPages: false,
+    key: 'g5_science',
+    aliases: ['501', 'g5_sci', 'g5_science', 'science_g5'],
+    grammarMode: 'g5_sci',
+    examMode: 'g5_sci',
+    examBtnId: 'btnExamSubjectG5Sci',
+    navBtnClass: 'g5sci-btn',
+    curriculaTabId: 501,
+    curriculaTabClass: 'g5-science',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'العلوم - الخامس الابتدائي (الوحدة 1: التصنيف والتنوع)',
+    subject: 'العلوم',
+    shortName: 'علوم الخامس',
+    compactLabel: 'علوم خ5',
+    navLabel: 'علوم الخامس الابتدائي',
+    tabLabel: 'العلوم (الوحدة 1)',
+    quizLabel: 'العلوم - الخامس الابتدائي (الوحدة 1)',
+    quizOptionLabel: '🌱 العلوم - الخامس الابتدائي (الوحدة 1)',
+    searchOptionLabel: '🌱 علوم الخامس الابتدائي',
+    studyOptionLabel: '🌱 العلوم (الخامس الابتدائي - و1)',
+    libraryOptionLabel: '🌱 علوم الخامس الابتدائي (رسوم SVG — PDF قريباً)',
+    auditName: 'العلوم - الخامس الابتدائي (وحدة تجريبية)',
+    auditShortName: 'علوم الخامس',
+    flashcardsName: 'علوم الخامس',
+    showcaseTitle: 'العلوم - الصف الخامس الابتدائي (الوحدة 1: التصنيف والتنوع)',
+    bookName: 'كتاب العلوم (الصف الخامس الابتدائي — الوحدة الأولى)',
+    activityBookName: null,
+    studyBookLabel: 'محتوى الوحدة الأولى التجريبية (رسوم SVG)',
+    grade: 'الخامس الابتدائي',
+    status: 'pilot',
+    icon: '🌱',
+    groupIcon: '🌱',
+    diagramIcon: '🌱',
+    quickBadge: 'تجريبي',
+    tabBadge: 'فصلان',
+    quickSummary: 'فصلان • 6 دروس • 6 لوحات SVG',
+    gradeBadge: 'الصف الخامس الابتدائي • وحدة تجريبية',
+    metaBadge: 'فصلان • 6 دروس • 6 لوحات SVG',
+    coverSrc: './icons/g5-science-cover.svg',
+    coverAlt: 'غلاف العلوم للصف الخامس الابتدائي',
+    coverPagesText: '6 دروس • SVG',
+    colors: {
+      accent: '#059669',
+      accentText: '#047857',
+      accentDark: '#064e3b',
+      soft: '#ecfdf5',
+      border: '#6ee7b7',
+      tabBadgeBg: '#d1fae5',
+      tabBadgeText: '#065f46'
+    },
+    image_folder: 'g5/science',
+    defaultBookPage: 20,
+    defaultBookType: 'student',
+    pagesCount: 28,
+    activityPagesCount: null,
+    actualDiskImages: 0,
+    description: 'وحدة تجريبية مستقلة من الصف الخامس الابتدائي (المرحلة العاشرة): الفصل الأول (النباتات الزهرية واللازهرية) والفصل الثاني (الحيوانات الفقرية واللافقرية) مع تمارين محلولة، تلميحات متدرجة، اختبارات تفاعلية، و6 لوحات SVG.',
+    showcaseDescription: 'وحدة التصنيف والتنوع للصف الخامس الابتدائي: أجزاء الزهرة، ذوات الفلقة والفلقتين، الحزازيات والسرخسيات، الفقريات الخمس، واللافقريات الثلاث مع 6 لوحات SVG و12 مفهوماً و24 سؤالاً في بنك الفصلين.',
+    scripts: ['curriculum_data_g5_science.js'],
+    globalKey: 'G5_SCIENCE_CURRICULUM',
+    rulesKey: 'G5_SCIENCE_RULES',
+    examsGlobalKey: 'G5_SCIENCE_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_g5_science.js',
+    diagramsGlobalKey: 'G5_SCIENCE_DIAGRAMS',
+    diagramsLabel: 'رسوم علوم الخامس الابتدائي التوضيحية',
+    topicCardsKey: null,
+    metaChaptersCount: 2,
+    metaLessonsCount: 6,
+    metaRulesCount: 12,
+    grammar: {
+      btnLabel: '🌱 علوم الخامس (12)',
+      switcherLabel: '🌱 علوم الخامس (12)',
+      cardBadge: '12 مفهوماً',
+      cardMeta: 'النباتات الزهرية واللازهرية والفقريات واللافقريات',
+      cardTitle: 'علوم الخامس الابتدائي',
+      sectionTitle: '🌱 بنك مفاهيم العلوم — الصف الخامس الابتدائي (الوحدة الأولى)',
+      sectionSubtitle: 'خلاصة منظّمة لمفاهيم النباتات الزهرية واللازهرية والحيوانات الفقرية واللافقرية للوحدة التجريبية.',
+      searchPlaceholder: 'ابحث في مفاهيم علوم الخامس (مثلاً: الزهرة، التلقيح، الأبواغ، الفقريات، المفصليات)...'
+    },
+    exams: {
+      btnLabel: '🌱 علوم الخامس (نموذج الوحدة الأولى)',
+      switcherLabel: '🌱 علوم الخامس (نموذج)',
+      cardBadge: 'نموذج واحد',
+      cardMeta: 'اختبار الوحدة الأولى + 24 سؤالاً تفاعلياً',
+      cardTitle: 'علوم الخامس الابتدائي',
+      focusedTitle: '🌱 مركز امتحانات علوم الخامس الابتدائي',
+      modelsCount: 1
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '60+' }
   }
 ]);
 
@@ -893,9 +1053,11 @@ const SUBJECT_ALIAS_TO_ENTRY = (() => {
 
 const BUILTIN_CURRICULUM_IDS = new Set(SUBJECT_REGISTRY.map(s => s.id));
 
-// سجل البيانات التعريفية الخفيف للمناهج التسعة المعتمدة (مشتق تلقائياً من SUBJECT_REGISTRY)
+// سجل البيانات التعريفية الخفيف للمناهج المعتمدة والتجريبية (مشتق تلقائياً من SUBJECT_REGISTRY)
 const BUILTIN_CURRICULA_META = SUBJECT_REGISTRY.map(s => ({
   id: s.id,
+  gradeId: s.gradeId || DEFAULT_GRADE_ID,
+  hasScannedPages: s.hasScannedPages !== false,
   name: s.name,
   subject: s.subject,
   grade: s.grade,
@@ -911,12 +1073,48 @@ const BUILTIN_CURRICULA_META = SUBJECT_REGISTRY.map(s => ({
   metaRulesCount: s.metaRulesCount
 }));
 
+const GradeRegistry = {
+  all() {
+    return GRADE_REGISTRY;
+  },
+  getById(gradeId) {
+    return GRADE_REGISTRY_BY_ID[String(gradeId || '').trim()] || null;
+  },
+  getDefaultId() {
+    return DEFAULT_GRADE_ID;
+  },
+  getActiveId() {
+    if (typeof appData !== 'undefined' && appData && appData.gradeId && GRADE_REGISTRY_BY_ID[String(appData.gradeId)]) {
+      return String(appData.gradeId);
+    }
+    if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
+      const entry = SUBJECT_REGISTRY_BY_ID[Number(appData.currentCurriculumId)];
+      if (entry && entry.gradeId && GRADE_REGISTRY_BY_ID[entry.gradeId]) {
+        return entry.gradeId;
+      }
+    }
+    return DEFAULT_GRADE_ID;
+  }
+};
+
 const SubjectRegistry = {
   all() {
     return SUBJECT_REGISTRY;
   },
   primaryGroups() {
     return SUBJECT_PRIMARY_GROUPS;
+  },
+  forGrade(gradeId) {
+    const gId = gradeId ? String(gradeId).trim() : GradeRegistry.getActiveId();
+    return SUBJECT_REGISTRY.filter(s => (s.gradeId || DEFAULT_GRADE_ID) === gId);
+  },
+  primaryGroupsForGrade(gradeId) {
+    const gId = gradeId ? String(gradeId).trim() : GradeRegistry.getActiveId();
+    return SUBJECT_PRIMARY_GROUPS.filter(s => (s.gradeId || DEFAULT_GRADE_ID) === gId);
+  },
+  getGradeIdForCurr(currId) {
+    const entry = SUBJECT_REGISTRY_BY_ID[Number(currId)];
+    return (entry && entry.gradeId) ? entry.gradeId : DEFAULT_GRADE_ID;
   },
   getById(currId) {
     return SUBJECT_REGISTRY_BY_ID[Number(currId)] || null;
@@ -952,14 +1150,17 @@ const SubjectRegistry = {
     const entry = this.getByKey(currOrAlias) || SUBJECT_REGISTRY[0];
     return entry.colors;
   },
-  populateDerivedUI() {
+  populateDerivedUI(gradeId = null) {
     if (typeof document === 'undefined') return;
+    const activeGradeId = gradeId ? String(gradeId).trim() : GradeRegistry.getActiveId();
+    const gradeSubjects = this.forGrade(activeGradeId);
+    const gradeGroups = this.primaryGroupsForGrade(activeGradeId);
 
     const grammarBar = document.getElementById('grammarBankSelectorBar');
     if (grammarBar) {
       grammarBar.innerHTML =
         '<span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.35rem;">اختر المادة:</span>' +
-        SUBJECT_PRIMARY_GROUPS.map(s =>
+        gradeGroups.map(s =>
           `<button type="button" id="btnGrammarSubject_${s.grammarMode}" class="btn btn-sm btn-secondary" data-action="set-grammar-subject-mode" data-arg="${s.grammarMode}" aria-pressed="false" style="font-weight: 800; font-size: 0.78rem;">${s.grammar.btnLabel}</button>`
         ).join('');
     }
@@ -968,7 +1169,7 @@ const SubjectRegistry = {
     if (examsBar) {
       examsBar.innerHTML =
         '<span style="font-weight: 800; font-size: 0.85rem; color: var(--slate-700); margin-left: 0.5rem;">اختر المادة الامتحانية:</span>' +
-        SUBJECT_PRIMARY_GROUPS.map(s =>
+        gradeGroups.map(s =>
           `<button type="button" id="${s.examBtnId}" class="btn btn-sm btn-secondary" data-action="set-exam-subject-mode" data-arg="${s.examMode}" style="font-weight: 800; font-size: 0.78rem;">${s.exams.btnLabel}</button>`
         ).join('');
     }
@@ -976,10 +1177,10 @@ const SubjectRegistry = {
     const quizSelect = document.getElementById('quizSubjectSelect');
     if (quizSelect) {
       const prevVal = quizSelect.value;
-      quizSelect.innerHTML = SUBJECT_REGISTRY.map(s =>
+      quizSelect.innerHTML = gradeSubjects.map(s =>
         `<option value="${s.id}">${s.quizOptionLabel}</option>`
       ).join('');
-      if (prevVal && SUBJECT_REGISTRY_BY_ID[Number(prevVal)]) {
+      if (prevVal && gradeSubjects.some(s => String(s.id) === String(prevVal))) {
         quizSelect.value = prevVal;
       }
     }
@@ -987,11 +1188,16 @@ const SubjectRegistry = {
     const searchSelect = document.getElementById('globalSearchSubjectSelect');
     if (searchSelect) {
       const prevVal = searchSelect.value;
+      const groupsHtml = GRADE_REGISTRY.map(g => {
+        const gSubs = this.forGrade(g.id);
+        if (!gSubs.length) return '';
+        return `<optgroup label="${g.icon} ${g.fullName}">` +
+          gSubs.map(s => `<option value="${s.id}">${s.searchOptionLabel}</option>`).join('') +
+          `</optgroup>`;
+      }).join('');
       searchSelect.innerHTML =
         `<option value="all">🌐 كافة المواد (${SUBJECT_REGISTRY.length} كتب)</option>` +
-        SUBJECT_REGISTRY.map(s =>
-          `<option value="${s.id}">${s.searchOptionLabel}</option>`
-        ).join('');
+        groupsHtml;
       if (prevVal && (prevVal === 'all' || SUBJECT_REGISTRY_BY_ID[Number(prevVal)])) {
         searchSelect.value = prevVal;
       }
@@ -1000,20 +1206,24 @@ const SubjectRegistry = {
     const bookSelect = document.getElementById('modalBookCurrSelect');
     if (bookSelect) {
       const prevVal = bookSelect.value;
-      bookSelect.innerHTML = SUBJECT_REGISTRY.map(s =>
+      bookSelect.innerHTML = gradeSubjects.map(s =>
         `<option value="${s.id}">${s.libraryOptionLabel}</option>`
       ).join('');
-      if (prevVal && SUBJECT_REGISTRY_BY_ID[Number(prevVal)]) {
+      if (prevVal && gradeSubjects.some(s => String(s.id) === String(prevVal))) {
         bookSelect.value = prevVal;
       }
     }
   }
 };
 
-function populateSubjectDerivedUI() {
-  return SubjectRegistry.populateDerivedUI();
+function populateSubjectDerivedUI(gradeId = null) {
+  return SubjectRegistry.populateDerivedUI(gradeId);
 }
 
+window.GRADE_REGISTRY = GRADE_REGISTRY;
+window.GRADE_REGISTRY_BY_ID = GRADE_REGISTRY_BY_ID;
+window.DEFAULT_GRADE_ID = DEFAULT_GRADE_ID;
+window.GradeRegistry = GradeRegistry;
 window.SUBJECT_REGISTRY = SUBJECT_REGISTRY;
 window.SUBJECT_REGISTRY_BY_ID = SUBJECT_REGISTRY_BY_ID;
 window.SUBJECT_REGISTRY_BY_KEY = SUBJECT_REGISTRY_BY_KEY;
@@ -1037,7 +1247,8 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
     math: 'MATH',
     social: 'SOCIAL',
     chemistry: 'CHEMISTRY',
-    biology: 'BIOLOGY'
+    biology: 'BIOLOGY',
+    g5_science: 'G5_SCIENCE'
   };
   const prefix = prefixMap[rawKey];
   if (!prefix || typeof window === 'undefined') return null;
@@ -1050,10 +1261,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '7.8.46';
-const CURRENT_VERSION_LABEL = 'v7.8.46';
-const CURRENT_FEATURES_VERSION = '7.8.46';
-const SYSTEM_VERSION = 'v7.8.46';
+const CURRENT_VERSION = '7.9.0';
+const CURRENT_VERSION_LABEL = 'v7.9.0';
+const CURRENT_FEATURES_VERSION = '7.9.0';
+const SYSTEM_VERSION = 'v7.9.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -1938,6 +2149,8 @@ var pendingUpdateData = null;
 var pendingServiceWorker = null;
 
 var appData = {
+  gradeId: 'g8',
+  lastByGrade: {},
   curriculums: [],
   currentCurriculumId: 3,
   currentLessonId: null

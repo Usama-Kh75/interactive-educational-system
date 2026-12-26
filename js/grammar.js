@@ -69,9 +69,21 @@ async function renderGrammarRules() {
   const currentMode = currentReg ? currentReg.grammarMode : 'en';
 
   // تحديث حالة أزرار اختيار المادة في شريط بنك القواعد والمفاهيم
-  const grammarModes = (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined'
-    ? SUBJECT_PRIMARY_GROUPS.map(s => s.grammarMode)
-    : ['en', 'ar', 'is', 'phy', 'math', 'social', 'chem', 'bio']);
+  const activeGradeId = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function')
+    ? GradeRegistry.getActiveId()
+    : 'g8';
+  const gradeGroups = (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.primaryGroupsForGrade === 'function')
+    ? SubjectRegistry.primaryGroupsForGrade(activeGradeId)
+    : (typeof SUBJECT_PRIMARY_GROUPS !== 'undefined' ? SUBJECT_PRIMARY_GROUPS : []);
+  const grammarBar = document.getElementById('grammarBankSelectorBar');
+  const needsRebuild = gradeGroups.some(s => !document.getElementById('btnGrammarSubject_' + s.grammarMode))
+    || (grammarBar && grammarBar.querySelectorAll('button[data-action="set-grammar-subject-mode"]').length !== gradeGroups.length);
+  if (needsRebuild && typeof populateSubjectDerivedUI === 'function') {
+    populateSubjectDerivedUI(activeGradeId);
+  }
+  const grammarModes = gradeGroups.length > 0
+    ? gradeGroups.map(s => s.grammarMode)
+    : ['en', 'ar', 'is', 'phy', 'math', 'social', 'chem', 'bio'];
   grammarModes.forEach(m => {
     const btn = document.getElementById('btnGrammarSubject_' + m);
     if (btn) {
@@ -126,6 +138,63 @@ async function renderGrammarRules() {
       return;
     }
     container.innerHTML = '';
+  }
+
+  if (currentMode === 'g5_sci') {
+    const g5Rules = window.G5_SCIENCE_RULES || [];
+    const search = ((document.getElementById('grammarSearchInput') && document.getElementById('grammarSearchInput').value) || '').toLowerCase().trim();
+    const filteredG5 = g5Rules.filter(r => {
+      let matchesFilter = true;
+      if (currentActiveGrammarFilter === 'all') matchesFilter = true;
+      else if (currentActiveGrammarFilter === 'flowering') matchesFilter = r.category === 'النباتات الزهرية';
+      else if (currentActiveGrammarFilter === 'nonflowering') matchesFilter = r.category === 'النباتات اللازهرية';
+      else if (currentActiveGrammarFilter === 'vertebrates') matchesFilter = r.category === 'الحيوانات الفقرية';
+      else if (currentActiveGrammarFilter === 'invertebrates') matchesFilter = r.category === 'الحيوانات اللافقرية';
+      return matchesFilter && matchesGrammarRuleSearch(r, search);
+    });
+
+    const filtersContainer = document.getElementById('grammarUnitFilters');
+    if (filtersContainer) {
+      filtersContainer.innerHTML = `
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'all' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="all">كل المفاهيم (${g5Rules.length})</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'flowering' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="flowering">🌸 النباتات الزهرية</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'nonflowering' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="nonflowering">🌿 النباتات اللازهرية</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'vertebrates' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="vertebrates">🦴 الحيوانات الفقرية</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'invertebrates' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="invertebrates">🦋 الحيوانات اللافقرية</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="g5_science" style="background: #059669; color: #ffffff; font-weight: 800; border: none; margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 أطلس الرسوم (6)</button>
+      `;
+    }
+
+    if (filteredG5.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'grid-column: 1/-1; text-align: center; color: var(--slate-400); padding: 3rem;';
+      empty.innerText = 'لا توجد مفاهيم مطابقة للبحث أو التصنيف المحدد.';
+      container.appendChild(empty);
+      return;
+    }
+
+    filteredG5.forEach(rule => {
+      const card = document.createElement('div');
+      card.className = 'grammar-card';
+      card.style.cssText = 'background: white; border: 1px solid var(--slate-200); border-right: 4px solid #059669; border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;';
+      card.innerHTML = `
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
+            <span style="background: #ecfdf5; color: #065f46; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #6ee7b7;">${escapeHtml(rule.category)}</span>
+            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">مفهوم وحدة تجريبية</span>
+          </div>
+          <h3 style="font-size: 1.05rem; font-weight: 900; color: #064e3b; margin-bottom: 0.5rem;">${escapeHtml(rule.title)}</h3>
+          <p style="font-size: 0.84rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.75rem; background: #f8fafc; padding: 0.6rem 0.85rem; border-radius: 8px;">${escapeHtml(rule.summary)}</p>
+          <div style="font-size: 0.8rem; color: var(--slate-600); line-height: 1.65; white-space: pre-line; background: #ffffff; border: 1px dashed #cbd5e1; padding: 0.75rem; border-radius: 8px;">${escapeHtml(rule.details)}</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; font-size: 0.72rem; color: #047857; font-weight: 700;">
+          <span>🌱 العلوم — الخامس الابتدائي (و1)</span>
+          <span>إعداد المهندس أسامة خليل هاشم</span>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    return;
   }
 
   if (currentMode === 'bio') {

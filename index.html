@@ -63,7 +63,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.8.46 ✨</span></h1>
+          <h1><span class="brand-title-text">النظام التعليمي التفاعلي الشامل</span> <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" data-action="show-whats-new" data-activate-keys="true" aria-label="عرض ما الجديد في هذا الإصدار">v7.9.0 ✨</span></h1>
           <p class="brand-author">إعداد المهندس أسامة خليل هاشم</p>
         </div>
       </div>
@@ -175,11 +175,24 @@
       <!-- ترويسة ترحيبية مدمجة فوق الطية -->
       <div id="portalHomeHeader" class="portal-home-header">
         <div class="portal-home-header-main">
-          <div class="portal-home-eyebrow">
-            <span>🌟</span> المنظومة الرقمية المعتمدة لوزارة التربية العراقية • الصف الثاني المتوسط • 9 كتب • 1,251 صفحة
+          <div class="portal-home-eyebrow" id="portalHomeEyebrow">
+            <span>🌟</span> <span id="portalHomeEyebrowText">المنظومة الرقمية المعتمدة لوزارة التربية العراقية • الصف الثاني المتوسط • 9 كتب • 1,251 صفحة</span>
           </div>
           <h2>اختر بوابتك التعليمية للانطلاق</h2>
-          <p>انقر على أي صورة أدناه لتنساب أمامك المناهج والمواد بحركة متناغمة، ثم اختر مادتك للتركيز الكامل دون تشتيت.</p>
+          <p id="portalHomeSubtitle">انقر على أي صورة أدناه لتنساب أمامك المناهج والمواد بحركة متناغمة، ثم اختر مادتك للتركيز الكامل دون تشتيت.</p>
+        </div>
+        <!-- مبدّل الصف الدراسي (المرحلة العاشرة - خارج الرأس للحفاظ على تخطيط الهاتف) -->
+        <div id="gradeSwitcherBar" class="grade-switcher-bar" role="group" aria-label="اختيار الصف الدراسي">
+          <span class="grade-switcher-label">الصف الدراسي:</span>
+          <div class="grade-switcher-pills" id="gradeSwitcherPills">
+            <button type="button" class="grade-pill-btn active" data-action="select-grade" data-arg="g8" aria-pressed="true">
+              <span>🎓</span><span>الثاني متوسط</span><span class="grade-pill-tag">9 كتب</span>
+            </button>
+            <button type="button" class="grade-pill-btn" data-action="select-grade" data-arg="g5" aria-pressed="false">
+              <span>🌱</span><span>الخامس الابتدائي</span><span class="grade-pill-tag is-pilot">تجريبي</span>
+            </button>
+          </div>
+          <span id="gradeSwitcherHint" class="grade-switcher-hint hidden"></span>
         </div>
       </div>
 
@@ -200,15 +213,15 @@
             <img src="./book_images/atmosphere_classroom.webp" alt="بيئة تعليمية تفاعلية" loading="eager">
             <div class="portal-card-scrim" aria-hidden="true"></div>
             <div class="portal-card-top">
-              <span class="portal-card-badge">9 كتب • 347 درساً</span>
+              <span class="portal-card-badge" id="portalStudyBadge">9 كتب • 347 درساً</span>
               <span class="portal-card-chip-icon" aria-hidden="true">🎓</span>
             </div>
             <div class="portal-card-bottom">
-              <h3>بيئة تعليمية</h3>
-              <p>المناهج الدراسية المعتمدة، القارئ الصوتي، والمعلم الذكي الموثق</p>
+              <h3 id="portalStudyTitle">بيئة تعليمية</h3>
+              <p id="portalStudyDesc">المناهج الدراسية المعتمدة، القارئ الصوتي، والمعلم الذكي الموثق</p>
               <div class="portal-card-cta-row">
                 <span class="portal-card-cta">اختر المنهج <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
-                <span class="portal-card-mini-icons" aria-hidden="true">📘 📙 🕌 ⚛️ 📐 🌍 🧪 🧬</span>
+                <span class="portal-card-mini-icons" id="portalStudyMiniIcons" aria-hidden="true">📘 📙 🕌 ⚛️ 📐 🌍 🧪 🧬</span>
               </div>
             </div>
           </button>
@@ -218,15 +231,15 @@
             <img src="./book_images/atmosphere_library.webp" alt="بنك القواعد والمفاهيم" loading="eager">
             <div class="portal-card-scrim" aria-hidden="true"></div>
             <div class="portal-card-top">
-              <span class="portal-card-badge">181 قاعدة • 8 مواد</span>
+              <span class="portal-card-badge" id="portalGrammarBadge">181 قاعدة • 8 مواد</span>
               <span class="portal-card-chip-icon" aria-hidden="true">💡</span>
             </div>
             <div class="portal-card-bottom">
-              <h3>بنك القواعد</h3>
-              <p>القواعد النحوية، القوانين الفيزيائية، النظريات الرياضية، والمفاهيم</p>
+              <h3 id="portalGrammarTitle">بنك القواعد</h3>
+              <p id="portalGrammarDesc">القواعد النحوية، القوانين الفيزيائية، النظريات الرياضية، والمفاهيم</p>
               <div class="portal-card-cta-row">
                 <span class="portal-card-cta">تصفح القواعد <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
-                <span class="portal-card-mini-icons" aria-hidden="true">💡 43+18+15+18+22+13+24+28</span>
+                <span class="portal-card-mini-icons" id="portalGrammarMiniIcons" aria-hidden="true">💡 43+18+15+18+22+13+24+28</span>
               </div>
             </div>
           </button>
@@ -236,15 +249,15 @@
             <img src="./book_images/atmosphere_exam.webp" alt="مركز الامتحانات والتدريب الوزاري" loading="eager">
             <div class="portal-card-scrim" aria-hidden="true"></div>
             <div class="portal-card-top">
-              <span class="portal-card-badge">26 نموذجاً • 640 سؤالاً</span>
+              <span class="portal-card-badge" id="portalExamsBadge">26 نموذجاً • 640 سؤالاً</span>
               <span class="portal-card-chip-icon" aria-hidden="true">📝</span>
             </div>
             <div class="portal-card-bottom">
-              <h3>مركز الامتحانات</h3>
-              <p>نماذج وزارية وشهرية بالحلول النموذجية واختبارات تدريبية فورية</p>
+              <h3 id="portalExamsTitle">مركز الامتحانات</h3>
+              <p id="portalExamsDesc">نماذج وزارية وشهرية بالحلول النموذجية واختبارات تدريبية فورية</p>
               <div class="portal-card-cta-row">
                 <span class="portal-card-cta">ابدأ التدريب <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
-                <span class="portal-card-mini-icons" aria-hidden="true">🏆 26 نموذجاً • 640 سؤالاً</span>
+                <span class="portal-card-mini-icons" id="portalExamsMiniIcons" aria-hidden="true">🏆 26 نموذجاً • 640 سؤالاً</span>
               </div>
             </div>
           </button>
@@ -254,15 +267,15 @@
             <img src="./book_images/atmosphere_digital_library.webp" alt="المكتبة الرقمية وصفحات الكتب الأصلية" loading="eager">
             <div class="portal-card-scrim" aria-hidden="true"></div>
             <div class="portal-card-top">
-              <span class="portal-card-badge">9 كتب • 1,251 صفحة</span>
+              <span class="portal-card-badge" id="portalLibraryBadge">9 كتب • 1,251 صفحة</span>
               <span class="portal-card-chip-icon" aria-hidden="true">📖</span>
             </div>
             <div class="portal-card-bottom">
-              <h3>المكتبة الرقمية</h3>
-              <p>تصفح صفحات الكتب المدرسية الأصلية عالية الدقة مع التكبير والاستماع</p>
+              <h3 id="portalLibraryTitle">المكتبة الرقمية</h3>
+              <p id="portalLibraryDesc">تصفح صفحات الكتب المدرسية الأصلية عالية الدقة مع التكبير والاستماع</p>
               <div class="portal-card-cta-row">
                 <span class="portal-card-cta">تصفح الكتب <span class="portal-cta-arrow" aria-hidden="true">←</span></span>
-                <span class="portal-card-mini-icons" aria-hidden="true">📚 كتاب الطالب وكراس النشاط</span>
+                <span class="portal-card-mini-icons" id="portalLibraryMiniIcons" aria-hidden="true">📚 كتاب الطالب وكراس النشاط</span>
               </div>
             </div>
           </button>
@@ -1580,7 +1593,7 @@
       <div class="pwa-update-title">
         <span>🚀</span>
         <span>تحديث جديد للنظام متاح الآن</span>
-        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.8.46</span>
+        <span class="pwa-update-badge" id="updateNewVersionBadge">v7.9.0</span>
       </div>
       <button type="button" class="pwa-btn-dismiss" data-action="dismiss-update-banner" aria-label="إغلاق إشعار التحديث مؤقتاً" title="إغلاق الإشعار مؤقتاً">✕</button>
     </div>
@@ -1608,13 +1621,13 @@
         <button type="button" class="whatsnew-close-btn" data-action="close-whats-new" aria-label="إغلاق نافذة ما الجديد" title="إغلاق النافذة">✕</button>
         <div class="whatsnew-header-title">
           <span>✨</span>
-          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.8.46؟</span>
+          <span id="whatsNewModalTitle">ما الجديد في الإصدار v7.9.0؟</span>
         </div>
         <div class="whatsnew-header-sub">
           <span>👨‍💻 إعداد المهندس أسامة خليل هاشم</span>
           <span>•</span>
           <span id="whatsNewModalDate">ديسمبر 2026</span>
-          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.8.46</span>
+          <span class="version-badge whatsnew-version-pill" id="whatsNewModalVersionBadge">v7.9.0</span>
         </div>
       </div>
 

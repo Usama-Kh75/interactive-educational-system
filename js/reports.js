@@ -15,6 +15,8 @@ window.ReportManager = (() => {
   const SUBJECT_AUDIT_SPECS = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => {
     const spec = {
       id: s.id,
+      gradeId: s.gradeId || 'g8',
+      hasScannedPages: s.hasScannedPages !== false,
       name: s.auditName || s.name,
       shortName: s.auditShortName || s.shortName,
       icon: s.icon,
@@ -31,7 +33,30 @@ window.ReportManager = (() => {
     return spec;
   });
 
+  function getActiveReportGradeId(explicitGradeId) {
+    if (explicitGradeId) return String(explicitGradeId).trim() || 'g8';
+    if (reportGradeId) return reportGradeId;
+    if (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function') {
+      return GradeRegistry.getActiveId();
+    }
+    return 'g8';
+  }
+
+  function getAuditSpecsForGrade(gradeId) {
+    const gId = getActiveReportGradeId(gradeId);
+    return SUBJECT_AUDIT_SPECS.filter((s) => (s.gradeId || 'g8') === gId);
+  }
+
+  function getGradeDisplayTitle(gradeId) {
+    const gId = getActiveReportGradeId(gradeId);
+    const def = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getById === 'function')
+      ? GradeRegistry.getById(gId)
+      : null;
+    return def ? def.fullName : (gId === 'g5' ? 'الصف الخامس الابتدائي' : 'الصف الثاني المتوسط');
+  }
+
   let activeReportTab = 'progress'; // 'progress' | 'guardian' | 'audit' | 'lesson' | 'quiz'
+  let reportGradeId = null; // null => يطابق الصف النشط
   let includeSolutionsInLessonReport = true;
   let guardianWeekOffset = 0; // 0 = الأسبوع الحالي (آخر 7 أيام) | 1 = الأسبوع السابق (8–14 يوماً)
   let guardianSubjectFilter = 'all';
@@ -397,7 +422,12 @@ window.ReportManager = (() => {
       };
     });
 
-    const matchSubject = (cid) => filterCurrId === null || Number(cid) === filterCurrId;
+    const gradeCurrIds = new Set(getAuditSpecsForGrade(gradeId).map((s) => Number(s.id)));
+    const matchSubject = (cid) => {
+      const n = Number(cid);
+      if (filterCurrId !== null) return n === filterCurrId;
+      return gradeCurrIds.has(n);
+    };
 
     let legacyQuizzesCount = 0;
     let totalQuizzes = 0;
@@ -513,18 +543,25 @@ window.ReportManager = (() => {
     let totalFlashcards = 0;
     dayKeys.forEach((dk) => {
       let dayCount = 0;
+      const subjMapForDay = fcSource.srsByDateAndSubject[dk] || {};
       if (filterCurrId === null) {
-        const explicitCount = Math.max(0, Number(fcSource.dailyReviews[dk]) || 0);
-        const srsCount = Math.max(0, Number(fcSource.srsLastReviewedByDate[dk]) || 0);
-        dayCount = explicitCount > 0 ? explicitCount : srsCount;
+        const gradeSrsCount = Object.entries(subjMapForDay)
+          .reduce((sum, [cidStr, cnt]) => sum + (gradeCurrIds.has(Number(cidStr)) ? Math.max(0, Number(cnt) || 0) : 0), 0);
+        const otherGradeCount = Object.entries(subjMapForDay)
+          .reduce((sum, [cidStr, cnt]) => sum + (!gradeCurrIds.has(Number(cidStr)) ? Math.max(0, Number(cnt) || 0) : 0), 0);
+        if (gradeId === 'g8' && otherGradeCount === 0) {
+          const explicitCount = Math.max(0, Number(fcSource.dailyReviews[dk]) || 0);
+          dayCount = explicitCount > 0 ? explicitCount : gradeSrsCount;
+        } else {
+          dayCount = gradeSrsCount;
+        }
       } else {
-        const perSubj = (fcSource.srsByDateAndSubject[dk] && Number(fcSource.srsByDateAndSubject[dk][filterCurrId])) || 0;
+        const perSubj = (subjMapForDay && Number(subjMapForDay[filterCurrId])) || 0;
         dayCount = Math.max(0, perSubj);
       }
       dayBuckets[dk].flashcards = dayCount;
       totalFlashcards += dayCount;
 
-      const subjMapForDay = fcSource.srsByDateAndSubject[dk] || {};
       Object.entries(subjMapForDay).forEach(([cidStr, cnt]) => {
         const cid = Number(cidStr);
         if (bySubject[cid] && matchSubject(cid)) {
@@ -568,9 +605,10 @@ window.ReportManager = (() => {
   function buildGuardianWeeklySnapshot(options = {}) {
     const nowMs = (options && Number.isFinite(Number(options.nowMs))) ? Number(options.nowMs) : Date.now();
     const weekOffset = options && options.weekOffset !== undefined ? Math.max(0, Math.min(4, Math.round(Number(options.weekOffset) || 0))) : guardianWeekOffset;
-    const gradeId = String((options && options.gradeId) || 'g8').trim() || 'g8';
+    const gradeId = getActiveReportGradeId(options && options.gradeId);
+    const gradeSpecs = getAuditSpecsForGrade(gradeId);
     const rawFilter = (options && options.subjectFilter !== undefined) ? options.subjectFilter : guardianSubjectFilter;
-    const filterCurrId = (rawFilter && rawFilter !== 'all' && Number(rawFilter) > 0) ? Number(rawFilter) : null;
+    const filterCurrId = (rawFilter && rawFilter !== 'all' && Number(rawFilter) > 0 && gradeSpecs.some((s) => s.id === Number(rawFilter))) ? Number(rawFilter) : null;
 
     const progress = getProgressData();
     const fcSource = readFlashcardsWeeklySource(nowMs);
@@ -611,8 +649,8 @@ window.ReportManager = (() => {
     const allUnansweredItems = [];
 
     const specsToShow = filterCurrId !== null
-      ? SUBJECT_AUDIT_SPECS.filter((s) => s.id === filterCurrId)
-      : SUBJECT_AUDIT_SPECS;
+      ? gradeSpecs.filter((s) => s.id === filterCurrId)
+      : gradeSpecs;
 
     const subjectRows = specsToShow.map((spec) => {
       const m = current.bySubject[spec.id] || {
@@ -887,7 +925,7 @@ window.ReportManager = (() => {
       gradeId,
       weekOffset,
       subjectFilter: filterCurrId === null ? 'all' : String(filterCurrId),
-      subjectFilterLabel: filterCurrId === null ? 'جميع المواد (9 كتب)' : ((specsToShow[0] && specsToShow[0].shortName) || ''),
+      subjectFilterLabel: filterCurrId === null ? `جميع المواد (${gradeSpecs.length} ${gradeSpecs.length === 1 ? 'كتاب' : 'كتب'})` : ((specsToShow[0] && specsToShow[0].shortName) || ''),
       periodLabel: weekOffset === 0 ? 'الأسبوع الحالي (آخر 7 أيام)' : 'الأسبوع السابق (8–14 يوماً)',
       startDateKey,
       endDateKey,
@@ -1125,6 +1163,13 @@ window.ReportManager = (() => {
         if (gaps.length === 0) {
           gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 4–194) من الكتاب الموحد مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         }
+      } else if (spec.id === 501) {
+        if (lessonsWithoutExercises > 0) {
+          gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علوم الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
+        }
+        if (gaps.length === 0) {
+          gaps.push(`وحدة تجريبية مكتملة (${lessonsCount} دروس • ${answeredQuestionsCount} سؤالاً محلولاً • ${diagramsCount} لوحات SVG). صور الكتاب PDF ستُضاف لاحقاً.`);
+        }
       } else if (spec.id === 11) {
         if (lessonsWithoutExercises > 0) {
           gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علم الأحياء بدون بطاقات تمارين تفاعلية داخلية.`);
@@ -1221,6 +1266,13 @@ window.ReportManager = (() => {
         } else {
           status = 'ناقص ويحتاج استكمالاً';
           statusTone = 'danger';
+        }
+      } else if (spec.id === 501) {
+        if (lessonsWithoutExercises > 0) {
+          gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علوم الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
+        }
+        if (gaps.length === 0) {
+          gaps.push(`وحدة تجريبية مكتملة (${lessonsCount} دروس • ${answeredQuestionsCount} سؤالاً محلولاً • ${diagramsCount} لوحات SVG). صور الكتاب PDF ستُضاف لاحقاً.`);
         }
       } else if (spec.id === 11) {
         if (lessonsWithoutExercises === 0 && referencedPages.size >= (actualDiskImages - 3)) {
@@ -1463,8 +1515,15 @@ window.ReportManager = (() => {
 
   function buildReportDocumentBodyHTML(type, options = {}) {
     if (type === 'progress') {
+      const targetGradeId = getActiveReportGradeId(options && options.gradeId);
+      const gradeSpecs = getAuditSpecsForGrade(targetGradeId);
+      const gradeCurrIds = new Set(gradeSpecs.map((s) => s.id));
       const progress = getProgressData();
-      const rows = SUBJECT_AUDIT_SPECS.map(spec => {
+      const gradeQuizHistory = progress.quizHistory.filter((q) => {
+        const qGrade = String((q && q.gradeId) || (typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getGradeIdForCurr(q && q.currId) : 'g8')).trim() || 'g8';
+        return qGrade === targetGradeId || (!q.gradeId && gradeCurrIds.has(Number(q.currId)));
+      });
+      const rows = gradeSpecs.map(spec => {
         const visited = Array.isArray(progress.visitedLessons[String(spec.id)]) ? progress.visitedLessons[String(spec.id)] : [];
         const chapters = Array.isArray(window[spec.globalKey]) ? window[spec.globalKey] : [];
         let totalLessons = spec.declaredLessons;
@@ -1472,7 +1531,7 @@ window.ReportManager = (() => {
           totalLessons = chapters.reduce((acc, ch) => acc + ((ch.lessons || []).length), 0);
         }
         const pct = totalLessons > 0 ? Math.min(100, Math.round((visited.length / totalLessons) * 100)) : 0;
-        const quizAttempts = progress.quizHistory.filter(q => Number(q.currId) === spec.id);
+        const quizAttempts = gradeQuizHistory.filter(q => Number(q.currId) === spec.id);
         const avgQuiz = quizAttempts.length > 0
           ? Math.round(quizAttempts.reduce((a, q) => a + (q.pct || 0), 0) / quizAttempts.length)
           : null;
@@ -1488,15 +1547,15 @@ window.ReportManager = (() => {
 
       const totalVisited = rows.reduce((a, r) => a + r.visitedCount, 0);
       const totalAllLessons = rows.reduce((a, r) => a + r.totalLessons, 0);
-      const totalQuizzes = progress.quizHistory.length;
+      const totalQuizzes = gradeQuizHistory.length;
       const avgAllQuizzes = totalQuizzes > 0
-        ? Math.round(progress.quizHistory.reduce((a, q) => a + (q.pct || 0), 0) / totalQuizzes)
+        ? Math.round(gradeQuizHistory.reduce((a, q) => a + (q.pct || 0), 0) / totalQuizzes)
         : 0;
 
       return `
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">جمهورية العراق • الصف الثاني المتوسط</div>
+            <div class="report-doc-kicker">جمهورية العراق • ${getEscaped(getGradeDisplayTitle(targetGradeId))}</div>
             <h2>تقرير تقدم الطالب وإنجاز المناهج والاختبارات</h2>
             <div class="report-doc-meta">${buildStudentHeaderMetaHTML()}</div>
           </div>
@@ -1509,7 +1568,7 @@ window.ReportManager = (() => {
         <div class="report-kpi-grid">
           <div class="report-kpi-card">
             <div class="report-kpi-val">${totalVisited} / ${totalAllLessons}</div>
-            <div class="report-kpi-lbl">الدروس المُطالعَة عبر 9 كتب</div>
+            <div class="report-kpi-lbl">الدروس المُطالعَة عبر ${gradeSpecs.length} ${gradeSpecs.length === 1 ? 'كتاب' : 'كتب'}</div>
           </div>
           <div class="report-kpi-card">
             <div class="report-kpi-val">${totalAllLessons > 0 ? Math.round((totalVisited / totalAllLessons) * 100) : 0}%</div>
@@ -1549,9 +1608,9 @@ window.ReportManager = (() => {
           </tbody>
         </table>
 
-        <h3 class="report-sec-title">🎯 سجل آخر الاختبارات التفاعلية</h3>
-        ${progress.quizHistory.length === 0 ? `
-          <div class="report-empty-note">لا توجد نتائج اختبارات مسجلة حتى الآن. سيُسجّل كل اختبار تفاعلي تسلمه تلقائياً هنا.</div>
+        <h3 class="report-sec-title">🎯 سجل آخر الاختبارات التفاعلية (${getEscaped(getGradeDisplayTitle(targetGradeId))})</h3>
+        ${gradeQuizHistory.length === 0 ? `
+          <div class="report-empty-note">لا توجد نتائج اختبارات مسجلة لهذا الصف حتى الآن. سيُسجّل كل اختبار تفاعلي تسلمه تلقائياً هنا.</div>
         ` : `
           <table class="report-table">
             <thead>
@@ -1565,7 +1624,7 @@ window.ReportManager = (() => {
               </tr>
             </thead>
             <tbody>
-              ${progress.quizHistory.slice(0, 25).map((q, idx) => `
+              ${gradeQuizHistory.slice(0, 25).map((q, idx) => `
                 <tr>
                   <td>${idx + 1}</td>
                   <td>${getEscaped(q.subjectName)}</td>
@@ -1643,6 +1702,7 @@ window.ReportManager = (() => {
       const hideIdentity = options.hideIdentity !== undefined ? Boolean(options.hideIdentity) : guardianHideIdentity;
       const forExport = Boolean(options.forExport);
       const snap = options.snapshot || buildGuardianWeeklySnapshot({
+        gradeId: getActiveReportGradeId(options && options.gradeId),
         weekOffset: guardianWeekOffset,
         subjectFilter: guardianSubjectFilter
       });
@@ -1664,7 +1724,7 @@ window.ReportManager = (() => {
       return `
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">جمهورية العراق • الصف الثاني المتوسط • متابعة ولي الأمر</div>
+            <div class="report-doc-kicker">جمهورية العراق • ${getEscaped(getGradeDisplayTitle(snap.gradeId))} • متابعة ولي الأمر</div>
             <h2>الملخص الأسبوعي لتقدم الطالب والأنشطة المقترحة</h2>
             <div class="report-doc-meta">${buildGuardianHeaderMetaHTML(snap, hideIdentity)}</div>
           </div>
@@ -2629,7 +2689,7 @@ window.ReportManager = (() => {
       <div class="cqb-print-sheet">
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">جمهورية العراق - وزارة التربية • الصف الثاني المتوسط • ورقة اختبار مخصصة</div>
+            <div class="report-doc-kicker">جمهورية العراق - وزارة التربية • ${getEscaped(getGradeDisplayTitle(typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getGradeIdForCurr(payload.currId) : 'g8'))} • ورقة اختبار مخصصة</div>
             <h2>${getEscaped(payload.subjectName || '')} — ${getEscaped(payload.chapterTitle || '')}</h2>
             <div class="report-doc-meta">
               <span>عدد الأسئلة: ${questions.length}</span>
@@ -2914,6 +2974,7 @@ window.ReportManager = (() => {
 
     if (type === 'guardian') {
       const snap = buildGuardianWeeklySnapshot({
+        gradeId: getActiveReportGradeId(),
         weekOffset: guardianWeekOffset,
         subjectFilter: guardianSubjectFilter
       });
@@ -3000,18 +3061,25 @@ window.ReportManager = (() => {
     }
 
     // default: progress
+    const targetGradeId = getActiveReportGradeId();
+    const gradeSpecs = getAuditSpecsForGrade(targetGradeId);
+    const gradeCurrIds = new Set(gradeSpecs.map((s) => s.id));
     const progress = getProgressData();
-    const headers = ['المادة', 'الدروس المطالعة', 'إجمالي الدروس', 'نسبة الإنجاز %', 'عدد الاختبارات', 'معدل الدرجات %'];
-    const rows = SUBJECT_AUDIT_SPECS.map(spec => {
+    const gradeHistory = progress.quizHistory.filter((q) => {
+      const qGrade = String((q && q.gradeId) || (typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getGradeIdForCurr(q && q.currId) : 'g8')).trim() || 'g8';
+      return qGrade === targetGradeId || (!q.gradeId && gradeCurrIds.has(Number(q.currId)));
+    });
+    const headers = ['الصف', 'المادة', 'الدروس المطالعة', 'إجمالي الدروس', 'نسبة الإنجاز %', 'عدد الاختبارات', 'معدل الدرجات %'];
+    const rows = gradeSpecs.map(spec => {
       const visited = Array.isArray(progress.visitedLessons[String(spec.id)]) ? progress.visitedLessons[String(spec.id)] : [];
       const chapters = Array.isArray(window[spec.globalKey]) ? window[spec.globalKey] : [];
       const totalLessons = chapters.length > 0 ? chapters.reduce((acc, ch) => acc + ((ch.lessons || []).length), 0) : spec.declaredLessons;
       const pct = totalLessons > 0 ? Math.min(100, Math.round((visited.length / totalLessons) * 100)) : 0;
-      const quizAttempts = progress.quizHistory.filter(q => Number(q.currId) === spec.id);
+      const quizAttempts = gradeHistory.filter(q => Number(q.currId) === spec.id);
       const avgQuiz = quizAttempts.length > 0 ? Math.round(quizAttempts.reduce((a, q) => a + (q.pct || 0), 0) / quizAttempts.length) : '';
-      return [spec.name, visited.length, totalLessons, pct, quizAttempts.length, avgQuiz];
+      return [getGradeDisplayTitle(targetGradeId), spec.name, visited.length, totalLessons, pct, quizAttempts.length, avgQuiz];
     });
-    downloadBlob(`edu_progress_${dateTag}.csv`, buildCsvRows(headers, rows), 'text/csv;charset=utf-8');
+    downloadBlob(`edu_progress_${targetGradeId}_${dateTag}.csv`, buildCsvRows(headers, rows), 'text/csv;charset=utf-8');
   }
 
   async function exportReportJSON(type = activeReportTab) {
@@ -3019,6 +3087,7 @@ window.ReportManager = (() => {
     let dataPayload = null;
     if (type === 'guardian') {
       dataPayload = buildGuardianWeeklySnapshot({
+        gradeId: getActiveReportGradeId(),
         weekOffset: guardianWeekOffset,
         subjectFilter: guardianSubjectFilter
       });
@@ -3065,6 +3134,9 @@ window.ReportManager = (() => {
   async function openModal(tab = 'progress') {
     const modal = document.getElementById('reportsCenterModal');
     if (!modal) return;
+    reportGradeId = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function')
+      ? GradeRegistry.getActiveId()
+      : 'g8';
     modal.classList.remove('hidden');
     await switchTab(tab);
   }
@@ -3125,16 +3197,25 @@ window.ReportManager = (() => {
     if (!bodyEl) return;
 
     if (controlsEl) {
+      const currentReportGrade = getActiveReportGradeId();
+      const gradeSpecs = getAuditSpecsForGrade(currentReportGrade);
+      const allGrades = (typeof GradeRegistry !== 'undefined' && GradeRegistry.all) ? GradeRegistry.all() : [];
+      const reportGradeSelectHtml = allGrades.length > 1 ? `
+        <select id="reportGradeFilterSelect" class="form-control guardian-subject-select" aria-label="اختيار الصف الدراسي في التقرير" data-change-action="report-grade-change">
+          ${allGrades.map((g) => `<option value="${g.id}" ${g.id === currentReportGrade ? 'selected' : ''}>${g.icon} ${getEscaped(g.fullName)}</option>`).join('')}
+        </select>
+      ` : '';
       if (activeReportTab === 'guardian') {
         controlsEl.innerHTML = `
           <div class="guardian-controls-bar">
+            ${reportGradeSelectHtml}
             <div class="guardian-period-btns" role="group" aria-label="اختيار الأسبوع">
               <button type="button" class="btn ${guardianWeekOffset === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="report-guardian-week" data-arg="0" aria-pressed="${guardianWeekOffset === 0 ? 'true' : 'false'}">الأسبوع الحالي (7 أيام)</button>
               <button type="button" class="btn ${guardianWeekOffset === 1 ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="report-guardian-week" data-arg="1" aria-pressed="${guardianWeekOffset === 1 ? 'true' : 'false'}">الأسبوع السابق</button>
             </div>
             <select id="guardianSubjectFilterSelect" class="form-control guardian-subject-select" aria-label="تصفية ملخص ولي الأمر حسب المادة" data-change-action="report-guardian-subject">
-              <option value="all" ${guardianSubjectFilter === 'all' ? 'selected' : ''}>جميع المواد (9 كتب)</option>
-              ${SUBJECT_AUDIT_SPECS.map((s) => `<option value="${s.id}" ${String(guardianSubjectFilter) === String(s.id) ? 'selected' : ''}>${s.icon} ${getEscaped(s.shortName)}</option>`).join('')}
+              <option value="all" ${guardianSubjectFilter === 'all' ? 'selected' : ''}>جميع المواد (${gradeSpecs.length} ${gradeSpecs.length === 1 ? 'كتاب' : 'كتب'})</option>
+              ${gradeSpecs.map((s) => `<option value="${s.id}" ${String(guardianSubjectFilter) === String(s.id) ? 'selected' : ''}>${s.icon} ${getEscaped(s.shortName)}</option>`).join('')}
             </select>
             <label class="guardian-privacy-check">
               <input type="checkbox" ${guardianHideIdentity ? 'checked' : ''} data-change-action="report-guardian-hide-identity">
@@ -3147,6 +3228,7 @@ window.ReportManager = (() => {
         const p = getStudentProfile();
         controlsEl.innerHTML = `
           <div class="report-profile-inline">
+            ${reportGradeSelectHtml}
             <input type="text" id="reportStudentNameInput" class="form-control" placeholder="اسم الطالب (اختياري للتقارير والشهادات)" value="${getEscaped(p.name)}">
             <input type="text" id="reportStudentSectionInput" class="form-control" placeholder="الصف / الشعبة (مثال: الثاني متوسط - أ)" value="${getEscaped(p.section)}">
             <input type="text" id="reportStudentSchoolInput" class="form-control" placeholder="اسم المدرسة (اختياري)" value="${getEscaped(p.school)}">
@@ -3203,6 +3285,14 @@ window.ReportManager = (() => {
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
       window.A11yManager.announce('تم حفظ بيانات الطالب للتقارير والطباعة');
     }
+  }
+
+  function setActiveReportGrade(nextGradeId) {
+    const clean = String(nextGradeId || '').trim();
+    if (!clean) return;
+    reportGradeId = clean;
+    guardianSubjectFilter = 'all';
+    renderReportsModalBody();
   }
 
   function setGuardianWeekOffset(offset) {
@@ -3269,6 +3359,7 @@ window.ReportManager = (() => {
     buildGuardianPlainTextSummary,
     buildReportDocumentBodyHTML,
     setGuardianWeekOffset,
+    setActiveReportGrade,
     setGuardianSubjectFilter,
     setGuardianHideIdentity,
     copyGuardianTextSummary

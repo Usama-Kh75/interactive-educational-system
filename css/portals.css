@@ -2639,3 +2639,112 @@ html[data-reduced-motion="true"] .portal-wave-card {
   }
 }
 
+/* =========================================================================
+   مبدّل الصف الدراسي (المرحلة العاشرة — توسعة الصفوف الدراسية)
+   ========================================================================= */
+.grade-switcher-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--surface-elevated, #ffffff);
+  border: 1px solid var(--border-default, #e2e8f0);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.05));
+}
+
+.grade-switcher-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-secondary, #475569);
+}
+
+.grade-switcher-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.grade-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-default, #cbd5e1);
+  background: var(--surface-subtle, #f8fafc);
+  color: var(--text-primary, #1e293b);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.grade-pill-btn:hover {
+  border-color: var(--primary, #4f46e5);
+  transform: translateY(-1px);
+}
+
+.grade-pill-btn.active {
+  background: var(--primary, #4f46e5);
+  border-color: var(--primary, #4f46e5);
+  color: #ffffff;
+}
+
+.grade-pill-btn.active[data-arg="g5"] {
+  background: #059669;
+  border-color: #059669;
+}
+
+.grade-pill-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+
+.grade-pill-btn.active .grade-pill-tag {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.grade-pill-tag.is-pilot {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.grade-switcher-hint {
+  width: 100%;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #047857;
+  margin-top: 0.1rem;
+}
+
+.ctx-grade-pill {
+  background: var(--surface-subtle, #f1f5f9);
+  border: 1px solid var(--border-default, #cbd5e1);
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .grade-switcher-bar {
+    border-radius: 16px;
+    padding: 0.55rem 0.7rem;
+  }
+  .grade-pill-btn {
+    font-size: 0.78rem;
+    padding: 0.38rem 0.7rem;
+  }
+}
+

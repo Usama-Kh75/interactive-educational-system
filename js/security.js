@@ -193,6 +193,21 @@
       currentLessonId: clean.currentLessonId !== undefined && clean.currentLessonId !== null ? Number(clean.currentLessonId) || clean.currentLessonId : null
     };
 
+    if (typeof clean.gradeId === 'string' && /^[a-z0-9_-]{1,20}$/i.test(clean.gradeId.trim())) {
+      out.gradeId = clean.gradeId.trim();
+    }
+    if (clean.lastByGrade && typeof clean.lastByGrade === 'object' && !Array.isArray(clean.lastByGrade)) {
+      const lbg = {};
+      Object.entries(clean.lastByGrade).forEach(([gk, gv]) => {
+        if (!/^[a-z0-9_-]{1,20}$/i.test(gk) || !gv || typeof gv !== 'object' || Array.isArray(gv)) return;
+        lbg[gk] = {
+          currId: Number.isFinite(Number(gv.currId)) ? Number(gv.currId) : null,
+          lessonId: gv.lessonId !== undefined && gv.lessonId !== null ? (Number(gv.lessonId) || String(gv.lessonId)) : null
+        };
+      });
+      out.lastByGrade = lbg;
+    }
+
     if (clean.preferences && typeof clean.preferences === 'object' && !Array.isArray(clean.preferences)) {
       const p = clean.preferences;
       const prefs = {};

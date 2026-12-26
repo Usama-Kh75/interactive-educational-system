@@ -2460,6 +2460,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const q = query.toLowerCase().trim();
   const currIdNum = Number(appData.currentCurriculumId || 0);
   const curr = (appData.curriculums || []).find(c => Number(c.id) === currIdNum) || {};
+  const isG5Science = currIdNum === 501 || curr.id === 501;
   const isBiology = currIdNum === 11 || curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = currIdNum === 10 || curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
   const isSocial = currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
@@ -2469,6 +2470,41 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const isArabic = currIdNum === 4 || currIdNum === 5 || curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب'));
 
   // توجيه السؤال مباشرة إلى محرك المادة المعتمد حصراً منعاً لأي تداخل بين المناهج
+  if (isG5Science) {
+    const qClean = normalizeArabicSearchText(query);
+    const rules = Array.isArray(window.G5_SCIENCE_RULES) ? window.G5_SCIENCE_RULES : [];
+    const diags = Array.isArray(window.G5_SCIENCE_DIAGRAMS) ? window.G5_SCIENCE_DIAGRAMS : [];
+    const chapters = Array.isArray(window.G5_SCIENCE_CURRICULUM) ? window.G5_SCIENCE_CURRICULUM : [];
+    const qTokens = qClean.split(/\s+/).filter((t) => t.length >= 2);
+    const matchedRule = rules.find((r) => {
+      const hay = normalizeArabicSearchText(`${r.title} ${r.category} ${r.summary} ${r.details}`);
+      return qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok));
+    });
+    if (matchedRule) {
+      const diag = diags.find((d) => normalizeArabicSearchText(d.category) === normalizeArabicSearchText(matchedRule.category)) || null;
+      return {
+        content: `📌 **${matchedRule.title} (علوم الخامس الابتدائي — الوحدة الأولى):**\n\n• ${matchedRule.summary}\n${matchedRule.details}`,
+        sources: [{ page: matchedRule.category.includes('الحيوانات') ? 36 : 20, heading: matchedRule.category }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    for (const ch of chapters) {
+      for (const les of (ch.lessons || [])) {
+        for (const ck of (les.chunks || [])) {
+          const hay = normalizeArabicSearchText(`${ck.heading || ''} ${ck.text || ''}`);
+          if (qTokens.length > 0 && qTokens.every((tok) => hay.includes(tok))) {
+            const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : null;
+            return {
+              content: `📌 **${ck.heading || les.title} (علوم الخامس الابتدائي):**\n\n${ck.text || ''}`,
+              sources: [{ page: ck.page || 20, heading: les.title }],
+              diagrams: diag ? [diag] : []
+            };
+          }
+        }
+      }
+    }
+    return TutorDirect.clarify('لم أجد في الوحدة الأولى لعلوم الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن الزهرة، التلقيح، الأبواغ، الفقريات، أو المفصليات.');
+  }
   if (isBiology) {
     return generateBiologyLocalAnswer(query, lessonId, curr);
   }

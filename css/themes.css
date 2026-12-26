@@ -1919,3 +1919,23 @@ html[data-contrast="high"] .dp-custom-time-input,
 html[data-contrast="high"] .dp-subject-select {
   border-width: 2px;
 }
+
+html[data-theme="dark"] .grade-switcher-bar {
+  background: var(--surface-elevated);
+  border-color: var(--border-default);
+}
+
+html[data-theme="dark"] .grade-pill-btn:not(.active) {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .grade-pill-tag.is-pilot {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+html[data-theme="dark"] .grade-switcher-hint {
+  color: #6ee7b7;
+}

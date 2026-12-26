@@ -85,7 +85,8 @@
       math: 'openAllMathDiagramsGallery',
       social: 'openAllSocialDiagramsGallery',
       chemistry: 'openAllChemistryDiagramsGallery',
-      biology: 'openAllBiologyDiagramsGallery'
+      biology: 'openAllBiologyDiagramsGallery',
+      g5_science: 'openAllG5ScienceDiagramsGallery'
     };
     const fnName = map[subj];
     if (fnName) {
@@ -105,7 +106,8 @@
       math: 'openMathDiagramModal',
       social: 'openSocialDiagramModal',
       chemistry: 'openChemistryDiagramModal',
-      biology: 'openBiologyDiagramModal'
+      biology: 'openBiologyDiagramModal',
+      g5_science: 'openG5ScienceDiagramModal'
     };
     const fnName = map[subj];
     if (fnName) callGlobal(fnName, id);
@@ -122,7 +124,8 @@
       math: 'openMathReviewsModal',
       social: 'openSocialReviewsModal',
       chemistry: 'openChemistryReviewsModal',
-      biology: 'openBiologyReviewsModal'
+      biology: 'openBiologyReviewsModal',
+      g5_science: 'openG5ScienceReviewsModal'
     };
     if (map[key]) callGlobal(map[key]);
   }
@@ -140,6 +143,11 @@
     'go-back-nav': () => callGlobal('goBackNav'),
     'go-home-nav': () => callGlobal('goHomeNav'),
     'open-visual-portal': (el) => callGlobal('openVisualPortal', el.dataset.arg),
+    'select-grade': (el) => callGlobal('setActiveGrade', el.dataset.arg),
+    'report-grade-change': (el) => {
+      const rm = safeObj('ReportManager');
+      if (rm && typeof rm.setActiveReportGrade === 'function') rm.setActiveReportGrade(el.dataset.arg || el.value);
+    },
     'nav-settings': () => {
       const nm = safeObj('NavManager');
       if (nm && typeof nm.navigate === 'function') nm.navigate({ view: 'settings' });
@@ -197,7 +205,7 @@
       const fnAllow = new Set([
         'openEnglishDiagramModal', 'openArabicDiagramModal', 'openIslamicDiagramModal',
         'openPhysicsDiagramModal', 'openMathDiagramModal', 'openSocialDiagramModal',
-        'openChemistryDiagramModal', 'openBiologyDiagramModal'
+        'openChemistryDiagramModal', 'openBiologyDiagramModal', 'openG5ScienceDiagramModal'
       ]);
       if (el.dataset.openFn && fnAllow.has(el.dataset.openFn)) {
         callGlobal(el.dataset.openFn, el.dataset.id || el.dataset.arg2);

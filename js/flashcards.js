@@ -14,6 +14,7 @@ window.FlashcardsEngine = (() => {
   const SUBJECT_SPECS = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => {
     const spec = {
       id: s.id,
+      gradeId: s.gradeId || 'g8',
       icon: s.icon,
       name: s.flashcardsName || s.shortName,
       fullName: s.name,
@@ -900,21 +901,26 @@ window.FlashcardsEngine = (() => {
   // -----------------------------------------------------------------------
   // شارات المستحقة + إحصائيات التقارير + التصدير والاستيراد
   // -----------------------------------------------------------------------
-  function countTotalDueAcrossStorage(nowMs = Date.now()) {
+  function countTotalDueAcrossStorage(nowMs = Date.now(), gradeId = null) {
     const srsMap = loadSRSMap();
     let totalDue = 0;
     let totalMastered = 0;
     let totalActive = 0;
     const bySubject = {};
+    const specs = gradeId
+      ? SUBJECT_SPECS.filter((s) => s.gradeId === String(gradeId))
+      : SUBJECT_SPECS;
+    const allowedIds = new Set(specs.map((s) => Number(s.id)));
 
-    SUBJECT_SPECS.forEach((s) => {
+    specs.forEach((s) => {
       bySubject[s.id] = { due: 0, mastered: 0, learning: 0, review: 0, totalTracked: 0 };
     });
 
     Object.entries(srsMap).forEach(([cardId, rec]) => {
       if (!rec) return;
-      totalActive++;
       const cid = Number(rec.c) || parseCurrIdFromCardId(cardId);
+      if (gradeId && !allowedIds.has(cid)) return;
+      totalActive++;
       const bucket = bySubject[cid];
       const state = rec.s || ((Number(rec.i) || 0) >= 21 ? 'mastered' : 'review');
       const isDue = (Number(rec.d) || 0) <= nowMs;
@@ -939,7 +945,10 @@ window.FlashcardsEngine = (() => {
   }
 
   function syncDueBadges() {
-    const { totalDue } = countTotalDueAcrossStorage();
+    const activeGrade = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function')
+      ? GradeRegistry.getActiveId()
+      : null;
+    const { totalDue } = countTotalDueAcrossStorage(Date.now(), activeGrade);
     const badgeIds = ['headerFlashcardsDueBadge'];
     badgeIds.forEach((id) => {
       const el = document.getElementById(id);
@@ -978,11 +987,19 @@ window.FlashcardsEngine = (() => {
     return true;
   }
 
-  function getSummaryForReport() {
+  function getSummaryForReport(options = {}) {
+    const gradeId = (options && options.gradeId) ? String(options.gradeId) : null;
     const stats = loadStats();
-    const { totalDue, totalMastered, totalActive, bySubject } = countTotalDueAcrossStorage();
-    const customCount = loadCustomCards().length;
-    const subjectRows = SUBJECT_SPECS.map((spec) => {
+    const { totalDue, totalMastered, totalActive, bySubject } = countTotalDueAcrossStorage(Date.now(), gradeId);
+    const specs = gradeId
+      ? SUBJECT_SPECS.filter((s) => s.gradeId === gradeId)
+      : SUBJECT_SPECS;
+    const allowedIds = new Set(specs.map((s) => Number(s.id)));
+    const customAll = loadCustomCards();
+    const customCount = gradeId
+      ? customAll.filter((c) => allowedIds.has(Number(c.currId))).length
+      : customAll.length;
+    const subjectRows = specs.map((spec) => {
       const b = bySubject[spec.id] || { due: 0, mastered: 0, learning: 0, review: 0, totalTracked: 0 };
       const reviewsCount = Number((stats.subjectTotals && stats.subjectTotals[spec.id]) || 0);
       return {
@@ -1590,8 +1607,15 @@ window.FlashcardsEngine = (() => {
   // تصيير شاشات الواجهة الستة
   // -----------------------------------------------------------------------
   function renderHubView() {
+    const activeGradeId = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function')
+      ? GradeRegistry.getActiveId()
+      : 'g8';
+    const gradeSpecs = SUBJECT_SPECS.filter((s) => (s.gradeId || 'g8') === activeGradeId);
+    const activeGradeDef = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getById === 'function')
+      ? GradeRegistry.getById(activeGradeId)
+      : null;
     const stats = loadStats();
-    const { totalDue, totalMastered, bySubject } = countTotalDueAcrossStorage();
+    const { totalDue, totalMastered, bySubject } = countTotalDueAcrossStorage(Date.now(), activeGradeId);
     const goalPct = Math.min(100, Math.round((stats.todayReviewed / stats.dailyGoal) * 100));
 
     return `
@@ -1647,12 +1671,12 @@ window.FlashcardsEngine = (() => {
         </div>
 
         <div class="fc-section-title">
-          <span>📚 اختر المادة الدراسية لبدء المراجعة المتباعدة (جميع المناهج التسعة)</span>
+          <span>📚 اختر المادة الدراسية لبدء المراجعة المتباعدة (${esc(activeGradeDef ? activeGradeDef.fullName : 'الصف النشط')} — ${gradeSpecs.length} ${gradeSpecs.length === 1 ? 'مادة' : 'مواد'})</span>
           <small>تُحمَّل بيانات كل مادة فور النقر وتُحفظ مراجعاتك محلياً 100% أوفلاين</small>
         </div>
 
         <div class="fc-subjects-grid">
-          ${SUBJECT_SPECS.map((spec) => {
+          ${gradeSpecs.map((spec) => {
             const b = bySubject[spec.id] || { due: 0, mastered: 0, totalTracked: 0 };
             const loadedDeck = getLoadedDeckOrNull(spec.id);
             const totalLabel = loadedDeck ? `${loadedDeck.length} بطاقة` : `~${spec.approxCards} بطاقة`;

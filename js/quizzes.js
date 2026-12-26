@@ -676,7 +676,9 @@ function submitQuiz(restoring = false) {
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
 
   // حساب تحليل الأداء حسب الموضوع / الدرس وفصل الأسئلة غير المرتبطة دون تخمين
-  const gradeId = getCurrentGradeId();
+  const gradeId = (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.getGradeIdForCurr === 'function')
+    ? SubjectRegistry.getGradeIdForCurr(currentQuizMeta.currId)
+    : getCurrentGradeId();
   const lessonLookup = buildLessonLookupForSubject(currentQuizMeta.currId);
   const topicMap = new Map();
   const linkedLessonMap = new Map();
@@ -1180,6 +1182,9 @@ function safeDiagEsc(val) {
 }
 
 function getCurrentGradeId() {
+  if (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function') {
+    return GradeRegistry.getActiveId();
+  }
   if (typeof appData !== 'undefined' && appData && appData.gradeId) {
     return String(appData.gradeId).trim() || 'g8';
   }

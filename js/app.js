@@ -100,7 +100,23 @@ function saveData() {
     const customCurriculums = (appData.curriculums || []).filter(c =>
       c && !BUILTIN_CURRICULUM_IDS.has(Number(c.id)) && Number(c.id) !== 1
     );
+    const activeGradeId = (typeof GradeRegistry !== 'undefined' && GradeRegistry.getActiveId)
+      ? GradeRegistry.getActiveId()
+      : (appData.gradeId || 'g8');
+    const lastByGrade = (appData.lastByGrade && typeof appData.lastByGrade === 'object' && !Array.isArray(appData.lastByGrade))
+      ? { ...appData.lastByGrade }
+      : {};
+    if (appData.currentCurriculumId) {
+      lastByGrade[activeGradeId] = {
+        currId: Number(appData.currentCurriculumId),
+        lessonId: appData.currentLessonId || null
+      };
+    }
+    appData.gradeId = activeGradeId;
+    appData.lastByGrade = lastByGrade;
     const compactState = {
+      gradeId: activeGradeId,
+      lastByGrade,
       currentCurriculumId: appData.currentCurriculumId || 3,
       currentLessonId: appData.currentLessonId || null,
       customCurriculums
@@ -114,6 +130,83 @@ function saveData() {
     console.error('Save error', e);
   }
 }
+
+function setActiveGrade(nextGradeId, options = {}) {
+  const targetId = String(nextGradeId || '').trim();
+  const gradeDef = (typeof GradeRegistry !== 'undefined' && GradeRegistry.getById)
+    ? GradeRegistry.getById(targetId)
+    : null;
+  if (!gradeDef) return false;
+
+  const prevGradeId = (typeof GradeRegistry !== 'undefined' && GradeRegistry.getActiveId)
+    ? GradeRegistry.getActiveId()
+    : (appData.gradeId || 'g8');
+
+  if (!appData.lastByGrade || typeof appData.lastByGrade !== 'object' || Array.isArray(appData.lastByGrade)) {
+    appData.lastByGrade = {};
+  }
+  if (appData.currentCurriculumId && typeof SubjectRegistry !== 'undefined') {
+    const currGrade = SubjectRegistry.getGradeIdForCurr(appData.currentCurriculumId);
+    if (currGrade === prevGradeId) {
+      appData.lastByGrade[prevGradeId] = {
+        currId: Number(appData.currentCurriculumId),
+        lessonId: appData.currentLessonId || null
+      };
+    }
+  }
+
+  appData.gradeId = targetId;
+  const savedPos = appData.lastByGrade[targetId];
+  const validSavedCurr = savedPos && savedPos.currId && typeof SubjectRegistry !== 'undefined' && SubjectRegistry.getGradeIdForCurr(savedPos.currId) === targetId;
+  if (options.targetCurrId && typeof SubjectRegistry !== 'undefined' && SubjectRegistry.getGradeIdForCurr(options.targetCurrId) === targetId) {
+    appData.currentCurriculumId = Number(options.targetCurrId);
+    appData.currentLessonId = options.targetLessonId || null;
+  } else if (validSavedCurr) {
+    appData.currentCurriculumId = Number(savedPos.currId);
+    appData.currentLessonId = savedPos.lessonId || null;
+  } else {
+    appData.currentCurriculumId = Number(gradeDef.defaultCurriculumId) || 3;
+    appData.currentLessonId = null;
+  }
+
+  currentCurriculumViewTab = appData.currentCurriculumId;
+  currentActiveGrammarFilter = 'all';
+  window.dashboardSelectedCurrId = null;
+  window.activeVisualPortal = null;
+  saveData();
+
+  if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI(targetId);
+  if (typeof renderGradeSwitcherUI === 'function') renderGradeSwitcherUI();
+  if (typeof renderDashboard === 'function') renderDashboard();
+  if (typeof renderCurriculaTabsNav === 'function') renderCurriculaTabsNav();
+  if (typeof renderCurriculumsList === 'function') renderCurriculumsList();
+  if (typeof populateStudyCurriculumSelect === 'function') populateStudyCurriculumSelect();
+  if (window.FlashcardsEngine && typeof window.FlashcardsEngine.syncDueBadges === 'function') {
+    window.FlashcardsEngine.syncDueBadges();
+  }
+  if (window.DailyPlanManager && typeof window.DailyPlanManager.render === 'function') {
+    window.DailyPlanManager.render();
+  }
+  if (typeof renderPortalResumeStrip === 'function') renderPortalResumeStrip();
+
+  if (!options.skipNavigate && window.NavManager && !window.NavManager.isApplyingRoute && typeof window.NavManager.navigate === 'function') {
+    if (options.view === 'study') {
+      window.NavManager.navigate({ view: 'study', subjectId: appData.currentCurriculumId }, { force: true });
+    } else if (!options.stayOnCurrentView) {
+      window.NavManager.navigate({ view: 'home' }, { force: true });
+    } else {
+      window.NavManager.syncNavigationUI();
+    }
+  } else if (window.NavManager && typeof window.NavManager.syncNavigationUI === 'function') {
+    window.NavManager.syncNavigationUI();
+  }
+
+  if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
+    window.A11yManager.announce(`تم التبديل إلى ${gradeDef.fullName}`);
+  }
+  return true;
+}
+window.setActiveGrade = setActiveGrade;
 
 function updateOfflineStatusBadge() {
   const statusEl = document.getElementById('systemStatusText');
@@ -325,6 +418,16 @@ function initApp() {
       if (parsed && typeof parsed === 'object') {
         appData.currentCurriculumId = Number(parsed.currentCurriculumId) || 3;
         appData.currentLessonId = parsed.currentLessonId || null;
+        appData.lastByGrade = (parsed.lastByGrade && typeof parsed.lastByGrade === 'object' && !Array.isArray(parsed.lastByGrade))
+          ? { ...parsed.lastByGrade }
+          : {};
+        if (parsed.gradeId && typeof GradeRegistry !== 'undefined' && GradeRegistry.getById(parsed.gradeId)) {
+          appData.gradeId = String(parsed.gradeId);
+        } else if (typeof SubjectRegistry !== 'undefined') {
+          appData.gradeId = SubjectRegistry.getGradeIdForCurr(appData.currentCurriculumId);
+        } else {
+          appData.gradeId = 'g8';
+        }
         appData.curriculums = Array.isArray(parsed.customCurriculums)
           ? parsed.customCurriculums.filter(isCustomUserCurr)
           : [];
@@ -334,6 +437,10 @@ function initApp() {
       if (legacyParsed && typeof legacyParsed === 'object') {
         appData.currentCurriculumId = Number(legacyParsed.currentCurriculumId) || 3;
         appData.currentLessonId = legacyParsed.currentLessonId || null;
+        appData.gradeId = typeof SubjectRegistry !== 'undefined'
+          ? SubjectRegistry.getGradeIdForCurr(appData.currentCurriculumId)
+          : 'g8';
+        appData.lastByGrade = {};
         appData.curriculums = Array.isArray(legacyParsed.curriculums)
           ? legacyParsed.curriculums.filter(isCustomUserCurr)
           : [];
@@ -590,9 +697,15 @@ function importDataBackup(e) {
           : { ok: false, error: 'ملف النسخة الاحتياطية غير صالح.' });
       if (check.ok) {
         const imported = check.data;
+        const importedCurrId = imported.currentCurriculumId || 3;
+        const importedGradeId = (imported.gradeId && typeof GradeRegistry !== 'undefined' && GradeRegistry.getById(imported.gradeId))
+          ? imported.gradeId
+          : (typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getGradeIdForCurr(importedCurrId) : 'g8');
         appData = {
+          gradeId: importedGradeId,
+          lastByGrade: (imported.lastByGrade && typeof imported.lastByGrade === 'object') ? imported.lastByGrade : {},
           curriculums: imported.curriculums,
-          currentCurriculumId: imported.currentCurriculumId || 3,
+          currentCurriculumId: importedCurrId,
           currentLessonId: imported.currentLessonId || null
         };
         saveData();
@@ -884,13 +997,14 @@ async function showWhatsNewModal(fromUpdateBanner = false) {
       featuresVersion: (typeof CURRENT_FEATURES_VERSION !== 'undefined' ? CURRENT_FEATURES_VERSION : CURRENT_VERSION),
       date: '2026-12-26',
       author: SYSTEM_AUTHOR,
-      title: "المرحلة التاسعة: متابعة ولي الأمر — ملخص أسبوعي محلي وأنشطة مقترحة وتصدير اختياري",
+      title: "المرحلة العاشرة: توسعة الصفوف الدراسية + الوحدة الأولى التجريبية للعلوم (الصف الخامس الابتدائي)",
       whatsNew: [
-        "أضفنا تبويب «متابعة ولي الأمر» داخل مركز التقارير (ومداخل سريعة من الرئيسية، خطتي اليومية، والإعدادات) لعرض ملخص أسبوعي محلي بالكامل لآخر 7 أيام أو الأسبوع السابق مع شريط نشاط يومي، مقارنة بالأسبوع السابق، نقاط القوة ونقاط المتابعة، وحالة كل مادة.",
-        "يولّد الملخص حتى 3 أنشطة منزلية عملية مقترحة مع خطوات تنفيذ لولي الأمر ومدة تقديرية وروابط مباشرة للتدريب أو البطاقات المستحقة أو خطتي اليومية، مع فصل تمارين العلاج عن متوسط الاختبارات الأصلية.",
-        "يتضمن الملخص خيار خصوصية لإخفاء اسم الطالب والمدرسة وتصديراً اختيارياً بصيغ HTML أو CSV أو JSON أو الطباعة A4 أو نسخ ملخص نصي يدوياً دون أي مشاركة تلقائية أو إرسال شبكي."
+        "أضفنا مبدّل الصف الدراسي في الصفحة الرئيسية للتنقل بين الصف الثاني المتوسط (9 كتب مكتملة) والصف الخامس الابتدائي (وحدة تجريبية مستقلة)، مع تحديث تلقائي للبوابات والإحصائيات وقوائم المواد دون ازدحام في الترويسة.",
+        "أضفنا الوحدة الأولى التجريبية لمادة العلوم — الصف الخامس الابتدائي (التصنيف والتنوع): فصلان و6 دروس شاملة (النباتات الزهرية واللازهرية، والحيوانات الفقرية واللافقرية) مع حلول نموذجية وتلميحات متدرجة و12 مفهوماً و6 لوحات SVG ونموذج امتحان شامل و24 سؤالاً في بنك الاختبارات التفاعلية.",
+        "معرّفات مستقلة بالكامل للصف الخامس الابتدائي (g5 / currId: 501) مع حفظ وعزل كامل لنتائج وتقدم الثاني المتوسط (الاختبارات، الدروس المطالعة، الخطة اليومية، البطاقات الذكية، وملخص ولي الأمر) ودعم العمل دون اتصال 100%."
       ],
       history: [
+        {"version": "7.9.0", "versionLabel": "v7.9.0", "date": "2026-12-26", "title": "المرحلة العاشرة: توسعة الصفوف الدراسية + الوحدة الأولى التجريبية للعلوم (الصف الخامس الابتدائي)", "notes": ["أضفنا مبدّل الصف الدراسي في الصفحة الرئيسية للتنقل بين الصف الثاني المتوسط (9 كتب مكتملة) والصف الخامس الابتدائي (وحدة تجريبية مستقلة)، مع تحديث تلقائي للبوابات والإحصائيات وقوائم المواد دون ازدحام في الترويسة.", "أضفنا الوحدة الأولى التجريبية لمادة العلوم — الصف الخامس الابتدائي (التصنيف والتنوع): فصلان و6 دروس شاملة (النباتات الزهرية واللازهرية، والحيوانات الفقرية واللافقرية) مع حلول نموذجية وتلميحات متدرجة و12 مفهوماً و6 لوحات SVG ونموذج امتحان شامل و24 سؤالاً في بنك الاختبارات التفاعلية.", "معرّفات مستقلة بالكامل للصف الخامس الابتدائي (g5 / currId: 501) مع حفظ وعزل كامل لنتائج وتقدم الثاني المتوسط (الاختبارات، الدروس المطالعة، الخطة اليومية، البطاقات الذكية، وملخص ولي الأمر) ودعم العمل دون اتصال 100%."]},
         {"version": "7.8.46", "versionLabel": "v7.8.46", "date": "2026-12-26", "title": "المرحلة التاسعة: متابعة ولي الأمر — ملخص أسبوعي محلي وأنشطة مقترحة وتصدير اختياري", "notes": ["أضفنا تبويب «متابعة ولي الأمر» داخل مركز التقارير (ومداخل سريعة من الرئيسية، خطتي اليومية، والإعدادات) لعرض ملخص أسبوعي محلي بالكامل لآخر 7 أيام أو الأسبوع السابق مع شريط نشاط يومي، مقارنة بالأسبوع السابق، نقاط القوة ونقاط المتابعة، وحالة كل مادة.", "يولّد الملخص حتى 3 أنشطة منزلية عملية مقترحة مع خطوات تنفيذ لولي الأمر ومدة تقديرية وروابط مباشرة للتدريب أو البطاقات المستحقة أو خطتي اليومية، مع فصل تمارين العلاج عن متوسط الاختبارات الأصلية.", "يتضمن الملخص خيار خصوصية لإخفاء اسم الطالب والمدرسة وتصديراً اختيارياً بصيغ HTML أو CSV أو JSON أو الطباعة A4 أو نسخ ملخص نصي يدوياً دون أي مشاركة تلقائية أو إرسال شبكي."]},
         {"version": "7.8.45", "versionLabel": "v7.8.45", "date": "2026-12-26", "title": "إكمال التلميحات المتدرجة لكامل منهج اللغة العربية — الجزء الثاني (الوحدات 1–9) — تغطية 100% لجميع المناهج", "notes": ["أضفنا تلميحين متدرجين وقاعدة مركّزة لجميع تمارين منهج اللغة العربية (الجزء الثاني) للصف الثاني المتوسط (الوحدات التسع: المطالعة والنصوص، القواعد النحوية والصرفية كالنداء والاستفهام وبناء المضارع والمثنى والجموع والمقصور والمنقوص والممدود والممنوع من الصرف، الإملاء والخط، والتعبير والنصوص التقويمية — 40 درساً، 148 تمريناً، و333 بنداً) بنسبة تغطية 100%، لتكتمل تغطية منهج اللغة العربية بجزأيه الأول والثاني (296 تمريناً و775 بنداً) وتبلغ تغطية التلميحات المتدرجة 100% لجميع مناهج المنظومة التسعة (1,436 تمريناً).", "أضفنا 239 تخصيصاً دقيقاً على مستوى البند في التمارين متعددة البنود للجزء الثاني دون حرق الإجابة (ليصل إجمالي تخصيصات العربية إلى 618 تخصيصاً)، مع قاعدة نحوية أو صرفية أو إملائية أو بلاغية مركّزة تظهر عند فتح الحل النموذجي."]},
         {"version": "7.8.44", "versionLabel": "v7.8.44", "date": "2026-12-26", "title": "إكمال التلميحات المتدرجة لكامل منهج اللغة العربية — الجزء الأول (الوحدات 1–9) — تغطية 100% للمنهج", "notes": ["أضفنا تلميحين متدرجين وقاعدة مركّزة لجميع تمارين منهج اللغة العربية (الجزء الأول) للصف الثاني المتوسط (الوحدات التسع: المطالعة والنصوص، القواعد النحوية والصرفية، الإملاء والخط، التعبير والنصوص التقويمية — 40 درساً، 148 تمريناً، و442 بنداً) بنسبة تغطية 100%.", "أضفنا 379 تخصيصاً دقيقاً على مستوى البند في التمارين متعددة البنود دون حرق الإجابة، مع قاعدة نحوية أو إملائية أو بلاغية أو معجمية مركّزة تظهر عند فتح الحل النموذجي."]},

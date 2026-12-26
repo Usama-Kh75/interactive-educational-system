@@ -13,7 +13,12 @@ function populateStudyCurriculumSelect() {
     !(c.subject && (c.subject.includes('هندسة النظم') || c.subject.includes('وثيقة')))
   );
 
-  const registry = typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
+  const activeGradeId = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function')
+    ? GradeRegistry.getActiveId()
+    : 'g8';
+  const registry = (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.forGrade === 'function')
+    ? SubjectRegistry.forGrade(activeGradeId)
+    : (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []);
   let arabicGroupEl = null;
 
   registry.forEach((s) => {
@@ -883,6 +888,12 @@ async function renderCurrentLessonContent(currId, chapters) {
         🧬 ص ${studentPageText}
       </span>
     `;
+  } else if (currId === 501) {
+    bookCoordHtml = `
+      <span class="coord-badge student-book" id="breadcrumbStudentBookPage" style="background: #ecfdf5; color: #065f46; border-color: #6ee7b7;">
+        🌱 ص ${studentPageText} (وحدة تجريبية — PDF قريباً)
+      </span>
+    `;
   } else {
     bookCoordHtml = `
       <span class="coord-badge student-book" id="breadcrumbStudentBookPage">
@@ -894,6 +905,8 @@ async function renderCurrentLessonContent(currId, chapters) {
   if (breadcrumbEl) {
     const actPages = activeLesson.activity_book_pages || [];
     const hasActPages = isEnCurr && actPages.length > 0;
+    const activeSubjReg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(currId) : null;
+    const hasScannedBookPages = !activeSubjReg || activeSubjReg.hasScannedPages !== false;
     breadcrumbEl.innerHTML = `
       <div class="breadcrumb-coords-row compact-lesson-strip-row">
         <div class="compact-lesson-meta">
@@ -903,7 +916,7 @@ async function renderCurrentLessonContent(currId, chapters) {
           ${bookCoordHtml}
         </div>
         <div class="compact-lesson-actions">
-          ${(!isEnCurr || pages.length > 0 || !hasActPages) ? `
+          ${(hasScannedBookPages && (!isEnCurr || pages.length > 0 || !hasActPages)) ? `
             <button type="button" class="btn btn-primary btn-sm" data-action="open-book-page-modal" data-page="${pages[0] || 4}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="student" style="font-size: 0.74rem; padding: 0.24rem 0.65rem;">
               📖 فتح الكتاب (${pages[0] || 4})
             </button>
@@ -954,6 +967,11 @@ async function renderCurrentLessonContent(currId, chapters) {
           ${(appData.currentCurriculumId === 11 && window.getBiologyDiagramsForLesson && window.getBiologyDiagramsForLesson(activeLesson.id).length > 0) ? `
             <button type="button" class="btn btn-sm" id="toggleBiologyDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="biologyDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #16a34a; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
               🧬 الرسم التوضيحي
+            </button>
+          ` : ''}
+          ${(appData.currentCurriculumId === 501 && window.getG5ScienceDiagramsForLesson && window.getG5ScienceDiagramsForLesson(activeLesson.id).length > 0) ? `
+            <button type="button" class="btn btn-sm" id="toggleG5ScienceDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5ScienceDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
+              🌱 الرسم التوضيحي
             </button>
           ` : ''}
           ${((window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) || (!window.InteractiveAnatomyEngine && window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id))) ? `
@@ -1306,6 +1324,7 @@ async function renderCurrentLessonContent(currId, chapters) {
     if (ch.diagram_id) {
       const diagPools = [
         window.ENGLISH_DIAGRAMS,
+        window.G5_SCIENCE_DIAGRAMS,
         window.BIOLOGY_DIAGRAMS,
         window.CHEMISTRY_DIAGRAMS,
         window.MATH_DIAGRAMS,
@@ -1322,13 +1341,16 @@ async function renderCurrentLessonContent(currId, chapters) {
         const did = String(diag.id || '');
         const cid = Number(appData.currentCurriculumId);
         const isEnDiag = did.startsWith('diag_en_') || cid === 3;
+        const isG5SciDiag = did.startsWith('diag_g5_sci_') || cid === 501;
         const isSocDiag = did.startsWith('diag_soc_') || cid === 9;
         const isIsDiag = did.startsWith('diag_is_') || cid === 6;
         const isArDiag = did.startsWith('diag_ar_') || cid === 4 || cid === 5;
         const isBioDiag = did.startsWith('diag_bio_') || cid === 11;
         const isMathDiag = did.startsWith('diag_math_') || cid === 8;
         const isPhysicsDiag = did.startsWith('diag_phy_') || cid === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === did));
-        const themeCfg = isEnDiag
+        const themeCfg = isG5SciDiag
+          ? { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🌱', diagTypeLabel: 'لوحة توضيحية — علوم الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة العلمية للوحة: ', openSubject: 'g5_science' }
+          : isEnDiag
           ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#3730a3', icon: '📘', diagTypeLabel: 'مخطط / بطاقة إنجليزية معتمدة', diagExplainLabel: '💡 الخلاصة اللغوية والتطبيقية: ', openSubject: 'english' }
           : isSocDiag
           ? { borderCol: '#0f766e', bgLight: '#f0fdfa', textDark: '#115e59', icon: '🗺️', diagTypeLabel: 'خريطة / لوحة تفاعلية معتمدة', diagExplainLabel: '💡 الخلاصة الجغرافية / التاريخية: ', openSubject: 'social' }
@@ -1639,6 +1661,22 @@ function renderDigitalLibraryPage(lessonTitle = '') {
   const missingActions = document.getElementById('bookPageMissingActions');
 
   if (missingNotice) missingNotice.classList.add('hidden');
+  if (reg && reg.hasScannedPages === false) {
+    img.style.display = 'none';
+    img.removeAttribute('src');
+    if (missingNotice) {
+      if (missingTitle) missingTitle.innerText = 'صور صفحات الكتاب غير مرفقة بعد لهذه الوحدة التجريبية';
+      if (missingDesc) missingDesc.innerText = 'تعتمد هذه الوحدة التجريبية على المحتوى التفاعلي الكامل والرسوم التوضيحية المتجهية (SVG). ستُربط صور الصفحات الأصلية فور توفير ملف PDF المعتمد.';
+      if (missingActions) {
+        missingActions.innerHTML = `
+          <button type="button" class="btn btn-primary btn-sm" data-action="book-modal-goto-study" data-curr-id="${currId}">📚 الانتقال لقاعة المذاكرة</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="open-diagrams-gallery" data-subject="${reg.key}">🎨 فتح أطلس الرسوم (SVG)</button>
+        `;
+      }
+      missingNotice.classList.remove('hidden');
+    }
+    return;
+  }
   img.style.display = 'block';
   img.onerror = function() {
     img.style.display = 'none';
@@ -2042,6 +2080,7 @@ function getStudyDiagramsForLessonByCurr(currId, lessonId) {
   if (cid === 9 && window.getSocialDiagramsForLesson) return window.getSocialDiagramsForLesson(lessonId) || [];
   if (cid === 10 && window.getChemistryDiagramsForLesson) return window.getChemistryDiagramsForLesson(lessonId) || [];
   if (cid === 11 && window.getBiologyDiagramsForLesson) return window.getBiologyDiagramsForLesson(lessonId) || [];
+  if (cid === 501 && window.getG5ScienceDiagramsForLesson) return window.getG5ScienceDiagramsForLesson(lessonId) || [];
   return [];
 }
 
@@ -2108,14 +2147,18 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   const isSocial = curr.id === 9 || curr.image_folder === 'social';
   const isChemistry = curr.id === 10 || curr.image_folder === 'chemistry';
   const isBiology = curr.id === 11 || curr.image_folder === 'biology';
+  const isG5Science = curr.id === 501 || curr.image_folder === 'g5/science';
+  const hasScannedPages = !reg || reg.hasScannedPages !== false;
   const rawFolder = (reg && reg.image_folder) || curr.image_folder || '';
   const imgFolder = rawFolder ? (rawFolder.endsWith('/') ? rawFolder : rawFolder + '/') : '';
   const bookLabel = (reg && reg.studyBookLabel) || 'كتاب الطالب المعتمد';
 
-  const rawPages = (chunks || [])
-    .filter(ch => !(ch.is_activity_book || ch.activity_book))
-    .map(ch => ch.page_number || ch.page)
-    .filter(Boolean);
+  const rawPages = hasScannedPages
+    ? (chunks || [])
+        .filter(ch => !(ch.is_activity_book || ch.activity_book))
+        .map(ch => ch.page_number || ch.page)
+        .filter(Boolean)
+    : [];
   const pages = [...new Set(rawPages)];
   const mathDiagramsList = (isMath && window.getMathDiagramsForLesson) ? window.getMathDiagramsForLesson(lesson.id) : [];
   const topicCardsDict = (reg && reg.topicCardsKey && window[reg.topicCardsKey]) ? window[reg.topicCardsKey] : null;
@@ -2184,6 +2227,11 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         ${(isBiology && window.getBiologyDiagram && window.getBiologyDiagram(lesson.id)) ? `
           <button class="btn btn-sm" data-action="toggle-media-section" data-target="biologyDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #16a34a; color: #ffffff; font-weight: 700;">
             🧬 الرسوم التوضيحية
+          </button>
+        ` : ''}
+        ${(isG5Science && window.getG5ScienceDiagramsForLesson && window.getG5ScienceDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="g5ScienceDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #059669; color: #ffffff; font-weight: 700;">
+            🌱 الرسوم التوضيحية
           </button>
         ` : ''}
       </div>
@@ -2291,6 +2339,23 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   }
 
   // 1.7. الرسوم التوضيحية واللوحات البيولوجية المعتمدة (Biology Visual Diagrams)
+  const g5SciDiagramsList = (isG5Science && window.getG5ScienceDiagramsForLesson) ? window.getG5ScienceDiagramsForLesson(lesson.id) : [];
+  if (g5SciDiagramsList.length > 0) {
+    html += renderGalleryDiagramCardsHtml(g5SciDiagramsList, {
+      secId: 'g5ScienceDiagramSec',
+      cardClass: 'g5-science-diagram-media-card',
+      accent: '#059669',
+      dark: '#065f46',
+      borderSoft: '#a7f3d0',
+      badgeBg: '#d1fae5',
+      badgeText: '#065f46',
+      softBg: '#ecfdf5',
+      icon: '🌱',
+      subjectKey: 'g5_science',
+      subtitlePrefix: 'لوحة توضيحية متجهية (علوم الخامس الابتدائي)',
+      summaryLabel: '💡 الخلاصة العلمية:'
+    });
+  }
   const bioDiagramsList = (isBiology && window.getBiologyDiagramsForLesson) ? window.getBiologyDiagramsForLesson(lesson.id) : 
                          ((isBiology && window.getBiologyDiagram && window.getBiologyDiagram(lesson.id)) ? [window.getBiologyDiagram(lesson.id)] : []);
   if (bioDiagramsList.length > 0) {

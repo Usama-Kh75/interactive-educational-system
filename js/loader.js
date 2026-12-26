@@ -375,7 +375,7 @@ window.CurriculumLoader = (() => {
     const { silent = false } = options;
     if (window.CHAPTER_QUIZZES) return true;
 
-    if (!silent) showToast('بنك الاختبارات التفاعلية (640 سؤالاً)');
+    if (!silent) showToast('بنك الاختبارات التفاعلية الشامل');
     try {
       return await loadScript('curriculum_chapter_quizzes.js', 'CHAPTER_QUIZZES');
     } finally {
@@ -416,7 +416,7 @@ window.CurriculumLoader = (() => {
       assetMap.set('curriculum_chapter_quizzes.js', {
         src: 'curriculum_chapter_quizzes.js',
         globalKey: 'CHAPTER_QUIZZES',
-        label: 'بنك الاختبارات التفاعلية (640 سؤالاً)'
+        label: 'بنك الاختبارات التفاعلية الشامل'
       });
     }
 
@@ -818,14 +818,22 @@ window.CurriculumLoader = (() => {
     saveProgressDataLight(data);
   }
 
+  function resolveGradeForCurrLight(currId, explicitGradeId) {
+    if (explicitGradeId) return String(explicitGradeId).trim() || 'g8';
+    if (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.getGradeIdForCurr === 'function') {
+      return SubjectRegistry.getGradeIdForCurr(currId);
+    }
+    return Number(currId) >= 500 ? 'g5' : 'g8';
+  }
+
   function recordQuizResultLight(entry) {
     if (!entry) return;
     const data = getProgressDataLight();
     const prevId = Number(data.quizHistory[0] && data.quizHistory[0].id) || 0;
     const nowMs = Date.now();
     const recId = nowMs <= prevId ? prevId + 1 : nowMs;
-    const gradeId = String(entry.gradeId || 'g8').trim() || 'g8';
     const currId = Number(entry.currId) || 3;
+    const gradeId = resolveGradeForCurrLight(currId, entry.gradeId);
     const record = {
       id: recId,
       gradeId,
@@ -856,8 +864,8 @@ window.CurriculumLoader = (() => {
     if (!payload || payload.lessonId === undefined || payload.lessonId === null) return null;
     const lessonId = String(payload.lessonId).trim();
     if (!lessonId) return null;
-    const gradeId = String(payload.gradeId || 'g8').trim() || 'g8';
     const currId = Number(payload.currId) || 3;
+    const gradeId = resolveGradeForCurrLight(currId, payload.gradeId);
     const key = `${gradeId}::${currId}::${lessonId}`;
     const data = getProgressDataLight();
     const rem = sanitizeRemediationMapLight(data.remediation);
@@ -1153,6 +1161,7 @@ window.CurriculumLoader = (() => {
   const FC_CUSTOM_KEY = 'flashcards_custom_v1';
   const FC_SUBJECT_SPECS_LIGHT = (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).map((s) => ({
     id: s.id,
+    gradeId: s.gradeId || 'g8',
     icon: s.icon,
     name: s.flashcardsName || s.shortName
   }));
@@ -1210,21 +1219,26 @@ window.CurriculumLoader = (() => {
     } catch { return []; }
   }
 
-  function countFcDueLight(nowMs = Date.now()) {
+  function countFcDueLight(nowMs = Date.now(), gradeId = null) {
     const srsMap = loadFcSRS();
     let totalDue = 0;
     let totalMastered = 0;
     let totalActive = 0;
     const bySubject = {};
-    FC_SUBJECT_SPECS_LIGHT.forEach((s) => {
+    const specs = gradeId
+      ? FC_SUBJECT_SPECS_LIGHT.filter((s) => s.gradeId === String(gradeId))
+      : FC_SUBJECT_SPECS_LIGHT;
+    const allowedIds = new Set(specs.map((s) => Number(s.id)));
+    specs.forEach((s) => {
       bySubject[s.id] = { due: 0, mastered: 0, learning: 0, review: 0, totalTracked: 0 };
     });
 
     Object.entries(srsMap).forEach(([cardId, rec]) => {
       if (!rec) return;
-      totalActive++;
       const m = String(cardId || '').match(/^fc_(?:native|rule|quiz|ex|custom)_(\d+)/);
       const cid = Number(rec.c) || (m ? Number(m[1]) : 3);
+      if (gradeId && !allowedIds.has(cid)) return;
+      totalActive++;
       const bucket = bySubject[cid];
       const state = rec.s || ((Number(rec.i) || 0) >= 21 ? 'mastered' : 'review');
       const isDue = (Number(rec.d) || 0) <= nowMs;
@@ -1242,7 +1256,10 @@ window.CurriculumLoader = (() => {
   }
 
   function syncFcDueBadgesLight() {
-    const { totalDue } = countFcDueLight();
+    const activeGrade = (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function')
+      ? GradeRegistry.getActiveId()
+      : null;
+    const { totalDue } = countFcDueLight(Date.now(), activeGrade);
     ['headerFlashcardsDueBadge'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1282,11 +1299,19 @@ window.CurriculumLoader = (() => {
         syncFcDueBadgesLight();
         return true;
       },
-      getSummaryForReport() {
+      getSummaryForReport(options = {}) {
+        const gradeId = (options && options.gradeId) ? String(options.gradeId) : null;
         const stats = loadFcStats();
-        const { totalDue, totalMastered, totalActive, bySubject } = countFcDueLight();
-        const customCount = loadFcCustom().length;
-        const subjectRows = FC_SUBJECT_SPECS_LIGHT.map((spec) => {
+        const { totalDue, totalMastered, totalActive, bySubject } = countFcDueLight(Date.now(), gradeId);
+        const customAll = loadFcCustom();
+        const specs = gradeId
+          ? FC_SUBJECT_SPECS_LIGHT.filter((s) => s.gradeId === gradeId)
+          : FC_SUBJECT_SPECS_LIGHT;
+        const allowedIds = new Set(specs.map((s) => Number(s.id)));
+        const customCount = gradeId
+          ? customAll.filter((c) => allowedIds.has(Number(c.currId))).length
+          : customAll.length;
+        const subjectRows = specs.map((spec) => {
           const b = bySubject[spec.id] || { due: 0, mastered: 0, learning: 0, review: 0, totalTracked: 0 };
           const reviewsCount = Number((stats.subjectTotals && stats.subjectTotals[spec.id]) || 0);
           return {
