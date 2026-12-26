@@ -777,6 +777,78 @@ function runVerification() {
     }
   }
 
+  if (!w.ISLAMIC_EXERCISE_HINTS || typeof w.ISLAMIC_EXERCISE_HINTS !== 'object' || Object.keys(w.ISLAMIC_EXERCISE_HINTS).length === 0) {
+    fail('[Hints] Missing or empty ISLAMIC_EXERCISE_HINTS');
+  } else if (Array.isArray(w.ISLAMIC_CURRICULUM)) {
+    const islamicExQuestionCounts = new Map();
+    const requiredIslamicUnits = new Set([600, 601, 602, 603, 604, 605]);
+    const requiredIslamicExIds = new Set();
+    for (const u of w.ISLAMIC_CURRICULUM) {
+      const uId = Number(u.id);
+      for (const l of (u.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              islamicExQuestionCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (requiredIslamicUnits.has(uId)) requiredIslamicExIds.add(ex.id);
+            }
+          }
+        }
+      }
+    }
+    for (const exId of requiredIslamicExIds) {
+      if (!Object.prototype.hasOwnProperty.call(w.ISLAMIC_EXERCISE_HINTS, exId)) {
+        fail(`[Hints] ISLAMIC_EXERCISE_HINTS missing required exercise (Units 600–605): ${exId}`);
+      }
+    }
+    for (const [key, val] of Object.entries(w.ISLAMIC_EXERCISE_HINTS)) {
+      if (!islamicExQuestionCounts.has(key)) {
+        fail(`[Hints] ISLAMIC_EXERCISE_HINTS has unknown exercise id: ${key}`);
+      }
+      if (!val || typeof val.hint !== 'string' || !val.hint.trim()) {
+        fail(`[Hints] ISLAMIC_EXERCISE_HINTS.${key} missing non-empty "hint"`);
+      }
+      if (!val || typeof val.nextHint !== 'string' || !val.nextHint.trim()) {
+        fail(`[Hints] ISLAMIC_EXERCISE_HINTS.${key} missing non-empty "nextHint"`);
+      }
+      if (!val || typeof val.focus !== 'string' || !val.focus.trim()) {
+        fail(`[Hints] ISLAMIC_EXERCISE_HINTS.${key} missing non-empty "focus"`);
+      }
+    }
+
+    if (w.ISLAMIC_QUESTION_HINTS && typeof w.ISLAMIC_QUESTION_HINTS === 'object') {
+      for (const [qKey, val] of Object.entries(w.ISLAMIC_QUESTION_HINTS)) {
+        const match = qKey.match(/^(.+):(\d+)$/);
+        if (!match) {
+          fail(`[Hints] ISLAMIC_QUESTION_HINTS has invalid key format (expected exId:qIdx): ${qKey}`);
+          continue;
+        }
+        const exId = match[1];
+        const qIdx = Number(match[2]);
+        if (!islamicExQuestionCounts.has(exId)) {
+          fail(`[Hints] ISLAMIC_QUESTION_HINTS references unknown exercise id: ${qKey}`);
+          continue;
+        }
+        const qCount = islamicExQuestionCounts.get(exId);
+        if (!Number.isInteger(qIdx) || qIdx < 0 || qIdx >= qCount) {
+          fail(`[Hints] ISLAMIC_QUESTION_HINTS index out of range (${qIdx} not in 0..${qCount - 1}): ${qKey}`);
+          continue;
+        }
+        if (!val || typeof val !== 'object') {
+          fail(`[Hints] ISLAMIC_QUESTION_HINTS.${qKey} must be an object`);
+          continue;
+        }
+        for (const field of ['hint', 'nextHint', 'focus']) {
+          if (Object.prototype.hasOwnProperty.call(val, field)) {
+            if (typeof val[field] !== 'string' || !val[field].trim()) {
+              fail(`[Hints] ISLAMIC_QUESTION_HINTS.${qKey} has empty "${field}"`);
+            }
+          }
+        }
+      }
+    }
+  }
+
   const diagramNames = [
     'ENGLISH_DIAGRAMS',
     'ARABIC_DIAGRAMS',

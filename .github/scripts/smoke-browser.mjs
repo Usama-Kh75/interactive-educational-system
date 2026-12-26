@@ -1172,6 +1172,64 @@ async function main() {
         });
       }
 
+      // Islamic Studies Units 600–605 (100%) progressive hints, item overrides, and focus note in DOM
+      const islamicSamples = [
+        { unit: 600, lessonId: 6001, exId: 'is_u0_ex2', qIdx: 1 },
+        { unit: 601, lessonId: 6011, exId: 'is_u1_l1_disc', qIdx: 1 },
+        { unit: 602, lessonId: 6021, exId: 'is_u2_l1_disc', qIdx: 1 },
+        { unit: 603, lessonId: 6031, exId: 'is_u3_l1_disc', qIdx: 1 },
+        { unit: 604, lessonId: 6041, exId: 'is_u4_l1_disc', qIdx: 1 },
+        { unit: 605, lessonId: 6051, exId: 'is_u5_l1_disc', qIdx: 1 }
+      ];
+      const islamicResults = [];
+      for (const sample of islamicSamples) {
+        await window.openLessonForReview(6, sample.lessonId);
+        await new Promise((r) => setTimeout(r, 300));
+        const baseHint = window.ISLAMIC_EXERCISE_HINTS?.[sample.exId];
+        const qGuidance = window.getExerciseGuidance('islamic', sample.exId, sample.qIdx);
+        const overrideDistinct = Boolean(
+          baseHint && qGuidance
+          && qGuidance.hint !== baseHint.hint
+          && qGuidance.focus && qGuidance.focus !== baseHint.focus
+        );
+        const iCtx = window.__currentStudyContext;
+        let iChunkIdx = -1;
+        let iExIdx = -1;
+        (iCtx?.chunks || []).forEach((ch, ci) => {
+          (ch.exercises || []).forEach((ex, ei) => {
+            if (ex && ex.id === sample.exId && iChunkIdx === -1) {
+              iChunkIdx = ci;
+              iExIdx = ei;
+            }
+          });
+        });
+        if (iChunkIdx === -1 || iExIdx === -1) {
+          throw new Error('Exercise ' + sample.exId + ' not found in Islamic Studies lesson ' + sample.lessonId);
+        }
+        const focusEl = document.getElementById('sol_' + sample.exId + '_' + sample.qIdx)?.querySelector('.exercise-focus-note');
+        const focusRendered = Boolean(focusEl && qGuidance && focusEl.textContent.includes(qGuidance.focus));
+        window.askTutorForExercise(iChunkIdx, iExIdx, sample.qIdx, 'hint');
+        await new Promise((r) => setTimeout(r, 150));
+        const iMsgs = document.querySelectorAll('#chatMessages .message.assistant');
+        const iLastMsg = iMsgs[iMsgs.length - 1];
+        const iHintBox = iLastMsg ? iLastMsg.querySelector('.tutor-hint-box') : null;
+        const iHint1Matches = Boolean(iHintBox && qGuidance && iHintBox.textContent.includes(qGuidance.hint));
+        const iNextBtn = iLastMsg ? iLastMsg.querySelector('.tutor-next-hint-btn') : null;
+        const iHasNextBtn = Boolean(iNextBtn);
+        if (iNextBtn) iNextBtn.click();
+        await new Promise((r) => setTimeout(r, 100));
+        const iHint2Matches = Boolean(iLastMsg && qGuidance && iLastMsg.textContent.includes('التلميح الثاني') && iLastMsg.textContent.includes(qGuidance.nextHint));
+        islamicResults.push({
+          unit: sample.unit,
+          exId: sample.exId,
+          overrideDistinct,
+          focusRendered,
+          hint1Matches: iHint1Matches,
+          hasNextBtn: iHasNextBtn,
+          hint2Matches: iHint2Matches
+        });
+      }
+
       // SRS Flashcards -> DailyPlanManager
       const now = Date.now();
       window.FlashcardsEngine.importState({
@@ -1230,6 +1288,7 @@ async function main() {
         chemistryResults,
         biologyResults,
         socialResults,
+        islamicResults,
         srsTaskFound: Boolean(srsTask),
         dueCount: srsTask ? srsTask.dueCount : 0,
         dueBtnFound: Boolean(dueBtn),
@@ -1249,9 +1308,10 @@ async function main() {
     assert(Array.isArray(groupD.chemistryResults) && groupD.chemistryResults.length === 6 && groupD.chemistryResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Chemistry Ch 1–6 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.chemistryResults)}`);
     assert(Array.isArray(groupD.biologyResults) && groupD.biologyResults.length === 7 && groupD.biologyResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Biology Ch 1–7 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.biologyResults)}`);
     assert(Array.isArray(groupD.socialResults) && groupD.socialResults.length === 6 && groupD.socialResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Social Ch 1–6 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.socialResults)}`);
+    assert(Array.isArray(groupD.islamicResults) && groupD.islamicResults.length === 6 && groupD.islamicResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Islamic Units 600–605 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.islamicResults)}`);
     assert(groupD.srsTaskFound && groupD.dueCount === 2 && groupD.dueBtnFound && groupD.studyBtnHidden, `DailyPlan SRS task check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.completedSrsFound, `DailyPlan SRS completion check failed: ${JSON.stringify(groupD)}`);
-    console.log('✓ Group D (v7.8.42: Math Ch 1–7, Physics Ch 1–6, Chemistry Ch 1–6, Biology Ch 1–7 & Social Ch 1–6 (100%) progressive hints/overrides/focus & SRS DailyPlan integration) passed');
+    console.log('✓ Group D (v7.8.43: Math Ch 1–7, Physics Ch 1–6, Chemistry Ch 1–6, Biology Ch 1–7, Social Ch 1–6 & Islamic Units 600–605 (100%) progressive hints/overrides/focus & SRS DailyPlan integration) passed');
 
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
     assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);

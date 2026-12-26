@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v7.8.42';
+const CACHE_NAME = 'interactive-edu-pwa-v7.8.43';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -77,7 +77,7 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_diagrams_english.js': '145834232c5f',
   './curriculum_data_arabic.js': 'b14f88435286',
   './curriculum_diagrams_arabic.js': '0de7a8cd6449',
-  './curriculum_data_islamic.js': '187790325cb1',
+  './curriculum_data_islamic.js': 'b499bf1f2c11',
   './curriculum_diagrams_islamic.js': '37060f9527f7',
   './curriculum_data_physics.js': 'eb4761c74f5f',
   './curriculum_diagrams_physics.js': 'c414b8745164',
