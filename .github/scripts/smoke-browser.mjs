@@ -1291,6 +1291,67 @@ async function main() {
         });
       }
 
+      // Arabic Part 2 Units 501–509 (100%) progressive hints, item overrides, and focus note in DOM
+      const arabicP2Samples = [
+        { unit: 501, lessonId: 5013, exId: 'ar_p2_u1_p12_ex1', qIdx: 1 },
+        { unit: 502, lessonId: 5023, exId: 'ar_p2_u2_p27_ex1', qIdx: 1 },
+        { unit: 503, lessonId: 5033, exId: 'ar_p2_u3_p42_ex1', qIdx: 1 },
+        { unit: 504, lessonId: 5043, exId: 'ar_p2_u4_p57_ex4', qIdx: 1 },
+        { unit: 505, lessonId: 5053, exId: 'ar_p2_u5_p70_ex3', qIdx: 1 },
+        { unit: 506, lessonId: 5064, exId: 'ar_p2_u6_p92_ex2', qIdx: 1 },
+        { unit: 507, lessonId: 5074, exId: 'ar_p2_u7_p105_ex2', qIdx: 1 },
+        { unit: 508, lessonId: 5084, exId: 'ar_p2_u8_p120_ex2', qIdx: 1 },
+        { unit: 509, lessonId: 5094, exId: 'ar_p2_u9_p132_ex2', qIdx: 1 }
+      ];
+      const arabicP2Results = [];
+      for (const sample of arabicP2Samples) {
+        await window.openLessonForReview(5, sample.lessonId);
+        await new Promise((r) => setTimeout(r, 300));
+        const baseHint = window.ARABIC_EXERCISE_HINTS?.[sample.exId];
+        const qGuidance = window.getExerciseGuidance('arabic_p2', sample.exId, sample.qIdx);
+        const overrideDistinct = Boolean(
+          baseHint && qGuidance
+          && qGuidance.hint !== baseHint.hint
+          && qGuidance.focus && qGuidance.focus !== baseHint.focus
+        );
+        const aCtx = window.__currentStudyContext;
+        let aChunkIdx = -1;
+        let aExIdx = -1;
+        (aCtx?.chunks || []).forEach((ch, ci) => {
+          (ch.exercises || []).forEach((ex, ei) => {
+            if (ex && ex.id === sample.exId && aChunkIdx === -1) {
+              aChunkIdx = ci;
+              aExIdx = ei;
+            }
+          });
+        });
+        if (aChunkIdx === -1 || aExIdx === -1) {
+          throw new Error('Exercise ' + sample.exId + ' not found in Arabic P2 lesson ' + sample.lessonId);
+        }
+        const focusEl = document.getElementById('sol_' + sample.exId + '_' + sample.qIdx)?.querySelector('.exercise-focus-note');
+        const focusRendered = Boolean(focusEl && qGuidance && focusEl.textContent.includes(qGuidance.focus));
+        window.askTutorForExercise(aChunkIdx, aExIdx, sample.qIdx, 'hint');
+        await new Promise((r) => setTimeout(r, 150));
+        const aMsgs = document.querySelectorAll('#chatMessages .message.assistant');
+        const aLastMsg = aMsgs[aMsgs.length - 1];
+        const aHintBox = aLastMsg ? aLastMsg.querySelector('.tutor-hint-box') : null;
+        const aHint1Matches = Boolean(aHintBox && qGuidance && aHintBox.textContent.includes(qGuidance.hint));
+        const aNextBtn = aLastMsg ? aLastMsg.querySelector('.tutor-next-hint-btn') : null;
+        const aHasNextBtn = Boolean(aNextBtn);
+        if (aNextBtn) aNextBtn.click();
+        await new Promise((r) => setTimeout(r, 100));
+        const aHint2Matches = Boolean(aLastMsg && qGuidance && aLastMsg.textContent.includes('التلميح الثاني') && aLastMsg.textContent.includes(qGuidance.nextHint));
+        arabicP2Results.push({
+          unit: sample.unit,
+          exId: sample.exId,
+          overrideDistinct,
+          focusRendered,
+          hint1Matches: aHint1Matches,
+          hasNextBtn: aHasNextBtn,
+          hint2Matches: aHint2Matches
+        });
+      }
+
       // SRS Flashcards -> DailyPlanManager
       const now = Date.now();
       window.FlashcardsEngine.importState({
@@ -1351,6 +1412,7 @@ async function main() {
         socialResults,
         islamicResults,
         arabicP1Results,
+        arabicP2Results,
         srsTaskFound: Boolean(srsTask),
         dueCount: srsTask ? srsTask.dueCount : 0,
         dueBtnFound: Boolean(dueBtn),
@@ -1372,9 +1434,10 @@ async function main() {
     assert(Array.isArray(groupD.socialResults) && groupD.socialResults.length === 6 && groupD.socialResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Social Ch 1–6 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.socialResults)}`);
     assert(Array.isArray(groupD.islamicResults) && groupD.islamicResults.length === 6 && groupD.islamicResults.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Islamic Units 600–605 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.islamicResults)}`);
     assert(Array.isArray(groupD.arabicP1Results) && groupD.arabicP1Results.length === 9 && groupD.arabicP1Results.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Arabic P1 Units 401–409 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.arabicP1Results)}`);
+    assert(Array.isArray(groupD.arabicP2Results) && groupD.arabicP2Results.length === 9 && groupD.arabicP2Results.every((r) => r.overrideDistinct && r.focusRendered && r.hint1Matches && r.hasNextBtn && r.hint2Matches), `Arabic P2 Units 501–509 progressive hints/overrides/focus check failed: ${JSON.stringify(groupD.arabicP2Results)}`);
     assert(groupD.srsTaskFound && groupD.dueCount === 2 && groupD.dueBtnFound && groupD.studyBtnHidden, `DailyPlan SRS task check failed: ${JSON.stringify(groupD)}`);
     assert(groupD.completedSrsFound, `DailyPlan SRS completion check failed: ${JSON.stringify(groupD)}`);
-    console.log('✓ Group D (v7.8.44: Math Ch 1–7, Physics Ch 1–6, Chemistry Ch 1–6, Biology Ch 1–7, Social Ch 1–6, Islamic Units 600–605 & Arabic P1 Units 401–409 (100%) progressive hints/overrides/focus & SRS DailyPlan integration) passed');
+    console.log('✓ Group D (v7.8.45: Math Ch 1–7, Physics Ch 1–6, Chemistry Ch 1–6, Biology Ch 1–7, Social Ch 1–6, Islamic Units 600–605 & Arabic P1 & P2 Units 401–409 & 501–509 (100%) progressive hints/overrides/focus & SRS DailyPlan integration) passed');
 
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
     assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);

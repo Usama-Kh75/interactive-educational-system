@@ -855,6 +855,8 @@ function runVerification() {
     const arabicExQuestionCounts = new Map();
     const requiredArabicP1Units = new Set([401, 402, 403, 404, 405, 406, 407, 408, 409]);
     const requiredArabicP1ExIds = new Set();
+    const requiredArabicP2Units = new Set([501, 502, 503, 504, 505, 506, 507, 508, 509]);
+    const requiredArabicP2ExIds = new Set();
     for (const u of w.ARABIC_CURRICULUM_P1) {
       const uId = Number(u.id);
       for (const l of (u.lessons || [])) {
@@ -870,11 +872,13 @@ function runVerification() {
     }
     if (Array.isArray(w.ARABIC_CURRICULUM_P2)) {
       for (const u of w.ARABIC_CURRICULUM_P2) {
+        const uId = Number(u.id);
         for (const l of (u.lessons || [])) {
           for (const c of (l.chunks || [])) {
             for (const ex of (c.exercises || [])) {
               if (ex && ex.id) {
                 arabicExQuestionCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+                if (requiredArabicP2Units.has(uId)) requiredArabicP2ExIds.add(ex.id);
               }
             }
           }
@@ -884,6 +888,11 @@ function runVerification() {
     for (const exId of requiredArabicP1ExIds) {
       if (!Object.prototype.hasOwnProperty.call(w.ARABIC_EXERCISE_HINTS, exId)) {
         fail(`[Hints] ARABIC_EXERCISE_HINTS missing required exercise (P1 Units 401–409): ${exId}`);
+      }
+    }
+    for (const exId of requiredArabicP2ExIds) {
+      if (!Object.prototype.hasOwnProperty.call(w.ARABIC_EXERCISE_HINTS, exId)) {
+        fail(`[Hints] ARABIC_EXERCISE_HINTS missing required exercise (P2 Units 501–509): ${exId}`);
       }
     }
     for (const [key, val] of Object.entries(w.ARABIC_EXERCISE_HINTS)) {
