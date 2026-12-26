@@ -1446,8 +1446,12 @@ async function main() {
       const switchedToG5 = window.setActiveGrade('g5', { view: 'study' });
       const g5Loaded = await window.CurriculumLoader.ensureCurriculumLoaded(501, { includeDiagrams: true });
       await new Promise((r) => setTimeout(r, 150));
-      const g5HasData = Array.isArray(window.G5_SCIENCE_CURRICULUM) && window.G5_SCIENCE_CURRICULUM.length === 2;
-      const g5HasDiagrams = Array.isArray(window.G5_SCIENCE_DIAGRAMS) && window.G5_SCIENCE_DIAGRAMS.length === 6;
+      const g5HasData = Array.isArray(window.G5_SCIENCE_CURRICULUM) && window.G5_SCIENCE_CURRICULUM.length === 11;
+      const g5HasDiagrams = Array.isArray(window.G5_SCIENCE_DIAGRAMS) && window.G5_SCIENCE_DIAGRAMS.length === 16;
+      const g5Reg = window.SubjectRegistry ? window.SubjectRegistry.getById(501) : null;
+      const g5ScannedOk = Boolean(g5Reg && g5Reg.hasScannedPages === true);
+      const g5PageResp = await fetch('./book_images/g5/science/page_1.webp');
+      const g5PageHttpOk = g5PageResp.ok;
       const g5CurrId = window.appData.currentCurriculumId;
       window.ReportManager.recordLessonVisit(501, 50111);
       window.ReportManager.recordQuizResult({ currId: 501, chapterId: 50101, subjectName: 'العلوم', title: 'Smoke G5 Quiz', score: 11, total: 12, pct: 92, wrongCount: 1, skippedCount: 0 });
@@ -1479,10 +1483,13 @@ async function main() {
         g8SnapQuizzes: g8Snap.metrics.totalQuizzes,
         g5SnapRows: g5Snap.subjectRows.length,
         g8SnapRows: g8Snap.subjectRows.length,
-        g5AssetsCached
+        g5AssetsCached,
+        g5ScannedOk,
+        g5PageHttpOk
       };
     })()`);
     assert(groupE.switchedToG5 && groupE.g5Loaded && groupE.g5HasData && groupE.g5HasDiagrams && groupE.g5CurrId === 501, `G5 load failed: ${JSON.stringify(groupE)}`);
+    assert(groupE.g5ScannedOk && groupE.g5PageHttpOk, `G5 scanned book page check failed: ${JSON.stringify(groupE)}`);
     assert(groupE.switchedBackToG8 && groupE.g8CurrAfter !== 501, `Return to G8 failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5GradeSaved === 'g5' && groupE.g8GradeSaved === 'g8', `Grade ID tagging failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5SnapRows === 1 && groupE.g8SnapRows === 9, `Guardian subject row isolation failed: ${JSON.stringify(groupE)}`);

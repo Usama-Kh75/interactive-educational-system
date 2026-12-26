@@ -32,12 +32,12 @@ const GRADE_REGISTRY = Object.freeze([
     fullName: 'الصف الخامس الابتدائي',
     stageLabel: 'المرحلة الابتدائية',
     icon: '🌱',
-    statusBadge: 'وحدة تجريبية',
-    isPilot: true,
+    statusBadge: 'كتاب العلوم مكتمل',
+    isPilot: false,
     defaultCurriculumId: 501,
     defaultGrammarMode: 'g5_sci',
     defaultExamMode: 'g5_sci',
-    description: 'المرحلة العاشرة — تجربة وحدة التصنيف والتنوع (العلوم) بمعرّفات مستقلة مع حفظ كامل لنتائج الثاني المتوسط.',
+    description: 'توسعة الصف الخامس الابتدائي — كتاب العلوم الرسمي المعتمد مكتمل 100% (5 وحدات / 10 فصول + المدخل، 33 درساً، 200 صفحة مصوّرة) مع عزل كامل لنتائج الثاني المتوسط.',
     colors: {
       accent: '#059669',
       soft: '#ecfdf5',
@@ -928,7 +928,7 @@ const SUBJECT_REGISTRY = Object.freeze([
   {
     id: 501,
     gradeId: 'g5',
-    hasScannedPages: false,
+    hasScannedPages: true,
     key: 'g5_science',
     aliases: ['501', 'g5_sci', 'g5_science', 'science_g5'],
     grammarMode: 'g5_sci',
@@ -942,37 +942,38 @@ const SUBJECT_REGISTRY = Object.freeze([
     isArabic: false,
     activePartNum: null,
     isScientificFormula: false,
-    name: 'العلوم - الخامس الابتدائي (الوحدة 1: التصنيف والتنوع)',
+    name: 'العلوم - الخامس الابتدائي (المنهج الكامل)',
     subject: 'العلوم',
     shortName: 'علوم الخامس',
     compactLabel: 'علوم خ5',
     navLabel: 'علوم الخامس الابتدائي',
-    tabLabel: 'العلوم (الوحدة 1)',
-    quizLabel: 'العلوم - الخامس الابتدائي (الوحدة 1)',
-    quizOptionLabel: '🌱 العلوم - الخامس الابتدائي (الوحدة 1)',
+    tabLabel: 'العلوم',
+    quizLabel: 'العلوم - الخامس الابتدائي',
+    quizOptionLabel: '🌱 العلوم - الخامس الابتدائي (114 سؤالاً)',
     searchOptionLabel: '🌱 علوم الخامس الابتدائي',
-    studyOptionLabel: '🌱 العلوم (الخامس الابتدائي - و1)',
-    libraryOptionLabel: '🌱 علوم الخامس الابتدائي (رسوم SVG — PDF قريباً)',
-    auditName: 'العلوم - الخامس الابتدائي (وحدة تجريبية)',
+    studyOptionLabel: '🌱 العلوم (الخامس الابتدائي)',
+    libraryOptionLabel: '🌱 كتاب العلوم - الخامس الابتدائي (200 صفحة)',
+    auditName: 'العلوم - الخامس الابتدائي',
     auditShortName: 'علوم الخامس',
     flashcardsName: 'علوم الخامس',
-    showcaseTitle: 'العلوم - الصف الخامس الابتدائي (الوحدة 1: التصنيف والتنوع)',
-    bookName: 'كتاب العلوم (الصف الخامس الابتدائي — الوحدة الأولى)',
+    showcaseTitle: 'العلوم - الصف الخامس الابتدائي (المنهج الكامل)',
+    bookName: 'كتاب العلوم (الصف الخامس الابتدائي)',
     activityBookName: null,
-    studyBookLabel: 'محتوى الوحدة الأولى التجريبية (رسوم SVG)',
+    studyBookLabel: 'كتاب العلوم المعتمد (الخامس الابتدائي)',
     grade: 'الخامس الابتدائي',
-    status: 'pilot',
+    status: 'complete',
     icon: '🌱',
     groupIcon: '🌱',
     diagramIcon: '🌱',
-    quickBadge: 'تجريبي',
-    tabBadge: 'فصلان',
-    quickSummary: 'فصلان • 6 دروس • 6 لوحات SVG',
-    gradeBadge: 'الصف الخامس الابتدائي • وحدة تجريبية',
-    metaBadge: 'فصلان • 6 دروس • 6 لوحات SVG',
-    coverSrc: './icons/g5-science-cover.svg',
+    quickBadge: 'مكتمل',
+    tabBadge: '10 فصول',
+    quickSummary: '5 وحدات • 33 درساً • 200 صفحة',
+    gradeBadge: 'الصف الخامس الابتدائي • مكتمل 100%',
+    metaBadge: '5 وحدات • 33 درساً • 200 صفحة • 16 لوحة SVG',
+    coverSrc: './book_images/g5/science/page_1.webp',
+    fallbackCoverSrc: './icons/g5-science-cover.svg',
     coverAlt: 'غلاف العلوم للصف الخامس الابتدائي',
-    coverPagesText: '6 دروس • SVG',
+    coverPagesText: '200 صفحة',
     colors: {
       accent: '#059669',
       accentText: '#047857',
@@ -983,13 +984,13 @@ const SUBJECT_REGISTRY = Object.freeze([
       tabBadgeText: '#065f46'
     },
     image_folder: 'g5/science',
-    defaultBookPage: 20,
+    defaultBookPage: 1,
     defaultBookType: 'student',
-    pagesCount: 28,
+    pagesCount: 200,
     activityPagesCount: null,
-    actualDiskImages: 0,
-    description: 'وحدة تجريبية مستقلة من الصف الخامس الابتدائي (المرحلة العاشرة): الفصل الأول (النباتات الزهرية واللازهرية) والفصل الثاني (الحيوانات الفقرية واللافقرية) مع تمارين محلولة، تلميحات متدرجة، اختبارات تفاعلية، و6 لوحات SVG.',
-    showcaseDescription: 'وحدة التصنيف والتنوع للصف الخامس الابتدائي: أجزاء الزهرة، ذوات الفلقة والفلقتين، الحزازيات والسرخسيات، الفقريات الخمس، واللافقريات الثلاث مع 6 لوحات SVG و12 مفهوماً و24 سؤالاً في بنك الفصلين.',
+    actualDiskImages: 200,
+    description: 'المنهج الكامل لكتاب العلوم للصف الخامس الابتدائي (الطبعة التاسعة 1447هـ / 2025م): المدخل + 5 وحدات (10 فصول، 33 درساً، 200 صفحة مصوّرة WebP) مع حلول نموذجية، تلميحات متدرجة 100%، 16 لوحة SVG، و114 سؤالاً في بنك الفصول.',
+    showcaseDescription: 'منهج العلوم الرسمي الكامل للصف الخامس الابتدائي (200 صفحة): التصنيف والتنوع، جسم الإنسان وصحته، المادة، القوة والطاقة، والأرض والكون مع 16 لوحة SVG و36 مفهوماً و5 نماذج امتحانات شاملة.',
     scripts: ['curriculum_data_g5_science.js'],
     globalKey: 'G5_SCIENCE_CURRICULUM',
     rulesKey: 'G5_SCIENCE_RULES',
@@ -998,29 +999,29 @@ const SUBJECT_REGISTRY = Object.freeze([
     diagramsGlobalKey: 'G5_SCIENCE_DIAGRAMS',
     diagramsLabel: 'رسوم علوم الخامس الابتدائي التوضيحية',
     topicCardsKey: null,
-    metaChaptersCount: 2,
-    metaLessonsCount: 6,
-    metaRulesCount: 12,
+    metaChaptersCount: 11,
+    metaLessonsCount: 33,
+    metaRulesCount: 36,
     grammar: {
-      btnLabel: '🌱 علوم الخامس (12)',
-      switcherLabel: '🌱 علوم الخامس (12)',
-      cardBadge: '12 مفهوماً',
-      cardMeta: 'النباتات الزهرية واللازهرية والفقريات واللافقريات',
+      btnLabel: '🌱 علوم الخامس (36)',
+      switcherLabel: '🌱 علوم الخامس (36)',
+      cardBadge: '36 مفهوماً',
+      cardMeta: 'المهارات العلمية والوحدات الخمس كاملة',
       cardTitle: 'علوم الخامس الابتدائي',
-      sectionTitle: '🌱 بنك مفاهيم العلوم — الصف الخامس الابتدائي (الوحدة الأولى)',
-      sectionSubtitle: 'خلاصة منظّمة لمفاهيم النباتات الزهرية واللازهرية والحيوانات الفقرية واللافقرية للوحدة التجريبية.',
-      searchPlaceholder: 'ابحث في مفاهيم علوم الخامس (مثلاً: الزهرة، التلقيح، الأبواغ، الفقريات، المفصليات)...'
+      sectionTitle: '🌱 بنك مفاهيم العلوم — الصف الخامس الابتدائي (المنهج الكامل)',
+      sectionSubtitle: 'خلاصة منظّمة لـ 36 مفهوماً تغطي الوحدات الخمس كاملة: التصنيف، جسم الإنسان، المادة، القوة والطاقة، والأرض والكون.',
+      searchPlaceholder: 'ابحث في مفاهيم علوم الخامس (مثلاً: الزهرة، القلب، الهضم، العناصر، الاحتكاك، الدارة، التجوية)...'
     },
     exams: {
-      btnLabel: '🌱 علوم الخامس (نموذج الوحدة الأولى)',
-      switcherLabel: '🌱 علوم الخامس (نموذج)',
-      cardBadge: 'نموذج واحد',
-      cardMeta: 'اختبار الوحدة الأولى + 24 سؤالاً تفاعلياً',
+      btnLabel: '🌱 علوم الخامس (5 نماذج شاملة)',
+      switcherLabel: '🌱 علوم الخامس (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: '5 نماذج امتحانات + 114 سؤال فصل تفاعلي',
       cardTitle: 'علوم الخامس الابتدائي',
       focusedTitle: '🌱 مركز امتحانات علوم الخامس الابتدائي',
-      modelsCount: 1
+      modelsCount: 5
     },
-    flashcards: { promptStyle: 'concept', approxCards: '60+' }
+    flashcards: { promptStyle: 'concept', approxCards: '240+' }
   }
 ]);
 
@@ -1261,10 +1262,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '7.9.0';
-const CURRENT_VERSION_LABEL = 'v7.9.0';
-const CURRENT_FEATURES_VERSION = '7.9.0';
-const SYSTEM_VERSION = 'v7.9.0';
+const CURRENT_VERSION = '8.0.0';
+const CURRENT_VERSION_LABEL = 'v8.0.0';
+const CURRENT_FEATURES_VERSION = '8.0.0';
+const SYSTEM_VERSION = 'v8.0.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

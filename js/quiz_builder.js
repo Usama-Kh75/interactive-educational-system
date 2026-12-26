@@ -110,9 +110,15 @@ window.CustomQuizBuilder = (() => {
       if (ck && ck.is_activity_book) {
         const p = Number(ck.activity_book_page || ck.page || 0);
         if (p > 0) abPages.push(p);
-      } else if (ck && ck.page) {
+      } else if (ck && (ck.page || Array.isArray(ck.pages))) {
         const p = Number(ck.page);
         if (p > 0) sbPages.push(p);
+        if (Array.isArray(ck.pages)) {
+          ck.pages.forEach((extra) => {
+            const num = Number(extra);
+            if (num > 0) sbPages.push(num);
+          });
+        }
       }
     });
     if (Array.isArray(lesson.activity_book_pages)) {

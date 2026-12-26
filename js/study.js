@@ -891,7 +891,7 @@ async function renderCurrentLessonContent(currId, chapters) {
   } else if (currId === 501) {
     bookCoordHtml = `
       <span class="coord-badge student-book" id="breadcrumbStudentBookPage" style="background: #ecfdf5; color: #065f46; border-color: #6ee7b7;">
-        🌱 ص ${studentPageText} (وحدة تجريبية — PDF قريباً)
+        🌱 ص ${studentPageText}
       </span>
     `;
   } else {

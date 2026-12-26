@@ -1167,8 +1167,11 @@ window.ReportManager = (() => {
         if (lessonsWithoutExercises > 0) {
           gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علوم الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
         }
+        if (referencedPages.size < (actualDiskImages - 4)) {
+          gaps.push(`${(actualDiskImages - 4) - referencedPages.size} صفحة محتوى من أصل ${actualDiskImages - 4} صفحة غير مرتبطة بمقاطع الدروس.`);
+        }
         if (gaps.length === 0) {
-          gaps.push(`وحدة تجريبية مكتملة (${lessonsCount} دروس • ${answeredQuestionsCount} سؤالاً محلولاً • ${diagramsCount} لوحات SVG). صور الكتاب PDF ستُضاف لاحقاً.`);
+          gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتاب الـ ${referencedPages.size} (ص 1–200) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         }
       } else if (spec.id === 11) {
         if (lessonsWithoutExercises > 0) {
@@ -1268,11 +1271,12 @@ window.ReportManager = (() => {
           statusTone = 'danger';
         }
       } else if (spec.id === 501) {
-        if (lessonsWithoutExercises > 0) {
-          gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علوم الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
-        }
-        if (gaps.length === 0) {
-          gaps.push(`وحدة تجريبية مكتملة (${lessonsCount} دروس • ${answeredQuestionsCount} سؤالاً محلولاً • ${diagramsCount} لوحات SVG). صور الكتاب PDF ستُضاف لاحقاً.`);
+        if (lessonsWithoutExercises === 0 && actualDiskImages >= spec.declaredPages && referencedPages.size >= (actualDiskImages - 4)) {
+          status = 'مكتمل وعالي';
+          statusTone = 'success';
+        } else {
+          status = 'جيد مع فجوات جزئية';
+          statusTone = 'warning';
         }
       } else if (spec.id === 11) {
         if (lessonsWithoutExercises === 0 && referencedPages.size >= (actualDiskImages - 3)) {

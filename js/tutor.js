@@ -2483,8 +2483,8 @@ function _generateLocalAnswerRaw(query, lessonId) {
     if (matchedRule) {
       const diag = diags.find((d) => normalizeArabicSearchText(d.category) === normalizeArabicSearchText(matchedRule.category)) || null;
       return {
-        content: `📌 **${matchedRule.title} (علوم الخامس الابتدائي — الوحدة الأولى):**\n\n• ${matchedRule.summary}\n${matchedRule.details}`,
-        sources: [{ page: matchedRule.category.includes('الحيوانات') ? 36 : 20, heading: matchedRule.category }],
+        content: `📌 **${matchedRule.title} (علوم الخامس الابتدائي):**\n\n• ${matchedRule.summary}\n${matchedRule.details}`,
+        sources: [{ page: matchedRule.category.includes('الأرض والكون') ? 185 : matchedRule.category.includes('الأرض ومواردها') ? 162 : matchedRule.category.includes('الكهربائية') ? 144 : matchedRule.category.includes('القوة') ? 122 : matchedRule.category.includes('المركبات') ? 104 : matchedRule.category.includes('العناصر') ? 88 : matchedRule.category.includes('جسم الإنسان') ? 56 : matchedRule.category.includes('الحيوانات') ? 34 : matchedRule.category.includes('المهارات') ? 8 : 18, heading: matchedRule.category }],
         diagrams: diag ? [diag] : []
       };
     }
@@ -2503,7 +2503,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
         }
       }
     }
-    return TutorDirect.clarify('لم أجد في الوحدة الأولى لعلوم الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن الزهرة، التلقيح، الأبواغ، الفقريات، أو المفصليات.');
+    return TutorDirect.clarify('لم أجد في منهج علوم الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن الزهرة، التلقيح، الأبواغ، الفقريات، جهاز الدوران، الجهاز التنفسي، الهضم، العناصر، المخاليط، الاحتكاك، الدارة الكهربائية، البحار والمحيطات، أو العمليات الجيولوجية.');
   }
   if (isBiology) {
     return generateBiologyLocalAnswer(query, lessonId, curr);
