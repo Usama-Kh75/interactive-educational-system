@@ -34847,3 +34847,4705 @@ Object.assign(window.LESSON_QUESTION_BANK, {
   }
 });
 // === END G5_MATH_502_QUIZ_BANK ===
+
+// === BEGIN G5_ENGLISH_503_QUIZ_BANK ===
+Object.assign(window.CHAPTER_QUIZZES, {
+  503: {
+  "50300": {
+    "title": "Introduction & Book Map",
+    "questions": [
+      {
+        "id": 55300001,
+        "lessonId": 503001,
+        "page": 3,
+        "question": "How many units are there in English for Iraq 5th Primary?",
+        "options": [
+          "8 units",
+          "6 units",
+          "10 units",
+          "4 units"
+        ],
+        "correct": 0,
+        "explanation": "There are 6 main units and 2 revision units (8 total).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300002,
+        "lessonId": 503001,
+        "page": 3,
+        "question": "Which unit is titled \"Where are you from?\"",
+        "options": [
+          "Unit 1",
+          "Unit 2",
+          "Unit 3",
+          "Unit 5"
+        ],
+        "correct": 0,
+        "explanation": "Unit 1 starts on page 6.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300003,
+        "lessonId": 503001,
+        "page": 3,
+        "question": "On which page does Unit 2 begin?",
+        "options": [
+          "page 22",
+          "page 6",
+          "page 38",
+          "page 54"
+        ],
+        "correct": 0,
+        "explanation": "Unit 2: Routines and animals starts on page 22.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300004,
+        "lessonId": 503001,
+        "page": 4,
+        "question": "Which unit is the first Revision unit?",
+        "options": [
+          "Unit 4",
+          "Unit 3",
+          "Unit 6",
+          "Unit 8"
+        ],
+        "correct": 0,
+        "explanation": "Unit 4: Revision starts on page 54.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300005,
+        "lessonId": 503001,
+        "page": 4,
+        "question": "What is the title of Unit 5?",
+        "options": [
+          "Food and drink",
+          "Sports",
+          "Where is it?",
+          "The seasons"
+        ],
+        "correct": 0,
+        "explanation": "Unit 5: Food and drink starts on page 58.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300006,
+        "lessonId": 503001,
+        "page": 5,
+        "question": "On which page does \"Transcripts\" begin?",
+        "options": [
+          "page 110",
+          "page 90",
+          "page 125",
+          "page 106"
+        ],
+        "correct": 0,
+        "explanation": "Audio transcripts begin on page 110.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300007,
+        "lessonId": 503001,
+        "page": 5,
+        "question": "On which page does \"Your dictionary\" begin?",
+        "options": [
+          "page 125",
+          "page 110",
+          "page 108",
+          "page 132"
+        ],
+        "correct": 0,
+        "explanation": "Your dictionary spans pages 125–132.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300008,
+        "lessonId": 503001,
+        "page": 5,
+        "question": "Which unit is titled \"Seasons and holidays\"?",
+        "options": [
+          "Unit 7",
+          "Unit 6",
+          "Unit 5",
+          "Unit 8"
+        ],
+        "correct": 0,
+        "explanation": "Unit 7 starts on page 90.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      },
+      {
+        "id": 55300009,
+        "lessonId": 503001,
+        "page": 3,
+        "question": "What is on page 3 of the Activity Book?",
+        "options": [
+          "This book belongs to",
+          "Spelling tests",
+          "Unit 1 Lesson 1",
+          "Book map"
+        ],
+        "correct": 0,
+        "explanation": "Page 3 has the pupil profile box (Name, Age, School).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001",
+        "activityBook": true
+      },
+      {
+        "id": 55300010,
+        "lessonId": 503001,
+        "page": 5,
+        "question": "Which unit is the second Revision unit?",
+        "options": [
+          "Unit 8",
+          "Unit 4",
+          "Unit 7",
+          "Unit 2"
+        ],
+        "correct": 0,
+        "explanation": "Unit 8: Revision starts on page 106.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503001"
+      }
+    ]
+  },
+  "50301": {
+    "title": "Unit 1: Where are you from?",
+    "questions": [
+      {
+        "id": 55300011,
+        "lessonId": 503011,
+        "page": 6,
+        "question": "Choose the correct sentence:",
+        "options": [
+          "I'm from Iraq.",
+          "I'm from Iraqi.",
+          "I am Iraq.",
+          "I from Iraq."
+        ],
+        "correct": 0,
+        "explanation": "Use \"from + country name\" (Iraq).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503011"
+      },
+      {
+        "id": 55300012,
+        "lessonId": 503013,
+        "page": 10,
+        "question": "What is the nationality for Japan?",
+        "options": [
+          "Japanese",
+          "Japanian",
+          "Japanish",
+          "Japani"
+        ],
+        "correct": 0,
+        "explanation": "Japan → Japanese.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503013"
+      },
+      {
+        "id": 55300013,
+        "lessonId": 503013,
+        "page": 10,
+        "question": "What is the nationality for Italy?",
+        "options": [
+          "Italian",
+          "Italish",
+          "Italese",
+          "Itali"
+        ],
+        "correct": 0,
+        "explanation": "Italy → Italian.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503013"
+      },
+      {
+        "id": 55300014,
+        "lessonId": 503013,
+        "page": 10,
+        "question": "What is the nationality for Thailand?",
+        "options": [
+          "Thai",
+          "Thailandese",
+          "Thailish",
+          "Thaic"
+        ],
+        "correct": 0,
+        "explanation": "Thailand → Thai.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503013"
+      },
+      {
+        "id": 55300015,
+        "lessonId": 503011,
+        "page": 4,
+        "question": "Are Ali and Murad from Turkey? Choose the short answer:",
+        "options": [
+          "Yes, they are.",
+          "Yes, he is.",
+          "Yes, I am.",
+          "Yes, she is."
+        ],
+        "correct": 0,
+        "explanation": "Plural subject (Ali and Murad) takes \"they are\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503011",
+        "activityBook": true
+      },
+      {
+        "id": 55300016,
+        "lessonId": 503011,
+        "page": 4,
+        "question": "Is Dima from Egypt? Choose the negative short answer:",
+        "options": [
+          "No, she isn't.",
+          "No, he isn't.",
+          "No, they aren't.",
+          "No, I'm not."
+        ],
+        "correct": 0,
+        "explanation": "Dima is feminine singular → \"she isn't\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503011",
+        "activityBook": true
+      },
+      {
+        "id": 55300017,
+        "lessonId": 503014,
+        "page": 12,
+        "question": "Where are pandas from?",
+        "options": [
+          "They're from China.",
+          "It's from Japan.",
+          "They're from Italy.",
+          "It's from Egypt."
+        ],
+        "correct": 0,
+        "explanation": "Pandas are from China (plural → They're).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503014"
+      },
+      {
+        "id": 55300018,
+        "lessonId": 503014,
+        "page": 12,
+        "question": "Where is curry from?",
+        "options": [
+          "It's from India.",
+          "They're from India.",
+          "It's from France.",
+          "It's from Turkey."
+        ],
+        "correct": 0,
+        "explanation": "Curry is uncountable/singular from India.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503014"
+      },
+      {
+        "id": 55300019,
+        "lessonId": 503015,
+        "page": 14,
+        "question": "I want to learn English ______ I want to travel.",
+        "options": [
+          "because",
+          "but",
+          "or",
+          "on"
+        ],
+        "correct": 0,
+        "explanation": "Use \"because\" to give a reason.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503015"
+      },
+      {
+        "id": 55300020,
+        "lessonId": 503016,
+        "page": 16,
+        "question": "What is the capital city of England?",
+        "options": [
+          "London",
+          "Paris",
+          "Rome",
+          "Cairo"
+        ],
+        "correct": 0,
+        "explanation": "Jake says London is the capital of England.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503016"
+      },
+      {
+        "id": 55300021,
+        "lessonId": 503016,
+        "page": 16,
+        "question": "What is the London Eye?",
+        "options": [
+          "A very big wheel",
+          "An old bridge",
+          "A palace",
+          "A river"
+        ],
+        "correct": 0,
+        "explanation": "PB p. 16: \"My favourite is the London Eye. It is a very big wheel.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503016"
+      },
+      {
+        "id": 55300022,
+        "lessonId": 503017,
+        "page": 16,
+        "question": "Which word needs a capital letter in \"she lives in baghdad\"?",
+        "options": [
+          "baghdad",
+          "lives",
+          "in",
+          "None"
+        ],
+        "correct": 0,
+        "explanation": "City names always begin with a capital letter (Baghdad).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503017",
+        "activityBook": true
+      }
+    ]
+  },
+  "50302": {
+    "title": "Unit 2: Routines and animals",
+    "questions": [
+      {
+        "id": 55300023,
+        "lessonId": 503021,
+        "page": 22,
+        "question": "How do we say 7:45 in English?",
+        "options": [
+          "seven forty-five",
+          "seven fifteen",
+          "seven thirty",
+          "eight forty-five"
+        ],
+        "correct": 0,
+        "explanation": "7:45 is read \"seven forty-five\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503021"
+      },
+      {
+        "id": 55300024,
+        "lessonId": 503021,
+        "page": 22,
+        "question": "I finish school ______ 12:30.",
+        "options": [
+          "at",
+          "on",
+          "in",
+          "by"
+        ],
+        "correct": 0,
+        "explanation": "Use \"at\" before clock times.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503021"
+      },
+      {
+        "id": 55300025,
+        "lessonId": 503022,
+        "page": 24,
+        "question": "Mr Hadi ______ the animals at 11:15.",
+        "options": [
+          "feeds",
+          "feed",
+          "feeding",
+          "to feed"
+        ],
+        "correct": 0,
+        "explanation": "Add -s to the verb with he/she/it.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503022"
+      },
+      {
+        "id": 55300026,
+        "lessonId": 503023,
+        "page": 26,
+        "question": "She goes shopping ______ Saturday.",
+        "options": [
+          "on",
+          "at",
+          "in",
+          "to"
+        ],
+        "correct": 0,
+        "explanation": "Use \"on\" before days of the week.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503023"
+      },
+      {
+        "id": 55300027,
+        "lessonId": 503023,
+        "page": 26,
+        "question": "______ she clean the house on Thursday?",
+        "options": [
+          "Does",
+          "Do",
+          "Is",
+          "Are"
+        ],
+        "correct": 0,
+        "explanation": "Use \"Does\" with he/she/it in Present Simple questions.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503023"
+      },
+      {
+        "id": 55300028,
+        "lessonId": 503023,
+        "page": 24,
+        "question": "Does she wash clothes on Monday? No, she ______.",
+        "options": [
+          "doesn't",
+          "don't",
+          "isn't",
+          "aren't"
+        ],
+        "correct": 0,
+        "explanation": "Negative short answer to Does she...? is \"No, she doesn't.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503023",
+        "activityBook": true
+      },
+      {
+        "id": 55300029,
+        "lessonId": 503024,
+        "page": 28,
+        "question": "What is a shark like?",
+        "options": [
+          "It's dangerous.",
+          "It's gentle.",
+          "It's lazy.",
+          "It's friendly."
+        ],
+        "correct": 0,
+        "explanation": "Sharks are described as dangerous.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503024"
+      },
+      {
+        "id": 55300030,
+        "lessonId": 503024,
+        "page": 28,
+        "question": "Dolphins are very ______ and friendly.",
+        "options": [
+          "intelligent",
+          "dangerous",
+          "greedy",
+          "lazy"
+        ],
+        "correct": 0,
+        "explanation": "Dolphins are intelligent and friendly.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503024"
+      },
+      {
+        "id": 55300031,
+        "lessonId": 503026,
+        "page": 32,
+        "question": "Which insect makes honey?",
+        "options": [
+          "Bees",
+          "Flies",
+          "Ants",
+          "Spiders"
+        ],
+        "correct": 0,
+        "explanation": "Bees make honey; flies carry disease.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503026"
+      },
+      {
+        "id": 55300032,
+        "lessonId": 503026,
+        "page": 32,
+        "question": "How many legs does an insect have?",
+        "options": [
+          "6 legs",
+          "8 legs",
+          "4 legs",
+          "10 legs"
+        ],
+        "correct": 0,
+        "explanation": "Insects have 6 legs; spiders have 8 legs.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503026"
+      },
+      {
+        "id": 55300033,
+        "lessonId": 503027,
+        "page": 34,
+        "question": "Flies carry ______.",
+        "options": [
+          "disease",
+          "honey",
+          "cages",
+          "bamboo"
+        ],
+        "correct": 0,
+        "explanation": "Flies can carry disease.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503027"
+      },
+      {
+        "id": 55300034,
+        "lessonId": 503028,
+        "page": 36,
+        "question": "Eagle is good at ______ things.",
+        "options": [
+          "fixing",
+          "fix",
+          "fixes",
+          "fixed"
+        ],
+        "correct": 0,
+        "explanation": "After \"good at\" use verb + -ing.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503028"
+      }
+    ]
+  },
+  "50303": {
+    "title": "Unit 3: Sports",
+    "questions": [
+      {
+        "id": 55300035,
+        "lessonId": 503031,
+        "page": 38,
+        "question": "Choose the correct sentence:",
+        "options": [
+          "I like swimming.",
+          "I like swim.",
+          "I liking swim.",
+          "I likes swimming."
+        ],
+        "correct": 0,
+        "explanation": "Use like + verb-ing (\"I like swimming.\").",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503031"
+      },
+      {
+        "id": 55300036,
+        "lessonId": 503032,
+        "page": 40,
+        "question": "Which verb goes with \"football\"?",
+        "options": [
+          "play",
+          "go",
+          "do",
+          "make"
+        ],
+        "correct": 0,
+        "explanation": "Use \"play\" for ball and team sports.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503032"
+      },
+      {
+        "id": 55300037,
+        "lessonId": 503032,
+        "page": 40,
+        "question": "Which verb goes with \"swimming\"?",
+        "options": [
+          "go",
+          "play",
+          "do",
+          "have"
+        ],
+        "correct": 0,
+        "explanation": "Use \"go\" for sports ending in -ing.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503032"
+      },
+      {
+        "id": 55300038,
+        "lessonId": 503032,
+        "page": 40,
+        "question": "Which verb goes with \"karate\"?",
+        "options": [
+          "do",
+          "play",
+          "go",
+          "watch"
+        ],
+        "correct": 0,
+        "explanation": "Use \"do\" for martial arts and gymnastics.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503032"
+      },
+      {
+        "id": 55300039,
+        "lessonId": 503032,
+        "page": 38,
+        "question": "He ______ gymnastics every week.",
+        "options": [
+          "does",
+          "plays",
+          "goes",
+          "do"
+        ],
+        "correct": 0,
+        "explanation": "With \"he\", \"do\" becomes \"does\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503032",
+        "activityBook": true
+      },
+      {
+        "id": 55300040,
+        "lessonId": 503033,
+        "page": 42,
+        "question": "Which adverb means 100% of the time?",
+        "options": [
+          "always",
+          "often",
+          "sometimes",
+          "never"
+        ],
+        "correct": 0,
+        "explanation": "always = 100%.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503033"
+      },
+      {
+        "id": 55300041,
+        "lessonId": 503033,
+        "page": 42,
+        "question": "Which adverb means 0% of the time?",
+        "options": [
+          "never",
+          "always",
+          "often",
+          "sometimes"
+        ],
+        "correct": 0,
+        "explanation": "never = 0%.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503033"
+      },
+      {
+        "id": 55300042,
+        "lessonId": 503033,
+        "page": 42,
+        "question": "______ do you clean your teeth? Every day.",
+        "options": [
+          "How often",
+          "Where",
+          "Whose",
+          "What time"
+        ],
+        "correct": 0,
+        "explanation": "Use \"How often\" to ask about frequency.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503033"
+      },
+      {
+        "id": 55300043,
+        "lessonId": 503033,
+        "page": 42,
+        "question": "\"Twice a week\" means:",
+        "options": [
+          "two times a week",
+          "one time a week",
+          "three times a week",
+          "every day"
+        ],
+        "correct": 0,
+        "explanation": "twice = two times.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503033"
+      },
+      {
+        "id": 55300044,
+        "lessonId": 503034,
+        "page": 44,
+        "question": "I'm going to ______ basketball on Tuesday.",
+        "options": [
+          "watch",
+          "watching",
+          "watches",
+          "watched"
+        ],
+        "correct": 0,
+        "explanation": "Use base verb after \"going to\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503034"
+      },
+      {
+        "id": 55300045,
+        "lessonId": 503035,
+        "page": 46,
+        "question": "Which word means \"every single pupil (100%)\"?",
+        "options": [
+          "all the pupils",
+          "most pupils",
+          "only eight pupils",
+          "some pupils"
+        ],
+        "correct": 0,
+        "explanation": "All = 100% of the group.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503035"
+      },
+      {
+        "id": 55300046,
+        "lessonId": 503036,
+        "page": 48,
+        "question": "Which is a reason why we do sports?",
+        "options": [
+          "keep healthy",
+          "carry disease",
+          "get lost",
+          "be lazy"
+        ],
+        "correct": 0,
+        "explanation": "Sports help us keep healthy, make friends, and have fun.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503036"
+      }
+    ]
+  },
+  "50304": {
+    "title": "Unit 4: Revision",
+    "questions": [
+      {
+        "id": 55300047,
+        "lessonId": 503041,
+        "page": 54,
+        "question": "Where is Nour from (Unit 4)?",
+        "options": [
+          "Jordan",
+          "Egypt",
+          "Turkey",
+          "Italy"
+        ],
+        "correct": 0,
+        "explanation": "Nour says: \"I'm Jordanian. I live in Amman.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503041"
+      },
+      {
+        "id": 55300048,
+        "lessonId": 503041,
+        "page": 54,
+        "question": "What is the capital city of Jordan?",
+        "options": [
+          "Amman",
+          "Petra",
+          "Cairo",
+          "London"
+        ],
+        "correct": 0,
+        "explanation": "Amman is the capital of Jordan.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503041"
+      },
+      {
+        "id": 55300049,
+        "lessonId": 503041,
+        "page": 54,
+        "question": "What is the national food of Jordan?",
+        "options": [
+          "mansaf",
+          "curry",
+          "macaroni",
+          "kleicha"
+        ],
+        "correct": 0,
+        "explanation": "Nour says the national food is mansaf.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503041"
+      },
+      {
+        "id": 55300050,
+        "lessonId": 503041,
+        "page": 54,
+        "question": "What famous old city can you see in Jordan?",
+        "options": [
+          "Petra",
+          "London Eye",
+          "Tower Bridge",
+          "Tokyo"
+        ],
+        "correct": 0,
+        "explanation": "You can see the old city of Petra.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503041"
+      },
+      {
+        "id": 55300051,
+        "lessonId": 503041,
+        "page": 52,
+        "question": "What language is spoken in Iraq?",
+        "options": [
+          "Arabic",
+          "French",
+          "Italian",
+          "Japanese"
+        ],
+        "correct": 0,
+        "explanation": "AB p. 52 table: Iraq → Iraqi → Arabic.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503041",
+        "activityBook": true
+      },
+      {
+        "id": 55300052,
+        "lessonId": 503041,
+        "page": 52,
+        "question": "What is the nationality for America?",
+        "options": [
+          "American",
+          "Americish",
+          "Amerinese",
+          "Americi"
+        ],
+        "correct": 0,
+        "explanation": "AB p. 52 table: America → American.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503041",
+        "activityBook": true
+      },
+      {
+        "id": 55300053,
+        "lessonId": 503041,
+        "page": 54,
+        "question": "She thinks dolphins are ______.",
+        "options": [
+          "intelligent",
+          "dangerous",
+          "greedy",
+          "lazy"
+        ],
+        "correct": 0,
+        "explanation": "Dolphins are classified as intelligent.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503041"
+      },
+      {
+        "id": 55300054,
+        "lessonId": 503043,
+        "page": 56,
+        "question": "Choose the correct sentence:",
+        "options": [
+          "He gets up at 7:30.",
+          "He get up at 7:30.",
+          "He gets up on 7:30.",
+          "he gets up at 7:30"
+        ],
+        "correct": 0,
+        "explanation": "Capital letter, verb -s, and \"at\" for time.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503043"
+      },
+      {
+        "id": 55300055,
+        "lessonId": 503044,
+        "page": 57,
+        "question": "Choose the right verb: ___ cycling.",
+        "options": [
+          "go",
+          "play",
+          "do",
+          "eat"
+        ],
+        "correct": 0,
+        "explanation": "Sports with -ing take \"go\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503044"
+      },
+      {
+        "id": 55300056,
+        "lessonId": 503044,
+        "page": 57,
+        "question": "Which preposition is used with Friday?",
+        "options": [
+          "on",
+          "at",
+          "in",
+          "by"
+        ],
+        "correct": 0,
+        "explanation": "Days of the week take \"on\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503044"
+      }
+    ]
+  },
+  "50305": {
+    "title": "Unit 5: Food and drink",
+    "questions": [
+      {
+        "id": 55300057,
+        "lessonId": 503052,
+        "page": 60,
+        "question": "Which of these nouns is UNCOUNTABLE?",
+        "options": [
+          "milk",
+          "apple",
+          "cherry",
+          "cookie"
+        ],
+        "correct": 0,
+        "explanation": "Liquids like milk and water are uncountable.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503052"
+      },
+      {
+        "id": 55300058,
+        "lessonId": 503052,
+        "page": 60,
+        "question": "Which of these nouns is COUNTABLE?",
+        "options": [
+          "strawberry",
+          "rice",
+          "bread",
+          "lemonade"
+        ],
+        "correct": 0,
+        "explanation": "You can count strawberries (one strawberry, two strawberries).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503052"
+      },
+      {
+        "id": 55300059,
+        "lessonId": 503052,
+        "page": 60,
+        "question": "______ there any cherries?",
+        "options": [
+          "Are",
+          "Is",
+          "Do",
+          "Does"
+        ],
+        "correct": 0,
+        "explanation": "\"cherries\" is plural countable → Are there.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503052"
+      },
+      {
+        "id": 55300060,
+        "lessonId": 503052,
+        "page": 60,
+        "question": "______ there any bread?",
+        "options": [
+          "Is",
+          "Are",
+          "Do",
+          "Can"
+        ],
+        "correct": 0,
+        "explanation": "\"bread\" is uncountable → Is there.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503052"
+      },
+      {
+        "id": 55300061,
+        "lessonId": 503052,
+        "page": 60,
+        "question": "We say: a ______ of lemonade.",
+        "options": [
+          "tin",
+          "bag",
+          "slice",
+          "plate"
+        ],
+        "correct": 0,
+        "explanation": "A tin of lemonade (or bottle).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503052"
+      },
+      {
+        "id": 55300062,
+        "lessonId": 503052,
+        "page": 60,
+        "question": "We say: Can I have two ______ of rice?",
+        "options": [
+          "bags",
+          "cups",
+          "glasses",
+          "tins"
+        ],
+        "correct": 0,
+        "explanation": "Rice is sold in bags.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503052"
+      },
+      {
+        "id": 55300063,
+        "lessonId": 503053,
+        "page": 62,
+        "question": "Would you like ______ salad?",
+        "options": [
+          "some",
+          "any",
+          "a",
+          "an"
+        ],
+        "correct": 0,
+        "explanation": "Use \"some\" in polite offers.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503053"
+      },
+      {
+        "id": 55300064,
+        "lessonId": 503053,
+        "page": 62,
+        "question": "There isn't ______ ice cream.",
+        "options": [
+          "any",
+          "some",
+          "many",
+          "two"
+        ],
+        "correct": 0,
+        "explanation": "Use \"any\" in negative sentences.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503053"
+      },
+      {
+        "id": 55300065,
+        "lessonId": 503053,
+        "page": 62,
+        "question": "Would you like tea or lemonade? I'd ______ tea, please.",
+        "options": [
+          "prefer",
+          "like to",
+          "wanting",
+          "having"
+        ],
+        "correct": 0,
+        "explanation": "Use \"I'd prefer [choice], please.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503053"
+      },
+      {
+        "id": 55300066,
+        "lessonId": 503054,
+        "page": 64,
+        "question": "Which is a HEALTHY habit?",
+        "options": [
+          "Sleep 9 hours every night",
+          "Eat lots of sweets",
+          "Watch lots of TV",
+          "Play lots of computer games"
+        ],
+        "correct": 0,
+        "explanation": "Sleeping 9 hours every night is healthy.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503054"
+      },
+      {
+        "id": 55300067,
+        "lessonId": 503056,
+        "page": 68,
+        "question": "In \"Picnic by the lake\", how does the family go there?",
+        "options": [
+          "by car",
+          "by train",
+          "by plane",
+          "on foot"
+        ],
+        "correct": 0,
+        "explanation": "PB p. 68: \"They are going there by car.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503056"
+      },
+      {
+        "id": 55300068,
+        "lessonId": 503056,
+        "page": 68,
+        "question": "Where do they sit at the lake?",
+        "options": [
+          "under a big tree",
+          "in a shop",
+          "on a boat",
+          "at home"
+        ],
+        "correct": 0,
+        "explanation": "They find a big tree to sit under.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503056"
+      }
+    ]
+  },
+  "50306": {
+    "title": "Unit 6: Where is it?",
+    "questions": [
+      {
+        "id": 55300069,
+        "lessonId": 503061,
+        "page": 74,
+        "question": "Where can you buy bread and cakes?",
+        "options": [
+          "bakery",
+          "butcher's",
+          "pharmacy",
+          "bank"
+        ],
+        "correct": 0,
+        "explanation": "You buy bread and cakes at a bakery.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503061"
+      },
+      {
+        "id": 55300070,
+        "lessonId": 503061,
+        "page": 74,
+        "question": "Where can you buy meat?",
+        "options": [
+          "butcher's",
+          "bakery",
+          "shoe shop",
+          "toy shop"
+        ],
+        "correct": 0,
+        "explanation": "Meat is sold at the butcher's.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503061"
+      },
+      {
+        "id": 55300071,
+        "lessonId": 503062,
+        "page": 76,
+        "question": "It's ______ Green Street.",
+        "options": [
+          "on",
+          "at",
+          "in",
+          "by"
+        ],
+        "correct": 0,
+        "explanation": "Use \"on\" with street names.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503062"
+      },
+      {
+        "id": 55300072,
+        "lessonId": 503062,
+        "page": 76,
+        "question": "It's ______ the clothes shop and the bakery.",
+        "options": [
+          "between",
+          "opposite",
+          "next to",
+          "behind"
+        ],
+        "correct": 0,
+        "explanation": "Use \"between A and B\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503062"
+      },
+      {
+        "id": 55300073,
+        "lessonId": 503062,
+        "page": 76,
+        "question": "Which preposition means \"across from\"?",
+        "options": [
+          "opposite",
+          "behind",
+          "next to",
+          "under"
+        ],
+        "correct": 0,
+        "explanation": "opposite = facing across the street.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503062"
+      },
+      {
+        "id": 55300074,
+        "lessonId": 503063,
+        "page": 78,
+        "question": "Where ______ Rahaf at 11:30?",
+        "options": [
+          "was",
+          "were",
+          "are",
+          "am"
+        ],
+        "correct": 0,
+        "explanation": "Singular subject takes \"was\" in the past.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503063"
+      },
+      {
+        "id": 55300075,
+        "lessonId": 503063,
+        "page": 78,
+        "question": "Where ______ you at 9 o'clock yesterday?",
+        "options": [
+          "were",
+          "was",
+          "is",
+          "am"
+        ],
+        "correct": 0,
+        "explanation": "\"you\" always takes \"were\" in the past.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503063"
+      },
+      {
+        "id": 55300076,
+        "lessonId": 503064,
+        "page": 80,
+        "question": "Would you like to go karting? No, I ______.",
+        "options": [
+          "wouldn't",
+          "don't",
+          "isn't",
+          "wasn't"
+        ],
+        "correct": 0,
+        "explanation": "Negative short answer to Would you like...? is \"No, I wouldn't.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503064"
+      },
+      {
+        "id": 55300077,
+        "lessonId": 503065,
+        "page": 82,
+        "question": "Which word is a souvenir?",
+        "options": [
+          "postcard",
+          "pharmacy",
+          "bakery",
+          "bank"
+        ],
+        "correct": 0,
+        "explanation": "Postcards, mugs, and key rings are souvenirs.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503065"
+      },
+      {
+        "id": 55300078,
+        "lessonId": 503066,
+        "page": 84,
+        "question": "Which day is Fun City CLOSED?",
+        "options": [
+          "Monday",
+          "Friday",
+          "Sunday",
+          "Tuesday"
+        ],
+        "correct": 0,
+        "explanation": "Open every day except Monday.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503066"
+      },
+      {
+        "id": 55300079,
+        "lessonId": 503066,
+        "page": 84,
+        "question": "How much is a Fun City ticket for an adult?",
+        "options": [
+          "2,000 IQD",
+          "1,500 IQD",
+          "Free",
+          "5,000 IQD"
+        ],
+        "correct": 0,
+        "explanation": "Adults: 2,000 IQD.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503066"
+      },
+      {
+        "id": 55300080,
+        "lessonId": 503066,
+        "page": 84,
+        "question": "How much is a Fun City ticket for a child under 5?",
+        "options": [
+          "Free",
+          "1,500 IQD",
+          "2,000 IQD",
+          "1,000 IQD"
+        ],
+        "correct": 0,
+        "explanation": "Children under 5: Free.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503066"
+      }
+    ]
+  },
+  "50307": {
+    "title": "Unit 7: Seasons and holidays",
+    "questions": [
+      {
+        "id": 55300081,
+        "lessonId": 503071,
+        "page": 90,
+        "question": "What's the weather like in spring?",
+        "options": [
+          "cool, rainy and mild",
+          "very hot and dry",
+          "snowy and freezing",
+          "very humid"
+        ],
+        "correct": 0,
+        "explanation": "PB p. 5 & 90: cool, rainy and mild.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503071"
+      },
+      {
+        "id": 55300082,
+        "lessonId": 503071,
+        "page": 90,
+        "question": "Which season is sunny, hot, and dry in Iraq?",
+        "options": [
+          "summer",
+          "winter",
+          "spring",
+          "autumn"
+        ],
+        "correct": 0,
+        "explanation": "Summer is sunny, hot and dry.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503071"
+      },
+      {
+        "id": 55300083,
+        "lessonId": 503073,
+        "page": 94,
+        "question": "We didn't ______ any photos because it was windy.",
+        "options": [
+          "take",
+          "took",
+          "taking",
+          "takes"
+        ],
+        "correct": 0,
+        "explanation": "Use base verb after didn't.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503073"
+      },
+      {
+        "id": 55300084,
+        "lessonId": 503074,
+        "page": 96,
+        "question": "It's her pencil case. It's ______.",
+        "options": [
+          "hers",
+          "her",
+          "his",
+          "mine"
+        ],
+        "correct": 0,
+        "explanation": "Possessive pronoun for \"her\" is \"hers\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503074"
+      },
+      {
+        "id": 55300085,
+        "lessonId": 503074,
+        "page": 96,
+        "question": "The red bag is my bag. It's ______.",
+        "options": [
+          "mine",
+          "my",
+          "yours",
+          "hers"
+        ],
+        "correct": 0,
+        "explanation": "Possessive pronoun for \"my\" is \"mine\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503074"
+      },
+      {
+        "id": 55300086,
+        "lessonId": 503074,
+        "page": 96,
+        "question": "______ big, black bag is this?",
+        "options": [
+          "Whose",
+          "Where",
+          "When",
+          "How often"
+        ],
+        "correct": 0,
+        "explanation": "Use \"Whose\" to ask who owns something.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503074"
+      },
+      {
+        "id": 55300087,
+        "lessonId": 503075,
+        "page": 98,
+        "question": "What is the past simple of \"fly\"?",
+        "options": [
+          "flew",
+          "flied",
+          "flying",
+          "flys"
+        ],
+        "correct": 0,
+        "explanation": "fly is irregular → flew.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503075"
+      },
+      {
+        "id": 55300088,
+        "lessonId": 503075,
+        "page": 98,
+        "question": "What is the past simple of \"swim\"?",
+        "options": [
+          "swam",
+          "swimmed",
+          "swim",
+          "swimming"
+        ],
+        "correct": 0,
+        "explanation": "swim is irregular → swam.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503075"
+      },
+      {
+        "id": 55300089,
+        "lessonId": 503076,
+        "page": 100,
+        "question": "My mother flew to Al-Najaf Al-Ashraf ______ plane.",
+        "options": [
+          "by",
+          "on",
+          "at",
+          "in"
+        ],
+        "correct": 0,
+        "explanation": "Use \"by\" before plane, car, train, bus, and ferry boat.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503076"
+      },
+      {
+        "id": 55300090,
+        "lessonId": 503077,
+        "page": 101,
+        "question": "Choose the correct sentence:",
+        "options": [
+          "I swam in the sea.",
+          "I swam on the sea.",
+          "I swimmed in the sea.",
+          "I swam at the sea."
+        ],
+        "correct": 0,
+        "explanation": "AB p. 101: \"I swam in the sea.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503077",
+        "activityBook": true
+      },
+      {
+        "id": 55300091,
+        "lessonId": 503078,
+        "page": 102,
+        "question": "What does the correction mark \"SP\" mean?",
+        "options": [
+          "wrong spelling",
+          "capital letter",
+          "word order",
+          "wrong word"
+        ],
+        "correct": 0,
+        "explanation": "SP = wrong spelling.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503078",
+        "activityBook": true
+      },
+      {
+        "id": 55300092,
+        "lessonId": 503078,
+        "page": 102,
+        "question": "What does the correction mark \"WO\" mean?",
+        "options": [
+          "word order",
+          "verb tense",
+          "capital letter",
+          "wrong spelling"
+        ],
+        "correct": 0,
+        "explanation": "WO = word order.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503078",
+        "activityBook": true
+      }
+    ]
+  },
+  "50308": {
+    "title": "Unit 8: Revision",
+    "questions": [
+      {
+        "id": 55300093,
+        "lessonId": 503081,
+        "page": 104,
+        "question": "What is the plural of \"photo\"?",
+        "options": [
+          "photos",
+          "photoes",
+          "photies",
+          "photo"
+        ],
+        "correct": 0,
+        "explanation": "AB p. 104: photo → photos (-s column).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503081",
+        "activityBook": true
+      },
+      {
+        "id": 55300094,
+        "lessonId": 503081,
+        "page": 104,
+        "question": "What is the plural of \"potato\"?",
+        "options": [
+          "potatoes",
+          "potatos",
+          "potaties",
+          "potato"
+        ],
+        "correct": 0,
+        "explanation": "AB p. 104: potato → potatoes (-es column).",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503081",
+        "activityBook": true
+      },
+      {
+        "id": 55300095,
+        "lessonId": 503081,
+        "page": 104,
+        "question": "What is the plural of \"country\"?",
+        "options": [
+          "countries",
+          "countrys",
+          "countryes",
+          "countris"
+        ],
+        "correct": 0,
+        "explanation": "Consonant + y → -ies.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503081",
+        "activityBook": true
+      },
+      {
+        "id": 55300096,
+        "lessonId": 503081,
+        "page": 104,
+        "question": "What is the plural of \"fox\"?",
+        "options": [
+          "foxes",
+          "foxs",
+          "foxies",
+          "fox"
+        ],
+        "correct": 0,
+        "explanation": "Words ending in -x take -es.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503081",
+        "activityBook": true
+      },
+      {
+        "id": 55300097,
+        "lessonId": 503082,
+        "page": 105,
+        "question": "What is the ordinal word for 1st?",
+        "options": [
+          "first",
+          "second",
+          "third",
+          "fifth"
+        ],
+        "correct": 0,
+        "explanation": "1st = first.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503082",
+        "activityBook": true
+      },
+      {
+        "id": 55300098,
+        "lessonId": 503082,
+        "page": 105,
+        "question": "What is the ordinal word for 5th?",
+        "options": [
+          "fifth",
+          "fiveth",
+          "fourth",
+          "sixth"
+        ],
+        "correct": 0,
+        "explanation": "5th = fifth.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503082",
+        "activityBook": true
+      },
+      {
+        "id": 55300099,
+        "lessonId": 503082,
+        "page": 105,
+        "question": "Where was Firas at 1 o'clock?",
+        "options": [
+          "at the bank",
+          "at the mosque",
+          "at the park",
+          "at the clothes shop"
+        ],
+        "correct": 0,
+        "explanation": "AB p. 105: \"He was at the bank.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503082",
+        "activityBook": true
+      },
+      {
+        "id": 55300100,
+        "lessonId": 503083,
+        "page": 106,
+        "question": "I always go to town ______ foot.",
+        "options": [
+          "on",
+          "by",
+          "in",
+          "at"
+        ],
+        "correct": 0,
+        "explanation": "Always use \"on foot\".",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503083",
+        "activityBook": true
+      },
+      {
+        "id": 55300101,
+        "lessonId": 503083,
+        "page": 106,
+        "question": "The pens aren't his. They're ______.",
+        "options": [
+          "hers",
+          "her",
+          "my",
+          "your"
+        ],
+        "correct": 0,
+        "explanation": "No noun after the pronoun → hers.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503083",
+        "activityBook": true
+      },
+      {
+        "id": 55300102,
+        "lessonId": 503084,
+        "page": 107,
+        "question": "Where can you buy bread and cakes?",
+        "options": [
+          "bakery",
+          "butcher's",
+          "pharmacy",
+          "park"
+        ],
+        "correct": 0,
+        "explanation": "At the bakery.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503084",
+        "activityBook": true
+      }
+    ]
+  },
+  "50309": {
+    "title": "Transcripts, Dictionary & Spelling Tests",
+    "questions": [
+      {
+        "id": 55300103,
+        "lessonId": 503091,
+        "page": 110,
+        "question": "Which track introduces Dima naming 8 countries?",
+        "options": [
+          "Track 2",
+          "Track 8",
+          "Track 15",
+          "Track 100"
+        ],
+        "correct": 0,
+        "explanation": "Track 2 is the very first listening track of Unit 1.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503091"
+      },
+      {
+        "id": 55300104,
+        "lessonId": 503091,
+        "page": 110,
+        "question": "In Track 4, which country is Enzo from?",
+        "options": [
+          "Italy",
+          "Japan",
+          "France",
+          "Egypt"
+        ],
+        "correct": 0,
+        "explanation": "Enzo says: \"I'm from Italy. My flag is green, white and red.\"",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503091"
+      },
+      {
+        "id": 55300105,
+        "lessonId": 503091,
+        "page": 110,
+        "question": "In Track 4, who is from Thailand?",
+        "options": [
+          "Kanda",
+          "Dalia",
+          "Peter",
+          "Chloe"
+        ],
+        "correct": 0,
+        "explanation": "Kanda is from Thailand.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503091"
+      },
+      {
+        "id": 55300106,
+        "lessonId": 503091,
+        "page": 110,
+        "question": "What is the last page of the Audio Transcripts?",
+        "options": [
+          "page 124",
+          "page 110",
+          "page 132",
+          "page 109"
+        ],
+        "correct": 0,
+        "explanation": "Transcripts cover PB p. 110–124.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503091"
+      },
+      {
+        "id": 55300107,
+        "lessonId": 503092,
+        "page": 132,
+        "question": "What does \"party\" mean in Arabic (PB p. 132)?",
+        "options": [
+          "حفلة",
+          "سباق",
+          "فصل",
+          "هدية"
+        ],
+        "correct": 0,
+        "explanation": "PB p. 132: party = حفلة.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503092"
+      },
+      {
+        "id": 55300108,
+        "lessonId": 503092,
+        "page": 132,
+        "question": "What does \"race\" mean in Arabic (PB p. 132)?",
+        "options": [
+          "سباق",
+          "حفلة",
+          "مطار",
+          "شاطئ"
+        ],
+        "correct": 0,
+        "explanation": "PB p. 132: race = سباق.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503092"
+      },
+      {
+        "id": 55300109,
+        "lessonId": 503092,
+        "page": 125,
+        "question": "What does \"capital\" mean?",
+        "options": [
+          "عاصمة",
+          "دولة",
+          "علم",
+          "لغة"
+        ],
+        "correct": 0,
+        "explanation": "capital = عاصمة.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503092"
+      },
+      {
+        "id": 55300110,
+        "lessonId": 503092,
+        "page": 125,
+        "question": "What does \"souvenir\" mean?",
+        "options": [
+          "هدية تذكارية",
+          "حقيبة سفر",
+          "بطاقة طائرة",
+          "مخبز"
+        ],
+        "correct": 0,
+        "explanation": "souvenir = هدية تذكارية.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503092"
+      },
+      {
+        "id": 55300111,
+        "lessonId": 503092,
+        "page": 108,
+        "question": "How many spelling word spaces are there for each unit on AB p. 108?",
+        "options": [
+          "4",
+          "2",
+          "6",
+          "10"
+        ],
+        "correct": 0,
+        "explanation": "Each unit box (1, 2, 3, 5, 6, 7) has 4 numbered lines.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503092",
+        "activityBook": true
+      },
+      {
+        "id": 55300112,
+        "lessonId": 503092,
+        "page": 108,
+        "question": "Which two revision units are NOT included as separate boxes on AB p. 108?",
+        "options": [
+          "Unit 4 and Unit 8",
+          "Unit 1 and Unit 2",
+          "Unit 5 and Unit 6",
+          "Unit 3 and Unit 7"
+        ],
+        "correct": 0,
+        "explanation": "Only main Units 1, 2, 3, 5, 6, and 7 have boxes.",
+        "difficulty": "easy",
+        "source": "bank",
+        "topic": "Lesson 503092",
+        "activityBook": true
+      }
+    ]
+  }
+}
+});
+Object.assign(window.LESSON_PRACTICE, {
+  "503001": [
+    503,
+    1,
+    "Which unit includes \"Book Map & Course Overview\"?",
+    "Introduction & Book Map",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "التعرّف على مكونات منهج English for Iraq للصف الخامس الابتدائي (الطبعة المنقحة 2024) وخارطة الوحدات الثماني. (PB p. 1)."
+  ],
+  "503011": [
+    503,
+    6,
+    "Which unit includes \"I'm from ...\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "تعلّم أسماء 8 دول (Iraq, England, France, Italy, Egypt, Turkey, Japan, Thailand) والتعريف بالنفس. (PB p. 6)."
+  ],
+  "503012": [
+    503,
+    8,
+    "Which unit includes \"This is my flag.\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "وصف ألوان الأعلام والتعرّف على الشخصيات وبلدانها. (PB p. 8)."
+  ],
+  "503013": [
+    503,
+    10,
+    "Which unit includes \"My nationality\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "التحويل بين الدولة والجنسية واستخدام السؤال: What nationality are you? (PB p. 10)."
+  ],
+  "503014": [
+    503,
+    12,
+    "Which unit includes \"Where's it from?\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "السؤال عن منشأ الأشياء والحيوانات والأطعمة (pandas, elephants, curry, kangaroo). (PB p. 12)."
+  ],
+  "503015": [
+    503,
+    14,
+    "Which unit includes \"Learning English\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "التعبير عن أسباب تعلم اللغة الإنجليزية باستخدام (I want to learn English because ...). (PB p. 14)."
+  ],
+  "503016": [
+    503,
+    16,
+    "Which unit includes \"My Magazine: Country information file\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "قراءة نص عن إنجلترا (لندن) ولبنان/دول أخرى واستخراج المعلومات الجغرافية. (PB p. 16)."
+  ],
+  "503017": [
+    503,
+    18,
+    "Which unit includes \"Check my understanding\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "أسئلة الفهم على نص ملف معلومات الدول ومراجعة قواعد الوحدة الأولى. (PB p. 18)."
+  ],
+  "503018": [
+    503,
+    20,
+    "Which unit includes \"Let's sing!\"?",
+    "Unit 1: Where are you from?",
+    "Unit 7: Seasons and holidays",
+    "Unit 4: Revision",
+    "نشيد الوحدة الأولى \"Let's be friends!\" وتصميم ملصق الدولة (Country Poster). (PB p. 20)."
+  ],
+  "503021": [
+    503,
+    22,
+    "Which unit includes \"About time\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة الوقت بالساعة الرقمية واستخدام حرف الجر (at) مع الوقت. (PB p. 22)."
+  ],
+  "503022": [
+    503,
+    24,
+    "Which unit includes \"Mr Hadi's day\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "وصف روتين حارس حديقة الحيوانات باستخدام المضارع البسيط مع (he / she). (PB p. 24)."
+  ],
+  "503023": [
+    503,
+    26,
+    "Which unit includes \"Things we do every day\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "الأعمال المنزلية والأنشطة اليومية وأيام الأسبوع (on Tuesday). (PB p. 26)."
+  ],
+  "503024": [
+    503,
+    28,
+    "Which unit includes \"What's it like?\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "وصف الحيوانات باستخدام الصفات (dangerous, friendly, playful, gentle, intelligent, lazy, greedy, brave, fast). (PB p. 28)."
+  ],
+  "503025": [
+    503,
+    30,
+    "Which unit includes \"Thinking about animals\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "التفكير في قدرات الحيوانات وتصنيفها (can / can't، الصفات). (PB p. 30)."
+  ],
+  "503026": [
+    503,
+    32,
+    "Which unit includes \"My Magazine: Insects in our life\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة نص عن الحشرات المفيدة والضارة (butterflies, bees, ants, flies, ladybirds, spider). (PB p. 32)."
+  ],
+  "503027": [
+    503,
+    34,
+    "Which unit includes \"Check my understanding\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "تصحيح الجمل غير الدقيقة حول نص الحشرات ومراجعة المضارع البسيط. (PB p. 34)."
+  ],
+  "503028": [
+    503,
+    36,
+    "Which unit includes \"Let's read!\"?",
+    "Unit 2: Routines and animals",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة القصة القصيرة: المسابقة (The competition) وفهم المهارات (good at fixing things). (PB p. 36)."
+  ],
+  "503031": [
+    503,
+    38,
+    "Which unit includes \"Sports I like\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "التعرّف على أسماء 10 رياضات والتعبير عن الرياضة المفضلة. (PB p. 38)."
+  ],
+  "503032": [
+    503,
+    40,
+    "Which unit includes \"Play or go or do?\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "الاستخدام الصحيح لأفعال الرياضة الثلاثة: play و go و do. (PB p. 40)."
+  ],
+  "503033": [
+    503,
+    42,
+    "Which unit includes \"How often do you ...?\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "استخدام ظروف التكرار (always, often, sometimes, never) وعبارات العدد (once, twice, three times). (PB p. 42)."
+  ],
+  "503034": [
+    503,
+    44,
+    "Which unit includes \"At the weekend\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "الحديث عن أنشطة عطلة نهاية الأسبوع والمستقبل القريب بـ (going to). (PB p. 44)."
+  ],
+  "503035": [
+    503,
+    46,
+    "Which unit includes \"A class survey\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة نتائج استبيان صفي باستخدام (all, most, only eight, everybody). (PB p. 46)."
+  ],
+  "503036": [
+    503,
+    48,
+    "Which unit includes \"My Magazine: Sports are great\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة أسباب ممارسة الرياضة الستة (keep healthy, make friends, learn rules, have fun, learn a new sport, play outside). (PB p. 48)."
+  ],
+  "503037": [
+    503,
+    50,
+    "Which unit includes \"Check my understanding\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "تصحيح الجمل ومراجعة أفعال الرياضة وظروف التكرار. (PB p. 50)."
+  ],
+  "503038": [
+    503,
+    52,
+    "Which unit includes \"Let's play!\"?",
+    "Unit 3: Sports",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "لعبة المراجعة ومشروع ملصق الرياضة (Sports Poster). (PB p. 52)."
+  ],
+  "503041": [
+    503,
+    54,
+    "Which unit includes \"Revision — Nour from Jordan & animal adjectives\"?",
+    "Unit 4: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة نص نور من الأردن (عمّان، البتراء، المنسف) وجدول صفات الحيوانات. (PB p. 54)."
+  ],
+  "503042": [
+    503,
+    55,
+    "Which unit includes \"Revision — School report & pets\"?",
+    "Unit 4: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة تقرير مدرسي واستخراج أسماء الحيوانات الأليفة ومعلوماتها. (PB p. 55)."
+  ],
+  "503043": [
+    503,
+    56,
+    "Which unit includes \"Revision — Email correction\"?",
+    "Unit 4: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة رسالة إلكترونية (Email) واكتشاف وتصحيح الأخطاء اللغوية. (PB p. 56)."
+  ],
+  "503044": [
+    503,
+    57,
+    "Which unit includes \"Revision — The Faces! game\"?",
+    "Unit 4: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "لعبة Faces! لمراجعة الأسئلة والأجوبة الشفوية للوحدات 1–3. (PB p. 57)."
+  ],
+  "503051": [
+    503,
+    58,
+    "Which unit includes \"Food and drink\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "التعرّف على مفردات الطعام والشراب والسؤال عن التفضيل (Do you like...?). (PB p. 58)."
+  ],
+  "503052": [
+    503,
+    60,
+    "Which unit includes \"What can you count?\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "التمييز بين الأسماء المعدودة وغير المعدودة واستخدام العبوات (Containers). (PB p. 60)."
+  ],
+  "503053": [
+    503,
+    62,
+    "Which unit includes \"Would you like ...?\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "العرض المهذب والاختيار باستخدام (Would you like ...? / I'd prefer ...). (PB p. 62)."
+  ],
+  "503054": [
+    503,
+    64,
+    "Which unit includes \"Are you healthy?\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "التفريق بين العادات الصحية وغير الصحية في الغذاء والحركة والنوم. (PB p. 64)."
+  ],
+  "503055": [
+    503,
+    66,
+    "Which unit includes \"My lunch box\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "مقارنة محتويات صندوق الغداء واختيار الأطعمة الصحية. (PB p. 66)."
+  ],
+  "503056": [
+    503,
+    68,
+    "Which unit includes \"My Magazine: Picnic by the lake\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة قصة النزهة بجانب البحيرة (الأب، الأم، أمل، طارق). (PB p. 68)."
+  ],
+  "503057": [
+    503,
+    70,
+    "Which unit includes \"Check my understanding\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "ترتيب أحداث قصة النزهة ومراجعة قواعد الوحدة الخامسة. (PB p. 70)."
+  ],
+  "503058": [
+    503,
+    72,
+    "Which unit includes \"Let's sing!\"?",
+    "Unit 5: Food and drink",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "نشيد \"Grapes and apples\" ومشروع ملصق النزهة (Picnic Poster). (PB p. 72)."
+  ],
+  "503061": [
+    503,
+    74,
+    "Which unit includes \"In the capital city\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "أسماء المتاجر الرئيسة في المدينة (clothes shop, butcher's, shoe shop, pharmacy, bank, toy shop, bakery, fruit and vegetable stall). (PB p. 74)."
+  ],
+  "503062": [
+    503,
+    76,
+    "Which unit includes \"Excuse me. Where's ...?\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "السؤال عن المكان وإعطاء الاتجاهات بحروف الجر المكانية (behind, next to, opposite, between). (PB p. 76)."
+  ],
+  "503063": [
+    503,
+    78,
+    "Which unit includes \"Helping Mum\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "الحديث عن الأماكن في الماضي باستخدام (was / were) وحروف الجر (in / on / at). (PB p. 78)."
+  ],
+  "503064": [
+    503,
+    80,
+    "Which unit includes \"At Fun City\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "ألعاب مدينة الملاهي والتعبير عن الرغبة والرفض المهذب. (PB p. 80)."
+  ],
+  "503065": [
+    503,
+    82,
+    "Which unit includes \"Souvenirs\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "مفردات الهدايا التذكارية (postcard, mug, T-shirt, key ring, baseball cap, doll). (PB p. 82)."
+  ],
+  "503066": [
+    503,
+    84,
+    "Which unit includes \"My Magazine: A fun day out\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة إعلان مدينة الألعاب (Fun City) والمقارنة بين الخيارات (first, second, third choice). (PB p. 84)."
+  ],
+  "503067": [
+    503,
+    86,
+    "Which unit includes \"Check my understanding\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "ترتيب جمل البطاقة البريدية ومراجعة حروف الجر و(was / were). (PB p. 86)."
+  ],
+  "503068": [
+    503,
+    88,
+    "Which unit includes \"The shopping list\"?",
+    "Unit 6: Where is it?",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قراءة قصة قائمة التسوق (The shopping list) وتعلّم مفردات المتاجر. (PB p. 88)."
+  ],
+  "503071": [
+    503,
+    90,
+    "Which unit includes \"The seasons\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "الفصول الأربعة وصفات الطقس والسؤال: What's the weather like in ...? (PB p. 90)."
+  ],
+  "503072": [
+    503,
+    92,
+    "Which unit includes \"Going on a summer holiday\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "الحديث عن خطط العطلة الصيفية والأماكن (mountains, marshes, beach, market). (PB p. 92)."
+  ],
+  "503073": [
+    503,
+    94,
+    "Which unit includes \"At the airport\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "مفردات السفر والمطار (flight, airport, suitcase, plane) والطقس في الماضي. (PB p. 94)."
+  ],
+  "503074": [
+    503,
+    96,
+    "Which unit includes \"Presents for everyone\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "ضمائر التملك (mine, yours, his, hers) والتمييز بينها وبين صفات التملك. (PB p. 96)."
+  ],
+  "503075": [
+    503,
+    98,
+    "Which unit includes \"Holiday weather\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "الأفعال الماضية القياسية (-ed) والشاذة لوصف الطقس وأنشطة العطلة. (PB p. 98)."
+  ],
+  "503076": [
+    503,
+    100,
+    "Which unit includes \"My Magazine: How we travel\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "وسائل النقل (by car, by train, by ferry boat, by plane, on foot). (PB p. 100)."
+  ],
+  "503077": [
+    503,
+    102,
+    "Which unit includes \"Check my understanding\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "تمارين إكمال قصة زهرة (Zahra's holiday)، ترتيب الكلمات، وتصحيح الأخطاء. (PB p. 102)."
+  ],
+  "503078": [
+    503,
+    104,
+    "Which unit includes \"Let's play!\"?",
+    "Unit 7: Seasons and holidays",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "رموز تصحيح الإنشاء (C, SP, V, WO, WW) وتصحيح فقرة \"My holiday\" في أربيل. (PB p. 104)."
+  ],
+  "503081": [
+    503,
+    106,
+    "Which unit includes \"Revision — Countable & uncountable tables\"?",
+    "Unit 8: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "مراجعة المعدود وغير المعدود، و\"Would you like...?\"، وقواعد جمع الأسماء (-s / -es / -ies). (PB p. 106)."
+  ],
+  "503082": [
+    503,
+    107,
+    "Which unit includes \"Revision — Where were they? & Ordinal numbers\"?",
+    "Unit 8: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "مراجعة الأسئلة والأجوبة بالماضي (Where was Firas...?) والأعداد الترتيبية (1st–6th). (PB p. 107)."
+  ],
+  "503083": [
+    503,
+    108,
+    "Which unit includes \"Revision — Jena's plans & Possessive pronouns\"?",
+    "Unit 8: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "مراجعة خطط جنا المستقبلية (going to) وضمائر التملك والمطابقة. (PB p. 108)."
+  ],
+  "503084": [
+    503,
+    109,
+    "Which unit includes \"Let's sing!\"?",
+    "Unit 8: Revision",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "نشيد نهاية العام ولعبة المراجعة الشاملة \"I can say more in English!\" (25 محطة). (PB p. 109)."
+  ],
+  "503091": [
+    503,
+    110,
+    "Which unit includes \"Audio Transcripts\"?",
+    "Transcripts, Dictionary & Spelling Tests",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "جميع نصوص الاستماع والمحادثات الرسمية المسجّلة للوحدات الثماني في كتاب الطالب. (PB p. 110)."
+  ],
+  "503092": [
+    503,
+    125,
+    "Which unit includes \"Your Dictionary & Spelling Tests\"?",
+    "Transcripts, Dictionary & Spelling Tests",
+    "Unit 1: Where are you from?",
+    "Unit 4: Revision",
+    "قاموس الطالب المصوّر باللغتين الإنجليزية والعربية مع صفحة اختبارات الإملاء للوحدات 1–7. (PB p. 125)."
+  ]
+});
+Object.assign(window.LESSON_QUESTION_BANK, {
+  "503001": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320001,
+        "question": "Quick check (Book Map & Course Overview): Which unit includes \"Book Map & Course Overview\"?",
+        "options": [
+          "Introduction & Book Map",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التعرّف على مكونات منهج English for Iraq للصف الخامس الابتدائي (الطبعة المنقحة 2024) وخارطة الوحدات الثماني. (PB p. 1).",
+        "difficulty": "easy",
+        "page": 1,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320002,
+        "question": "Review (Book Map & Course Overview): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 1",
+          "Page 41",
+          "Page 99",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Book Map & Course Overview (PB p. 1–5 | AB p. 1–3)\" starts on Pupil's Book page 1.",
+        "difficulty": "medium",
+        "page": 1,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503011": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320003,
+        "question": "Quick check (I'm from ...): Which unit includes \"I'm from ...\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "تعلّم أسماء 8 دول (Iraq, England, France, Italy, Egypt, Turkey, Japan, Thailand) والتعريف بالنفس. (PB p. 6).",
+        "difficulty": "easy",
+        "page": 6,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320004,
+        "question": "Review (I'm from ...): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 6",
+          "Page 46",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: I'm from ...\" starts on Pupil's Book page 6.",
+        "difficulty": "medium",
+        "page": 6,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503012": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320005,
+        "question": "Quick check (This is my flag.): Which unit includes \"This is my flag.\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "وصف ألوان الأعلام والتعرّف على الشخصيات وبلدانها. (PB p. 8).",
+        "difficulty": "easy",
+        "page": 8,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320006,
+        "question": "Review (This is my flag.): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 8",
+          "Page 48",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: This is my flag.\" starts on Pupil's Book page 8.",
+        "difficulty": "medium",
+        "page": 8,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503013": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320007,
+        "question": "Quick check (My nationality): Which unit includes \"My nationality\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التحويل بين الدولة والجنسية واستخدام السؤال: What nationality are you? (PB p. 10).",
+        "difficulty": "easy",
+        "page": 10,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320008,
+        "question": "Review (My nationality): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 10",
+          "Page 50",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: My nationality\" starts on Pupil's Book page 10.",
+        "difficulty": "medium",
+        "page": 10,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503014": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320009,
+        "question": "Quick check (Where's it from?): Which unit includes \"Where's it from?\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "السؤال عن منشأ الأشياء والحيوانات والأطعمة (pandas, elephants, curry, kangaroo). (PB p. 12).",
+        "difficulty": "easy",
+        "page": 12,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320010,
+        "question": "Review (Where's it from?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 12",
+          "Page 52",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: Where's it from?\" starts on Pupil's Book page 12.",
+        "difficulty": "medium",
+        "page": 12,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503015": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320011,
+        "question": "Quick check (Learning English): Which unit includes \"Learning English\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التعبير عن أسباب تعلم اللغة الإنجليزية باستخدام (I want to learn English because ...). (PB p. 14).",
+        "difficulty": "easy",
+        "page": 14,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320012,
+        "question": "Review (Learning English): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 14",
+          "Page 54",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 5: Learning English\" starts on Pupil's Book page 14.",
+        "difficulty": "medium",
+        "page": 14,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503016": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320013,
+        "question": "Quick check (My Magazine: Country information file): Which unit includes \"My Magazine: Country information file\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة نص عن إنجلترا (لندن) ولبنان/دول أخرى واستخراج المعلومات الجغرافية. (PB p. 16).",
+        "difficulty": "easy",
+        "page": 16,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320014,
+        "question": "Review (My Magazine: Country information file): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 16",
+          "Page 56",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 6: My Magazine: Country information file\" starts on Pupil's Book page 16.",
+        "difficulty": "medium",
+        "page": 16,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503017": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320015,
+        "question": "Quick check (Check my understanding): Which unit includes \"Check my understanding\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "أسئلة الفهم على نص ملف معلومات الدول ومراجعة قواعد الوحدة الأولى. (PB p. 18).",
+        "difficulty": "easy",
+        "page": 18,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320016,
+        "question": "Review (Check my understanding): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 18",
+          "Page 58",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 7: Check my understanding\" starts on Pupil's Book page 18.",
+        "difficulty": "medium",
+        "page": 18,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503018": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320017,
+        "question": "Quick check (Let's sing!): Which unit includes \"Let's sing!\"?",
+        "options": [
+          "Unit 1: Where are you from?",
+          "Unit 7: Seasons and holidays",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "نشيد الوحدة الأولى \"Let's be friends!\" وتصميم ملصق الدولة (Country Poster). (PB p. 20).",
+        "difficulty": "easy",
+        "page": 20,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320018,
+        "question": "Review (Let's sing!): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 20",
+          "Page 60",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 8: Let's sing!\" starts on Pupil's Book page 20.",
+        "difficulty": "medium",
+        "page": 20,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503021": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320019,
+        "question": "Quick check (About time): Which unit includes \"About time\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة الوقت بالساعة الرقمية واستخدام حرف الجر (at) مع الوقت. (PB p. 22).",
+        "difficulty": "easy",
+        "page": 22,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320020,
+        "question": "Review (About time): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 22",
+          "Page 62",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: About time\" starts on Pupil's Book page 22.",
+        "difficulty": "medium",
+        "page": 22,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503022": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320021,
+        "question": "Quick check (Mr Hadi's day): Which unit includes \"Mr Hadi's day\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "وصف روتين حارس حديقة الحيوانات باستخدام المضارع البسيط مع (he / she). (PB p. 24).",
+        "difficulty": "easy",
+        "page": 24,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320022,
+        "question": "Review (Mr Hadi's day): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 24",
+          "Page 64",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: Mr Hadi's day\" starts on Pupil's Book page 24.",
+        "difficulty": "medium",
+        "page": 24,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503023": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320023,
+        "question": "Quick check (Things we do every day): Which unit includes \"Things we do every day\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "الأعمال المنزلية والأنشطة اليومية وأيام الأسبوع (on Tuesday). (PB p. 26).",
+        "difficulty": "easy",
+        "page": 26,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320024,
+        "question": "Review (Things we do every day): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 26",
+          "Page 66",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: Things we do every day\" starts on Pupil's Book page 26.",
+        "difficulty": "medium",
+        "page": 26,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503024": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320025,
+        "question": "Quick check (What's it like?): Which unit includes \"What's it like?\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "وصف الحيوانات باستخدام الصفات (dangerous, friendly, playful, gentle, intelligent, lazy, greedy, brave, fast). (PB p. 28).",
+        "difficulty": "easy",
+        "page": 28,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320026,
+        "question": "Review (What's it like?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 28",
+          "Page 68",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: What's it like?\" starts on Pupil's Book page 28.",
+        "difficulty": "medium",
+        "page": 28,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503025": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320027,
+        "question": "Quick check (Thinking about animals): Which unit includes \"Thinking about animals\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التفكير في قدرات الحيوانات وتصنيفها (can / can't، الصفات). (PB p. 30).",
+        "difficulty": "easy",
+        "page": 30,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320028,
+        "question": "Review (Thinking about animals): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 30",
+          "Page 70",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 5: Thinking about animals\" starts on Pupil's Book page 30.",
+        "difficulty": "medium",
+        "page": 30,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503026": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320029,
+        "question": "Quick check (My Magazine: Insects in our life): Which unit includes \"My Magazine: Insects in our life\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة نص عن الحشرات المفيدة والضارة (butterflies, bees, ants, flies, ladybirds, spider). (PB p. 32).",
+        "difficulty": "easy",
+        "page": 32,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320030,
+        "question": "Review (My Magazine: Insects in our life): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 32",
+          "Page 72",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 6: My Magazine: Insects in our life\" starts on Pupil's Book page 32.",
+        "difficulty": "medium",
+        "page": 32,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503027": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320031,
+        "question": "Quick check (Check my understanding): Which unit includes \"Check my understanding\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "تصحيح الجمل غير الدقيقة حول نص الحشرات ومراجعة المضارع البسيط. (PB p. 34).",
+        "difficulty": "easy",
+        "page": 34,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320032,
+        "question": "Review (Check my understanding): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 34",
+          "Page 74",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 7: Check my understanding\" starts on Pupil's Book page 34.",
+        "difficulty": "medium",
+        "page": 34,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503028": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320033,
+        "question": "Quick check (Let's read!): Which unit includes \"Let's read!\"?",
+        "options": [
+          "Unit 2: Routines and animals",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة القصة القصيرة: المسابقة (The competition) وفهم المهارات (good at fixing things). (PB p. 36).",
+        "difficulty": "easy",
+        "page": 36,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320034,
+        "question": "Review (Let's read!): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 36",
+          "Page 76",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 8: Let's read!\" starts on Pupil's Book page 36.",
+        "difficulty": "medium",
+        "page": 36,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503031": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320035,
+        "question": "Quick check (Sports I like): Which unit includes \"Sports I like\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التعرّف على أسماء 10 رياضات والتعبير عن الرياضة المفضلة. (PB p. 38).",
+        "difficulty": "easy",
+        "page": 38,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320036,
+        "question": "Review (Sports I like): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 38",
+          "Page 78",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: Sports I like\" starts on Pupil's Book page 38.",
+        "difficulty": "medium",
+        "page": 38,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503032": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320037,
+        "question": "Quick check (Play or go or do?): Which unit includes \"Play or go or do?\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "الاستخدام الصحيح لأفعال الرياضة الثلاثة: play و go و do. (PB p. 40).",
+        "difficulty": "easy",
+        "page": 40,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320038,
+        "question": "Review (Play or go or do?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 40",
+          "Page 80",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: Play or go or do?\" starts on Pupil's Book page 40.",
+        "difficulty": "medium",
+        "page": 40,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503033": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320039,
+        "question": "Quick check (How often do you ...?): Which unit includes \"How often do you ...?\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "استخدام ظروف التكرار (always, often, sometimes, never) وعبارات العدد (once, twice, three times). (PB p. 42).",
+        "difficulty": "easy",
+        "page": 42,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320040,
+        "question": "Review (How often do you ...?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 42",
+          "Page 82",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: How often do you ...?\" starts on Pupil's Book page 42.",
+        "difficulty": "medium",
+        "page": 42,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503034": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320041,
+        "question": "Quick check (At the weekend): Which unit includes \"At the weekend\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "الحديث عن أنشطة عطلة نهاية الأسبوع والمستقبل القريب بـ (going to). (PB p. 44).",
+        "difficulty": "easy",
+        "page": 44,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320042,
+        "question": "Review (At the weekend): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 44",
+          "Page 84",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: At the weekend\" starts on Pupil's Book page 44.",
+        "difficulty": "medium",
+        "page": 44,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503035": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320043,
+        "question": "Quick check (A class survey): Which unit includes \"A class survey\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة نتائج استبيان صفي باستخدام (all, most, only eight, everybody). (PB p. 46).",
+        "difficulty": "easy",
+        "page": 46,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320044,
+        "question": "Review (A class survey): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 46",
+          "Page 86",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 5: A class survey\" starts on Pupil's Book page 46.",
+        "difficulty": "medium",
+        "page": 46,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503036": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320045,
+        "question": "Quick check (My Magazine: Sports are great): Which unit includes \"My Magazine: Sports are great\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة أسباب ممارسة الرياضة الستة (keep healthy, make friends, learn rules, have fun, learn a new sport, play outside). (PB p. 48).",
+        "difficulty": "easy",
+        "page": 48,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320046,
+        "question": "Review (My Magazine: Sports are great): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 48",
+          "Page 88",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 6: My Magazine: Sports are great\" starts on Pupil's Book page 48.",
+        "difficulty": "medium",
+        "page": 48,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503037": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320047,
+        "question": "Quick check (Check my understanding): Which unit includes \"Check my understanding\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "تصحيح الجمل ومراجعة أفعال الرياضة وظروف التكرار. (PB p. 50).",
+        "difficulty": "easy",
+        "page": 50,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320048,
+        "question": "Review (Check my understanding): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 50",
+          "Page 90",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 7: Check my understanding\" starts on Pupil's Book page 50.",
+        "difficulty": "medium",
+        "page": 50,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503038": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320049,
+        "question": "Quick check (Let's play!): Which unit includes \"Let's play!\"?",
+        "options": [
+          "Unit 3: Sports",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "لعبة المراجعة ومشروع ملصق الرياضة (Sports Poster). (PB p. 52).",
+        "difficulty": "easy",
+        "page": 52,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320050,
+        "question": "Review (Let's play!): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 52",
+          "Page 92",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 8: Let's play!\" starts on Pupil's Book page 52.",
+        "difficulty": "medium",
+        "page": 52,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503041": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320051,
+        "question": "Quick check (Revision — Nour from Jordan & animal adjectives): Which unit includes \"Revision — Nour from Jordan & animal adjectives\"?",
+        "options": [
+          "Unit 4: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة نص نور من الأردن (عمّان، البتراء، المنسف) وجدول صفات الحيوانات. (PB p. 54).",
+        "difficulty": "easy",
+        "page": 54,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320052,
+        "question": "Review (Revision — Nour from Jordan & animal adjectives): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 54",
+          "Page 94",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: Revision — Nour from Jordan & animal adjectives\" starts on Pupil's Book page 54.",
+        "difficulty": "medium",
+        "page": 54,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503042": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320053,
+        "question": "Quick check (Revision — School report & pets): Which unit includes \"Revision — School report & pets\"?",
+        "options": [
+          "Unit 4: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة تقرير مدرسي واستخراج أسماء الحيوانات الأليفة ومعلوماتها. (PB p. 55).",
+        "difficulty": "easy",
+        "page": 55,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320054,
+        "question": "Review (Revision — School report & pets): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 55",
+          "Page 95",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: Revision — School report & pets\" starts on Pupil's Book page 55.",
+        "difficulty": "medium",
+        "page": 55,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503043": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320055,
+        "question": "Quick check (Revision — Email correction): Which unit includes \"Revision — Email correction\"?",
+        "options": [
+          "Unit 4: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة رسالة إلكترونية (Email) واكتشاف وتصحيح الأخطاء اللغوية. (PB p. 56).",
+        "difficulty": "easy",
+        "page": 56,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320056,
+        "question": "Review (Revision — Email correction): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 56",
+          "Page 96",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: Revision — Email correction\" starts on Pupil's Book page 56.",
+        "difficulty": "medium",
+        "page": 56,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503044": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320057,
+        "question": "Quick check (Revision — The Faces! game): Which unit includes \"Revision — The Faces! game\"?",
+        "options": [
+          "Unit 4: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "لعبة Faces! لمراجعة الأسئلة والأجوبة الشفوية للوحدات 1–3. (PB p. 57).",
+        "difficulty": "easy",
+        "page": 57,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320058,
+        "question": "Review (Revision — The Faces! game): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 57",
+          "Page 97",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: Revision — The Faces! game\" starts on Pupil's Book page 57.",
+        "difficulty": "medium",
+        "page": 57,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503051": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320059,
+        "question": "Quick check (Food and drink): Which unit includes \"Food and drink\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التعرّف على مفردات الطعام والشراب والسؤال عن التفضيل (Do you like...?). (PB p. 58).",
+        "difficulty": "easy",
+        "page": 58,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320060,
+        "question": "Review (Food and drink): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 58",
+          "Page 98",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: Food and drink\" starts on Pupil's Book page 58.",
+        "difficulty": "medium",
+        "page": 58,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503052": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320061,
+        "question": "Quick check (What can you count?): Which unit includes \"What can you count?\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التمييز بين الأسماء المعدودة وغير المعدودة واستخدام العبوات (Containers). (PB p. 60).",
+        "difficulty": "easy",
+        "page": 60,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320062,
+        "question": "Review (What can you count?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 60",
+          "Page 100",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: What can you count?\" starts on Pupil's Book page 60.",
+        "difficulty": "medium",
+        "page": 60,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503053": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320063,
+        "question": "Quick check (Would you like ...?): Which unit includes \"Would you like ...?\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "العرض المهذب والاختيار باستخدام (Would you like ...? / I'd prefer ...). (PB p. 62).",
+        "difficulty": "easy",
+        "page": 62,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320064,
+        "question": "Review (Would you like ...?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 62",
+          "Page 102",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: Would you like ...?\" starts on Pupil's Book page 62.",
+        "difficulty": "medium",
+        "page": 62,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503054": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320065,
+        "question": "Quick check (Are you healthy?): Which unit includes \"Are you healthy?\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "التفريق بين العادات الصحية وغير الصحية في الغذاء والحركة والنوم. (PB p. 64).",
+        "difficulty": "easy",
+        "page": 64,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320066,
+        "question": "Review (Are you healthy?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 64",
+          "Page 104",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: Are you healthy?\" starts on Pupil's Book page 64.",
+        "difficulty": "medium",
+        "page": 64,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503055": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320067,
+        "question": "Quick check (My lunch box): Which unit includes \"My lunch box\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "مقارنة محتويات صندوق الغداء واختيار الأطعمة الصحية. (PB p. 66).",
+        "difficulty": "easy",
+        "page": 66,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320068,
+        "question": "Review (My lunch box): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 66",
+          "Page 106",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 5: My lunch box\" starts on Pupil's Book page 66.",
+        "difficulty": "medium",
+        "page": 66,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503056": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320069,
+        "question": "Quick check (My Magazine: Picnic by the lake): Which unit includes \"My Magazine: Picnic by the lake\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة قصة النزهة بجانب البحيرة (الأب، الأم، أمل، طارق). (PB p. 68).",
+        "difficulty": "easy",
+        "page": 68,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320070,
+        "question": "Review (My Magazine: Picnic by the lake): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 68",
+          "Page 108",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 6: My Magazine: Picnic by the lake\" starts on Pupil's Book page 68.",
+        "difficulty": "medium",
+        "page": 68,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503057": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320071,
+        "question": "Quick check (Check my understanding): Which unit includes \"Check my understanding\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "ترتيب أحداث قصة النزهة ومراجعة قواعد الوحدة الخامسة. (PB p. 70).",
+        "difficulty": "easy",
+        "page": 70,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320072,
+        "question": "Review (Check my understanding): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 70",
+          "Page 110",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 7: Check my understanding\" starts on Pupil's Book page 70.",
+        "difficulty": "medium",
+        "page": 70,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503058": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320073,
+        "question": "Quick check (Let's sing!): Which unit includes \"Let's sing!\"?",
+        "options": [
+          "Unit 5: Food and drink",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "نشيد \"Grapes and apples\" ومشروع ملصق النزهة (Picnic Poster). (PB p. 72).",
+        "difficulty": "easy",
+        "page": 72,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320074,
+        "question": "Review (Let's sing!): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 72",
+          "Page 112",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 8: Let's sing!\" starts on Pupil's Book page 72.",
+        "difficulty": "medium",
+        "page": 72,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503061": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320075,
+        "question": "Quick check (In the capital city): Which unit includes \"In the capital city\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "أسماء المتاجر الرئيسة في المدينة (clothes shop, butcher's, shoe shop, pharmacy, bank, toy shop, bakery, fruit and vegetable stall). (PB p. 74).",
+        "difficulty": "easy",
+        "page": 74,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320076,
+        "question": "Review (In the capital city): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 74",
+          "Page 114",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: In the capital city\" starts on Pupil's Book page 74.",
+        "difficulty": "medium",
+        "page": 74,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503062": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320077,
+        "question": "Quick check (Excuse me. Where's ...?): Which unit includes \"Excuse me. Where's ...?\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "السؤال عن المكان وإعطاء الاتجاهات بحروف الجر المكانية (behind, next to, opposite, between). (PB p. 76).",
+        "difficulty": "easy",
+        "page": 76,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320078,
+        "question": "Review (Excuse me. Where's ...?): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 76",
+          "Page 116",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: Excuse me. Where's ...?\" starts on Pupil's Book page 76.",
+        "difficulty": "medium",
+        "page": 76,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503063": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320079,
+        "question": "Quick check (Helping Mum): Which unit includes \"Helping Mum\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "الحديث عن الأماكن في الماضي باستخدام (was / were) وحروف الجر (in / on / at). (PB p. 78).",
+        "difficulty": "easy",
+        "page": 78,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320080,
+        "question": "Review (Helping Mum): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 78",
+          "Page 118",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: Helping Mum\" starts on Pupil's Book page 78.",
+        "difficulty": "medium",
+        "page": 78,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503064": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320081,
+        "question": "Quick check (At Fun City): Which unit includes \"At Fun City\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "ألعاب مدينة الملاهي والتعبير عن الرغبة والرفض المهذب. (PB p. 80).",
+        "difficulty": "easy",
+        "page": 80,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320082,
+        "question": "Review (At Fun City): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 80",
+          "Page 120",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: At Fun City\" starts on Pupil's Book page 80.",
+        "difficulty": "medium",
+        "page": 80,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503065": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320083,
+        "question": "Quick check (Souvenirs): Which unit includes \"Souvenirs\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "مفردات الهدايا التذكارية (postcard, mug, T-shirt, key ring, baseball cap, doll). (PB p. 82).",
+        "difficulty": "easy",
+        "page": 82,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320084,
+        "question": "Review (Souvenirs): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 82",
+          "Page 122",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 5: Souvenirs\" starts on Pupil's Book page 82.",
+        "difficulty": "medium",
+        "page": 82,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503066": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320085,
+        "question": "Quick check (My Magazine: A fun day out): Which unit includes \"My Magazine: A fun day out\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة إعلان مدينة الألعاب (Fun City) والمقارنة بين الخيارات (first, second, third choice). (PB p. 84).",
+        "difficulty": "easy",
+        "page": 84,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320086,
+        "question": "Review (My Magazine: A fun day out): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 84",
+          "Page 124",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 6: My Magazine: A fun day out\" starts on Pupil's Book page 84.",
+        "difficulty": "medium",
+        "page": 84,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503067": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320087,
+        "question": "Quick check (Check my understanding): Which unit includes \"Check my understanding\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "ترتيب جمل البطاقة البريدية ومراجعة حروف الجر و(was / were). (PB p. 86).",
+        "difficulty": "easy",
+        "page": 86,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320088,
+        "question": "Review (Check my understanding): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 86",
+          "Page 126",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 7: Check my understanding\" starts on Pupil's Book page 86.",
+        "difficulty": "medium",
+        "page": 86,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503068": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320089,
+        "question": "Quick check (The shopping list): Which unit includes \"The shopping list\"?",
+        "options": [
+          "Unit 6: Where is it?",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قراءة قصة قائمة التسوق (The shopping list) وتعلّم مفردات المتاجر. (PB p. 88).",
+        "difficulty": "easy",
+        "page": 88,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320090,
+        "question": "Review (The shopping list): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 88",
+          "Page 128",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 8: The shopping list\" starts on Pupil's Book page 88.",
+        "difficulty": "medium",
+        "page": 88,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503071": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320091,
+        "question": "Quick check (The seasons): Which unit includes \"The seasons\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "الفصول الأربعة وصفات الطقس والسؤال: What's the weather like in ...? (PB p. 90).",
+        "difficulty": "easy",
+        "page": 90,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320092,
+        "question": "Review (The seasons): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 90",
+          "Page 130",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: The seasons\" starts on Pupil's Book page 90.",
+        "difficulty": "medium",
+        "page": 90,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503072": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320093,
+        "question": "Quick check (Going on a summer holiday): Which unit includes \"Going on a summer holiday\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "الحديث عن خطط العطلة الصيفية والأماكن (mountains, marshes, beach, market). (PB p. 92).",
+        "difficulty": "easy",
+        "page": 92,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320094,
+        "question": "Review (Going on a summer holiday): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 92",
+          "Page 132",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: Going on a summer holiday\" starts on Pupil's Book page 92.",
+        "difficulty": "medium",
+        "page": 92,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503073": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320095,
+        "question": "Quick check (At the airport): Which unit includes \"At the airport\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "مفردات السفر والمطار (flight, airport, suitcase, plane) والطقس في الماضي. (PB p. 94).",
+        "difficulty": "easy",
+        "page": 94,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320096,
+        "question": "Review (At the airport): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 94",
+          "Page 134",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: At the airport\" starts on Pupil's Book page 94.",
+        "difficulty": "medium",
+        "page": 94,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503074": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320097,
+        "question": "Quick check (Presents for everyone): Which unit includes \"Presents for everyone\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "ضمائر التملك (mine, yours, his, hers) والتمييز بينها وبين صفات التملك. (PB p. 96).",
+        "difficulty": "easy",
+        "page": 96,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320098,
+        "question": "Review (Presents for everyone): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 96",
+          "Page 136",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: Presents for everyone\" starts on Pupil's Book page 96.",
+        "difficulty": "medium",
+        "page": 96,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503075": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320099,
+        "question": "Quick check (Holiday weather): Which unit includes \"Holiday weather\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "الأفعال الماضية القياسية (-ed) والشاذة لوصف الطقس وأنشطة العطلة. (PB p. 98).",
+        "difficulty": "easy",
+        "page": 98,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320100,
+        "question": "Review (Holiday weather): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 98",
+          "Page 138",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 5: Holiday weather\" starts on Pupil's Book page 98.",
+        "difficulty": "medium",
+        "page": 98,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503076": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320101,
+        "question": "Quick check (My Magazine: How we travel): Which unit includes \"My Magazine: How we travel\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "وسائل النقل (by car, by train, by ferry boat, by plane, on foot). (PB p. 100).",
+        "difficulty": "easy",
+        "page": 100,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320102,
+        "question": "Review (My Magazine: How we travel): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 100",
+          "Page 140",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 6: My Magazine: How we travel\" starts on Pupil's Book page 100.",
+        "difficulty": "medium",
+        "page": 100,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503077": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320103,
+        "question": "Quick check (Check my understanding): Which unit includes \"Check my understanding\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "تمارين إكمال قصة زهرة (Zahra's holiday)، ترتيب الكلمات، وتصحيح الأخطاء. (PB p. 102).",
+        "difficulty": "easy",
+        "page": 102,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320104,
+        "question": "Review (Check my understanding): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 102",
+          "Page 142",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 7: Check my understanding\" starts on Pupil's Book page 102.",
+        "difficulty": "medium",
+        "page": 102,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503078": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320105,
+        "question": "Quick check (Let's play!): Which unit includes \"Let's play!\"?",
+        "options": [
+          "Unit 7: Seasons and holidays",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "رموز تصحيح الإنشاء (C, SP, V, WO, WW) وتصحيح فقرة \"My holiday\" في أربيل. (PB p. 104).",
+        "difficulty": "easy",
+        "page": 104,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320106,
+        "question": "Review (Let's play!): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 104",
+          "Page 144",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 8: Let's play!\" starts on Pupil's Book page 104.",
+        "difficulty": "medium",
+        "page": 104,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503081": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320107,
+        "question": "Quick check (Revision — Countable & uncountable tables): Which unit includes \"Revision — Countable & uncountable tables\"?",
+        "options": [
+          "Unit 8: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "مراجعة المعدود وغير المعدود، و\"Would you like...?\"، وقواعد جمع الأسماء (-s / -es / -ies). (PB p. 106).",
+        "difficulty": "easy",
+        "page": 106,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320108,
+        "question": "Review (Revision — Countable & uncountable tables): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 106",
+          "Page 146",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 1: Revision — Countable & uncountable tables\" starts on Pupil's Book page 106.",
+        "difficulty": "medium",
+        "page": 106,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503082": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320109,
+        "question": "Quick check (Revision — Where were they? & Ordinal numbers): Which unit includes \"Revision — Where were they? & Ordinal numbers\"?",
+        "options": [
+          "Unit 8: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "مراجعة الأسئلة والأجوبة بالماضي (Where was Firas...?) والأعداد الترتيبية (1st–6th). (PB p. 107).",
+        "difficulty": "easy",
+        "page": 107,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320110,
+        "question": "Review (Revision — Where were they? & Ordinal numbers): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 107",
+          "Page 147",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 2: Revision — Where were they? & Ordinal numbers\" starts on Pupil's Book page 107.",
+        "difficulty": "medium",
+        "page": 107,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503083": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320111,
+        "question": "Quick check (Revision — Jena's plans & Possessive pronouns): Which unit includes \"Revision — Jena's plans & Possessive pronouns\"?",
+        "options": [
+          "Unit 8: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "مراجعة خطط جنا المستقبلية (going to) وضمائر التملك والمطابقة. (PB p. 108).",
+        "difficulty": "easy",
+        "page": 108,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320112,
+        "question": "Review (Revision — Jena's plans & Possessive pronouns): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 108",
+          "Page 148",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 3: Revision — Jena's plans & Possessive pronouns\" starts on Pupil's Book page 108.",
+        "difficulty": "medium",
+        "page": 108,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503084": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320113,
+        "question": "Quick check (Let's sing!): Which unit includes \"Let's sing!\"?",
+        "options": [
+          "Unit 8: Revision",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "نشيد نهاية العام ولعبة المراجعة الشاملة \"I can say more in English!\" (25 محطة). (PB p. 109).",
+        "difficulty": "easy",
+        "page": 109,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320114,
+        "question": "Review (Let's sing!): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 109",
+          "Page 149",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Lesson 4: Let's sing! (I can say more in English!)\" starts on Pupil's Book page 109.",
+        "difficulty": "medium",
+        "page": 109,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503091": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320115,
+        "question": "Quick check (Audio Transcripts): Which unit includes \"Audio Transcripts\"?",
+        "options": [
+          "Transcripts, Dictionary & Spelling Tests",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "جميع نصوص الاستماع والمحادثات الرسمية المسجّلة للوحدات الثماني في كتاب الطالب. (PB p. 110).",
+        "difficulty": "easy",
+        "page": 110,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320116,
+        "question": "Review (Audio Transcripts): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 110",
+          "Page 150",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Audio Transcripts (Tracks 1–100 — PB p. 110–124)\" starts on Pupil's Book page 110.",
+        "difficulty": "medium",
+        "page": 110,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "503092": {
+    "currId": 503,
+    "questions": [
+      {
+        "id": 55320117,
+        "question": "Quick check (Your Dictionary & Spelling Tests): Which unit includes \"Your Dictionary & Spelling Tests\"?",
+        "options": [
+          "Transcripts, Dictionary & Spelling Tests",
+          "Unit 1: Where are you from?",
+          "Math Grade 5",
+          "Science Grade 5"
+        ],
+        "correct": 0,
+        "explanation": "قاموس الطالب المصوّر باللغتين الإنجليزية والعربية مع صفحة اختبارات الإملاء للوحدات 1–7. (PB p. 125).",
+        "difficulty": "easy",
+        "page": 125,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55320118,
+        "question": "Review (Your Dictionary & Spelling Tests): Where is the main lesson text located in the Pupil's Book?",
+        "options": [
+          "Page 125",
+          "Page 165",
+          "Page 1",
+          "Not in the book"
+        ],
+        "correct": 0,
+        "explanation": "\"Your Dictionary & Spelling Tests (PB p. 125–132 | AB p. 108)\" starts on Pupil's Book page 125.",
+        "difficulty": "medium",
+        "page": 125,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  }
+});
+// === END G5_ENGLISH_503_QUIZ_BANK ===

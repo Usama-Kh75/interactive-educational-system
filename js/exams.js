@@ -667,6 +667,7 @@ let examsRenderToken = 0;
 
 function inferExamSubjectFromExamId(examId) {
   const id = String(examId || '').toLowerCase();
+  if (id.startsWith('g5_en_')) return 'g5_en';
   if (id.startsWith('g5_math_')) return 'g5_math';
   if (id.startsWith('g5_sci_')) return 'g5_sci';
   if (id.startsWith('bio_')) return 'bio';
@@ -879,7 +880,7 @@ function renderPastExam(examId) {
   if (!exam) return;
   currentSelectedPastExamId = exam.id;
 
-  const isEnglish = (currentExamSubjectMode === 'en');
+  const isEnglish = (currentExamSubjectMode === 'en' || currentExamSubjectMode === 'g5_en');
   const textDir = isEnglish ? 'ltr' : 'rtl';
   const textAlign = isEnglish ? 'left' : 'right';
   const fmtExam = (s) => formatPhysicsMath(s, { skipInline: isEnglish });

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img" aria-label="غلاف كتاب اللغة الإنجليزية للصف الخامس الابتدائي">
+  <defs>
+    <linearGradient id="g5EnCoverBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="50%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="g5EnAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="g5EnGlow" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#312e81" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="520" rx="22" fill="url(#g5EnCoverBg)"/>
+  <circle cx="180" cy="220" r="165" fill="url(#g5EnGlow)"/>
+  <rect x="14" y="14" width="332" height="492" rx="16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+
+  <!-- Top Badge -->
+  <rect x="38" y="34" width="284" height="34" rx="17" fill="url(#g5EnAccentGrad)"/>
+  <text x="180" y="56" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#451a03" text-anchor="middle">الصف الخامس الابتدائي • كتاب الطالب والنشاط</text>
+
+  <!-- Title -->
+  <text x="180" y="112" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle">اللغة الإنجليزية</text>
+  <rect x="96" y="128" width="168" height="5" rx="2.5" fill="#fbbf24"/>
+  <text x="180" y="159" font-family="system-ui, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#e0e7ff" text-anchor="middle">English for Iraq</text>
+  <text x="180" y="182" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#c7d2fe" text-anchor="middle">5th Primary • Revised Edition 2024</text>
+
+  <!-- Center Illustration Circle -->
+  <circle cx="180" cy="282" r="84" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <circle cx="180" cy="282" r="66" fill="#ffffff" fill-opacity="0.96"/>
+
+  <!-- Stylized English Book & Speech Bubble Icon -->
+  <g transform="translate(180, 282)">
+    <rect x="-36" y="-28" width="72" height="54" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+    <line x1="0" y1="-28" x2="0" y2="26" stroke="#4f46e5" stroke-width="2"/>
+    <text x="-18" y="4" font-family="system-ui, sans-serif" font-size="19" font-weight="900" fill="#3730a3" text-anchor="middle">A</text>
+    <text x="18" y="4" font-family="system-ui, sans-serif" font-size="19" font-weight="900" fill="#6366f1" text-anchor="middle">Z</text>
+    <circle cx="28" cy="-26" r="17" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/>
+    <text x="28" y="-21" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#fbbf24" text-anchor="middle">Hi!</text>
+    <line x1="-26" y1="14" x2="-8" y2="14" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="8" y1="14" x2="26" y2="14" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-34" y="32" width="68" height="16" rx="8" fill="#0d9488"/>
+    <text x="0" y="44" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">PB + AB</text>
+  </g>
+
+  <!-- Units Pills -->
+  <rect x="30" y="388" width="300" height="32" rx="10" fill="rgba(49,46,129,0.58)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="180" y="409" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#eef2ff" text-anchor="middle">Countries • Routines • Sports • Food • Places • Seasons</text>
+
+  <rect x="38" y="432" width="284" height="28" rx="8" fill="rgba(255,255,255,0.16)"/>
+  <text x="180" y="451" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#fef3c7" text-anchor="middle">8 وحدات • 132 + 108 صفحة • 18 لوحة SVG • 32 قاعدة</text>
+
+  <!-- Author Signature -->
+  <text x="180" y="486" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#e0e7ff" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
+</svg>

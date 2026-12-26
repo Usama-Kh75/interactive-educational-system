@@ -160,6 +160,40 @@ const REVIEW_MODAL_CONFIGS = {
     })),
     getCurriculum: () => window.G5_MATH_CURRICULUM || []
   },
+  g5_english: {
+    key: 'g5_english',
+    currId: 503,
+    icon: '📘',
+    title: 'مركز الحلول النموذجية لمراجعات الوحدات الثماني — إنجليزية الخامس الابتدائي',
+    subtitle: 'الصف الخامس الابتدائي (English for Iraq 2024 • كتاب الطالب 132 ص + كراس النشاط 108 ص • 59 درساً) • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50301,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'الوحدة',
+    theme: {
+      primary: '#4f46e5',
+      darkText: '#312e81',
+      accentText: '#4338ca',
+      lightBg: '#eef2ff',
+      softBg: '#e0e7ff',
+      border: '#a5b4fc',
+      cardBorder: '#a5b4fc',
+      solBg: '#eef2ff',
+      solText: '#312e81',
+      gradient: 'linear-gradient(135deg, #4f46e5, #6366f1)',
+      shadowRgba: 'rgba(79,70,229,0.28)'
+    },
+    getMetaList: () => (window.G5_ENGLISH_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_ENGLISH_CURRICULUM || []
+  },
   biology: {
     key: 'biology',
     currId: 11,
@@ -665,7 +699,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
 
         let qListHtml = '';
         if (ex.questions && ex.questions.length > 0) {
-          const isEnCfg = cfg.currId === 3;
+          const isEnCfg = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(cfg.currId) : (cfg.currId === 3);
           const useInlineSvg = Boolean(window.InlineDiagramEngine && window.InlineDiagramEngine.hasSubjectSupport(cfg.currId));
           const seenStaticDiagIds = new Set();
           qListHtml = ex.questions.map((qObj, qIdx) => {
@@ -882,14 +916,14 @@ function renderChapterReviewsModal() {
     return;
   }
   let sbStripHtml = '';
-  if (cfg.currId === 3 && unitSbPages.size > 0) {
+  if (((typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(cfg.currId) : (cfg.currId === 3)) && unitSbPages.size > 0) {
     const sortedSb = [...unitSbPages].sort((a, b) => a - b);
     const unitTitleAttr = escapeForAttribute(activeMeta.title || targetUnit.title || 'كتاب الطالب');
     sbStripHtml = `
       <div style="background: ${t.lightBg}; border: 1px solid ${t.border}; border-radius: 10px; padding: 0.6rem 0.85rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;">
         <strong style="font-size: 0.8rem; color: ${t.darkText}; margin-inline-end: 0.3rem;">📖 صفحات كتاب الطالب للوحدة:</strong>
         ${sortedSb.map(p => `
-          <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${p}" data-title="${unitTitleAttr}" data-book-type="student" data-curr-id="3" style="font-size: 0.72rem; padding: 0.15rem 0.45rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; border-radius: 5px; font-weight: 700;">
+          <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${p}" data-title="${unitTitleAttr}" data-book-type="student" data-curr-id="${cfg.currId}" style="font-size: 0.72rem; padding: 0.15rem 0.45rem; background: ${t.btnWhiteBg}; color: ${t.accentText}; border: 1px solid ${t.border}; border-radius: 5px; font-weight: 700;">
             ص ${p}
           </button>
         `).join('')}
@@ -1052,6 +1086,7 @@ function openCurrentModalMathBookPage() { openUnifiedReviewBookPage(); }
 function openBiologyReviewsModal(targetId = 1) { return openChapterReviewsModal('biology', targetId); }
 function openG5ScienceReviewsModal(targetId = 50101) { return openChapterReviewsModal('g5_science', targetId); }
 function openG5MathReviewsModal(targetId = 50201) { return openChapterReviewsModal('g5_math', targetId); }
+function openG5EnglishReviewsModal(targetId = 50301) { return openChapterReviewsModal('g5_english', targetId); }
 function closeBiologyReviewsModal() { closeChapterReviewsModal(); }
 function switchBiologyModalReviewChapter(id) { switchChapterReviewsItem(id); }
 function toggleAllBiologyModalSolutions() { toggleAllUnifiedReviewSolutions(); }
@@ -1231,6 +1266,40 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
     })),
     getCurriculum: () => window.G5_MATH_CURRICULUM || []
   },
+  g5_english: {
+    key: 'g5_english',
+    currId: 503,
+    icon: '📘',
+    title: 'مركز الحلول النموذجية لمراجعات الوحدات الثماني — إنجليزية الخامس الابتدائي',
+    subtitle: 'الصف الخامس الابتدائي (English for Iraq 2024 • كتاب الطالب 132 ص + كراس النشاط 108 ص • 59 درساً) • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50301,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'الوحدة',
+    theme: {
+      primary: '#4f46e5',
+      darkText: '#312e81',
+      accentText: '#4338ca',
+      lightBg: '#eef2ff',
+      softBg: '#e0e7ff',
+      border: '#a5b4fc',
+      cardBorder: '#a5b4fc',
+      solBg: '#eef2ff',
+      solText: '#312e81',
+      gradient: 'linear-gradient(135deg, #4f46e5, #6366f1)',
+      shadowRgba: 'rgba(79,70,229,0.28)'
+    },
+    getMetaList: () => (window.G5_ENGLISH_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_ENGLISH_CURRICULUM || []
+  },
   biology: {
       galleryIcon: '🔬',
       viewerIcon: '🧬',
@@ -1346,6 +1415,28 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
         ['الهندسة', 'الهندسة'],
         ['القياس', 'القياس'],
         ['الإحصاء والاحتمالات', 'الإحصاء والاحتمالات']
+      ]
+    },
+    g5_english: {
+      galleryIcon: '📘',
+      viewerIcon: '📘',
+      galleryTitle: 'أطلس المخططات والبطاقات المتجهية — إنجليزية الخامس الابتدائي',
+      gallerySubtitle: '18 لوحة متجهية تغطي الوحدات الثماني كافة (الدول، الساعة، المضارع، الرياضة، الطعام، المتاجر، الطقس، الجمع والتنقيط) • إعداد المهندس أسامة خليل هاشم',
+      viewerDefaultTitle: 'مخطط / بطاقة تعليمية — إنجليزية الخامس الابتدائي',
+      viewerSubPrefix: 'اللغة الإنجليزية للصف الخامس الابتدائي (English for Iraq 2024) • إعداد المهندس أسامة خليل هاشم',
+      summaryLabel: '💡 الخلاصة اللغوية للوحة:',
+      formulaIcon: '📘',
+      formulaLabel: 'القاعدة / الصيغة (Formula):',
+      categories: [
+        ['all', 'كل اللوحات (18)'],
+        ['Unit 1: Where are you from?', 'Unit 1'],
+        ['Unit 2: Routines and animals', 'Unit 2'],
+        ['Unit 3: Sports', 'Unit 3'],
+        ['Unit 4: Revision', 'Unit 4'],
+        ['Unit 5: Food and drink', 'Unit 5'],
+        ['Unit 6: Where is it?', 'Unit 6'],
+        ['Unit 7: Seasons and holidays', 'Unit 7'],
+        ['Unit 8: Revision', 'Unit 8']
       ]
     },
     english: {
@@ -1728,6 +1819,8 @@ function openG5ScienceDiagramModal(diagId) { return openDiagramViewerModal('g5_s
 function openAllG5ScienceDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_science', filterCat); }
 function openG5MathDiagramModal(diagId) { return openDiagramViewerModal('g5_math', diagId); }
 function openAllG5MathDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_math', filterCat); }
+function openG5EnglishDiagramModal(diagId) { return openDiagramViewerModal('g5_english', diagId); }
+function openAllG5EnglishDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_english', filterCat); }
 
 function openMathDiagramModal(diagId) { return openDiagramViewerModal('math', diagId); }
 function closeMathDiagramModal() { closeDiagramViewerModal(); }

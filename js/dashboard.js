@@ -1191,6 +1191,20 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { label: 'الرسوم والقواعد', value: '19 لوحة SVG • 36 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '124 سؤال فصل + 60 تدريباً' }
     ]
+  },
+  503: {
+    actions: [
+      { icon: '🎯', label: 'المراجعات والحلول (8 وحدات)', action: 'open-reviews-modal', arg: 'g5_english', title: 'عرض حلول مراجعات وحدات إنجليزية الخامس الابتدائي' },
+      { icon: '🎨', label: 'أطلس المخططات (18 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_english', title: 'فتح أطلس مخططات إنجليزية الخامس الابتدائي' },
+      { icon: '💡', label: 'القواعد اللغوية (32)', action: 'open-subject-grammar', arg: '503', arg2: 'g5_en', title: 'فتح بنك قواعد إنجليزية الخامس' },
+      { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '503', arg2: 'g5_en', title: 'فتح امتحانات إنجليزية الخامس الابتدائي' }
+    ],
+    metrics: [
+      { label: 'الوحدات والدروس', value: '8 وحدات + المدخل والقاموس • 59 درساً' },
+      { label: 'الكتابان المعتمدان', value: 'الطالب 132 ص + النشاط 108 ص' },
+      { label: 'المخططات والقواعد', value: '18 لوحة SVG • 32 قاعدة' },
+      { label: 'الاختبارات التفاعلية', value: '112 سؤال فصل + 59 تدريباً' }
+    ]
   }
 };
 
@@ -1416,15 +1430,16 @@ function updateGlobalSubjectContextBars(curr) {
 
   const voiceStudioBtn = document.getElementById('grammarVoiceStudioBtn');
   const focusedVoiceStudioBtn = document.getElementById('grammarFocusedVoiceStudioBtn');
+  const isEnContext = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(currIdNum) : (currIdNum === 3);
   if (voiceStudioBtn) {
-    voiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
+    voiceStudioBtn.style.display = isEnContext ? 'inline-flex' : 'none';
   }
   if (focusedVoiceStudioBtn) {
-    focusedVoiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
+    focusedVoiceStudioBtn.style.display = isEnContext ? 'inline-flex' : 'none';
   }
   const audioBar = document.getElementById('audioPlayerBar');
   if (audioBar) {
-    audioBar.style.display = (currIdNum === 3) ? 'flex' : 'none';
+    audioBar.style.display = isEnContext ? 'flex' : 'none';
   }
 
   // الامتحانات
@@ -1436,10 +1451,10 @@ function updateGlobalSubjectContextBars(curr) {
   const examsVoiceStudioBtn = document.getElementById('examsVoiceStudioBtn');
   const examsFocusedVoiceBtn = document.getElementById('examsFocusedVoiceStudioBtn');
   if (examsVoiceStudioBtn) {
-    examsVoiceStudioBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
+    examsVoiceStudioBtn.style.display = isEnContext ? 'inline-flex' : 'none';
   }
   if (examsFocusedVoiceBtn) {
-    examsFocusedVoiceBtn.style.display = (currIdNum === 3) ? 'inline-flex' : 'none';
+    examsFocusedVoiceBtn.style.display = isEnContext ? 'inline-flex' : 'none';
   }
 }
 
@@ -1767,7 +1782,7 @@ function renderPortalStage(activePortalId) {
       const isLast = Number(remembered) === id;
       const regEntry = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(id) : null;
       const defaultPage = (regEntry && regEntry.defaultBookPage) || 1;
-      const isEng = (id === 3);
+      const isEng = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(id) : (id === 3);
       const hasScanned = !regEntry || regEntry.hasScannedPages !== false;
       if (!hasScanned && regEntry) {
         return `
@@ -1878,7 +1893,8 @@ window.DailyPlanManager = (() => {
     10: { chapterId: 1001, lessonId: 10011, lessonTitle: 'الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)' },
     11: { chapterId: 1101, lessonId: 11011, lessonTitle: 'الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)' },
     501: { chapterId: 50101, lessonId: 50111, lessonTitle: 'الدرس 1: النباتات الزهرية' },
-    502: { chapterId: 50201, lessonId: 502011, lessonTitle: 'الدرس 1: الأعداد ضمن المليارات' }
+    502: { chapterId: 50201, lessonId: 502011, lessonTitle: 'الدرس 1: الأعداد ضمن المليارات' },
+    503: { chapterId: 50301, lessonId: 503011, lessonTitle: "Lesson 1: I'm from ..." }
   };
 
   function resolveStarterLessonFromCurriculum(currId, seed, fallbackId, fallbackTitle) {
@@ -2168,7 +2184,7 @@ window.DailyPlanManager = (() => {
       if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
         preferredOrder.push(Number(appData.currentCurriculumId));
       }
-      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502].forEach((id) => preferredOrder.push(id));
+      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503].forEach((id) => preferredOrder.push(id));
     }
 
     const gradeSubjectIds = new Set(getRegistrySubjects().map((s) => Number(s.id)));

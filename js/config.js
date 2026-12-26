@@ -32,12 +32,12 @@ const GRADE_REGISTRY = Object.freeze([
     fullName: 'الصف الخامس الابتدائي',
     stageLabel: 'المرحلة الابتدائية',
     icon: '🌱',
-    statusBadge: 'العلوم والرياضيات مكتملان',
+    statusBadge: 'العلوم والرياضيات والإنجليزية مكتملة',
     isPilot: false,
     defaultCurriculumId: 501,
     defaultGrammarMode: 'g5_sci',
     defaultExamMode: 'g5_sci',
-    description: 'توسعة الصف الخامس الابتدائي — كتابا العلوم (200 صفحة) والرياضيات بكتابيه (198 + 54 صفحة) مكتملان 100% مع عزل كامل لنتائج الثاني المتوسط.',
+    description: 'توسعة الصف الخامس الابتدائي — كتب العلوم (200 ص) والرياضيات بكتابيه (198 + 54 ص) والإنجليزية بكتابيه (132 + 108 ص) مكتملة 100% مع عزل كامل لنتائج الثاني المتوسط.',
     colors: {
       accent: '#059669',
       soft: '#ecfdf5',
@@ -1122,6 +1122,105 @@ const SUBJECT_REGISTRY = Object.freeze([
       modelsCount: 5
     },
     flashcards: { promptStyle: 'concept', approxCards: '280+' }
+  },
+  {
+    id: 503,
+    gradeId: 'g5',
+    hasScannedPages: true,
+    key: 'g5_english',
+    aliases: ['503', 'g5_en', 'g5_english', 'english_g5'],
+    grammarMode: 'g5_en',
+    examMode: 'g5_en',
+    examBtnId: 'btnExamSubjectG5En',
+    navBtnClass: 'g5en-btn',
+    curriculaTabId: 503,
+    curriculaTabClass: 'g5-english',
+    isPrimaryGroup: true,
+    isEnglish: true,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'اللغة الإنجليزية - الخامس الابتدائي (English for Iraq — كتاب الطالب والنشاط)',
+    subject: 'English',
+    shortName: 'إنجليزية الخامس',
+    compactLabel: 'إنجليزية خ5',
+    navLabel: 'إنجليزية الخامس الابتدائي',
+    tabLabel: 'اللغة الإنجليزية',
+    quizLabel: 'اللغة الإنجليزية - الخامس الابتدائي',
+    quizOptionLabel: '📘 اللغة الإنجليزية - الخامس الابتدائي (112 سؤالاً)',
+    searchOptionLabel: '📘 إنجليزية الخامس الابتدائي',
+    studyOptionLabel: '📘 اللغة الإنجليزية (الخامس الابتدائي)',
+    libraryOptionLabel: '📘 كتاب English for Iraq - الخامس الابتدائي (132 + 108 ص)',
+    auditName: 'اللغة الإنجليزية - الخامس الابتدائي (بكتابيه)',
+    auditShortName: 'إنجليزية الخامس',
+    flashcardsName: 'إنجليزية الخامس',
+    showcaseTitle: 'اللغة الإنجليزية - الصف الخامس الابتدائي (Pupil\'s Book & Activity Book)',
+    bookName: "كتاب الطالب (English for Iraq — 5th Primary)",
+    activityBookName: 'كراس النشاط (Activity Book — 5th Primary)',
+    studyBookLabel: "كتاب الطالب (Pupil's Book)",
+    grade: 'الخامس الابتدائي',
+    status: 'complete',
+    icon: '📘',
+    groupIcon: '📘',
+    diagramIcon: '📘',
+    quickBadge: 'كتابان',
+    tabBadge: '8 وحدات',
+    quickSummary: '8 وحدات • 59 درساً • 132+108 صفحة',
+    gradeBadge: 'الصف الخامس الابتدائي • English for Iraq 2024',
+    metaBadge: '8 وحدات • 59 درساً • 132+108 ص • 18 لوحة SVG',
+    coverSrc: './book_images/g5/english/page_1.webp',
+    fallbackCoverSrc: './icons/g5-english-cover.svg',
+    coverAlt: 'غلاف اللغة الإنجليزية للصف الخامس الابتدائي',
+    coverPagesText: '132 + 108 صفحة',
+    colors: {
+      accent: '#4f46e5',
+      accentText: '#4338ca',
+      accentDark: '#312e81',
+      soft: '#eef2ff',
+      border: '#a5b4fc',
+      tabBadgeBg: '#e0e7ff',
+      tabBadgeText: '#3730a3'
+    },
+    image_folder: 'g5/english',
+    activity_image_folder: 'g5/english_activity',
+    defaultBookPage: 6,
+    defaultBookType: 'student',
+    pagesCount: 132,
+    activityPagesCount: 108,
+    actualDiskImages: 240,
+    description: 'المنهج الرسمي الكامل للغة الإنجليزية للصف الخامس الابتدائي (الطبعة المنقحة 2024) بكتابيه: كتاب الطالب (132 ص) وكراس النشاط (108 ص) — المدخل + 8 وحدات + النصوص والقاموس، 59 درساً، 18 لوحة SVG، 32 قاعدة، تلميحات 100%، و112 سؤال فصل.',
+    showcaseDescription: 'منهاج تفاعلي متكامل لكتاب الطالب وكراس النشاط (English for Iraq — 5th Primary) مع القراءة الصوتية للقطع والصفحات، 32 قاعدة لغوية ثنائية اللغة، 18 لوحة SVG، و5 نماذج امتحانات شاملة.',
+    scripts: ['curriculum_data_g5_english.js'],
+    globalKey: 'G5_ENGLISH_CURRICULUM',
+    rulesKey: 'G5_ENGLISH_RULES',
+    examsGlobalKey: 'G5_ENGLISH_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_g5_english.js',
+    diagramsGlobalKey: 'G5_ENGLISH_DIAGRAMS',
+    diagramsLabel: 'مخططات وبطاقات إنجليزية الخامس الابتدائي',
+    topicCardsKey: null,
+    metaChaptersCount: 10,
+    metaLessonsCount: 59,
+    metaRulesCount: 32,
+    grammar: {
+      btnLabel: '📘 إنجليزية الخامس (32)',
+      switcherLabel: '📘 إنجليزية الخامس (32)',
+      cardBadge: '32 قاعدة',
+      cardMeta: 'الوحدات الثماني كاملة (ثنائي اللغة)',
+      cardTitle: 'إنجليزية الخامس الابتدائي',
+      sectionTitle: '📘 بنك قواعد اللغة الإنجليزية — الصف الخامس الابتدائي (32 قاعدة)',
+      sectionSubtitle: 'شرح مبسط وثنائي اللغة لقواعد ومفردات ووظائف الوحدات الثماني كافة مع أمثلة منطوقة.',
+      searchPlaceholder: 'ابحث في قواعد إنجليزية الخامس (مثلاً: nationalities, time, play, some, was, past, mine)...'
+    },
+    exams: {
+      btnLabel: '📘 إنجليزية الخامس (5 نماذج شاملة)',
+      switcherLabel: '📘 إنجليزية الخامس (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: '5 نماذج امتحانات + 112 سؤال فصل تفاعلي',
+      cardTitle: 'إنجليزية الخامس الابتدائي',
+      focusedTitle: '📘 مركز امتحانات إنجليزية الخامس الابتدائي',
+      modelsCount: 5
+    },
+    flashcards: { promptStyle: 'english', approxCards: '260+' }
   }
 ]);
 
@@ -1350,7 +1449,8 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
     chemistry: 'CHEMISTRY',
     biology: 'BIOLOGY',
     g5_science: 'G5_SCIENCE',
-    g5_math: 'G5_MATH'
+    g5_math: 'G5_MATH',
+    g5_english: 'G5_ENGLISH'
   };
   const prefix = prefixMap[rawKey];
   if (!prefix || typeof window === 'undefined') return null;
@@ -1363,10 +1463,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.1.0';
-const CURRENT_VERSION_LABEL = 'v8.1.0';
-const CURRENT_FEATURES_VERSION = '8.1.0';
-const SYSTEM_VERSION = 'v8.1.0';
+const CURRENT_VERSION = '8.2.0';
+const CURRENT_VERSION_LABEL = 'v8.2.0';
+const CURRENT_FEATURES_VERSION = '8.2.0';
+const SYSTEM_VERSION = 'v8.2.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

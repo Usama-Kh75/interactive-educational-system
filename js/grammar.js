@@ -103,10 +103,10 @@ async function renderGrammarRules() {
   const focusedSearchInput = document.getElementById('grammarFocusedSearchInput');
   const focusedVoiceBtn = document.getElementById('grammarFocusedVoiceStudioBtn');
   if (voiceStudioBtn) {
-    voiceStudioBtn.style.display = (currentMode === 'en') ? 'inline-flex' : 'none';
+    voiceStudioBtn.style.display = (currentMode === 'en' || currentMode === 'g5_en') ? 'inline-flex' : 'none';
   }
   if (focusedVoiceBtn) {
-    focusedVoiceBtn.style.display = (currentMode === 'en') ? 'inline-flex' : 'none';
+    focusedVoiceBtn.style.display = (currentMode === 'en' || currentMode === 'g5_en') ? 'inline-flex' : 'none';
   }
   if (focusedSearchInput && searchInput && focusedSearchInput.value !== searchInput.value) {
     focusedSearchInput.value = searchInput.value;
@@ -138,6 +138,74 @@ async function renderGrammarRules() {
       return;
     }
     container.innerHTML = '';
+  }
+
+  if (currentMode === 'g5_en') {
+    const g5EnRules = window.G5_ENGLISH_RULES || [];
+    const search = ((document.getElementById('grammarSearchInput') && document.getElementById('grammarSearchInput').value) || '').toLowerCase().trim();
+    const filteredG5E = g5EnRules.filter(r => {
+      let matchesFilter = true;
+      if (currentActiveGrammarFilter === 'all') matchesFilter = true;
+      else matchesFilter = r.category === currentActiveGrammarFilter;
+      return matchesFilter && matchesGrammarRuleSearch(r, search);
+    });
+
+    const filtersContainer = document.getElementById('grammarUnitFilters');
+    if (filtersContainer) {
+      filtersContainer.innerHTML = `
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'all' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="all">كل القواعد (${g5EnRules.length})</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'Unit 1' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="Unit 1">Unit 1</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'Unit 2' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="Unit 2">Unit 2</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'Unit 3' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="Unit 3">Unit 3</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'Unit 5' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="Unit 5">Unit 5</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'Unit 6' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="Unit 6">Unit 6</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'Unit 7' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="Unit 7">Unit 7</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'Unit 8' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="Unit 8">Unit 8</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="g5_english" style="background: #4f46e5; color: #ffffff; font-weight: 800; border: none; margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 أطلس المخططات (18)</button>
+      `;
+    }
+
+    if (filteredG5E.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'grid-column: 1/-1; text-align: center; color: var(--slate-400); padding: 3rem;';
+      empty.innerText = 'لا توجد قواعد مطابقة للبحث أو الوحدة المحددة.';
+      container.appendChild(empty);
+      return;
+    }
+
+    filteredG5E.forEach(rule => {
+      const card = document.createElement('div');
+      card.className = 'grammar-card';
+      card.style.cssText = 'background: white; border: 1px solid var(--slate-200); border-right: 4px solid #4f46e5; border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;';
+      const examplesHtml = (rule.examples || []).map(ex => `
+        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 0.55rem 0.75rem; margin-top: 0.4rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span dir="ltr" style="font-weight:800; color:#312e81; font-size:0.86rem;">${escapeHtml(ex.en || '')}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="speak-snippet" data-text="${escapeForAttribute(ex.en || '')}" data-lang="en" title="استمع للمثال" style="padding:0.15rem 0.4rem; font-size:0.75rem;">🔊</button>
+          </div>
+          <div style="font-size:0.78rem; color:#475569; margin-top:0.2rem;">${escapeHtml(ex.ar || '')}</div>
+        </div>
+      `).join('');
+      card.innerHTML = `
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
+            <span style="background: #eef2ff; color: #3730a3; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #a5b4fc;">${escapeHtml(rule.category)}</span>
+            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">English for Iraq • G5</span>
+          </div>
+          <h3 style="font-size: 1.02rem; font-weight: 900; color: #312e81; margin-bottom: 0.45rem;">${escapeHtml(rule.title)}</h3>
+          ${rule.formula ? `<div dir="ltr" style="font-size: 0.8rem; font-weight: 800; color: #4338ca; background: #f8fafc; border: 1px solid #c7d2fe; border-radius: 7px; padding: 0.4rem 0.65rem; margin-bottom: 0.55rem; text-align: left;">${escapeHtml(rule.formula)}</div>` : ''}
+          <p style="font-size: 0.84rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.55rem; background: #f8fafc; padding: 0.55rem 0.8rem; border-radius: 8px;">${escapeHtml(rule.summary)}</p>
+          <div style="font-size: 0.8rem; color: var(--slate-600); line-height: 1.6; white-space: pre-line; background: #ffffff; border: 1px dashed #cbd5e1; padding: 0.65rem; border-radius: 8px;">${escapeHtml(rule.details)}</div>
+          ${examplesHtml}
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; font-size: 0.72rem; color: #4338ca; font-weight: 700;">
+          <span>📘 اللغة الإنجليزية — الخامس الابتدائي</span>
+          <span>إعداد المهندس أسامة خليل هاشم</span>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    return;
   }
 
   if (currentMode === 'g5_math') {

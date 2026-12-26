@@ -102,7 +102,7 @@ function setStudyEnglishBookFilter(mode) {
 
 function syncStudyTreeSearchControls(currId) {
   const hasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(currId) : (Number(currId) === 3);
-  const isEn = Number(currId) === 3;
+  const isEn = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(currId) : (Number(currId) === 3);
   const enBar = document.getElementById('studyEnglishBookFilter');
   if (enBar) {
     enBar.style.display = hasDual ? 'flex' : 'none';
@@ -907,6 +907,12 @@ async function renderCurrentLessonContent(currId, chapters) {
         📐 ص ${studentPageText}
       </span>
     `;
+  } else if (currId === 503) {
+    bookCoordHtml = `
+      <span class="coord-badge student-book" id="breadcrumbStudentBookPage" style="background: #eef2ff; color: #3730a3; border-color: #a5b4fc;">
+        📘 p. ${studentPageText}
+      </span>
+    `;
   } else {
     bookCoordHtml = `
       <span class="coord-badge student-book" id="breadcrumbStudentBookPage">
@@ -992,6 +998,11 @@ async function renderCurrentLessonContent(currId, chapters) {
           ${(appData.currentCurriculumId === 502 && window.getG5MathDiagramsForLesson && window.getG5MathDiagramsForLesson(activeLesson.id).length > 0) ? `
             <button type="button" class="btn btn-sm" id="toggleG5MathDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5MathDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #2563eb; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(37,99,235,0.3);">
               📐 الرسم التوضيحي
+            </button>
+          ` : ''}
+          ${(appData.currentCurriculumId === 503 && window.getG5EnglishDiagramsForLesson && window.getG5EnglishDiagramsForLesson(activeLesson.id).length > 0) ? `
+            <button type="button" class="btn btn-sm" id="toggleG5EnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5EnglishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
+              📘 المخطط اللغوي
             </button>
           ` : ''}
           ${((window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) || (!window.InteractiveAnatomyEngine && window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id))) ? `
@@ -1349,6 +1360,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         window.ENGLISH_DIAGRAMS,
         window.G5_SCIENCE_DIAGRAMS,
         window.G5_MATH_DIAGRAMS,
+        window.G5_ENGLISH_DIAGRAMS,
         window.BIOLOGY_DIAGRAMS,
         window.CHEMISTRY_DIAGRAMS,
         window.MATH_DIAGRAMS,
@@ -1367,13 +1379,16 @@ async function renderCurrentLessonContent(currId, chapters) {
         const isEnDiag = did.startsWith('diag_en_') || cid === 3;
         const isG5SciDiag = did.startsWith('diag_g5_sci_') || cid === 501;
         const isG5MathDiag = did.startsWith('diag_g5_math_') || cid === 502;
+        const isG5EnDiag = did.startsWith('diag_g5_en_') || cid === 503;
         const isSocDiag = did.startsWith('diag_soc_') || cid === 9;
         const isIsDiag = did.startsWith('diag_is_') || cid === 6;
         const isArDiag = did.startsWith('diag_ar_') || cid === 4 || cid === 5;
         const isBioDiag = did.startsWith('diag_bio_') || cid === 11;
         const isMathDiag = did.startsWith('diag_math_') || cid === 8;
         const isPhysicsDiag = did.startsWith('diag_phy_') || cid === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === did));
-        const themeCfg = isG5MathDiag
+        const themeCfg = isG5EnDiag
+          ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#312e81', icon: '📘', diagTypeLabel: 'مخطط لغوي — إنجليزية الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة اللغوية للوحة: ', openSubject: 'g5_english' }
+          : isG5MathDiag
           ? { borderCol: '#2563eb', bgLight: '#eff6ff', textDark: '#1e3a8a', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية — رياضيات الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة الرياضية للوحة: ', openSubject: 'g5_math' }
           : isG5SciDiag
           ? { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🌱', diagTypeLabel: 'لوحة توضيحية — علوم الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة العلمية للوحة: ', openSubject: 'g5_science' }
@@ -1747,14 +1762,15 @@ function renderDigitalLibraryPage(lessonTitle = '') {
     if (audioPlayer.isPlaying) audioPlayer.stop();
     currentPageAudioText = '';
   } else {
+    const audioCurrId = Number(currentModalBookCurrId || 3);
     if (listenBtn) listenBtn.style.display = 'inline-flex';
-    if (CurriculumLoader.isCurriculumLoaded(3)) {
-      currentPageAudioText = extractEnglishBookPageAudioText(pageNum);
+    if (CurriculumLoader.isCurriculumLoaded(audioCurrId)) {
+      currentPageAudioText = extractEnglishBookPageAudioText(pageNum, audioCurrId);
     } else {
       currentPageAudioText = '';
-      CurriculumLoader.ensureCurriculumLoaded(3, { silent: true }).then((ok) => {
-        if (ok && currentModalBookCurrId === 3 && currentModalBookPage === pageNum) {
-          currentPageAudioText = extractEnglishBookPageAudioText(pageNum);
+      CurriculumLoader.ensureCurriculumLoaded(audioCurrId, { silent: true }).then((ok) => {
+        if (ok && Number(currentModalBookCurrId) === audioCurrId && currentModalBookPage === pageNum) {
+          currentPageAudioText = extractEnglishBookPageAudioText(pageNum, audioCurrId);
         }
       });
     }
@@ -1762,9 +1778,10 @@ function renderDigitalLibraryPage(lessonTitle = '') {
   }
 }
 
-function extractEnglishBookPageAudioText(pageNum) {
+function extractEnglishBookPageAudioText(pageNum, targetCurrId = null) {
   let pageText = '';
-  const currObj = (appData.curriculums || []).find(c => c.id === 3) || { id: 3 };
+  const cid = Number(targetCurrId || currentModalBookCurrId || 3);
+  const currObj = (appData.curriculums || []).find(c => Number(c.id) === cid) || { id: cid };
   const activeChapters = getCurriculumChapters(currObj);
   for (const ch of activeChapters) {
     for (const l of (ch.lessons || [ch])) {
@@ -1772,7 +1789,7 @@ function extractEnglishBookPageAudioText(pageNum) {
         const pageChunks = l.chunks.filter(c =>
           !(c.is_activity_book || c.activity_book) &&
           !c.hide_text_when_exercises &&
-          (c.page_number || c.page) === pageNum
+          ((c.page_number || c.page) === pageNum || (Array.isArray(c.pages) && c.pages.includes(pageNum)))
         );
         if (pageChunks.length > 0) {
           pageText = pageChunks.map(c => getEnglishChunkReadableText(c)).filter(Boolean).join('\n\n');
@@ -1867,7 +1884,7 @@ function updateBookPageAudioUI(isPlaying) {
 
   if (!listenBtn) return;
 
-  const isEn = (currentModalBookCurrId === 3);
+  const isEn = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(currentModalBookCurrId) : (Number(currentModalBookCurrId) === 3);
   if (!isEn) {
     listenBtn.style.display = 'none';
     if (stopBtn) stopBtn.style.display = 'none';
@@ -1897,22 +1914,23 @@ function updateBookPageAudioUI(isPlaying) {
 }
 
 async function toggleBookPageAudio() {
-  if (currentModalBookCurrId !== 3) return;
+  const modalCid = Number(currentModalBookCurrId || 0);
+  const isModalEn = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(modalCid) : (modalCid === 3);
+  if (!isModalEn) return;
   if (audioPlayer.isPlaying && !audioPlayer.isPaused) {
     audioPlayer.pause();
   } else if (audioPlayer.isPaused) {
     audioPlayer.resume();
   } else {
-    if (!CurriculumLoader.isCurriculumLoaded(3)) {
-      await CurriculumLoader.ensureCurriculumLoaded(3);
-      currentPageAudioText = extractEnglishBookPageAudioText(currentModalBookPage);
+    if (!CurriculumLoader.isCurriculumLoaded(modalCid)) {
+      await CurriculumLoader.ensureCurriculumLoaded(modalCid);
+      currentPageAudioText = extractEnglishBookPageAudioText(currentModalBookPage, modalCid);
     } else if (!currentPageAudioText) {
-      currentPageAudioText = extractEnglishBookPageAudioText(currentModalBookPage);
+      currentPageAudioText = extractEnglishBookPageAudioText(currentModalBookPage, modalCid);
     }
     if (currentPageAudioText && currentPageAudioText.trim()) {
       audioPlayer.stop();
-      const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId);
-      const isEn = curr ? (curr.id === 3 || curr.subject === 'English') : /[a-zA-Z]{3,}/.test(currentPageAudioText);
+      const isEn = isModalEn || /[a-zA-Z]{3,}/.test(currentPageAudioText);
       audioPlayer.speakSmart(currentPageAudioText, isEn ? 'en' : 'ar', () => {
         updateBookPageAudioUI(false);
       });
@@ -2100,6 +2118,7 @@ function initAiChatPanelState() {
 function getStudyDiagramsForLessonByCurr(currId, lessonId) {
   const cid = Number(currId);
   if (cid === 3 && window.getEnglishDiagramsForLesson) return window.getEnglishDiagramsForLesson(lessonId) || [];
+  if (cid === 503 && window.getG5EnglishDiagramsForLesson) return window.getG5EnglishDiagramsForLesson(lessonId) || [];
   if ((cid === 4 || cid === 5) && window.getArabicDiagramsForLesson) return window.getArabicDiagramsForLesson(lessonId) || [];
   if (cid === 6 && window.getIslamicDiagramsForLesson) return window.getIslamicDiagramsForLesson(lessonId) || [];
   if (cid === 7 && window.getPhysicsDiagram) {
@@ -2147,7 +2166,7 @@ function renderGalleryDiagramCardsHtml(list, cfg) {
           <div style="background: #f8fafc; border: 1px solid ${cfg.borderSoft}; border-radius: 6px; padding: 0.4rem 0.75rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
             <span style="font-size: 1rem;">${cfg.icon}</span>
             <strong style="font-size: 0.82rem; color: ${cfg.dark};">${cfg.formulaLabel}:</strong>
-            <span dir="${(Number(diag.currId) === 3) ? 'ltr' : 'rtl'}" style="font-size: 0.82rem; font-weight: 800; color: ${cfg.dark};">${escapeHtml(diag.formula)}</span>
+            <span dir="${((typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(diag.currId) : (Number(diag.currId) === 3)) ? 'ltr' : 'rtl'}" style="font-size: 0.82rem; font-weight: 800; color: ${cfg.dark};">${escapeHtml(diag.formula)}</span>
           </div>
         ` : ''}
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.4rem;">
@@ -2179,6 +2198,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   const isBiology = curr.id === 11 || curr.image_folder === 'biology';
   const isG5Science = curr.id === 501 || curr.image_folder === 'g5/science';
   const isG5Math = curr.id === 502 || curr.image_folder === 'g5/math';
+  const isG5English = curr.id === 503 || curr.image_folder === 'g5/english';
   const hasDualBookGallery = Boolean(reg && reg.activityPagesCount && reg.activity_image_folder);
   const hasScannedPages = !reg || reg.hasScannedPages !== false;
   const rawFolder = (reg && reg.image_folder) || curr.image_folder || '';
@@ -2221,7 +2241,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             ✨ بطاقة المفهوم المصورة
           </button>
         ` : ''}
-        ${(isEnglish && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(lesson.id).length > 0) ? `
+        ${(isEnglish && Number(curr.id) === 3 && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(lesson.id).length > 0) ? `
           <button class="btn btn-sm" data-action="toggle-media-section" data-target="englishDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #4f46e5; color: #ffffff; font-weight: 700;">
             📘 المخططات والبطاقات
           </button>
@@ -2269,6 +2289,11 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         ${(isG5Math && window.getG5MathDiagramsForLesson && window.getG5MathDiagramsForLesson(lesson.id).length > 0) ? `
           <button class="btn btn-sm" data-action="toggle-media-section" data-target="g5MathDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #2563eb; color: #ffffff; font-weight: 700;">
             📐 الرسوم التوضيحية
+          </button>
+        ` : ''}
+        ${(isG5English && window.getG5EnglishDiagramsForLesson && window.getG5EnglishDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="g5EnglishDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #4f46e5; color: #ffffff; font-weight: 700;">
+            📘 المخططات اللغوية
           </button>
         ` : ''}
       </div>
@@ -2411,6 +2436,23 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       subjectKey: 'g5_math',
       subtitlePrefix: 'لوحة هندسية وبيانية (رياضيات الخامس الابتدائي)',
       summaryLabel: '💡 الخلاصة الرياضية:'
+    });
+  }
+  const g5EnDiagramsList = (isG5English && window.getG5EnglishDiagramsForLesson) ? window.getG5EnglishDiagramsForLesson(lesson.id) : [];
+  if (g5EnDiagramsList.length > 0) {
+    html += renderGalleryDiagramCardsHtml(g5EnDiagramsList, {
+      secId: 'g5EnglishDiagramSec',
+      cardClass: 'g5-english-diagram-media-card',
+      accent: '#4f46e5',
+      dark: '#312e81',
+      borderSoft: '#a5b4fc',
+      badgeBg: '#e0e7ff',
+      badgeText: '#3730a3',
+      softBg: '#eef2ff',
+      icon: '📘',
+      subjectKey: 'g5_english',
+      subtitlePrefix: 'مخطط لغوي (إنجليزية الخامس الابتدائي)',
+      summaryLabel: '💡 الخلاصة اللغوية:'
     });
   }
   const bioDiagramsList = (isBiology && window.getBiologyDiagramsForLesson) ? window.getBiologyDiagramsForLesson(lesson.id) : 
@@ -2575,7 +2617,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   }
 
   // 1.9. الخرائط والمخططات التفاعلية للغة الإنجليزية والاجتماعيات والتربية الإسلامية واللغة العربية
-  if (isEnglish && window.getEnglishDiagramsForLesson) {
+  if (isEnglish && Number(curr.id) === 3 && window.getEnglishDiagramsForLesson) {
     html += renderGalleryDiagramCardsHtml(window.getEnglishDiagramsForLesson(lesson.id), {
       secId: 'englishDiagramSec',
       cardClass: 'english-diagram-media-card',

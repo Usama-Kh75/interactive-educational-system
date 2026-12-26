@@ -87,7 +87,8 @@
       chemistry: 'openAllChemistryDiagramsGallery',
       biology: 'openAllBiologyDiagramsGallery',
       g5_science: 'openAllG5ScienceDiagramsGallery',
-      g5_math: 'openAllG5MathDiagramsGallery'
+      g5_math: 'openAllG5MathDiagramsGallery',
+      g5_english: 'openAllG5EnglishDiagramsGallery'
     };
     const fnName = map[subj];
     if (fnName) {
@@ -109,7 +110,8 @@
       chemistry: 'openChemistryDiagramModal',
       biology: 'openBiologyDiagramModal',
       g5_science: 'openG5ScienceDiagramModal',
-      g5_math: 'openG5MathDiagramModal'
+      g5_math: 'openG5MathDiagramModal',
+      g5_english: 'openG5EnglishDiagramModal'
     };
     const fnName = map[subj];
     if (fnName) callGlobal(fnName, id);
@@ -128,7 +130,8 @@
       chemistry: 'openChemistryReviewsModal',
       biology: 'openBiologyReviewsModal',
       g5_science: 'openG5ScienceReviewsModal',
-      g5_math: 'openG5MathReviewsModal'
+      g5_math: 'openG5MathReviewsModal',
+      g5_english: 'openG5EnglishReviewsModal'
     };
     if (map[key]) callGlobal(map[key]);
   }

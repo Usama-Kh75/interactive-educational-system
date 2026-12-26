@@ -111,7 +111,8 @@ window.FlashcardsEngine = (() => {
     if (useSciMath && typeof formatPhysicsMath === 'function') {
       return formatPhysicsMath(escaped).replace(/\n/g, '<br>');
     }
-    if (typeof isolateInlineMathHTML === 'function' && currId !== 3) {
+    const isEnCurr = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(currId) : (Number(currId) === 3);
+    if (typeof isolateInlineMathHTML === 'function' && !isEnCurr) {
       return isolateInlineMathHTML(escaped).replace(/\n/g, '<br>');
     }
     return escaped.replace(/\n/g, '<br>');
@@ -861,7 +862,8 @@ window.FlashcardsEngine = (() => {
     const s = String(text || '');
     const enCount = (s.match(/[A-Za-z]/g) || []).length;
     const arCount = (s.match(/[\u0600-\u06FF]/g) || []).length;
-    if (Number(currId) === 3 && enCount >= 4 && enCount >= arCount) return 'en';
+    const isEnCurr = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(currId) : (Number(currId) === 3);
+    if (isEnCurr && enCount >= 4 && enCount >= arCount) return 'en';
     if (enCount > arCount * 1.4 && enCount >= 6) return 'en';
     return 'ar';
   }
@@ -1901,7 +1903,7 @@ window.FlashcardsEngine = (() => {
                     ? formatHighlightedExerciseAnswer(card.front, card.back, {
                         options: card.choicesHint,
                         exerciseTitle: card.hint,
-                        isEnglish: Number(card.currId) === 3,
+                        isEnglish: (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(card.currId) : (Number(card.currId) === 3),
                         useMathFmt: typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(card.currId) : false
                       }).replace(/\n/g, '<br>')
                     : formatCardRichText(card.back, card.currId)}

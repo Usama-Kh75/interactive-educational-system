@@ -1180,6 +1180,13 @@ window.ReportManager = (() => {
         if (gaps.length === 0) {
           gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتابين (التلميذ 198 ص + التمرينات 54 ص = ${actualDiskImages} صورة WebP) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         }
+      } else if (spec.id === 503) {
+        if (lessonsWithoutExercises > 0) {
+          gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في إنجليزية الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
+        }
+        if (gaps.length === 0) {
+          gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتابين (الطالب 132 ص + النشاط 108 ص = ${actualDiskImages} صورة WebP) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
+        }
       } else if (spec.id === 501) {
         if (lessonsWithoutExercises > 0) {
           gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علوم الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
@@ -1287,7 +1294,7 @@ window.ReportManager = (() => {
           status = 'ناقص ويحتاج استكمالاً';
           statusTone = 'danger';
         }
-      } else if (spec.id === 502) {
+      } else if (spec.id === 502 || spec.id === 503) {
         if (lessonsWithoutExercises === 0 && actualDiskImages >= spec.declaredPages && diagramsCount >= 16) {
           status = 'مكتمل وعالي';
           statusTone = 'success';
@@ -1436,6 +1443,9 @@ window.ReportManager = (() => {
     else if (cid === 9 && typeof window.getSocialDiagramsForLesson === 'function') list = window.getSocialDiagramsForLesson(lid);
     else if (cid === 10 && typeof window.getChemistryDiagramsForLesson === 'function') list = window.getChemistryDiagramsForLesson(lid);
     else if (cid === 11 && typeof window.getBiologyDiagramsForLesson === 'function') list = window.getBiologyDiagramsForLesson(lid);
+    else if (cid === 501 && typeof window.getG5ScienceDiagramsForLesson === 'function') list = window.getG5ScienceDiagramsForLesson(lid);
+    else if (cid === 502 && typeof window.getG5MathDiagramsForLesson === 'function') list = window.getG5MathDiagramsForLesson(lid);
+    else if (cid === 503 && typeof window.getG5EnglishDiagramsForLesson === 'function') list = window.getG5EnglishDiagramsForLesson(lid);
     return Array.isArray(list) ? list : [];
   }
 
@@ -2000,7 +2010,7 @@ window.ReportManager = (() => {
         return '<div class="report-empty-note">يرجى اختيار درس من قاعة المذاكرة أولاً لتوليد ملخصه القابل للطباعة والتصدير.</div>';
       }
       const chunks = snap.lesson.chunks || [];
-      const isEnCurr = snap.currId === 3;
+      const isEnCurr = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(snap.currId) : (snap.currId === 3);
       const renderedBankDiagIds = new Set();
       const sectionKindLabels = {
         reading: '📖 نص القراءة (Reading)',
@@ -2173,7 +2183,7 @@ window.ReportManager = (() => {
       }
 
       let score = 0;
-      const isEnQuiz = Number(meta.currId) === 3;
+      const isEnQuiz = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(meta.currId) : (Number(meta.currId) === 3);
       const useQuizMath = (typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(meta.currId) : (meta.currId === 7 || meta.currId === 8 || meta.currId === 10 || meta.currId === 11));
       const seenStaticQuizDiags = new Set();
 
@@ -2312,7 +2322,7 @@ window.ReportManager = (() => {
       const { cfg, activeMeta, sections, chunkItems } = ctx;
       const withSol = options.withSolutions !== false;
       const useMath = Boolean(cfg.usePhysicsMath);
-      const isEnCfg = Number(cfg.currId) === 3;
+      const isEnCfg = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(cfg.currId) : (Number(cfg.currId) === 3);
       const seenReviewStaticDiags = new Set();
 
       return `
@@ -2642,7 +2652,7 @@ window.ReportManager = (() => {
     const currId = Number(payload.currId || 3);
     const questions = Array.isArray(payload.questions) ? payload.questions : [];
     const includeKey = Boolean(payload.includeAnswerKey);
-    const isEnCurr = currId === 3;
+    const isEnCurr = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(currId) : (currId === 3);
     const useMath = (typeof isScientificFormulaCurriculum === 'function')
       ? isScientificFormulaCurriculum(currId)
       : (currId === 7 || currId === 8 || currId === 10 || currId === 11);
