@@ -32,12 +32,12 @@ const GRADE_REGISTRY = Object.freeze([
     fullName: 'الصف الخامس الابتدائي',
     stageLabel: 'المرحلة الابتدائية',
     icon: '🌱',
-    statusBadge: 'كتاب العلوم مكتمل',
+    statusBadge: 'العلوم والرياضيات مكتملان',
     isPilot: false,
     defaultCurriculumId: 501,
     defaultGrammarMode: 'g5_sci',
     defaultExamMode: 'g5_sci',
-    description: 'توسعة الصف الخامس الابتدائي — كتاب العلوم الرسمي المعتمد مكتمل 100% (5 وحدات / 10 فصول + المدخل، 33 درساً، 200 صفحة مصوّرة) مع عزل كامل لنتائج الثاني المتوسط.',
+    description: 'توسعة الصف الخامس الابتدائي — كتابا العلوم (200 صفحة) والرياضيات بكتابيه (198 + 54 صفحة) مكتملان 100% مع عزل كامل لنتائج الثاني المتوسط.',
     colors: {
       accent: '#059669',
       soft: '#ecfdf5',
@@ -110,6 +110,7 @@ const SUBJECT_REGISTRY = Object.freeze([
       tabBadgeText: '#4338ca'
     },
     image_folder: '',
+    activity_image_folder: 'english_activity',
     defaultBookPage: 4,
     defaultBookType: 'student',
     pagesCount: 120,
@@ -1022,6 +1023,105 @@ const SUBJECT_REGISTRY = Object.freeze([
       modelsCount: 5
     },
     flashcards: { promptStyle: 'concept', approxCards: '240+' }
+  },
+  {
+    id: 502,
+    gradeId: 'g5',
+    hasScannedPages: true,
+    key: 'g5_math',
+    aliases: ['502', 'g5_math', 'math_g5'],
+    grammarMode: 'g5_math',
+    examMode: 'g5_math',
+    examBtnId: 'btnExamSubjectG5Math',
+    navBtnClass: 'g5math-btn',
+    curriculaTabId: 502,
+    curriculaTabClass: 'g5-math',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: true,
+    name: 'الرياضيات - الخامس الابتدائي (بكتابيه: التلميذ والتمرينات)',
+    subject: 'الرياضيات',
+    shortName: 'رياضيات الخامس',
+    compactLabel: 'رياضيات خ5',
+    navLabel: 'رياضيات الخامس الابتدائي',
+    tabLabel: 'الرياضيات',
+    quizLabel: 'الرياضيات - الخامس الابتدائي',
+    quizOptionLabel: '📐 الرياضيات - الخامس الابتدائي (124 سؤالاً)',
+    searchOptionLabel: '📐 رياضيات الخامس الابتدائي',
+    studyOptionLabel: '📐 الرياضيات (الخامس الابتدائي)',
+    libraryOptionLabel: '📐 كتاب الرياضيات - الخامس الابتدائي (198 + 54 ص)',
+    auditName: 'الرياضيات - الخامس الابتدائي (بكتابيه)',
+    auditShortName: 'رياضيات الخامس',
+    flashcardsName: 'رياضيات الخامس',
+    showcaseTitle: 'الرياضيات - الصف الخامس الابتدائي (التلميذ والتمرينات)',
+    bookName: 'كتاب الرياضيات - التلميذ (الخامس الابتدائي)',
+    activityBookName: 'كتاب التمرينات (الرياضيات - الخامس الابتدائي)',
+    studyBookLabel: 'كتاب التلميذ (الخامس الابتدائي)',
+    grade: 'الخامس الابتدائي',
+    status: 'complete',
+    icon: '📐',
+    groupIcon: '📐',
+    diagramIcon: '📐',
+    quickBadge: 'كتابان',
+    tabBadge: '10 فصول',
+    quickSummary: '10 فصول • 60 درساً • 198+54 صفحة',
+    gradeBadge: 'الصف الخامس الابتدائي • مكتمل 100%',
+    metaBadge: '10 فصول • 60 درساً • 198+54 ص • 19 لوحة SVG',
+    coverSrc: './book_images/g5/math/page_1.webp',
+    fallbackCoverSrc: './icons/g5-math-cover.svg',
+    coverAlt: 'غلاف الرياضيات للصف الخامس الابتدائي',
+    coverPagesText: '198 + 54 صفحة',
+    colors: {
+      accent: '#2563eb',
+      accentText: '#1d4ed8',
+      accentDark: '#1e3a8a',
+      soft: '#eff6ff',
+      border: '#93c5fd',
+      tabBadgeBg: '#dbeafe',
+      tabBadgeText: '#1e40af'
+    },
+    image_folder: 'g5/math',
+    activity_image_folder: 'g5/math_activity',
+    defaultBookPage: 1,
+    defaultBookType: 'student',
+    pagesCount: 198,
+    activityPagesCount: 54,
+    actualDiskImages: 252,
+    description: 'المنهج الكامل للرياضيات للصف الخامس الابتدائي بكتابيه: كتاب التلميذ (198 ص) وكتاب التمرينات (54 ص) — 10 فصول + المدخل، 60 درساً، 19 لوحة SVG، 36 قاعدة، تلميحات متدرجة 100%، و124 سؤال فصل.',
+    showcaseDescription: 'منهج الرياضيات الرسمي الكامل للصف الخامس الابتدائي بكتابيه (التلميذ والتمرينات): الأعداد الكبيرة، العمليات، الكسور الاعتيادية والعشرية، القواسم والمضاعفات، الهندسة، القياس، والإحصاء مع 19 لوحة SVG و5 نماذج امتحانات شاملة.',
+    scripts: ['curriculum_data_g5_math.js'],
+    globalKey: 'G5_MATH_CURRICULUM',
+    rulesKey: 'G5_MATH_RULES',
+    examsGlobalKey: 'G5_MATH_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_g5_math.js',
+    diagramsGlobalKey: 'G5_MATH_DIAGRAMS',
+    diagramsLabel: 'رسوم رياضيات الخامس الابتدائي الهندسية والبيانية',
+    topicCardsKey: null,
+    metaChaptersCount: 11,
+    metaLessonsCount: 60,
+    metaRulesCount: 36,
+    grammar: {
+      btnLabel: '📐 رياضيات الخامس (36)',
+      switcherLabel: '📐 رياضيات الخامس (36)',
+      cardBadge: '36 قاعدة',
+      cardMeta: 'الفصول العشرة كاملة (التلميذ والتمرينات)',
+      cardTitle: 'رياضيات الخامس الابتدائي',
+      sectionTitle: '📐 بنك قواعد الرياضيات — الصف الخامس الابتدائي (المنهج الكامل)',
+      sectionSubtitle: 'خلاصة منظّمة لـ 36 قاعدة تغطي الأعداد الكبيرة، العمليات، الكسور، القواسم، الهندسة، القياس، والإحصاء.',
+      searchPlaceholder: 'ابحث في قواعد رياضيات الخامس (مثلاً: المليار، التقريب، الكسور، الجذر، المثلث، الوسط)...'
+    },
+    exams: {
+      btnLabel: '📐 رياضيات الخامس (5 نماذج شاملة)',
+      switcherLabel: '📐 رياضيات الخامس (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: '5 نماذج امتحانات + 124 سؤال فصل تفاعلي',
+      cardTitle: 'رياضيات الخامس الابتدائي',
+      focusedTitle: '📐 مركز امتحانات رياضيات الخامس الابتدائي',
+      modelsCount: 5
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '280+' }
   }
 ]);
 
@@ -1249,7 +1349,8 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
     social: 'SOCIAL',
     chemistry: 'CHEMISTRY',
     biology: 'BIOLOGY',
-    g5_science: 'G5_SCIENCE'
+    g5_science: 'G5_SCIENCE',
+    g5_math: 'G5_MATH'
   };
   const prefix = prefixMap[rawKey];
   if (!prefix || typeof window === 'undefined') return null;
@@ -1262,10 +1363,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.0.0';
-const CURRENT_VERSION_LABEL = 'v8.0.0';
-const CURRENT_FEATURES_VERSION = '8.0.0';
-const SYSTEM_VERSION = 'v8.0.0';
+const CURRENT_VERSION = '8.1.0';
+const CURRENT_VERSION_LABEL = 'v8.1.0';
+const CURRENT_FEATURES_VERSION = '8.1.0';
+const SYSTEM_VERSION = 'v8.1.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -1370,6 +1471,14 @@ function isEnglishCurriculum(currId) {
   const entry = SUBJECT_REGISTRY_BY_ID[id];
   return entry ? Boolean(entry.isEnglish) : id === 3;
 }
+
+// التحقق مما إذا كان المنهج يضم كتاب نشاط/تمرينات مدمجاً (مثل الإنجليزية 3 ورياضيات الخامس 502)
+function hasActivityBookCurriculum(currId) {
+  const id = Number(currId !== undefined ? currId : (window.appData ? appData.currentCurriculumId : 3));
+  const entry = SUBJECT_REGISTRY_BY_ID[id];
+  return Boolean(entry && entry.activityPagesCount && entry.activity_image_folder);
+}
+window.hasActivityBookCurriculum = hasActivityBookCurriculum;
 
 // التحقق مما إذا كان المنهج من المواد العلمية أو الرياضية التي تتضمن صيغاً كيميائية أو أيونات أو معادلات (فيزياء، رياضيات، كيمياء، أحياء)
 function isScientificFormulaCurriculum(currId) {
@@ -1673,13 +1782,13 @@ function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = '
     .trim();
   if (!q) return null;
 
-  const isEn = currId === null || Number(currId) === 3;
-  const fallbackBook = (isEn && (preferredBookType === 'student' || preferredBookType === 'activity'))
+  const hasDualBook = currId === null || (typeof hasActivityBookCurriculum === 'function' ? hasActivityBookCurriculum(currId) : Number(currId) === 3);
+  const fallbackBook = (hasDualBook && (preferredBookType === 'student' || preferredBookType === 'activity'))
     ? preferredBookType
     : 'all';
 
-  const abTok = "(?:ab|activity\\s*book|activity|كتاب\\s*النشاط|كراس\\s*النشاط|كراس|النشاط|نشاط)";
-  const sbTok = "(?:sb|student(?:'|’)?s?\\s*book|student\\s*book|student|كتاب\\s*الطالب|الطالب|طالب|المنهجي|منهجي)";
+  const abTok = "(?:ab|activity\\s*book|activity|كتاب\\s*النشاط|كراس\\s*النشاط|كراس|النشاط|نشاط|كتاب\\s*التمرينات|التمرينات|تمرينات)";
+  const sbTok = "(?:sb|student(?:'|’)?s?\\s*book|student\\s*book|student|كتاب\\s*الطالب|الطالب|طالب|كتاب\\s*التلميذ|التلميذ|تلميذ|المنهجي|منهجي)";
   const pagePrefix = "(?:(?:من\\s*)?(?:ص\\.?|صفح[ةه]|pp?\\.?|page))";
 
   const patterns = [
@@ -1697,7 +1806,7 @@ function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = '
     const pageNum = parseInt(m[1], 10);
     if (!Number.isFinite(pageNum) || pageNum < 1 || pageNum > 300) return null;
     let bookType = pat.bookType || fallbackBook;
-    if (currId !== null && Number(currId) !== 3) {
+    if (currId !== null && !hasDualBook) {
       bookType = 'student';
     }
     return {

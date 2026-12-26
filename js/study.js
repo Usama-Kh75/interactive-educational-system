@@ -101,12 +101,16 @@ function setStudyEnglishBookFilter(mode) {
 }
 
 function syncStudyTreeSearchControls(currId) {
+  const hasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(currId) : (Number(currId) === 3);
   const isEn = Number(currId) === 3;
   const enBar = document.getElementById('studyEnglishBookFilter');
   if (enBar) {
-    enBar.style.display = isEn ? 'flex' : 'none';
+    enBar.style.display = hasDual ? 'flex' : 'none';
     enBar.querySelectorAll('.study-en-filter-btn').forEach(btn => {
-      const active = btn.getAttribute('data-book-filter') === (isEn ? studyEnglishBookFilter : 'all');
+      const bf = btn.getAttribute('data-book-filter');
+      if (bf === 'student') btn.textContent = isEn ? '📖 الطالب' : '📖 التلميذ';
+      else if (bf === 'activity') btn.textContent = isEn ? '📝 النشاط' : '📝 التمرينات';
+      const active = bf === (hasDual ? studyEnglishBookFilter : 'all');
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
@@ -116,7 +120,9 @@ function syncStudyTreeSearchControls(currId) {
     if (input.value !== studyTreeSearchQuery) input.value = studyTreeSearchQuery;
     input.placeholder = isEn
       ? 'ابحث بدرس أو صفحة (12 / طالب 12 / نشاط 12)...'
-      : 'ابحث بدرس أو فصل أو صفحة...';
+      : hasDual
+        ? 'ابحث بدرس أو صفحة (12 / تلميذ 12 / تمرينات 12)...'
+        : 'ابحث بدرس أو فصل أو صفحة...';
   }
   const clearBtn = document.getElementById('studyTreeSearchClearBtn');
   if (clearBtn) clearBtn.classList.toggle('hidden', !studyTreeSearchQuery);
@@ -127,7 +133,7 @@ function applyStudyTreeFilter() {
   if (!treeContainer) return;
 
   const currId = Number(appData.currentCurriculumId) || 3;
-  const isEn = currId === 3;
+  const isEn = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(currId) : (currId === 3);
   const rawQ = studyTreeSearchQuery.trim();
   const pageInfo = parseCurriculumPageQuery(rawQ, currId, studyEnglishBookFilter);
   const quickBar = document.getElementById('studyQuickJumpBar');
@@ -531,9 +537,10 @@ async function renderStudyView() {
       item.className = `tree-item ${isCurrentLes ? 'active' : ''}`;
       if (isCurrentLes) item.setAttribute('aria-current', 'page');
 
+      const hasDualBook = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(currId) : isEnglish;
       const sbPageSet = new Set();
       const abPageSet = new Set();
-      if (isEnglish && Array.isArray(les.activity_book_pages)) {
+      if (hasDualBook && Array.isArray(les.activity_book_pages)) {
         les.activity_book_pages.forEach(p => { if (p) abPageSet.add(String(p)); });
       }
       const chunkHeadings = [];
@@ -543,7 +550,7 @@ async function renderStudyView() {
         if (Array.isArray(ck.exercises)) {
           ck.exercises.forEach(ex => {
             if (ex && ex.title) exTitles.push(ex.title);
-            if (isEnglish && typeof extractExercisePages === 'function' && (ck.is_activity_book || ck.activity_book)) {
+            if (hasDualBook && typeof extractExercisePages === 'function' && (ck.is_activity_book || ck.activity_book)) {
               extractExercisePages(ex).forEach(p => abPageSet.add(String(p)));
             }
           });
@@ -551,7 +558,7 @@ async function renderStudyView() {
         const isAb = Boolean(ck.is_activity_book || ck.activity_book);
         const pg = isAb ? (ck.activity_book_page || ck.page || ck.page_number) : (ck.page || ck.page_number);
         if (pg) {
-          if (isAb && isEnglish) abPageSet.add(String(pg));
+          if (isAb && hasDualBook) abPageSet.add(String(pg));
           else sbPageSet.add(String(pg));
         }
       });
@@ -572,10 +579,10 @@ async function renderStudyView() {
 
       const lesTitleHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.title)) : escapeHtml(les.title);
       const lesSummaryHtml = useSciMathFmt ? formatPhysicsMath(escapeHtml(les.summary || '')) : escapeHtml(les.summary || '');
-      const pageMetaHtml = isEnglish
+      const pageMetaHtml = hasDualBook
         ? `<div class="tree-page-pills">
-            ${sbNums.length ? `<span class="tree-page-pill sb" data-pill-book="student" data-pill-pages="${sbNums.join(',')}">📖 الطالب ص ${escapeHtml(fmtRange(sbNums))}</span>` : ''}
-            ${abNums.length ? `<span class="tree-page-pill ab" data-pill-book="activity" data-pill-pages="${abNums.join(',')}">📝 النشاط ص ${escapeHtml(fmtRange(abNums))}</span>` : ''}
+            ${sbNums.length ? `<span class="tree-page-pill sb" data-pill-book="student" data-pill-pages="${sbNums.join(',')}">📖 ${isEnglish ? 'الطالب' : 'التلميذ'} ص ${escapeHtml(fmtRange(sbNums))}</span>` : ''}
+            ${abNums.length ? `<span class="tree-page-pill ab" data-pill-book="activity" data-pill-pages="${abNums.join(',')}">📝 ${isEnglish ? 'النشاط' : 'التمرينات'} ص ${escapeHtml(fmtRange(abNums))}</span>` : ''}
           </div>`
         : `<span style="font-size: 0.68rem; color: var(--slate-400);">${lesSummaryHtml}</span>`;
       item.innerHTML = `
@@ -894,6 +901,12 @@ async function renderCurrentLessonContent(currId, chapters) {
         🌱 ص ${studentPageText}
       </span>
     `;
+  } else if (currId === 502) {
+    bookCoordHtml = `
+      <span class="coord-badge student-book" id="breadcrumbStudentBookPage" style="background: #eff6ff; color: #1e40af; border-color: #93c5fd;">
+        📐 ص ${studentPageText}
+      </span>
+    `;
   } else {
     bookCoordHtml = `
       <span class="coord-badge student-book" id="breadcrumbStudentBookPage">
@@ -904,7 +917,9 @@ async function renderCurrentLessonContent(currId, chapters) {
 
   if (breadcrumbEl) {
     const actPages = activeLesson.activity_book_pages || [];
-    const hasActPages = isEnCurr && actPages.length > 0;
+    const hasDualBookActive = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(currId) : isEnCurr;
+    const hasActPages = hasDualBookActive && actPages.length > 0;
+    const actBtnLabel = isEnCurr ? 'كراس النشاط' : 'كتاب التمرينات';
     const activeSubjReg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(currId) : null;
     const hasScannedBookPages = !activeSubjReg || activeSubjReg.hasScannedPages !== false;
     breadcrumbEl.innerHTML = `
@@ -923,7 +938,7 @@ async function renderCurrentLessonContent(currId, chapters) {
           ` : ''}
           ${hasActPages ? `
             <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${actPages[0]}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="activity" style="font-size: 0.74rem; padding: 0.24rem 0.65rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px; box-shadow: 0 1px 3px rgba(13,148,136,0.3);">
-              📝 كراس النشاط (${actPages.join(', ')})
+              📝 ${actBtnLabel} (${actPages.join(', ')})
             </button>
           ` : ''}
           <button type="button" class="btn btn-ghost btn-sm" id="toggleVisualBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" style="font-size: 0.74rem; padding: 0.24rem 0.6rem;">
@@ -972,6 +987,11 @@ async function renderCurrentLessonContent(currId, chapters) {
           ${(appData.currentCurriculumId === 501 && window.getG5ScienceDiagramsForLesson && window.getG5ScienceDiagramsForLesson(activeLesson.id).length > 0) ? `
             <button type="button" class="btn btn-sm" id="toggleG5ScienceDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5ScienceDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
               🌱 الرسم التوضيحي
+            </button>
+          ` : ''}
+          ${(appData.currentCurriculumId === 502 && window.getG5MathDiagramsForLesson && window.getG5MathDiagramsForLesson(activeLesson.id).length > 0) ? `
+            <button type="button" class="btn btn-sm" id="toggleG5MathDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5MathDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #2563eb; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(37,99,235,0.3);">
+              📐 الرسم التوضيحي
             </button>
           ` : ''}
           ${((window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) || (!window.InteractiveAnatomyEngine && window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id))) ? `
@@ -1068,10 +1088,13 @@ async function renderCurrentLessonContent(currId, chapters) {
       const isBioCurr = (appData.currentCurriculumId === 11);
       const useMathFmt = useSciMathFmt;
       if (isActivity) {
+        const abBannerLbl = isEnCurr
+          ? 'تمارين كتاب النشاط الرسمية والحلول النموذجية المعتمدة'
+          : 'تمارين كتاب التمرينات الرسمي والحلول النموذجية المعتمدة';
         bannerHtml = `
           <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: #e6fffa; border: 1px solid #b2f5ea; padding: 0.45rem 0.75rem; border-radius: 8px;">
             <span style="font-size: 0.82rem; font-weight: 800; color: #0d9488;">
-              🎯 تمارين كتاب النشاط الرسمية والحلول النموذجية المعتمدة
+              🎯 ${abBannerLbl}
             </span>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; font-weight: 700; background: white;">
               👁️ إظهار / إخفاء جميع الحلول
@@ -1325,6 +1348,7 @@ async function renderCurrentLessonContent(currId, chapters) {
       const diagPools = [
         window.ENGLISH_DIAGRAMS,
         window.G5_SCIENCE_DIAGRAMS,
+        window.G5_MATH_DIAGRAMS,
         window.BIOLOGY_DIAGRAMS,
         window.CHEMISTRY_DIAGRAMS,
         window.MATH_DIAGRAMS,
@@ -1342,13 +1366,16 @@ async function renderCurrentLessonContent(currId, chapters) {
         const cid = Number(appData.currentCurriculumId);
         const isEnDiag = did.startsWith('diag_en_') || cid === 3;
         const isG5SciDiag = did.startsWith('diag_g5_sci_') || cid === 501;
+        const isG5MathDiag = did.startsWith('diag_g5_math_') || cid === 502;
         const isSocDiag = did.startsWith('diag_soc_') || cid === 9;
         const isIsDiag = did.startsWith('diag_is_') || cid === 6;
         const isArDiag = did.startsWith('diag_ar_') || cid === 4 || cid === 5;
         const isBioDiag = did.startsWith('diag_bio_') || cid === 11;
         const isMathDiag = did.startsWith('diag_math_') || cid === 8;
         const isPhysicsDiag = did.startsWith('diag_phy_') || cid === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === did));
-        const themeCfg = isG5SciDiag
+        const themeCfg = isG5MathDiag
+          ? { borderCol: '#2563eb', bgLight: '#eff6ff', textDark: '#1e3a8a', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية — رياضيات الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة الرياضية للوحة: ', openSubject: 'g5_math' }
+          : isG5SciDiag
           ? { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🌱', diagTypeLabel: 'لوحة توضيحية — علوم الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة العلمية للوحة: ', openSubject: 'g5_science' }
           : isEnDiag
           ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#3730a3', icon: '📘', diagTypeLabel: 'مخطط / بطاقة إنجليزية معتمدة', diagExplainLabel: '💡 الخلاصة اللغوية والتطبيقية: ', openSubject: 'english' }
@@ -1541,7 +1568,7 @@ function getCurriculumMaxPages(currId, bookType = 'student') {
   const id = Number(currId);
   const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(id) : null;
   if (reg) {
-    if (reg.isEnglish && bookType === 'activity' && reg.activityPagesCount) {
+    if (bookType === 'activity' && reg.activityPagesCount) {
       return reg.activityPagesCount;
     }
     if (reg.pagesCount) return reg.pagesCount;
@@ -1610,26 +1637,29 @@ function renderDigitalLibraryPage(lessonTitle = '') {
   const pageNum = currentModalBookPage;
   const reg = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(currId) : null;
   const isEn = reg ? Boolean(reg.isEnglish) : (currId === 3);
-  const isActivity = isEn && (currentModalEnglishBookType === 'activity');
+  const hasDualBook = Boolean(reg && reg.activityPagesCount && reg.activity_image_folder);
+  const isActivity = hasDualBook && (currentModalEnglishBookType === 'activity');
 
   let folder = '';
   let bookName = (reg && reg.bookName) || "كتاب اللغة الإنجليزية (Student's Book)";
   let maxPages = getCurriculumMaxPages(currId, currentModalEnglishBookType);
 
   if (isActivity) {
-    folder = 'english_activity/';
+    folder = (reg.activity_image_folder.endsWith('/') ? reg.activity_image_folder : reg.activity_image_folder + '/');
     bookName = (reg && reg.activityBookName) || 'كراس النشاط (Activity Book)';
   } else if (reg && reg.image_folder) {
     folder = reg.image_folder + '/';
   }
 
-  // محول نمط الكتاب للمنهج الإنجليزي (كتاب الطالب مقابل كراس النشاط)
+  // محول نمط الكتاب للمناهج ذات الكتابين (كتاب الطالب/التلميذ مقابل كراس النشاط/التمرينات)
   const engTypeWrapper = document.getElementById('modalEnglishBookTypeWrapper');
   if (engTypeWrapper) {
-    engTypeWrapper.style.display = isEn ? 'inline-flex' : 'none';
+    engTypeWrapper.style.display = hasDualBook ? 'inline-flex' : 'none';
     const btnSb = document.getElementById('modalBtnStudentBook');
     const btnAb = document.getElementById('modalBtnActivityBook');
     if (btnSb && btnAb) {
+      btnSb.textContent = isEn ? "📖 كتاب الطالب (SB)" : "📖 كتاب التلميذ";
+      btnAb.textContent = isEn ? "📝 كراس النشاط (AB)" : "📝 كتاب التمرينات";
       if (isActivity) {
         btnAb.style.background = '#0d9488';
         btnAb.style.color = '#ffffff';
@@ -2148,6 +2178,8 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   const isChemistry = curr.id === 10 || curr.image_folder === 'chemistry';
   const isBiology = curr.id === 11 || curr.image_folder === 'biology';
   const isG5Science = curr.id === 501 || curr.image_folder === 'g5/science';
+  const isG5Math = curr.id === 502 || curr.image_folder === 'g5/math';
+  const hasDualBookGallery = Boolean(reg && reg.activityPagesCount && reg.activity_image_folder);
   const hasScannedPages = !reg || reg.hasScannedPages !== false;
   const rawFolder = (reg && reg.image_folder) || curr.image_folder || '';
   const imgFolder = rawFolder ? (rawFolder.endsWith('/') ? rawFolder : rawFolder + '/') : '';
@@ -2234,6 +2266,11 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             🌱 الرسوم التوضيحية
           </button>
         ` : ''}
+        ${(isG5Math && window.getG5MathDiagramsForLesson && window.getG5MathDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="g5MathDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #2563eb; color: #ffffff; font-weight: 700;">
+            📐 الرسوم التوضيحية
+          </button>
+        ` : ''}
       </div>
     </div>
 
@@ -2261,22 +2298,25 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
     `;
   });
 
-  // 1.2. بطاقات صفحات كراس النشاط (Activity Book Pages)
-  if (curr.id === 3 && lesson.activity_book_pages && lesson.activity_book_pages.length > 0) {
+  // 1.2. بطاقات صفحات كراس النشاط / كتاب التمرينات (Activity / Workbook Pages)
+  if (hasDualBookGallery && lesson.activity_book_pages && lesson.activity_book_pages.length > 0) {
+    const abFolder = reg.activity_image_folder.endsWith('/') ? reg.activity_image_folder : reg.activity_image_folder + '/';
+    const abShortTitle = isEnglish ? 'كراس النشاط' : 'كتاب التمرينات';
+    const abSubBadge = isEnglish ? 'Activity Book' : 'الرياضيات';
     lesson.activity_book_pages.forEach((abP, abIdx) => {
       html += `
         <div ${abIdx === 0 ? 'id="activityBookPagesSec"' : ''} class="activity-book-media-card" style="background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 0.6rem; display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 1px 3px rgba(13,148,136,0.06);">
-          <div class="lesson-thumb-clickable" role="button" tabindex="0" data-action="open-book-page-modal" data-page="${abP}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="activity" data-activate-keys="true" title="انقر لتكبير كراس النشاط ص ${abP}" aria-label="تكبير كراس النشاط صفحة ${abP}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid #5eead4;">
-            <img src="book_images/english_activity/page_${abP}.webp" alt="كراس النشاط ص ${abP}" style="width: 100%; height: 100%; object-fit: cover;" data-fallback-src="icons/icon-192.png">
+          <div class="lesson-thumb-clickable" role="button" tabindex="0" data-action="open-book-page-modal" data-page="${abP}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="activity" data-activate-keys="true" title="انقر لتكبير ${abShortTitle} ص ${abP}" aria-label="تكبير ${abShortTitle} صفحة ${abP}" style="width: 72px; height: 98px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 1px solid #5eead4;">
+            <img src="book_images/${abFolder}page_${abP}.webp" alt="${abShortTitle} ص ${abP}" style="width: 100%; height: 100%; object-fit: cover;" data-fallback-src="icons/icon-192.png">
           </div>
           <div style="flex: 1;">
             <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
-              <span class="badge" style="background: #ccfbf1; color: #0f766e; font-size: 0.7rem; font-weight: 800;">كراس النشاط ص ${abP}</span>
-              <span style="font-size: 0.72rem; color: #0d9488; font-weight: 700;">Activity Book</span>
+              <span class="badge" style="background: #ccfbf1; color: #0f766e; font-size: 0.7rem; font-weight: 800;">${abShortTitle} ص ${abP}</span>
+              <span style="font-size: 0.72rem; color: #0d9488; font-weight: 700;">${abSubBadge}</span>
             </div>
             <p style="font-size: 0.78rem; font-weight: 700; color: var(--slate-800); margin: 0 0 0.45rem 0; line-height: 1.3;">تمارين وتطبيقات الدرس</p>
             <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${abP}" data-title="${escapeForAttribute(lesson.title)}" data-book-type="activity" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; width: 100%; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px;">
-              🔍 تكبير ومطالعة النشاط
+              🔍 تكبير ومطالعة ${isEnglish ? 'النشاط' : 'التمرينات'}
             </button>
           </div>
         </div>
@@ -2354,6 +2394,23 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       subjectKey: 'g5_science',
       subtitlePrefix: 'لوحة توضيحية متجهية (علوم الخامس الابتدائي)',
       summaryLabel: '💡 الخلاصة العلمية:'
+    });
+  }
+  const g5MathDiagramsList = (isG5Math && window.getG5MathDiagramsForLesson) ? window.getG5MathDiagramsForLesson(lesson.id) : [];
+  if (g5MathDiagramsList.length > 0) {
+    html += renderGalleryDiagramCardsHtml(g5MathDiagramsList, {
+      secId: 'g5MathDiagramSec',
+      cardClass: 'g5-math-diagram-media-card',
+      accent: '#2563eb',
+      dark: '#1e3a8a',
+      borderSoft: '#93c5fd',
+      badgeBg: '#dbeafe',
+      badgeText: '#1e40af',
+      softBg: '#eff6ff',
+      icon: '📐',
+      subjectKey: 'g5_math',
+      subtitlePrefix: 'لوحة هندسية وبيانية (رياضيات الخامس الابتدائي)',
+      summaryLabel: '💡 الخلاصة الرياضية:'
     });
   }
   const bioDiagramsList = (isBiology && window.getBiologyDiagramsForLesson) ? window.getBiologyDiagramsForLesson(lesson.id) : 

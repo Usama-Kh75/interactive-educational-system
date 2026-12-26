@@ -667,6 +667,7 @@ let examsRenderToken = 0;
 
 function inferExamSubjectFromExamId(examId) {
   const id = String(examId || '').toLowerCase();
+  if (id.startsWith('g5_math_')) return 'g5_math';
   if (id.startsWith('g5_sci_')) return 'g5_sci';
   if (id.startsWith('bio_')) return 'bio';
   if (id.startsWith('chem_')) return 'chem';

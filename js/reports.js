@@ -1089,6 +1089,16 @@ window.ReportManager = (() => {
               const p = Number(ck.page);
               if (!isNaN(p) && p > 0) referencedPages.add(p);
             }
+            if (Array.isArray(ck.pages)) {
+              ck.pages.forEach((px) => {
+                const pn = Number(px);
+                if (!isNaN(pn) && pn > 0) referencedPages.add(pn);
+              });
+            }
+            if (ck.is_activity_book && ck.activity_book_page) {
+              const ap = Number(ck.activity_book_page);
+              if (!isNaN(ap) && ap > 0) referencedPages.add(ap);
+            }
             if (Array.isArray(ck.exercises) && ck.exercises.length > 0) {
               lessonEx += ck.exercises.length;
               exerciseCardsCount += ck.exercises.length;
@@ -1162,6 +1172,13 @@ window.ReportManager = (() => {
         }
         if (gaps.length === 0) {
           gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات المحتوى الـ ${referencedPages.size} (ص 4–194) من الكتاب الموحد مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
+        }
+      } else if (spec.id === 502) {
+        if (lessonsWithoutExercises > 0) {
+          gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في رياضيات الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
+        }
+        if (gaps.length === 0) {
+          gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتابين (التلميذ 198 ص + التمرينات 54 ص = ${actualDiskImages} صورة WebP) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         }
       } else if (spec.id === 501) {
         if (lessonsWithoutExercises > 0) {
@@ -1269,6 +1286,14 @@ window.ReportManager = (() => {
         } else {
           status = 'ناقص ويحتاج استكمالاً';
           statusTone = 'danger';
+        }
+      } else if (spec.id === 502) {
+        if (lessonsWithoutExercises === 0 && actualDiskImages >= spec.declaredPages && diagramsCount >= 16) {
+          status = 'مكتمل وعالي';
+          statusTone = 'success';
+        } else {
+          status = 'جيد مع فجوات جزئية';
+          statusTone = 'warning';
         }
       } else if (spec.id === 501) {
         if (lessonsWithoutExercises === 0 && actualDiskImages >= spec.declaredPages && referencedPages.size >= (actualDiskImages - 4)) {

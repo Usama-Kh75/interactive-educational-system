@@ -126,6 +126,40 @@ const REVIEW_MODAL_CONFIGS = {
     })),
     getCurriculum: () => window.G5_SCIENCE_CURRICULUM || []
   },
+  g5_math: {
+    key: 'g5_math',
+    currId: 502,
+    icon: '📐',
+    title: 'مركز الحلول النموذجية لمراجعات الفصول العشرة — رياضيات الخامس الابتدائي',
+    subtitle: 'الصف الخامس الابتدائي (كتاب التلميذ 198 ص + كتاب التمرينات 54 ص • 10 فصول • 60 درساً) • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50201,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: true,
+    itemTypeLabel: 'الفصل',
+    theme: {
+      primary: '#2563eb',
+      darkText: '#1e3a8a',
+      accentText: '#1d4ed8',
+      lightBg: '#eff6ff',
+      softBg: '#dbeafe',
+      border: '#93c5fd',
+      cardBorder: '#93c5fd',
+      solBg: '#eff6ff',
+      solText: '#1e3a8a',
+      gradient: 'linear-gradient(135deg, #2563eb, #0284c7)',
+      shadowRgba: 'rgba(37,99,235,0.28)'
+    },
+    getMetaList: () => (window.G5_MATH_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_MATH_CURRICULUM || []
+  },
   biology: {
     key: 'biology',
     currId: 11,
@@ -1017,6 +1051,7 @@ function openCurrentModalMathBookPage() { openUnifiedReviewBookPage(); }
 
 function openBiologyReviewsModal(targetId = 1) { return openChapterReviewsModal('biology', targetId); }
 function openG5ScienceReviewsModal(targetId = 50101) { return openChapterReviewsModal('g5_science', targetId); }
+function openG5MathReviewsModal(targetId = 50201) { return openChapterReviewsModal('g5_math', targetId); }
 function closeBiologyReviewsModal() { closeChapterReviewsModal(); }
 function switchBiologyModalReviewChapter(id) { switchChapterReviewsItem(id); }
 function toggleAllBiologyModalSolutions() { toggleAllUnifiedReviewSolutions(); }
@@ -1162,6 +1197,40 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
     })),
     getCurriculum: () => window.G5_SCIENCE_CURRICULUM || []
   },
+  g5_math: {
+    key: 'g5_math',
+    currId: 502,
+    icon: '📐',
+    title: 'مركز الحلول النموذجية لمراجعات الفصول العشرة — رياضيات الخامس الابتدائي',
+    subtitle: 'الصف الخامس الابتدائي (كتاب التلميذ 198 ص + كتاب التمرينات 54 ص • 10 فصول • 60 درساً) • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50201,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: true,
+    itemTypeLabel: 'الفصل',
+    theme: {
+      primary: '#2563eb',
+      darkText: '#1e3a8a',
+      accentText: '#1d4ed8',
+      lightBg: '#eff6ff',
+      softBg: '#dbeafe',
+      border: '#93c5fd',
+      cardBorder: '#93c5fd',
+      solBg: '#eff6ff',
+      solText: '#1e3a8a',
+      gradient: 'linear-gradient(135deg, #2563eb, #0284c7)',
+      shadowRgba: 'rgba(37,99,235,0.28)'
+    },
+    getMetaList: () => (window.G5_MATH_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_MATH_CURRICULUM || []
+  },
   biology: {
       galleryIcon: '🔬',
       viewerIcon: '🧬',
@@ -1253,6 +1322,30 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
         ['الحيوانات الفقرية', 'الحيوانات الفقرية'],
         ['الحيوانات اللافقرية', 'الحيوانات اللافقرية'],
         ['مراجعة الوحدة الأولى', 'مراجعة الوحدة الأولى']
+      ]
+    },
+    g5_math: {
+      galleryIcon: '📐',
+      viewerIcon: '📐',
+      galleryTitle: 'أطلس الرسوم الهندسية والبيانية — رياضيات الخامس الابتدائي',
+      gallerySubtitle: '19 لوحة متجهية تغطي الفصول العشرة كافة (الأعداد الكبيرة، العمليات، الكسور، القواسم، الهندسة، القياس، الإحصاء) • إعداد المهندس أسامة خليل هاشم',
+      viewerDefaultTitle: 'لوحة هندسية وبيانية — رياضيات الخامس الابتدائي',
+      viewerSubPrefix: 'رياضيات الصف الخامس الابتدائي (بكتابيه) • إعداد المهندس أسامة خليل هاشم',
+      summaryLabel: '💡 الخلاصة الرياضية للوحة:',
+      formulaIcon: '📐',
+      formulaLabel: 'القاعدة / القانون:',
+      categories: [
+        ['all', 'كل اللوحات (19)'],
+        ['الأعداد الكبيرة', 'الأعداد الكبيرة'],
+        ['جمع الأعداد الكبيرة وطرحها', 'الجمع والطرح'],
+        ['ضرب الأعداد', 'الضرب'],
+        ['قسمة الأعداد', 'القسمة'],
+        ['الكسور العشرية', 'الكسور العشرية'],
+        ['العمليات على الكسور', 'العمليات على الكسور'],
+        ['القواسم والمضاعفات', 'القواسم والمضاعفات'],
+        ['الهندسة', 'الهندسة'],
+        ['القياس', 'القياس'],
+        ['الإحصاء والاحتمالات', 'الإحصاء والاحتمالات']
       ]
     },
     english: {
@@ -1633,6 +1726,8 @@ function closeAllBiologyDiagramsModal() { closeDiagramsGalleryModal(); }
 
 function openG5ScienceDiagramModal(diagId) { return openDiagramViewerModal('g5_science', diagId); }
 function openAllG5ScienceDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_science', filterCat); }
+function openG5MathDiagramModal(diagId) { return openDiagramViewerModal('g5_math', diagId); }
+function openAllG5MathDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_math', filterCat); }
 
 function openMathDiagramModal(diagId) { return openDiagramViewerModal('math', diagId); }
 function closeMathDiagramModal() { closeDiagramViewerModal(); }

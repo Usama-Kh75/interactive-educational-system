@@ -1166,16 +1166,30 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   },
   501: {
     actions: [
-      { icon: '🎯', label: 'المراجعات والحلول (فصلان)', action: 'open-reviews-modal', arg: 'g5_science', title: 'عرض حلول مراجعات فصلَي الوحدة الأولى' },
-      { icon: '🎨', label: 'الرسوم التوضيحية (6 لوحات)', action: 'open-diagrams-gallery', arg: 'g5_science', title: 'فتح أطلس رسوم علوم الخامس الابتدائي' },
-      { icon: '💡', label: 'المفاهيم العلمية (12)', action: 'open-subject-grammar', arg: '501', arg2: 'g5_sci', title: 'فتح بنك مفاهيم الوحدة الأولى' },
-      { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '501', arg2: 'g5_sci', title: 'فتح امتحان الوحدة الأولى التجريبي' }
+      { icon: '🎯', label: 'المراجعات والحلول (10 فصول)', action: 'open-reviews-modal', arg: 'g5_science', title: 'عرض حلول مراجعات فصول علوم الخامس الابتدائي' },
+      { icon: '🎨', label: 'الرسوم التوضيحية (16 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_science', title: 'فتح أطلس رسوم علوم الخامس الابتدائي' },
+      { icon: '💡', label: 'المفاهيم العلمية (36)', action: 'open-subject-grammar', arg: '501', arg2: 'g5_sci', title: 'فتح بنك مفاهيم علوم الخامس' },
+      { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '501', arg2: 'g5_sci', title: 'فتح امتحانات علوم الخامس الابتدائي' }
     ],
     metrics: [
-      { label: 'الفصول التجريبية', value: 'فصلان (الوحدة 1)' },
-      { label: 'الدروس التفاعلية', value: '6 دروس شاملة' },
-      { label: 'الرسوم والمفاهيم', value: '6 لوحات SVG • 12 مفهوماً' },
-      { label: 'المعرّفات المستقلة', value: 'g5 • currId: 501' }
+      { label: 'الوحدات والفصول', value: '5 وحدات • 10 فصول + المدخل' },
+      { label: 'الدروس التفاعلية', value: '33 درساً شاملاً' },
+      { label: 'الرسوم والمفاهيم', value: '16 لوحة SVG • 36 مفهوماً' },
+      { label: 'الصفحات الأصلية', value: '200 صفحة مصوّرة WebP' }
+    ]
+  },
+  502: {
+    actions: [
+      { icon: '🎯', label: 'المراجعات والحلول (10 فصول)', action: 'open-reviews-modal', arg: 'g5_math', title: 'عرض حلول مراجعات فصول رياضيات الخامس الابتدائي' },
+      { icon: '🎨', label: 'الرسوم الهندسية (19 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_math', title: 'فتح أطلس رسوم رياضيات الخامس الابتدائي' },
+      { icon: '💡', label: 'القواعد الرياضية (36)', action: 'open-subject-grammar', arg: '502', arg2: 'g5_math', title: 'فتح بنك قواعد رياضيات الخامس' },
+      { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '502', arg2: 'g5_math', title: 'فتح امتحانات رياضيات الخامس الابتدائي' }
+    ],
+    metrics: [
+      { label: 'الفصول والدروس', value: '10 فصول + المدخل • 60 درساً' },
+      { label: 'الكتابان المعتمدان', value: 'التلميذ 198 ص + التمرينات 54 ص' },
+      { label: 'الرسوم والقواعد', value: '19 لوحة SVG • 36 قاعدة' },
+      { label: 'الاختبارات التفاعلية', value: '124 سؤال فصل + 60 تدريباً' }
     ]
   }
 };
@@ -1863,7 +1877,8 @@ window.DailyPlanManager = (() => {
     9: { chapterId: 901, lessonId: 9011, lessonTitle: 'الدرس 1: الموقع الفلكي والجغرافي وأهمية موقع العالم العربي ومساحته' },
     10: { chapterId: 1001, lessonId: 10011, lessonTitle: 'الدرس 1: البناء الذري للعناصر (إلكترونات التكافؤ والأيونات وأعداد التأكسد)' },
     11: { chapterId: 1101, lessonId: 11011, lessonTitle: 'الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)' },
-    501: { chapterId: 50101, lessonId: 50111, lessonTitle: 'الدرس 1: النباتات الزهرية' }
+    501: { chapterId: 50101, lessonId: 50111, lessonTitle: 'الدرس 1: النباتات الزهرية' },
+    502: { chapterId: 50201, lessonId: 502011, lessonTitle: 'الدرس 1: الأعداد ضمن المليارات' }
   };
 
   function resolveStarterLessonFromCurriculum(currId, seed, fallbackId, fallbackTitle) {
@@ -2153,7 +2168,7 @@ window.DailyPlanManager = (() => {
       if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
         preferredOrder.push(Number(appData.currentCurriculumId));
       }
-      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501].forEach((id) => preferredOrder.push(id));
+      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502].forEach((id) => preferredOrder.push(id));
     }
 
     const gradeSubjectIds = new Set(getRegistrySubjects().map((s) => Number(s.id)));

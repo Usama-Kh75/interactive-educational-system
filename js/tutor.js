@@ -2461,6 +2461,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const currIdNum = Number(appData.currentCurriculumId || 0);
   const curr = (appData.curriculums || []).find(c => Number(c.id) === currIdNum) || {};
   const isG5Science = currIdNum === 501 || curr.id === 501;
+  const isG5Math = currIdNum === 502 || curr.id === 502;
   const isBiology = currIdNum === 11 || curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = currIdNum === 10 || curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
   const isSocial = currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
@@ -2504,6 +2505,41 @@ function _generateLocalAnswerRaw(query, lessonId) {
       }
     }
     return TutorDirect.clarify('لم أجد في منهج علوم الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن الزهرة، التلقيح، الأبواغ، الفقريات، جهاز الدوران، الجهاز التنفسي، الهضم، العناصر، المخاليط، الاحتكاك، الدارة الكهربائية، البحار والمحيطات، أو العمليات الجيولوجية.');
+  }
+  if (isG5Math) {
+    const qClean = normalizeArabicSearchText(query);
+    const rules = Array.isArray(window.G5_MATH_RULES) ? window.G5_MATH_RULES : [];
+    const diags = Array.isArray(window.G5_MATH_DIAGRAMS) ? window.G5_MATH_DIAGRAMS : [];
+    const chapters = Array.isArray(window.G5_MATH_CURRICULUM) ? window.G5_MATH_CURRICULUM : [];
+    const qTokens = qClean.split(/\s+/).filter((t) => t.length >= 2);
+    const matchedRule = rules.find((r) => {
+      const hay = normalizeArabicSearchText(`${r.title} ${r.category} ${r.summary} ${r.details}`);
+      return qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok));
+    });
+    if (matchedRule) {
+      const diag = diags.find((d) => normalizeArabicSearchText(d.category).includes(normalizeArabicSearchText(matchedRule.category))) || null;
+      return {
+        content: `📌 **${matchedRule.title} (رياضيات الخامس الابتدائي):**\n\n• ${matchedRule.summary}\n${matchedRule.details}`,
+        sources: [{ page: 8, heading: matchedRule.category }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    for (const ch of chapters) {
+      for (const les of (ch.lessons || [])) {
+        for (const ck of (les.chunks || [])) {
+          const hay = normalizeArabicSearchText(`${ck.heading || ''} ${ck.text || ''}`);
+          if (qTokens.length > 0 && qTokens.every((tok) => hay.includes(tok))) {
+            const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : null;
+            return {
+              content: `📌 **${ck.heading || les.title} (رياضيات الخامس الابتدائي):**\n\n${ck.text || ''}`,
+              sources: [{ page: ck.page || 8, heading: les.title }],
+              diagrams: diag ? [diag] : []
+            };
+          }
+        }
+      }
+    }
+    return TutorDirect.clarify('لم أجد في منهج رياضيات الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن المليار، القيمة المكانية، التقريب، القسمة، الكسور العشرية، توحيد المقامات، الجذر التربيعي، التوازي والتعامد، مساحة المثلث، أو الوسط الحسابي.');
   }
   if (isBiology) {
     return generateBiologyLocalAnswer(query, lessonId, curr);

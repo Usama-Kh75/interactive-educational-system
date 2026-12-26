@@ -140,6 +140,65 @@ async function renderGrammarRules() {
     container.innerHTML = '';
   }
 
+  if (currentMode === 'g5_math') {
+    const g5MathRules = window.G5_MATH_RULES || [];
+    const search = ((document.getElementById('grammarSearchInput') && document.getElementById('grammarSearchInput').value) || '').toLowerCase().trim();
+    const filteredG5M = g5MathRules.filter(r => {
+      let matchesFilter = true;
+      if (currentActiveGrammarFilter === 'all') matchesFilter = true;
+      else if (currentActiveGrammarFilter === 'numbers') matchesFilter = r.category === 'الأعداد الكبيرة' || r.category === 'الجمع والطرح' || r.category === 'الضرب والقسمة';
+      else if (currentActiveGrammarFilter === 'fractions') matchesFilter = r.category === 'الكسور العشرية' || r.category === 'الكسور والعمليات';
+      else if (currentActiveGrammarFilter === 'factors') matchesFilter = r.category === 'القواسم والمضاعفات';
+      else if (currentActiveGrammarFilter === 'geometry') matchesFilter = r.category === 'الهندسة' || r.category === 'القياس';
+      else if (currentActiveGrammarFilter === 'stats') matchesFilter = r.category === 'الإحصاء والاحتمالات';
+      return matchesFilter && matchesGrammarRuleSearch(r, search);
+    });
+
+    const filtersContainer = document.getElementById('grammarUnitFilters');
+    if (filtersContainer) {
+      filtersContainer.innerHTML = `
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'all' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="all">كل القواعد (${g5MathRules.length})</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'numbers' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="numbers">🔢 الأعداد والعمليات</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'fractions' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="fractions">🍰 الكسور</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'factors' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="factors">🧮 القواسم والمضاعفات</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'geometry' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="geometry">📐 الهندسة والقياس</button>
+        <button class="grammar-filter-pill ${currentActiveGrammarFilter === 'stats' ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="stats">📊 الإحصاء والاحتمالات</button>
+        <button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="g5_math" style="background: #2563eb; color: #ffffff; font-weight: 800; border: none; margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 أطلس الرسوم (19)</button>
+      `;
+    }
+
+    if (filteredG5M.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'grid-column: 1/-1; text-align: center; color: var(--slate-400); padding: 3rem;';
+      empty.innerText = 'لا توجد قواعد مطابقة للبحث أو التصنيف المحدد.';
+      container.appendChild(empty);
+      return;
+    }
+
+    filteredG5M.forEach(rule => {
+      const card = document.createElement('div');
+      card.className = 'grammar-card';
+      card.style.cssText = 'background: white; border: 1px solid var(--slate-200); border-right: 4px solid #2563eb; border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;';
+      card.innerHTML = `
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
+            <span style="background: #eff6ff; color: #1e40af; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #93c5fd;">${escapeHtml(rule.category)}</span>
+            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">قاعدة رياضية معتمدة</span>
+          </div>
+          <h3 style="font-size: 1.05rem; font-weight: 900; color: #1e3a8a; margin-bottom: 0.5rem;">${formatPhysicsMath(escapeHtml(rule.title))}</h3>
+          <p style="font-size: 0.84rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.75rem; background: #f8fafc; padding: 0.6rem 0.85rem; border-radius: 8px;">${formatPhysicsMath(escapeHtml(rule.summary))}</p>
+          <div style="font-size: 0.8rem; color: var(--slate-600); line-height: 1.65; white-space: pre-line; background: #ffffff; border: 1px dashed #cbd5e1; padding: 0.75rem; border-radius: 8px;">${formatPhysicsMath(escapeHtml(rule.details))}</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; font-size: 0.72rem; color: #1d4ed8; font-weight: 700;">
+          <span>📐 الرياضيات — الخامس الابتدائي</span>
+          <span>إعداد المهندس أسامة خليل هاشم</span>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    return;
+  }
+
   if (currentMode === 'g5_sci') {
     const g5Rules = window.G5_SCIENCE_RULES || [];
     const search = ((document.getElementById('grammarSearchInput') && document.getElementById('grammarSearchInput').value) || '').toLowerCase().trim();

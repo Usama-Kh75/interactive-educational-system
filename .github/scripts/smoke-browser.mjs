@@ -443,7 +443,7 @@ async function main() {
       const hasEnglish = Array.isArray(window.CURRICULUM_DATA) && window.CURRICULUM_DATA.length > 0 && Boolean(window.ENGLISH_EXERCISE_HINTS);
 
       const quizzesLoaded = await window.CurriculumLoader.ensureQuizzesLoaded();
-      const hasQuizzes = Boolean(window.CHAPTER_QUIZZES && Object.keys(window.CHAPTER_QUIZZES).length === 10);
+      const hasQuizzes = Boolean(window.CHAPTER_QUIZZES && Object.keys(window.CHAPTER_QUIZZES).length === 11);
 
       const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder'];
       const lazyResults = {};
@@ -469,7 +469,7 @@ async function main() {
     assert(groupA.badgeText.includes(expectedVerLabel), `Header version badge "${groupA.badgeText}" missing ${expectedVerLabel}`);
     assert(groupA.noHorizontalOverflow, 'Desktop 1280x800 has horizontal overflow');
     assert(groupA.globalsReady.storage && groupA.globalsReady.security && groupA.globalsReady.loader, `Core globals missing: ${JSON.stringify(groupA.globalsReady)}`);
-    assert(groupA.globalsReady.registryCount === 10, `Expected 10 subjects in SUBJECT_REGISTRY, got ${groupA.globalsReady.registryCount}`);
+    assert(groupA.globalsReady.registryCount === 11, `Expected 11 subjects in SUBJECT_REGISTRY, got ${groupA.globalsReady.registryCount}`);
     assert(groupA.modalOpened && groupA.modalClosed, `What's New modal toggle failed: opened=${groupA.modalOpened}, closed=${groupA.modalClosed}`);
     assert(groupA.studyPortalFound, 'Study portal trigger button not found');
     assert(groupA.currLoaded && groupA.hasEnglish, 'English curriculum / hints failed to load');
@@ -1445,13 +1445,21 @@ async function main() {
       window.ReportManager.recordQuizResult({ currId: 3, chapterId: 190, subjectName: 'English', title: 'Smoke G8 Quiz', score: 9, total: 10, pct: 90, wrongCount: 1, skippedCount: 0 });
       const switchedToG5 = window.setActiveGrade('g5', { view: 'study' });
       const g5Loaded = await window.CurriculumLoader.ensureCurriculumLoaded(501, { includeDiagrams: true });
+      const g5MathLoaded = await window.CurriculumLoader.ensureCurriculumLoaded(502, { includeDiagrams: true });
       await new Promise((r) => setTimeout(r, 150));
       const g5HasData = Array.isArray(window.G5_SCIENCE_CURRICULUM) && window.G5_SCIENCE_CURRICULUM.length === 11;
       const g5HasDiagrams = Array.isArray(window.G5_SCIENCE_DIAGRAMS) && window.G5_SCIENCE_DIAGRAMS.length === 16;
+      const g5MathHasData = Array.isArray(window.G5_MATH_CURRICULUM) && window.G5_MATH_CURRICULUM.length === 11;
+      const g5MathHasDiagrams = Array.isArray(window.G5_MATH_DIAGRAMS) && window.G5_MATH_DIAGRAMS.length === 19;
       const g5Reg = window.SubjectRegistry ? window.SubjectRegistry.getById(501) : null;
+      const g5MathReg = window.SubjectRegistry ? window.SubjectRegistry.getById(502) : null;
       const g5ScannedOk = Boolean(g5Reg && g5Reg.hasScannedPages === true);
+      const g5MathDualOk = Boolean(g5MathReg && g5MathReg.hasScannedPages === true && typeof window.hasActivityBookCurriculum === 'function' && window.hasActivityBookCurriculum(502));
       const g5PageResp = await fetch('./book_images/g5/science/page_1.webp');
       const g5PageHttpOk = g5PageResp.ok;
+      const g5MathSbResp = await fetch('./book_images/g5/math/page_1.webp');
+      const g5MathAbResp = await fetch('./book_images/g5/math_activity/page_6.webp');
+      const g5MathPagesHttpOk = g5MathSbResp.ok && g5MathAbResp.ok;
       const g5CurrId = window.appData.currentCurriculumId;
       window.ReportManager.recordLessonVisit(501, 50111);
       window.ReportManager.recordQuizResult({ currId: 501, chapterId: 50101, subjectName: 'العلوم', title: 'Smoke G5 Quiz', score: 11, total: 12, pct: 92, wrongCount: 1, skippedCount: 0 });
@@ -1462,18 +1470,24 @@ async function main() {
       const g5Quiz = window.ReportManager.getProgressData().quizHistory.find((q) => q.title === 'Smoke G5 Quiz');
       const g8Quiz = window.ReportManager.getProgressData().quizHistory.find((q) => q.title === 'Smoke G8 Quiz');
       const swKeys = await caches.keys();
-      let g5AssetsCached = { cover: false, data: false, diagrams: false };
+      let g5AssetsCached = { cover: false, data: false, diagrams: false, mathCover: false, mathData: false, mathDiagrams: false };
       for (const k of swKeys) {
         const c = await caches.open(k);
         if (await c.match('./icons/g5-science-cover.svg', { ignoreSearch: true })) g5AssetsCached.cover = true;
         if (await c.match('./curriculum_data_g5_science.js', { ignoreSearch: true })) g5AssetsCached.data = true;
         if (await c.match('./curriculum_diagrams_g5_science.js', { ignoreSearch: true })) g5AssetsCached.diagrams = true;
+        if (await c.match('./icons/g5-math-cover.svg', { ignoreSearch: true })) g5AssetsCached.mathCover = true;
+        if (await c.match('./curriculum_data_g5_math.js', { ignoreSearch: true })) g5AssetsCached.mathData = true;
+        if (await c.match('./curriculum_diagrams_g5_math.js', { ignoreSearch: true })) g5AssetsCached.mathDiagrams = true;
       }
       return {
         switchedToG5,
         g5Loaded,
+        g5MathLoaded,
         g5HasData,
         g5HasDiagrams,
+        g5MathHasData,
+        g5MathHasDiagrams,
         g5CurrId,
         switchedBackToG8,
         g8CurrAfter,
@@ -1485,16 +1499,19 @@ async function main() {
         g8SnapRows: g8Snap.subjectRows.length,
         g5AssetsCached,
         g5ScannedOk,
-        g5PageHttpOk
+        g5MathDualOk,
+        g5PageHttpOk,
+        g5MathPagesHttpOk
       };
     })()`);
     assert(groupE.switchedToG5 && groupE.g5Loaded && groupE.g5HasData && groupE.g5HasDiagrams && groupE.g5CurrId === 501, `G5 load failed: ${JSON.stringify(groupE)}`);
+    assert(groupE.g5MathLoaded && groupE.g5MathHasData && groupE.g5MathHasDiagrams && groupE.g5MathDualOk && groupE.g5MathPagesHttpOk, `G5 Math load/dual-book check failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5ScannedOk && groupE.g5PageHttpOk, `G5 scanned book page check failed: ${JSON.stringify(groupE)}`);
-    assert(groupE.switchedBackToG8 && groupE.g8CurrAfter !== 501, `Return to G8 failed: ${JSON.stringify(groupE)}`);
+    assert(groupE.switchedBackToG8 && groupE.g8CurrAfter !== 501 && groupE.g8CurrAfter !== 502, `Return to G8 failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5GradeSaved === 'g5' && groupE.g8GradeSaved === 'g8', `Grade ID tagging failed: ${JSON.stringify(groupE)}`);
-    assert(groupE.g5SnapRows === 1 && groupE.g8SnapRows === 9, `Guardian subject row isolation failed: ${JSON.stringify(groupE)}`);
+    assert(groupE.g5SnapRows === 2 && groupE.g8SnapRows === 9, `Guardian subject row isolation failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5SnapQuizzes >= 1 && groupE.g8SnapQuizzes >= 1, `Guardian quiz count isolation failed: ${JSON.stringify(groupE)}`);
-    assert(groupE.g5AssetsCached.cover && groupE.g5AssetsCached.data && groupE.g5AssetsCached.diagrams, `G5 offline cache missing assets: ${JSON.stringify(groupE.g5AssetsCached)}`);
+    assert(groupE.g5AssetsCached.cover && groupE.g5AssetsCached.data && groupE.g5AssetsCached.diagrams && groupE.g5AssetsCached.mathCover && groupE.g5AssetsCached.mathData && groupE.g5AssetsCached.mathDiagrams, `G5 offline cache missing assets: ${JSON.stringify(groupE.g5AssetsCached)}`);
     console.log('✓ Group E (Phase 10: g8 <-> g5 switching, data/report isolation, and G5 offline SW cache) passed');
 
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
