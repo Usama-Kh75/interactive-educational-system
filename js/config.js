@@ -1559,10 +1559,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.3.1';
-const CURRENT_VERSION_LABEL = 'v8.3.1';
+const CURRENT_VERSION = '8.3.2';
+const CURRENT_VERSION_LABEL = 'v8.3.2';
 const CURRENT_FEATURES_VERSION = '8.3.1';
-const SYSTEM_VERSION = 'v8.3.1';
+const SYSTEM_VERSION = 'v8.3.2';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -1988,11 +1988,11 @@ function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = '
   const pagePrefix = "(?:(?:من\\s*)?(?:ص\\.?|صفح[ةه]|pp?\\.?|page))";
 
   const patterns = [
-    { re: new RegExp(`^${abTok}\\s*(?:[:\\-–./]|\\s)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,3})$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
-    { re: new RegExp(`^${sbTok}\\s*(?:[:\\-–./]|\\s)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,3})$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
-    { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,3})\\s*(?:من\\s*)?${abTok}$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
-    { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,3})\\s*(?:من\\s*)?${sbTok}$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
-    { re: /^(?:ص\.?|صفح[ةه]|pp?\.?|page)\s*(\d{1,3})$/i, bookType: null, explicitBook: false, explicitPagePrefix: true },
+    { re: new RegExp(`^${abTok}\\s*(?:[:\\-–./،,]\\s*)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,4})$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
+    { re: new RegExp(`^${sbTok}\\s*(?:[:\\-–./،,]\\s*)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,4})$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
+    { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,4})\\s*(?:من\\s*|[،,]\\s*)?${abTok}$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
+    { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,4})\\s*(?:من\\s*|[،,]\\s*)?${sbTok}$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
+    { re: /^(?:ص\.?|صفح[ةه]|pp?\.?|page)\s*(\d{1,4})$/i, bookType: null, explicitBook: false, explicitPagePrefix: true },
     { re: /^(\d{1,3})$/, bookType: null, explicitBook: false, explicitPagePrefix: false }
   ];
 
@@ -2000,7 +2000,8 @@ function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = '
     const m = q.match(pat.re);
     if (!m) continue;
     const pageNum = parseInt(m[1], 10);
-    if (!Number.isFinite(pageNum) || pageNum < 1 || pageNum > 300) return null;
+    const maxCap = (pat.explicitBook || pat.explicitPagePrefix) ? 9999 : 300;
+    if (!Number.isFinite(pageNum) || pageNum < 1 || pageNum > maxCap) return null;
     let bookType = pat.bookType || fallbackBook;
     if (currId !== null && !hasDualBook) {
       bookType = 'student';
@@ -2013,6 +2014,233 @@ function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = '
     };
   }
   return null;
+}
+
+function getCurriculumPageBounds(currId, bookType = 'student') {
+  if (currId === null || currId === undefined || currId === '') return null;
+  const reg = SUBJECT_REGISTRY_BY_ID[Number(currId)];
+  if (!reg) return null;
+  if (bookType === 'activity') {
+    return (reg.activityPagesCount && reg.activity_image_folder) ? Number(reg.activityPagesCount) : 0;
+  }
+  if (bookType === 'all') {
+    const sbMax = Number(reg.pagesCount) || 0;
+    const abMax = (reg.activityPagesCount && reg.activity_image_folder) ? Number(reg.activityPagesCount) : 0;
+    const mx = Math.max(sbMax, abMax);
+    return mx > 0 ? mx : null;
+  }
+  return Number(reg.pagesCount) || null;
+}
+
+function getBookLabelsForCurriculum(currId) {
+  const id = Number(currId);
+  const reg = SUBJECT_REGISTRY_BY_ID[id] || null;
+  const isEn = isEnglishCurriculum(id);
+  const hasDual = hasActivityBookCurriculum(id);
+  if (!hasDual) {
+    return {
+      hasDual: false,
+      isEnglish: isEn,
+      studentShort: isEn ? 'كتاب الطالب' : 'الكتاب',
+      studentFull: isEn ? 'كتاب الطالب (SB)' : 'الكتاب',
+      studentCompact: isEn ? 'الطالب' : 'الكتاب',
+      activityShort: '',
+      activityFull: '',
+      activityCompact: '',
+      barLabel: ''
+    };
+  }
+  if (isEn) {
+    return {
+      hasDual: true,
+      isEnglish: true,
+      studentShort: 'كتاب الطالب',
+      studentFull: 'كتاب الطالب (SB)',
+      studentCompact: 'الطالب',
+      activityShort: 'كتاب النشاط',
+      activityFull: 'كتاب النشاط (AB)',
+      activityCompact: 'النشاط',
+      barLabel: '📘 كتب الإنجليزية:'
+    };
+  }
+  const icon = (reg && reg.icon) || '📚';
+  const subj = (reg && (reg.subject || reg.shortName)) || 'المادة';
+  return {
+    hasDual: true,
+    isEnglish: false,
+    studentShort: 'كتاب التلميذ',
+    studentFull: 'كتاب التلميذ',
+    studentCompact: 'التلميذ',
+    activityShort: 'كتاب التمرينات',
+    activityFull: 'كتاب التمرينات',
+    activityCompact: 'التمرينات',
+    barLabel: `${icon} كتب ${subj}:`
+  };
+}
+
+function sanitizeBookPageNumbers(rawList, currId = null, bookType = 'student') {
+  if (!Array.isArray(rawList) || rawList.length === 0) return [];
+  const hasCurr = currId !== null && currId !== undefined && currId !== '';
+  const maxBound = hasCurr ? getCurriculumPageBounds(currId, bookType) : null;
+  if (bookType === 'activity' && maxBound === 0) return [];
+  const seen = new Set();
+  for (let i = 0; i < rawList.length; i++) {
+    const val = rawList[i];
+    if (val === null || val === undefined || val === '') continue;
+    const n = Number(val);
+    if (!Number.isInteger(n) || n < 1) continue;
+    if (maxBound !== null && n > maxBound) continue;
+    seen.add(n);
+  }
+  return Array.from(seen).sort((a, b) => a - b);
+}
+
+function getChunkBookType(chunk, currId) {
+  const hasDual = hasActivityBookCurriculum(currId);
+  if (!hasDual) return 'student';
+  return Boolean(chunk && (chunk.is_activity_book || chunk.activity_book)) ? 'activity' : 'student';
+}
+
+function extractChunkBookPages(currId, chunk, lesson = null, options = {}) {
+  const cId = Number(currId);
+  const hasDual = hasActivityBookCurriculum(cId);
+  const bookType = getChunkBookType(chunk, cId);
+  const isActivity = bookType === 'activity';
+  const hasExplicitPages = Boolean(chunk && Array.isArray(chunk.pages) && chunk.pages.length > 0);
+  const raw = [];
+
+  if (chunk) {
+    if (hasExplicitPages) {
+      for (let i = 0; i < chunk.pages.length; i++) raw.push(chunk.pages[i]);
+    }
+    if (isActivity) {
+      if (chunk.activity_book_page !== undefined && chunk.activity_book_page !== null && chunk.activity_book_page !== '') {
+        raw.push(chunk.activity_book_page);
+      }
+      if (chunk.page !== undefined && chunk.page !== null && chunk.page !== '') raw.push(chunk.page);
+      if (chunk.page_number !== undefined && chunk.page_number !== null && chunk.page_number !== '') raw.push(chunk.page_number);
+    } else {
+      if (chunk.page !== undefined && chunk.page !== null && chunk.page !== '') raw.push(chunk.page);
+      if (chunk.page_number !== undefined && chunk.page_number !== null && chunk.page_number !== '') raw.push(chunk.page_number);
+    }
+
+    if (Array.isArray(chunk.exercises)) {
+      for (let i = 0; i < chunk.exercises.length; i++) {
+        const exPages = extractExercisePages(chunk.exercises[i]);
+        for (let j = 0; j < exPages.length; j++) raw.push(exPages[j]);
+      }
+    }
+
+    if (hasDual && isActivity && lesson && Array.isArray(lesson.activity_book_pages) && lesson.activity_book_pages.length > 0) {
+      let abChunksCount = Number.isInteger(options.abChunksCount) ? options.abChunksCount : null;
+      if (abChunksCount === null) {
+        abChunksCount = Array.isArray(lesson.chunks)
+          ? lesson.chunks.filter(ck => getChunkBookType(ck, cId) === 'activity').length
+          : 1;
+      }
+      if (abChunksCount <= 1) {
+        for (let i = 0; i < lesson.activity_book_pages.length; i++) raw.push(lesson.activity_book_pages[i]);
+      }
+    }
+  }
+
+  const pages = sanitizeBookPageNumbers(raw, cId, bookType);
+  return {
+    bookType,
+    isActivity,
+    pages,
+    sbPages: isActivity ? [] : pages,
+    abPages: isActivity ? pages : [],
+    primaryPage: pages.length > 0 ? pages[0] : null,
+    hasExplicitPages
+  };
+}
+
+function extractLessonBookPages(currId, lesson) {
+  const cId = Number(currId);
+  const hasDual = hasActivityBookCurriculum(cId);
+  const chunks = (lesson && Array.isArray(lesson.chunks)) ? lesson.chunks : [];
+  const abChunksCount = chunks.filter(ck => getChunkBookType(ck, cId) === 'activity').length;
+  const sbRaw = [];
+  const abRaw = [];
+  let hasExplicitPages = false;
+
+  if (hasDual && lesson && Array.isArray(lesson.activity_book_pages)) {
+    for (let i = 0; i < lesson.activity_book_pages.length; i++) abRaw.push(lesson.activity_book_pages[i]);
+  }
+
+  for (let i = 0; i < chunks.length; i++) {
+    const info = extractChunkBookPages(cId, chunks[i], lesson, { abChunksCount });
+    if (info.hasExplicitPages) hasExplicitPages = true;
+    for (let j = 0; j < info.sbPages.length; j++) sbRaw.push(info.sbPages[j]);
+    for (let j = 0; j < info.abPages.length; j++) abRaw.push(info.abPages[j]);
+  }
+
+  const sbPages = sanitizeBookPageNumbers(sbRaw, cId, 'student');
+  const abPages = hasDual ? sanitizeBookPageNumbers(abRaw, cId, 'activity') : [];
+  return {
+    sbPages,
+    abPages,
+    sbMin: sbPages.length > 0 ? sbPages[0] : null,
+    sbMax: sbPages.length > 0 ? sbPages[sbPages.length - 1] : null,
+    abMin: abPages.length > 0 ? abPages[0] : null,
+    abMax: abPages.length > 0 ? abPages[abPages.length - 1] : null,
+    abChunksCount,
+    hasExplicitPages
+  };
+}
+
+function extractChapterBookPages(currId, chapter) {
+  const cId = Number(currId);
+  const hasDual = hasActivityBookCurriculum(cId);
+  const lessons = (chapter && Array.isArray(chapter.lessons)) ? chapter.lessons : [];
+  const sbRaw = [];
+  const abRaw = [];
+  let hasExplicitPages = false;
+
+  for (let i = 0; i < lessons.length; i++) {
+    const info = extractLessonBookPages(cId, lessons[i]);
+    if (info.hasExplicitPages) hasExplicitPages = true;
+    for (let j = 0; j < info.sbPages.length; j++) sbRaw.push(info.sbPages[j]);
+    for (let j = 0; j < info.abPages.length; j++) abRaw.push(info.abPages[j]);
+  }
+
+  const sbPages = sanitizeBookPageNumbers(sbRaw, cId, 'student');
+  const abPages = hasDual ? sanitizeBookPageNumbers(abRaw, cId, 'activity') : [];
+  return {
+    sbPages,
+    abPages,
+    sbMin: sbPages.length > 0 ? sbPages[0] : null,
+    sbMax: sbPages.length > 0 ? sbPages[sbPages.length - 1] : null,
+    abMin: abPages.length > 0 ? abPages[0] : null,
+    abMax: abPages.length > 0 ? abPages[abPages.length - 1] : null,
+    hasExplicitPages
+  };
+}
+
+function isPageInInferredRange(sortedPages, pageNum, maxGap = 4) {
+  if (!Array.isArray(sortedPages) || sortedPages.length < 2) return false;
+  const p = Number(pageNum);
+  if (!Number.isInteger(p) || p < 1) return false;
+  for (let i = 0; i < sortedPages.length - 1; i++) {
+    const a = sortedPages[i];
+    const b = sortedPages[i + 1];
+    if (p > a && p < b && (b - a) <= maxGap) {
+      return true;
+    }
+  }
+  return false;
+}
+
+if (typeof window !== 'undefined') {
+  window.getCurriculumPageBounds = getCurriculumPageBounds;
+  window.getBookLabelsForCurriculum = getBookLabelsForCurriculum;
+  window.sanitizeBookPageNumbers = sanitizeBookPageNumbers;
+  window.getChunkBookType = getChunkBookType;
+  window.extractChunkBookPages = extractChunkBookPages;
+  window.extractLessonBookPages = extractLessonBookPages;
+  window.extractChapterBookPages = extractChapterBookPages;
+  window.isPageInInferredRange = isPageInInferredRange;
 }
 
 function formatPageRangeBadge(pagesArr) {

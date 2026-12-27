@@ -91,9 +91,13 @@ window.GlobalSearch = (() => {
   let currentTypeFilter = 'all';
   let currentEnglishBookFilter = 'all';
   let currentResults = [];
+  let currentNearestSuggestion = null;
+  let currentPageStatus = null;
   let selectedResultIndex = -1;
   let searchDebounceTimer = null;
   let isBatchLoading = false;
+  let loadGeneration = 0;
+  let inFlightKey = null;
   let initialized = false;
 
   function stripHtml(str) {
@@ -201,76 +205,89 @@ window.GlobalSearch = (() => {
     return stripHtml(parts.join(' • '));
   }
 
+  function resolveEntryGradeId(currId) {
+    if (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.getGradeIdForCurr === 'function') {
+      return SubjectRegistry.getGradeIdForCurr(Number(currId));
+    }
+    return getActiveGradeId();
+  }
+
   function createLessonEntry(currId, chap, les, ch, chunkIdx, lessonPageMeta = {}) {
     const cId = Number(currId);
-    const isEn = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(cId) : (cId === 3);
-    const isActivity = Boolean(ch && (ch.is_activity_book || ch.activity_book));
+    const hasDualBook = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(cId) : (cId === 3);
+    const labels = (typeof getBookLabelsForCurriculum === 'function')
+      ? getBookLabelsForCurriculum(cId)
+      : {
+          hasDual: hasDualBook,
+          isEnglish: cId === 3,
+          studentShort: hasDualBook ? 'كتاب الطالب' : 'الكتاب',
+          activityShort: hasDualBook ? 'كتاب النشاط' : ''
+        };
+    const ckInfo = (typeof extractChunkBookPages === 'function')
+      ? extractChunkBookPages(cId, ch, les, { abChunksCount: lessonPageMeta.abChunksCount })
+      : {
+          bookType: (hasDualBook && ch && (ch.is_activity_book || ch.activity_book)) ? 'activity' : 'student',
+          isActivity: Boolean(hasDualBook && ch && (ch.is_activity_book || ch.activity_book)),
+          pages: ch && (ch.page || ch.page_number) ? [Number(ch.page || ch.page_number)] : [],
+          sbPages: [],
+          abPages: [],
+          primaryPage: ch && (ch.page || ch.page_number) ? Number(ch.page || ch.page_number) : null,
+          hasExplicitPages: Boolean(ch && Array.isArray(ch.pages) && ch.pages.length > 0)
+        };
+    const isActivity = ckInfo.isActivity;
+    const sbPages = ckInfo.sbPages || (isActivity ? [] : (ckInfo.pages || []));
+    const abPages = ckInfo.abPages || (isActivity ? (ckInfo.pages || []) : []);
+    const lesAbPages = Array.isArray(lessonPageMeta.abPages) ? lessonPageMeta.abPages : [];
+    const lesSbPages = Array.isArray(lessonPageMeta.sbPages) ? lessonPageMeta.sbPages : [];
+    const page = ckInfo.primaryPage || null;
     const title = les.title || chap.title || 'درس';
     const subtitleParts = [chap.title || ''];
     if (ch && ch.heading && ch.heading !== title) subtitleParts.push(ch.heading);
-    const page = ch ? (isActivity ? (ch.activity_book_page || ch.page || ch.page_number || '') : (ch.page || ch.page_number || '')) : '';
-    const lesAbPages = (isEn && Array.isArray(les.activity_book_pages))
-      ? les.activity_book_pages.map(Number).filter(n => Number.isInteger(n) && n >= 1)
-      : [];
-
-    let sbPages = [];
-    let abPages = [];
-    if (isEn) {
-      if (isActivity) {
-        const abSet = new Set();
-        if (page) abSet.add(Number(page));
-        if (ch && Array.isArray(ch.exercises) && typeof extractExercisePages === 'function') {
-          ch.exercises.forEach(ex => {
-            extractExercisePages(ex).forEach(p => abSet.add(p));
-          });
-        }
-        if ((lessonPageMeta.abChunksCount || 0) <= 1) {
-          lesAbPages.forEach(p => abSet.add(p));
-        }
-        abPages = Array.from(abSet).filter(n => Number.isInteger(n) && n >= 1).sort((a, b) => a - b);
-      } else if (page) {
-        sbPages = [Number(page)];
-      }
-    } else if (page) {
-      sbPages = [Number(page)];
-    }
 
     const fmtRange = (arr) => (typeof formatPageRangeBadge === 'function')
       ? formatPageRangeBadge(arr)
       : arr.join(', ');
 
-    if (isEn) {
+    if (hasDualBook) {
       if (isActivity && abPages.length > 0) {
-        subtitleParts.push(`كتاب النشاط (AB) ص ${fmtRange(abPages)}`);
+        const abTag = labels.isEnglish ? 'كتاب النشاط (AB)' : labels.activityShort;
+        subtitleParts.push(`${abTag} ص ${fmtRange(abPages)}`);
       } else if (!isActivity && sbPages.length > 0) {
-        subtitleParts.push(`كتاب الطالب (SB) ص ${fmtRange(sbPages)}`);
+        const sbTag = labels.isEnglish ? 'كتاب الطالب (SB)' : labels.studentShort;
+        subtitleParts.push(`${sbTag} ص ${fmtRange(sbPages)}`);
         if (lesAbPages.length > 0) {
-          subtitleParts.push(`مرفق AB ص ${fmtRange(lesAbPages)}`);
+          subtitleParts.push(`مرفق ${labels.isEnglish ? 'AB' : labels.activityCompact} ص ${fmtRange(lesAbPages)}`);
         }
       }
-    } else if (page) {
-      subtitleParts.push(`ص ${page}`);
+    } else if (sbPages.length > 0) {
+      subtitleParts.push(`ص ${fmtRange(sbPages)}`);
     }
 
     const subtitle = subtitleParts.filter(Boolean).join(' • ');
     const body = ch ? extractChunkPlainText(ch) : stripHtml(les.summary || '');
     const pageSearchTokens = [
-      ...sbPages.map(p => `ص ${p} صفحة ${p} sb ${p} sb${p} كتاب الطالب ${p} الطالب ${p} طالب ${p} student book ${p}`),
-      ...abPages.map(p => `ص ${p} صفحة ${p} نشاط ${p} كراس ${p} كراس النشاط ${p} كتاب النشاط ${p} ab ${p} ab${p} activity book ${p}`)
+      ...sbPages.map(p => `ص ${p} صفحة ${p} sb ${p} sb${p} كتاب الطالب ${p} الطالب ${p} طالب ${p} كتاب التلميذ ${p} التلميذ ${p} تلميذ ${p} student book ${p}`),
+      ...abPages.map(p => `ص ${p} صفحة ${p} نشاط ${p} كراس ${p} كراس النشاط ${p} كتاب النشاط ${p} التمرينات ${p} تمرينات ${p} كتاب التمرينات ${p} ab ${p} ab${p} activity book ${p}`)
     ].join(' ');
 
     return {
       type: 'lesson',
+      gradeId: resolveEntryGradeId(cId),
       currId: cId,
       chapterId: chap.id,
       lessonId: les.id,
       chunkIdx: Number.isInteger(chunkIdx) ? chunkIdx : 0,
+      chunkId: (ch && ch.id !== undefined && ch.id !== null) ? ch.id : null,
       isFirstChunk: chunkIdx === 0,
-      bookType: (isEn && isActivity) ? 'activity' : 'student',
-      page: page || null,
+      bookType: ckInfo.bookType,
+      page,
       sbPages,
       abPages,
-      relatedAbPages: (isEn && !isActivity) ? lesAbPages : [],
+      hasExplicitPages: Boolean(ckInfo.hasExplicitPages),
+      lessonHasExplicitPages: Boolean(lessonPageMeta.hasExplicitPages),
+      lessonSbPages: lesSbPages,
+      lessonAbPages: lesAbPages,
+      relatedAbPages: (hasDualBook && !isActivity) ? lesAbPages : [],
       lessonSbMin: lessonPageMeta.sbMin || null,
       lessonSbMax: lessonPageMeta.sbMax || null,
       lessonAbMin: lessonPageMeta.abMin || null,
@@ -287,56 +304,79 @@ window.GlobalSearch = (() => {
   function indexCurriculumArray(currId, chapters) {
     if (!Array.isArray(chapters)) return [];
     const cId = Number(currId);
-    const isEn = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(cId) : (cId === 3);
-    const hasDualBook = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(cId) : isEn;
+    const hasDualBook = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(cId) : (cId === 3);
+    const labels = (typeof getBookLabelsForCurriculum === 'function')
+      ? getBookLabelsForCurriculum(cId)
+      : { isEnglish: cId === 3, studentShort: 'كتاب الطالب', activityShort: 'كتاب النشاط' };
+    const fmtRange = (arr) => (typeof formatPageRangeBadge === 'function')
+      ? formatPageRangeBadge(arr)
+      : arr.join(', ');
+    const gradeId = resolveEntryGradeId(cId);
     const list = [];
+
     chapters.forEach(chap => {
       const lessons = Array.isArray(chap.lessons) ? chap.lessons : [];
       if (lessons.length > 0) {
-        const sbPageSet = new Set();
-        const abPageSet = new Set();
+        const chapPages = (typeof extractChapterBookPages === 'function')
+          ? extractChapterBookPages(cId, chap)
+          : { sbPages: [], abPages: [], sbMin: null, sbMax: null, abMin: null, abMax: null, hasExplicitPages: false };
         const lessonTitles = [];
+        const lessonRefs = [];
+
         lessons.forEach(l => {
           if (l.title) lessonTitles.push(l.title);
-          if (hasDualBook && Array.isArray(l.activity_book_pages)) {
-            l.activity_book_pages.forEach(p => { if (p) abPageSet.add(Number(p)); });
-          }
-          (l.chunks || []).forEach(ck => {
-            const isAb = Boolean(ck.is_activity_book || ck.activity_book);
-            const pg = isAb ? (ck.activity_book_page || ck.page || ck.page_number) : (ck.page || ck.page_number);
-            if (pg) {
-              if (isAb && hasDualBook) abPageSet.add(Number(pg));
-              else sbPageSet.add(Number(pg));
-            }
-            if (hasDualBook && isAb && Array.isArray(ck.exercises) && typeof extractExercisePages === 'function') {
-              ck.exercises.forEach(ex => extractExercisePages(ex).forEach(p => abPageSet.add(p)));
-            }
+          const lp = (typeof extractLessonBookPages === 'function')
+            ? extractLessonBookPages(cId, l)
+            : { sbPages: [], abPages: [], abChunksCount: 0, hasExplicitPages: false };
+          const chunks = Array.isArray(l.chunks) ? l.chunks : [];
+          const chunkRefs = chunks.map((ck, ckIdx) => {
+            const ckp = (typeof extractChunkBookPages === 'function')
+              ? extractChunkBookPages(cId, ck, l, { abChunksCount: lp.abChunksCount })
+              : { bookType: 'student', pages: [], hasExplicitPages: false };
+            return {
+              chunkIdx: ckIdx,
+              chunkId: (ck && ck.id !== undefined && ck.id !== null) ? ck.id : null,
+              bookType: ckp.bookType,
+              pages: ckp.pages,
+              hasExplicitPages: Boolean(ckp.hasExplicitPages)
+            };
+          });
+          lessonRefs.push({
+            lessonId: l.id,
+            sbPages: lp.sbPages,
+            abPages: lp.abPages,
+            hasExplicitPages: Boolean(lp.hasExplicitPages),
+            chunks: chunkRefs
           });
         });
-        const sbSorted = Array.from(sbPageSet).sort((a, b) => a - b);
-        const abSorted = Array.from(abPageSet).sort((a, b) => a - b);
+
+        const sbSorted = chapPages.sbPages || [];
+        const abSorted = chapPages.abPages || [];
         const subParts = [`${lessons.length} دروس`];
         if (sbSorted.length > 0) {
-          const range = sbSorted[0] === sbSorted[sbSorted.length - 1] ? `${sbSorted[0]}` : `${sbSorted[0]}–${sbSorted[sbSorted.length - 1]}`;
-          subParts.push(hasDualBook ? (isEn ? `كتاب الطالب ص ${range}` : `كتاب التلميذ ص ${range}`) : `ص ${range}`);
+          const range = fmtRange(sbSorted);
+          subParts.push(hasDualBook ? `${labels.studentShort} ص ${range}` : `ص ${range}`);
         }
         if (hasDualBook && abSorted.length > 0) {
-          const abRange = abSorted[0] === abSorted[abSorted.length - 1] ? `${abSorted[0]}` : `${abSorted[0]}–${abSorted[abSorted.length - 1]}`;
-          subParts.push(isEn ? `كتاب النشاط ص ${abRange}` : `كتاب التمرينات ص ${abRange}`);
+          const abRange = fmtRange(abSorted);
+          subParts.push(`${labels.activityShort} ص ${abRange}`);
         }
         const chapTitle = chap.title || 'فصل دراسي';
         const chapBody = lessonTitles.join(' • ');
         list.push({
           type: 'chapter',
+          gradeId,
           currId: cId,
           chapterId: chap.id,
           firstLessonId: lessons[0].id,
+          lessonRefs,
           sbPages: sbSorted,
-          sbMinPage: sbSorted.length > 0 ? sbSorted[0] : null,
-          sbMaxPage: sbSorted.length > 0 ? sbSorted[sbSorted.length - 1] : null,
+          sbMinPage: chapPages.sbMin || null,
+          sbMaxPage: chapPages.sbMax || null,
           abPages: abSorted,
-          abMinPage: abSorted.length > 0 ? abSorted[0] : null,
-          abMaxPage: abSorted.length > 0 ? abSorted[abSorted.length - 1] : null,
+          abMinPage: chapPages.abMin || null,
+          abMaxPage: chapPages.abMax || null,
+          hasExplicitPages: Boolean(chapPages.hasExplicitPages),
           title: chapTitle,
           subtitle: subParts.join(' • '),
           body: chapBody,
@@ -348,28 +388,9 @@ window.GlobalSearch = (() => {
 
       lessons.forEach(les => {
         const chunks = Array.isArray(les.chunks) ? les.chunks : [];
-        const lSb = [];
-        const lAb = (hasDualBook && Array.isArray(les.activity_book_pages)) ? les.activity_book_pages.map(Number).filter(Boolean) : [];
-        let abChunksCount = 0;
-        chunks.forEach(ck => {
-          const isAb = Boolean(ck.is_activity_book || ck.activity_book);
-          if (isAb) abChunksCount++;
-          const pg = Number(isAb ? (ck.activity_book_page || ck.page || ck.page_number) : (ck.page || ck.page_number));
-          if (pg) {
-            if (isAb && hasDualBook) lAb.push(pg);
-            else lSb.push(pg);
-          }
-          if (hasDualBook && isAb && Array.isArray(ck.exercises) && typeof extractExercisePages === 'function') {
-            ck.exercises.forEach(ex => extractExercisePages(ex).forEach(p => lAb.push(p)));
-          }
-        });
-        const lessonPageMeta = {
-          sbMin: lSb.length ? Math.min(...lSb) : null,
-          sbMax: lSb.length ? Math.max(...lSb) : null,
-          abMin: lAb.length ? Math.min(...lAb) : null,
-          abMax: lAb.length ? Math.max(...lAb) : null,
-          abChunksCount
-        };
+        const lessonPageMeta = (typeof extractLessonBookPages === 'function')
+          ? extractLessonBookPages(cId, les)
+          : { sbPages: [], abPages: [], sbMin: null, sbMax: null, abMin: null, abMax: null, abChunksCount: 0, hasExplicitPages: false };
         if (chunks.length === 0) {
           list.push(createLessonEntry(cId, chap, les, null, 0, lessonPageMeta));
         } else {
@@ -557,8 +578,20 @@ window.GlobalSearch = (() => {
   }
 
   async function ensureScopeLoaded(forceAll = false) {
-    if (isBatchLoading) return;
+    const myGrade = getActiveGradeId();
     const scopeVal = forceAll ? 'all' : currentSubjectFilter;
+    const reqKey = `${myGrade}:${scopeVal}:${currentTypeFilter}`;
+    if (isBatchLoading && inFlightKey === reqKey) return;
+
+    const finishLoad = (gen) => {
+      if (gen !== loadGeneration) return;
+      isBatchLoading = false;
+      inFlightKey = null;
+      updateProgressBar(1, 1, '');
+      if (getActiveGradeId() !== myGrade) return;
+      indexAllLoadedSources();
+      runSearch();
+    };
 
     if (scopeVal !== 'all') {
       const currId = Number(scopeVal);
@@ -573,58 +606,84 @@ window.GlobalSearch = (() => {
         tasks.push(CurriculumLoader.ensureQuizzesLoaded({ silent: true }));
       }
       if (tasks.length === 0) return;
+      const myGen = ++loadGeneration;
+      inFlightKey = reqKey;
       isBatchLoading = true;
       updateProgressBar(0, tasks.length, 'بيانات المادة المختارة');
       try {
         await Promise.all(tasks);
+      } catch (err) {
+        console.warn('[GlobalSearch] Scope load failed:', err);
       } finally {
-        isBatchLoading = false;
-        updateProgressBar(1, 1, '');
-        indexAllLoadedSources();
-        runSearch();
+        finishLoad(myGen);
       }
       return;
     }
 
     if (isEverythingIndexed()) return;
+    const myGen = ++loadGeneration;
+    inFlightKey = reqKey;
     isBatchLoading = true;
     try {
       await CurriculumLoader.ensureAllSearchAssets({
         includeQuizzes: true,
         includeDiagrams: true,
-        gradeId: getActiveGradeId(),
-        onProgress: (done, total, label) => updateProgressBar(done, total, label)
+        gradeId: myGrade,
+        onProgress: (done, total, label) => {
+          if (myGen !== loadGeneration || getActiveGradeId() !== myGrade) return;
+          updateProgressBar(done, total, label);
+        }
       });
+    } catch (err) {
+      console.warn('[GlobalSearch] Full index load failed:', err);
     } finally {
-      isBatchLoading = false;
-      updateProgressBar(1, 1, '');
-      indexAllLoadedSources();
-      runSearch();
+      finishLoad(myGen);
     }
   }
 
-  function parseSearchPageQuery(query) {
+  function parseSearchPageQuery(query, overrideBookPref = null) {
     const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
     const subjHasDual = subjId !== null && typeof hasActivityBookCurriculum === 'function' && hasActivityBookCurriculum(subjId);
-    const prefBook = subjHasDual ? currentEnglishBookFilter : 'all';
+    const prefBook = overrideBookPref !== null
+      ? overrideBookPref
+      : (subjHasDual ? currentEnglishBookFilter : 'all');
     if (typeof parseBookPageSearchQuery === 'function') {
       return parseBookPageSearchQuery(query, subjId, prefBook);
     }
     return null;
   }
 
-  function syncEnglishBookBar() {
+  function syncBookFilterFromExplicitQuery(pageInfo) {
+    if (!pageInfo || !pageInfo.explicitBook) return;
+    const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
+    const subjHasDual = subjId !== null && ((typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(subjId) : subjId === 3);
+    if (!subjHasDual) return;
+    if ((pageInfo.bookType === 'student' || pageInfo.bookType === 'activity') && currentEnglishBookFilter !== pageInfo.bookType) {
+      currentEnglishBookFilter = pageInfo.bookType;
+    }
+  }
+
+  function syncEnglishBookBar(pageInfo = null) {
     const bar = document.getElementById('globalSearchEnglishBookBar');
     if (!bar) return;
     const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
     const shouldShow = subjId !== null && ((typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(subjId) : subjId === 3);
-    const isEn = subjId !== null && ((typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(subjId) : subjId === 3);
+    const labels = (shouldShow && typeof getBookLabelsForCurriculum === 'function')
+      ? getBookLabelsForCurriculum(subjId)
+      : { isEnglish: subjId === 3, studentShort: 'كتاب الطالب', activityShort: 'كتاب النشاط', barLabel: '📘 كتب الإنجليزية:' };
+    if (shouldShow && pageInfo) {
+      syncBookFilterFromExplicitQuery(pageInfo);
+    }
     bar.classList.toggle('hidden', !shouldShow);
     if (shouldShow) {
+      const barLabelText = labels.barLabel || (labels.isEnglish ? '📘 كتب الإنجليزية:' : '📚 كتب المادة:');
+      bar.setAttribute('aria-label', `تصفية ${barLabelText.replace(/[:]/g, '').trim()} في البحث`);
+      const labelEl = bar.querySelector('.global-search-en-bar-label');
+      if (labelEl) labelEl.innerText = barLabelText;
       const sbBtn = bar.querySelector('.global-search-en-btn[data-en-book="student"]');
       const abBtn = bar.querySelector('.global-search-en-btn[data-en-book="activity"]');
-      if (sbBtn) sbBtn.innerText = isEn ? '📖 كتاب الطالب' : '📖 كتاب التلميذ';
-      if (abBtn) abBtn.innerText = isEn ? '📝 كتاب النشاط' : '📝 كتاب التمرينات';
+      if (sbBtn) sbBtn.innerText = `📖 ${labels.studentShort}`;
+      if (abBtn) abBtn.innerText = `📝 ${labels.activityShort}`;
     }
     bar.querySelectorAll('.global-search-en-btn').forEach(btn => {
       const mode = btn.getAttribute('data-en-book');
@@ -634,44 +693,206 @@ window.GlobalSearch = (() => {
     });
   }
 
-  function findNearestLessonFallback(pageNum, bookType, subjFilter, activeCurrId, pool) {
-    const gradeCurrIds = getActiveGradeCurrIds();
-    const gradeDualSubj = getActiveGradeSubjects().find(s => typeof hasActivityBookCurriculum === 'function' && hasActivityBookCurriculum(s.id));
-    const targetCurr = subjFilter !== null
-      ? subjFilter
-      : (bookType === 'activity' && gradeDualSubj ? Number(gradeDualSubj.id) : (gradeCurrIds.has(activeCurrId) ? activeCurrId : Number((getActiveGradeSubjects()[0] || {}).id || activeCurrId)));
-    const candidates = pool.filter(it => it.type === 'lesson' && it.currId === targetCurr && (it.isFirstChunk || it.chunkIdx === 0));
-    if (candidates.length === 0) return null;
-    let best = candidates[0];
-    let bestDist = Infinity;
-    for (const c of candidates) {
-      const refPage = (bookType === 'activity' ? c.lessonAbMin : c.lessonSbMin) || Number(c.page) || 9999;
-      const dist = Math.abs(refPage - pageNum);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = c;
+  function getMaxBoundForScope(subjFilter, bookType) {
+    if (typeof getCurriculumPageBounds !== 'function') return null;
+    if (subjFilter !== null) {
+      return getCurriculumPageBounds(subjFilter, bookType);
+    }
+    const subjects = getActiveGradeSubjects().filter(s => {
+      if (bookType === 'activity') {
+        return typeof hasActivityBookCurriculum === 'function' && hasActivityBookCurriculum(s.id);
+      }
+      return true;
+    });
+    if (subjects.length === 0) return 0;
+    let maxFound = 0;
+    for (const s of subjects) {
+      const b = getCurriculumPageBounds(s.id, bookType);
+      if (b && b > maxFound) maxFound = b;
+    }
+    return maxFound > 0 ? maxFound : null;
+  }
+
+  function resolveChapterMatchedLesson(chapItem, pageNum, bookType) {
+    const refs = Array.isArray(chapItem.lessonRefs) ? chapItem.lessonRefs : [];
+    const checkBook = (ckBook) => bookType === 'all' || ckBook === bookType;
+    // 1. Exact chunk membership
+    for (const ref of refs) {
+      for (const ck of (ref.chunks || [])) {
+        if (!checkBook(ck.bookType)) continue;
+        if (Array.isArray(ck.pages) && ck.pages.includes(pageNum)) {
+          return {
+            matchedLessonId: ref.lessonId,
+            matchedChunkIdx: ck.chunkIdx,
+            matchedChunkId: ck.chunkId,
+            matchedBookType: ck.bookType
+          };
+        }
+      }
+    }
+    // 2. Exact lesson membership (e.g. lesson.activity_book_pages without matching chunk)
+    for (const ref of refs) {
+      const targetPages = bookType === 'activity'
+        ? (ref.abPages || [])
+        : (bookType === 'student' ? (ref.sbPages || []) : [...(ref.sbPages || []), ...(ref.abPages || [])]);
+      if (targetPages.includes(pageNum)) {
+        const preferredBook = (bookType === 'all')
+          ? ((ref.sbPages || []).includes(pageNum) ? 'student' : 'activity')
+          : bookType;
+        return {
+          matchedLessonId: ref.lessonId,
+          matchedChunkIdx: 0,
+          matchedChunkId: null,
+          matchedBookType: preferredBook
+        };
+      }
+    }
+    // 3. Legacy inferred range (only when lesson has no explicit pages array)
+    if (typeof isPageInInferredRange === 'function') {
+      for (const ref of refs) {
+        if (ref.hasExplicitPages) continue;
+        const candidates = bookType === 'activity'
+          ? [['activity', ref.abPages || []]]
+          : (bookType === 'student' ? [['student', ref.sbPages || []]] : [['student', ref.sbPages || []], ['activity', ref.abPages || []]]);
+        for (const [bk, arr] of candidates) {
+          if (isPageInInferredRange(arr, pageNum, 4)) {
+            return {
+              matchedLessonId: ref.lessonId,
+              matchedChunkIdx: 0,
+              matchedChunkId: null,
+              matchedBookType: bk
+            };
+          }
+        }
       }
     }
     return {
+      matchedLessonId: chapItem.firstLessonId,
+      matchedChunkIdx: 0,
+      matchedChunkId: null,
+      matchedBookType: bookType === 'activity' ? 'activity' : 'student'
+    };
+  }
+
+  function findNearestLessonFallback(pageNum, bookType, subjFilter, activeCurrId, pool) {
+    const gradeCurrIds = getActiveGradeCurrIds();
+    // لا نختار أول مادة ذات كتابين تلقائياً عندما يكون النطاق «الكل»
+    if (subjFilter === null) {
+      if (!gradeCurrIds.has(activeCurrId)) return null;
+      const activeHasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(activeCurrId) : (activeCurrId === 3);
+      if (bookType === 'activity' && !activeHasDual) return null;
+    }
+    const targetCurr = subjFilter !== null ? subjFilter : activeCurrId;
+    if (!gradeCurrIds.has(targetCurr)) return null;
+
+    const targetHasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(targetCurr) : (targetCurr === 3);
+    if (bookType === 'activity' && !targetHasDual) return null;
+
+    const maxBound = (typeof getCurriculumPageBounds === 'function') ? getCurriculumPageBounds(targetCurr, bookType) : null;
+    if (maxBound !== null && (maxBound === 0 || pageNum > maxBound)) return null;
+
+    const candidates = pool.filter(it => {
+      if (it.type !== 'lesson' || it.currId !== targetCurr) return false;
+      if (bookType === 'activity') return it.bookType === 'activity' && Array.isArray(it.abPages) && it.abPages.length > 0;
+      if (bookType === 'student') return it.bookType !== 'activity' && Array.isArray(it.sbPages) && it.sbPages.length > 0;
+      return ((it.sbPages && it.sbPages.length > 0) || (it.abPages && it.abPages.length > 0));
+    });
+    if (candidates.length === 0) return null;
+
+    let best = null;
+    let bestDist = Infinity;
+    let bestPage = null;
+    for (const c of candidates) {
+      const pgs = bookType === 'activity'
+        ? c.abPages
+        : (bookType === 'student' ? c.sbPages : (c.bookType === 'activity' ? c.abPages : c.sbPages));
+      for (let i = 0; i < pgs.length; i++) {
+        const dist = Math.abs(pgs[i] - pageNum);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = c;
+          bestPage = pgs[i];
+        }
+      }
+    }
+    if (!best) return null;
+    return {
       ...best,
-      subtitle: `${best.subtitle} • أقرب موضوع مطابق في النظام لرقم (${pageNum})`
+      isNearestSuggestion: true,
+      matchedPage: bestPage,
+      matchKind: 'nearest-suggestion',
+      querySnapshot: String(currentQuery || '').trim(),
+      subtitle: `${best.subtitle} • اقتراح قريب لرقم (${pageNum})`
     };
   }
 
   function scoreAndFilter(query) {
-    const normQ = normalizeArabicSearchText(query);
+    const trimmedQuery = String(query || '').trim();
+    const normQ = normalizeArabicSearchText(trimmedQuery);
     if (!normQ) {
-      return { items: [], counts: { all: 0, chapter: 0, lesson: 0, rule: 0, diagram: 0, quiz: 0 } };
+      return {
+        items: [],
+        counts: { all: 0, chapter: 0, lesson: 0, rule: 0, diagram: 0, quiz: 0 },
+        nearestSuggestion: null,
+        pageStatus: null
+      };
     }
     const tokens = normQ.split(' ').filter(Boolean);
+    const activeGradeId = getActiveGradeId();
     const activeGradeCurrIds = getActiveGradeCurrIds();
     const activeCurrId = Number((typeof appData !== 'undefined' && appData && appData.currentCurriculumId) || [...activeGradeCurrIds][0] || 3);
     const subjFilter = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
-    const pageInfo = parseSearchPageQuery(query);
-    const pool = entries.concat(customEntries);
-
-    const matchedBySubject = [];
+    const pageInfo = parseSearchPageQuery(trimmedQuery);
     const counts = { all: 0, chapter: 0, lesson: 0, rule: 0, diagram: 0, quiz: 0 };
+
+    if (pageInfo) {
+      syncBookFilterFromExplicitQuery(pageInfo);
+      const effectiveBook = pageInfo.bookType || 'all';
+      const skipOutOfRangeForCustom = subjFilter === null && customEntries.length > 0;
+      const maxBound = skipOutOfRangeForCustom ? null : getMaxBoundForScope(subjFilter, effectiveBook);
+      if (maxBound !== null && maxBound > 0 && pageInfo.pageNum > maxBound) {
+        const subjMeta = subjFilter !== null ? SUBJECT_META[subjFilter] : null;
+        const labels = subjFilter !== null && typeof getBookLabelsForCurriculum === 'function'
+          ? getBookLabelsForCurriculum(subjFilter)
+          : null;
+        const bookLabel = effectiveBook === 'activity'
+          ? (labels && labels.activityShort ? labels.activityShort : 'كتاب النشاط / التمرينات')
+          : (effectiveBook === 'student'
+              ? (labels && labels.studentShort ? labels.studentShort : 'الكتاب')
+              : 'الكتاب');
+        return {
+          items: [],
+          counts,
+          nearestSuggestion: null,
+          pageStatus: {
+            kind: 'out-of-range',
+            pageNum: pageInfo.pageNum,
+            maxPages: maxBound,
+            bookType: effectiveBook,
+            bookLabel,
+            subjectLabel: subjMeta ? subjMeta.label : ''
+          }
+        };
+      }
+      if (maxBound === 0 && effectiveBook === 'activity') {
+        return {
+          items: [],
+          counts,
+          nearestSuggestion: null,
+          pageStatus: {
+            kind: 'out-of-range',
+            pageNum: pageInfo.pageNum,
+            maxPages: 0,
+            bookType: 'activity',
+            bookLabel: 'كتاب النشاط / التمرينات',
+            subjectLabel: subjFilter !== null && SUBJECT_META[subjFilter] ? SUBJECT_META[subjFilter].label : ''
+          }
+        };
+      }
+    }
+
+    const pool = entries.concat(customEntries);
+    const matchedBySubject = [];
 
     for (let i = 0; i < pool.length; i++) {
       const item = pool[i];
@@ -687,12 +908,9 @@ window.GlobalSearch = (() => {
       }
 
       const itemHasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(item.currId) : (item.currId === 3);
-      if (pageInfo && (pageInfo.bookType === 'activity' || pageInfo.explicitBook) && !itemHasDual) {
-        if (pageInfo.bookType === 'activity') continue;
-      }
+      if (pageInfo && pageInfo.bookType === 'activity' && !itemHasDual) continue;
 
-      const itemIsEn = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(item.currId) : (item.currId === 3);
-      if (itemIsEn && currentEnglishBookFilter !== 'all' && (item.type === 'lesson' || item.type === 'chapter')) {
+      if (itemHasDual && currentEnglishBookFilter !== 'all' && (item.type === 'lesson' || item.type === 'chapter')) {
         if (currentEnglishBookFilter === 'student') {
           if (item.type === 'lesson' && item.bookType === 'activity') continue;
           if (!item.sbPages || item.sbPages.length === 0) continue;
@@ -705,6 +923,8 @@ window.GlobalSearch = (() => {
       let matchedByExactPage = false;
       let matchedByRangePage = false;
       let matchedByChapterPage = false;
+      let matchedByChapterRangePage = false;
+      let resolvedBookType = item.bookType || 'student';
 
       if (pageInfo) {
         const p = pageInfo.pageNum;
@@ -712,39 +932,63 @@ window.GlobalSearch = (() => {
           if (itemHasDual) {
             if (pageInfo.bookType === 'student') {
               matchedByExactPage = item.bookType !== 'activity' && (item.sbPages || []).includes(p);
-              matchedByRangePage = !matchedByExactPage && item.bookType !== 'activity' && item.isFirstChunk && item.lessonSbMin && item.lessonSbMax && p >= item.lessonSbMin && p <= item.lessonSbMax;
+              matchedByRangePage = !matchedByExactPage && !item.lessonHasExplicitPages && item.bookType !== 'activity' && item.isFirstChunk &&
+                typeof isPageInInferredRange === 'function' && isPageInInferredRange(item.lessonSbPages || [], p, 4);
+              resolvedBookType = 'student';
             } else if (pageInfo.bookType === 'activity') {
               matchedByExactPage = item.bookType === 'activity' && (item.abPages || []).includes(p);
-              matchedByRangePage = !matchedByExactPage && item.bookType === 'activity' && item.lessonAbMin && item.lessonAbMax && p >= item.lessonAbMin && p <= item.lessonAbMax;
+              matchedByRangePage = !matchedByExactPage && !item.lessonHasExplicitPages && item.bookType === 'activity' &&
+                typeof isPageInInferredRange === 'function' && isPageInInferredRange(item.lessonAbPages || [], p, 4);
+              resolvedBookType = 'activity';
             } else {
-              matchedByExactPage = (item.sbPages || []).includes(p) || (item.abPages || []).includes(p);
-              matchedByRangePage = !matchedByExactPage && (
-                (item.bookType !== 'activity' && item.isFirstChunk && item.lessonSbMin && item.lessonSbMax && p >= item.lessonSbMin && p <= item.lessonSbMax) ||
-                (item.bookType === 'activity' && item.lessonAbMin && item.lessonAbMax && p >= item.lessonAbMin && p <= item.lessonAbMax)
-              );
+              const hitSb = item.bookType !== 'activity' && (item.sbPages || []).includes(p);
+              const hitAb = item.bookType === 'activity' && (item.abPages || []).includes(p);
+              matchedByExactPage = hitSb || hitAb;
+              if (hitAb) resolvedBookType = 'activity';
+              else if (hitSb) resolvedBookType = 'student';
+              if (!matchedByExactPage && !item.lessonHasExplicitPages && typeof isPageInInferredRange === 'function') {
+                if (item.bookType !== 'activity' && item.isFirstChunk && isPageInInferredRange(item.lessonSbPages || [], p, 4)) {
+                  matchedByRangePage = true;
+                  resolvedBookType = 'student';
+                } else if (item.bookType === 'activity' && isPageInInferredRange(item.lessonAbPages || [], p, 4)) {
+                  matchedByRangePage = true;
+                  resolvedBookType = 'activity';
+                }
+              }
             }
           } else if (pageInfo.bookType !== 'activity') {
             matchedByExactPage = (item.sbPages || []).includes(p);
-            matchedByRangePage = !matchedByExactPage && item.isFirstChunk && item.lessonSbMin && item.lessonSbMax && p >= item.lessonSbMin && p <= item.lessonSbMax;
+            matchedByRangePage = !matchedByExactPage && !item.lessonHasExplicitPages && item.isFirstChunk &&
+              typeof isPageInInferredRange === 'function' && isPageInInferredRange(item.lessonSbPages || [], p, 4);
+            resolvedBookType = 'student';
           }
         } else if (item.type === 'chapter') {
           if (itemHasDual) {
             if (pageInfo.bookType === 'student') {
-              matchedByChapterPage = (item.sbPages || []).includes(p) || (item.sbMinPage && item.sbMaxPage && p >= item.sbMinPage && p <= item.sbMaxPage);
+              matchedByChapterPage = (item.sbPages || []).includes(p);
+              matchedByChapterRangePage = !matchedByChapterPage && !item.hasExplicitPages &&
+                typeof isPageInInferredRange === 'function' && isPageInInferredRange(item.sbPages || [], p, 4);
             } else if (pageInfo.bookType === 'activity') {
-              matchedByChapterPage = (item.abPages || []).includes(p) || (item.abMinPage && item.abMaxPage && p >= item.abMinPage && p <= item.abMaxPage);
+              matchedByChapterPage = (item.abPages || []).includes(p);
+              matchedByChapterRangePage = !matchedByChapterPage && !item.hasExplicitPages &&
+                typeof isPageInInferredRange === 'function' && isPageInInferredRange(item.abPages || [], p, 4);
             } else {
-              matchedByChapterPage = (item.sbPages || []).includes(p) || (item.abPages || []).includes(p) ||
-                (item.sbMinPage && item.sbMaxPage && p >= item.sbMinPage && p <= item.sbMaxPage) ||
-                (item.abMinPage && item.abMaxPage && p >= item.abMinPage && p <= item.abMaxPage);
+              matchedByChapterPage = (item.sbPages || []).includes(p) || (item.abPages || []).includes(p);
+              matchedByChapterRangePage = !matchedByChapterPage && !item.hasExplicitPages &&
+                typeof isPageInInferredRange === 'function' && (
+                  isPageInInferredRange(item.sbPages || [], p, 4) ||
+                  isPageInInferredRange(item.abPages || [], p, 4)
+                );
             }
           } else if (pageInfo.bookType !== 'activity') {
-            matchedByChapterPage = (item.sbPages || []).includes(p) || (item.sbMinPage && item.sbMaxPage && p >= item.sbMinPage && p <= item.sbMaxPage);
+            matchedByChapterPage = (item.sbPages || []).includes(p);
+            matchedByChapterRangePage = !matchedByChapterPage && !item.hasExplicitPages &&
+              typeof isPageInInferredRange === 'function' && isPageInInferredRange(item.sbPages || [], p, 4);
           }
         }
       }
 
-      const matchedByPage = matchedByExactPage || matchedByRangePage || matchedByChapterPage;
+      const matchedByPage = matchedByExactPage || matchedByRangePage || matchedByChapterPage || matchedByChapterRangePage;
       const strictPageOnly = Boolean(pageInfo && (pageInfo.explicitBook || pageInfo.explicitPagePrefix));
       let allTokensMatch = !strictPageOnly;
       if (!matchedByPage && allTokensMatch) {
@@ -758,10 +1002,11 @@ window.GlobalSearch = (() => {
       if (!allTokensMatch && !matchedByPage) continue;
 
       let score = 10;
-      if (matchedByExactPage) score += 260;
-      else if (matchedByRangePage) score += 140;
-      else if (matchedByChapterPage) score += 90;
-      if (item.type === 'chapter') score += 18;
+      if (matchedByExactPage) score += 420;
+      else if (matchedByRangePage) score += 180;
+      else if (matchedByChapterPage) score += 110;
+      else if (matchedByChapterRangePage) score += 60;
+      if (!pageInfo && item.type === 'chapter') score += 18;
       if (item.normTitle === normQ) score += 100;
       else if (item.normTitle.includes(normQ)) score += 60;
       else if (tokens.every(tok => item.normTitle.includes(tok))) score += 40;
@@ -772,23 +1017,66 @@ window.GlobalSearch = (() => {
       if (counts[item.type] !== undefined) counts[item.type]++;
 
       if (currentTypeFilter === 'all' || item.type === currentTypeFilter) {
-        matchedBySubject.push({ item, score });
+        const snapshot = {
+          ...item,
+          gradeId: item.gradeId || activeGradeId,
+          querySnapshot: trimmedQuery,
+          matchedPage: matchedByPage ? pageInfo.pageNum : (item.page ? Number(item.page) : null),
+          matchKind: matchedByExactPage
+            ? 'exact-page'
+            : (matchedByRangePage
+                ? 'inferred-range'
+                : (matchedByChapterPage
+                    ? 'exact-chapter-page'
+                    : (matchedByChapterRangePage ? 'inferred-chapter-range' : 'text')))
+        };
+        if (item.type === 'lesson') {
+          snapshot.bookType = resolvedBookType;
+        } else if (item.type === 'chapter' && matchedByPage) {
+          const chapMatch = resolveChapterMatchedLesson(item, pageInfo.pageNum, pageInfo.bookType || 'all');
+          snapshot.matchedLessonId = chapMatch.matchedLessonId;
+          snapshot.matchedChunkIdx = chapMatch.matchedChunkIdx;
+          snapshot.matchedChunkId = chapMatch.matchedChunkId;
+          snapshot.matchedBookType = chapMatch.matchedBookType;
+        }
+        const spanLen = item.type === 'lesson'
+          ? ((resolvedBookType === 'activity' ? item.abPages : item.sbPages) || []).length || 999
+          : 9999;
+        matchedBySubject.push({ item: snapshot, score, spanLen });
       }
     }
 
-    matchedBySubject.sort((a, b) => b.score - a.score);
+    matchedBySubject.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (pageInfo) {
+        if (a.item.type !== b.item.type) {
+          if (a.item.type === 'lesson') return -1;
+          if (b.item.type === 'lesson') return 1;
+        }
+        if (a.spanLen !== b.spanLen) return a.spanLen - b.spanLen;
+        if (Number(a.item.lessonId || 0) !== Number(b.item.lessonId || 0)) {
+          return Number(a.item.lessonId || 0) - Number(b.item.lessonId || 0);
+        }
+        return Number(a.item.chunkIdx || 0) - Number(b.item.chunkIdx || 0);
+      }
+      return 0;
+    });
     const items = matchedBySubject.slice(0, MAX_RESULTS).map(m => m.item);
 
-    if (pageInfo && items.length === 0 && (currentTypeFilter === 'all' || currentTypeFilter === 'lesson')) {
-      const fallbackLesson = findNearestLessonFallback(pageInfo.pageNum, pageInfo.bookType, subjFilter, activeCurrId, pool);
-      if (fallbackLesson) {
-        items.push(fallbackLesson);
-        counts.all++;
-        counts.lesson++;
+    let nearestSuggestion = null;
+    let pageStatus = null;
+    if (pageInfo && items.length === 0) {
+      pageStatus = {
+        kind: 'no-exact-match',
+        pageNum: pageInfo.pageNum,
+        bookType: pageInfo.bookType || 'all'
+      };
+      if (currentTypeFilter === 'all' || currentTypeFilter === 'lesson') {
+        nearestSuggestion = findNearestLessonFallback(pageInfo.pageNum, pageInfo.bookType || 'all', subjFilter, activeCurrId, pool);
       }
     }
 
-    return { items, counts };
+    return { items, counts, nearestSuggestion, pageStatus };
   }
 
   function renderTypeFilterPills(counts) {
@@ -878,6 +1166,69 @@ window.GlobalSearch = (() => {
     selectedResultIndex = -1;
   }
 
+  function renderResultCardHtml(item, trimmed, opts = {}) {
+    const fmtRange = (arr) => (typeof formatPageRangeBadge === 'function')
+      ? formatPageRangeBadge(arr)
+      : (Array.isArray(arr) ? arr.join(', ') : '');
+    const subj = SUBJECT_META[item.currId] || { label: 'منهج', icon: '📚', color: '#4338ca', bg: '#eef2ff' };
+    const tMeta = TYPE_META[item.type] || TYPE_META.lesson;
+    const snippet = buildSnippet(item.body, trimmed);
+    const isSelected = Boolean(opts.isSelected);
+    const isSuggestion = Boolean(opts.isSuggestion);
+
+    let pageBadgesHtml = '';
+    const badgeHasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(item.currId) : (item.currId === 3);
+    const labels = (typeof getBookLabelsForCurriculum === 'function')
+      ? getBookLabelsForCurriculum(item.currId)
+      : { studentShort: 'كتاب الطالب', studentCompact: 'الطالب', activityShort: 'كتاب النشاط', activityCompact: 'النشاط' };
+    if (badgeHasDual && item.type === 'lesson') {
+      if (item.bookType === 'activity' && item.abPages && item.abPages.length > 0) {
+        pageBadgesHtml = `<span class="search-page-badge ab">📝 ${escapeHtml(labels.activityShort)} ص ${escapeHtml(fmtRange(item.abPages))}</span>`;
+      } else if (item.sbPages && item.sbPages.length > 0) {
+        pageBadgesHtml = `<span class="search-page-badge sb">📖 ${escapeHtml(labels.studentShort)} ص ${escapeHtml(fmtRange(item.sbPages))}</span>`;
+      }
+    } else if (badgeHasDual && item.type === 'chapter') {
+      const sbTxt = (item.sbPages && item.sbPages.length) ? `<span class="search-page-badge sb">📖 ${escapeHtml(labels.studentCompact)} ص ${escapeHtml(fmtRange(item.sbPages))}</span>` : '';
+      const abTxt = (item.abPages && item.abPages.length) ? `<span class="search-page-badge ab">📝 ${escapeHtml(labels.activityCompact)} ص ${escapeHtml(fmtRange(item.abPages))}</span>` : '';
+      pageBadgesHtml = `${sbTxt}${abTxt}`;
+    } else if ((item.type === 'lesson' || item.type === 'chapter') && item.sbPages && item.sbPages.length > 0) {
+      pageBadgesHtml = `<span class="search-page-badge sb">📄 ص ${escapeHtml(fmtRange(item.sbPages))}</span>`;
+    }
+
+    const actionAttr = isSuggestion
+      ? 'data-action="gs-open-suggestion"'
+      : `data-result-idx="${opts.idx}" data-action="gs-open-result" data-arg="${opts.idx}"`;
+    const isSciFmt = (typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(item.currId) : (item.currId === 7 || item.currId === 8 || item.currId === 10 || item.currId === 11)) && typeof formatPhysicsMath === 'function';
+    const titleHtml = isSciFmt ? formatPhysicsMath(highlightMatches(item.title, trimmed)) : highlightMatches(item.title, trimmed);
+    const subHtml = item.subtitle ? (isSciFmt ? formatPhysicsMath(highlightMatches(item.subtitle, trimmed)) : highlightMatches(item.subtitle, trimmed)) : '';
+    const snippetHtml = snippet ? (isSciFmt ? formatPhysicsMath(highlightMatches(snippet, trimmed)) : highlightMatches(snippet, trimmed)) : '';
+
+    return `
+      <button type="button"
+        class="search-result-item ${isSelected ? 'is-selected' : ''} ${isSuggestion ? 'is-nearest-suggestion' : ''}"
+        role="option"
+        aria-selected="${isSelected ? 'true' : 'false'}"
+        data-type="${escapeHtml(item.type)}"
+        ${actionAttr}>
+        <div class="search-result-top">
+          <div class="search-result-badges">
+            <span class="search-subj-badge" style="background: ${subj.bg}; color: ${subj.color}; border-color: ${subj.color}33;">
+              ${subj.icon} ${escapeHtml(subj.label)}
+            </span>
+            <span class="search-type-badge ${tMeta.cls}">
+              ${isSuggestion ? '🧭 اقتراح قريب' : `${tMeta.icon} ${tMeta.label}`}
+            </span>
+            ${pageBadgesHtml}
+          </div>
+          <span class="search-result-action-hint">${isSuggestion ? 'انتقال' : 'فتح ⏎'}</span>
+        </div>
+        <div class="search-result-title">${titleHtml}</div>
+        ${subHtml ? `<div class="search-result-sub">${subHtml}</div>` : ''}
+        ${snippetHtml ? `<div class="search-result-snippet">${snippetHtml}</div>` : ''}
+      </button>
+    `;
+  }
+
   function renderSearchUI() {
     const resultsEl = document.getElementById('globalSearchResults');
     const statusEl = document.getElementById('globalSearchStatusBar');
@@ -888,12 +1239,16 @@ window.GlobalSearch = (() => {
     syncEnglishBookBar(pageInfo);
 
     if (!trimmed) {
+      currentNearestSuggestion = null;
+      currentPageStatus = null;
       renderIdleState(resultsEl, statusEl);
       return;
     }
 
-    const { items, counts } = scoreAndFilter(trimmed);
+    const { items, counts, nearestSuggestion, pageStatus } = scoreAndFilter(trimmed);
     currentResults = items;
+    currentNearestSuggestion = nearestSuggestion || null;
+    currentPageStatus = pageStatus || null;
     renderTypeFilterPills(counts);
 
     if (statusEl) {
@@ -904,6 +1259,8 @@ window.GlobalSearch = (() => {
         : '';
       if (isBatchLoading) {
         statusEl.innerHTML = `<span>⏳ جارٍ استكمال فهرسة بقية المواد... النتائج المعروضة حتى الآن: <strong>${items.length}</strong>${enQuickFilter}</span>`;
+      } else if (pageStatus && pageStatus.kind === 'out-of-range') {
+        statusEl.innerHTML = `<span>⚠️ الصفحة <strong>${pageStatus.pageNum}</strong> خارج نطاق الكتاب المحدد (0 نتيجة مطابقة).</span>`;
       } else {
         const shownNote = counts.all > MAX_RESULTS ? ` (يُعرض أفضل ${MAX_RESULTS})` : '';
         statusEl.innerHTML = `<span>🎯 تم العثور على <strong>${counts.all}</strong> نتيجة مطابقة${shownNote}${enQuickFilter}</span>`;
@@ -912,6 +1269,38 @@ window.GlobalSearch = (() => {
 
     if (items.length === 0) {
       selectedResultIndex = -1;
+      if (pageStatus && pageStatus.kind === 'out-of-range') {
+        const rangeTxt = pageStatus.maxPages > 0
+          ? `نطاق ${escapeHtml(pageStatus.bookLabel)}${pageStatus.subjectLabel ? ` (${escapeHtml(pageStatus.subjectLabel)})` : ''} هو من 1 إلى ${pageStatus.maxPages}.`
+          : `هذا المنهج لا يضم ${escapeHtml(pageStatus.bookLabel)}.`;
+        resultsEl.innerHTML = `
+          <div class="search-empty-state">
+            <div style="font-size: 2rem; margin-bottom: 0.4rem;">📵</div>
+            <div style="font-weight: 800; color: var(--slate-800); margin-bottom: 0.25rem;">الصفحة (${pageStatus.pageNum}) خارج نطاق الكتاب</div>
+            <div style="font-size: 0.82rem; color: var(--slate-500);">${rangeTxt} لا توجد نتيجة مطابقة.</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (pageStatus && pageStatus.kind === 'no-exact-match') {
+        const suggestionHtml = nearestSuggestion
+          ? `<div class="search-suggestion-box" style="margin-top: 1rem; text-align: right; border-top: 1px dashed var(--slate-300); padding-top: 0.85rem;">
+               <div style="font-size: 0.78rem; font-weight: 800; color: var(--slate-600); margin-bottom: 0.45rem;">اقتراح قريب (غير محسوب ضمن نتائج المطابقة):</div>
+               ${renderResultCardHtml(nearestSuggestion, trimmed, { isSuggestion: true })}
+             </div>`
+          : '';
+        resultsEl.innerHTML = `
+          <div class="search-empty-state">
+            <div style="font-size: 2rem; margin-bottom: 0.4rem;">🔎</div>
+            <div style="font-weight: 800; color: var(--slate-800); margin-bottom: 0.25rem;">لا يوجد مقطع مرتبط مباشرة بالصفحة (${pageStatus.pageNum}) ضمن نطاق البحث الحالي</div>
+            <div style="font-size: 0.8rem; color: var(--slate-500);">جرّب اختيار كتاب آخر أو البحث بعنوان الدرس.</div>
+          </div>
+          ${suggestionHtml}
+        `;
+        return;
+      }
+
       resultsEl.innerHTML = `
         <div class="search-empty-state">
           <div style="font-size: 2rem; margin-bottom: 0.4rem;">🔎</div>
@@ -926,59 +1315,9 @@ window.GlobalSearch = (() => {
       selectedResultIndex = 0;
     }
 
-    const fmtRange = (arr) => (typeof formatPageRangeBadge === 'function')
-      ? formatPageRangeBadge(arr)
-      : (Array.isArray(arr) ? arr.join(', ') : '');
-
-    resultsEl.innerHTML = items.map((item, idx) => {
-      const subj = SUBJECT_META[item.currId] || { label: 'منهج', icon: '📚', color: '#4338ca', bg: '#eef2ff' };
-      const tMeta = TYPE_META[item.type] || TYPE_META.lesson;
-      const snippet = buildSnippet(item.body, trimmed);
-      const isSelected = idx === selectedResultIndex;
-
-      let pageBadgesHtml = '';
-      const badgeHasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(item.currId) : (item.currId === 3);
-      const badgeIsEn = (typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(item.currId) : (item.currId === 3);
-      if (badgeHasDual && item.type === 'lesson') {
-        if (item.bookType === 'activity' && item.abPages && item.abPages.length > 0) {
-          pageBadgesHtml = `<span class="search-page-badge ab">📝 ${badgeIsEn ? 'كتاب النشاط' : 'كتاب التمرينات'} ص ${escapeHtml(fmtRange(item.abPages))}</span>`;
-        } else if (item.sbPages && item.sbPages.length > 0) {
-          pageBadgesHtml = `<span class="search-page-badge sb">📖 ${badgeIsEn ? 'كتاب الطالب' : 'كتاب التلميذ'} ص ${escapeHtml(fmtRange(item.sbPages))}</span>`;
-        }
-      } else if (badgeHasDual && item.type === 'chapter') {
-        const sbTxt = (item.sbPages && item.sbPages.length) ? `<span class="search-page-badge sb">📖 ${badgeIsEn ? 'الطالب' : 'التلميذ'} ص ${escapeHtml(fmtRange(item.sbPages))}</span>` : '';
-        const abTxt = (item.abPages && item.abPages.length) ? `<span class="search-page-badge ab">📝 ${badgeIsEn ? 'النشاط' : 'التمرينات'} ص ${escapeHtml(fmtRange(item.abPages))}</span>` : '';
-        pageBadgesHtml = `${sbTxt}${abTxt}`;
-      } else if ((item.type === 'lesson' || item.type === 'chapter') && item.sbPages && item.sbPages.length > 0) {
-        pageBadgesHtml = `<span class="search-page-badge sb">📄 ص ${escapeHtml(fmtRange(item.sbPages))}</span>`;
-      }
-
-      return `
-        <button type="button"
-          class="search-result-item ${isSelected ? 'is-selected' : ''}"
-          role="option"
-          aria-selected="${isSelected ? 'true' : 'false'}"
-          data-type="${escapeHtml(item.type)}"
-          data-result-idx="${idx}"
-          data-action="gs-open-result" data-arg="${idx}">
-          <div class="search-result-top">
-            <div class="search-result-badges">
-              <span class="search-subj-badge" style="background: ${subj.bg}; color: ${subj.color}; border-color: ${subj.color}33;">
-                ${subj.icon} ${escapeHtml(subj.label)}
-              </span>
-              <span class="search-type-badge ${tMeta.cls}">
-                ${tMeta.icon} ${tMeta.label}
-              </span>
-              ${pageBadgesHtml}
-            </div>
-            <span class="search-result-action-hint">فتح ⏎</span>
-          </div>
-          <div class="search-result-title">${(typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(item.currId) : (item.currId === 7 || item.currId === 8 || item.currId === 10 || item.currId === 11)) && typeof formatPhysicsMath === 'function' ? formatPhysicsMath(highlightMatches(item.title, trimmed)) : highlightMatches(item.title, trimmed)}</div>
-          ${item.subtitle ? `<div class="search-result-sub">${(typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(item.currId) : (item.currId === 7 || item.currId === 8 || item.currId === 10 || item.currId === 11)) && typeof formatPhysicsMath === 'function' ? formatPhysicsMath(highlightMatches(item.subtitle, trimmed)) : highlightMatches(item.subtitle, trimmed)}</div>` : ''}
-          ${snippet ? `<div class="search-result-snippet">${(typeof isScientificFormulaCurriculum === 'function' ? isScientificFormulaCurriculum(item.currId) : (item.currId === 7 || item.currId === 8 || item.currId === 10 || item.currId === 11)) && typeof formatPhysicsMath === 'function' ? formatPhysicsMath(highlightMatches(snippet, trimmed)) : highlightMatches(snippet, trimmed)}</div>` : ''}
-        </button>
-      `;
-    }).join('');
+    resultsEl.innerHTML = items.map((item, idx) =>
+      renderResultCardHtml(item, trimmed, { idx, isSelected: idx === selectedResultIndex })
+    ).join('');
   }
 
   function runSearch() {
@@ -1003,21 +1342,34 @@ window.GlobalSearch = (() => {
     });
   }
 
-  async function openResult(idx) {
-    const item = currentResults[idx];
+  async function navigateToStudyItem(item) {
     if (!item) return;
-
-    saveRecentSearch(currentQuery);
+    const savedQuery = item.querySnapshot || currentQuery;
+    saveRecentSearch(savedQuery);
     closeModal();
 
     if (item.type === 'chapter') {
-      window._pendingSearchHighlight = null;
+      const targetLessonId = item.matchedLessonId || item.firstLessonId || null;
+      if (item.matchedPage && targetLessonId) {
+        window._pendingSearchHighlight = {
+          gradeId: item.gradeId || getActiveGradeId(),
+          currId: item.currId,
+          lessonId: targetLessonId,
+          chunkIdx: Number.isInteger(item.matchedChunkIdx) ? item.matchedChunkIdx : 0,
+          chunkId: item.matchedChunkId !== undefined ? item.matchedChunkId : null,
+          bookType: item.matchedBookType || 'student',
+          targetPage: Number(item.matchedPage),
+          query: savedQuery
+        };
+      } else {
+        window._pendingSearchHighlight = null;
+      }
       if (typeof onCurriculumSelectChange === 'function') {
         onCurriculumSelectChange(item.currId, true);
       } else {
         appData.currentCurriculumId = item.currId;
       }
-      appData.currentLessonId = item.firstLessonId || null;
+      appData.currentLessonId = targetLessonId;
       saveData();
       if (window.NavManager && !window.NavManager.isApplyingRoute) {
         window.NavManager.navigate({ view: 'study', subjectId: item.currId }, { force: true, skipScroll: true });
@@ -1028,13 +1380,15 @@ window.GlobalSearch = (() => {
     }
 
     if (item.type === 'lesson') {
-      const pInfo = parseSearchPageQuery(currentQuery);
       window._pendingSearchHighlight = {
+        gradeId: item.gradeId || getActiveGradeId(),
+        currId: item.currId,
         lessonId: item.lessonId,
-        chunkIdx: item.chunkIdx || 0,
+        chunkIdx: Number.isInteger(item.chunkIdx) ? item.chunkIdx : 0,
+        chunkId: item.chunkId !== undefined ? item.chunkId : null,
         bookType: item.bookType || 'student',
-        targetPage: (pInfo && pInfo.pageNum) ? pInfo.pageNum : (item.page ? Number(item.page) : null),
-        query: currentQuery.trim()
+        targetPage: item.matchedPage ? Number(item.matchedPage) : (item.page ? Number(item.page) : null),
+        query: savedQuery
       };
       if (typeof onCurriculumSelectChange === 'function') {
         onCurriculumSelectChange(item.currId, true);
@@ -1084,13 +1438,29 @@ window.GlobalSearch = (() => {
     }
   }
 
+  async function openResult(idx) {
+    return navigateToStudyItem(currentResults[idx]);
+  }
+
+  async function openNearestSuggestion() {
+    return navigateToStudyItem(currentNearestSuggestion);
+  }
+
   function resetForGrade(gradeId = null) {
     const gId = gradeId ? String(gradeId).trim() : getActiveGradeId();
+    loadGeneration++;
+    inFlightKey = null;
+    isBatchLoading = false;
+    clearTimeout(searchDebounceTimer);
     lastBoundGradeId = gId;
     currentSubjectFilter = 'all';
+    currentTypeFilter = 'all';
     currentEnglishBookFilter = 'all';
     selectedResultIndex = -1;
     currentResults = [];
+    currentNearestSuggestion = null;
+    currentPageStatus = null;
+    updateProgressBar(1, 1, '');
     if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI(gId);
     const subjSel = document.getElementById('globalSearchSubjectSelect');
     if (subjSel) subjSel.value = 'all';
@@ -1098,6 +1468,9 @@ window.GlobalSearch = (() => {
     const modal = document.getElementById('globalSearchModal');
     if (modal && !modal.classList.contains('hidden')) {
       renderSearchUI();
+      if (currentQuery.trim().length >= 1) {
+        ensureScopeLoaded(false);
+      }
     }
   }
 
@@ -1209,9 +1582,25 @@ window.GlobalSearch = (() => {
   }
 
   function setEnglishBookFilter(mode) {
-    currentEnglishBookFilter = (mode === 'student' || mode === 'activity') ? mode : 'all';
+    const nextMode = (mode === 'student' || mode === 'activity') ? mode : 'all';
+    currentEnglishBookFilter = nextMode;
+    const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
+    const hasDual = subjId !== null && ((typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(subjId) : subjId === 3);
+    if (hasDual && currentQuery.trim()) {
+      const pInfo = parseSearchPageQuery(currentQuery, 'all');
+      if (pInfo && pInfo.explicitBook && pInfo.bookType !== nextMode) {
+        const labels = (typeof getBookLabelsForCurriculum === 'function')
+          ? getBookLabelsForCurriculum(subjId)
+          : { studentShort: 'كتاب الطالب', activityShort: 'كتاب النشاط' };
+        currentQuery = nextMode === 'student'
+          ? `${labels.studentShort} ${pInfo.pageNum}`
+          : (nextMode === 'activity' ? `${labels.activityShort} ${pInfo.pageNum}` : `ص ${pInfo.pageNum}`);
+        const input = document.getElementById('globalSearchInput');
+        if (input) input.value = currentQuery;
+      }
+    }
     selectedResultIndex = 0;
-    syncEnglishBookBar(parseSearchPageQuery(currentQuery));
+    syncEnglishBookBar();
     runSearch();
   }
 
@@ -1271,6 +1660,7 @@ window.GlobalSearch = (() => {
     indexAllNow,
     clearRecent: clearRecentSearches,
     openResult,
+    openNearestSuggestion,
     runSearch,
     resetForGrade
   };

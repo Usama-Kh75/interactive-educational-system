@@ -214,7 +214,8 @@
       const fnAllow = new Set([
         'openEnglishDiagramModal', 'openArabicDiagramModal', 'openIslamicDiagramModal',
         'openPhysicsDiagramModal', 'openMathDiagramModal', 'openSocialDiagramModal',
-        'openChemistryDiagramModal', 'openBiologyDiagramModal', 'openG5ScienceDiagramModal'
+        'openChemistryDiagramModal', 'openBiologyDiagramModal', 'openG5ScienceDiagramModal',
+        'openG5MathDiagramModal', 'openG5EnglishDiagramModal', 'openG5ArabicGrammarDiagramModal'
       ]);
       if (el.dataset.openFn && fnAllow.has(el.dataset.openFn)) {
         callGlobal(el.dataset.openFn, el.dataset.id || el.dataset.arg2);
@@ -438,7 +439,7 @@
     'print-interactive-quiz': () => callGlobal('printInteractiveQuiz'),
     'submit-quiz': () => callGlobal('submitQuiz'),
     'select-quiz-answer': (el) => callGlobal('selectQuizAnswer', Number(el.dataset.qid), Number(el.dataset.optIdx)),
-    'open-lesson-for-review': (el) => callGlobal('openLessonForReview', Number(el.dataset.currId), Number(el.dataset.lessonId)),
+    'open-lesson-for-review': (el) => callGlobal('openLessonForReview', Number(el.dataset.currId), numOrRaw(el.dataset.lessonId)),
 
     // --- منشئ الاختبار المخصص ---
     'open-custom-quiz-builder-exams': () => callGlobal('openCustomQuizBuilderFromExams'),
@@ -536,6 +537,10 @@
       const gs = safeObj('GlobalSearch');
       if (gs && typeof gs.openResult === 'function') gs.openResult(Number(el.dataset.arg));
     },
+    'gs-open-suggestion': () => {
+      const gs = safeObj('GlobalSearch');
+      if (gs && typeof gs.openNearestSuggestion === 'function') gs.openNearestSuggestion();
+    },
 
     // --- الرسوم التوضيحية ومختبر المنظومات التفاعلية ---
     'close-diagrams-gallery': () => callGlobal('closeDiagramsGalleryModal'),
@@ -599,7 +604,12 @@
     },
     'guardian-open-activity': (el) => {
       const kind = el.dataset.kind || '';
-      const currId = Number(el.dataset.currId) || 3;
+      const gradeReg = safeObj('GradeRegistry');
+      const activeGrade = (gradeReg && typeof gradeReg.getActiveId === 'function' && typeof gradeReg.getById === 'function')
+        ? gradeReg.getById(gradeReg.getActiveId())
+        : null;
+      const defaultCurrId = (activeGrade && Number(activeGrade.defaultCurriculumId)) || 3;
+      const currId = Number(el.dataset.currId) || defaultCurrId;
       const lessonId = numOrRaw(el.dataset.lessonId);
       const lessonKey = el.dataset.lessonKey || '';
       callGlobal('closeReportsCenterModal');
@@ -726,7 +736,7 @@
     'fc-open-source-lesson': (el) => {
       const fc = safeObj('FlashcardsEngine');
       if (fc && typeof fc.openSourceLesson === 'function') {
-        fc.openSourceLesson(Number(el.dataset.currId), Number(el.dataset.lessonId));
+        fc.openSourceLesson(Number(el.dataset.currId), numOrRaw(el.dataset.lessonId));
       }
     },
     'fc-rate-card': (el) => {
