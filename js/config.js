@@ -1559,10 +1559,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.3.3';
-const CURRENT_VERSION_LABEL = 'v8.3.3';
-const CURRENT_FEATURES_VERSION = '8.3.1';
-const SYSTEM_VERSION = 'v8.3.3';
+const CURRENT_VERSION = '8.3.4';
+const CURRENT_VERSION_LABEL = 'v8.3.4';
+const CURRENT_FEATURES_VERSION = '8.3.4';
+const SYSTEM_VERSION = 'v8.3.4';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -1985,14 +1985,14 @@ function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = '
 
   const abTok = "(?:ab|activity\\s*book|activity|كتاب\\s*النشاط|كراس\\s*النشاط|كراس|النشاط|نشاط|كتاب\\s*التمرينات|التمرينات|تمرينات)";
   const sbTok = "(?:sb|student(?:'|’)?s?\\s*book|student\\s*book|student|كتاب\\s*الطالب|الطالب|طالب|كتاب\\s*التلميذ|التلميذ|تلميذ|المنهجي|منهجي)";
-  const pagePrefix = "(?:(?:من\\s*)?(?:ص\\.?|صفح[ةه]|pp?\\.?|page))";
+  const pagePrefix = "(?:(?:من\\s*)?(?:ص\\.?|(?:ال)?صفح[ةه](?:\\s*رقم)?|pp?\\.?|page))";
 
   const patterns = [
     { re: new RegExp(`^${abTok}\\s*(?:[:\\-–./،,]\\s*)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,4})$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
     { re: new RegExp(`^${sbTok}\\s*(?:[:\\-–./،,]\\s*)*\\s*(?:${pagePrefix}\\s*)?(\\d{1,4})$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
     { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,4})\\s*(?:من\\s*|[،,]\\s*)?${abTok}$`, 'i'), bookType: 'activity', explicitBook: true, explicitPagePrefix: true },
     { re: new RegExp(`^(?:${pagePrefix}\\s*)?(\\d{1,4})\\s*(?:من\\s*|[،,]\\s*)?${sbTok}$`, 'i'), bookType: 'student', explicitBook: true, explicitPagePrefix: true },
-    { re: /^(?:ص\.?|صفح[ةه]|pp?\.?|page)\s*(\d{1,4})$/i, bookType: null, explicitBook: false, explicitPagePrefix: true },
+    { re: /^(?:ص\.?|(?:ال)?صفح[ةه](?:\s*رقم)?|pp?\.?|page)\s*(\d{1,4})$/i, bookType: null, explicitBook: false, explicitPagePrefix: true },
     { re: /^(\d{1,3})$/, bookType: null, explicitBook: false, explicitPagePrefix: false }
   ];
 
@@ -2014,6 +2014,22 @@ function parseBookPageSearchQuery(rawQuery, currId = null, preferredBookType = '
     };
   }
   return null;
+}
+
+// الصور متاحة حتى للغلاف والفهارس التي لا ترتبط بمقطع دراسي.
+function bookPageLinks(currId, pageInfo, subjectLabel = '') {
+  const reg = SUBJECT_REGISTRY_BY_ID[Number(currId)];
+  if (!reg || reg.hasScannedPages === false || !pageInfo) return '';
+  const p = pageInfo.pageNum;
+  if (!Number.isInteger(p) || p < 1) return '';
+  const labels = getBookLabelsForCurriculum(currId);
+  return ['student', 'activity'].map(book => {
+    if (pageInfo.bookType !== 'all' && pageInfo.bookType !== book) return '';
+    if (p > getCurriculumPageBounds(currId, book)) return '';
+    const title = book === 'activity' ? labels.activityShort : labels.studentShort;
+    const caption = subjectLabel ? subjectLabel + ' · ' + title : title;
+    return `<button type="button" class="btn btn-secondary btn-sm book-page-link" data-action="open-book-page-modal" data-curr-id="${Number(currId)}" data-book-type="${book}" data-page="${p}">📖 ${escapeHtml(caption)} · ص ${p}</button>`;
+  }).join('');
 }
 
 function getCurriculumPageBounds(currId, bookType = 'student') {

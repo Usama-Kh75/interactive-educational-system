@@ -323,6 +323,7 @@
     'open-unified-review-in-study': () => callGlobal('openUnifiedReviewInStudy'),
     'open-unified-review-book-page': () => callGlobal('openUnifiedReviewBookPage'),
     'open-book-page-modal': (el) => {
+      if (el.closest('#globalSearchModal')) callGlobal('closeGlobalSearchModal');
       const page = Number(el.dataset.page || el.dataset.arg);
       const title = el.dataset.title || el.dataset.arg2 || '';
       const bookType = el.dataset.bookType || el.dataset.arg3 || 'student';

@@ -1267,6 +1267,13 @@ window.GlobalSearch = (() => {
       }
     }
 
+    const links = pageInfo && ['all', 'lesson', 'chapter'].includes(currentTypeFilter)
+      ? getActiveGradeSubjects()
+        .filter(s => currentSubjectFilter === 'all' || Number(currentSubjectFilter) === Number(s.id))
+        .map(s => bookPageLinks(s.id, pageInfo, SUBJECT_META[s.id].label)).join('')
+      : '';
+    const scans = links ? `<div class="book-page-links" role="group" aria-label="فتح صورة الصفحة">${links}</div>` : '';
+
     if (items.length === 0) {
       selectedResultIndex = -1;
       if (pageStatus && pageStatus.kind === 'out-of-range') {
@@ -1290,7 +1297,7 @@ window.GlobalSearch = (() => {
                ${renderResultCardHtml(nearestSuggestion, trimmed, { isSuggestion: true })}
              </div>`
           : '';
-        resultsEl.innerHTML = `
+        resultsEl.innerHTML = scans + `
           <div class="search-empty-state">
             <div style="font-size: 2rem; margin-bottom: 0.4rem;">🔎</div>
             <div style="font-weight: 800; color: var(--slate-800); margin-bottom: 0.25rem;">لا يوجد مقطع مرتبط مباشرة بالصفحة (${pageStatus.pageNum}) ضمن نطاق البحث الحالي</div>
@@ -1315,7 +1322,7 @@ window.GlobalSearch = (() => {
       selectedResultIndex = 0;
     }
 
-    resultsEl.innerHTML = items.map((item, idx) =>
+    resultsEl.innerHTML = scans + items.map((item, idx) =>
       renderResultCardHtml(item, trimmed, { idx, isSelected: idx === selectedResultIndex })
     ).join('');
   }

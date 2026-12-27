@@ -357,6 +357,18 @@ function applyStudyTreeFilter() {
     }
   }
 
+  if (quickBar && pageInfo && !isPageOutOfRange) {
+    const links = ['student', 'activity'].map(bookType => {
+      if (pageInfo.bookType !== 'all' && pageInfo.bookType !== bookType) return '';
+      if (quickBar.querySelector('[data-action="open-book-page-modal"][data-book-type="' + bookType + '"]')) return '';
+      return bookPageLinks(currId, { ...pageInfo, bookType });
+    }).join('');
+    if (links) {
+      quickBar.insertAdjacentHTML('afterbegin', `<div class="book-page-links">${links}</div>`);
+      quickBar.classList.remove('hidden');
+    }
+  }
+
   const oldEmpty = treeContainer.querySelector('.study-tree-empty-msg');
   if (oldEmpty) oldEmpty.remove();
 
@@ -1637,15 +1649,14 @@ async function renderCurrentLessonContent(currId, chapters) {
         targetEl = targetBox;
       }
 
-      // تحديث زر صورة الصفحة داخل المقطع ليفتح الصفحة المطلوبة حتى لو كانت الصفحة الثانية من المقطع
+      // قدّم الصفحة المطلوبة من دون استبدال زر الصفحة الأولى.
       if (targetBox && targetPageStr && boxContainsPage(targetBox)) {
-        const imgBtn = targetBox.querySelector('.chunk-page-img-btn');
-        if (imgBtn) {
-          imgBtn.setAttribute('data-page', targetPageStr);
-          const isActBox = targetBox.getAttribute('data-chunk-book') === 'activity';
-          imgBtn.textContent = isActBox
-            ? `📝 صورة صفحة ${isEnCurr ? 'النشاط' : 'التمرينات'} (${targetPageStr})`
-            : `📖 صورة صفحة (${targetPageStr})`;
+        const buttons = Array.from(targetBox.querySelectorAll('.chunk-page-img-btn'));
+        const selected = buttons.find(btn => btn.dataset.page === targetPageStr);
+        if (selected) {
+          selected.classList.add('book-page-selected');
+          selected.setAttribute('aria-current', 'page');
+          if (selected !== buttons[0]) buttons[0].before(selected);
         }
       }
 

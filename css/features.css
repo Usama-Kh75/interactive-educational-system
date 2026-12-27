@@ -4161,3 +4161,12 @@ html[data-reduced-motion="true"] .fc-card-3d,
   }
 }
 
+
+.book-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+.book-page-links .book-page-link { white-space: normal; max-width: 100%; }
+.chunk-page-img-btn.book-page-selected { outline: 2px solid var(--primary, #4f46e5); outline-offset: 2px; }
