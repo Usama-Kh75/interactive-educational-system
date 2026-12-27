@@ -102,6 +102,7 @@ window.CustomQuizBuilder = (() => {
     if (id === 501) return window.G5_SCIENCE_CURRICULUM || [];
     if (id === 502) return window.G5_MATH_CURRICULUM || [];
     if (id === 503) return window.G5_ENGLISH_CURRICULUM || [];
+    if (id === 504) return window.G5_ARABIC_GRAMMAR_CURRICULUM || [];
     return id === 3 ? (window.CURRICULUM_DATA || []) : [];
   }
 

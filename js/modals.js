@@ -194,6 +194,40 @@ const REVIEW_MODAL_CONFIGS = {
     })),
     getCurriculum: () => window.G5_ENGLISH_CURRICULUM || []
   },
+  g5_arabic_grammar: {
+    key: 'g5_arabic_grammar',
+    currId: 504,
+    icon: '🖋️',
+    title: 'مركز الحلول النموذجية لتمرينات قواعد اللغة العربية — الخامس الابتدائي',
+    subtitle: 'الصف الخامس الابتدائي (الطبعة السابعة عشرة 2025م • 11 موضوعاً • 84 صفحة • 23 درساً) • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50401,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'الموضوع',
+    theme: {
+      primary: '#b45309',
+      darkText: '#78350f',
+      accentText: '#92400e',
+      lightBg: '#fffbeb',
+      softBg: '#fef3c7',
+      border: '#fcd34d',
+      cardBorder: '#fcd34d',
+      solBg: '#fffbeb',
+      solText: '#78350f',
+      gradient: 'linear-gradient(135deg, #b45309, #d97706)',
+      shadowRgba: 'rgba(180,83,9,0.28)'
+    },
+    getMetaList: () => (window.G5_ARABIC_GRAMMAR_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_ARABIC_GRAMMAR_CURRICULUM || []
+  },
   biology: {
     key: 'biology',
     currId: 11,
@@ -1087,6 +1121,7 @@ function openBiologyReviewsModal(targetId = 1) { return openChapterReviewsModal(
 function openG5ScienceReviewsModal(targetId = 50101) { return openChapterReviewsModal('g5_science', targetId); }
 function openG5MathReviewsModal(targetId = 50201) { return openChapterReviewsModal('g5_math', targetId); }
 function openG5EnglishReviewsModal(targetId = 50301) { return openChapterReviewsModal('g5_english', targetId); }
+function openG5ArabicGrammarReviewsModal(targetId = 50401) { return openChapterReviewsModal('g5_arabic_grammar', targetId); }
 function closeBiologyReviewsModal() { closeChapterReviewsModal(); }
 function switchBiologyModalReviewChapter(id) { switchChapterReviewsItem(id); }
 function toggleAllBiologyModalSolutions() { toggleAllUnifiedReviewSolutions(); }
@@ -1437,6 +1472,32 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
         ['Unit 6: Where is it?', 'Unit 6'],
         ['Unit 7: Seasons and holidays', 'Unit 7'],
         ['Unit 8: Revision', 'Unit 8']
+      ]
+    },
+    g5_arabic_grammar: {
+      galleryIcon: '🖋️',
+      viewerIcon: '🖋️',
+      galleryTitle: 'أطلس المخططات النحوية والإعرابية — قواعد الخامس الابتدائي',
+      gallerySubtitle: '16 لوحة متجهية تغطي الموضوعات الإحدى عشرة والجدول الذهبي لعلامات الإعراب وخطوات الإعراب الخمس • إعداد المهندس أسامة خليل هاشم',
+      viewerDefaultTitle: 'مخطط نحوي — قواعد الخامس الابتدائي',
+      viewerSubPrefix: 'قواعد اللغة العربية للصف الخامس الابتدائي (طبعة 17 / 2025م) • إعداد المهندس أسامة خليل هاشم',
+      summaryLabel: '💡 الخلاصة النحوية للوحة:',
+      formulaIcon: '🖋️',
+      formulaLabel: 'القاعدة الإعرابية:',
+      categories: [
+        ['all', 'كل اللوحات (16)'],
+        ['مقدمة وخارطة الكتاب', 'خارطة الكتاب'],
+        ['أقسام الفعل', 'أقسام الفعل'],
+        ['الفاعل', 'الفاعل'],
+        ['المفعول به', 'المفعول به'],
+        ['المبتدأ والخبر', 'المبتدأ والخبر'],
+        ['كان وأخواتها', 'كان وأخواتها'],
+        ['إنّ وكأنّ', 'إنّ وكأنّ'],
+        ['الجار والمجرور', 'الجار والمجرور'],
+        ['الاسم المثنى', 'المثنى'],
+        ['جمع المذكر السالم', 'المذكر السالم'],
+        ['جمع المؤنث السالم', 'المؤنث السالم'],
+        ['العطف', 'العطف']
       ]
     },
     english: {
@@ -1821,6 +1882,8 @@ function openG5MathDiagramModal(diagId) { return openDiagramViewerModal('g5_math
 function openAllG5MathDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_math', filterCat); }
 function openG5EnglishDiagramModal(diagId) { return openDiagramViewerModal('g5_english', diagId); }
 function openAllG5EnglishDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_english', filterCat); }
+function openG5ArabicGrammarDiagramModal(diagId) { return openDiagramViewerModal('g5_arabic_grammar', diagId); }
+function openAllG5ArabicGrammarDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_arabic_grammar', filterCat); }
 
 function openMathDiagramModal(diagId) { return openDiagramViewerModal('math', diagId); }
 function closeMathDiagramModal() { closeDiagramViewerModal(); }

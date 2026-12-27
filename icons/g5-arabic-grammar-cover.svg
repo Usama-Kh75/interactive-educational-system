@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img" aria-label="غلاف كتاب قواعد اللغة العربية للصف الخامس الابتدائي">
+  <defs>
+    <linearGradient id="g5ArGramBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="g5ArGramAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <radialGradient id="g5ArGramGlow" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="520" rx="22" fill="url(#g5ArGramBg)"/>
+  <circle cx="180" cy="220" r="165" fill="url(#g5ArGramGlow)"/>
+  <rect x="14" y="14" width="332" height="492" rx="16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+
+  <!-- Top Badge -->
+  <rect x="38" y="34" width="284" height="34" rx="17" fill="url(#g5ArGramAccent)"/>
+  <text x="180" y="56" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#78350f" text-anchor="middle">الصف الخامس الابتدائي • وزارة التربية العراقية</text>
+
+  <!-- Title -->
+  <text x="180" y="110" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="31" font-weight="900" fill="#ffffff" text-anchor="middle">قواعد اللغة العربية</text>
+  <rect x="92" y="126" width="176" height="5" rx="2.5" fill="#fde68a"/>
+  <text x="180" y="156" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="15.5" font-weight="800" fill="#fef3c7" text-anchor="middle">النحو والإعراب والتطبيقات العملية</text>
+  <text x="180" y="180" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a" text-anchor="middle">الطبعة السابعة عشرة • 1447هـ / 2025م</text>
+
+  <!-- Center Illustration Circle -->
+  <circle cx="180" cy="282" r="84" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <circle cx="180" cy="282" r="66" fill="#ffffff" fill-opacity="0.96"/>
+
+  <!-- Stylized Open Book & Calligraphy Nib Icon -->
+  <g transform="translate(180, 282)">
+    <rect x="-38" y="-22" width="76" height="50" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2.5"/>
+    <line x1="0" y1="-22" x2="0" y2="28" stroke="#b45309" stroke-width="2"/>
+    <line x1="-28" y1="-8" x2="-8" y2="-8" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="-28" y1="3" x2="-8" y2="3" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="-28" y1="14" x2="-12" y2="14" stroke="#fcd34d" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="8" y1="-8" x2="28" y2="-8" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="8" y1="3" x2="28" y2="3" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="8" y1="14" x2="24" y2="14" stroke="#fcd34d" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Calligraphy Pen -->
+    <g transform="translate(16, -24) rotate(35)">
+      <path d="M0 -24 L7 -6 L4 12 L-4 12 L-7 -6 Z" fill="#92400e" stroke="#fef3c7" stroke-width="1.2"/>
+      <line x1="0" y1="-24" x2="0" y2="-4" stroke="#fde68a" stroke-width="1.4"/>
+      <circle cx="0" cy="-4" r="1.8" fill="#fde68a"/>
+    </g>
+    <!-- Small badge -->
+    <rect x="-32" y="34" width="64" height="17" rx="8.5" fill="#92400e"/>
+    <text x="0" y="46" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#fef3c7" text-anchor="middle">ضَبط • إِعْراب</text>
+  </g>
+
+  <!-- Topics Pill -->
+  <rect x="28" y="388" width="304" height="32" rx="10" fill="rgba(120,53,15,0.62)" stroke="rgba(255,255,255,0.24)"/>
+  <text x="180" y="409" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#fffbeb" text-anchor="middle">الأفعال • الفاعل • المفعول • كان وإنّ • المثنى • الجموع • العطف</text>
+
+  <rect x="38" y="432" width="284" height="28" rx="8" fill="rgba(255,255,255,0.16)"/>
+  <text x="180" y="451" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#fef3c7" text-anchor="middle">11 موضوعاً • 84 صفحة • 16 لوحة SVG • 26 قاعدة</text>
+
+  <!-- Author Signature -->
+  <text x="180" y="486" font-family="system-ui, Cairo, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#fef3c7" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
+</svg>

@@ -1187,6 +1187,13 @@ window.ReportManager = (() => {
         if (gaps.length === 0) {
           gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتابين (الطالب 132 ص + النشاط 108 ص = ${actualDiskImages} صورة WebP) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         }
+      } else if (spec.id === 504) {
+        if (lessonsWithoutExercises > 0) {
+          gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في قواعد اللغة العربية للخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
+        }
+        if (gaps.length === 0) {
+          gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتاب (${actualDiskImages} صورة WebP) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
+        }
       } else if (spec.id === 501) {
         if (lessonsWithoutExercises > 0) {
           gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علوم الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
@@ -1294,7 +1301,7 @@ window.ReportManager = (() => {
           status = 'ناقص ويحتاج استكمالاً';
           statusTone = 'danger';
         }
-      } else if (spec.id === 502 || spec.id === 503) {
+      } else if (spec.id === 502 || spec.id === 503 || spec.id === 504) {
         if (lessonsWithoutExercises === 0 && actualDiskImages >= spec.declaredPages && diagramsCount >= 16) {
           status = 'مكتمل وعالي';
           statusTone = 'success';
@@ -1446,6 +1453,7 @@ window.ReportManager = (() => {
     else if (cid === 501 && typeof window.getG5ScienceDiagramsForLesson === 'function') list = window.getG5ScienceDiagramsForLesson(lid);
     else if (cid === 502 && typeof window.getG5MathDiagramsForLesson === 'function') list = window.getG5MathDiagramsForLesson(lid);
     else if (cid === 503 && typeof window.getG5EnglishDiagramsForLesson === 'function') list = window.getG5EnglishDiagramsForLesson(lid);
+    else if (cid === 504 && typeof window.getG5ArabicGrammarDiagramsForLesson === 'function') list = window.getG5ArabicGrammarDiagramsForLesson(lid);
     return Array.isArray(list) ? list : [];
   }
 

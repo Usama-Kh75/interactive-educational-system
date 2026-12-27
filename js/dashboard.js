@@ -1205,6 +1205,20 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { label: 'المخططات والقواعد', value: '18 لوحة SVG • 32 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '112 سؤال فصل + 59 تدريباً' }
     ]
+  },
+  504: {
+    actions: [
+      { icon: '🎯', label: 'المراجعات والحلول (11 موضوعاً)', action: 'open-reviews-modal', arg: 'g5_arabic_grammar', title: 'عرض حلول تمرينات موضوعات قواعد الخامس الابتدائي' },
+      { icon: '🎨', label: 'أطلس المخططات (16 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_arabic_grammar', title: 'فتح أطلس مخططات قواعد الخامس الابتدائي' },
+      { icon: '💡', label: 'القواعد الإعرابية (26)', action: 'open-subject-grammar', arg: '504', arg2: 'g5_ar_gram', title: 'فتح بنك قواعد الخامس الابتدائي' },
+      { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '504', arg2: 'g5_ar_gram', title: 'فتح امتحانات قواعد الخامس الابتدائي' }
+    ],
+    metrics: [
+      { label: 'الموضوعات والدروس', value: '11 موضوعاً + المدخل • 23 درساً' },
+      { label: 'الكتاب المعتمد', value: 'القواعد 84 صفحة (طبعة 17)' },
+      { label: 'المخططات والقواعد', value: '16 لوحة SVG • 26 قاعدة' },
+      { label: 'الاختبارات التفاعلية', value: '118 سؤال فصل + 46 تدريباً' }
+    ]
   }
 };
 
@@ -1894,7 +1908,8 @@ window.DailyPlanManager = (() => {
     11: { chapterId: 1101, lessonId: 11011, lessonTitle: 'الدرس 1: لمحة تأريخية عن علم التصنيف (أرسطو، راي، لينيوس، وايتكر)' },
     501: { chapterId: 50101, lessonId: 50111, lessonTitle: 'الدرس 1: النباتات الزهرية' },
     502: { chapterId: 50201, lessonId: 502011, lessonTitle: 'الدرس 1: الأعداد ضمن المليارات' },
-    503: { chapterId: 50301, lessonId: 503011, lessonTitle: "Lesson 1: I'm from ..." }
+    503: { chapterId: 50301, lessonId: 503011, lessonTitle: "Lesson 1: I'm from ..." },
+    504: { chapterId: 50401, lessonId: 504011, lessonTitle: 'أقسام الفعل: الشرح والقاعدة والتمرين المحلول' }
   };
 
   function resolveStarterLessonFromCurriculum(currId, seed, fallbackId, fallbackTitle) {
@@ -2184,7 +2199,7 @@ window.DailyPlanManager = (() => {
       if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
         preferredOrder.push(Number(appData.currentCurriculumId));
       }
-      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503].forEach((id) => preferredOrder.push(id));
+      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503, 504].forEach((id) => preferredOrder.push(id));
     }
 
     const gradeSubjectIds = new Set(getRegistrySubjects().map((s) => Number(s.id)));

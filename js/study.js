@@ -913,6 +913,12 @@ async function renderCurrentLessonContent(currId, chapters) {
         📘 p. ${studentPageText}
       </span>
     `;
+  } else if (currId === 504) {
+    bookCoordHtml = `
+      <span class="coord-badge student-book" id="breadcrumbStudentBookPage" style="background: #fffbeb; color: #92400e; border-color: #fcd34d;">
+        🖋️ ص ${studentPageText}
+      </span>
+    `;
   } else {
     bookCoordHtml = `
       <span class="coord-badge student-book" id="breadcrumbStudentBookPage">
@@ -1003,6 +1009,11 @@ async function renderCurrentLessonContent(currId, chapters) {
           ${(appData.currentCurriculumId === 503 && window.getG5EnglishDiagramsForLesson && window.getG5EnglishDiagramsForLesson(activeLesson.id).length > 0) ? `
             <button type="button" class="btn btn-sm" id="toggleG5EnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5EnglishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
               📘 المخطط اللغوي
+            </button>
+          ` : ''}
+          ${(appData.currentCurriculumId === 504 && window.getG5ArabicGrammarDiagramsForLesson && window.getG5ArabicGrammarDiagramsForLesson(activeLesson.id).length > 0) ? `
+            <button type="button" class="btn btn-sm" id="toggleG5ArabicGrammarDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5ArabicGrammarDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
+              🖋️ المخطط النحوي
             </button>
           ` : ''}
           ${((window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) || (!window.InteractiveAnatomyEngine && window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id))) ? `
@@ -1361,6 +1372,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         window.G5_SCIENCE_DIAGRAMS,
         window.G5_MATH_DIAGRAMS,
         window.G5_ENGLISH_DIAGRAMS,
+        window.G5_ARABIC_GRAMMAR_DIAGRAMS,
         window.BIOLOGY_DIAGRAMS,
         window.CHEMISTRY_DIAGRAMS,
         window.MATH_DIAGRAMS,
@@ -1380,13 +1392,16 @@ async function renderCurrentLessonContent(currId, chapters) {
         const isG5SciDiag = did.startsWith('diag_g5_sci_') || cid === 501;
         const isG5MathDiag = did.startsWith('diag_g5_math_') || cid === 502;
         const isG5EnDiag = did.startsWith('diag_g5_en_') || cid === 503;
+        const isG5ArGramDiag = did.startsWith('diag_g5_argram_') || cid === 504;
         const isSocDiag = did.startsWith('diag_soc_') || cid === 9;
         const isIsDiag = did.startsWith('diag_is_') || cid === 6;
         const isArDiag = did.startsWith('diag_ar_') || cid === 4 || cid === 5;
         const isBioDiag = did.startsWith('diag_bio_') || cid === 11;
         const isMathDiag = did.startsWith('diag_math_') || cid === 8;
         const isPhysicsDiag = did.startsWith('diag_phy_') || cid === 7 || (window.PHYSICS_DIAGRAMS && window.PHYSICS_DIAGRAMS.some(p => p.id === did));
-        const themeCfg = isG5EnDiag
+        const themeCfg = isG5ArGramDiag
+          ? { borderCol: '#b45309', bgLight: '#fffbeb', textDark: '#78350f', icon: '🖋️', diagTypeLabel: 'مخطط نحوي — قواعد الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة النحوية للوحة: ', openSubject: 'g5_arabic_grammar' }
+          : isG5EnDiag
           ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#312e81', icon: '📘', diagTypeLabel: 'مخطط لغوي — إنجليزية الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة اللغوية للوحة: ', openSubject: 'g5_english' }
           : isG5MathDiag
           ? { borderCol: '#2563eb', bgLight: '#eff6ff', textDark: '#1e3a8a', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية — رياضيات الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة الرياضية للوحة: ', openSubject: 'g5_math' }
@@ -2119,6 +2134,7 @@ function getStudyDiagramsForLessonByCurr(currId, lessonId) {
   const cid = Number(currId);
   if (cid === 3 && window.getEnglishDiagramsForLesson) return window.getEnglishDiagramsForLesson(lessonId) || [];
   if (cid === 503 && window.getG5EnglishDiagramsForLesson) return window.getG5EnglishDiagramsForLesson(lessonId) || [];
+  if (cid === 504 && window.getG5ArabicGrammarDiagramsForLesson) return window.getG5ArabicGrammarDiagramsForLesson(lessonId) || [];
   if ((cid === 4 || cid === 5) && window.getArabicDiagramsForLesson) return window.getArabicDiagramsForLesson(lessonId) || [];
   if (cid === 6 && window.getIslamicDiagramsForLesson) return window.getIslamicDiagramsForLesson(lessonId) || [];
   if (cid === 7 && window.getPhysicsDiagram) {
@@ -2199,6 +2215,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   const isG5Science = curr.id === 501 || curr.image_folder === 'g5/science';
   const isG5Math = curr.id === 502 || curr.image_folder === 'g5/math';
   const isG5English = curr.id === 503 || curr.image_folder === 'g5/english';
+  const isG5ArabicGrammar = curr.id === 504 || curr.image_folder === 'g5/arabic_grammar';
   const hasDualBookGallery = Boolean(reg && reg.activityPagesCount && reg.activity_image_folder);
   const hasScannedPages = !reg || reg.hasScannedPages !== false;
   const rawFolder = (reg && reg.image_folder) || curr.image_folder || '';
@@ -2294,6 +2311,11 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
         ${(isG5English && window.getG5EnglishDiagramsForLesson && window.getG5EnglishDiagramsForLesson(lesson.id).length > 0) ? `
           <button class="btn btn-sm" data-action="toggle-media-section" data-target="g5EnglishDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #4f46e5; color: #ffffff; font-weight: 700;">
             📘 المخططات اللغوية
+          </button>
+        ` : ''}
+        ${(isG5ArabicGrammar && window.getG5ArabicGrammarDiagramsForLesson && window.getG5ArabicGrammarDiagramsForLesson(lesson.id).length > 0) ? `
+          <button class="btn btn-sm" data-action="toggle-media-section" data-target="g5ArabicGrammarDiagramSec" style="font-size: 0.72rem; padding: 0.2rem 0.55rem; background: #b45309; color: #ffffff; font-weight: 700;">
+            🖋️ المخططات النحوية
           </button>
         ` : ''}
       </div>
@@ -2453,6 +2475,23 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       subjectKey: 'g5_english',
       subtitlePrefix: 'مخطط لغوي (إنجليزية الخامس الابتدائي)',
       summaryLabel: '💡 الخلاصة اللغوية:'
+    });
+  }
+  const g5AgDiagramsList = (isG5ArabicGrammar && window.getG5ArabicGrammarDiagramsForLesson) ? window.getG5ArabicGrammarDiagramsForLesson(lesson.id) : [];
+  if (g5AgDiagramsList.length > 0) {
+    html += renderGalleryDiagramCardsHtml(g5AgDiagramsList, {
+      secId: 'g5ArabicGrammarDiagramSec',
+      cardClass: 'g5-arabic-grammar-diagram-media-card',
+      accent: '#b45309',
+      dark: '#78350f',
+      borderSoft: '#fcd34d',
+      badgeBg: '#fef3c7',
+      badgeText: '#92400e',
+      softBg: '#fffbeb',
+      icon: '🖋️',
+      subjectKey: 'g5_arabic_grammar',
+      subtitlePrefix: 'مخطط نحوي (قواعد الخامس الابتدائي)',
+      summaryLabel: '💡 الخلاصة النحوية:'
     });
   }
   const bioDiagramsList = (isBiology && window.getBiologyDiagramsForLesson) ? window.getBiologyDiagramsForLesson(lesson.id) : 

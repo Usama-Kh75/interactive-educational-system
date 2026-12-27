@@ -32,12 +32,12 @@ const GRADE_REGISTRY = Object.freeze([
     fullName: 'الصف الخامس الابتدائي',
     stageLabel: 'المرحلة الابتدائية',
     icon: '🌱',
-    statusBadge: 'العلوم والرياضيات والإنجليزية مكتملة',
+    statusBadge: '4 مواد مكتملة',
     isPilot: false,
     defaultCurriculumId: 501,
     defaultGrammarMode: 'g5_sci',
     defaultExamMode: 'g5_sci',
-    description: 'توسعة الصف الخامس الابتدائي — كتب العلوم (200 ص) والرياضيات بكتابيه (198 + 54 ص) والإنجليزية بكتابيه (132 + 108 ص) مكتملة 100% مع عزل كامل لنتائج الثاني المتوسط.',
+    description: 'توسعة الصف الخامس الابتدائي — كتب العلوم (200 ص) والرياضيات بكتابيه (198 + 54 ص) والإنجليزية بكتابيه (132 + 108 ص) وقواعد اللغة العربية (84 ص) مكتملة 100% مع عزل كامل لنتائج الثاني المتوسط.',
     colors: {
       accent: '#059669',
       soft: '#ecfdf5',
@@ -1221,6 +1221,104 @@ const SUBJECT_REGISTRY = Object.freeze([
       modelsCount: 5
     },
     flashcards: { promptStyle: 'english', approxCards: '260+' }
+  },
+  {
+    id: 504,
+    gradeId: 'g5',
+    hasScannedPages: true,
+    key: 'g5_arabic_grammar',
+    aliases: ['504', 'g5_ar_gram', 'g5_arabic_grammar', 'g5_grammar', 'arabic_grammar_g5'],
+    grammarMode: 'g5_ar_gram',
+    examMode: 'g5_ar_gram',
+    examBtnId: 'btnExamSubjectG5ArGram',
+    navBtnClass: 'g5argram-btn',
+    curriculaTabId: 504,
+    curriculaTabClass: 'g5-arabic-grammar',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'قواعد اللغة العربية - الخامس الابتدائي',
+    subject: 'قواعد اللغة العربية',
+    shortName: 'قواعد الخامس',
+    compactLabel: 'قواعد خ5',
+    navLabel: 'قواعد الخامس الابتدائي',
+    tabLabel: 'قواعد اللغة العربية',
+    quizLabel: 'قواعد اللغة العربية - الخامس الابتدائي',
+    quizOptionLabel: '🖋️ قواعد اللغة العربية - الخامس الابتدائي (118 سؤالاً)',
+    searchOptionLabel: '🖋️ قواعد الخامس الابتدائي',
+    studyOptionLabel: '🖋️ قواعد اللغة العربية (الخامس الابتدائي)',
+    libraryOptionLabel: '🖋️ كتاب قواعد اللغة العربية - الخامس الابتدائي (84 صفحة)',
+    auditName: 'قواعد اللغة العربية - الخامس الابتدائي',
+    auditShortName: 'قواعد الخامس',
+    flashcardsName: 'قواعد الخامس',
+    showcaseTitle: 'قواعد اللغة العربية - الصف الخامس الابتدائي',
+    bookName: 'كتاب قواعد اللغة العربية (الخامس الابتدائي)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب القواعد المعتمد',
+    grade: 'الخامس الابتدائي',
+    status: 'complete',
+    icon: '🖋️',
+    groupIcon: '🖋️',
+    diagramIcon: '🖋️',
+    quickBadge: '11 موضوعاً',
+    tabBadge: '11 موضوعاً',
+    quickSummary: '11 موضوعاً • 23 درساً • 84 صفحة',
+    gradeBadge: 'الصف الخامس الابتدائي • الطبعة السابعة عشرة 2025م',
+    metaBadge: '11 موضوعاً • 23 درساً • 84 ص • 16 لوحة SVG',
+    coverSrc: './book_images/g5/arabic_grammar/page_1.webp',
+    fallbackCoverSrc: './icons/g5-arabic-grammar-cover.svg',
+    coverAlt: 'غلاف كتاب قواعد اللغة العربية للصف الخامس الابتدائي',
+    coverPagesText: '84 صفحة',
+    colors: {
+      accent: '#b45309',
+      accentText: '#92400e',
+      accentDark: '#78350f',
+      soft: '#fffbeb',
+      border: '#fcd34d',
+      tabBadgeBg: '#fef3c7',
+      tabBadgeText: '#92400e'
+    },
+    image_folder: 'g5/arabic_grammar',
+    defaultBookPage: 4,
+    defaultBookType: 'student',
+    pagesCount: 84,
+    activityPagesCount: null,
+    actualDiskImages: 84,
+    description: 'المنهج الرسمي الكامل لقواعد اللغة العربية للصف الخامس الابتدائي (الطبعة السابعة عشرة 1447هـ / 2025م): المدخل + 11 موضوعاً، 23 درساً، 84 صفحة WebP، 16 لوحة SVG، 26 قاعدة، تلميحات 100%، و118 سؤال فصل.',
+    showcaseDescription: 'منهاج تفاعلي متكامل لقواعد اللغة العربية للصف الخامس الابتدائي يشمل نصوص «اقرأ» والقاعدة والأمثلة المحلولة وجميع التمرينات مع الإعراب المفصّل، 26 قاعدة مرجعية، 16 لوحة SVG، و5 نماذج امتحانات شاملة.',
+    scripts: ['curriculum_data_g5_arabic_grammar.js'],
+    globalKey: 'G5_ARABIC_GRAMMAR_CURRICULUM',
+    rulesKey: 'G5_ARABIC_GRAMMAR_RULES',
+    examsGlobalKey: 'G5_ARABIC_GRAMMAR_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_g5_arabic_grammar.js',
+    diagramsGlobalKey: 'G5_ARABIC_GRAMMAR_DIAGRAMS',
+    diagramsLabel: 'مخططات ولوحات قواعد اللغة العربية للخامس الابتدائي',
+    topicCardsKey: null,
+    metaChaptersCount: 12,
+    metaLessonsCount: 23,
+    metaRulesCount: 26,
+    grammar: {
+      btnLabel: '🖋️ قواعد الخامس (26)',
+      switcherLabel: '🖋️ قواعد الخامس (26)',
+      cardBadge: '26 قاعدة',
+      cardMeta: 'الموضوعات الإحدى عشرة كاملة',
+      cardTitle: 'قواعد الخامس الابتدائي',
+      sectionTitle: '🖋️ بنك قواعد اللغة العربية — الصف الخامس الابتدائي (26 قاعدة)',
+      sectionSubtitle: 'ملخصات مركّزة لضوابط وعلامات الإعراب للموضوعات الإحدى عشرة كافة مع الشواهد الإعرابية.',
+      searchPlaceholder: 'ابحث في قواعد الخامس (مثلاً: الفاعل، المفعول، كان، إنّ، المثنى، جمع المذكر، العطف)...'
+    },
+    exams: {
+      btnLabel: '🖋️ قواعد الخامس (5 نماذج شاملة)',
+      switcherLabel: '🖋️ قواعد الخامس (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: '5 نماذج امتحانات + 118 سؤال فصل تفاعلي',
+      cardTitle: 'قواعد الخامس الابتدائي',
+      focusedTitle: '🖋️ مركز امتحانات قواعد الخامس الابتدائي',
+      modelsCount: 5
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '180+' }
   }
 ]);
 
@@ -1450,7 +1548,8 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
     biology: 'BIOLOGY',
     g5_science: 'G5_SCIENCE',
     g5_math: 'G5_MATH',
-    g5_english: 'G5_ENGLISH'
+    g5_english: 'G5_ENGLISH',
+    g5_arabic_grammar: 'G5_ARABIC_GRAMMAR'
   };
   const prefix = prefixMap[rawKey];
   if (!prefix || typeof window === 'undefined') return null;
@@ -1463,10 +1562,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.2.0';
-const CURRENT_VERSION_LABEL = 'v8.2.0';
-const CURRENT_FEATURES_VERSION = '8.2.0';
-const SYSTEM_VERSION = 'v8.2.0';
+const CURRENT_VERSION = '8.3.0';
+const CURRENT_VERSION_LABEL = 'v8.3.0';
+const CURRENT_FEATURES_VERSION = '8.3.0';
+const SYSTEM_VERSION = 'v8.3.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

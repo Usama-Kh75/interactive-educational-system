@@ -84,14 +84,17 @@ function resetAiChatForLesson(lesson) {
   const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
+  const isG5ArabicGrammar = curr.id === 504;
   const isIslamic = curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
-  const isArabic = curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب'));
+  const isArabic = !isG5ArabicGrammar && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
 
   let greeting = '';
   const safeTitle = typeof escapeHtml === 'function' ? escapeHtml(lesson.title) : lesson.title;
-  if (isBiology) {
+  if (isG5ArabicGrammar) {
+    greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🖋️ (قواعد الخامس الابتدائي). اسألني عن أي قاعدة أو علامة إعراب أو تمرين وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
+  } else if (isBiology) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🧬. اسألني عن أي مفهوم أو تصنيف أو تجربة وسأشرحها لك موثقةً برقم الصفحة مع الرسومات التوضيحية.`;
   } else if (isChemistry) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🧪. اسألني عن التوزيع الإلكتروني أو الروابط أو المعادلات وسأشرحها لك بالصفحة والرسومات التوضيحية.`;
@@ -123,17 +126,24 @@ function updateSuggestedChips(lesson, chunks = null) {
   container.innerHTML = '';
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
+  const isG5ArabicGrammar = curr.id === 504;
   const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
   const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isIslamic = curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
-  const isArabic = curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب'));
+  const isArabic = !isG5ArabicGrammar && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   let suggestions = [];
 
-  if (isBiology) {
+  if (isG5ArabicGrammar) {
+    suggestions = [
+      'ما الفرق بين عمل كان وأخواتها وعمل إنّ وكأنّ؟',
+      'كيف نُعرب جمع المؤنث السالم في حالة النصب؟',
+      'ما الفرق بين نون المثنى ونون جمع المذكر السالم؟'
+    ];
+  } else if (isBiology) {
     const lt = (lesson.title || '').toLowerCase();
     if (lt.includes('تصنيف') || lt.includes('مراتب') || lt.includes('تسمية') || lt.includes('ممالك')) {
       suggestions = [
@@ -2463,13 +2473,14 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const isG5Science = currIdNum === 501 || curr.id === 501;
   const isG5Math = currIdNum === 502 || curr.id === 502;
   const isG5English = currIdNum === 503 || curr.id === 503;
+  const isG5ArabicGrammar = currIdNum === 504 || curr.id === 504;
   const isBiology = currIdNum === 11 || curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = currIdNum === 10 || curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
   const isSocial = currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
   const isMath = currIdNum === 8 || curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = currIdNum === 7 || curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isIslamic = currIdNum === 6 || curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
-  const isArabic = currIdNum === 4 || currIdNum === 5 || curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب'));
+  const isArabic = !isG5ArabicGrammar && (currIdNum === 4 || currIdNum === 5 || curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   // توجيه السؤال مباشرة إلى محرك المادة المعتمد حصراً منعاً لأي تداخل بين المناهج
   if (isG5Science) {
@@ -2576,6 +2587,42 @@ function _generateLocalAnswerRaw(query, lessonId) {
       }
     }
     return TutorDirect.clarify('لم أجد في منهج إنجليزية الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن countries, nationalities, telling time, play/go/do, some/any, was/were, past simple, possessive pronouns, أو الفصول والطقس.');
+  }
+  if (isG5ArabicGrammar) {
+    const qClean = normalizeArabicSearchText(query);
+    const rules = Array.isArray(window.G5_ARABIC_GRAMMAR_RULES) ? window.G5_ARABIC_GRAMMAR_RULES : [];
+    const diags = Array.isArray(window.G5_ARABIC_GRAMMAR_DIAGRAMS) ? window.G5_ARABIC_GRAMMAR_DIAGRAMS : [];
+    const chapters = Array.isArray(window.G5_ARABIC_GRAMMAR_CURRICULUM) ? window.G5_ARABIC_GRAMMAR_CURRICULUM : [];
+    const qTokens = qClean.split(/\s+/).filter((t) => t.length >= 2);
+    const matchedRule = rules.find((r) => {
+      const hay = normalizeArabicSearchText(`${r.title} ${r.category} ${r.formula || ''} ${r.summary} ${r.details}`);
+      return qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok));
+    });
+    if (matchedRule) {
+      const diag = diags.find((d) => normalizeArabicSearchText(d.category).includes(normalizeArabicSearchText(matchedRule.category))) || null;
+      const exTxt = (matchedRule.examples || []).map((e) => `• ${e.sentence} — ${e.parse}`).join('\n');
+      return {
+        content: `📌 **${matchedRule.title} (قواعد الخامس الابتدائي):**\n\n• ${matchedRule.formula ? `${matchedRule.formula}\n• ` : ''}${matchedRule.summary}\n${matchedRule.details}${exTxt ? `\n\n${exTxt}` : ''}`,
+        sources: [{ page: 4, heading: matchedRule.category }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    for (const ch of chapters) {
+      for (const les of (ch.lessons || [])) {
+        for (const ck of (les.chunks || [])) {
+          const hay = normalizeArabicSearchText(`${ck.heading || ''} ${ck.text || ''}`);
+          if (qTokens.length > 0 && qTokens.every((tok) => hay.includes(tok))) {
+            const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : null;
+            return {
+              content: `📌 **${ck.heading || les.title} (قواعد الخامس الابتدائي):**\n\n${ck.text || ''}`,
+              sources: [{ page: ck.page || 4, heading: les.title }],
+              diagrams: diag ? [diag] : []
+            };
+          }
+        }
+      }
+    }
+    return TutorDirect.clarify('لم أجد في منهج قواعد اللغة العربية للصف الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن أقسام الفعل، الفاعل، المفعول به، المبتدأ والخبر، كان وأخواتها، إنّ وكأنّ، الجار والمجرور، المثنى، جمع المذكر السالم، جمع المؤنث السالم، أو العطف.');
   }
   if (isBiology) {
     return generateBiologyLocalAnswer(query, lessonId, curr);

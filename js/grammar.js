@@ -140,6 +140,76 @@ async function renderGrammarRules() {
     container.innerHTML = '';
   }
 
+  if (currentMode === 'g5_ar_gram') {
+    const g5AgRules = window.G5_ARABIC_GRAMMAR_RULES || [];
+    const search = ((document.getElementById('grammarSearchInput') && document.getElementById('grammarSearchInput').value) || '').toLowerCase().trim();
+    const filteredG5Ag = g5AgRules.filter(r => {
+      const matchesFilter = currentActiveGrammarFilter === 'all' || r.category === currentActiveGrammarFilter;
+      return matchesFilter && matchesGrammarRuleSearch(r, search);
+    });
+
+    const filtersContainer = document.getElementById('grammarUnitFilters');
+    if (filtersContainer) {
+      const cats = [
+        ['all', `كل القواعد (${g5AgRules.length})`],
+        ['أقسام الفعل', 'أقسام الفعل'],
+        ['الفاعل', 'الفاعل'],
+        ['المفعول به', 'المفعول به'],
+        ['المبتدأ والخبر', 'المبتدأ والخبر'],
+        ['كان وأخواتها', 'كان وأخواتها'],
+        ['إنّ وكأنّ', 'إنّ وكأنّ'],
+        ['الجار والمجرور', 'الجار والمجرور'],
+        ['الاسم المثنى', 'المثنى'],
+        ['جمع المذكر السالم', 'المذكر السالم'],
+        ['جمع المؤنث السالم', 'المؤنث السالم'],
+        ['العطف', 'العطف']
+      ];
+      filtersContainer.innerHTML = cats.map(([val, label]) =>
+        `<button class="grammar-filter-pill ${currentActiveGrammarFilter === val ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="${escapeForAttribute(val)}">${escapeHtml(label)}</button>`
+      ).join('') +
+      `<button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="g5_arabic_grammar" style="background: #b45309; color: #ffffff; font-weight: 800; border: none; margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 أطلس المخططات (16)</button>`;
+    }
+
+    if (filteredG5Ag.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'grid-column: 1/-1; text-align: center; color: var(--slate-400); padding: 3rem;';
+      empty.innerText = 'لا توجد قواعد مطابقة للبحث أو الموضوع المحدد.';
+      container.appendChild(empty);
+      return;
+    }
+
+    filteredG5Ag.forEach(rule => {
+      const card = document.createElement('div');
+      card.className = 'grammar-card';
+      card.style.cssText = 'background: white; border: 1px solid var(--slate-200); border-right: 4px solid #b45309; border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;';
+      const examplesHtml = (rule.examples || []).map(ex => `
+        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 0.55rem 0.75rem; margin-top: 0.4rem;">
+          <div style="font-weight:800; color:#78350f; font-size:0.86rem;">${escapeHtml(ex.sentence || '')}</div>
+          <div style="font-size:0.78rem; color:#475569; margin-top:0.2rem;">${escapeHtml(ex.parse || '')}</div>
+        </div>
+      `).join('');
+      card.innerHTML = `
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
+            <span style="background: #fffbeb; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #fcd34d;">${escapeHtml(rule.category)}</span>
+            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">قواعد الخامس الابتدائي</span>
+          </div>
+          <h3 style="font-size: 1.02rem; font-weight: 900; color: #78350f; margin-bottom: 0.45rem;">${escapeHtml(rule.title)}</h3>
+          ${rule.formula ? `<div style="font-size: 0.8rem; font-weight: 800; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 7px; padding: 0.4rem 0.65rem; margin-bottom: 0.55rem;">${escapeHtml(rule.formula)}</div>` : ''}
+          <p style="font-size: 0.84rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.55rem; background: #f8fafc; padding: 0.55rem 0.8rem; border-radius: 8px;">${escapeHtml(rule.summary)}</p>
+          <div style="font-size: 0.8rem; color: var(--slate-600); line-height: 1.6; white-space: pre-line; background: #ffffff; border: 1px dashed #cbd5e1; padding: 0.65rem; border-radius: 8px;">${escapeHtml(rule.details)}</div>
+          ${examplesHtml}
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; font-size: 0.72rem; color: #92400e; font-weight: 700;">
+          <span>🖋️ قواعد اللغة العربية — الخامس الابتدائي</span>
+          <span>إعداد المهندس أسامة خليل هاشم</span>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    return;
+  }
+
   if (currentMode === 'g5_en') {
     const g5EnRules = window.G5_ENGLISH_RULES || [];
     const search = ((document.getElementById('grammarSearchInput') && document.getElementById('grammarSearchInput').value) || '').toLowerCase().trim();

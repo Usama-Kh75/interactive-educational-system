@@ -88,7 +88,8 @@
       biology: 'openAllBiologyDiagramsGallery',
       g5_science: 'openAllG5ScienceDiagramsGallery',
       g5_math: 'openAllG5MathDiagramsGallery',
-      g5_english: 'openAllG5EnglishDiagramsGallery'
+      g5_english: 'openAllG5EnglishDiagramsGallery',
+      g5_arabic_grammar: 'openAllG5ArabicGrammarDiagramsGallery'
     };
     const fnName = map[subj];
     if (fnName) {
@@ -111,7 +112,8 @@
       biology: 'openBiologyDiagramModal',
       g5_science: 'openG5ScienceDiagramModal',
       g5_math: 'openG5MathDiagramModal',
-      g5_english: 'openG5EnglishDiagramModal'
+      g5_english: 'openG5EnglishDiagramModal',
+      g5_arabic_grammar: 'openG5ArabicGrammarDiagramModal'
     };
     const fnName = map[subj];
     if (fnName) callGlobal(fnName, id);
@@ -131,7 +133,8 @@
       biology: 'openBiologyReviewsModal',
       g5_science: 'openG5ScienceReviewsModal',
       g5_math: 'openG5MathReviewsModal',
-      g5_english: 'openG5EnglishReviewsModal'
+      g5_english: 'openG5EnglishReviewsModal',
+      g5_arabic_grammar: 'openG5ArabicGrammarReviewsModal'
     };
     if (map[key]) callGlobal(map[key]);
   }
