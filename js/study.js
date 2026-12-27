@@ -1165,6 +1165,22 @@ async function renderCurrentLessonContent(currId, chapters) {
             </button>
           </div>
         `;
+      } else if (appData.currentCurriculumId === 502) {
+        bannerHtml = `
+          <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1.5px solid #93c5fd; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(37,99,235,0.08);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.88rem; font-weight: 800; color: #1e3a8a; display: inline-flex; align-items: center; gap: 0.35rem;">
+                <span>📐</span> ${isReviewChunk ? 'مراجعة واختبار الفصل والحلول النموذجية المعتمدة (رياضيات الخامس الابتدائي)' : 'تمارين الدرس والحلول النموذجية المعتمدة (أتأكد • أتحدث • أحل • أفكر • أكتب)'}
+              </span>
+              <span class="badge" style="background: #2563eb; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
+                ✨ حل نموذجي وزاري معتمد
+              </span>
+            </div>
+            <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #1d4ed8; border: 1px solid #93c5fd; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              👁️ إظهار / إخفاء كافة الحلول
+            </button>
+          </div>
+        `;
       } else if (isMathCurr) {
         bannerHtml = `
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 1.5px solid #d8b4fe; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(126,34,206,0.08);">
@@ -1478,13 +1494,20 @@ async function renderCurrentLessonContent(currId, chapters) {
       }
     }
 
-    const ckRangeTxt = ckInfo.pages && ckInfo.pages.length > 0 ? fmtPageRange(ckInfo.pages) : String(page);
+    const ckPagesList = (ckInfo.pages && ckInfo.pages.length > 0) ? ckInfo.pages : [page];
+    const ckRangeTxt = ckPagesList.length > 0 ? fmtPageRange(ckPagesList) : String(page);
     const pageLabel = isActivity
       ? `${isEnCurr ? 'كراس النشاط' : bookLabels.activityShort} ص (${ckRangeTxt})`
       : `${hasDualBookCurr ? bookLabels.studentShort : 'الكتاب'} ص (${ckRangeTxt})`;
-    const pageImgBtn = isActivity
-      ? `<button type="button" class="mini-listen-btn chunk-page-img-btn" style="background: #0d9488; color: #ffffff; font-weight: 700;" data-action="open-book-page-modal" data-curr-id="${currId}" data-page="${page}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="activity">📝 صورة صفحة ${isEnCurr ? 'النشاط' : 'التمرينات'} (${page})</button>`
-      : `<button type="button" class="mini-listen-btn chunk-page-img-btn" style="background: var(--slate-200); color: var(--slate-700);" data-action="open-book-page-modal" data-curr-id="${currId}" data-page="${page}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="student">📖 صورة صفحة (${page})</button>`;
+    const pageImgBtn = ckPagesList.length > 1
+      ? ckPagesList.map((p) => (
+          isActivity
+            ? `<button type="button" class="mini-listen-btn chunk-page-img-btn" style="background: #0d9488; color: #ffffff; font-weight: 700;" data-action="open-book-page-modal" data-curr-id="${currId}" data-page="${p}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="activity">📝 ${isEnCurr ? 'النشاط' : 'التمرينات'} ص ${p}</button>`
+            : `<button type="button" class="mini-listen-btn chunk-page-img-btn" style="background: var(--slate-200); color: var(--slate-700);" data-action="open-book-page-modal" data-curr-id="${currId}" data-page="${p}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="student">📖 ص ${p}</button>`
+        )).join(' ')
+      : (isActivity
+          ? `<button type="button" class="mini-listen-btn chunk-page-img-btn" style="background: #0d9488; color: #ffffff; font-weight: 700;" data-action="open-book-page-modal" data-curr-id="${currId}" data-page="${page}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="activity">📝 صورة صفحة ${isEnCurr ? 'النشاط' : 'التمرينات'} (${page})</button>`
+          : `<button type="button" class="mini-listen-btn chunk-page-img-btn" style="background: var(--slate-200); color: var(--slate-700);" data-action="open-book-page-modal" data-curr-id="${currId}" data-page="${page}" data-title="${escapeForAttribute(activeLesson.title)}" data-book-type="student">📖 صورة صفحة (${page})</button>`);
 
     const chunkReadableText = isEnCurr ? getEnglishChunkReadableText(ch) : '';
     const hasReadableAudio = isEnCurr && !isActivity && /[a-zA-Z]{3,}/.test(chunkReadableText);
