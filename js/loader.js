@@ -384,10 +384,16 @@ window.CurriculumLoader = (() => {
   }
 
   async function ensureAllSearchAssets(options = {}) {
-    const { includeQuizzes = true, includeDiagrams = true, onProgress = null } = options;
+    const { includeQuizzes = true, includeDiagrams = true, onProgress = null, gradeId = null } = options;
+    const targetGrade = gradeId === 'all'
+      ? null
+      : (gradeId || (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function' ? GradeRegistry.getActiveId() : null));
     const assetMap = new Map();
+    const metaList = (typeof BUILTIN_CURRICULA_META !== 'undefined' ? BUILTIN_CURRICULA_META : [])
+      .filter(meta => !targetGrade || (meta.gradeId || 'g8') === targetGrade);
+    const allowedCurrIds = new Set(metaList.map(m => Number(m.id)));
 
-    (typeof BUILTIN_CURRICULA_META !== 'undefined' ? BUILTIN_CURRICULA_META : []).forEach(meta => {
+    metaList.forEach(meta => {
       (meta.scripts || []).forEach(src => {
         if (!assetMap.has(src)) {
           const isArabicShared = src === 'curriculum_data_arabic.js';
@@ -402,6 +408,7 @@ window.CurriculumLoader = (() => {
 
     if (includeDiagrams) {
       Object.values(DIAGRAM_SPECS).forEach(spec => {
+        if (targetGrade && !allowedCurrIds.has(Number(spec.currId))) return;
         if (!assetMap.has(spec.script)) {
           assetMap.set(spec.script, {
             src: spec.script,

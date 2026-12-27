@@ -1066,9 +1066,9 @@ const SUBJECT_REGISTRY = Object.freeze([
     diagramIcon: '📐',
     quickBadge: 'كتابان',
     tabBadge: '10 فصول',
-    quickSummary: '10 فصول • 60 درساً • 198+54 صفحة',
+    quickSummary: '10 فصول • 70 درساً • 198+54 صفحة',
     gradeBadge: 'الصف الخامس الابتدائي • مكتمل 100%',
-    metaBadge: '10 فصول • 60 درساً • 198+54 ص • 19 لوحة SVG',
+    metaBadge: '10 فصول • 70 درساً • 198+54 ص • 19 لوحة SVG',
     coverSrc: './book_images/g5/math/page_1.webp',
     fallbackCoverSrc: './icons/g5-math-cover.svg',
     coverAlt: 'غلاف الرياضيات للصف الخامس الابتدائي',
@@ -1089,7 +1089,7 @@ const SUBJECT_REGISTRY = Object.freeze([
     pagesCount: 198,
     activityPagesCount: 54,
     actualDiskImages: 252,
-    description: 'المنهج الكامل للرياضيات للصف الخامس الابتدائي بكتابيه: كتاب التلميذ (198 ص) وكتاب التمرينات (54 ص) — 10 فصول + المدخل، 60 درساً، 19 لوحة SVG، 36 قاعدة، تلميحات متدرجة 100%، و124 سؤال فصل.',
+    description: 'المنهج الكامل للرياضيات للصف الخامس الابتدائي بكتابيه: كتاب التلميذ (198 ص) وكتاب التمرينات (54 ص) — 10 فصول + المدخل (بما فيها الاختبارات القبلية العشرة)، 70 درساً، 19 لوحة SVG، 36 قاعدة، تلميحات متدرجة 100%، و124 سؤال فصل.',
     showcaseDescription: 'منهج الرياضيات الرسمي الكامل للصف الخامس الابتدائي بكتابيه (التلميذ والتمرينات): الأعداد الكبيرة، العمليات، الكسور الاعتيادية والعشرية، القواسم والمضاعفات، الهندسة، القياس، والإحصاء مع 19 لوحة SVG و5 نماذج امتحانات شاملة.',
     scripts: ['curriculum_data_g5_math.js'],
     globalKey: 'G5_MATH_CURRICULUM',
@@ -1100,7 +1100,7 @@ const SUBJECT_REGISTRY = Object.freeze([
     diagramsLabel: 'رسوم رياضيات الخامس الابتدائي الهندسية والبيانية',
     topicCardsKey: null,
     metaChaptersCount: 11,
-    metaLessonsCount: 60,
+    metaLessonsCount: 70,
     metaRulesCount: 36,
     grammar: {
       btnLabel: '📐 رياضيات الخامس (36)',
@@ -1486,18 +1486,15 @@ const SubjectRegistry = {
     const searchSelect = document.getElementById('globalSearchSubjectSelect');
     if (searchSelect) {
       const prevVal = searchSelect.value;
-      const groupsHtml = GRADE_REGISTRY.map(g => {
-        const gSubs = this.forGrade(g.id);
-        if (!gSubs.length) return '';
-        return `<optgroup label="${g.icon} ${g.fullName}">` +
-          gSubs.map(s => `<option value="${s.id}">${s.searchOptionLabel}</option>`).join('') +
-          `</optgroup>`;
-      }).join('');
+      const activeGradeDef = GradeRegistry.getById(activeGradeId);
+      const gradeLabel = activeGradeDef ? activeGradeDef.label : '';
       searchSelect.innerHTML =
-        `<option value="all">🌐 كافة المواد (${SUBJECT_REGISTRY.length} كتب)</option>` +
-        groupsHtml;
-      if (prevVal && (prevVal === 'all' || SUBJECT_REGISTRY_BY_ID[Number(prevVal)])) {
+        `<option value="all">🌐 كافة مواد ${gradeLabel} (${gradeSubjects.length} كتب)</option>` +
+        gradeSubjects.map(s => `<option value="${s.id}">${s.searchOptionLabel}</option>`).join('');
+      if (prevVal && (prevVal === 'all' || gradeSubjects.some(s => String(s.id) === String(prevVal)))) {
         searchSelect.value = prevVal;
+      } else {
+        searchSelect.value = 'all';
       }
     }
 
@@ -1562,10 +1559,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.3.0';
-const CURRENT_VERSION_LABEL = 'v8.3.0';
-const CURRENT_FEATURES_VERSION = '8.3.0';
-const SYSTEM_VERSION = 'v8.3.0';
+const CURRENT_VERSION = '8.3.1';
+const CURRENT_VERSION_LABEL = 'v8.3.1';
+const CURRENT_FEATURES_VERSION = '8.3.1';
+const SYSTEM_VERSION = 'v8.3.1';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

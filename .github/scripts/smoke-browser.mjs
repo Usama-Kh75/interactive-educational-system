@@ -1475,6 +1475,21 @@ async function main() {
       const g5EnPagesHttpOk = g5EnSbResp.ok && g5EnAbResp.ok;
       const g5AgResp = await fetch('./book_images/g5/arabic_grammar/page_4.webp');
       const g5AgPageHttpOk = g5AgResp.ok;
+      // v8.3.1: Verify GlobalSearch grade isolation & G5 Math Pretest page 79
+      window.GlobalSearch.openModal('');
+      const g5SearchOptVals = [...document.querySelectorAll('#globalSearchSubjectSelect option')].map(o => o.value);
+      const g5SearchIsolatedOpts = g5SearchOptVals.length === 5 && g5SearchOptVals.every(v => v === 'all' || Number(v) >= 500);
+      window.GlobalSearch.setSubjectFilter('502');
+      window.GlobalSearch.applyQuery('79');
+      await new Promise((r) => setTimeout(r, 120));
+      const g5Search79Text = (document.getElementById('globalSearchResults') && document.getElementById('globalSearchResults').innerText) || '';
+      const g5Search79HasPretest = g5Search79Text.includes('الاختبار القبلي للفصل 5');
+      window.GlobalSearch.setSubjectFilter('all');
+      window.GlobalSearch.applyQuery('قوانين نيوتن');
+      await new Promise((r) => setTimeout(r, 120));
+      const g5SearchNewtonText = (document.getElementById('globalSearchResults') && document.getElementById('globalSearchResults').innerText) || '';
+      const g5SearchBlocksG8 = g5SearchNewtonText.includes('لم يُعثر على نتائج');
+      window.GlobalSearch.closeModal();
       const g5CurrId = window.appData.currentCurriculumId;
       window.ReportManager.recordLessonVisit(501, 50111);
       window.ReportManager.recordQuizResult({ currId: 501, chapterId: 50101, subjectName: 'العلوم', title: 'Smoke G5 Quiz', score: 11, total: 12, pct: 92, wrongCount: 1, skippedCount: 0 });
@@ -1532,9 +1547,15 @@ async function main() {
         g5PageHttpOk,
         g5MathPagesHttpOk,
         g5EnPagesHttpOk,
-        g5AgPageHttpOk
+        g5AgPageHttpOk,
+        g5SearchIsolatedOpts,
+        g5Search79HasPretest,
+        g5SearchBlocksG8
       };
     })()`);
+    assert(groupE.g5SearchIsolatedOpts, `G5 globalSearchSubjectSelect leaked other grade options: ${JSON.stringify(groupE)}`);
+    assert(groupE.g5Search79HasPretest, `G5 Math search for "79" missing Pretest Ch 5: ${JSON.stringify(groupE)}`);
+    assert(groupE.g5SearchBlocksG8, `G5 GlobalSearch leaked G8 "قوانين نيوتن": ${JSON.stringify(groupE)}`);
     assert(groupE.switchedToG5 && groupE.g5Loaded && groupE.g5HasData && groupE.g5HasDiagrams && groupE.g5CurrId === 501, `G5 load failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5MathLoaded && groupE.g5MathHasData && groupE.g5MathHasDiagrams && groupE.g5MathDualOk && groupE.g5MathPagesHttpOk, `G5 Math load/dual-book check failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5EnLoaded && groupE.g5EnHasData && groupE.g5EnHasDiagrams && groupE.g5EnDualOk && groupE.g5EnPagesHttpOk, `G5 English load/dual-book check failed: ${JSON.stringify(groupE)}`);

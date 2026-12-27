@@ -29,16 +29,58 @@ window.GlobalSearch = (() => {
     quiz: { label: 'سؤال اختبار', icon: '🎯', cls: 'type-quiz' }
   };
 
-  const QUICK_SUGGESTIONS = [
-    'قوانين نيوتن',
-    'الميزان الصرفي',
-    'المد العارض',
-    'فيثاغورس',
-    'الرابطة التساهمية',
-    'الطليعيات',
-    'Passive Voice',
-    'وثيقة المدينة'
-  ];
+  const QUICK_SUGGESTIONS_BY_GRADE = {
+    g8: [
+      'قوانين نيوتن',
+      'الميزان الصرفي',
+      'المد العارض',
+      'فيثاغورس',
+      'الرابطة التساهمية',
+      'الطليعيات',
+      'Passive Voice',
+      'وثيقة المدينة'
+    ],
+    g5: [
+      'الاختبار القبلي',
+      'الأعداد ضمن المليارات',
+      'الكسور العشرية',
+      'النباتات الزهرية',
+      'الجهاز الهضمي',
+      'كان وأخواتها',
+      'جمع المؤنث السالم',
+      'Nationalities'
+    ]
+  };
+
+  function getActiveGradeId() {
+    if (typeof GradeRegistry !== 'undefined' && typeof GradeRegistry.getActiveId === 'function') {
+      return GradeRegistry.getActiveId();
+    }
+    return (typeof appData !== 'undefined' && appData && appData.gradeId) ? String(appData.gradeId) : 'g8';
+  }
+
+  function getActiveGradeSubjects() {
+    const gId = getActiveGradeId();
+    if (typeof SubjectRegistry !== 'undefined' && typeof SubjectRegistry.forGrade === 'function') {
+      return SubjectRegistry.forGrade(gId);
+    }
+    return (typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : []).filter(s => (s.gradeId || 'g8') === gId);
+  }
+
+  function getActiveGradeCurrIds() {
+    return new Set(getActiveGradeSubjects().map(s => Number(s.id)));
+  }
+
+  function getActiveGradeDiagramKeys() {
+    return [...new Set(getActiveGradeSubjects().map(s => s.key).filter(Boolean))];
+  }
+
+  function getRecentSearchesKey() {
+    const gId = getActiveGradeId();
+    return gId === 'g8' ? RECENT_SEARCHES_KEY : `${RECENT_SEARCHES_KEY}_${gId}`;
+  }
+
+  let lastBoundGradeId = null;
 
   const indexedSources = new Set();
   const entries = [];
@@ -461,14 +503,15 @@ window.GlobalSearch = (() => {
   }
 
   function isEverythingIndexed() {
-    const allBuiltinsLoaded = [3, 4, 5, 6, 7, 8, 9, 10, 11].every(id => CurriculumLoader.isCurriculumLoaded(id));
-    const allDiagsLoaded = ['english', 'arabic', 'islamic', 'physics', 'math', 'social', 'chemistry', 'biology'].every(k => CurriculumLoader.isDiagramsLoaded(k));
+    const gradeSubs = getActiveGradeSubjects();
+    const allBuiltinsLoaded = gradeSubs.every(s => CurriculumLoader.isCurriculumLoaded(s.id));
+    const allDiagsLoaded = getActiveGradeDiagramKeys().every(k => CurriculumLoader.isDiagramsLoaded(k));
     return allBuiltinsLoaded && allDiagsLoaded && CurriculumLoader.isQuizzesLoaded();
   }
 
   function getRecentSearches() {
     try {
-      const raw = lsGet(RECENT_SEARCHES_KEY);
+      const raw = lsGet(getRecentSearchesKey());
       if (!raw) return [];
       const arr = JSON.parse(raw);
       return Array.isArray(arr) ? arr.filter(x => typeof x === 'string' && x.trim()) : [];
@@ -483,13 +526,13 @@ window.GlobalSearch = (() => {
     const prev = getRecentSearches().filter(item => item !== clean);
     const next = [clean, ...prev].slice(0, MAX_RECENT_SEARCHES);
     try {
-      lsSet(RECENT_SEARCHES_KEY, JSON.stringify(next));
+      lsSet(getRecentSearchesKey(), JSON.stringify(next));
     } catch {}
   }
 
   function clearRecentSearches() {
     try {
-      lsSet(RECENT_SEARCHES_KEY, '[]');
+      lsSet(getRecentSearchesKey(), '[]');
     } catch {}
     renderSearchUI();
   }
@@ -549,6 +592,7 @@ window.GlobalSearch = (() => {
       await CurriculumLoader.ensureAllSearchAssets({
         includeQuizzes: true,
         includeDiagrams: true,
+        gradeId: getActiveGradeId(),
         onProgress: (done, total, label) => updateProgressBar(done, total, label)
       });
     } finally {
@@ -561,7 +605,8 @@ window.GlobalSearch = (() => {
 
   function parseSearchPageQuery(query) {
     const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
-    const prefBook = String(currentSubjectFilter) === '3' ? currentEnglishBookFilter : 'all';
+    const subjHasDual = subjId !== null && typeof hasActivityBookCurriculum === 'function' && hasActivityBookCurriculum(subjId);
+    const prefBook = subjHasDual ? currentEnglishBookFilter : 'all';
     if (typeof parseBookPageSearchQuery === 'function') {
       return parseBookPageSearchQuery(query, subjId, prefBook);
     }
@@ -571,8 +616,16 @@ window.GlobalSearch = (() => {
   function syncEnglishBookBar() {
     const bar = document.getElementById('globalSearchEnglishBookBar');
     if (!bar) return;
-    const shouldShow = String(currentSubjectFilter) === '3';
+    const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
+    const shouldShow = subjId !== null && ((typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(subjId) : subjId === 3);
+    const isEn = subjId !== null && ((typeof isEnglishCurriculum === 'function') ? isEnglishCurriculum(subjId) : subjId === 3);
     bar.classList.toggle('hidden', !shouldShow);
+    if (shouldShow) {
+      const sbBtn = bar.querySelector('.global-search-en-btn[data-en-book="student"]');
+      const abBtn = bar.querySelector('.global-search-en-btn[data-en-book="activity"]');
+      if (sbBtn) sbBtn.innerText = isEn ? '📖 كتاب الطالب' : '📖 كتاب التلميذ';
+      if (abBtn) abBtn.innerText = isEn ? '📝 كتاب النشاط' : '📝 كتاب التمرينات';
+    }
     bar.querySelectorAll('.global-search-en-btn').forEach(btn => {
       const mode = btn.getAttribute('data-en-book');
       const isActive = mode === currentEnglishBookFilter;
@@ -582,9 +635,11 @@ window.GlobalSearch = (() => {
   }
 
   function findNearestLessonFallback(pageNum, bookType, subjFilter, activeCurrId, pool) {
+    const gradeCurrIds = getActiveGradeCurrIds();
+    const gradeDualSubj = getActiveGradeSubjects().find(s => typeof hasActivityBookCurriculum === 'function' && hasActivityBookCurriculum(s.id));
     const targetCurr = subjFilter !== null
       ? subjFilter
-      : (bookType === 'activity' ? 3 : activeCurrId);
+      : (bookType === 'activity' && gradeDualSubj ? Number(gradeDualSubj.id) : (gradeCurrIds.has(activeCurrId) ? activeCurrId : Number((getActiveGradeSubjects()[0] || {}).id || activeCurrId)));
     const candidates = pool.filter(it => it.type === 'lesson' && it.currId === targetCurr && (it.isFirstChunk || it.chunkIdx === 0));
     if (candidates.length === 0) return null;
     let best = candidates[0];
@@ -609,7 +664,8 @@ window.GlobalSearch = (() => {
       return { items: [], counts: { all: 0, chapter: 0, lesson: 0, rule: 0, diagram: 0, quiz: 0 } };
     }
     const tokens = normQ.split(' ').filter(Boolean);
-    const activeCurrId = Number((typeof appData !== 'undefined' && appData && appData.currentCurriculumId) || 3);
+    const activeGradeCurrIds = getActiveGradeCurrIds();
+    const activeCurrId = Number((typeof appData !== 'undefined' && appData && appData.currentCurriculumId) || [...activeGradeCurrIds][0] || 3);
     const subjFilter = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
     const pageInfo = parseSearchPageQuery(query);
     const pool = entries.concat(customEntries);
@@ -620,11 +676,14 @@ window.GlobalSearch = (() => {
     for (let i = 0; i < pool.length; i++) {
       const item = pool[i];
       if (subjFilter !== null) {
+        if (BUILTIN_CURRICULUM_IDS.has(subjFilter) && !activeGradeCurrIds.has(subjFilter)) continue;
         if (subjFilter === 4 || subjFilter === 5) {
           if (item.currId !== subjFilter && !(item.type === 'rule' && item.grammarMode === 'ar')) continue;
         } else if (item.currId !== subjFilter) {
           continue;
         }
+      } else if (BUILTIN_CURRICULUM_IDS.has(Number(item.currId)) && !activeGradeCurrIds.has(Number(item.currId))) {
+        continue;
       }
 
       const itemHasDual = (typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(item.currId) : (item.currId === 3);
@@ -756,13 +815,19 @@ window.GlobalSearch = (() => {
 
   function renderIdleState(resultsEl, statusEl) {
     renderTypeFilterPills({ all: 0, chapter: 0, lesson: 0, rule: 0, diagram: 0, quiz: 0 });
-    const indexedCount = entries.length + customEntries.length;
+    const gId = getActiveGradeId();
+    const gradeDef = (typeof GradeRegistry !== 'undefined' && GradeRegistry.getById) ? GradeRegistry.getById(gId) : null;
+    const gradeLabel = gradeDef ? gradeDef.label : '';
+    const gradeSubjects = getActiveGradeSubjects();
+    const gradeCurrIds = new Set(gradeSubjects.map(s => Number(s.id)));
+    const indexedCount = entries.concat(customEntries).filter(it => !BUILTIN_CURRICULUM_IDS.has(Number(it.currId)) || gradeCurrIds.has(Number(it.currId))).length;
     const allReady = isEverythingIndexed();
+    const suggestions = QUICK_SUGGESTIONS_BY_GRADE[gId] || QUICK_SUGGESTIONS_BY_GRADE.g8;
 
     if (statusEl) {
       statusEl.innerHTML = allReady
-        ? `<span>✅ الفهرس الشامل مكتمل (${indexedCount.toLocaleString('en-US')} عنصراً عبر المواد الـ 9 وبنك الأسئلة).</span>`
-        : `<span>⚡ المفهرس حالياً: <strong>${indexedCount.toLocaleString('en-US')}</strong> عنصراً • <button type="button" class="search-inline-link" data-action="gs-index-all">تحميل وفهرسة كافة المواد الـ 9 الآن</button></span>`;
+        ? `<span>✅ الفهرس الشامل لصف ${escapeHtml(gradeLabel)} مكتمل (${indexedCount.toLocaleString('en-US')} عنصراً عبر ${gradeSubjects.length} كتب وبنك الأسئلة).</span>`
+        : `<span>⚡ المفهرس حالياً (${escapeHtml(gradeLabel)}): <strong>${indexedCount.toLocaleString('en-US')}</strong> عنصراً • <button type="button" class="search-inline-link" data-action="gs-index-all">تحميل وفهرسة كتب ${escapeHtml(gradeLabel)} الـ ${gradeSubjects.length} الآن</button></span>`;
     }
 
     const recent = getRecentSearches();
@@ -786,13 +851,17 @@ window.GlobalSearch = (() => {
       `;
     }
 
+    const tipHtml = gId === 'g5'
+      ? `💡 <strong>تلميح ذكي:</strong> ابحث بأي موضوع أو <code>الاختبار القبلي</code> أو رقم الصفحة في كتب الخامس الابتدائي (<code>كتاب التلميذ 79</code>، <code>كتاب التمرينات 23</code>، <code>كتاب النشاط 12</code>، أو <code>ص 79</code>) للانتقال مباشرة إلى <strong>الدرس والحلول النموذجية</strong>.`
+      : `💡 <strong>تلميح ذكي:</strong> ابحث بأي موضوع أو فصل أو برقم الصفحة بدقة لكتابَي الإنجليزية (<code>كتاب الطالب 12</code>، <code>كتاب النشاط 12</code>، <code>SB 12</code>، <code>AB 12</code>، أو <code>ص 12</code>) للانتقال مباشرة إلى <strong>الدرس والحلول النموذجية</strong>.`;
+
     html += `
       <div class="search-idle-section">
         <div class="search-idle-header">
-          <span>✨ اقتراحات سريعة للبحث عبر المناهج</span>
+          <span>✨ اقتراحات سريعة لمناهج ${escapeHtml(gradeLabel)}</span>
         </div>
         <div class="search-chips-wrap">
-          ${QUICK_SUGGESTIONS.map(term => `
+          ${suggestions.map(term => `
             <button type="button" class="search-suggestion-chip" data-term="${escapeHtml(term)}" data-action="gs-apply-query">
               <span>⚡</span> ${escapeHtml(term)}
             </button>
@@ -800,7 +869,7 @@ window.GlobalSearch = (() => {
         </div>
       </div>
       <div class="search-tip-box">
-        💡 <strong>تلميح ذكي:</strong> ابحث بأي موضوع أو فصل أو برقم الصفحة بدقة لكتابَي الإنجليزية (<code>كتاب الطالب 12</code>، <code>كتاب النشاط 12</code>، <code>SB 12</code>، <code>AB 12</code>، أو <code>ص 12</code>) للانتقال مباشرة إلى <strong>الدرس والحلول النموذجية</strong>.
+        ${tipHtml}
       </div>
     `;
 
@@ -1015,15 +1084,42 @@ window.GlobalSearch = (() => {
     }
   }
 
+  function resetForGrade(gradeId = null) {
+    const gId = gradeId ? String(gradeId).trim() : getActiveGradeId();
+    lastBoundGradeId = gId;
+    currentSubjectFilter = 'all';
+    currentEnglishBookFilter = 'all';
+    selectedResultIndex = -1;
+    currentResults = [];
+    if (typeof populateSubjectDerivedUI === 'function') populateSubjectDerivedUI(gId);
+    const subjSel = document.getElementById('globalSearchSubjectSelect');
+    if (subjSel) subjSel.value = 'all';
+    syncEnglishBookBar();
+    const modal = document.getElementById('globalSearchModal');
+    if (modal && !modal.classList.contains('hidden')) {
+      renderSearchUI();
+    }
+  }
+
   function openModal(initialQuery = null) {
     const modal = document.getElementById('globalSearchModal');
     if (!modal) return;
+    const activeGId = getActiveGradeId();
+    if (lastBoundGradeId !== activeGId) {
+      resetForGrade(activeGId);
+    } else if (typeof populateSubjectDerivedUI === 'function') {
+      populateSubjectDerivedUI(activeGId);
+    }
     indexAllLoadedSources();
 
     const input = document.getElementById('globalSearchInput');
     const clearBtn = document.getElementById('globalSearchClearBtn');
     const subjSel = document.getElementById('globalSearchSubjectSelect');
 
+    if (currentSubjectFilter !== 'all' && BUILTIN_CURRICULUM_IDS.has(Number(currentSubjectFilter)) && !getActiveGradeCurrIds().has(Number(currentSubjectFilter))) {
+      currentSubjectFilter = 'all';
+      currentEnglishBookFilter = 'all';
+    }
     if (subjSel) subjSel.value = currentSubjectFilter;
     if (typeof initialQuery === 'string') {
       currentQuery = initialQuery;
@@ -1095,7 +1191,9 @@ window.GlobalSearch = (() => {
 
   function setSubjectFilter(val) {
     currentSubjectFilter = val || 'all';
-    if (String(currentSubjectFilter) !== '3') {
+    const subjId = currentSubjectFilter === 'all' ? null : Number(currentSubjectFilter);
+    const hasDual = subjId !== null && ((typeof hasActivityBookCurriculum === 'function') ? hasActivityBookCurriculum(subjId) : subjId === 3);
+    if (!hasDual) {
       currentEnglishBookFilter = 'all';
     }
     selectedResultIndex = 0;
@@ -1173,7 +1271,8 @@ window.GlobalSearch = (() => {
     indexAllNow,
     clearRecent: clearRecentSearches,
     openResult,
-    runSearch
+    runSearch,
+    resetForGrade
   };
 })();
 

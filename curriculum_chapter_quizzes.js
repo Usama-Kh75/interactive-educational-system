@@ -32693,7 +32693,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "التعرّف على عشرات الملايين ومئات الملايين والمليار (1,000,000,000) وتمثيل الأعداد بالصورة الرقمية ووصف الأنماط. (تلميذ ص 6).",
         "difficulty": "medium",
-        "page": 6,
+        "page": 8,
         "activityBook": false,
         "source": "practice"
       }
@@ -32878,7 +32878,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "إجراء عمليات الجمع والطرح العمودي للأعداد الكبيرة ضمن المليارات باستعمال جدول القيمة المكانية وإعادة التسمية. (تلميذ ص 24).",
         "difficulty": "medium",
-        "page": 24,
+        "page": 26,
         "activityBook": false,
         "source": "practice"
       }
@@ -33063,7 +33063,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "استعمال حقائق الضرب الأساسية والأنماط لإيجاد ناتج الضرب ذهنياً في 10 و100 و1000 ومضاعفاتها. (تلميذ ص 42).",
         "difficulty": "medium",
-        "page": 42,
+        "page": 44,
         "activityBook": false,
         "source": "practice"
       }
@@ -33248,7 +33248,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "إتقان القسمة المطوّلة على عدد من مرتبة واحدة مع إيجاد الباقي والتحقق من صحة الناتج. (تلميذ ص 58).",
         "difficulty": "medium",
-        "page": 58,
+        "page": 60,
         "activityBook": false,
         "source": "practice"
       }
@@ -33470,7 +33470,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "قراءة وكتابة الأجزاء من ألف والأعداد العشرية وتمثيلها في جدول القيمة المكانية. (تلميذ ص 78).",
         "difficulty": "medium",
-        "page": 78,
+        "page": 80,
         "activityBook": false,
         "source": "practice"
       }
@@ -33729,7 +33729,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "إيجاد المقام المشترك (م.م.أ) وتكوين كسور متكافئة لإجراء الجمع والطرح بدقة. (تلميذ ص 100).",
         "difficulty": "medium",
-        "page": 100,
+        "page": 102,
         "activityBook": false,
         "source": "practice"
       }
@@ -33988,7 +33988,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "التمييز بين العدد الأولي (له قاسمان فقط) والعدد غير الأولي (أكثر من قاسمين). (تلميذ ص 122).",
         "difficulty": "medium",
-        "page": 122,
+        "page": 124,
         "activityBook": false,
         "source": "practice"
       }
@@ -34247,7 +34247,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "التمييز بين المستقيمين المتوازيين (//) والمتعامدين (⊥) والمتقاطعين باستعمال المنقلة والمثلث القائم. (تلميذ ص 144).",
         "difficulty": "medium",
-        "page": 144,
+        "page": 146,
         "activityBook": false,
         "source": "practice"
       }
@@ -34469,7 +34469,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "استعمال المنقلة والمسطرة لقياس الزوايا ورسم زوايا محددة القياس. (تلميذ ص 162).",
         "difficulty": "medium",
-        "page": 162,
+        "page": 164,
         "activityBook": false,
         "source": "practice"
       }
@@ -34728,7 +34728,7 @@ Object.assign(window.LESSON_QUESTION_BANK, {
         "correct": 0,
         "explanation": "استعمال إشارات X فوق خط الأعداد أو الفئات لتمثيل التكرار وتفسير البيانات بسهولة. (تلميذ ص 184).",
         "difficulty": "medium",
-        "page": 184,
+        "page": 186,
         "activityBook": false,
         "source": "practice"
       }
@@ -42476,3 +42476,378 @@ Object.assign(window.LESSON_QUESTION_BANK, {
   }
 });
 // === END G5_ARABIC_GRAMMAR_504_QUIZ_BANK ===
+
+// === BEGIN G5_MATH_PRETESTS_QUIZ_BANK ===
+Object.assign(window.LESSON_QUESTION_BANK, {
+  "502010": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229001,
+        "question": "ما الصورة الرقمية للعدد (سبعمئة واثنان وأربعون ألفاً وستّمئة وواحد)؟",
+        "options": [
+          "742601",
+          "724601",
+          "742061",
+          "742610"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 7 (سؤال 11): 742000 + 601 = 742601.",
+        "difficulty": "easy",
+        "page": 7,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229002,
+        "question": "ما تقريب العدد 206551 لأقرب مئة؟",
+        "options": [
+          "206500",
+          "206600",
+          "207000",
+          "206000"
+        ],
+        "correct": 1,
+        "explanation": "الاختبار القبلي ص 7 (سؤال 19): رقم العشرات 5 فنزيد منزلة المئات واحداً ليصبح 206600.",
+        "difficulty": "easy",
+        "page": 7,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502020": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229003,
+        "question": "ما العدد المفقود في الجملة المفتوحة: (30000 + □ = 70000)؟",
+        "options": [
+          "40000",
+          "100000",
+          "30000",
+          "50000"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 25 (سؤال 15): 70000 − 30000 = 40000.",
+        "difficulty": "easy",
+        "page": 25,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229004,
+        "question": "قدّر ناتج (8152000 − 4089000) بالتقريب لأقرب مليون:",
+        "options": [
+          "5000000",
+          "3000000",
+          "4000000",
+          "6000000"
+        ],
+        "correct": 2,
+        "explanation": "الاختبار القبلي ص 25 (سؤال 14): 8000000 − 4000000 = 4000000.",
+        "difficulty": "easy",
+        "page": 25,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502030": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229005,
+        "question": "ما ناتج (9 × 3000) وفق نمط الضرب في الاختبار القبلي ص 43؟",
+        "options": [
+          "2700",
+          "27000",
+          "270",
+          "270000"
+        ],
+        "correct": 1,
+        "explanation": "الاختبار القبلي ص 43 (سؤال 1): 9 × 3 = 27 ثم نضع ثلاثة أصفار ← 27000.",
+        "difficulty": "easy",
+        "page": 43,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229006,
+        "question": "اشترى فلاح 4 علب زيت زيتون و5 علب زيت ذرة سعة كل منها 15 لتراً. كم لتراً اشترى؟",
+        "options": [
+          "120 لتراً",
+          "150 لتراً",
+          "135 لتراً",
+          "90 لتراً"
+        ],
+        "correct": 2,
+        "explanation": "الاختبار القبلي ص 43 (سؤال 17): (4 + 5) × 15 = 9 × 15 = 135 لتراً.",
+        "difficulty": "easy",
+        "page": 43,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502040": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229007,
+        "question": "أي من الأعداد الآتية يقبل القسمة على 2 و5 معاً من الاختبار القبلي ص 59؟",
+        "options": [
+          "405",
+          "355",
+          "950",
+          "585"
+        ],
+        "correct": 2,
+        "explanation": "الاختبار القبلي ص 59 (سؤال 16): العدد 950 آحاده 0 فيقبل القسمة على 2 و5 معاً.",
+        "difficulty": "easy",
+        "page": 59,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229008,
+        "question": "ما ناتج قسمة 966 ÷ 6؟",
+        "options": [
+          "161",
+          "151",
+          "166",
+          "141"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 59 (سؤال 14): 966 ÷ 6 = 161.",
+        "difficulty": "easy",
+        "page": 59,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502050": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229009,
+        "question": "ما العدد المناسب في □ لتكافؤ الكسرين (4/8 = □/2) في الاختبار القبلي ص 79؟",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 79 (سؤال 3): بقسمة البسط والمقام على 4 نجد 4/8 = 1/2.",
+        "difficulty": "easy",
+        "page": 79,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229010,
+        "question": "أي ترتيب مما يأتي من الأكبر إلى الأصغر صحيح للكسور (0.01 ، 0.17 ، 0.15)؟",
+        "options": [
+          "0.15 ، 0.17 ، 0.01",
+          "0.01 ، 0.15 ، 0.17",
+          "0.17 ، 0.15 ، 0.01",
+          "0.17 ، 0.01 ، 0.15"
+        ],
+        "correct": 2,
+        "explanation": "الاختبار القبلي ص 79 (سؤال 7): نقارن الأعشار ثم الأجزاء من مئة ← 0.17 ثم 0.15 ثم 0.01.",
+        "difficulty": "easy",
+        "page": 79,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502060": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229011,
+        "question": "ما ناتج (3/4 + 2/8) في الاختبار القبلي ص 101؟",
+        "options": [
+          "1",
+          "5/8",
+          "5/12",
+          "3/8"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 101 (سؤال 9): 3/4 = 6/8، فيكون 6/8 + 2/8 = 8/8 = 1.",
+        "difficulty": "easy",
+        "page": 101,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229012,
+        "question": "أي كسر يكافئ الكسر (3/4) من الاختبار القبلي ص 101؟",
+        "options": [
+          "5/10",
+          "9/12",
+          "2/5",
+          "1/3"
+        ],
+        "correct": 1,
+        "explanation": "الاختبار القبلي ص 101 (سؤال 8): نضرب البسط والمقام في 3 فنحصل على 9/12.",
+        "difficulty": "easy",
+        "page": 101,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502070": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229013,
+        "question": "أي عدد من جدول الاختبار القبلي ص 123 يقبل القسمة على (2 و3 و5 و10) معاً؟",
+        "options": [
+          "376",
+          "8145",
+          "7703",
+          "2400"
+        ],
+        "correct": 3,
+        "explanation": "الاختبار القبلي ص 123 (سؤال 7): 2400 آحاده صفر ومجموع أرقامه 6 فيقبل على الجميع.",
+        "difficulty": "easy",
+        "page": 123,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229014,
+        "question": "ما ناتج 25 × (12 + 20)؟",
+        "options": [
+          "800",
+          "320",
+          "600",
+          "520"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 123 (سؤال 11): 25 × 32 = 800.",
+        "difficulty": "easy",
+        "page": 123,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502080": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229015,
+        "question": "ما نوع زوايا المستطيل في الاختبار القبلي ص 145؟",
+        "options": [
+          "حادة",
+          "قائمة",
+          "منفرجة",
+          "منعكسة"
+        ],
+        "correct": 1,
+        "explanation": "الاختبار القبلي ص 145 (سؤال 6): جميع زوايا المستطيل الأربع قائمة (90°).",
+        "difficulty": "easy",
+        "page": 145,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229016,
+        "question": "أي شكل هندسي له نقطة بداية واحدة ويمتد بلا نهاية في اتجاه واحد؟",
+        "options": [
+          "القطعة المستقيمة",
+          "المستقيم",
+          "الشعاع",
+          "المربع"
+        ],
+        "correct": 2,
+        "explanation": "الاختبار القبلي ص 145 (سؤال 11): الشعاع له بداية وسهم في اتجاه واحد.",
+        "difficulty": "easy",
+        "page": 145,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502090": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229017,
+        "question": "حديقة مستطيلة طولها 12 م وعرضها 9 م، كم متراً من السياج نحتاج لإحاطتها؟",
+        "options": [
+          "21 م",
+          "108 م",
+          "42 م",
+          "36 م"
+        ],
+        "correct": 2,
+        "explanation": "الاختبار القبلي ص 163 (سؤال 2): المحيط = 2 × (12 + 9) = 42 م.",
+        "difficulty": "easy",
+        "page": 163,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229018,
+        "question": "تحتوي علبة عصير 250 مل، كم لتراً في 10 علب؟",
+        "options": [
+          "2.5 لتر",
+          "25 لتراً",
+          "0.25 لتر",
+          "2500 لتر"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 163 (سؤال 16): 2500 مل ÷ 1000 = 2.5 لتر.",
+        "difficulty": "easy",
+        "page": 163,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  },
+  "502100": {
+    "currId": 502,
+    "questions": [
+      {
+        "id": 55229019,
+        "question": "من سؤال (3) في الاختبار القبلي ص 185، ما المكان الأقل تفضيلاً للتلاميذ؟",
+        "options": [
+          "المسرح",
+          "الملعب",
+          "الحديقة",
+          "التسوق"
+        ],
+        "correct": 0,
+        "explanation": "الاختبار القبلي ص 185: عمود المسرح يبلغ 6 وهو الأقل ارتفاعاً.",
+        "difficulty": "easy",
+        "page": 185,
+        "activityBook": false,
+        "source": "practice"
+      },
+      {
+        "id": 55229020,
+        "question": "كم يزيد عدد الذين يفضلون التسوق (12) على الذين يفضلون الملعب (8)؟",
+        "options": [
+          "2",
+          "6",
+          "4",
+          "3"
+        ],
+        "correct": 2,
+        "explanation": "الاختبار القبلي ص 185: 12 − 8 = 4 تلاميذ.",
+        "difficulty": "easy",
+        "page": 185,
+        "activityBook": false,
+        "source": "practice"
+      }
+    ]
+  }
+});
+// === END G5_MATH_PRETESTS_QUIZ_BANK ===
