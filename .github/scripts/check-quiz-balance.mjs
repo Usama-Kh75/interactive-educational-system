@@ -14,7 +14,6 @@ export const CHAPTER_LIMIT = 50;
 // مواد لم تُراجع بدائلها بعد: السقف هو نسبتها الحالية، فلا تزيد. احذف المادة من هنا عند إنجازها.
 const PENDING = {
   3: { longest: 77.5 },
-  4: { longest: 84.5, onlyParen: 47.8 },
   6: { longest: 81.7 },
   7: { longest: 66.7 },
   9: { longest: 75 },
@@ -47,7 +46,7 @@ export function check(quizzes, pending = PENDING) {
     const m = measure(questions);
     rows.push({ currId, n: questions.length, ...m });
     for (const [chapterId, chapter] of Object.entries(pending[currId] ? {} : chapters)) {
-      if ((chapter.questions || []).length < 10) continue;
+      if (!(chapter.questions || []).length) continue;
       const value = measure(chapter.questions).longest;
       if (value >= CHAPTER_LIMIT) errors.push(`المادة ${currId}، الفصل ${chapterId}: ${LABELS.longest} في ${value.toFixed(1)}% من الأسئلة (يجب أن يقل عن ${CHAPTER_LIMIT}%)`);
     }
