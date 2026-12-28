@@ -5577,7 +5577,7 @@ window.CHAPTER_QUIZZES = {
             "F = m · a",
             "F = m / a",
             "a = F · m",
-            "m = F · a"
+            "F = m · v"
           ],
           "correct": 0,
           "explanation": "القوة المحصلة المؤثرة في جسم تساوي حاصل ضرب كتلته في تعجيله الخطي: F = m · a (الصفحة 25).",
