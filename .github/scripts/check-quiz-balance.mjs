@@ -15,8 +15,7 @@ export const CHAPTER_LIMIT = 50;
 const PENDING = {
   7: { longest: 66.7 },
   9: { longest: 75 },
-  10: { longest: 68.4 },
-  501: { longest: 49.2 }
+  10: { longest: 68.4 }
 };
 
 export function measure(questions) {

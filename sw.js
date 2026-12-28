@@ -85,7 +85,7 @@ const CURRICULUM_DATA_ASSETS = [
 
 // BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)
 const DATA_ASSET_REVISIONS = Object.freeze({
-  './curriculum_chapter_quizzes.js': '347f07c9d898',
+  './curriculum_chapter_quizzes.js': 'addf704742c4',
   './curriculum_data.js': '3df09d31bf9d',
   './curriculum_diagrams_english.js': 'dd701e4a7fa0',
   './curriculum_data_arabic.js': 'dce88c3d164f',
@@ -106,7 +106,7 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_data_g5_science.js': 'a30912ea809a',
   './curriculum_diagrams_g5_math.js': '27ce052a219b',
   './curriculum_data_g5_math.js': '0907735a284b',
-  './curriculum_diagrams_g5_english.js': 'a658b542d211',
+  './curriculum_diagrams_g5_english.js': '865e792be550',
   './curriculum_data_g5_english.js': '8c2f5eabb0e0',
   './curriculum_diagrams_g5_arabic_grammar.js': '0c7558c647eb',
   './curriculum_data_g5_arabic_grammar.js': 'c466e46a1b43'

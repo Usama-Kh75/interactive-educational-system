@@ -125,32 +125,128 @@ window.G5_ENGLISH_DIAGRAMS = [
   <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Telling the Time — Unit 2 (قراءة الوقت واستخدام at)</text>
   <g transform="translate(115, 165)">
     <circle r="66" fill="#ffffff" stroke="#db2777" stroke-width="5"/>
-    <line x1="0" y1="0" x2="0" y2="-38" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-    <line x1="0" y1="0" x2="0" y2="-50" stroke="#db2777" stroke-width="3" stroke-linecap="round"/>
+    <line x1="29.5" y1="-51.1" x2="31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">1</text>
+    <line x1="51.1" y1="-29.5" x2="54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">2</text>
+    <line x1="59" y1="0" x2="63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">3</text>
+    <line x1="51.1" y1="29.5" x2="54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="29.2" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">4</text>
+    <line x1="29.5" y1="51.1" x2="31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">5</text>
+    <line x1="0" y1="59" x2="0" y2="63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="55" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">6</text>
+    <line x1="-29.5" y1="51.1" x2="-31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">7</text>
+    <line x1="-51.1" y1="29.5" x2="-54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="29.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">8</text>
+    <line x1="-59" y1="0" x2="-63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">9</text>
+    <line x1="-51.1" y1="-29.5" x2="-54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">10</text>
+    <line x1="-29.5" y1="-51.1" x2="-31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">11</text>
+    <line x1="0" y1="-59" x2="0" y2="-63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="-48" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">12</text>
+    <line x1="0" y1="0" x2="0" y2="-30" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="0" y2="-44" stroke="#db2777" stroke-width="2.5" stroke-linecap="round"/>
     <circle r="5" fill="#0f172a"/>
     <text y="92" font-size="14" font-weight="bold" fill="#9d174d" text-anchor="middle">12:00</text>
     <text y="112" font-size="12" fill="#334155" text-anchor="middle">twelve o&apos;clock</text>
   </g>
   <g transform="translate(298, 165)">
     <circle r="66" fill="#ffffff" stroke="#0284c7" stroke-width="5"/>
-    <line x1="0" y1="0" x2="-18" y2="-34" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-    <line x1="0" y1="0" x2="46" y2="0" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+    <line x1="29.5" y1="-51.1" x2="31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">1</text>
+    <line x1="51.1" y1="-29.5" x2="54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">2</text>
+    <line x1="59" y1="0" x2="63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">3</text>
+    <line x1="51.1" y1="29.5" x2="54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="29.2" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">4</text>
+    <line x1="29.5" y1="51.1" x2="31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">5</text>
+    <line x1="0" y1="59" x2="0" y2="63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="55" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">6</text>
+    <line x1="-29.5" y1="51.1" x2="-31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">7</text>
+    <line x1="-51.1" y1="29.5" x2="-54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="29.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">8</text>
+    <line x1="-59" y1="0" x2="-63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">9</text>
+    <line x1="-51.1" y1="-29.5" x2="-54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">10</text>
+    <line x1="-29.5" y1="-51.1" x2="-31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">11</text>
+    <line x1="0" y1="-59" x2="0" y2="-63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="-48" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">12</text>
+    <line x1="0" y1="0" x2="-11.5" y2="-27.7" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="44" y2="0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
     <circle r="5" fill="#0f172a"/>
     <text y="92" font-size="14" font-weight="bold" fill="#075985" text-anchor="middle">11:15</text>
     <text y="112" font-size="12" fill="#334155" text-anchor="middle">eleven fifteen</text>
   </g>
   <g transform="translate(481, 165)">
     <circle r="66" fill="#ffffff" stroke="#059669" stroke-width="5"/>
-    <line x1="0" y1="0" x2="-36" y2="0" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-    <line x1="0" y1="0" x2="0" y2="48" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+    <line x1="29.5" y1="-51.1" x2="31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">1</text>
+    <line x1="51.1" y1="-29.5" x2="54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">2</text>
+    <line x1="59" y1="0" x2="63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">3</text>
+    <line x1="51.1" y1="29.5" x2="54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="29.2" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">4</text>
+    <line x1="29.5" y1="51.1" x2="31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">5</text>
+    <line x1="0" y1="59" x2="0" y2="63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="55" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">6</text>
+    <line x1="-29.5" y1="51.1" x2="-31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">7</text>
+    <line x1="-51.1" y1="29.5" x2="-54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="29.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">8</text>
+    <line x1="-59" y1="0" x2="-63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">9</text>
+    <line x1="-51.1" y1="-29.5" x2="-54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">10</text>
+    <line x1="-29.5" y1="-51.1" x2="-31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">11</text>
+    <line x1="0" y1="-59" x2="0" y2="-63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="-48" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">12</text>
+    <line x1="0" y1="0" x2="-29" y2="-7.8" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="0" y2="44" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
     <circle r="5" fill="#0f172a"/>
     <text y="92" font-size="14" font-weight="bold" fill="#065f46" text-anchor="middle">9:30</text>
     <text y="112" font-size="12" fill="#334155" text-anchor="middle">nine thirty</text>
   </g>
   <g transform="translate(664, 165)">
     <circle r="66" fill="#ffffff" stroke="#d97706" stroke-width="5"/>
-    <line x1="0" y1="0" x2="-22" y2="28" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-    <line x1="0" y1="0" x2="-48" y2="0" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+    <line x1="29.5" y1="-51.1" x2="31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">1</text>
+    <line x1="51.1" y1="-29.5" x2="54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">2</text>
+    <line x1="59" y1="0" x2="63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">3</text>
+    <line x1="51.1" y1="29.5" x2="54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44.6" y="29.2" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">4</text>
+    <line x1="29.5" y1="51.1" x2="31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="25.7" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">5</text>
+    <line x1="0" y1="59" x2="0" y2="63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="55" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">6</text>
+    <line x1="-29.5" y1="51.1" x2="-31.5" y2="54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="48.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">7</text>
+    <line x1="-51.1" y1="29.5" x2="-54.6" y2="31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="29.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">8</text>
+    <line x1="-59" y1="0" x2="-63" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-51.5" y="3.5" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">9</text>
+    <line x1="-51.1" y1="-29.5" x2="-54.6" y2="-31.5" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-44.6" y="-22.3" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">10</text>
+    <line x1="-29.5" y1="-51.1" x2="-31.5" y2="-54.6" stroke="#64748b" stroke-width="1.5"/>
+    <text x="-25.8" y="-41.1" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">11</text>
+    <line x1="0" y1="-59" x2="0" y2="-63" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="-48" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">12</text>
+    <line x1="0" y1="0" x2="-23.8" y2="18.3" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-44" y2="0" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
     <circle r="5" fill="#0f172a"/>
     <text y="92" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">7:45</text>
     <text y="112" font-size="12" fill="#334155" text-anchor="middle">seven forty-five</text>
