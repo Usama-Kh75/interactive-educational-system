@@ -387,6 +387,8 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   await load('Page.navigate', { url: `${baseUrl}/` });
   await until(`Boolean(window.OfflineManager) && !document.getElementById('gradeWelcomeModal').classList.contains('hidden')`, 'welcome modal on first visit');
   await noOverflowAt320('gradeWelcomeModal');
+  // إعادة تحميل تسبق أول تفعيل لعامل الخدمة قد تترك الصفحة خارج سيطرته حتى التحميل التالي
+  await until(`Boolean(navigator.serviceWorker.controller)`, 'service worker controls the page');
   // من أغلق التطبيق قبل الجواب يُسأل ثانية، ولا تتراكب «ما الجديد» فوق السؤال
   const lastSeen = await evaluate(`lsGet('interactive_edu_last_seen_version')`);
   await evaluate(`lsSet('interactive_edu_last_seen_version', '1.0.0')`);
@@ -495,15 +497,35 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   // إيقاف قبل حفظ أي صورة لا يترك سجلاً
   await evaluate(`(() => { window.OfflineManager.startDownload(504); window.OfflineManager.stopDownload(504); })()`);
   await until(`!('504' in window.StorageService.getJSON('offline_books_v1', {}))`, 'record dropped when nothing was downloaded', 5000);
+  // تبويب آخر حذف الكتاب أثناء التنزيل: لا يعود سجله بلا صور
+  const has504 = `('504' in window.StorageService.getJSON('offline_books_v1', {}))`;
+  const drop504 = `(() => { const map = window.StorageService.getJSON('offline_books_v1', {}); delete map[504]; window.StorageService.setJSON('offline_books_v1', map); })()`;
+  await fetch(`${baseUrl}/__test/image-delay?ms=1000`);
+  await evaluate(`window.OfflineManager.startDownload(504)`);
+  for (let i = 0; i < 100 && (await cachedPages(504)).cached.length < 4; i++) await sleep(50);
+  const early = (await cachedPages(504)).cached;
+  assert(early.length === 4, `Expected the first 4 images only, got ${early.length}`);
+  await evaluate(`(async () => {
+    const cache = await caches.open(${JSON.stringify(swMeta.IMAGES_CACHE_NAME)});
+    for (const path of ${JSON.stringify(early)}) await cache.delete(path);
+    ${drop504};
+    window.OfflineManager.stopDownload(504);
+  })()`);
+  await sleep(500);
+  assert(!(await evaluate(has504)), 'A stopped download restored the record of a book deleted elsewhere');
+  await fetch(`${baseUrl}/__test/image-delay?ms=0`);
   // كتاب الصف الآخر يختفي صفه بعد الحذف، فينتقل التركيز إلى العنوان
   await openBooks(0);
   // حذف السجل أثناء التنزيل كما يفعله تبويب آخر: يعود عند الانتهاء، وإلا لم يظهر صف الكتاب
   await evaluate(`(() => {
     window.OfflineManager.startDownload(504);
-    const map = window.StorageService.getJSON('offline_books_v1', {});
-    delete map[504];
-    window.StorageService.setJSON('offline_books_v1', map);
+    ${drop504};
   })()`);
+  await waitState(504, 'done');
+  // تبويب أنشأ السجل ثم أُوقف بعد أن أكمل تبويب آخر الكتاب: السجل يبقى
+  await evaluate(`(() => { ${drop504}; window.OfflineManager.startDownload(504); window.OfflineManager.stopDownload(504); })()`);
+  await sleep(500);
+  assert(await evaluate(has504), 'A stopped download dropped the record of a fully downloaded book');
   await waitState(504, 'done');
   await evaluate(`(() => { const b = ${row(504)}.querySelector('[data-action="offline-remove"]'); b.focus(); b.click(); })()`);
   await until(`!${row(504)} && document.activeElement?.id === 'offlineBooksTitle'`, 'focus moves to the title when the row disappears', 10000);

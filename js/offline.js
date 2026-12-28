@@ -212,14 +212,25 @@
         const name = err && err.name;
         reportError(job.currId, name === 'QuotaExceededError' ? QUOTA_ERROR : (name === 'DataNotSavedError' ? DATA_ERROR : OFFLINE_ERROR));
       })
+      .then(() => settleRecord(job))
+      .catch((err) => console.warn('[OfflineManager] Record check failed:', err))
       .finally(() => {
-        if (job.isNew && job.cached === 0) dropRecord(job.currId);
-        // تبويب آخر فشل في الكتاب نفسه قد يكون حذف سجله
-        else if (job.cached > 0 && addRecord(job.currId)) syncDataScope();
         active = null;
         pump();
         render();
       });
+  }
+
+  // السجل يتبع ما في المخزن لا ما عدّه هذا التبويب، فقد يحفظ تبويب آخر صور الكتاب نفسه أو يحذفها
+  async function settleRecord(job) {
+    const id = job.currId;
+    const have = await cachedPaths(IMAGES_CACHE_NAME);
+    const urls = bookImageUrls(bookEntry(id), (global.BOOK_MANIFEST || {})[id]);
+    if (urls.some((url) => have.has(absolutePath(url)))) {
+      if (addRecord(id)) syncDataScope();
+    } else if (job.isNew) {
+      dropRecord(id);
+    }
   }
 
   function addRecord(id) {
