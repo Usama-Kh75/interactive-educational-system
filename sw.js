@@ -113,7 +113,7 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_diagrams_g5_english.js': '865e792be550',
   './curriculum_data_g5_english.js': '831176a9ca24',
   './curriculum_diagrams_g5_arabic_grammar.js': '7b320e9adee7',
-  './curriculum_data_g5_arabic_grammar.js': 'b48088a471c0'
+  './curriculum_data_g5_arabic_grammar.js': 'e4aa5e026c69'
 });
 // END DATA_ASSET_REVISIONS
 
