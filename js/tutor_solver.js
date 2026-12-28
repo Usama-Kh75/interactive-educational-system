@@ -869,7 +869,7 @@ var TutorSolver = (() => {
   }
 
   function arithmetic(text, g5) {
-    let s = spoken(text).replace(/(الجذر (?:التربيعي|التكعيبي) (?:لل|ل)?(?:عدد )?)(\d+)\s*\/\s*(\d+)/g, '$1($2/$3)').replace(/الجذر التربيعي (?:لل|ل)?(?:عدد )?/g, '√').replace(/الجذر التكعيبي (?:لل|ل)?(?:عدد )?/g, '∛')
+    let s = spoken(text).replace(/(الجذر (?:التربيعي|التكعيبي) (?:لل|ل)?(?:عدد )?)(\d+)\s*\/\s*(\d+)(?!\s*[\^²³/]|[\d.])/g, '$1($2/$3)').replace(/الجذر التربيعي (?:لل|ل)?(?:عدد )?/g, '√').replace(/الجذر التكعيبي (?:لل|ل)?(?:عدد )?/g, '∛')
       .replace(COMMAND_WORDS, ' ').replace(/(\d)\s*x\s*(?=\d)/g, '$1×').replace(/=\s*[؟?]?\s*$/, '').replace(/[؟?!:،]/g, ' ').replace(/\.\s*$/, '').trim();
     if (!/^[\d\s+\-*×÷/^²³()|√∛.]+$/.test(s) || !/\d/.test(s) || !/[+\-*×÷/^²³√∛]/.test(s.replace(/^-/, ''))) return null;
     const hasFraction = /(?<![\d.])\d+\s*\/\s*\d+(?![\d.])/.test(s);
