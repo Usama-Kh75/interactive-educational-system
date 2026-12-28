@@ -445,7 +445,7 @@ async function main() {
       const quizzesLoaded = await window.CurriculumLoader.ensureQuizzesLoaded();
       const hasQuizzes = Boolean(window.CHAPTER_QUIZZES && Object.keys(window.CHAPTER_QUIZZES).length === 13);
 
-      const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder', 'photo_sort', 'vocab_cards'];
+      const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder', 'photo_sort', 'vocab_cards', 'math_lab'];
       const lazyResults = {};
       for (const key of lazyKeys) {
         lazyResults[key] = Boolean(await window.CurriculumLoader.ensureModuleLoaded(key));
@@ -477,7 +477,7 @@ async function main() {
     for (const [k, ok] of Object.entries(groupA.lazyResults)) {
       assert(ok, `Lazy module "${k}" failed to load`);
     }
-    console.log('✓ Group A (Desktop 1280x800, modal, English, quizzes, 5 lazy modules) passed');
+    console.log('✓ Group A (Desktop 1280x800, modal, English, quizzes, lazy modules) passed');
 
     // Group B: Mobile 390x844
     await send('Emulation.setDeviceMetricsOverride', {
@@ -1452,7 +1452,7 @@ async function main() {
       const g5HasData = Array.isArray(window.G5_SCIENCE_CURRICULUM) && window.G5_SCIENCE_CURRICULUM.length === 11;
       const g5HasDiagrams = Array.isArray(window.G5_SCIENCE_DIAGRAMS) && window.G5_SCIENCE_DIAGRAMS.length === 16;
       const g5MathHasData = Array.isArray(window.G5_MATH_CURRICULUM) && window.G5_MATH_CURRICULUM.length === 11;
-      const g5MathHasDiagrams = Array.isArray(window.G5_MATH_DIAGRAMS) && window.G5_MATH_DIAGRAMS.length === 19;
+      const g5MathHasDiagrams = Array.isArray(window.G5_MATH_DIAGRAMS) && window.G5_MATH_DIAGRAMS.length === 27;
       const g5EnHasData = Array.isArray(window.G5_ENGLISH_CURRICULUM) && window.G5_ENGLISH_CURRICULUM.length === 10;
       const g5EnHasDiagrams = Array.isArray(window.G5_ENGLISH_DIAGRAMS) && window.G5_ENGLISH_DIAGRAMS.length === 18;
       const g5AgHasData = Array.isArray(window.G5_ARABIC_GRAMMAR_CURRICULUM) && window.G5_ARABIC_GRAMMAR_CURRICULUM.length === 12;

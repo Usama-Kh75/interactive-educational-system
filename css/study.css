@@ -2774,3 +2774,830 @@ html[data-contrast="high"] .vocab-tab[aria-pressed="true"] {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* =========================================================================
+   مختبر الرياضيات (math_lab)
+   ألوان الرسم ثابتة الدلالة: أ = أصفر، ب = أزرق، المشترك/الأولي = أخضر
+   ========================================================================= */
+.math-lab {
+  --ml-a: #facc15;
+  --ml-b: #60a5fa;
+  --ml-c: #f472b6;
+  --ml-both: #22c55e;
+  --ml-accent: #4338ca;
+  --ml-hot: #b91c1c;
+  --ml-paper: #ffffff;
+  position: relative;
+  margin: 0.9rem 0;
+  padding: 0.7rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 2px solid var(--primary-border);
+  border-radius: 12px;
+  text-align: center;
+}
+@media screen {
+  html[data-theme="dark"] .math-lab {
+    --ml-a: #a16207;
+    --ml-b: #1d4ed8;
+    --ml-c: #be185d;
+    --ml-both: #15803d;
+    --ml-accent: #a5b4fc;
+    --ml-hot: #fca5a5;
+    --ml-paper: #111827;
+  }
+}
+.math-lab [hidden] {
+  display: none !important;
+}
+.math-lab p {
+  margin: 0.3rem 0;
+}
+.math-lab bdi {
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+.math-lab-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.math-lab-prompt {
+  color: var(--text-secondary);
+}
+.math-lab-stage,
+.math-lab-controls {
+  max-width: 620px;
+  margin: 0.5rem auto;
+}
+.math-lab-note {
+  max-width: 620px;
+  margin: 0.5rem auto;
+  padding: 0.4rem 0.6rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 5px solid var(--ml-accent);
+  border-radius: 10px;
+  line-height: 1.9;
+}
+.math-lab.is-hiding :is(.math-lab-note, .math-lab-controls, .math-lab-examples, .ml-badge, .ml-place-sum, .ml-facts, .ml-tally-table) {
+  visibility: hidden;
+}
+
+/* الأزرار والعدادات والمنزلقات */
+.ml-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+}
+.ml-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.3rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.ml-btn.ml-primary,
+.ml-btn[aria-pressed="true"] {
+  color: #ffffff;
+  background: #4338ca;
+  border-color: #4338ca;
+}
+.ml-btn:disabled,
+.ml-btn[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.45;
+}
+.ml-square {
+  width: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+}
+/* عمود لكل كسر: البسط فوق المقام */
+.ml-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+}
+.ml-stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0.3rem auto;
+}
+.ml-step-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.ml-step-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ml-step-value {
+  min-width: 2.4ch;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.ml-slider {
+  display: block;
+  margin: 0.4rem 0;
+}
+.ml-range-head {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 800;
+}
+.ml-range {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #4338ca;
+}
+.ml-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.ml-input {
+  width: 8.5rem;
+  max-width: 100%;
+  min-height: 44px;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+}
+.ml-error {
+  color: var(--ml-hot);
+  font-weight: 700;
+}
+.ml-bad {
+  font-weight: 700;
+}
+
+/* الكسر العمودي */
+.ml-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  line-height: 1.25;
+  font-weight: 800;
+}
+.ml-frac > span[aria-hidden]:first-child {
+  border-bottom: 2px solid currentColor;
+  padding: 0 0.2em;
+}
+.ml-mixed .ml-frac {
+  margin-inline-start: 0.15em;
+}
+
+/* التحدي */
+.math-lab-try {
+  max-width: 620px;
+  margin: 0.4rem auto 0;
+}
+.ml-quiz {
+  padding: 0.5rem;
+  border: 2px dashed var(--ml-accent);
+  border-radius: 12px;
+}
+.ml-question {
+  font-weight: 800;
+  line-height: 2;
+}
+.ml-feedback {
+  padding: 0.5rem;
+  border-radius: 10px;
+  line-height: 1.9;
+}
+.ml-feedback.is-ok,
+.ml-answers .ml-btn.is-ok {
+  color: var(--text-primary);
+  background: var(--success-light);
+  border: 2px solid var(--success);
+  opacity: 1;
+}
+.ml-feedback.is-err,
+.ml-answers .ml-btn.is-err {
+  color: var(--text-primary);
+  background: var(--danger-light);
+  border: 2px dashed var(--danger);
+  opacity: 1;
+}
+.ml-answers .ml-btn.is-ok::after {
+  content: ' ✔';
+}
+.ml-answers .ml-btn.is-err::after {
+  content: ' ✖';
+}
+
+/* الرسوم المشتركة */
+.ml-svg {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  direction: ltr;
+}
+.ml-svg text {
+  fill: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+}
+.ml-svg .ml-num {
+  font-weight: 700;
+}
+.ml-svg .ml-strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+.ml-svg .ml-small {
+  font-size: 11px;
+}
+.ml-svg .ml-halo {
+  paint-order: stroke;
+  stroke: var(--ml-paper);
+  stroke-width: 4px;
+}
+.ml-hit {
+  fill: transparent;
+}
+.ml-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.ml-dot {
+  fill: var(--ml-accent);
+  stroke: var(--ml-paper);
+  stroke-width: 2;
+}
+.ml-fill-a {
+  fill: var(--ml-a);
+  background: var(--ml-a);
+}
+.ml-fill-b {
+  fill: var(--ml-b);
+  background: var(--ml-b);
+}
+.ml-fill-both {
+  fill: var(--ml-both);
+  background: var(--ml-both);
+}
+.ml-empty {
+  fill: var(--ml-paper);
+}
+.ml-cell,
+.ml-cut {
+  stroke: var(--text-primary);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ml-axis,
+.ml-tickmark,
+.ml-tally {
+  stroke: var(--text-primary);
+  stroke-width: 2;
+}
+
+/* جداول المختبر تبقى جداول: قاعدة .chunk-box table في features.css تجعلها block على الهاتف */
+.math-lab .math-lab-stage table {
+  display: table;
+  overflow: visible;
+}
+
+/* القيمة المكانية */
+.ml-place table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.ml-place th,
+.ml-place td {
+  padding: 1px;
+  text-align: center;
+  vertical-align: middle;
+}
+.ml-place th {
+  border: 1px solid var(--border-strong);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.ml-place .is-dense th {
+  font-size: 0.56rem;
+}
+.ml-place .ml-comma {
+  width: 14px;
+  border: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+.ml-group-0 { background: var(--success-light); }
+.ml-group-1 { background: var(--primary-light); }
+.ml-group-2 { background: var(--warning-light); }
+.ml-group-3 { background: var(--danger-light); }
+.ml-group-part { background: var(--teal-light); }
+.ml-place .ml-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+.ml-place .ml-digit {
+  font-size: 1.25rem;
+}
+.ml-place .ml-digit.is-marked {
+  color: #111827;
+  background: #fde047;
+  border: 3px solid #b45309;
+}
+.ml-place-sum {
+  line-height: 1.9;
+}
+.math-lab .ml-expanded bdi {
+  display: block;
+  white-space: normal;
+}
+@media (max-width: 599px) {
+  .ml-place .ml-wide-only {
+    display: none;
+  }
+}
+@media (min-width: 600px) {
+  .math-lab .ml-narrow-only {
+    display: none;
+  }
+}
+
+/* مستقيم الأعداد */
+.ml-line-svg {
+  width: 100%;
+  max-width: 560px;
+}
+.ml-line-svg .ml-mid {
+  stroke: var(--ml-hot);
+  stroke-width: 3;
+}
+.ml-arrow {
+  stroke: var(--ml-accent);
+  stroke-width: 3;
+}
+.ml-arrow-head {
+  fill: var(--ml-accent);
+}
+
+/* القسمة المطوّلة */
+.ml-divide {
+  overflow-x: auto;
+}
+.ml-divide table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ml-divide td {
+  min-width: 1.6em;
+  height: 1.7em;
+  text-align: center;
+}
+.ml-divide .ml-divisor {
+  padding-inline: 0.3em;
+  border-right: 3px solid var(--text-primary);
+}
+.ml-divide .ml-dividend {
+  border-top: 3px solid var(--text-primary);
+}
+.ml-divide .ml-quotient {
+  color: var(--ml-accent);
+}
+.ml-divide .ml-ruled {
+  border-top: 2px solid var(--text-primary);
+}
+.ml-divide .ml-sign {
+  text-align: right;
+}
+.ml-divide .is-active {
+  background: var(--warning-light);
+  outline: 2px solid var(--warning);
+  outline-offset: -2px;
+}
+.ml-picker {
+  display: grid;
+  grid-template-columns: repeat(5, 44px);
+  justify-content: center;
+  gap: 0.3rem;
+  direction: ltr;
+}
+.ml-form {
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 0.4rem;
+}
+
+/* شرائط الكسور ومربع الضرب */
+.ml-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  direction: ltr;
+}
+.ml-bar-label {
+  flex: 0 0 3.2rem;
+  font-weight: 800;
+}
+.ml-bar-row .ml-bar {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 38px;
+}
+.ml-op {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.ml-result-bars {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 3px solid var(--border-strong);
+}
+.ml-removed {
+  fill: var(--ml-paper);
+}
+.ml-bar .ml-empty {
+  stroke: var(--text-primary);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.ml-strike {
+  stroke: var(--ml-hot);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.ml-area-svg {
+  width: 100%;
+  max-width: 300px;
+}
+.ml-mark-dot {
+  fill: var(--text-primary);
+}
+.ml-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+.ml-legend i {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 0.3rem;
+  vertical-align: middle;
+  border: 1px solid var(--text-primary);
+  font-style: normal;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* المستطيلات */
+.ml-rects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.8rem;
+  direction: ltr;
+}
+.ml-rects figure {
+  max-width: 100%;
+  margin: 0;
+  font-weight: 800;
+}
+.ml-tiles {
+  height: auto;
+}
+.ml-left-over {
+  stroke-dasharray: 2 2;
+}
+
+/* شجرة العوامل */
+.ml-tree {
+  display: flex;
+  justify-content: center;
+}
+.ml-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ml-kids {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 14px;
+  position: relative;
+}
+.ml-kids::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  height: 7px;
+  border-left: 2px solid var(--text-primary);
+}
+.ml-kids > .ml-node {
+  position: relative;
+  padding: 8px 2px 0;
+}
+.ml-kids > .ml-node::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  height: 15px;
+  width: 50%;
+  border-top: 2px solid var(--text-primary);
+}
+.ml-kids > .ml-node:first-child::before {
+  right: 0;
+  border-left: 2px solid var(--text-primary);
+}
+.ml-kids > .ml-node:last-child::before {
+  left: 0;
+  border-right: 2px solid var(--text-primary);
+}
+.ml-leaf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 44px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.math-lab .ml-btn.ml-leaf {
+  min-width: 36px;
+  padding: 0 0.3rem;
+  border-style: dashed;
+}
+.ml-split {
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0 0.3rem;
+}
+.ml-prime {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  border-radius: 50%;
+  background: var(--success-light);
+  border: 3px solid var(--success);
+}
+
+/* المثلث */
+.ml-triangle,
+.ml-lineup-svg {
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+}
+.ml-shape {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.ml-shape-fill {
+  fill: var(--ml-b);
+  fill-opacity: 0.35;
+}
+.ml-angle-x,
+.ml-angle-0 { fill: var(--ml-a); }
+.ml-angle-1 { fill: var(--ml-b); }
+.ml-angle-2 { fill: var(--ml-c); }
+.ml-angle-3 { fill: var(--ml-both); }
+.ml-right-mark {
+  fill: none;
+  stroke: var(--ml-hot);
+  stroke-width: 2;
+}
+.ml-tick {
+  stroke: var(--ml-hot);
+  stroke-width: 2.5;
+}
+.ml-diagonal,
+.ml-height,
+.ml-box,
+.ml-extend {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.ml-height {
+  stroke: var(--ml-hot);
+}
+.ml-extend {
+  stroke-dasharray: 2 4;
+}
+.ml-svg .ml-grid {
+  stroke: var(--border-strong);
+  stroke-width: 0.5;
+}
+.ml-piece {
+  stroke: var(--text-primary);
+  stroke-width: 1;
+  transform-origin: 160px 95px;
+  transition: transform 0.9s ease;
+}
+
+/* المنقلة */
+.ml-protractor {
+  width: 100%;
+  max-width: 560px;
+}
+.ml-face {
+  fill: var(--ml-paper);
+  stroke: var(--text-primary);
+  stroke-width: 1.5;
+}
+.ml-band {
+  fill: none;
+  stroke: var(--ml-a);
+  stroke-width: 18;
+  opacity: 0.55;
+}
+.ml-protractor .ml-tickmark {
+  stroke-width: 0.6;
+}
+.ml-protractor .ml-scale {
+  font-size: 9.5px;
+}
+.ml-protractor .ml-scale.is-read {
+  font-size: 11px;
+  font-weight: 800;
+}
+.ml-ray {
+  stroke: var(--ml-accent);
+  stroke-width: 3;
+}
+.ml-ray-fixed {
+  stroke: var(--ml-hot);
+}
+.ml-center {
+  fill: var(--text-primary);
+}
+.ml-badge {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* الإحصاء */
+.ml-plot {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2px;
+}
+.ml-column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 76px;
+}
+.ml-column .ml-square {
+  width: 100%;
+  max-width: 44px;
+  min-width: 0;
+}
+.ml-marks {
+  align-self: stretch;
+  min-height: 216px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-bottom: 3px solid var(--text-primary);
+}
+.ml-marks > span[aria-hidden] {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+.ml-marks b {
+  font-size: 1.2rem;
+  line-height: 18px;
+  color: var(--ml-accent);
+}
+.ml-ball {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--ml-b);
+  border: 1px solid var(--text-primary);
+}
+.ml-column-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.math-lab .ml-column-label {
+  white-space: normal;
+}
+.ml-axis-name {
+  font-weight: 800;
+}
+.ml-tally-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ml-tally-table th,
+.ml-tally-table td {
+  border: 1px solid var(--border-strong);
+  padding: 0.25rem;
+  text-align: center;
+}
+.ml-sorted {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.ml-sorted bdi {
+  min-width: 2ch;
+  padding: 0 0.3rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+.ml-sorted bdi.is-middle {
+  border: 3px solid var(--ml-accent);
+  font-weight: 800;
+}
+
+html[data-contrast="high"] .math-lab :is(.ml-btn, .math-lab-note, .ml-input, .ml-quiz) {
+  border-color: var(--text-primary);
+}
+html[data-contrast="high"] .math-lab .ml-btn[aria-pressed="true"] {
+  text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+  .math-lab {
+    padding: 0.35rem;
+  }
+  .math-lab .ml-btn {
+    padding-inline: 0.45rem;
+  }
+  .ml-grid-2 {
+    gap: 0.2rem;
+  }
+  .ml-bar-label {
+    flex-basis: 2.6rem;
+  }
+  .math-lab .ml-btn.ml-leaf {
+    min-width: 32px;
+    padding: 0;
+  }
+  .ml-leaf.ml-prime {
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+  .ml-kids > .ml-node {
+    padding-inline: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-piece {
+    transition: none;
+  }
+}
+html[data-reduced-motion="true"] .ml-piece {
+  transition: none;
+}
+
+@media print {
+  .chunk-lab-host,
+  .math-lab {
+    display: none !important;
+  }
+}

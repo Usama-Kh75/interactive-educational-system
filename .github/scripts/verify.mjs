@@ -1141,6 +1141,32 @@ function runVerification() {
   if (!manifestBlock) fail('[Aids] Could not parse ANATOMY_MANIFEST in js/loader.js');
   const anatomyIds = new Set([...(manifestBlock ? manifestBlock[1] : '').matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]));
   const filled = (v) => typeof v === 'string' && v.trim().length > 0;
+  // فحص أعداد نماذج مختبر الرياضيات (البيانات الأصلية وكل مثال)
+  const int = (v, min, max = Number.MAX_SAFE_INTEGER) => Number.isInteger(v) && v >= min && v <= max;
+  const fraction = (f, minDen, maxDen) => Array.isArray(f) && int(f[1], minDen, maxDen) && int(f[0], 1, f[1]);
+  const labRules = {
+    place: (d) => /^\d{1,10}$/.test(d.digits) && int(d.decimals || 0, 0, 3) && d.digits.length > (d.decimals || 0),
+    round: (d) => int(d.value, 0) && int(d.unit, 1) && filled(d.unitLabel),
+    divide: (d) => int(d.dividend, 0, 999999) && int(d.divisor, 1, 99),
+    fracbars: (d) => ['+', '-', '−'].includes(d.op) && fraction(d.a, 2, 12) && fraction(d.b, 2, 12)
+      && (d.op === '+' || d.a[0] * d.b[1] >= d.b[0] * d.a[1]),
+    fracarea: (d) => fraction(d.a, 1, 10) && fraction(d.b, 1, 10),
+    rect: (d, lab) => int(d.n, 1, lab.max || (lab.mode === 'square' ? 144 : 60)),
+    tree: (d) => int(d.n, 2, 200),
+    triangle: (d, lab) => lab.mode !== 'area' || (int(d.base, 1, 12) && int(d.height, 1, 10)),
+    protractor: (d) => int(d.angle, 0, 180),
+    stats: (d, lab) => (lab.mode === 'mean'
+      ? Array.isArray(d.values) && d.values.length >= 3 && d.values.length <= 7 && d.values.every((v) => int(v, 0, 12))
+      : Array.isArray(d.items) && d.items.length > 0 && d.items.every((it) => filled(String(it.label ?? '')) && int(it.count, 0, 12)))
+  };
+  const labModes = { rect: ['factors', 'square'], triangle: ['classify', 'sum', 'area'], stats: ['dots', 'mean'] };
+  const labProblems = (lab) => {
+    if (!Object.prototype.hasOwnProperty.call(labRules, lab.type)) return [`has unknown type "${lab.type}"`];
+    if (labModes[lab.type] && !labModes[lab.type].includes(lab.mode)) return [`${lab.type} has unknown mode "${lab.mode}"`];
+    return [lab, ...(lab.examples || [])]
+      .map((d, i) => (labRules[lab.type](d, lab) && (i === 0 || filled(d.label)) ? null : `${lab.type} has bad numbers in ${i ? `example ${i}` : 'data'}`))
+      .filter(Boolean);
+  };
   for (const [, [globalName, chapters]] of Object.entries(curriculumMap)) {
     for (const ch of Array.isArray(chapters) ? chapters : []) {
       for (const l of ch?.lessons || []) {
@@ -1177,6 +1203,10 @@ function runVerification() {
               if (!filled(item.src) || !fileExists(item.src)) fail(`[Aids] ${label}: missing sort image ${item.src}`);
               if (!bins.has(item.bin)) fail(`[Aids] ${label}: sort item ${item.name} has unknown bin ${item.bin}`);
             }
+          }
+          if (chunk.lab) {
+            if (!filled(chunk.lab.title) || !filled(chunk.lab.prompt)) fail(`[Aids] ${label}: lab needs title and prompt`);
+            for (const problem of labProblems(chunk.lab)) fail(`[Aids] ${label}: lab ${problem}`);
           }
           if (chunk.interactive && !anatomyIds.has(chunk.interactive)) {
             fail(`[Aids] ${label}: interactive "${chunk.interactive}" not in ANATOMY_MANIFEST`);

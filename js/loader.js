@@ -82,6 +82,12 @@ window.CurriculumLoader = (() => {
       src: 'js/vocab_cards.js',
       readyKey: '__VOCAB_CARDS_MODULE_READY__',
       label: 'بطاقات المفردات'
+    },
+    math_lab: {
+      key: 'math_lab',
+      src: 'js/math_lab.js',
+      readyKey: '__MATH_LAB_MODULE_READY__',
+      label: 'مختبر الرياضيات'
     }
   };
 

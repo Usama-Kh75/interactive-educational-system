@@ -1184,14 +1184,14 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   502: {
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (10 فصول)', action: 'open-reviews-modal', arg: 'g5_math', title: 'عرض حلول مراجعات فصول رياضيات الخامس الابتدائي' },
-      { icon: '🎨', label: 'الرسوم الهندسية (19 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_math', title: 'فتح أطلس رسوم رياضيات الخامس الابتدائي' },
+      { icon: '🎨', label: 'الرسوم الهندسية (27 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_math', title: 'فتح أطلس رسوم رياضيات الخامس الابتدائي' },
       { icon: '💡', label: 'القواعد الرياضية (36)', action: 'open-subject-grammar', arg: '502', arg2: 'g5_math', title: 'فتح بنك قواعد رياضيات الخامس' },
       { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '502', arg2: 'g5_math', title: 'فتح امتحانات رياضيات الخامس الابتدائي' }
     ],
     metrics: [
       { label: 'الفصول والدروس', value: '10 فصول + المدخل • 70 درساً' },
       { label: 'الكتابان', value: 'التلميذ 198 ص + التمرينات 54 ص' },
-      { label: 'الرسوم والقواعد', value: '19 لوحة SVG • 36 قاعدة' },
+      { label: 'الرسوم والقواعد', value: '27 لوحة SVG • 36 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '124 سؤال فصل + 70 تدريباً' }
     ]
   },

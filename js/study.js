@@ -3019,7 +3019,7 @@ function cacheCurriculumFigures(currId) {
 
 // تركيب الوسائل التفاعلية داخل المقطع بعد النص (تحميل كسول)
 function mountChunkWidgets(box, ch, currId, lessonId) {
-  if (!ch.vocab && !ch.interactive && !ch.sort) return;
+  if (!ch.vocab && !ch.interactive && !ch.lab && !ch.sort) return;
   const addHost = (className) => {
     const host = document.createElement('div');
     host.className = className;
@@ -3048,6 +3048,10 @@ function mountChunkWidgets(box, ch, currId, lessonId) {
   if (ch.sort) {
     const host = addHost('chunk-sort-host');
     load('photo_sort', host, 'لعبة التصنيف بالصور', () => window.PhotoSort.mount(host, ch.sort));
+  }
+  if (ch.lab) {
+    const host = addHost('chunk-lab-host');
+    load('math_lab', host, 'مختبر الرياضيات', () => window.MathLab.mount(host, ch.lab));
   }
   if (ch.interactive) {
     const host = addHost('chunk-anatomy-host');

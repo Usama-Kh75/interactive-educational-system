@@ -629,6 +629,8 @@ html[data-theme="dark"] [style*="color: #134e4a"] {
   color: #6ee7b7 !important;
 }
 
+html[data-theme="dark"] [style*="color: #312e81"],
+html[data-theme="dark"] [style*="color: #1e3a8a"],
 html[data-theme="dark"] [style*="color: #075985"],
 html[data-theme="dark"] [style*="color: #0c4a6e"],
 html[data-theme="dark"] [style*="color: #0369a1"],
@@ -649,6 +651,7 @@ html[data-theme="dark"] [style*="color: #7e22ce"] {
   color: #d8b4fe !important;
 }
 
+html[data-theme="dark"] [style*="color: #9a3412"],
 html[data-theme="dark"] [style*="color: #78350f"],
 html[data-theme="dark"] [style*="color: #92400e"],
 html[data-theme="dark"] [style*="color: #854d0e"],
@@ -657,6 +660,8 @@ html[data-theme="dark"] [style*="color: #d97706"] {
   color: #fcd34d !important;
 }
 
+html[data-theme="dark"] [style*="color: #b91c1c"],
+html[data-theme="dark"] [style*="color: #dc2626"],
 html[data-theme="dark"] [style*="color: #be123c"],
 html[data-theme="dark"] [style*="color: #991b1b"] {
   color: #fda4af !important;
