@@ -1001,7 +1001,7 @@ svg {
   }
 
   .study-mobile-toolbar {
-    top: 59px;
+    top: var(--app-header-h, 59px);
   }
 
   .audio-player-bar {
@@ -1212,7 +1212,7 @@ svg {
   }
 
   .study-mobile-toolbar {
-    top: 99px;
+    top: var(--app-header-h, 99px);
   }
 
   .lesson-anatomy-host,

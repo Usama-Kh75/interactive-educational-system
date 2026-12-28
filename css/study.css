@@ -1067,12 +1067,12 @@
 
 .grammar-quiz-feedback.is-correct {
   background: var(--success-light);
-  color: #065f46;
+  color: var(--text-primary);
 }
 
 .grammar-quiz-feedback.is-wrong {
   background: var(--danger-light);
-  color: #991b1b;
+  color: var(--text-primary);
 }
 
 /* أنماط شريط التقدم وأزرار التنقل السريع والمؤقت للاختبارات التفاعلية المتقدمة */
@@ -1403,7 +1403,7 @@ button.chapter-quiz-tree-item {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.45rem;
     position: sticky;
-    top: 58px;
+    top: var(--app-header-h, 58px);
     z-index: 35;
     background: rgba(248, 250, 252, 0.96);
     backdrop-filter: blur(8px);
@@ -1569,6 +1569,15 @@ button.chapter-quiz-tree-item {
     overflow-y: visible;
   }
 
+  /* الصفحة كلها هي التي تتمرر هنا: شاشة التتبع تلتصق تحت الرأس والشريط، وشريط الصوت لا يلتصق */
+  .audio-player-bar {
+    position: static;
+  }
+
+  .live-teleprompter-card {
+    top: calc(var(--app-header-h, 59px) + var(--study-toolbar-h, 60px) + 4px);
+  }
+
   .lesson-anatomy-host,
   #lessonAnatomyContainer {
     scroll-margin-top: 132px;
@@ -1613,7 +1622,7 @@ button.chapter-quiz-tree-item {
 }
 
 .study-tree-search-input:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-light);
 }
@@ -1624,8 +1633,8 @@ button.chapter-quiz-tree-item {
   border: none;
   background: var(--slate-200);
   color: var(--slate-700);
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   font-size: 0.7rem;
   cursor: pointer;

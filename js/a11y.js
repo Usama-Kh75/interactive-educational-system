@@ -503,6 +503,18 @@ window.A11yManager = (() => {
 
     initModalObserver();
 
+    // ارتفاع رأس الصفحة وشريط المذاكرة يتغيّر (زر التثبيت، حجم الخط)، فتُقاس مواضع اللصق منه
+    if (window.ResizeObserver) {
+      const sizes = new ResizeObserver((entries) => {
+        entries.forEach(({ target }) => {
+          if (!target.offsetHeight) return;
+          const name = target.tagName === 'HEADER' ? '--app-header-h' : '--study-toolbar-h';
+          document.documentElement.style.setProperty(name, target.offsetHeight + 'px');
+        });
+      });
+      document.querySelectorAll('body > header, .study-mobile-toolbar').forEach((el) => sizes.observe(el));
+    }
+
     document.addEventListener('keydown', (e) => {
       handleTabTrap(e);
       handleTablistArrows(e);
