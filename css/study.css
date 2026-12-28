@@ -3571,7 +3571,7 @@ html[data-contrast="high"] .math-lab .ml-btn[aria-pressed="true"] {
   .math-lab {
     padding: 0.35rem;
   }
-  .math-lab .ml-btn:not(.ml-square) {
+  .math-lab .ml-btn:not(.ml-square, .ml-digit) {
     padding-inline: 0.45rem;
   }
   .ml-grid-2 {
