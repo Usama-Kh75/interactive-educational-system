@@ -85,7 +85,7 @@ const CURRICULUM_DATA_ASSETS = [
 
 // BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)
 const DATA_ASSET_REVISIONS = Object.freeze({
-  './curriculum_chapter_quizzes.js': '6ab8c4056bb5',
+  './curriculum_chapter_quizzes.js': 'b334d99ae28f',
   './curriculum_data.js': '3df09d31bf9d',
   './curriculum_diagrams_english.js': 'dd701e4a7fa0',
   './curriculum_data_arabic.js': 'dce88c3d164f',

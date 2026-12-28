@@ -8,12 +8,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const LIMIT = 40;
+// درجة النجاح: لا يجوز أن ينجح الطالب في فصل باختيار الخيار الأطول وحده
+export const CHAPTER_LIMIT = 50;
 
 // مواد لم تُراجع بدائلها بعد: السقف هو نسبتها الحالية، فلا تزيد. احذف المادة من هنا عند إنجازها.
 const PENDING = {
   3: { longest: 77.5 },
   4: { longest: 84.5, onlyParen: 47.8 },
-  5: { longest: 92.3, onlyParen: 45.6 },
   6: { longest: 81.7 },
   7: { longest: 66.7 },
   9: { longest: 75 },
@@ -45,6 +46,11 @@ export function check(quizzes, pending = PENDING) {
     if (!questions.length) continue;
     const m = measure(questions);
     rows.push({ currId, n: questions.length, ...m });
+    for (const [chapterId, chapter] of Object.entries(pending[currId] ? {} : chapters)) {
+      if ((chapter.questions || []).length < 10) continue;
+      const value = measure(chapter.questions).longest;
+      if (value >= CHAPTER_LIMIT) errors.push(`المادة ${currId}، الفصل ${chapterId}: ${LABELS.longest} في ${value.toFixed(1)}% من الأسئلة (يجب أن يقل عن ${CHAPTER_LIMIT}%)`);
+    }
     for (const key of Object.keys(LABELS)) {
       const cap = pending[currId]?.[key];
       if (m[key] > (cap ?? LIMIT)) errors.push(`المادة ${currId}: ${LABELS[key]} في ${m[key].toFixed(1)}% من الأسئلة (الحد ${cap ?? LIMIT}%)`);
