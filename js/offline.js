@@ -13,7 +13,8 @@
   const WELCOME_PENDING_KEY = 'grade_welcome_pending';
   const QUIZ_BANK = './curriculum_chapter_quizzes.js';
   const PARALLEL = 4;
-  const OFFLINE_ERROR = 'انقطع الاتصال. ما نُزّل محفوظ، واضغط «أكمل» لاحقاً.';
+  const OFFLINE_ERROR = 'توقف التنزيل. تأكد من الاتصال ثم حاول مرة أخرى، وما نُزّل محفوظ.';
+  const DELETE_ERROR = 'تعذّر الحذف. حاول مرة أخرى.';
   const DATA_ERROR = 'لم تُحفظ دروس الكتاب بعد. اضغط «أكمل».';
   const QUOTA_ERROR = 'امتلأت مساحة التخزين. احذف كتاباً لا تحتاجه ثم أكمل.';
 
@@ -51,7 +52,7 @@
     if (active) return 'downloading';
     if (queued) return 'queued';
     if (total > 0 && cached === total && dataSaved) return 'done';
-    return record ? 'partial' : 'none';
+    return record && cached > 0 ? 'partial' : 'none';
   }
 
   // ---------------------------------------------------------------- المتصفح
@@ -64,6 +65,7 @@
   let scrollPending = false;
   let renderSeq = 0;
   let statusTimer = null;
+  let pendingFocusId = null;
 
   function el(id) {
     return global.document ? global.document.getElementById(id) : null;
@@ -176,6 +178,8 @@
     // الاستيراد يستدعي initApp ثانية، فلا تُفتح النافذة من جديد
     if (!initialized) {
       initialized = true;
+      // يُستأنف حفظ الدروس عند عودة الاتصال
+      global.addEventListener('online', syncDataScope);
       const pending = global.StorageService && global.StorageService.get(WELCOME_PENDING_KEY) === '1';
       if ((isFirstVisit || pending) && !hadRoute && openWelcome()) return;
     }
@@ -190,15 +194,9 @@
   function startDownload(currId) {
     const id = Number(currId);
     if (!isSupported() || !bookEntry(id) || isDownloading(id) || queue.includes(id) || removing.has(id)) return;
-    const map = records();
-    if (!map[id]) {
-      map[id] = { startedAt: new Date().toISOString() };
-      saveRecords(map);
-    }
     errors.delete(id);
     queue.push(id);
     if (global.StudentSafety) global.StudentSafety.protectStorage();
-    syncDataScope();
     pump();
     render();
   }
@@ -212,13 +210,20 @@
         if (job.controller.signal.aborted) return;
         console.warn('[OfflineManager] Download stopped:', err);
         const name = err && err.name;
-        errors.set(job.currId, name === 'QuotaExceededError' ? QUOTA_ERROR : (name === 'DataNotSavedError' ? DATA_ERROR : OFFLINE_ERROR));
+        reportError(job.currId, name === 'QuotaExceededError' ? QUOTA_ERROR : (name === 'DataNotSavedError' ? DATA_ERROR : OFFLINE_ERROR));
       })
       .finally(() => {
         active = null;
         pump();
         render();
       });
+  }
+
+  // يُعلن الخطأ مرة واحدة عند وقوعه، لا مع كل إعادة رسم
+  function reportError(id, message) {
+    errors.set(id, message);
+    const entry = bookEntry(id);
+    if (global.A11yManager && entry) global.A11yManager.announce(`${entry.shortName}: ${message}`, 'assertive');
   }
 
   async function fetchInto(cache, url, signal) {
@@ -251,6 +256,13 @@
   async function runDownload(job) {
     const { signal } = job.controller;
     const entry = bookEntry(job.currId);
+    // لا يُسجَّل الكتاب إلا حين يبدأ تنزيله فعلاً، فالملغى من الانتظار لا يترك أثراً
+    const map = records();
+    if (!map[job.currId]) {
+      map[job.currId] = { startedAt: new Date().toISOString() };
+      saveRecords(map);
+    }
+    syncDataScope();
     const manifest = await loadManifest();
     if (!manifest) throw new Error('Book manifest unavailable');
 
@@ -308,6 +320,7 @@
       await deleteBookImages(entry);
     } catch (err) {
       console.warn('[OfflineManager] Delete failed:', err);
+      reportError(id, DELETE_ERROR);
     } finally {
       removing.delete(id);
     }
@@ -320,7 +333,7 @@
     // ننتظر انتهاء الطلبات الجارية كي لا تعيد صورة إلى المخزن بعد الحذف
     if (active && active.currId === id) await active.promise;
     const manifest = await loadManifest();
-    if (!manifest) return;
+    if (!manifest) throw new Error('Book manifest unavailable');
     const cache = await global.caches.open(IMAGES_CACHE_NAME);
     await Promise.all(bookImageUrls(entry, manifest[id]).map((url) => cache.delete(url)));
     const map = records();
@@ -330,9 +343,10 @@
   }
 
   function notifyDone(entry) {
+    const message = `اكتمل تنزيل ${entry.shortName}`;
+    if (global.A11yManager) global.A11yManager.announce(message);
     if (isOpen('offlineBooksModal')) return;
-    const text = `✅ اكتمل تنزيل ${entry.shortName}`;
-    if (global.A11yManager) global.A11yManager.announce(text);
+    const text = `✅ ${message}`;
     // الإشعار مشترك مع محرك التحميل: لا نكتب فوقه ولا نخفي ما كتبه بعدنا
     const toast = el('lazyLoadToast');
     if (!toast || !toast.classList.contains('hidden')) return;
@@ -353,7 +367,7 @@
     if (count) count.textContent = `${job.cached} من ${job.total}`;
   }
 
-  function rowHtml(entry, manifestEntry, have, dataPaths, map) {
+  function rowHtml(entry, manifestEntry, have, dataPaths, map, otherGrade) {
     const id = entry.id;
     const urls = bookImageUrls(entry, manifestEntry);
     const total = urls.length;
@@ -364,21 +378,24 @@
       : bookState({ cached, total, dataSaved: hasBookData(entry, dataPaths), record: map[id], active: running, queued: queue.includes(id) });
     const size = formatMB(manifestEntry && manifestEntry.bytes);
     const name = esc(entry.shortName);
-    const button = (action, label, tone = 'secondary') => `<button type="button" class="btn btn-${tone} btn-sm" data-action="${action}" data-curr-id="${id}" aria-label="${esc(label)} — ${name}">${esc(label)}</button>`;
+    const grade = otherGrade ? GradeRegistry.getById(entry.gradeId || 'g8') : null;
+    const gradeName = grade ? `${esc(grade.label || grade.fullName)} • ` : '';
+    const icon = (symbol) => (symbol ? `<span aria-hidden="true">${symbol}</span> ` : '');
+    const button = (action, symbol, label, tone = 'secondary') => `<button type="button" class="btn btn-${tone} btn-sm" data-action="${action}" data-curr-id="${id}" aria-label="${esc(label)} — ${name}">${icon(symbol)}${esc(label)}</button>`;
     const views = {
       removing: () => '<span>يجري الحذف…</span>',
-      none: () => button('offline-start', `⬇️ نزّل (${size})`, 'primary'),
-      queued: () => `<span>في الانتظار</span>${button('offline-stop', 'إلغاء')}`,
-      downloading: () => `<progress max="${total}" value="${cached}" aria-label="تقدم تنزيل ${name}"></progress><span class="offline-count">${cached} من ${total}</span>${button('offline-stop', '⏹️ إيقاف')}`,
-      partial: () => `<span class="offline-count">${cached === total ? 'بقيت دروس الكتاب' : `نُزّل ${cached} من ${total}`}</span>${button('offline-start', '▶️ أكمل', 'primary')}${button('offline-remove', '🗑️ احذف')}`,
-      done: () => `<span>✅ منزّل</span>${button('offline-remove', '🗑️ احذف')}`
+      none: () => button('offline-start', '⬇️', `نزّل (${size})`, 'primary'),
+      queued: () => `<span>في الانتظار</span>${button('offline-stop', '', 'إلغاء')}`,
+      downloading: () => `<progress max="${total}" value="${cached}" aria-label="تقدم تنزيل ${name}"></progress><span class="offline-count">${cached} من ${total}</span>${button('offline-stop', '⏹️', 'إيقاف')}`,
+      partial: () => `<span class="offline-count">${cached === total ? 'بقيت دروس الكتاب' : `نُزّل ${cached} من ${total}`}</span>${button('offline-start', '▶️', 'أكمل', 'primary')}${button('offline-remove', '🗑️', 'احذف')}`,
+      done: () => `<span>${icon('✅')}منزّل</span>${button('offline-remove', '🗑️', 'احذف')}`
     };
-    const error = state === 'partial' && errors.get(id);
+    const error = ['none', 'partial', 'done'].includes(state) && errors.get(id);
     return `
       <li class="offline-book${highlightId === id ? ' is-highlighted' : ''}" data-offline-book="${id}" data-state="${state}">
-        <div class="offline-book-name"><strong><span aria-hidden="true">${esc(entry.icon)}</span> ${name}</strong><span>${size} • ${total} صورة</span></div>
+        <div class="offline-book-name"><strong><span aria-hidden="true">${esc(entry.icon)}</span> ${name}</strong><span>${gradeName}${size} • ${total} صورة</span></div>
         <div class="offline-book-actions">${views[state]()}</div>
-        ${error ? `<p class="offline-book-error" role="alert">${esc(error)}</p>` : ''}
+        ${error ? `<p class="offline-book-error">${esc(error)}</p>` : ''}
       </li>`;
   }
 
@@ -392,9 +409,15 @@
     const files = dataFilesForGrade(gradeId, registry()).concat(QUIZ_BANK);
     const hits = await Promise.all(files.map((f) => cache.match(f, { ignoreSearch: true })));
     const saved = hits.every(Boolean);
-    status.textContent = saved
-      ? `✅ دروس ${grade.fullName} وأسئلته محفوظة على جهازك`
-      : `⏳ يجري حفظ دروس ${grade.fullName} وأسئلته`;
+    if (!isOpen('offlineBooksModal')) return;
+    let text = `✅ دروس ${grade.fullName} وأسئلته محفوظة على جهازك`;
+    if (!saved) {
+      text = global.navigator.onLine === false
+        ? `اتصل بالإنترنت لحفظ دروس ${grade.fullName} وأسئلته`
+        : `⏳ يجري حفظ دروس ${grade.fullName} وأسئلته`;
+    }
+    // لا نعيد الكتابة بلا تغيير كي لا يكرر قارئ الشاشة النص
+    if (status.textContent !== text) status.textContent = text;
     clearTimeout(statusTimer);
     if (!saved) statusTimer = setTimeout(renderDataStatus, 2000);
   }
@@ -417,29 +440,40 @@
     const [have, dataPaths] = await Promise.all([cachedPaths(IMAGES_CACHE_NAME), cachedPaths(DATA_CACHE_NAME)]);
     if (seq !== renderSeq) return;
     if (!manifest) {
-      list.innerHTML = '<li class="offline-book-error">تعذّر تحميل قائمة الكتب. تأكد من الاتصال ثم أعد فتح النافذة.</li>';
+      list.innerHTML = '<li><p class="offline-book-error" role="alert">تعذّر تحميل قائمة الكتب. تأكد من الاتصال ثم أعد فتح النافذة.</p></li>';
       return;
     }
     const map = records();
     const gradeId = activeGradeId();
     const own = registry().filter((s) => (s.gradeId || 'g8') === gradeId);
-    const others = registry().filter((s) => (s.gradeId || 'g8') !== gradeId && (map[s.id] || s.id === highlightId));
+    const others = registry().filter((s) => (s.gradeId || 'g8') !== gradeId && (map[s.id] || queue.includes(s.id) || s.id === highlightId));
 
     const focused = global.document.activeElement;
     const focusedRow = focused && list.contains(focused) ? focused.closest('[data-offline-book]') : null;
+    const focusedId = focusedRow ? focusedRow.dataset.offlineBook : null;
+    const focusedAction = focusedRow ? focused.dataset.action : null;
     list.innerHTML = own.concat(others)
       .filter((s) => s.hasScannedPages !== false)
-      .map((s) => rowHtml(s, manifest[s.id], have, dataPaths, map))
+      .map((s) => rowHtml(s, manifest[s.id], have, dataPaths, map, others.includes(s)))
       .join('');
-    if (focusedRow) {
-      const again = list.querySelector(`[data-offline-book="${focusedRow.dataset.offlineBook}"] button`);
-      if (again) again.focus({ preventScroll: true });
-    }
+    restoreFocus(list, focusedId, focusedAction);
     if (scrollPending) {
       scrollPending = false;
       const row = list.querySelector('.offline-book.is-highlighted');
       if (row) row.scrollIntoView({ block: 'nearest' });
     }
+  }
+
+  function restoreFocus(list, focusedId, focusedAction) {
+    const current = global.document.activeElement;
+    const lost = !current || current === global.document.body || list.contains(current);
+    const id = focusedId || (lost ? pendingFocusId : null);
+    if (!id) return;
+    const row = list.querySelector(`[data-offline-book="${id}"]`);
+    const button = row && (row.querySelector(`button[data-action="${focusedAction}"]`) || row.querySelector('button'));
+    // الصف بلا زر أثناء الحذف، فنعيد التركيز عند ظهوره
+    pendingFocusId = button ? null : id;
+    if (button) button.focus({ preventScroll: true });
   }
 
   function open(currId) {
@@ -451,6 +485,7 @@
 
   function close() {
     clearTimeout(statusTimer);
+    pendingFocusId = null;
     setHidden('offlineBooksModal', true);
   }
 

@@ -4211,7 +4211,8 @@ html[data-contrast="high"] .backup-reminder { border-width: 2px; border-inline-s
 /* اختيار الصف وكتبي بلا إنترنت */
 .offline-books-overlay { z-index: 145; }
 .grade-welcome-overlay { z-index: 150; }
-#gradeWelcomeTitle:focus { outline: none; }
+#gradeWelcomeTitle:focus,
+#offlineBooksTitle:focus { outline: none; }
 .offline-box { max-height: calc(100dvh - 2rem); overflow-y: auto; }
 .grade-welcome-choices { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }
 .grade-welcome-btn {
@@ -4256,6 +4257,9 @@ html[data-contrast="high"] .backup-reminder { border-width: 2px; border-inline-s
 html[data-contrast="high"] .offline-book,
 html[data-contrast="high"] .grade-welcome-btn { border-width: 2px; border-color: currentColor; }
 html[data-contrast="high"] .offline-book.is-highlighted { border-width: 4px; }
+@media (max-width: 420px) {
+  .offline-book[data-state="partial"] .offline-count { flex-basis: 100%; }
+}
 @media (max-width: 768px) {
   .offline-box .btn,
   .offline-box .modal-close-circle,

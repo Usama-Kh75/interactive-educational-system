@@ -2616,6 +2616,7 @@ body.portal-focus-active #examsFocusedHeader {
     max-width: 100%;
     width: 100%;
   }
+  .wave-lib-subbtns { justify-content: center; }
 }
 
 @media (max-width: 359px) {

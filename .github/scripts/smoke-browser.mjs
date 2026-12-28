@@ -387,9 +387,15 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   await load('Page.navigate', { url: `${baseUrl}/` });
   await until(`Boolean(window.OfflineManager) && !document.getElementById('gradeWelcomeModal').classList.contains('hidden')`, 'welcome modal on first visit');
   await noOverflowAt320('gradeWelcomeModal');
-  // من أغلق التطبيق قبل الجواب يُسأل ثانية
+  // من أغلق التطبيق قبل الجواب يُسأل ثانية، ولا تتراكب «ما الجديد» فوق السؤال
+  const lastSeen = await evaluate(`lsGet('interactive_edu_last_seen_version')`);
+  await evaluate(`lsSet('interactive_edu_last_seen_version', '1.0.0')`);
   await load('Page.reload', { ignoreCache: false });
   await until(`Boolean(window.OfflineManager) && !document.getElementById('gradeWelcomeModal').classList.contains('hidden')`, 'welcome modal asked again while unanswered');
+  await sleep(1600);
+  const stacked = await evaluate(`({ whatsNewHidden: document.getElementById('whatsNewModal').classList.contains('hidden'), welcomeInert: document.getElementById('gradeWelcomeModal').inert })`);
+  assert(stacked.whatsNewHidden && stacked.welcomeInert !== true, `What's New froze the welcome modal: ${JSON.stringify(stacked)}`);
+  await evaluate(`lsSet('interactive_edu_last_seen_version', ${JSON.stringify(lastSeen)})`);
 
   // 1 + 2: نطاق البيانات يتبع الصف
   await evaluate(`document.querySelector('[data-action="choose-grade"][data-arg="g5"]').click()`);
@@ -406,6 +412,7 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
 
   // 3: تنزيل كامل ثم عرض صفحة يرفضها الخادم
   await openBooks(504);
+  await until(`document.activeElement?.id === 'offlineBooksTitle'`, 'books modal focuses its title', 5000);
   await clickRow(504, 'offline-start');
   await waitState(504, 'done');
   const full = await cachedPages(504);
@@ -436,6 +443,13 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   await openBooks(10);
   await clickRow(10, 'offline-start');
   await until(`Number(${row(10)}?.querySelector('progress')?.value) >= 8`, 'download in progress');
+  // إلغاء كتاب في الانتظار لا يترك سجلاً
+  await clickRow(9, 'offline-start');
+  await waitState(9, 'queued');
+  await clickRow(9, 'offline-stop');
+  await waitState(9, 'none');
+  const queuedRecords = await evaluate(`window.StorageService.getJSON('offline_books_v1', {})`);
+  assert(!('9' in queuedRecords), `Cancelled queued book left a record: ${JSON.stringify(queuedRecords)}`);
   await clickRow(10, 'offline-stop');
   await waitState(10, 'partial');
   await sleep(600);
@@ -457,7 +471,7 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   await clickRow(11, 'offline-start');
   await waitState(11, 'partial');
   const message = await evaluate(`${row(11)}.querySelector('.offline-book-error')?.textContent || ''`);
-  assert(message.includes('انقطع الاتصال'), `Missing connection error message: "${message}"`);
+  assert(message.includes('توقف التنزيل'), `Missing connection error message: "${message}"`);
   await fetch(`${baseUrl}/__test/clear-abort`);
   setExpectedAborts([]);
   await clickRow(11, 'offline-start');
@@ -467,9 +481,12 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   // 6: الحذف
   await evaluate(`window.confirm = () => true`);
   await openBooks(504);
-  await clickRow(504, 'offline-remove');
-  // الصف مقفل أثناء الحذف
-  await evaluate(`window.OfflineManager.startDownload(504)`);
+  // الصف مقفل أثناء الحذف: الضغط والطلب في دورة واحدة كي لا ينتهي الحذف بينهما
+  await until(`Boolean(${row(504)}?.querySelector('[data-action="offline-remove"]'))`, 'offline-remove button of 504');
+  await evaluate(`(() => {
+    ${row(504)}.querySelector('[data-action="offline-remove"]').click();
+    window.OfflineManager.startDownload(504);
+  })()`);
   await waitState(504, 'none');
   const removed = await cachedPages(504);
   const kept = await cachedPages(10);

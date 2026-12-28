@@ -1836,7 +1836,7 @@ function renderPortalStage(activePortalId) {
             <div class="portal-wave-card-sub">${isEng ? 'كتاب الطالب (SB) وكراس النشاط (AB)' : (hasDual ? 'كتاب التلميذ وكتاب التمرينات' : 'تصفح صفحات الكتاب الأصلية بالصوت والتكبير')}</div>
             <div class="wave-lib-subbtns">
               ${hasDual ? dualPill('student', isEng ? '📖 الطالب SB' : '📖 كتاب التلميذ') + dualPill('activity', isEng ? '📝 الكراس AB' : '📝 التمرينات') : ''}
-              <button type="button" class="wave-lib-pill" data-action="open-offline-books" data-curr-id="${id}" data-stop-propagation="true">⬇️ نزّل هذا الكتاب</button>
+              <button type="button" class="wave-lib-pill" data-action="open-offline-books" data-curr-id="${id}" data-stop-propagation="true" aria-label="نزّل هذا الكتاب — ${escapeHtml(cfg.shortName)}"><span aria-hidden="true">⬇️</span> نزّل هذا الكتاب</button>
             </div>
           </div>
         </div>

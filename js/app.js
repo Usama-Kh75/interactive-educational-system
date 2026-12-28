@@ -1394,6 +1394,9 @@ function checkWhatsNewOnStartup(isFirstVisit = false) {
   if (!lastSeen || compareVersions(targetFeaturesVer, lastSeen) > 0) {
     _whatsNewStartupScheduled = true;
     setTimeout(() => {
+      // نافذة اختيار الصف فوقها فتتجمد، فتظهر «ما الجديد» في التشغيل التالي
+      const welcome = document.getElementById('gradeWelcomeModal');
+      if (welcome && !welcome.classList.contains('hidden')) return;
       const currentLastSeen = lsGet(LAST_SEEN_VERSION_KEY);
       if (!currentLastSeen || compareVersions(targetFeaturesVer, currentLastSeen) > 0) {
         showWhatsNewModal();
