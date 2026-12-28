@@ -1146,7 +1146,7 @@ function runVerification() {
   const fraction = (f, minDen, maxDen) => Array.isArray(f) && int(f[1], minDen, maxDen) && int(f[0], 1, f[1]);
   const labRules = {
     place: (d) => /^\d{1,10}$/.test(d.digits) && int(d.decimals || 0, 0, 3) && d.digits.length > (d.decimals || 0),
-    round: (d) => int(d.value, 0) && int(d.unit, 1) && filled(d.unitLabel),
+    round: (d) => int(d.value, 0) && int(d.unit, 1) && int(d.scale ?? 1, 1) && [d.unit, d.scale ?? 1].every((v) => /^10*$/.test(v)) && filled(d.unitLabel),
     divide: (d) => int(d.dividend, 0, 999999) && int(d.divisor, 1, 99),
     fracbars: (d) => ['+', '-', '−'].includes(d.op) && fraction(d.a, 2, 12) && fraction(d.b, 2, 12)
       && (d.op === '+' || d.a[0] * d.b[1] >= d.b[0] * d.a[1]),

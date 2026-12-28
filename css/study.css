@@ -2817,6 +2817,11 @@ html[data-contrast="high"] .vocab-tab[aria-pressed="true"] {
   unicode-bidi: isolate;
   white-space: nowrap;
 }
+.math-lab-note bdi {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+}
 .math-lab-title {
   margin: 0;
   font-size: 1.05rem;
@@ -2939,7 +2944,7 @@ html[data-contrast="high"] .vocab-tab[aria-pressed="true"] {
   font-size: 1.05rem;
   color: var(--text-primary);
   background: var(--surface);
-  border: 2px solid var(--border-strong);
+  border: 2px solid #64748b;
   border-radius: 10px;
 }
 .ml-error {
@@ -3449,7 +3454,7 @@ html[data-contrast="high"] .vocab-tab[aria-pressed="true"] {
   font-size: 9.5px;
 }
 .ml-protractor .ml-scale.is-read {
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 800;
 }
 .ml-ray {
@@ -3551,7 +3556,7 @@ html[data-contrast="high"] .vocab-tab[aria-pressed="true"] {
   font-weight: 800;
 }
 
-html[data-contrast="high"] .math-lab :is(.ml-btn, .math-lab-note, .ml-input, .ml-quiz) {
+html[data-contrast="high"] .math-lab :is(.ml-btn:not(.is-ok, .is-err, .is-marked), .math-lab-note, .ml-input, .ml-quiz) {
   border-color: var(--text-primary);
 }
 html[data-contrast="high"] .math-lab .ml-btn[aria-pressed="true"] {
@@ -3567,6 +3572,9 @@ html[data-contrast="high"] .math-lab .ml-btn[aria-pressed="true"] {
   }
   .ml-grid-2 {
     gap: 0.2rem;
+  }
+  .ml-grid-2 .ml-step-box {
+    gap: 0.1rem;
   }
   .ml-bar-label {
     flex-basis: 2.6rem;

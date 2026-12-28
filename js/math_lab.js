@@ -303,7 +303,12 @@ window.MathLab = (() => {
     input.maxLength = String(max).length;
     const node = el('label', 'ml-field', `<span>${esc(label)}</span>`);
     node.append(input);
-    return { el: node, input, read: () => (/^\d+$/.test(input.value.trim()) ? Number(input.value.trim()) : NaN) };
+    // لوحة المفاتيح العربية تكتب ٠-٩ (وبعضها ۰-۹)، فتُحوَّل إلى 0-9
+    const read = () => {
+      const text = input.value.trim().replace(/[٠-٩۰-۹]/g, (c) => c.charCodeAt(0) & 15);
+      return /^\d+$/.test(text) ? Number(text) : NaN;
+    };
+    return { el: node, input, read };
   }
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -393,6 +398,21 @@ window.MathLab = (() => {
       }, 600);
     }
 
+    // أثناء سؤال مبني على الرسم لا يتغير الرسم، وإلا صُحّحت الإجابة على قيم لم تعد ظاهرة
+    const lock = (on) => {
+      if (section.classList.contains('is-locked') === on) return;
+      section.classList.toggle('is-locked', on);
+      find('.math-lab-stage').querySelectorAll('[data-delta], .ml-square').forEach((b) => {
+        if (on) b.dataset.was = b.getAttribute('aria-disabled') || 'false';
+        b.setAttribute('aria-disabled', on ? 'true' : b.dataset.was);
+      });
+    };
+    ['click', 'pointerdown', 'keydown'].forEach((type) => find('.math-lab-stage').addEventListener(type, (e) => {
+      if (!section.classList.contains('is-locked') || e.key === 'Tab') return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true));
+
     const lab = {
       section,
       stage: find('.math-lab-stage'),
@@ -401,7 +421,7 @@ window.MathLab = (() => {
       closeQuiz: () => {},
       note(html) {
         noteBox.innerHTML = html;
-        if (!quiet) announce(noteBox);
+        if (!quiet && !section.classList.contains('is-hiding')) announce(noteBox);
       },
       // أزرار أمثلة الكتاب
       examples(list, apply) {
@@ -415,7 +435,7 @@ window.MathLab = (() => {
         lab.clearExample = () => set.select(-1);
       },
       clearExample: () => {},
-      // «جرّب بنفسك»: make تعيد {prompt, options|check, why, hide, done}
+      // «جرّب بنفسك»: make تعيد {prompt, options|check, why, hide, lock, done}
       quiz(make) {
         const opener = button('🎯 جرّب بنفسك', () => ask(), 'ml-primary');
         const panel = el('div', 'ml-quiz');
@@ -426,6 +446,7 @@ window.MathLab = (() => {
         function finish() {
           if (!current) return;
           section.classList.remove('is-hiding');
+          lock(false);
           if (current.done) current.done();
           current = null;
         }
@@ -442,6 +463,10 @@ window.MathLab = (() => {
           current = make();
           const q = current;
           section.classList.toggle('is-hiding', Boolean(q.hide));
+          lock(Boolean(q.hide || q.lock));
+          // إعلان الملاحظة المؤجل قد يكشف الجواب لمستخدم قارئ الشاشة
+          clearTimeout(timer);
+          live.textContent = '';
           opener.hidden = true;
           panel.hidden = false;
           panel.innerHTML = `<p class="ml-question" tabindex="-1">${q.prompt}</p>`;
@@ -466,7 +491,9 @@ window.MathLab = (() => {
             feedback.innerHTML = `<strong>${ok ? '✔ صحيح' : '✖ ليس كذلك'}</strong> <span>${q.why}</span>`;
             next.hidden = false;
             section.classList.remove('is-hiding');
-            announce(feedback);
+            lock(false);
+            // التركيز يقرأ النتيجة، فلا تُعلن مرة ثانية
+            clearTimeout(timer);
             feedback.focus({ preventScroll: true });
           };
           if (q.options) {
@@ -550,8 +577,8 @@ window.MathLab = (() => {
         <table class="${columns.length > 7 ? 'is-dense' : ''}">
           <thead>
             <tr>${groups.map((g) => `${g.id === 'part' ? '<th class="ml-comma" rowspan="2"><span class="sr-only">الفارزة</span></th>' : ''}
-              <th colspan="${g.span}" class="ml-group-${g.id}" dir="rtl">${g.id === 'part' ? 'الأجزاء' : PLACE_GROUPS[g.id]}</th>`).join('')}</tr>
-            <tr>${columns.map((p) => `<th class="ml-group-${p < 0 ? 'part' : Math.floor(p / 3)}" dir="rtl">${p < 0 ? PLACE_NAMES[p].replace('الأجزاء ', '') : PLACE_SHORT[p % 3]}</th>`).join('')}</tr>
+              <th colspan="${g.span}" scope="colgroup" class="ml-group-${g.id}" dir="rtl">${g.id === 'part' ? 'الأجزاء' : PLACE_GROUPS[g.id]}</th>`).join('')}</tr>
+            <tr>${columns.map((p) => `<th scope="col" class="ml-group-${p < 0 ? 'part' : Math.floor(p / 3)}" dir="rtl">${p < 0 ? PLACE_NAMES[p].replace('الأجزاء ', '') : PLACE_SHORT[p % 3]}</th>`).join('')}</tr>
           </thead>
           <tbody>
             ${stepRow(1, '+', 'زد')}
@@ -564,6 +591,7 @@ window.MathLab = (() => {
         update();
       }));
       table.querySelectorAll('[data-delta]').forEach((b) => b.addEventListener('click', () => {
+        if (b.getAttribute('aria-disabled') === 'true') return;
         const i = Number(b.dataset.col);
         selected = i;
         change(i, clamp(digits[i] + Number(b.dataset.delta), 0, 9));
@@ -612,7 +640,8 @@ window.MathLab = (() => {
         };
       }
       // رقم غير الصفر كي تختلف الخيارات
-      if (!digits[i]) digits[i] = randInt(1, 9);
+      const before = digits[i];
+      if (!before) digits[i] = randInt(1, 9);
       marked = i;
       update();
       const d = digits[i];
@@ -625,6 +654,7 @@ window.MathLab = (() => {
         why: `الرقم ${bdi(d)} في مرتبة ${PLACE_NAMES[power(i)]}، فقيمته ${shown(power(i))}.`,
         done: () => {
           marked = -1;
+          if (!before && digits[i] === d) digits[i] = before;
           update();
         }
       };
@@ -639,7 +669,7 @@ window.MathLab = (() => {
     let value;
     let low;
     let step;
-    const places = () => (scale === 1 ? null : Math.max(0, 3 - (String(unit).length - 1)));
+    const places = () => (scale === 1 ? null : Math.max(0, String(scale).length - String(unit).length));
     const end = (v) => fmtScaled(v, scale, places());
     const shown = (v) => fmtScaled(v, scale);
     const X0 = 50;
@@ -650,7 +680,7 @@ window.MathLab = (() => {
     const canvas = svg(360, 130, 'ml-line-svg');
     const art = svgEl('g', {}, canvas);
     const handle = svgEl('g', {}, canvas);
-    svgEl('circle', { r: 22, class: 'ml-hit' }, handle);
+    svgEl('circle', { r: 30, class: 'ml-hit' }, handle);
     svgEl('circle', { r: 8, class: 'ml-dot' }, handle);
     lab.stage.append(goal, canvas);
     const range = slider('حرّك العدد', (v) => move(v));
@@ -779,6 +809,9 @@ window.MathLab = (() => {
       lab.clearExample();
       load({ dividend: a, divisor: b });
     }));
+    form.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') form.querySelector('button').click();
+    });
     lab.controls.append(row('', next, prev, restart, selfToggle), form, error);
 
     for (let d = 0; d <= 9; d++) picker.append(button(String(d), () => tryDigit(d), 'ml-square'));
@@ -947,8 +980,10 @@ window.MathLab = (() => {
     const opChoice = choices([{ label: 'جمع', value: '+' }, { label: 'طرح', value: '−' }], (value) => {
       op = value;
       // الطرح من الأكبر كي لا يكون الناتج سالباً
-      if (op === '−' && a[0] * b[1] < b[0] * a[1]) [a, b] = [b, a];
+      const swap = op === '−' && a[0] * b[1] < b[0] * a[1];
+      if (swap) [a, b] = [b, a];
       changed();
+      if (swap) lab.note(`<p>وضعنا الكسر الأكبر أولاً لنطرح منه الأصغر.</p>${lab.noteBox.innerHTML}`);
     }, 'العملية');
     const allowed = (x, y) => op === '+' || x[0] * y[1] >= y[0] * x[1];
     const part = (label, pair, idx, max, min) => stepper(label, {
@@ -1052,7 +1087,7 @@ window.MathLab = (() => {
       if (d2 === d1) d2++;
       const den = lcm(d1, d2);
       return {
-        prompt: `ما المقام الموحّد للكسرين ${frac(1, d1)} و ${frac(1, d2)}؟`,
+        prompt: `ما أصغر مقام موحّد للكسرين ${frac(1, d1)} و ${frac(1, d2)}؟`,
         options: options(String(den), [d1 + d2, d1 * d2, den * 2, Math.max(d1, d2), den + d1, den + 1].map(String), 4)
           .map((o) => ({ label: bdi(o.label), ok: o.ok })),
         why: `${num(den)} هو أصغر عدد يقبل القسمة على ${num(d1)} وعلى ${num(d2)}.`
@@ -1118,13 +1153,20 @@ window.MathLab = (() => {
       }
       canvas.innerHTML = html;
       canvas.setAttribute('viewBox', '-2 -2 304 304');
-      canvas.setAttribute('aria-label', `مربع مقسّم إلى ${d1} صفوف و ${d2} أعمدة، المشترك ${n1 * n2} من ${d1 * d2}`);
+      const both = layers[0] && layers[1];
+      canvas.setAttribute('aria-label', `مربع عدد صفوفه ${d1} وعدد أعمدته ${d2}، ${both
+        ? `المشترك ${n1 * n2} من ${d1 * d2}`
+        : (layers[0] ? `الملوّن ${n1} من الصفوف` : (layers[1] ? `الملوّن ${n2} من الأعمدة` : 'بلا تلوين'))}`);
       legend.innerHTML = `
         <span><i class="ml-fill-a"></i>الأول ${frac(n1, d1)}</span>
         <span><i class="ml-fill-b"></i>الثاني ${frac(n2, d2)}</span>
-        <span><i class="ml-fill-both">●</i>المشترك</span>`;
+        <span><i class="ml-fill-both" aria-hidden="true">●</i>المشترك</span>`;
       toggles.forEach((t, i) => t.setAttribute('aria-pressed', String(layers[i])));
       steppers.forEach((s) => s.sync());
+      if (!both) {
+        lab.note('<p>أظهر الطبقتين معاً لترى الجزء المشترك، فهو ناتج الضرب.</p>');
+        return;
+      }
       const [sn, sd] = simplify(n1 * n2, d1 * d2);
       const simple = sd === d1 * d2 ? '' : ` = ${sd === 1 ? sn : frac(sn, sd)}`;
       lab.note(`
@@ -1257,7 +1299,7 @@ window.MathLab = (() => {
   };
 
   // ---------- 7. شجرة العوامل ----------
-  const power = (list) => list.map(([p, e]) => (e > 1 ? `${p}<sup>${e}</sup>` : String(p))).join(' × ');
+  const power = (list) => list.map(([p, e]) => (e > 1 ? `${p}<sup aria-hidden="true">${e}</sup><span class="sr-only"> أس ${e}</span>` : String(p))).join(' × ');
 
   models.tree = (lab, data) => {
     let root;
@@ -1435,7 +1477,7 @@ window.MathLab = (() => {
     const art = svgEl('g', {}, canvas);
     const handles = [0, 1, 2, 3].map((i) => {
       const handle = svgEl('g', {}, canvas);
-      svgEl('circle', { r: 22, class: 'ml-hit' }, handle);
+      svgEl('circle', { r: 30, class: 'ml-hit' }, handle);
       svgEl('circle', { r: 7, class: 'ml-dot' }, handle);
       drag(canvas, handle, (x, y) => move(i, [x, y], true));
       return handle;
@@ -1636,7 +1678,7 @@ window.MathLab = (() => {
     const canvas = svg(360, 250, 'ml-triangle');
     const art = svgEl('g', {}, canvas);
     const handle = svgEl('g', {}, canvas);
-    svgEl('circle', { r: 22, class: 'ml-hit' }, handle);
+    svgEl('circle', { r: 30, class: 'ml-hit' }, handle);
     svgEl('circle', { r: 7, class: 'ml-dot' }, handle);
     lab.stage.append(canvas);
     const setter = (fn) => (v) => {
@@ -1726,7 +1768,7 @@ window.MathLab = (() => {
     const face = svgEl('g', {}, canvas);
     const rays = svgEl('g', {}, canvas);
     const handle = svgEl('g', {}, canvas);
-    svgEl('circle', { r: 24, class: 'ml-hit' }, handle);
+    svgEl('circle', { r: 30, class: 'ml-hit' }, handle);
     svgEl('circle', { r: 8, class: 'ml-dot' }, handle);
     const badge = el('p', 'ml-badge');
     lab.stage.append(canvas, badge);
@@ -1823,7 +1865,7 @@ window.MathLab = (() => {
         prompt: 'اقرأ الزاوية المرسومة. كم قياسها؟',
         hide: true,
         options: [right, 180 - right].sort((x, y) => x - y).map((v) => ({ label: bdi(`${v}°`), ok: v === right })),
-        why: `الزاوية ${angleType(right)}، وقياسها ${bdi(`${right}°`)}، ونقرؤه من الصفر الذي على الضلع الثابت.`,
+        why: `هذه ${angleType(right)}، وقياسها ${bdi(`${right}°`)}، ونقرؤه من الصفر الذي على الضلع الثابت.`,
         done: restore
       };
     });
@@ -1892,7 +1934,7 @@ window.MathLab = (() => {
     function update() {
       items.forEach((item) => {
         const { marks, plus, minus } = item.view;
-        marks.innerHTML = `<span aria-hidden="true">${'<b>×</b>'.repeat(item.count)}</span><span class="sr-only">${item.label}: ${item.count}</span>`;
+        marks.innerHTML = `<span aria-hidden="true">${'<b>×</b>'.repeat(item.count)}</span><span class="sr-only">${esc(item.label)}: ${item.count}</span>`;
         setDisabled(plus, item.count >= MAX, minus);
         setDisabled(minus, item.count <= 0, plus);
       });
@@ -1923,7 +1965,7 @@ window.MathLab = (() => {
       const item = pick(items);
       return {
         prompt: `كم إشارة عند ${bdi(esc(item.label))}؟`,
-        hide: false,
+        lock: true,
         options: options(num(item.count), [item.count + 1, item.count + 2, Math.max(0, item.count - 1), item.count + 5].map(num)),
         why: `عدد الإشارات ${num(item.count)}.`
       };

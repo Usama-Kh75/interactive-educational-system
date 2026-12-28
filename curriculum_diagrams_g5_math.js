@@ -734,7 +734,7 @@ window.G5_MATH_DIAGRAMS = [
     title: 'أحذف الأصفار نفسها ثم أقسم',
     category: 'قسمة الأعداد',
     formula: '1000 ÷ 20 = 100 ÷ 2 = 50',
-    summary: 'نحذف عدد الأصفار نفسه من المقسوم ومن المقسوم عليه، فيبقى ناتج القسمة كما هو.',
+    summary: 'نحذف عدد الأصفار نفسه من يمين المقسوم ومن يمين المقسوم عليه، فيبقى ناتج القسمة كما هو.',
     keyPoints: [
       '1000 ÷ 20: أحذف صفراً من كل عدد فتصبح 100 ÷ 2 = 50.',
       '3000 ÷ 1000: أحذف 3 أصفار من كل عدد فتصبح 3 ÷ 1 = 3.',
@@ -1108,12 +1108,12 @@ window.G5_MATH_DIAGRAMS = [
   <text x="31" y="238" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">ب</text>
   <path d="M357 214.5h48L357 134.5Z" fill="#99f6e4" fill-opacity=".8" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M369 214.5L369 202.5L357 202.5" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="425" cy="140" r="4.5" fill="#1e293b"/>
-  <text x="441" y="146" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">ج</text>
-  <path d="M248 214.5h-48L248 134.5Z" fill="#99f6e4" fill-opacity=".8" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M236 214.5L236 202.5L248 202.5" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="407" cy="140" r="4.5" fill="#1e293b"/>
+  <text x="424" y="146" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">ج</text>
+  <path d="M248 214.5h48L248 134.5Z" fill="#99f6e4" fill-opacity=".8" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M260 214.5L260 202.5L248 202.5" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="248" cy="140" r="4.5" fill="#1e293b"/>
-  <text x="264" y="146" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">ج</text>
+  <text x="268" y="146" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">ج</text>
   <path d="M196 176L217 176" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M0 0L-13 -7V7Z" transform="translate(226 176) rotate(0)" fill="#b45309"/>
   <circle cx="248" cy="216" r="4" fill="#1e293b"/>
