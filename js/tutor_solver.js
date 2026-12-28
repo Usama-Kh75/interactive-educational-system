@@ -19,8 +19,11 @@ var TutorSolver = (() => {
   const joinThousands = s => s.replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])/g, (m, p, n) => p + n.replace(/,/g, ''));
   const round = x => Number(x.toPrecision(12));
   const isShort = x => Math.abs(round(x) - Number(round(x).toFixed(4))) < 1e-12;
-  const fmt = x => String(isShort(x) ? Number(round(x).toFixed(4)) : Number(x.toFixed(4)));
-  const eq = x => isShort(x) ? '=' : '≈';
+  // القيم الصغيرة جداً تُعرض بأربعة أرقام معنوية حتى لا تظهر صفراً
+  const fmt = x => x !== 0 && Math.abs(x) < 0.001 && !isShort(x)
+    ? x.toFixed(Math.min(20, 3 - Math.floor(Math.log10(Math.abs(x))))).replace(/0+$/, '')
+    : String(Number((isShort(x) ? round(x) : x).toFixed(4)));
+  const eq = x => Number(fmt(x)) === round(x) ? '=' : '≈';
   const ltr = s => '<span dir="ltr" class="phy-formula">' + s + '</span>';
   const step = (title, body, why) => ({ title, body, why });
 
@@ -44,9 +47,11 @@ var TutorSolver = (() => {
 
   // ---------------- الأعداد النسبية الدقيقة ----------------
   const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+  const LIMIT = 10n ** 300n; // يمنع تجمّد التطبيق بقوى متداخلة
   function R(n, d = 1n) {
     if (d === 0n) throw new Error('DIV0');
     if (d < 0n) { n = -n; d = -d; }
+    if (n > LIMIT || n < -LIMIT || d > LIMIT) throw new Error('BIG');
     const g = gcd(n, d) || 1n;
     return { n: n / g, d: d / g };
   }
@@ -121,7 +126,8 @@ var TutorSolver = (() => {
     const n = iroot(neg ? -x.n : x.n, k), d = iroot(x.d, k);
     if (n !== null && d !== null) return { ...konst(R(neg ? -n : n, d)), approx: a.approx };
     const f = Math.sign(rnum(x)) * Math.pow(Math.abs(rnum(x)), 1 / Number(k));
-    return { ...konst(parseR(Math.abs(f).toFixed(10))), approx: true };
+    const size = parseR(Math.abs(f).toFixed(10));
+    return { ...konst(f < 0 ? rneg(size) : size), approx: true };
   }
 
   function evaluate(source) {
@@ -155,22 +161,24 @@ var TutorSolver = (() => {
       return power();
     }
     function power() {
-      let v = primary();
-      while (tokens[i] === '^') {
-        i++;
-        const sign = tokens[i] === '-' ? (i++, true) : false;
-        const e = primary();
-        v = vpow(v, sign ? vneg(e) : e);
-      }
-      return v;
+      const v = primary();
+      if (tokens[i] !== '^') return v;
+      i++;
+      const sign = tokens[i] === '-' ? (i++, true) : false;
+      const e = primary();
+      if (tokens[i] === '^') throw new Error('SYNTAX'); // a^b^c ملتبسة بلا أقواس
+      return vpow(v, sign ? vneg(e) : e);
     }
     function primary() {
       const t = tokens[i++];
       if (/^\d/.test(t || '')) return konst(parseR(t));
       if (t === 'x' || t === 'y') return { p: [Z, ONE, Z], abs: null, approx: false };
       if (t === '(') { const v = expr(); take(')'); return v; }
-      if (t === '√') return vroot(primary(), 2n);
-      if (t === '∛') return vroot(primary(), 3n);
+      if (t === '√' || t === '∛') {
+        const negative = tokens[i] === '-' ? (i++, true) : false;
+        const inside = primary();
+        return vroot(negative ? vneg(inside) : inside, t === '√' ? 2n : 3n);
+      }
       if (t === '|') {
         inAbs++;
         const v = expr();
@@ -400,6 +408,9 @@ var TutorSolver = (() => {
     const rest = text.replace(QUANTITY, ' ');
     if (/\d/.test(rest)) return refuse('في السؤال رقم بلا وحدة أو بوحدة لا أعرفها. اكتب كل قيمة مع وحدتها (كغم، نيوتن، م/ث، ثانية).');
     if (/عمودي/.test(text) && /قوه|شغل/.test(text)) return refuse('القوة العمودية على اتجاه الحركة لا تنجز شغلاً. تأكد من اتجاه القوة قبل الحساب.');
+    if (list.some(q => q.type === 'force') && (/(?:عكس|ضد) (?:ال)?(?:اتجاه|حرك)|معاكس/.test(text) ||
+        /احتكاك/.test(text) && !/(?:اهمال|مهمل|بدون|بلا|عديم|دون|لا يوجد)[^.]*احتكاك|احتكاك[^.]*مهمل/.test(text)))
+      return refuse('في السؤال قوة تعاكس الحركة، وإشارتها تغيّر الجواب. حدّد القوة المحصلة واتجاهها، ثم اسأل عنها وحدها.');
     if (/القمر|المريخ|الكواكب|كوكب/.test(text) && !list.some(q => q.type === 'accel')) return refuse('أحتاج مقدار تعجيل الجاذبية في ذلك المكان.');
     if (!target && list.length < 2 && !/احسب|اوجد|(?:^|\s)جد\s/.test(text)) return null;
     if (!target) return refuse('ما المطلوب حسابه؟ اذكره بالاسم، مثل «احسب التعجيل».');
@@ -759,13 +770,21 @@ var TutorSolver = (() => {
         step('التعويض', data + ' ← ' + ROLE_NAMES[target] + ' ' + eq(value) + ' ' + fmt(value), 'نعوّض القيم في القانون.')] });
   }
 
+  // الكلمات التي لا تغيّر معنى المعادلة. أي كلمة غيرها (جذر، مربع، ضعف، ميل، جا...) تمنع الحل.
+  const EQUATION_WORDS = /^(?:حل|حلل|حلي|ا?حسب|ا?وجد|جد|عين|ما|هي|هو|كم|قيمه|قيم|مجموعه|الحل|المعادله|معادله|للمعادله|الاتيه|التاليه|الاتي|التالي|اذا|كان|كانت|علما|ان|علمت|حيث|لان|عدد|عددا|حقيقي|حقيقيا|الاعداد|الحقيقيه|في|من|المجهول|المتغير|باستخدام|باستعمال|القانون|العام|التحليل|بالتحليل|تحقق|الناتج|لي|لو|سمحت|رجاء|التي|يحقق|تجعل|يجعل|صحيحه|ممكن|اريد|ارجو|تحل|احل|نحل|لنا|معي|فضلك|رجاءا|شكرا|خطوه|بخطوه|خطوات|بخطوات|بالخطوات|مع|الخطوات|الدرجه|الاولي|الثانيه|التربيعيه|الخطيه|البسيطه|بخطوتين)$/;
+
   function equation(text) {
-    const s = text.replace(/(?<![ء-ي])[سص](?![ء-ي])/g, 'x').replace(/\s*=\s*[؟?]\s*$/, '');
+    const s = text.replace(/(?<![ء-ي])س(?![ء-ي])/g, 'x').replace(/(?<![ء-ي])ص(?![ء-ي])/g, 'y').replace(/\s*=\s*[؟?]\s*$/, '');
     if (!s.includes('=')) return null;
     const runs = s.match(/[\dxy.+\-*×÷/^²³()|√∛=\s]+/g) || [];
     const run = runs.find(r => r.includes('=') && /[xy]/.test(r));
-    if (!run || run.split('=').length !== 2 || (/x/.test(run) && /y/.test(run))) return null;
-    if (runs.some(r => r !== run && /\d/.test(r))) return null;
+    const unclear = () => /(?:^|\s)حل\s/.test(text) ? refuse('اكتب المعادلة وحدها وبمجهول واحد، مثل «حل المعادلة 2x + 3 = 7».') : null;
+    if (!run || run.split('=').length !== 2) return null;
+    if (/x/.test(run) && /y/.test(run)) return unclear();
+    const asked = run.includes('y') ? 'y' : 'x';
+    if (runs.some(r => r !== run && (/\d/.test(r) || (/[xy]/.test(r) && r.replace(/[\s.]/g, '') !== asked)))) return null;
+    const around = s.replace(run, ' ').replace(/(?:في|∈) ?r(?![a-z])/g, ' ').match(/[ء-يa-z]+|[^\sء-يa-z\d،,؛:؟?!.()«»"']/g) || [];
+    if (around.some(t => t !== asked && !EQUATION_WORDS.test(t.replace(/^[فو](?=ما$|كم$|جد$|اوجد$|احسب$|عين$|ان$|هي$|هو$|تحقق$)/, '')))) return unclear();
     const expression = run.trim().replace(/\.+$/, '');
     const [left, right] = expression.split('=');
     const letter = expression.includes('y') ? 'y' : 'x';
@@ -837,13 +856,19 @@ var TutorSolver = (() => {
   }
 
   function arithmetic(text, g5) {
-    let s = spoken(text).replace(/الجذر التربيعي (?:لل|ل)?(?:عدد )?/g, '√').replace(/الجذر التكعيبي (?:لل|ل)?(?:عدد )?/g, '∛')
+    let s = spoken(text).replace(/(الجذر (?:التربيعي|التكعيبي) (?:لل|ل)?(?:عدد )?)(\d+)\s*\/\s*(\d+)/g, '$1($2/$3)').replace(/الجذر التربيعي (?:لل|ل)?(?:عدد )?/g, '√').replace(/الجذر التكعيبي (?:لل|ل)?(?:عدد )?/g, '∛')
       .replace(COMMAND_WORDS, ' ').replace(/(\d)\s*x\s*(?=\d)/g, '$1×').replace(/=\s*[؟?]?\s*$/, '').replace(/[؟?!:،]/g, ' ').replace(/\.\s*$/, '').trim();
     if (!/^[\d\s+\-*×÷/^²³()|√∛.]+$/.test(s) || !/\d/.test(s) || !/[+\-*×÷/^²³√∛]/.test(s.replace(/^-/, ''))) return null;
-    const hasFraction = /\d\s*\/\s*\d/.test(s);
+    const hasFraction = /(?<![\d.])\d+\s*\/\s*\d+(?![\d.])/.test(s);
     const expression = s;
-    s = s.replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '($1+$2/$3)').replace(/(\d+)\s*\/\s*(\d+)/g, '($1/$2)');
+    // الكسر وحدة واحدة ما لم يتصل طرفه بأس أو جذر أو فاصلة عشرية، فتسري عندها أولوية العمليات
+    s = s.replace(/\s*\^\s*/g, '^')
+      .replace(/(?<![\d.^√∛]|\^-)(\d+)\s+(\d+)\s*\/\s*(\d+)(?!\s*[\^²³]|[\d.])/g, '($1+$2/$3)')
+      .replace(/(?<![\d.^√∛]|\^-)(\d+)\s*\/\s*(\d+)(?!\s*[\^²³]|[\d.])/g, '($1/$2)');
     if (/\d\s+\d/.test(s)) return null;
+    const loose = s.replace(/\(\d+\/\d+\)|\(\d+\+\d+\/\d+\)/g, '1');
+    if (/[√∛]\s*[\d.]+\s*\//.test(loose) || /÷[^+\-×*÷()]*\//.test(loose)) return refuse('العبارة تحتمل معنيين. ضع البسط والمقام بين أقواس، مثل «√(16/4)» أو «(√16)/4».');
+    const mixed = /\//.test(loose) || (/[\^²³]/.test(loose) && /[×÷*]/.test(loose));
     const v = evaluate(s);
     if (!isConst(v)) return null;
     const r = v.p[0], number = rnum(r);
@@ -863,6 +888,7 @@ var TutorSolver = (() => {
       rule = (division ? 'عند القسمة على أساس واحد نطرح الأسس: ' : 'عند الضرب في أساس واحد نجمع الأسس: ') +
         ltr(powers[1] + '^(' + m + (division ? ' - ' : ' + ') + n + ')');
     } else if (/\^-/.test(ops)) { key = g5 ? 'power' : 'negative'; topic = 'الأس السالب'; rule = ltr('a^-n = 1 / a^n'); }
+    else if (mixed) { /* تبقى قاعدة ترتيب العمليات */ }
     else if (/\^|[²³]/.test(ops) && !/[+\-]/.test(ops)) { key = 'power'; topic = 'قوانين الأسس'; rule = ltr('(a^m)^n = a^(m×n)'); }
     else if (hasFraction) { key = g5 ? (/[×*]/.test(ops) ? 'fractionMult' : 'fraction') : 'fraction'; topic = 'الكسور الاعتيادية'; rule = 'في الجمع والطرح نوحّد المقامات، ثم نبسّط الناتج.'; }
     else if (g5) {
@@ -930,6 +956,7 @@ var TutorSolver = (() => {
       if (digits) { found = { unit: digits[1], label: digits[1] }; body = text.replace(digits[0], ' '); }
     }
     const nums = body.match(/\d+(?:\.\d+)?/g) || [];
+    if (/(?:^|[^\d])-\s*\d/.test(body)) return refuse('أقرّب الأعداد الموجبة فقط.');
     if (!found) return refuse('إلى أي مرتبة أقرّب؟ مثل «لأقرب مليون» أو «لأقرب جزء من عشرة».');
     if (nums.length !== 1) return refuse('اكتب عدداً واحداً لتقريبه.');
     const x = parseR(nums[0]), unit = parseR(found.unit), q = rdiv(x, unit);
@@ -982,12 +1009,13 @@ var TutorSolver = (() => {
     if (!sources.length || left || sources.some(s => s.unit[0] !== to[0])) return null;
     const total = sources.reduce((sum, s) => radd(sum, rmul(parseR(s.n), R(s.unit[3]))), Z);
     const result = rdiv(total, R(to[3]));
-    const value = round(rnum(result)), line = sources.map(s => s.n + ' ' + s.unit[1]).join(' و ');
+    const exact = !rstr(result).includes('/');
+    const value = round(rnum(result)), shown = (exact ? '= ' + rstr(result) : '≈ ' + fmt(value)) + ' ' + to[1], line = sources.map(s => s.n + ' ' + s.unit[1]).join(' و ');
     return solved({ ...src(true, to[0]), topic: 'تحويل الوحدات', target: 'convert', value, unit: to[1],
       rule: 'عند التحويل إلى وحدة أصغر نضرب، وإلى وحدة أكبر نقسم.',
-      content: '**' + fmt(value) + ' ' + to[1] + '.**\n' + line + ' = ' + fmt(value) + ' ' + to[1],
+      content: '**' + shown.replace(/^= /, '') + '.**\n' + line + ' ' + shown,
       steps: [step('علاقة الوحدات', sources.map(s => '1 ' + s.unit[1] + ' = ' + rstr(R(s.unit[3], to[3])) + ' ' + to[1]).join('، '), 'نحدد كم في الوحدة الواحدة.'),
-        step('التحويل', line + ' = ' + fmt(value) + ' ' + to[1], 'نضرب كل قيمة في معامل تحويلها ثم نجمع.')] });
+        step('التحويل', line + ' ' + shown, 'نضرب كل قيمة في معامل تحويلها ثم نجمع.')] });
   }
 
   function math(query, g5) {
