@@ -953,6 +953,10 @@
   vertical-align: middle;
 }
 
+.phy-formula[dir="rtl"] {
+  direction: rtl !important;
+}
+
 .phy-math-block {
   direction: ltr !important;
   unicode-bidi: isolate !important;
@@ -3577,6 +3581,7 @@ html[data-contrast="high"] .math-lab .ml-btn[aria-pressed="true"] {
     gap: 0.1rem;
   }
   .math-lab .ml-grid-2 .ml-square {
+    padding: 0;
     width: 40px;
     min-width: 40px;
   }

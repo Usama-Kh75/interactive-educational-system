@@ -1579,7 +1579,7 @@ async function openDiagramViewerModal(subjectKey, diagId) {
   const diag = list.find(d => d.id === diagId);
   if (!diag) return;
 
-  if (titleEl) titleEl.innerText = diag.title;
+  if (titleEl) titleEl.innerHTML = isScientificFormulaCurriculum(cfg.currId) ? formatPhysicsMath(escapeHtml(diag.title)) : escapeHtml(diag.title);
   if (subEl) subEl.innerText = `${diag.category} • ${cfg.viewerSubPrefix}`;
 
   currentUnifiedDiagramZoom = 1;
@@ -1593,9 +1593,9 @@ async function openDiagramViewerModal(subjectKey, diagId) {
   }
 
   if (infoWrap) {
-    const useMathFmt = (subjectKey === 'math' || subjectKey === 'physics' || subjectKey === 'chemistry' || subjectKey === 'biology') && typeof formatPhysicsMath === 'function';
+    const useMathFmt = isScientificFormulaCurriculum(cfg.currId) && typeof formatPhysicsMath === 'function';
     const fmtDiag = (s) => useMathFmt ? formatPhysicsMath(s) : s;
-    const isRtlForm = subjectKey !== 'english' && (subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
+    const isRtlForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
       <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
         <strong>${cfg.summaryLabel}</strong> ${fmtDiag(diag.summary)}
@@ -1634,7 +1634,7 @@ function openCustomDiagramViewerModal(diag) {
 
   modal.setAttribute('aria-label', diag.title || cfg.viewerDefaultTitle);
   if (iconEl) iconEl.innerText = cfg.viewerIcon;
-  if (titleEl) titleEl.innerText = diag.title || cfg.viewerDefaultTitle;
+  if (titleEl) titleEl.innerHTML = isScientificFormulaCurriculum(cfg.currId) ? formatPhysicsMath(escapeHtml(diag.title || cfg.viewerDefaultTitle)) : escapeHtml(diag.title || cfg.viewerDefaultTitle);
   if (subEl) {
     subEl.innerText = `${diag.category || 'رسم توضيحي مخصص'} • ${cfg.viewerSubPrefix}`;
     subEl.style.color = cfg.accentColor;
@@ -1652,7 +1652,7 @@ function openCustomDiagramViewerModal(diag) {
 
   if (infoWrap) {
     const fmtDiag = (s) => (typeof formatPhysicsMath === 'function') ? formatPhysicsMath(s) : s;
-    const isRtlCustomForm = subjectKey !== 'english' && (subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
+    const isRtlCustomForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
       ${diag.summary ? `
         <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
@@ -1663,7 +1663,7 @@ function openCustomDiagramViewerModal(diag) {
         <div class="diagram-viewer-formula" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <span style="font-size: 1.1rem;">${cfg.formulaIcon}</span>
           <strong style="font-size: 0.85rem; color: #1d4ed8;">${cfg.formulaLabel}</strong>
-          <span dir="${isRtlCustomForm ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${escapeHtml(diag.formula)}</span>
+          <span dir="${isRtlCustomForm ? 'rtl' : 'ltr'}" style="font-size: 0.85rem; font-weight: 800; color: #1e40af;">${fmtDiag(escapeHtml(diag.formula))}</span>
         </div>
       ` : ''}
       ${(diag.keyPoints && diag.keyPoints.length > 0) ? `
@@ -1837,7 +1837,7 @@ function renderUnifiedDiagramsGrid() {
     </div>
   ` : '';
 
-  const useGridMathFmt = (cfg.key === 'math' || cfg.key === 'physics' || cfg.key === 'chemistry' || cfg.key === 'biology') && typeof formatPhysicsMath === 'function';
+  const useGridMathFmt = isScientificFormulaCurriculum(cfg.currId) && typeof formatPhysicsMath === 'function';
   grid.innerHTML = featuredAnatomyHtml + list.map(diag => `
     <div class="diagram-gallery-card" style="background: white; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
       <div>
@@ -1847,7 +1847,7 @@ function renderUnifiedDiagramsGrid() {
             🔍 تكبير
           </button>
         </div>
-        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; line-height: 1.35;">${diag.title}</h4>
+        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; line-height: 1.35;">${useGridMathFmt ? formatPhysicsMath(diag.title) : diag.title}</h4>
         <div role="button" tabindex="0" aria-label="تكبير وفحص ${escapeHtml(diag.title)}" data-activate-keys="true" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 0.6rem; cursor: pointer;" data-action="open-diagram-viewer" data-subject="${cfg.key}" data-id="${diag.id}" title="انقر لتكبير الرسم">
           ${window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg}
         </div>

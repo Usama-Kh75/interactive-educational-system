@@ -2022,8 +2022,9 @@ function renderRemediationDrawerHTML(item, bundle) {
   const pracPreview = selectRemediationQuestions(bundle, 'practice', item.key);
   const verPreview = selectRemediationQuestions(bundle, 'verify', item.key);
   const canOpenPage = Boolean(bundle.pageInfo && typeof openBookPageModal === 'function');
+  const fmtPart = (p) => isScientificFormulaCurriculum(item.currId) ? formatPhysicsMath(safeDiagEsc(p)) : safeDiagEsc(p);
   const explHtml = bundle.explanationParts.length
-    ? bundle.explanationParts.map((p) => `<p style="margin:0.25rem 0;">${safeDiagEsc(p)}</p>`).join('')
+    ? bundle.explanationParts.map((p) => `<p style="margin:0.25rem 0;">${fmtPart(p)}</p>`).join('')
     : '<p style="margin:0.25rem 0;color:var(--slate-500);">لا يتوفر نص شرح تفصيلي لهذا الدرس في البيانات المحمّلة حالياً.</p>';
 
   return `

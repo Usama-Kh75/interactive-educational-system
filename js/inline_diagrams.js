@@ -96,6 +96,7 @@ window.InlineDiagramEngine = (() => {
   // تعقيم معرفات العناصر الداخلية في SVG لمنع تعارض التدرجات والأسهم عند تكرار الرسوم في الصفحة
   function scopeSvgIds(svgStr) {
     if (!svgStr || typeof svgStr !== 'string') return svgStr || '';
+    if (typeof isolateSvgTextMath === 'function') svgStr = isolateSvgTextMath(svgStr);
     const suffix = `_s${++svgScopeSeq}`;
     const idMap = new Map();
     let out = svgStr.replace(/\bid\s*=\s*(["'])([^"']+)\1/g, (m, q, idVal) => {
@@ -2141,7 +2142,11 @@ window.InlineDiagramEngine = (() => {
         (/[\u0600-\u06FF]{2,}/.test(diagram.formula) && !/[=→⇌]/.test(diagram.formula))
       )
     );
-    const formulaDir = isRtlFormula ? 'rtl' : 'ltr';
+    // في المواد العلمية تُعزل كل معادلة وحدها، والصيغة التي تبدأ بالعربية تُقرأ من اليمين
+    const isSci = ['math', 'physics', 'chemistry', 'biology'].includes(subjectKey) && typeof isolateInlineMathHTML === 'function';
+    const fmtMeta = (s) => isSci ? isolateInlineMathHTML(escHtmlStr(s)) : escHtmlStr(s);
+    const startsArabic = isSci && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diagram.formula || '');
+    const formulaDir = (isRtlFormula || startsArabic) ? 'rtl' : 'ltr';
 
     if (mode === 'report') {
       return `
@@ -2149,12 +2154,12 @@ window.InlineDiagramEngine = (() => {
           <div class="inline-svg-header" style="background: ${meta.bg}; border-bottom-color: ${meta.border};">
             <div class="inline-svg-title-group">
               <span>${meta.icon}</span>
-              <strong style="color: ${meta.dark};">${escHtmlStr(diagram.title)}</strong>
+              <strong style="color: ${meta.dark};">${fmtMeta(diagram.title)}</strong>
             </div>
             <span class="inline-svg-badge" style="background: ${meta.accent}; color: #ffffff;">رسم متجهي SVG</span>
           </div>
           <div class="inline-svg-canvas">${scopedSvg}</div>
-          ${diagram.formula ? `<div class="inline-svg-meta" style="color: ${meta.dark}; background: ${meta.bg};" dir="${formulaDir}">📐 ${escHtmlStr(diagram.formula)}</div>` : ''}
+          ${diagram.formula ? `<div class="inline-svg-meta" style="color: ${meta.dark}; background: ${meta.bg};" dir="${formulaDir}">📐 ${fmtMeta(diagram.formula)}</div>` : ''}
         </div>
       `;
     }
@@ -2178,7 +2183,7 @@ window.InlineDiagramEngine = (() => {
           <div class="inline-svg-title-group">
             <span aria-hidden="true">${meta.icon}</span>
             <div style="min-width: 0;">
-              <div class="inline-svg-title" style="color: ${meta.dark};">${escHtmlStr(diagram.title)}</div>
+              <div class="inline-svg-title" style="color: ${meta.dark};">${fmtMeta(diagram.title)}</div>
               <span class="inline-svg-badge" style="background: ${meta.accent};">${badgeLabel}</span>
             </div>
           </div>
@@ -2198,7 +2203,7 @@ window.InlineDiagramEngine = (() => {
         </div>
         ${diagram.formula ? `
           <div class="inline-svg-meta" style="background: ${meta.bg}; color: ${meta.dark}; border-top-color: ${meta.border};">
-            <strong>${formulaLabel}</strong> <span dir="${formulaDir}" class="phy-formula">${escHtmlStr(diagram.formula)}</span>
+            <strong>${formulaLabel}</strong> <span dir="${formulaDir}" class="phy-formula">${fmtMeta(diagram.formula)}</span>
           </div>
         ` : ''}
       </div>

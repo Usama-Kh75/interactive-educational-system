@@ -1387,7 +1387,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                     <button type="button" class="sol-tutor-simplify-btn" data-action="ask-tutor-exercise" data-chunk-idx="${idx}" data-ex-idx="${exIdx}" data-q-idx="${qIdx}" data-mode="step_by_step">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
                   <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qTrimmed, aTrimmed, { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt }) : (useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed)}</div>
-                  ${focusNote ? `<p class="exercise-focus-note"><strong>قاعدة هذا البند</strong> ${escapeHtml(focusNote)}</p>` : ''}
+                  ${focusNote ? `<p class="exercise-focus-note"><strong>قاعدة هذا البند</strong> ${useMathFmt ? formatPhysicsMath(escapeHtml(focusNote)) : escapeHtml(focusNote)}</p>` : ''}
                   ${inlineSvgHtml}
                 </div>
               </div>
@@ -2947,7 +2947,7 @@ function formatTextHighlights(text, highlightEnglish = true) {
 
 // صورة واحدة بجانب فقرتها؛ النقر يكبّرها
 function buildChunkFigureHtml(fig, currId) {
-  return `<figure class="chunk-fig"><button type="button" class="chunk-fig-btn" data-action="open-figure" data-page="${Number(fig.page) || 1}" data-curr-id="${Number(currId)}" aria-label="${escapeForAttribute('تكبير الصورة: ' + fig.alt)}"><img loading="lazy" decoding="async" width="${Number(fig.w) || 4}" height="${Number(fig.h) || 3}" src="${escapeForAttribute(fig.src)}" alt="${escapeForAttribute(fig.alt)}"></button><figcaption dir="auto">${escapeHtml(fig.caption)}</figcaption></figure>`;
+  return `<figure class="chunk-fig"><button type="button" class="chunk-fig-btn" data-action="open-figure" data-page="${Number(fig.page) || 1}" data-curr-id="${Number(currId)}" aria-label="${escapeForAttribute('تكبير الصورة: ' + fig.alt)}"><img loading="lazy" decoding="async" width="${Number(fig.w) || 4}" height="${Number(fig.h) || 3}" src="${escapeForAttribute(fig.src)}" alt="${escapeForAttribute(fig.alt)}"></button><figcaption dir="auto">${isScientificFormulaCurriculum(currId) ? formatPhysicsMath(escapeHtml(fig.caption)) : escapeHtml(fig.caption)}</figcaption></figure>`;
 }
 
 // يقسم النص بحسب الأسطر: كل سطر له صور يصير صفاً (النص + صوره)، والباقي يبقى كتلاً متصلة
@@ -3091,7 +3091,7 @@ function openFigureDialog(button) {
   const big = dialog.querySelector('img');
   big.src = img.getAttribute('src');
   big.alt = img.alt;
-  dialog.querySelector('p').textContent = caption ? caption.textContent : '';
+  dialog.querySelector('p').replaceChildren(...(caption ? caption.cloneNode(true).childNodes : []));
   dialog.dataset.page = button.dataset.page;
   dialog.dataset.currId = button.dataset.currId;
   figureDialogOpener = button;

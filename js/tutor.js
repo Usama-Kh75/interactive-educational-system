@@ -1075,7 +1075,7 @@ function renderBotResponse(botDiv, content, sources = [], speakText = '', explic
       const next = document.createElement('div');
       next.className = 'tutor-box-block tutor-hint-box';
       next.tabIndex = -1;
-      next.textContent = '💡 التلميح الثاني. ' + meta.nextHint;
+      next.innerHTML = '💡 التلميح الثاني. ' + formatTutorRichText(meta.nextHint);
       revealButton.replaceWith(next);
       next.focus({ preventScroll: true });
       scrollTutorTo(next);
@@ -4165,7 +4165,7 @@ function handleTutorMiniQuizAnswer(quizId, selectedIdx, btnEl) {
     const result = isRight ? '✓ إجابة صحيحة.' : '✗ إجابة غير صحيحة.';
     const answer = isRight ? '' : ' الإجابة الصحيحة هي ' + quiz.options[correctIndex] + '.';
     reveal.classList.toggle('is-wrong', !isRight);
-    reveal.textContent = result + answer + (quiz.explanation ? ' ' + quiz.explanation : '');
+    reveal.innerHTML = formatTutorRichText(result + answer + (quiz.explanation ? ' ' + quiz.explanation : ''));
     scrollTutorTo(reveal);
   }
 }

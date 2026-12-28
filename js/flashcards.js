@@ -1876,7 +1876,7 @@ window.FlashcardsEngine = (() => {
                 ${card.hint ? `
                   <div style="margin-top:0.75rem;">
                     <button type="button" class="btn btn-secondary btn-sm" data-action="fc-toggle-hint" data-stop-propagation="true">💡 ${sess.hintOpen ? 'إخفاء التلميح' : 'إظهار تلميح'}</button>
-                    <div id="fcHintBox" class="fc-hint-box ${sess.hintOpen ? '' : 'hidden'}">${esc(card.hint)}</div>
+                    <div id="fcHintBox" class="fc-hint-box ${sess.hintOpen ? '' : 'hidden'}">${formatCardRichText(card.hint, card.currId)}</div>
                   </div>
                 ` : ''}
               </div>

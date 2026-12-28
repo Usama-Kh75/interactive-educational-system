@@ -1777,9 +1777,6 @@ function formatPhysicsMath(text, options = {}) {
 function isolateInlineMathHTML(htmlText) {
   if (!htmlText || typeof htmlText !== 'string') return htmlText || '';
 
-  const MARK_OPEN = '\uE001';
-  const MARK_CLOSE = '\uE002';
-
   function stripTrailingPunct(s) {
     while (s.length > 0) {
       if (/(?:[=<>≤≥≈±×÷+−\-]\s*)(?:\.{3,}|_{3,})$/.test(s)) break;
@@ -1893,16 +1890,26 @@ function isolateInlineMathHTML(htmlText) {
     return s;
   }
 
+  // «9 - 5» طرح فيُعزل، أما «1 - 6» و«8:40 - 8:50» فمدى يُقرأ من اليمين
+  function hasDescendingMinus(s) {
+    for (const m of s.matchAll(/(?<![\d.,:])(\d[\d,]*(?:\.\d+)?)\s+[-−]\s+(\d[\d,]*(?:\.\d+)?)(?![\d:])/g)) {
+      if (Number(m[1].replace(/,/g, '')) > Number(m[2].replace(/,/g, ''))) return true;
+    }
+    return false;
+  }
+
   function isMathSpan(s) {
-    const clean = s.replace(/[\uE001\uE002]/g, '');
+    const clean = s;
     if (!clean) return false;
-    if (!/[A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉\u1D2C-\u1D6AⁿⁱπθλμηµδΔ∞∅√∛∜¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/.test(clean)) return false;
+    if (!/[□A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉\u1D2C-\u1D6AⁿⁱπθλμηµδΔ∞∅√∛∜¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/.test(clean)) return false;
     if (/[−∣↦%√∛∜⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀₁₂₃₄₅₆₇₈₉\u1D2C-\u1D6Aⁿⁱ¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⁄±×÷·=≠≈≡≤≥<>≪≫^∈∉⊂⊃⊆⊇∪∩∅∞Δπθλμηµδ∠°′″⇒⇐→➔↔⇌↑↓⊥\u0304]/.test(clean)) return true;
     if (/\|[^|\s](?:[^|]*[^|\s])?\|/.test(clean)) return true;
     if (/&(?:lt|gt);/.test(clean)) return true;
     if (/(?:^|[\s(\[{,])[+-]\d/.test(clean)) return true;
+    if (/\d\s*\+\s*\d/.test(clean) || /(?:^|[\s(\[{])\d[\d.,]*\s*[+-]\s*[A-Za-z](?![A-Za-z])/.test(clean)) return true;
+    if (hasDescendingMinus(clean)) return true;
     if (/\(\s*\d+[+-]\s*\)/.test(clean)) return true;
-    if (/[A-Za-z0-9)]\s*\/\s*[A-Za-z0-9(]/.test(clean)) return true;
+    if (/[A-Za-z0-9)]\s*\/\s*-?[A-Za-z0-9(]/.test(clean)) return true;
     if (/[(\[{]\s*[-+A-Za-z0-9.]+\s*,\s*[-+A-Za-z0-9.]+/.test(clean)) return true;
     if (/(?:\d[A-Za-z]|[A-Za-z]\d|\b[A-Za-z]\b\s*[+-]\s*\b[A-Za-z0-9]\b)/.test(clean)) return true;
     if (/\b[A-Z][a-z]?(?:[A-Z][a-z]?)*\s*\+\s*[A-Z][a-z]?(?:[A-Z][a-z]?)*\b/.test(clean)) return true;
@@ -1911,16 +1918,56 @@ function isolateInlineMathHTML(htmlText) {
     return false;
   }
 
+  const SPAN_OPEN = '<span dir="ltr" class="math-ltr">';
+  const SPAN_CLOSE = '</span>';
+
+  // التظليل (نتيجة بحث أو كلمة الحل) قد يقع في وسط المعادلة أو يقطع حدّها. تُعزل المعادلة كاملة من نص
+  // بلا وسوم، ثم يعود كل تظليل إلى موضعه ويُغلق ويُفتح عند حدود العزل كي يبقى تداخل الوسوم سليماً.
   function isolatePlainSegment(seg) {
     if (!seg) return '';
-    // حماية وسوم <mark class="search-hit"> أثناء العزل حتى لا ينكسر التظليل داخل المعادلات
-    const hadMarks = seg.includes('<mark');
-    let work = hadMarks
-      ? seg.replace(/<mark class="search-hit">/g, MARK_OPEN).replace(/<\/mark>/g, MARK_CLOSE)
-      : seg;
+    if (!/<\/?mark\b/i.test(seg)) return isolateLines(seg);
 
+    let plain = '';
+    let last = 0;
+    const marks = [];
+    for (const m of seg.matchAll(/<\/?mark\b[^>]*>/gi)) {
+      plain += seg.slice(last, m.index);
+      last = m.index + m[0].length;
+      marks.push({ at: plain.length, tag: m[0], open: m[0][1] !== '/' });
+    }
+    plain += seg.slice(last);
+
+    const isolated = isolateLines(plain);
+    let out = '';
+    let pos = 0;
+    let next = 0;
+    let openTag = '';
+    const flushMarks = (closingOnly) => {
+      while (next < marks.length && marks[next].at === pos && !(closingOnly && marks[next].open)) {
+        out += marks[next].tag;
+        openTag = marks[next].open ? marks[next].tag : '';
+        next++;
+      }
+    };
+    for (let i = 0; i < isolated.length;) {
+      const boundary = isolated.startsWith(SPAN_OPEN, i) ? SPAN_OPEN : (isolated.startsWith(SPAN_CLOSE, i) ? SPAN_CLOSE : '');
+      if (boundary) {
+        flushMarks(true);
+        out += openTag ? `</mark>${boundary}${openTag}` : boundary;
+        i += boundary.length;
+        continue;
+      }
+      flushMarks(false);
+      out += isolated[i++];
+      pos++;
+    }
+    flushMarks(false);
+    return out.replace(/<mark\b[^>]*><\/mark>/gi, '');
+  }
+
+  function isolateLines(work) {
     const lines = work.split(/(\r?\n)/);
-    const out = lines.map((part, idx) => {
+    return lines.map((part, idx) => {
       if (idx % 2 === 1) return part;
       const lineHasArabic = /[\u0600-\u06FF]/.test(part);
       return part.replace(/[^\u0600-\u06FF\u060C\u061B\u061F]+/g, (match, offset) => {
@@ -1939,21 +1986,19 @@ function isolateInlineMathHTML(htmlText) {
             const subAfterArabic = (chunkAfterArabic && sIdx === subParts.length - 1) || (chunkAfterArabic && sIdx < subParts.length - 1 && /^\s*\(/.test(subParts[sIdx + 1]));
             const trimmed = trimMathRun(sub, offset === 0 && pIdx === 0 && sIdx === 0, subBeforeArabic, subAfterArabic);
             if (!isMathSpan(trimmed)) return sub;
+            // سنوات قبل الميلاد تنازلية لكنها مدى لا طرح
+            if (/^\d+\s*-\s*\d+$/.test(trimmed) && /^\s*ق\s*\.?\s*م/.test(part.slice(endIdx))) return sub;
             const pos = sub.indexOf(trimmed);
             const prefix = sub.slice(0, pos);
             const suffix = sub.slice(pos + trimmed.length);
-            return `${prefix}<span dir="ltr" class="math-ltr">${trimmed}</span>${suffix}`;
+            return `${prefix}${SPAN_OPEN}${trimmed}${SPAN_CLOSE}${suffix}`;
           }).join('');
         }).join('');
       });
     }).join('');
-
-    return hadMarks
-      ? out.replace(/\uE001/g, '<mark class="search-hit">').replace(/\uE002/g, '</mark>')
-      : out;
   }
 
-  // تجنب المساس بالكتل المعزولة مسبقاً أو وسوم HTML (باستثناء <mark class="search-hit"> و <code>)
+  // تجنب المساس بالكتل المعزولة مسبقاً أو وسوم HTML (باستثناء <mark> و <code>)
   const tokenRe = /(<(?:span|div)\b[^>]*\bdir\s*=\s*['"]ltr['"][^>]*>[\s\S]*?<\/(?:span|div)>|<code\b[^>]*>[\s\S]*?<\/code>|<(?!\/?mark\b)(?:\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^>]*)?|!--[\s\S]*?--)>)/gi;
   let result = '';
   let lastIndex = 0;
@@ -1974,6 +2019,20 @@ function isolateInlineMathHTML(htmlText) {
     result += isolatePlainSegment(htmlText.slice(lastIndex));
   }
   return result;
+}
+
+// العزل نفسه لنصوص <text> في الرسوم: SVG لا يقبل span، فتُستعمل محارف العزل (LRI وRLI وPDI)
+function isolateSvgTextMath(svgStr) {
+  return String(svgStr || '').replace(/(<text\b[^>]*>)([^<]+)(<\/text>)/g, (whole, open, content, close) => {
+    if (!/[\u0600-\u06FF]/.test(content) || /[\u2066-\u2069]/.test(content)) return whole;
+    const isolated = isolateInlineMathHTML(content);
+    if (isolated === content) return whole;
+    const marked = isolated.replace(/<span dir="ltr" class="math-ltr">/g, '\u2066').replace(/<\/span>/g, '\u2069');
+    // نص يبدأ بالعربية يُقرأ كله من اليمين، ولو كان اتجاه الرسم LTR
+    const firstLetter = content.match(/[A-Za-z\u0370-\u03FF\u0600-\u06FF]/);
+    const startsArabic = firstLetter && /[\u0600-\u06FF]/.test(firstLetter[0]);
+    return open + (startsArabic ? `\u2067${marked}\u2069` : marked) + close;
+  });
 }
 
 // =========================================================================
@@ -2334,17 +2393,8 @@ function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
   if (!ansStr) return '';
 
   const useMath = Boolean(meta.useMathFmt) && typeof formatPhysicsMath === 'function';
-  const applyMathOutsideMarks = (html) => {
-    if (!useMath) return html;
-    return String(html).split(/(<mark\b[^>]*>[\s\S]*?<\/mark>)/gi).map(seg => {
-      if (!seg) return '';
-      const markM = seg.match(/^<mark\b([^>]*)>([\s\S]*?)<\/mark>$/i);
-      if (markM) {
-        return `<mark${markM[1]}>${formatPhysicsMath(markM[2])}</mark>`;
-      }
-      return formatPhysicsMath(seg);
-    }).join('');
-  };
+  // النص كله دفعة واحدة: تقطيعه عند التظليل كان يعزل كل قطعة وحدها فتنقلب المعادلة
+  const applyMath = (html) => (useMath ? formatPhysicsMath(String(html)) : html);
 
   // إذا كان الجواب يحتوي مسبقاً على وسوم HTML منسقة يدوياً فلا نعبث به
   if (/<[a-z][^>]*>/i.test(ansStr)) {
@@ -2371,10 +2421,10 @@ function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
   };
 
   if (isExcludedTitle && !hasValidBracketFills(ansStr)) {
-    return applyMathOutsideMarks(escapeHtml(ansStr));
+    return applyMath(escapeHtml(ansStr));
   }
   if (!hasBlank && !hasInlineChoice && !hasOptions && !hasWordsBox && !isFillChoiceTitle) {
-    return applyMathOutsideMarks(escapeHtml(ansStr));
+    return applyMath(escapeHtml(ansStr));
   }
 
   const isEn = Boolean(meta.isEnglish);
@@ -2624,12 +2674,12 @@ function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
       const [, qOpen, quotedSentence, qClose, restTail] = quotedM;
       const sentRes = highlightSentenceAgainstQuestion(qStr, quotedSentence);
       const fullHtml = `${renderKeyHtml(rawKeyPart)} ${escapeHtml(arrowSym)} ${escapeHtml(qOpen)}${sentRes.html}${escapeHtml(qClose)}${escapeHtml(restTail)}`;
-      return applyMathOutsideMarks(fullHtml);
+      return applyMath(fullHtml);
     }
     const rightSentRes = highlightSentenceAgainstQuestion(qStr, rawRight);
     if (rightSentRes.changed) {
       const fullHtml = `${renderKeyHtml(rawKeyPart)} ${escapeHtml(arrowSym)} ${rightSentRes.html}`;
-      return applyMathOutsideMarks(fullHtml);
+      return applyMath(fullHtml);
     }
   }
 
@@ -2644,7 +2694,7 @@ function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
     });
     const sentRes = highlightSentenceAgainstQuestion(qStr, fullBody);
     const fullHtml = `${pairsHtml} ${escapeHtml(openLabel)}${sentRes.html}${escapeHtml(closeLabel)}${escapeHtml(tail)}`;
-    return applyMathOutsideMarks(fullHtml);
+    return applyMath(fullHtml);
   }
 
   // الحالة 3: تمارين متعددة الأسطر مرقمة في السؤال والجواب
@@ -2667,7 +2717,7 @@ function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
         return res.html;
       });
       if (anyLineChanged) {
-        return applyMathOutsideMarks(renderedLines.join('\n'));
+        return applyMath(renderedLines.join('\n'));
       }
     }
   }
@@ -2675,7 +2725,7 @@ function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
   // الحالة 4: مواءمة الجملة الواحدة أو النص المعاد كتابته
   const singleRes = highlightSentenceAgainstQuestion(qStr, ansStr);
   if (singleRes.changed) {
-    return applyMathOutsideMarks(singleRes.html);
+    return applyMath(singleRes.html);
   }
 
   // الحالة 5: إبراز الخيار المطابق عند وجود قائمة خيارات (options)
@@ -2700,12 +2750,12 @@ function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
         const rebuiltFirst = escapeHtml(before) + wrapMark(exact) + escapeHtml(after);
         const restLines = ansLines.slice(1).map(l => escapeHtml(l));
         const joined = [rebuiltFirst, ...restLines].join('\n');
-        return applyMathOutsideMarks(joined);
+        return applyMath(joined);
       }
     }
   }
 
-  return applyMathOutsideMarks(escapeHtml(ansStr));
+  return applyMath(escapeHtml(ansStr));
 }
 
 // متغيرات الحالة المشتركة
