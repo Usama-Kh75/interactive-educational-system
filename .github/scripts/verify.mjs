@@ -1198,6 +1198,17 @@ function runVerification() {
           }
         }
         if (![...forms.values()].some((set) => set.size > 1)) problems.push(`sentence ${s.label} has no k with two forms`);
+        // الأزرار تغيّر مجموعة واحدة في كل ضغطة، فكل حالة يجب أن تُبلغ من start هكذا
+        const seen = new Set([m.start]);
+        for (const from of seen) {
+          const a = from.split('|');
+          for (const [key] of states) {
+            if (key.split('|').filter((id, i) => id !== a[i]).length === 1) seen.add(key);
+          }
+        }
+        for (const [key] of states) {
+          if (!seen.has(key)) problems.push(`sentence ${s.label}: state ${key} cannot be reached from start`);
+        }
       });
       return problems;
     },
@@ -1234,9 +1245,10 @@ function runVerification() {
     },
     order: (m) => {
       if (!list(m.items)) return ['needs items'];
-      const same = (a) => [...a].sort().join(' ');
+      // مصفوفة مرتبة لا نص موصول: تقسيم الكلمات نفسه في كل الأجوبة
+      const same = (a) => JSON.stringify([...a].sort());
       const ok = (it) => list(it.answers) && list(it.answers[0], 3)
-        && it.answers.every((a) => Array.isArray(a) && same(a) === same(it.answers[0]));
+        && it.answers.every((a) => Array.isArray(a) && a.every(filled) && same(a) === same(it.answers[0]));
       return m.items.every(ok) ? [] : ['items need 3 or more words, answers being permutations of them'];
     },
     match: (m) => {
@@ -1284,6 +1296,7 @@ function runVerification() {
           if (chunk.sort) {
             const bins = new Set((chunk.sort.bins || []).map((b) => b.id));
             if (!(chunk.sort.items || []).length) fail(`[Aids] ${label}: sort has no items`);
+            if (![undefined, true, false].includes(chunk.sort.words)) fail(`[Aids] ${label}: sort.words must be true or false`);
             for (const item of chunk.sort.items || []) {
               if (chunk.sort.words) {
                 if (!filled(item.name) || !filled(item.why)) fail(`[Aids] ${label}: word sort item needs name and why`);

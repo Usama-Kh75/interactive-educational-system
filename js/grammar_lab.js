@@ -694,7 +694,8 @@ window.GrammarLab = (() => {
       let ok = false;
       let reason;
       if (word.state) {
-        ok = true;
+        // كلمة مكشوفة من نوع آخر ليست جواباً صحيحاً للنوع المختار
+        ok = word.tag === tag;
         reason = `${word.w}: ${tagOf(word.tag).label}. ${word.why}`;
       } else if (word.tag === tag) {
         word.state = 'found';
