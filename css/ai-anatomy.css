@@ -1309,12 +1309,17 @@ html[data-reduced-motion="true"] :is(.anat-flower-bee, .anat-flower-grain, .anat
 .anat-lung-knob-up { animation: anatKnobRelease 1.8s ease-in-out both; }
 .anat-air-in, .anat-air-out { animation: anatAirIn 0.9s ease-in-out infinite; }
 .anat-air-out { animation-name: anatAirOut; }
-.anat-static-rub { animation: anatStaticRub 0.5s ease-in-out 4; }
-.anat-static-hop { animation: anatFlowerMove 1.8s ease-in-out 0.4s both; }
+/* الصوف ينزل فيلامس المسطرة، وتنتقل الشحنات أثناء التلامس: مدة الحركتين واحدة */
+.anat-static-rub { animation: anatStaticRub 2.4s ease-in-out both; }
+.anat-static-hop { animation: anatStaticHop 2.4s ease-in-out both; }
 .anat-static-lift { animation: anatStaticLift 1.6s ease-in 0.3s both; }
 .anat-static-swing { transform: rotate(var(--a)); animation: anatStaticSwing 1.6s ease-in-out both; }
 .anat-circuit-close { transform-box: view-box; transform-origin: 200px 320px; animation: anatCircuitClose 0.7s ease-in both; }
 .anat-circuit-glow { animation: anatCircuitGlow 0.5s ease-in both; }
+/* المصباح والتيار بعد انغلاق المفتاح لا قبله */
+.anat-circuit-step2 .anat-circuit-glow { animation-delay: 0.7s; }
+.anat-circuit-step2 .anat-circuit-bulb { animation: anatCircuitBulb 0.5s ease-in 0.7s both; }
+.anat-circuit-step2 .anat-g5-flow { animation: anatG5Flow 0.7s linear 0.7s infinite, anatCircuitGlow 0.2s ease-in 0.7s both; }
 
 @keyframes anatG5Flow { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
 @keyframes anatG5Beat { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.14); } }
@@ -1326,20 +1331,31 @@ html[data-reduced-motion="true"] :is(.anat-flower-bee, .anat-flower-grain, .anat
 @keyframes anatKnobRelease { from { transform: translateY(0); } to { transform: translateY(-46px); } }
 @keyframes anatAirIn { from { transform: translateY(-8px); } to { transform: translateY(6px); } }
 @keyframes anatAirOut { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
-@keyframes anatStaticRub { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-16px); } 75% { transform: translateX(16px); } }
+@keyframes anatStaticRub {
+  0%, 100% { transform: translate(0, 0); }
+  15%, 82% { transform: translate(0, 42px); }
+  28%, 54% { transform: translate(-16px, 42px); }
+  41%, 68% { transform: translate(16px, 42px); }
+}
+@keyframes anatStaticHop {
+  0% { transform: translate(var(--dx), var(--dy)); }
+  15%, 30% { transform: translate(var(--dx), calc(var(--dy) + 42px)); }
+  75%, 100% { transform: translate(0, 0); }
+}
 @keyframes anatStaticLift { from { transform: translateY(96px); } to { transform: translateY(0); } }
 @keyframes anatStaticSwing { from { transform: rotate(0deg); } to { transform: rotate(var(--a)); } }
 @keyframes anatCircuitClose { from { transform: rotate(-38deg); } to { transform: rotate(0deg); } }
 @keyframes anatCircuitGlow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes anatCircuitBulb { from { fill: #f1f5f9; } }
 
-html[data-reduced-motion="true"] :is(.anat-g5-flow, .anat-g5-beat, .anat-lung-inflate, .anat-lung-deflate, .anat-lung-pull, .anat-lung-release, .anat-lung-knob-down, .anat-lung-knob-up, .anat-air-in, .anat-air-out, .anat-static-rub, .anat-static-hop, .anat-static-lift, .anat-static-swing, .anat-circuit-close, .anat-circuit-glow) {
+html[data-reduced-motion="true"] :is(.anat-g5-flow, .anat-g5-beat, .anat-lung-inflate, .anat-lung-deflate, .anat-lung-pull, .anat-lung-release, .anat-lung-knob-down, .anat-lung-knob-up, .anat-air-in, .anat-air-out, .anat-static-rub, .anat-static-hop, .anat-static-lift, .anat-static-swing, .anat-circuit-close, .anat-circuit-glow, .anat-circuit-bulb) {
   animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .anat-g5-flow, .anat-g5-beat, .anat-lung-inflate, .anat-lung-deflate, .anat-lung-pull, .anat-lung-release,
   .anat-lung-knob-down, .anat-lung-knob-up, .anat-air-in, .anat-air-out, .anat-static-rub, .anat-static-hop,
-  .anat-static-lift, .anat-static-swing, .anat-circuit-close, .anat-circuit-glow {
+  .anat-static-lift, .anat-static-swing, .anat-circuit-close, .anat-circuit-glow, .anat-circuit-bulb {
     animation: none !important;
   }
 }

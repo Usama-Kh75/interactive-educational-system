@@ -341,7 +341,7 @@ window.G5_SCIENCE_DIAGRAMS = [
   <rect x="10" y="10" width="460" height="42" rx="9" fill="#a16207"/>
   <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">كيف يخرج البول؟</text>
   <rect x="10" y="62" width="460" height="380" rx="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
-  <path d="M176 172C196 210 214 250 222 312M304 172C284 210 266 250 258 312" fill="none" stroke="#ca8a04" stroke-width="10" stroke-linecap="round"/>
+  <path d="M140 150C178 172 214 250 222 312M340 150C302 172 266 250 258 312" fill="none" stroke="#ca8a04" stroke-width="10" stroke-linecap="round"/>
   <g transform="translate(140 150) scale(1 1)"><path d="M-10 -72C-66 -78 -74 72 -10 72C22 72 20 30 4 12C-6 2 -6 -4 4 -14C20 -32 22 -70 -10 -72Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/></g>
   <g transform="translate(340 150) scale(-1 1)"><path d="M-10 -72C-66 -78 -74 72 -10 72C22 72 20 30 4 12C-6 2 -6 -4 4 -14C20 -32 22 -70 -10 -72Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/><path d="M-14 -58C-54 -62 -60 58 -14 58C6 56 6 30 -6 14C-14 4 -14 -4 -6 -16C6 -32 6 -56 -14 -58Z" fill="#fecaca"/><g fill="#dc2626"><path d="M-44 -26L-14 -8L-34 -44Z"/><path d="M-50 2L-16 4L-48 -16Z"/><path d="M-44 34L-14 14L-50 16Z"/><path d="M-26 52L-10 24L-42 42Z"/></g></g>
   <path d="M240 296C196 296 184 330 196 358C206 382 274 382 284 358C296 330 284 296 240 296Z" fill="#fde68a" stroke="#a16207" stroke-width="3.5"/><path d="M203 340Q222 332 240 340T277 340C280 366 262 374 240 374S200 366 203 340Z" fill="#facc15"/>
