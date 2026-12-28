@@ -528,7 +528,7 @@ window.FlashcardsEngine = (() => {
             page: fc.page || firstPage,
             source: 'native',
             categoryGroup: 'concepts',
-            sourceLabel: 'بطاقة معتمدة',
+            sourceLabel: 'بطاقة مراجعة',
             front,
             frontSub: '',
             hint: les.title ? `من درس: ${les.title}` : '',

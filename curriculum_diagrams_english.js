@@ -449,7 +449,7 @@ window.ENGLISH_DIAGRAMS = [
   <text x="390" y="166" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">When I finish school,</text>
   <text x="390" y="184" font-size="10.5" font-weight="700" fill="#4338ca" text-anchor="middle">I'm going to study engineering.</text>
   <rect x="285" y="204" width="210" height="64" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="390" y="224" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">تنبيه وزاري مهم جداً:</text>
+  <text x="390" y="224" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">تنبيه مهم جداً للامتحان:</text>
   <text x="390" y="243" font-size="10.2" font-weight="700" fill="#b91c1c" text-anchor="middle">✗ When I will finish (خطأ)</text>
   <text x="390" y="260" font-size="10.2" font-weight="800" fill="#15803d" text-anchor="middle">✓ When I finish (مضارع بسيط)</text>
 
@@ -954,7 +954,7 @@ window.ENGLISH_DIAGRAMS = [
   <text x="142" y="328" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">• Speech marks ("...") للكلام المباشر</text>
   <rect x="36" y="344" width="212" height="42" rx="7" fill="#eef2ff"/>
   <text x="142" y="362" font-size="10" font-weight="800" fill="#3730a3" text-anchor="middle">"You've done well," she said.</text>
-  <text x="142" y="378" font-size="9.5" fill="#475569" text-anchor="middle">نموذج الترقيم الوزاري المعتمد</text>
+  <text x="142" y="378" font-size="9.5" fill="#475569" text-anchor="middle">نموذج الترقيم</text>
 
   <rect x="272" y="170" width="236" height="228" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
   <rect x="272" y="170" width="236" height="30" rx="10" fill="#059669"/>

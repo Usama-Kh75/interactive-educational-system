@@ -90,7 +90,7 @@ function renderDashboardCurriculaQuickBar() {
     const c = s.colors || {};
     const badgeHtml = isActive
       ? `<span style="background: ${c.accent}; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px;">النشط ✓</span>`
-      : `<span style="background: ${c.soft}; color: ${c.accentText}; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">${escapeHtml(s.quickBadge || 'معتمد')}</span>`;
+      : `<span style="background: ${c.soft}; color: ${c.accentText}; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px;">${escapeHtml(s.quickBadge || 'وفق الكتاب')}</span>`;
 
     return `
     <button type="button" aria-pressed="${isActive ? 'true' : 'false'}" class="curr-nav-btn ${s.navBtnClass} ${isActive ? 'active-curr' : ''}" data-action="select-curriculum-dashboard" data-arg="${s.id}" title="تحديد منهج ${escapeHtml(s.shortName)}">
@@ -193,6 +193,7 @@ function renderGradeSwitcherUI() {
 
   const totalLessons = gSubs.reduce((acc, s) => acc + (s.metaLessonsCount || 0), 0);
   const totalRules = gSubs.reduce((acc, s) => acc + (s.metaRulesCount || 0), 0);
+  const totalQuizQuestions = gSubs.reduce((acc, s) => acc + (s.metaQuizQuestionsCount || 0), 0);
   const totalModels = gGroups.reduce((acc, s) => acc + ((s.exams && s.exams.modelsCount) || 0), 0);
   const totalScannedPages = gSubs.filter(s => s.hasScannedPages !== false).reduce((acc, s) => acc + (s.pagesCount || 0) + (s.activityPagesCount || 0), 0);
   const isPilot = Boolean(gradeDef && gradeDef.isPilot);
@@ -201,7 +202,7 @@ function renderGradeSwitcherUI() {
   if (eyebrowText) {
     eyebrowText.textContent = isPilot
       ? `${gradeDef.fullName} • وحدة تجريبية مستقلة (المرحلة العاشرة) • مع حفظ كامل لنتائج الثاني المتوسط`
-      : `المنظومة الرقمية المعتمدة لوزارة التربية العراقية • ${gradeDef ? gradeDef.fullName : 'الصف الثاني المتوسط'} • ${gSubs.length} كتب • ${totalScannedPages.toLocaleString('en-US')} صفحة`;
+      : `نظام تعليمي تفاعلي مبني على كتب وزارة التربية العراقية • ${gradeDef ? gradeDef.fullName : 'الصف الثاني المتوسط'} • ${gSubs.length} كتب • ${totalScannedPages.toLocaleString('en-US')} صفحة`;
   }
 
   const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -209,21 +210,23 @@ function renderGradeSwitcherUI() {
   setTxt('portalStudyTitle', 'بيئة تعليمية');
   setTxt('portalStudyDesc', isPilot
     ? 'الوحدة الأولى التجريبية للعلوم (النباتات والحيوانات) بالتمارين المحلولة والتلميحات والرسوم'
-    : 'المناهج الدراسية المعتمدة، القارئ الصوتي، والمعلم الذكي الموثق');
+    : 'المناهج الدراسية، القارئ الصوتي، والمعلم الذكي الموثق');
   setTxt('portalStudyMiniIcons', gGroups.map(s => s.icon).join(' '));
 
   setTxt('portalGrammarBadge', isPilot ? `${totalRules} مفهوماً • ${gGroups.length} مادة` : `${totalRules} قاعدة • ${gGroups.length} مواد`);
+  setTxt('sectionGrammarPill', `${totalRules} قاعدة • ${gGroups.length} مواد`);
   setTxt('portalGrammarTitle', isPilot ? 'بنك المفاهيم' : 'بنك القواعد');
   setTxt('portalGrammarDesc', isPilot
     ? 'مفاهيم النباتات الزهرية واللازهرية والحيوانات الفقرية واللافقرية مبسّطة ومصنّفة'
     : 'القواعد النحوية، القوانين الفيزيائية، النظريات الرياضية، والمفاهيم');
   setTxt('portalGrammarMiniIcons', isPilot ? '🌱 12 مفهوماً موثقاً للوحدة الأولى' : `💡 ${gGroups.map(s => s.metaRulesCount || 0).join('+')}`);
 
-  setTxt('portalExamsBadge', isPilot ? `${totalModels} نموذج • 24 سؤالاً` : `${totalModels} نموذجاً • 640 سؤالاً`);
+  setTxt('portalExamsBadge', isPilot ? `${totalModels} نموذج • ${totalQuizQuestions} سؤالاً` : `${totalModels} نموذجاً • ${totalQuizQuestions} سؤالاً`);
+  setTxt('sectionExamsPill', `${totalModels} نموذجاً • ${totalQuizQuestions} سؤالاً`);
   setTxt('portalExamsDesc', isPilot
     ? 'نموذج اختبار الوحدة الأولى وحلوله النموذجية مع 24 سؤالاً تفاعلياً مستقلاً'
-    : 'نماذج وزارية وشهرية بالحلول النموذجية واختبارات تدريبية فورية');
-  setTxt('portalExamsMiniIcons', isPilot ? '🏆 معرّفات مستقلة (g5 / 501)' : `🏆 ${totalModels} نموذجاً • 640 سؤالاً`);
+    : 'نماذج تدريبية شاملة وشهرية بالحلول النموذجية واختبارات تدريبية فورية');
+  setTxt('portalExamsMiniIcons', isPilot ? '🏆 معرّفات مستقلة (g5 / 501)' : `🏆 ${totalModels} نموذجاً • ${totalQuizQuestions} سؤالاً`);
 
   setTxt('portalLibraryBadge', totalScannedPages > 0 ? `${gSubs.length} كتب • ${totalScannedPages.toLocaleString('en-US')} صفحة` : '6 لوحات SVG • PDF قريباً');
   setTxt('portalLibraryTitle', isPilot ? 'الرسوم والأطلس' : 'المكتبة الرقمية');
@@ -340,7 +343,7 @@ function renderCurriculumsList() {
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem;">
               <span class="curr-badge" style="background: var(--primary-light); color: var(--primary); font-weight: 800; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 6px;">English for Iraq</span>
-              <span style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ المنهج الوزاري المعتمد • مكتمل 100%</span>
+              <span style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ وفق كتاب الوزارة • مكتمل 100%</span>
               <span style="background: var(--slate-100); color: var(--slate-700); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">الصف: ${engCurr.grade || 'الثاني متوسط'}</span>
             </div>
             <h3 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 0.4rem; color: var(--slate-900); display: flex; align-items: center; gap: 0.5rem;">
@@ -348,7 +351,7 @@ function renderCurriculumsList() {
               <span>${engCurr.name}</span>
             </h3>
             <p style="font-size: 0.86rem; color: var(--slate-600); line-height: 1.65; margin-bottom: 0.85rem;">
-              منهاج تفاعلي متكامل يشمل قراءة نصوص كتاب الطالب وكتاب النشاط بصوت بشري فصيح طبيعي، تتبع الكلمات اللحظي، بنك القواعد النحوية الشامل (43 قاعدة ومفهوماً)، ونماذج الامتحانات الوزارية والشهرية السابقة وحلولها النموذجية مع ميزة الطباعة الورقية والتدريب التفاعلي.
+              منهاج تفاعلي متكامل يشمل قراءة نصوص كتاب الطالب وكتاب النشاط بصوت بشري فصيح طبيعي، تتبع الكلمات اللحظي، بنك القواعد النحوية الشامل (43 قاعدة ومفهوماً)، ونماذج الامتحانات الشاملة والشهرية وحلولها النموذجية مع ميزة الطباعة الورقية والتدريب التفاعلي.
             </p>
             <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
               <span style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 800;">📚 8 وحدات و 76 درساً</span>
@@ -397,7 +400,7 @@ function renderCurriculumsList() {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem;">
-              <span class="curr-badge" style="background: #059669; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">مقرر وزاري معتمد</span>
+              <span class="curr-badge" style="background: #059669; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">وفق كتاب الوزارة</span>
               <span style="background: #ffffff; color: #065f46; border: 1px solid #a7f3d0; padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ المنهج الشامل بجزأيه الأول والثاني • مكتمل 100%</span>
               <span style="background: #ffffff; color: var(--slate-700); border: 1px solid var(--slate-200); padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">الصف: الثاني متوسط</span>
             </div>
@@ -406,7 +409,7 @@ function renderCurriculumsList() {
               <span>مادة اللغة العربية - الصف الثاني المتوسط</span>
             </h3>
             <p style="font-size: 0.88rem; color: #065f46; line-height: 1.65; margin: 0; max-width: 900px;">
-              المنهج الرسمي المعتمد لوزارة التربية العراقية بكامل أجزائه ونصوصه المشكولة بالحركات، متضمناً 20 وحدة دراسية و 80 درساً شاملاً و 272 صفحة أصلية بدقة فائقة 130 DPI، بنك القواعد النحوية والإملائية (18 قاعدة تفصيلية مع الأمثلة والشواهد والإعراب)، والقراءة الصوتية الفصيحة التفاعلية.
+              مبني على كتابي اللغة العربية الصادرين عن وزارة التربية العراقية، بكامل أجزائه ونصوصه المشكولة بالحركات، متضمناً 20 وحدة دراسية و 80 درساً شاملاً و 272 صفحة أصلية بدقة فائقة 130 DPI، بنك القواعد النحوية والإملائية (18 قاعدة تفصيلية مع الأمثلة والشواهد والإعراب)، والقراءة الصوتية الفصيحة التفاعلية.
             </p>
           </div>
 
@@ -425,7 +428,7 @@ function renderCurriculumsList() {
       <div style="padding: 1.5rem 1.75rem; background: #ffffff;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
           <span style="font-size: 0.92rem; font-weight: 900; color: var(--slate-800); display: flex; align-items: center; gap: 0.4rem;">
-            <span>🌿</span> يتفرع المنهج إلى كتابين مقررين معتمدين:
+            <span>🌿</span> يتفرع المنهج إلى كتابين مقررين:
           </span>
           <span style="font-size: 0.78rem; color: var(--slate-500);">اختر الجزء المطلوب لمباشرة قاعة المذاكرة والدروس</span>
         </div>
@@ -568,7 +571,7 @@ function renderCurriculumsList() {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem;">
-              <span class="curr-badge" style="background: #0d9488; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">مقرر وزاري معتمد</span>
+              <span class="curr-badge" style="background: #0d9488; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">وفق كتاب الوزارة</span>
               <span style="background: #ffffff; color: #0f766e; border: 1px solid #99f6e4; padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ المنهج الكامل (6 وحدات) • مكتمل 100%</span>
               <span style="background: #ffffff; color: var(--slate-700); border: 1px solid var(--slate-200); padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">الصف: الثاني متوسط</span>
             </div>
@@ -577,7 +580,7 @@ function renderCurriculumsList() {
               <span>مادة التربية الإسلامية والقرآن الكريم - الصف الثاني المتوسط</span>
             </h3>
             <p style="font-size: 0.88rem; color: #134e4a; line-height: 1.65; margin: 0; max-width: 900px;">
-              المنهج الرسمي المعتمد لوزارة التربية العراقية بكامل نصوصه المشكولة بالحركات وتفاسيره المعتمدة: أحكام التلاوة والمد العارض للسكون، السور الكريمة (النبأ، القيامة، المزمل، الجمعة، والصف)، الأحاديث النبوية الشريفة وأهم ما ترشد إليه، العقيدة والمعجزات، فقه الصلاة والجماعة والليل والآيات والصوم والسجود، السيرة النبوية والتراجم، ومكارم الأخلاق والتهذيب (31 درساً تفاعلياً، 111 مقطعاً، 120 صفحة أصلية، و 15 حكماً وقاعدة فقهية وعقدية).
+              مبني على كتاب التربية الإسلامية الصادر عن وزارة التربية العراقية، بكامل نصوصه المشكولة بالحركات وتفاسيره: أحكام التلاوة والمد العارض للسكون، السور الكريمة (النبأ، القيامة، المزمل، الجمعة، والصف)، الأحاديث النبوية الشريفة وأهم ما ترشد إليه، العقيدة والمعجزات، فقه الصلاة والجماعة والليل والآيات والصوم والسجود، السيرة النبوية والتراجم، ومكارم الأخلاق والتهذيب (31 درساً تفاعلياً، 111 مقطعاً، 120 صفحة أصلية، و 15 حكماً وقاعدة فقهية وعقدية).
             </p>
           </div>
 
@@ -598,7 +601,7 @@ function renderCurriculumsList() {
             <img src="./book_images/islamic/page_1.webp" alt="كتاب التربية الإسلامية" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           </div>
           <div>
-            <div style="font-weight: 900; font-size: 1.05rem; color: #0f766e; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
+            <div style="font-weight: 900; font-size: 1.05rem; color: #0f766e; margin-bottom: 0.25rem;">كتاب الطالب</div>
             <div style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.5;">6 وحدات شاملة متضمنة أحكام التلاوة، السور القرآنية للحفظ والشرح، وبنك الأحكام والبطاقات المفاهيمية.</div>
           </div>
         </div>
@@ -638,7 +641,7 @@ function renderCurriculumsList() {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem;">
-              <span class="curr-badge" style="background: #0284c7; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">مقرر وزاري معتمد</span>
+              <span class="curr-badge" style="background: #0284c7; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">وفق كتاب الوزارة</span>
               <span style="background: #ffffff; color: #0369a1; border: 1px solid #7dd3fc; padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ المنهج الكامل (3 وحدات • 6 فصول) • مكتمل 100%</span>
               <span style="background: #ffffff; color: var(--slate-700); border: 1px solid var(--slate-200); padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">الصف: الثاني متوسط</span>
             </div>
@@ -647,7 +650,7 @@ function renderCurriculumsList() {
               <span>مادة الفيزياء - الصف الثاني المتوسط</span>
             </h3>
             <p style="font-size: 0.88rem; color: #0369a1; line-height: 1.65; margin: 0; max-width: 900px;">
-              المنهج الرسمي المعتمد لوزارة التربية العراقية بكامل فصوله ومسائله وقوانينه: الحركة والقوة، قوانين نيوتن والجاذبية، الشغل والقدرة والطاقة وتحولاتها، الآلات البسيطة والعتلات وكفاءة الآلة، الحركة الموجية وخصائص الصوت والصدى، والضوء وانعكاسه والمرايا وانكسار الضوء والعدسات (20 درساً تفاعلياً، 60 بطاقة تمارين و 259 سؤالاً محلولاً، 88 صفحة أصلية، 15 لوحة SVG، و18 قانوناً فيزيائياً).
+              مبني على كتاب الفيزياء الصادر عن وزارة التربية العراقية، بكامل فصوله ومسائله وقوانينه: الحركة والقوة، قوانين نيوتن والجاذبية، الشغل والقدرة والطاقة وتحولاتها، الآلات البسيطة والعتلات وكفاءة الآلة، الحركة الموجية وخصائص الصوت والصدى، والضوء وانعكاسه والمرايا وانكسار الضوء والعدسات (20 درساً تفاعلياً، 60 بطاقة تمارين و 259 سؤالاً محلولاً، 88 صفحة أصلية، 15 لوحة SVG، و18 قانوناً فيزيائياً).
             </p>
           </div>
 
@@ -668,7 +671,7 @@ function renderCurriculumsList() {
             <img src="./book_images/physics/page_1.webp" alt="كتاب الفيزياء" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           </div>
           <div>
-            <div style="font-weight: 900; font-size: 1.05rem; color: #0369a1; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد</div>
+            <div style="font-weight: 900; font-size: 1.05rem; color: #0369a1; margin-bottom: 0.25rem;">كتاب الطالب</div>
             <div style="font-size: 0.82rem; color: var(--slate-500); font-weight: 700;">3 وحدات دراسية • 6 فصول • 20 درساً تفاعلياً • 60 بطاقة (259 سؤالاً) • 88 صفحة ملونة</div>
             <div style="font-size: 0.76rem; color: #0284c7; font-weight: 800; margin-top: 0.2rem;">إعداد وتطوير: إعداد المهندس أسامة خليل هاشم</div>
           </div>
@@ -706,7 +709,7 @@ function renderCurriculumsList() {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem;">
-              <span class="curr-badge" style="background: #7e22ce; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">مقرر وزاري معتمد</span>
+              <span class="curr-badge" style="background: #7e22ce; color: #ffffff; font-weight: 900; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">وفق كتاب الوزارة</span>
               <span style="background: #ffffff; color: #6b21a8; border: 1px solid #d8b4fe; padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ المنهج الكامل (كتاب موحد • 7 فصول) • مكتمل 100%</span>
               <span style="background: #ffffff; color: #581c87; border: 1px solid #d8b4fe; padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">📐 17 لوحة هندسية وبيانية SVG</span>
               <span style="background: #ffffff; color: var(--slate-700); border: 1px solid var(--slate-200); padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">الصف: الثاني متوسط</span>
@@ -716,7 +719,7 @@ function renderCurriculumsList() {
               <span>مادة الرياضيات - الصف الثاني المتوسط</span>
             </h3>
             <p style="font-size: 0.88rem; color: #6b21a8; line-height: 1.65; margin: 0; max-width: 900px;">
-              المنهج الرسمي المعتمد لوزارة التربية العراقية بكامل فصوله ومسائله ونظرياته: الأعداد النسبية، الأعداد الحقيقية وخواص العمليات، الحدوديات والتحليل الجبري، المعادلات والمتباينات في R، الهندسة والقياس وتطابق المثلثات، الهندسة الإحداثية والميل، والإحصاء والاحتمالات (51 درساً تفاعلياً، 635 سؤالاً محلولاً، 17 لوحة هندسية وبيانية SVG، و22 قانوناً ونظرية ومفهوماً).
+              مبني على كتاب الرياضيات الصادر عن وزارة التربية العراقية، بكامل فصوله ومسائله ونظرياته: الأعداد النسبية، الأعداد الحقيقية وخواص العمليات، الحدوديات والتحليل الجبري، المعادلات والمتباينات في R، الهندسة والقياس وتطابق المثلثات، الهندسة الإحداثية والميل، والإحصاء والاحتمالات (51 درساً تفاعلياً، 635 سؤالاً محلولاً، 17 لوحة هندسية وبيانية SVG، و22 قانوناً ونظرية ومفهوماً).
             </p>
           </div>
 
@@ -737,7 +740,7 @@ function renderCurriculumsList() {
             <img src="./book_images/math/page_1.webp" alt="غلاف كتاب الرياضيات" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-hide-on-error="true">
           </div>
           <div>
-            <div style="font-weight: 900; font-size: 1.05rem; color: #581c87; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد (كتاب موحد • 196 صفحة • 7 فصول)</div>
+            <div style="font-weight: 900; font-size: 1.05rem; color: #581c87; margin-bottom: 0.25rem;">كتاب الطالب (كتاب موحد • 196 صفحة • 7 فصول)</div>
             <div style="font-size: 0.82rem; color: var(--slate-500); font-weight: 700;">4 وحدات كبرى • 7 فصول • 51 درساً تفاعلياً • 17 لوحة SVG • بنك النظريات</div>
             <div style="font-size: 0.76rem; color: #7e22ce; font-weight: 800; margin-top: 0.2rem;">إعداد وتطوير: إعداد المهندس أسامة خليل هاشم</div>
           </div>
@@ -760,7 +763,7 @@ function renderCurriculumsList() {
             🎯 مراجعات الفصول والحلول النموذجية (7 فصول)
           </button>
           <button class="btn btn-secondary" data-action="open-subject-exams" data-curr-id="${mathCardCurr.id}" data-mode="math" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
-            📝 الامتحانات الوزارية
+            📝 الامتحانات
           </button>
         </div>
       </div>
@@ -788,7 +791,7 @@ function renderCurriculumsList() {
         <div style="flex: 1 1 420px; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.6rem;">
-              <span class="badge" style="background: #b45309; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 6px;">مقرر وزاري معتمد • مكتمل 100%</span>
+              <span class="badge" style="background: #b45309; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 6px;">وفق كتاب الوزارة • مكتمل 100%</span>
               <span class="badge" style="background: #ffffff; color: #92400e; border: 1px solid #fde68a; font-size: 0.76rem; font-weight: 800;">🌍 6 فصول كاملة (140 صفحة)</span>
               <span class="badge" style="background: #ffffff; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 800;">💡 أطلس الخرائط وبنك المصطلحات</span>
             </div>
@@ -797,7 +800,7 @@ function renderCurriculumsList() {
               <span>الاجتماعيات - الصف الثاني المتوسط</span>
             </h2>
             <p style="font-size: 0.92rem; color: #92400e; line-height: 1.7; margin: 0 0 1rem; font-weight: 600;">
-              المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الاجتماعيات (الباب الأول: جغرافية العالم العربي الطبيعية والاقتصادية، والباب الثاني: تاريخ العالم العربي وشبه الجزيرة ومكة المكرمة والسيرة النبوية الشريفة في مكة والمدينة) • 6 فصول شاملة، 39 درساً تفاعلياً، 71 بطاقة تمارين و 164 سؤالاً محلولاً، وربط كافة صفحات المحتوى (4–139) وبنك المصطلحات والمفاهيم.
+              مبني على كتاب الاجتماعيات الصادر عن وزارة التربية العراقية (الباب الأول: جغرافية العالم العربي الطبيعية والاقتصادية، والباب الثاني: تاريخ العالم العربي وشبه الجزيرة ومكة المكرمة والسيرة النبوية الشريفة في مكة والمدينة) • 6 فصول شاملة، 39 درساً تفاعلياً، 71 بطاقة تمارين و 164 سؤالاً محلولاً، وربط كافة صفحات المحتوى (4–139) وبنك المصطلحات والمفاهيم.
             </p>
           </div>
 
@@ -828,7 +831,7 @@ function renderCurriculumsList() {
             <span style="font-size: 0.65rem; font-weight: 800; margin-top: 0.2rem;">الاجتماعيات</span>
           </div>
           <div>
-            <div style="font-weight: 900; font-size: 1.05rem; color: #78350f; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد (الباب الأول والباب الثاني)</div>
+            <div style="font-weight: 900; font-size: 1.05rem; color: #78350f; margin-bottom: 0.25rem;">كتاب الطالب (الباب الأول والباب الثاني)</div>
             <div style="font-size: 0.82rem; color: var(--slate-500); font-weight: 700;">بابان رئيسيان • 6 فصول • 39 درساً تفاعلياً • أطلس الخرائط وبنك المصطلحات</div>
             <div style="font-size: 0.76rem; color: #b45309; font-weight: 800; margin-top: 0.2rem;">إعداد وتطوير: إعداد المهندس أسامة خليل هاشم</div>
           </div>
@@ -848,7 +851,7 @@ function renderCurriculumsList() {
             🎯 مراجعات الدروس والفصول (164 سؤالاً)
           </button>
           <button class="btn btn-secondary" data-action="open-subject-exams" data-curr-id="${socCardCurr.id}" data-mode="soc" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
-            📝 الامتحانات الوزارية والشهرية
+            📝 الامتحانات الشاملة والشهرية
           </button>
         </div>
       </div>
@@ -876,7 +879,7 @@ function renderCurriculumsList() {
         <div style="flex: 1 1 420px; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.6rem;">
-              <span class="badge" style="background: #059669; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 6px;">مقرر وزاري معتمد • مكتمل 100%</span>
+              <span class="badge" style="background: #059669; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 6px;">وفق كتاب الوزارة • مكتمل 100%</span>
               <span class="badge" style="background: #ffffff; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 800;">🧪 3 وحدات • 6 فصول (96 صفحة)</span>
               <span class="badge" style="background: #ffffff; color: #047857; border: 1px solid #6ee7b7; font-size: 0.76rem; font-weight: 800;">⚗️ 16 رسماً علمياً متجهياً</span>
             </div>
@@ -885,7 +888,7 @@ function renderCurriculumsList() {
               <span>الكيمياء - الصف الثاني المتوسط</span>
             </h2>
             <p style="font-size: 0.92rem; color: #065f46; line-height: 1.7; margin: 0 0 1rem; font-weight: 600;">
-              المنهج الرسمي المعتمد لوزارة التربية العراقية لكتاب الكيمياء (الوحدة 1: العناصر والترابط الكيميائي، الوحدة 2: التفاعلات الكيميائية والمحاليل، الوحدة 3: الحوامض والقواعد والأملاح) • 6 فصول شاملة، 21 درساً تفاعلياً، 48 بطاقة تمارين و 203 سؤالاً محلولاً، ربط كافة صفحات المحتوى (5–96)، 16 لوحة توضيحية علمية متجهة، وبنك المفاهيم والقواعد الكيميائية.
+              مبني على كتاب الكيمياء الصادر عن وزارة التربية العراقية (الوحدة 1: العناصر والترابط الكيميائي، الوحدة 2: التفاعلات الكيميائية والمحاليل، الوحدة 3: الحوامض والقواعد والأملاح) • 6 فصول شاملة، 21 درساً تفاعلياً، 48 بطاقة تمارين و 203 سؤالاً محلولاً، ربط كافة صفحات المحتوى (5–96)، 16 لوحة توضيحية علمية متجهة، وبنك المفاهيم والقواعد الكيميائية.
             </p>
           </div>
 
@@ -920,7 +923,7 @@ function renderCurriculumsList() {
             <span style="font-size: 0.65rem; font-weight: 800; margin-top: 0.2rem;">الكيمياء</span>
           </div>
           <div>
-            <div style="font-weight: 900; font-size: 1.05rem; color: #064e3b; margin-bottom: 0.25rem;">كتاب الطالب الرسمي المعتمد (الوحدات 1، 2، 3)</div>
+            <div style="font-weight: 900; font-size: 1.05rem; color: #064e3b; margin-bottom: 0.25rem;">كتاب الطالب (الوحدات 1، 2، 3)</div>
             <div style="font-size: 0.82rem; color: var(--slate-500); font-weight: 700;">3 وحدات كبرى • 6 فصول • 21 درساً تفاعلياً • 48 بطاقة (203 سؤالاً) • 16 رسماً متجهياً</div>
             <div style="font-size: 0.76rem; color: #059669; font-weight: 800; margin-top: 0.2rem;">إعداد وتطوير: إعداد المهندس أسامة خليل هاشم</div>
           </div>
@@ -940,7 +943,7 @@ function renderCurriculumsList() {
             🎨 الرسوم التوضيحية (16 لوحة)
           </button>
           <button class="btn btn-secondary" data-action="open-subject-exams" data-curr-id="${chemCardCurr.id}" data-mode="chem" style="background: #ffffff; color: var(--slate-700); border-color: var(--slate-300); font-weight: 800; padding: 0.65rem 1.1rem; font-size: 0.85rem;">
-            📝 الامتحانات الوزارية والشهرية
+            📝 الامتحانات الشاملة والشهرية
           </button>
         </div>
       </div>
@@ -965,12 +968,12 @@ function renderCurriculumsList() {
             <div>
               <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem;">
                 <span class="curr-badge" style="background: #dcfce7; color: #15803d; font-weight: 800; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 6px;">علم الأحياء - الثاني متوسط</span>
-                <span style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ المنهج الوزاري المعتمد • 7 فصول • 21 درساً تفاعلياً</span>
+                <span style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">✅ وفق كتاب الوزارة • 7 فصول • 21 درساً تفاعلياً</span>
                 <span style="background: #e0f2fe; color: #0369a1; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800;">🔬 17 لوحة توضيحية حيوية</span>
               </div>
               <h3 style="font-size: 1.25rem; font-weight: 900; color: #14532d; margin-bottom: 0.4rem;">علم الأحياء - الصف الثاني المتوسط</h3>
               <p style="color: var(--slate-600); font-size: 0.86rem; line-height: 1.6; margin-bottom: 0.75rem;">
-                المنهج الدراسي الرسمي الكامل الصادر عن وزارة التربية العراقية (3 وحدات كبرى، 7 فصول، 21 درساً تفاعلياً، 92 صفحة أصلية مربوطة بالكامل): علم التصنيف وممالك الكائنات الحية الخمس، الكائنات الحية البسيطة (الطليعيات والفطريات والأشنات)، مملكة النباتات (الحزازيات والسرخسيات والبذرية)، مملكة الحيوانات (اللافقريات والفقريات)، والبيئة ومكوناتها ودورات العناصر في الطبيعة ومشكلات التوازن البيئي مع الرسوم التوضيحية المتجهية التفاعلية وبنك المفاهيم والتمارين التفاعلية والحلول النموذجية الشاملة لكافة مراجعات الدروس والفصول.
+                مبني على كتاب علم الأحياء الصادر عن وزارة التربية العراقية (3 وحدات كبرى، 7 فصول، 21 درساً تفاعلياً، 92 صفحة أصلية مربوطة بالكامل): علم التصنيف وممالك الكائنات الحية الخمس، الكائنات الحية البسيطة (الطليعيات والفطريات والأشنات)، مملكة النباتات (الحزازيات والسرخسيات والبذرية)، مملكة الحيوانات (اللافقريات والفقريات)، والبيئة ومكوناتها ودورات العناصر في الطبيعة ومشكلات التوازن البيئي مع الرسوم التوضيحية المتجهية التفاعلية وبنك المفاهيم والتمارين التفاعلية والحلول النموذجية الشاملة لكافة مراجعات الدروس والفصول.
               </p>
             </div>
             <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
@@ -1035,7 +1038,7 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { icon: '📝', label: 'كراس النشاط (127 ص)', action: 'open-digital-library-reader', arg: '3', arg2: '4', arg3: 'activity', title: 'تصفح صفحات كراس النشاط الأصلية' },
       { icon: '🎨', label: 'المخططات والقصص (18 لوحة)', action: 'open-diagrams-gallery', arg: 'english', title: 'فتح أطلس المخططات والبطاقات المتجهية للغة الإنجليزية' },
       { icon: '💡', label: 'القواعد (43)', action: 'switch-tab', arg: 'grammar', title: 'فتح بنك القواعد والوظائف اللغوية' },
-      { icon: '📝', label: 'الامتحانات', action: 'open-past-exams-tab', arg: 'final', title: 'فتح نماذج الامتحانات الوزارية' }
+      { icon: '📝', label: 'الامتحانات', action: 'open-past-exams-tab', arg: 'final', title: 'فتح نماذج الامتحانات' }
     ],
     metrics: [
       { label: 'الوحدات والمحتوى', value: '10 وحدات (100%)' },
@@ -1113,7 +1116,7 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '8', arg2: 'math', title: 'فتح امتحانات الرياضيات' }
     ],
     metrics: [
-      { label: 'الفصول المعتمدة', value: '7 فصول شاملة' },
+      { label: 'الفصول', value: '7 فصول شاملة' },
       { label: 'الدروس التفاعلية', value: '51 درساً شاملاً' },
       { label: 'التمارين والرسوم', value: '635 سؤالاً • 17 لوحة' },
       { label: 'الصفحات الأصلية', value: '196 صفحة مصورة' }
@@ -1128,7 +1131,7 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { icon: '📝', label: 'الامتحانات', action: 'open-subject-exams', arg: '9', arg2: 'soc', title: 'فتح امتحانات الاجتماعيات' }
     ],
     metrics: [
-      { label: 'الفصول المعتمدة', value: '6 فصول (بابان)' },
+      { label: 'الفصول', value: '6 فصول (بابان)' },
       { label: 'الدروس التفاعلية', value: '39 درساً شاملاً' },
       { label: 'المصطلحات والحلول', value: '164 سؤالاً • 13 مصطلحاً' },
       { label: 'الصفحات الأصلية', value: '140 صفحة مصورة' }
@@ -1187,7 +1190,7 @@ const SUBJECT_SHOWCASE_EXTRAS = {
     ],
     metrics: [
       { label: 'الفصول والدروس', value: '10 فصول + المدخل • 70 درساً' },
-      { label: 'الكتابان المعتمدان', value: 'التلميذ 198 ص + التمرينات 54 ص' },
+      { label: 'الكتابان', value: 'التلميذ 198 ص + التمرينات 54 ص' },
       { label: 'الرسوم والقواعد', value: '19 لوحة SVG • 36 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '124 سؤال فصل + 70 تدريباً' }
     ]
@@ -1201,7 +1204,7 @@ const SUBJECT_SHOWCASE_EXTRAS = {
     ],
     metrics: [
       { label: 'الوحدات والدروس', value: '8 وحدات + المدخل والقاموس • 59 درساً' },
-      { label: 'الكتابان المعتمدان', value: 'الطالب 132 ص + النشاط 108 ص' },
+      { label: 'الكتابان', value: 'الطالب 132 ص + النشاط 108 ص' },
       { label: 'المخططات والقواعد', value: '18 لوحة SVG • 32 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '112 سؤال فصل + 59 تدريباً' }
     ]
@@ -1215,7 +1218,7 @@ const SUBJECT_SHOWCASE_EXTRAS = {
     ],
     metrics: [
       { label: 'الموضوعات والدروس', value: '11 موضوعاً + المدخل • 23 درساً' },
-      { label: 'الكتاب المعتمد', value: 'القواعد 84 صفحة (طبعة 17)' },
+      { label: 'الكتاب', value: 'القواعد 84 صفحة (طبعة 17)' },
       { label: 'المخططات والقواعد', value: '16 لوحة SVG • 26 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '118 سؤال فصل + 46 تدريباً' }
     ]
@@ -1344,7 +1347,7 @@ function renderActiveSubjectShowcase() {
     <div class="unified-subject-card" style="--subj-accent: ${cfg.accent}; --subj-dark: ${cfg.accentDark}; --subj-soft: ${cfg.accentSoft}; --subj-border: ${cfg.accentBorder};">
       <div class="unified-subject-header">
         <div class="unified-subject-badges">
-          <span class="unified-badge-official">✅ المنهج الوزاري المعتمد • مكتمل 100%</span>
+          <span class="unified-badge-official">✅ وفق كتاب الوزارة • مكتمل 100%</span>
           <span class="unified-badge-grade">${escapeHtml(cfg.gradeBadge)}</span>
           <span class="unified-badge-meta">${escapeHtml(cfg.metaBadge)}</span>
         </div>

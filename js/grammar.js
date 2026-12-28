@@ -321,7 +321,7 @@ async function renderGrammarRules() {
         <div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
             <span style="background: #eff6ff; color: #1e40af; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #93c5fd;">${escapeHtml(rule.category)}</span>
-            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">قاعدة رياضية معتمدة</span>
+            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">قاعدة رياضية</span>
           </div>
           <h3 style="font-size: 1.05rem; font-weight: 900; color: #1e3a8a; margin-bottom: 0.5rem;">${formatPhysicsMath(escapeHtml(rule.title))}</h3>
           <p style="font-size: 0.84rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.75rem; background: #f8fafc; padding: 0.6rem 0.85rem; border-radius: 8px;">${formatPhysicsMath(escapeHtml(rule.summary))}</p>
@@ -441,7 +441,7 @@ async function renderGrammarRules() {
         <div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
             <span style="background: #f0fdf4; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #86efac;">${rule.category}</span>
-            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">قاعدة علمية معتمدة</span>
+            <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 700;">قاعدة علمية</span>
           </div>
           <h3 style="font-size: 1.05rem; font-weight: 900; color: #14532d; margin-bottom: 0.5rem;">${formatPhysicsMath(rule.title)}</h3>
           <p style="font-size: 0.84rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.75rem; background: #f8fafc; padding: 0.6rem 0.85rem; border-radius: 8px;">
@@ -727,7 +727,7 @@ async function renderGrammarRules() {
           })()}
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; margin-top: 0.4rem;">
-          <span style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700;">الصف الثاني المتوسط • مقرر وزاري</span>
+          <span style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700;">الصف الثاني المتوسط • وفق كتاب الوزارة</span>
           <button class="btn btn-sm btn-secondary" data-action="open-subject-tab" data-arg="9" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; color: #b45309; border-color: #fde68a; font-weight: 700;">
             📖 استعراض في الدروس
           </button>
@@ -790,7 +790,7 @@ async function renderGrammarRules() {
           </div>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--slate-100); padding-top: 0.6rem; margin-top: 0.4rem;">
-          <span style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700;">الصف الثاني المتوسط • مقرر وزاري</span>
+          <span style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700;">الصف الثاني المتوسط • وفق كتاب الوزارة</span>
           <button class="btn btn-sm btn-secondary" data-action="open-subject-tab" data-arg="8" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; color: #7e22ce; border-color: #d8b4fe; font-weight: 700;">
             📖 تطبيق في الدروس
           </button>
@@ -1122,7 +1122,7 @@ async function renderGrammarRules() {
         </p>
 
         <div style="margin-bottom: 0.75rem;">
-          <div style="font-size: 0.75rem; font-weight: 700; color: var(--slate-700); margin-bottom: 0.35rem;">أمثلة معتمدة من الكتاب:</div>
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--slate-700); margin-bottom: 0.35rem;">أمثلة من الكتاب:</div>
           ${rule.examples.map(ex => `
             <div class="grammar-example-item">
               <div>

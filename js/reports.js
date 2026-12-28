@@ -1602,7 +1602,7 @@ window.ReportManager = (() => {
       return `
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">جمهورية العراق • ${getEscaped(getGradeDisplayTitle(targetGradeId))}</div>
+            <div class="report-doc-kicker">النظام التعليمي التفاعلي • ${getEscaped(getGradeDisplayTitle(targetGradeId))}</div>
             <h2>تقرير تقدم الطالب وإنجاز المناهج والاختبارات</h2>
             <div class="report-doc-meta">${buildStudentHeaderMetaHTML()}</div>
           </div>
@@ -1771,7 +1771,7 @@ window.ReportManager = (() => {
       return `
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">جمهورية العراق • ${getEscaped(getGradeDisplayTitle(snap.gradeId))} • متابعة ولي الأمر</div>
+            <div class="report-doc-kicker">النظام التعليمي التفاعلي • ${getEscaped(getGradeDisplayTitle(snap.gradeId))} • متابعة ولي الأمر</div>
             <h2>الملخص الأسبوعي لتقدم الطالب والأنشطة المقترحة</h2>
             <div class="report-doc-meta">${buildGuardianHeaderMetaHTML(snap, hideIdentity)}</div>
           </div>
@@ -1924,13 +1924,13 @@ window.ReportManager = (() => {
     if (type === 'audit') {
       const audit = lastAuditResult;
       if (!audit) {
-        return '<div class="report-empty-note">جارٍ فحص وتدقيق كافة المناهج التسعة...</div>';
+        return '<div class="report-empty-note">جارٍ فحص وتدقيق كافة الكتب التسعة...</div>';
       }
       return `
         <div class="report-doc-header">
           <div>
             <div class="report-doc-kicker">التدقيق المنهجي الحي لمحتوى النظام (${typeof CURRENT_VERSION_LABEL !== 'undefined' ? CURRENT_VERSION_LABEL : 'v6.6.0'})</div>
-            <h2>تقرير مقارنة المناهج التسعة بالمادة المعروضة</h2>
+            <h2>تقرير مقارنة الكتب التسعة بالمادة المعروضة</h2>
             <div class="report-doc-meta"><span><strong>تاريخ الفحص:</strong> ${getEscaped(formatDateAr(audit.generatedAt))}</span></div>
           </div>
           <div class="report-doc-brand">
@@ -2044,7 +2044,7 @@ window.ReportManager = (() => {
             </div>
           </div>
           <div class="report-doc-brand">
-            <div>ملخص الدرس والتمارين المعتمدة</div>
+            <div>ملخص الدرس والتمارين</div>
             <small>${SIGNATURE_TEXT}</small>
           </div>
         </div>
@@ -2157,7 +2157,7 @@ window.ReportManager = (() => {
         })()}
 
         <div class="report-doc-footer">
-          <span>ملخص تعليمي معتمد من كتاب وزارة التربية العراقية</span>
+          <span>ملخص تعليمي مبني على كتاب وزارة التربية العراقية</span>
           <strong>${SIGNATURE_TEXT}</strong>
         </div>
       `;
@@ -2316,7 +2316,7 @@ window.ReportManager = (() => {
         </table>
 
         <div class="report-doc-footer">
-          <span>اختبار منهجي معتمد وفق كتاب وزارة التربية العراقية</span>
+          <span>اختبار منهجي مبني على كتاب وزارة التربية العراقية</span>
           <strong>${SIGNATURE_TEXT}</strong>
         </div>
       `;
@@ -2440,7 +2440,7 @@ window.ReportManager = (() => {
         }).join('') : ''}
 
         <div class="report-doc-footer">
-          <span>مركز الحلول النموذجية المعتمدة • النظام التعليمي التفاعلي</span>
+          <span>مركز الحلول النموذجية • النظام التعليمي التفاعلي</span>
           <strong>${SIGNATURE_TEXT}</strong>
         </div>
       `;
@@ -2466,7 +2466,7 @@ window.ReportManager = (() => {
       return `
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">جمهورية العراق - وزارة التربية • ${getEscaped(exam.stage || '')} • ${getEscaped(exam.subject || '')}</div>
+            <div class="report-doc-kicker">نموذج تدريبي — ليس ورقة امتحان رسمية • ${getEscaped(exam.stage || '')} • ${getEscaped(exam.subject || '')}</div>
             <h2>${getEscaped(exam.title)}</h2>
             <div class="report-doc-meta">
               <span>العام الدراسي: ${getEscaped(exam.year || '')}</span>
@@ -2736,7 +2736,7 @@ window.ReportManager = (() => {
       <div class="cqb-print-sheet">
         <div class="report-doc-header">
           <div>
-            <div class="report-doc-kicker">جمهورية العراق - وزارة التربية • ${getEscaped(getGradeDisplayTitle(typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getGradeIdForCurr(payload.currId) : 'g8'))} • ورقة اختبار مخصصة</div>
+            <div class="report-doc-kicker">نموذج تدريبي — ليس ورقة امتحان رسمية • ${getEscaped(getGradeDisplayTitle(typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getGradeIdForCurr(payload.currId) : 'g8'))} • ورقة اختبار مخصصة</div>
             <h2>${getEscaped(payload.subjectName || '')} — ${getEscaped(payload.chapterTitle || '')}</h2>
             <div class="report-doc-meta">
               <span>عدد الأسئلة: ${questions.length}</span>
@@ -2970,10 +2970,10 @@ window.ReportManager = (() => {
     const titleMap = {
       progress: 'تقرير تقدم الطالب والاختبارات',
       guardian: 'الملخص الأسبوعي لمتابعة ولي الأمر',
-      audit: 'تقرير مقارنة المناهج التسعة بالمادة المعروضة',
-      lesson: 'ملخص الدرس والتمارين المعتمدة',
+      audit: 'تقرير مقارنة الكتب التسعة بالمادة المعروضة',
+      lesson: 'ملخص الدرس والتمارين',
       quiz: 'تقرير نتيجة الاختبار التفاعلي',
-      exam: 'ورقة الامتحان الرسمية',
+      exam: 'ورقة الامتحان التدريبية',
       review: 'دليل مراجعة الفصل والحلول النموذجية'
     };
     const title = titleMap[type] || 'تقرير النظام التعليمي التفاعلي';

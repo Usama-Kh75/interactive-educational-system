@@ -69,7 +69,8 @@ function ensureDefaultEnglishCurriculum() {
       description: meta.description,
       metaChaptersCount: meta.metaChaptersCount,
       metaLessonsCount: meta.metaLessonsCount,
-      metaRulesCount: meta.metaRulesCount
+      metaRulesCount: meta.metaRulesCount,
+      metaQuizQuestionsCount: meta.metaQuizQuestionsCount
     };
 
     const existingIdx = appData.curriculums.findIndex(c => c && Number(c.id) === meta.id);
@@ -406,6 +407,8 @@ function switchTab(tabId, options = {}) {
 
 // تهيئة التطبيق عند بدء التشغيل (إقلاع فوري خفيف بـ 0 ك.ب من ملفات المناهج)
 function initApp() {
+  // يُفحص قبل أي كتابة في التخزين أثناء الإقلاع، وإلا بدت الزيارة الأولى زيارة عائدة
+  const isFirstVisit = isFirstEverVisit();
   audioPlayer.init();
   try {
     const isCustomUserCurr = (c) => c &&
@@ -490,7 +493,7 @@ function initApp() {
     window.addEventListener('hashchange', applyHashRoute);
   }
 
-  checkWhatsNewOnStartup();
+  checkWhatsNewOnStartup(isFirstVisit);
 
   setTimeout(() => {
     checkForSystemUpdate(false);
@@ -596,7 +599,7 @@ async function saveNewCurriculum() {
                 id: l.id,
                 title: l.title,
                 chunks: [
-                  { id: 1, page: 1, heading: l.title, text: `محتوى درس ${escapeHtml(l.title)} المعتمد من ملف ${escapeHtml(fileName)}` }
+                  { id: 1, page: 1, heading: l.title, text: `محتوى درس ${escapeHtml(l.title)} من ملف ${escapeHtml(fileName)}` }
                 ]
               }))
             }));
@@ -1360,11 +1363,22 @@ function toggleWhatsNewHistory() {
   }
 }
 
-function checkWhatsNewOnStartup() {
+// زيارة أولى = لا إصدار مقروء ولا أي بيانات سابقة للتطبيق (بما فيها مفتاح الحالة القديم)
+function isFirstEverVisit() {
+  const store = window.StorageService;
+  if (!store) return false;
+  return store.keys().length === 0 && store.getRaw(LEGACY_STORAGE_KEY) === null;
+}
+
+function checkWhatsNewOnStartup(isFirstVisit = false) {
   if (_whatsNewStartupScheduled) return;
   const targetFeaturesVer = (typeof CURRENT_FEATURES_VERSION !== 'undefined' && CURRENT_FEATURES_VERSION)
     ? CURRENT_FEATURES_VERSION
     : CURRENT_VERSION;
+  if (isFirstVisit) {
+    lsSet(LAST_SEEN_VERSION_KEY, targetFeaturesVer);
+    return;
+  }
   const lastSeen = lsGet(LAST_SEEN_VERSION_KEY);
   if (!lastSeen || compareVersions(targetFeaturesVer, lastSeen) > 0) {
     _whatsNewStartupScheduled = true;

@@ -2162,7 +2162,7 @@ window.InlineDiagramEngine = (() => {
     const gallerySubject = ['english', 'arabic', 'islamic', 'physics', 'math', 'social', 'chemistry', 'biology'].includes(subjectKey)
       ? subjectKey
       : 'math';
-    const badgeLabel = isDynamic ? 'رسم تفاعلي مخصص SVG' : 'لوحة توضيحية معتمدة SVG';
+    const badgeLabel = isDynamic ? 'رسم تفاعلي مخصص SVG' : 'لوحة توضيحية SVG';
     const formulaLabelMap = {
       english: '📘 القاعدة / الصيغة (Formula):',
       arabic: '🖋️ القاعدة النحوية / الإملائية:',

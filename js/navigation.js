@@ -41,8 +41,9 @@
     const lessons = gSubs.reduce((acc, s) => acc + (s.metaLessonsCount || 0), 0);
     const rules = gSubs.reduce((acc, s) => acc + (s.metaRulesCount || 0), 0);
     const models = gGroups.reduce((acc, s) => acc + ((s.exams && s.exams.modelsCount) || 0), 0);
+    const quizQuestions = gSubs.reduce((acc, s) => acc + (s.metaQuizQuestionsCount || 0), 0);
     const scannedPages = gSubs.filter(s => s.hasScannedPages !== false).reduce((acc, s) => acc + (s.pagesCount || 0) + (s.activityPagesCount || 0), 0);
-    const isPilotGrade = gId === 'g5';
+    const isPilotGrade = Boolean(typeof GradeRegistry !== 'undefined' && GradeRegistry.getById(gId)?.isPilot);
 
     return {
       study: {
@@ -71,7 +72,7 @@
         id: 'exams',
         title: 'مركز الامتحانات',
         shortTitle: 'الامتحانات والتدريب',
-        badge: isPilotGrade ? `${models} نموذج • 24 سؤالاً` : `${models} نموذجاً • 640 سؤالاً`,
+        badge: `${models} نموذجاً • ${quizQuestions} سؤالاً`,
         img: './book_images/atmosphere_exam.webp',
         accent: '#d97706',
         icon: '📝',

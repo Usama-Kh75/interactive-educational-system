@@ -758,7 +758,7 @@ window.ARABIC_DIAGRAMS = [
   <!-- Kila & Kilta Comparison -->
   <rect x="26" y="274" width="728" height="118" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.6"/>
   <rect x="26" y="274" width="728" height="30" rx="10" fill="#047857"/>
-  <text x="390" y="294" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">الفرق الإعرابي الدقيق في «كلا وكلتا» (من أهم أسئلة الامتحان الوزاري)</text>
+  <text x="390" y="294" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">الفرق الإعرابي الدقيق في «كلا وكلتا» (من أهم أسئلة الامتحان)</text>
   <rect x="396" y="314" width="342" height="66" rx="8" fill="#f0fdf4" stroke="#86efac"/>
   <text x="726" y="336" font-size="11.5" font-weight="bold" fill="#14532d" text-anchor="end">1. إذا أضيفتا إلى ضمير (كلاهما، كلتاهما):</text>
   <text x="726" y="356" font-size="10.5" fill="#15803d" text-anchor="end">تُعربان إعراب المثنى (بالألف رفعاً وبالياء نصباً وجراً)</text>

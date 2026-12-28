@@ -44,7 +44,9 @@ async function ensureQuizzesReady(reqToken) {
   if (CurriculumLoader.isQuizzesLoaded()) return true;
   const container = document.getElementById('quizQuestionsContainer');
   if (container) {
-    container.innerHTML = CurriculumLoader.renderLoadingHTML('بنك الاختبارات التفاعلية (640 سؤالاً)');
+    const gradeQuestions = SubjectRegistry.forGrade(GradeRegistry.getActiveId())
+      .reduce((acc, s) => acc + (s.metaQuizQuestionsCount || 0), 0);
+    container.innerHTML = CurriculumLoader.renderLoadingHTML(`بنك الاختبارات التفاعلية (${gradeQuestions} سؤالاً)`);
   }
   const ok = await CurriculumLoader.ensureQuizzesLoaded();
   if (reqToken !== quizLoadToken) return false;
@@ -362,7 +364,7 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
   // تحديث العناوين
   const subtitle = document.getElementById('examSubtitle');
   if (subtitle) {
-    subtitle.innerHTML = `<strong>${escapeHtml(currentQuizMeta.subjectName)}:</strong> ${escapeHtml(currentQuizMeta.title)} (${currentQuizQuestions.length} أسئلة منهجية معتمدة)`;
+    subtitle.innerHTML = `<strong>${escapeHtml(currentQuizMeta.subjectName)}:</strong> ${escapeHtml(currentQuizMeta.title)} (${currentQuizQuestions.length} أسئلة منهجية)`;
   }
 
   // إخفاء بطاقة النتيجة وتحليل المواضيع وإظهار زر الإرسال
@@ -462,7 +464,7 @@ function renderQuizQuestions() {
       </div>
 
       <div id="explanation-${q.id}" class="hidden" style="margin-top: 0.85rem; padding: 0.75rem 1rem; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.82rem; color: var(--slate-700); direction: ${textDir}; text-align: ${textAlign}; line-height: 1.65; box-shadow: var(--shadow-sm);">
-        <strong style="color: var(--primary);">💡 التفسير والشرح النموذجي: </strong><span>${fmtQuiz(q.explanation || 'إجابة منهجية معتمدة وفق كتاب وزارة التربية العراقية.')}</span>
+        <strong style="color: var(--primary);">💡 التفسير والشرح النموذجي: </strong><span>${fmtQuiz(q.explanation || 'إجابة مبنية على كتاب وزارة التربية العراقية.')}</span>
         ${(() => {
           if (!window.InlineDiagramEngine || !window.InlineDiagramEngine.hasSubjectSupport(currId)) return '';
           // معاملات المتباينات ومتجهات الانسحاب قد تُفسَّر آلياً كنقاط للرسم.

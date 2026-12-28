@@ -6,7 +6,7 @@
 const PAST_EXAMS_DATABASE = {
   final: {
     id: 'final',
-    title: 'الامتحان الوزاري النهائي الشامل للكورس الثاني ونهاية العام (Final Comprehensive Examination)',
+    title: 'نموذج تدريبي شامل للكورس الثاني ونهاية العام (Final Comprehensive Examination)',
     stage: 'الصف الثاني متوسط (Second Intermediate)',
     subject: 'اللغة الإنجليزية (English for Iraq - Units 5 to 8)',
     year: '2025 - 2026',
@@ -168,7 +168,7 @@ const PAST_EXAMS_DATABASE = {
           'Topic B: Write a paragraph of about 60-80 words on "My dream job and future career". Mention what job you want to do, why, which school subjects you need, and what you plan to do after high school.'
         ],
         solution: `
-          <strong>نموذج موضوع الإنشاء المعتمد (20 درجة):</strong><br>
+          <strong>نموذج موضوع الإنشاء (20 درجة):</strong><br>
           <strong>Topic A: Keeping Our Environment and Rivers Clean:</strong><br>
           <div style="direction: ltr; text-align: left; background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 0.5rem;">
             Protecting our environment is everyone's responsibility in Iraq. First, we must keep the Tigris and Euphrates rivers clean. Do not throw plastic bottles or rubbish into the water because pollution harms fish and human health. Second, we should plant green belts around towns to stop the moving desert. Finally, we can recycle materials at home, such as plastic bottles and paper. If we work together, our beloved country will stay green, healthy, and beautiful.
@@ -190,7 +190,7 @@ const PAST_EXAMS_DATABASE = {
     time: 'ساعتان ونصف (2.5 Hours)',
     totalMarks: '100 درجة (100 Marks)',
     notes: 'ملاحظة: أجب عن جميع الأسئلة الآتية. Note: Answer all the following questions.',
-    badge: '🌟 النموذج الوزاري الشامل',
+    badge: '🌟 النموذج التدريبي الشامل',
     questions: [
       {
         id: 'my_q1',
@@ -451,7 +451,7 @@ const PAST_EXAMS_DATABASE = {
         passage: null,
         items: ['Write about: What happened, when, where, and how you felt.'],
         solution: `
-          <strong>نموذج الإنشاء المعتمد (10 درجات):</strong><br>
+          <strong>نموذج الإنشاء (10 درجات):</strong><br>
           <div style="direction: ltr; text-align: left; background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
             One day last month, I arrived at school in a rush. When I entered the classroom and took off my jacket, all my friends began laughing. I looked down and realised I was wearing one black shoe and one brown shoe! I felt so embarrassed, but soon I laughed with my friends too.
           </div>
@@ -542,7 +542,7 @@ const PAST_EXAMS_DATABASE = {
         passage: null,
         items: ['Include advice about exercise, food, water, and sleep.'],
         solution: `
-          <strong>نموذج الإنشاء المعتمد (10 درجات):</strong><br>
+          <strong>نموذج الإنشاء (10 درجات):</strong><br>
           <div style="direction: ltr; text-align: left; background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
             To keep your body fit and healthy, you should exercise for half an hour every day. Also, eat healthy foods like fresh fruit, vegetables, and fish, and avoid eating too many sweets or fatty foods. Do not forget to drink eight glasses of water daily and sleep well at night.
           </div>
@@ -633,7 +633,7 @@ const PAST_EXAMS_DATABASE = {
         passage: null,
         items: ['Mention: Name of sport, why you like it, where you play it, and who you play with.'],
         solution: `
-          <strong>نموذج الإنشاء المعتمد (10 درجات):</strong><br>
+          <strong>نموذج الإنشاء (10 درجات):</strong><br>
           <div style="direction: ltr; text-align: left; background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
             My favourite sport is football because it is exciting and keeps me fit and healthy. I play it twice a week at the school playground with my friends. Football teaches us teamwork and cooperation. My favourite team is the Iraqi national team, and I dream of becoming a famous player one day.
           </div>
@@ -770,7 +770,7 @@ async function setExamSubjectMode(mode, userExplicit = true, targetExamId = null
       filterContainer.innerHTML = '<span style="font-size: 0.8rem; color: var(--slate-500); font-weight: 700;">جارٍ تحميل نماذج المادة...</span>';
     }
     if (printArea) {
-      printArea.innerHTML = CurriculumLoader.renderLoadingHTML('نماذج الامتحانات الرسمية للمادة');
+      printArea.innerHTML = CurriculumLoader.renderLoadingHTML('نماذج الامتحانات للمادة');
     }
     const ok = await CurriculumLoader.ensureCurriculumLoaded(mappedCurrId, { includeDiagrams: needsDiagrams });
     if (reqToken !== examsRenderToken) return;
@@ -890,7 +890,7 @@ function renderPastExam(examId) {
     <!-- الترويسة الرسمية لورقة الامتحان -->
     <div class="exam-official-header">
       <div>
-        <div style="font-size: 0.85rem; font-weight: 800; color: var(--slate-800);">جمهورية العراق - وزارة التربية</div>
+        <div style="font-size: 0.85rem; font-weight: 800; color: var(--slate-800);">نموذج تدريبي — ليس ورقة امتحان رسمية</div>
         <div style="font-size: 0.8rem; color: var(--slate-600);">${exam.stage} • ${exam.subject}</div>
       </div>
       <div style="text-align: center;">
@@ -994,7 +994,7 @@ function renderPastExam(examId) {
           <!-- صندوق الحل النموذجي المفصل -->
           <div class="exam-model-answer-box hidden" id="solBox_${q.id}" style="direction: ${textDir}; text-align: ${textAlign};">
             <div style="font-weight: 800; margin-bottom: 0.45rem; color: #15803d; display: flex; align-items: center; gap: 0.4rem;">
-              <span>💡</span> الجواب النموذجي المعتمد وتوزيع الدرجات الوزارية:
+              <span>💡</span> الجواب النموذجي وتوزيع الدرجات المقترح:
             </div>
             <div style="font-size: 0.88rem; line-height: 1.8; color: #166534;">
               ${fmtExam(q.answer || q.solution || '')}
@@ -1012,7 +1012,7 @@ function renderPastExam(examId) {
     </div>
 
     <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--slate-200); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--slate-500); flex-wrap: wrap; gap: 0.5rem;">
-      <div>✨ تمنياتنا لجميع طلبتنا الأعزاء بالنجاح والتفوق الباهر في الامتحانات الوزارية</div>
+      <div>✨ تمنياتنا لجميع طلبتنا الأعزاء بالنجاح والتفوق الباهر في الامتحانات</div>
       <div style="font-weight: 700; color: var(--primary);">النظام التعليمي التفاعلي • إعداد المهندس أسامة خليل هاشم</div>
     </div>
   `;

@@ -620,7 +620,7 @@ async function renderStudyView() {
       item.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 0.35rem;">
           <span>${lesTitleHtml}</span>
-          ${isReviewLes ? '<span style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-size: 0.62rem; font-weight: 800; padding: 0.1rem 0.35rem; border-radius: 4px; white-space: nowrap; flex-shrink: 0;">🎯 حلول معتمدة</span>' : ''}
+          ${isReviewLes ? '<span style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-size: 0.62rem; font-weight: 800; padding: 0.1rem 0.35rem; border-radius: 4px; white-space: nowrap; flex-shrink: 0;">🎯 حلول نموذجية</span>' : ''}
         </div>
         ${pageMetaHtml}
       `;
@@ -1088,7 +1088,7 @@ async function renderCurrentLessonContent(currId, chapters) {
     anatomyHostEl.classList.add('hidden');
   }
 
-  if (countBadge) countBadge.innerText = `${chunks.length} مقاطع معتمدة`;
+  if (countBadge) countBadge.innerText = `${chunks.length} مقاطع`;
   chunksContainer.innerHTML = '';
 
   if (chunks.length === 0) {
@@ -1149,8 +1149,8 @@ async function renderCurrentLessonContent(currId, chapters) {
       const useMathFmt = useSciMathFmt;
       if (isActivity) {
         const abBannerLbl = isEnCurr
-          ? 'تمارين كتاب النشاط الرسمية والحلول النموذجية المعتمدة'
-          : 'تمارين كتاب التمرينات الرسمي والحلول النموذجية المعتمدة';
+          ? 'تمارين كتاب النشاط الرسمية والحلول النموذجية'
+          : 'تمارين كتاب التمرينات الرسمي والحلول النموذجية';
         bannerHtml = `
           <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: #e6fffa; border: 1px solid #b2f5ea; padding: 0.45rem 0.75rem; border-radius: 8px;">
             <span style="font-size: 0.82rem; font-weight: 800; color: #0d9488;">
@@ -1166,10 +1166,10 @@ async function renderCurrentLessonContent(currId, chapters) {
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #a7f3d0; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(5,150,105,0.08);">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.88rem; font-weight: 800; color: #065f46; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <span>${isArP2 ? '📗' : '📙'}</span> تمرينات ومراجعة الوحدة والحلول النموذجية المعتمدة (اللغة العربية - ${isArP2 ? 'الجزء الثاني' : 'الجزء الأول'})
+                <span>${isArP2 ? '📗' : '📙'}</span> تمرينات ومراجعة الوحدة والحلول النموذجية (اللغة العربية - ${isArP2 ? 'الجزء الثاني' : 'الجزء الأول'})
               </span>
               <span class="badge" style="background: ${isArP2 ? '#047857' : '#059669'}; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
-                ✨ حل نموذجي وزاري معتمد
+                ✨ حل نموذجي
               </span>
             </div>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: ${isArP2 ? '#047857' : '#059669'}; border: 1px solid #a7f3d0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1182,10 +1182,10 @@ async function renderCurrentLessonContent(currId, chapters) {
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1.5px solid #93c5fd; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(37,99,235,0.08);">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.88rem; font-weight: 800; color: #1e3a8a; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <span>📐</span> ${isReviewChunk ? 'مراجعة واختبار الفصل والحلول النموذجية المعتمدة (رياضيات الخامس الابتدائي)' : 'تمارين الدرس والحلول النموذجية المعتمدة (أتأكد • أتحدث • أحل • أفكر • أكتب)'}
+                <span>📐</span> ${isReviewChunk ? 'مراجعة واختبار الفصل والحلول النموذجية (رياضيات الخامس الابتدائي)' : 'تمارين الدرس والحلول النموذجية (أتأكد • أتحدث • أحل • أفكر • أكتب)'}
               </span>
               <span class="badge" style="background: #2563eb; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
-                ✨ حل نموذجي وزاري معتمد
+                ✨ حل نموذجي
               </span>
             </div>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #1d4ed8; border: 1px solid #93c5fd; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1198,10 +1198,10 @@ async function renderCurrentLessonContent(currId, chapters) {
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 1.5px solid #d8b4fe; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(126,34,206,0.08);">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.88rem; font-weight: 800; color: #581c87; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <span>📐</span> ${isReviewChunk ? 'مراجعة واختبار الفصل والحلول النموذجية المعتمدة (الرياضيات)' : 'تمارين الدرس والحلول النموذجية المعتمدة (تأكد من فهمك • تدرب • مسائل حياتية • فكّر)'}
+                <span>📐</span> ${isReviewChunk ? 'مراجعة واختبار الفصل والحلول النموذجية (الرياضيات)' : 'تمارين الدرس والحلول النموذجية (تأكد من فهمك • تدرب • مسائل حياتية • فكّر)'}
               </span>
               <span class="badge" style="background: #7e22ce; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
-                ✨ حل نموذجي وزاري معتمد
+                ✨ حل نموذجي
               </span>
             </div>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #7e22ce; border: 1px solid #d8b4fe; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1214,10 +1214,10 @@ async function renderCurrentLessonContent(currId, chapters) {
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #fde68a; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(180,83,9,0.08);">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.88rem; font-weight: 800; color: #78350f; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <span>🌍</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية المعتمدة (الاجتماعيات)' : 'مراجعة الدرس والأنشطة الصفية والحلول النموذجية المعتمدة (الاجتماعيات)'}
+                <span>🌍</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية (الاجتماعيات)' : 'مراجعة الدرس والأنشطة الصفية والحلول النموذجية (الاجتماعيات)'}
               </span>
               <span class="badge" style="background: #b45309; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
-                ✨ حل نموذجي وزاري معتمد
+                ✨ حل نموذجي
               </span>
             </div>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #92400e; border: 1px solid #fde68a; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1230,10 +1230,10 @@ async function renderCurrentLessonContent(currId, chapters) {
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 1.5px solid #a7f3d0; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(5,150,105,0.08);">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.88rem; font-weight: 800; color: #064e3b; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <span>🧪</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية المعتمدة (الكيمياء)' : 'مراجعة الدرس والأنشطة والتفكير الناقد والحلول النموذجية (الكيمياء)'}
+                <span>🧪</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية (الكيمياء)' : 'مراجعة الدرس والأنشطة والتفكير الناقد والحلول النموذجية (الكيمياء)'}
               </span>
               <span class="badge" style="background: #059669; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
-                ✨ حل نموذجي وزاري معتمد
+                ✨ حل نموذجي
               </span>
             </div>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #065f46; border: 1px solid #a7f3d0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1246,10 +1246,10 @@ async function renderCurrentLessonContent(currId, chapters) {
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1.5px solid #86efac; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(22,163,74,0.08);">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.88rem; font-weight: 800; color: #14532d; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <span>🧬</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية المعتمدة (علم الأحياء)' : 'مراجعة الدرس وأسئلة التفكير الناقد والحلول النموذجية المعتمدة (علم الأحياء)'}
+                <span>🧬</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية (علم الأحياء)' : 'مراجعة الدرس وأسئلة التفكير الناقد والحلول النموذجية (علم الأحياء)'}
               </span>
               <span class="badge" style="background: #16a34a; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
-                ✨ حل نموذجي وزاري معتمد
+                ✨ حل نموذجي
               </span>
             </div>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #15803d; border: 1px solid #86efac; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1262,10 +1262,10 @@ async function renderCurrentLessonContent(currId, chapters) {
           <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1.5px solid #7dd3fc; padding: 0.55rem 0.9rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(2,132,199,0.08);">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.88rem; font-weight: 800; color: #0369a1; display: inline-flex; align-items: center; gap: 0.35rem;">
-                <span>⚛️</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية المعتمدة (الفيزياء)' : 'مراجعة الدرس (أختبر معلوماتي والتفكير الناقد) والحلول النموذجية (الفيزياء)'}
+                <span>⚛️</span> ${isReviewChunk ? 'مراجعة الفصل والحلول النموذجية (الفيزياء)' : 'مراجعة الدرس (أختبر معلوماتي والتفكير الناقد) والحلول النموذجية (الفيزياء)'}
               </span>
               <span class="badge" style="background: #0284c7; color: white; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px;">
-                ✨ حل نموذجي وزاري معتمد
+                ✨ حل نموذجي
               </span>
             </div>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.74rem; padding: 0.25rem 0.75rem; font-weight: 800; background: white; color: #0284c7; border: 1px solid #7dd3fc; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1277,7 +1277,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         bannerHtml = `
           <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.45rem 0.75rem; border-radius: 8px;">
             <span style="font-size: 0.82rem; font-weight: 800; color: var(--slate-800);">
-              🎯 الأسئلة والحلول النموذجية المعتمدة
+              🎯 الأسئلة والحلول النموذجية
             </span>
             <button class="btn btn-secondary btn-sm" data-action="toggle-all-activity-solutions" data-arg="${idx}" style="font-size: 0.72rem; padding: 0.2rem 0.6rem; font-weight: 700; background: white;">
               👁️ إظهار / إخفاء جميع الحلول
@@ -1368,7 +1368,7 @@ async function renderCurrentLessonContent(currId, chapters) {
                 </div>
                 <div class="exam-model-answer-box hidden" id="sol_${exId}_${qIdx}" style="margin-top: 0.45rem; padding: 0.6rem 0.85rem; font-size: 0.85rem; border-left: 3.5px solid ${solBorderColor}; background: ${solBgColor}; border-radius: 6px;">
                   <div class="sol-tutor-header-row" style="color: ${solHeaderColor};">
-                    <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span>✅</span> الحل النموذجي المعتمد والشرح:</span>
+                    <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span>✅</span> الحل النموذجي والشرح:</span>
                     <button type="button" class="sol-tutor-simplify-btn" data-action="ask-tutor-exercise" data-chunk-idx="${idx}" data-ex-idx="${exIdx}" data-q-idx="${qIdx}" data-mode="step_by_step">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
                   <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qTrimmed, aTrimmed, { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt }) : (useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed)}</div>
@@ -1462,20 +1462,20 @@ async function renderCurrentLessonContent(currId, chapters) {
           : isG5SciDiag
           ? { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🌱', diagTypeLabel: 'لوحة توضيحية — علوم الخامس الابتدائي', diagExplainLabel: '💡 الخلاصة العلمية للوحة: ', openSubject: 'g5_science' }
           : isEnDiag
-          ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#3730a3', icon: '📘', diagTypeLabel: 'مخطط / بطاقة إنجليزية معتمدة', diagExplainLabel: '💡 الخلاصة اللغوية والتطبيقية: ', openSubject: 'english' }
+          ? { borderCol: '#4f46e5', bgLight: '#eef2ff', textDark: '#3730a3', icon: '📘', diagTypeLabel: 'مخطط / بطاقة إنجليزية', diagExplainLabel: '💡 الخلاصة اللغوية والتطبيقية: ', openSubject: 'english' }
           : isSocDiag
-          ? { borderCol: '#0f766e', bgLight: '#f0fdfa', textDark: '#115e59', icon: '🗺️', diagTypeLabel: 'خريطة / لوحة تفاعلية معتمدة', diagExplainLabel: '💡 الخلاصة الجغرافية / التاريخية: ', openSubject: 'social' }
+          ? { borderCol: '#0f766e', bgLight: '#f0fdfa', textDark: '#115e59', icon: '🗺️', diagTypeLabel: 'خريطة / لوحة تفاعلية', diagExplainLabel: '💡 الخلاصة الجغرافية / التاريخية: ', openSubject: 'social' }
           : isIsDiag
-          ? { borderCol: '#047857', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🕌', diagTypeLabel: 'لوحة إسلامية وتجويدية معتمدة', diagExplainLabel: '💡 الخلاصة الشرعية المرافقة: ', openSubject: 'islamic' }
+          ? { borderCol: '#047857', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🕌', diagTypeLabel: 'لوحة إسلامية وتجويدية', diagExplainLabel: '💡 الخلاصة الشرعية المرافقة: ', openSubject: 'islamic' }
           : isArDiag
-          ? { borderCol: '#b45309', bgLight: '#fffbeb', textDark: '#92400e', icon: '🖋️', diagTypeLabel: 'مخطط نحوي / إملائي معتمد', diagExplainLabel: '💡 الخلاصة النحوية المرافقة: ', openSubject: 'arabic' }
+          ? { borderCol: '#b45309', bgLight: '#fffbeb', textDark: '#92400e', icon: '🖋️', diagTypeLabel: 'مخطط نحوي / إملائي', diagExplainLabel: '💡 الخلاصة النحوية المرافقة: ', openSubject: 'arabic' }
           : isMathDiag
-          ? { borderCol: '#7e22ce', bgLight: '#faf5ff', textDark: '#581c87', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية معتمدة', diagExplainLabel: '💡 الشرح الهندسي المرافق للرسم: ', openSubject: 'math' }
+          ? { borderCol: '#7e22ce', bgLight: '#faf5ff', textDark: '#581c87', icon: '📐', diagTypeLabel: 'لوحة هندسية وبيانية', diagExplainLabel: '💡 الشرح الهندسي المرافق للرسم: ', openSubject: 'math' }
           : isPhysicsDiag
-          ? { borderCol: '#0284c7', bgLight: '#f0f9ff', textDark: '#0369a1', icon: '⚛️', diagTypeLabel: 'لوحة توضيحية فيزيائية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'physics' }
+          ? { borderCol: '#0284c7', bgLight: '#f0f9ff', textDark: '#0369a1', icon: '⚛️', diagTypeLabel: 'لوحة توضيحية فيزيائية', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'physics' }
           : isBioDiag
-          ? { borderCol: '#16a34a', bgLight: '#f0fdf4', textDark: '#166534', icon: '🧬', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'biology' }
-          : { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🧪', diagTypeLabel: 'لوحة توضيحية علمية معتمدة', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'chemistry' };
+          ? { borderCol: '#16a34a', bgLight: '#f0fdf4', textDark: '#166534', icon: '🧬', diagTypeLabel: 'لوحة توضيحية علمية', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'biology' }
+          : { borderCol: '#059669', bgLight: '#ecfdf5', textDark: '#065f46', icon: '🧪', diagTypeLabel: 'لوحة توضيحية علمية', diagExplainLabel: '💡 الشرح العلمي المرافق للرسم: ', openSubject: 'chemistry' };
         const { borderCol, bgLight, textDark, icon, diagTypeLabel, diagExplainLabel, openSubject } = themeCfg;
         const scopedChunkSvg = window.InlineDiagramEngine ? window.InlineDiagramEngine.scopeSvgIds(diag.svg) : diag.svg;
 
@@ -1828,7 +1828,7 @@ function renderDigitalLibraryPage(lessonTitle = '') {
   if (subtitle) {
     subtitle.innerText = lessonTitle 
       ? `صفحة (${pageNum} من ${maxPages}) • ${lessonTitle} - إعداد المهندس أسامة خليل هاشم`
-      : `صفحة (${pageNum} من ${maxPages}) • المنهج المعتمد لوزارة التربية - إعداد المهندس أسامة خليل هاشم`;
+      : `صفحة (${pageNum} من ${maxPages}) • وفق كتاب الوزارة - إعداد المهندس أسامة خليل هاشم`;
   }
 
   const missingNotice = document.getElementById('bookPageMissingNotice');
@@ -1842,7 +1842,7 @@ function renderDigitalLibraryPage(lessonTitle = '') {
     img.removeAttribute('src');
     if (missingNotice) {
       if (missingTitle) missingTitle.innerText = 'صور صفحات الكتاب غير مرفقة بعد لهذه الوحدة التجريبية';
-      if (missingDesc) missingDesc.innerText = 'تعتمد هذه الوحدة التجريبية على المحتوى التفاعلي الكامل والرسوم التوضيحية المتجهية (SVG). ستُربط صور الصفحات الأصلية فور توفير ملف PDF المعتمد.';
+      if (missingDesc) missingDesc.innerText = 'تعتمد هذه الوحدة التجريبية على المحتوى التفاعلي الكامل والرسوم التوضيحية المتجهية (SVG). ستُربط صور الصفحات الأصلية فور توفير ملف PDF.';
       if (missingActions) {
         missingActions.innerHTML = `
           <button type="button" class="btn btn-primary btn-sm" data-action="book-modal-goto-study" data-curr-id="${currId}">📚 الانتقال لقاعة المذاكرة</button>
@@ -2337,7 +2337,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
   const hasScannedPages = !reg || reg.hasScannedPages !== false;
   const rawFolder = (reg && reg.image_folder) || curr.image_folder || '';
   const imgFolder = rawFolder ? (rawFolder.endsWith('/') ? rawFolder : rawFolder + '/') : '';
-  const bookLabel = (reg && reg.studyBookLabel) || 'كتاب الطالب المعتمد';
+  const bookLabel = (reg && reg.studyBookLabel) || 'كتاب الطالب';
 
   const galleryPageSummary = (hasScannedPages && typeof extractLessonBookPages === 'function')
     ? extractLessonBookPages(curr.id, { ...lesson, chunks })
@@ -2496,7 +2496,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             <span style="font-size: 1.4rem; flex-shrink: 0;">🔬</span>
             <div style="min-width: 0; flex: 1;">
               <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${physDiagram.title}</h4>
-              <span style="font-size: 0.72rem; color: #0284c7; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${physDiagram.category}</span>
+              <span style="font-size: 0.72rem; color: #0284c7; font-weight: 700;">لوحة توضيحية علمية • ${physDiagram.category}</span>
             </div>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
@@ -2624,7 +2624,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
               <span style="font-size: 1.4rem; flex-shrink: 0;">🧬</span>
               <div style="min-width: 0; flex: 1;">
                 <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${formatPhysicsMath(bioDiagram.title)}</h4>
-                <span style="font-size: 0.72rem; color: #15803d; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${bioDiagram.category}</span>
+                <span style="font-size: 0.72rem; color: #15803d; font-weight: 700;">لوحة توضيحية علمية • ${bioDiagram.category}</span>
               </div>
             </div>
             <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
@@ -2679,7 +2679,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
             <span style="font-size: 1.4rem; flex-shrink: 0;">🧪</span>
             <div style="min-width: 0; flex: 1;">
               <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${formatPhysicsMath(chemDiagram.title)}</h4>
-              <span style="font-size: 0.72rem; color: #059669; font-weight: 700;">لوحة توضيحية علمية معتمدة • ${chemDiagram.category}</span>
+              <span style="font-size: 0.72rem; color: #059669; font-weight: 700;">لوحة توضيحية علمية • ${chemDiagram.category}</span>
             </div>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
@@ -2734,7 +2734,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
               <span style="font-size: 1.4rem; flex-shrink: 0;">📐</span>
               <div style="min-width: 0; flex: 1;">
                 <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; overflow-wrap: anywhere;">${mathDiagram.title}</h4>
-                <span style="font-size: 0.72rem; color: #6b21a8; font-weight: 700;">لوحة هندسية وبيانية معتمدة • ${mathDiagram.category}</span>
+                <span style="font-size: 0.72rem; color: #6b21a8; font-weight: 700;">لوحة هندسية وبيانية • ${mathDiagram.category}</span>
               </div>
             </div>
             <div style="display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0;">
@@ -2784,7 +2784,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       bgSoft: '#eef2ff',
       borderSoft: '#c7d2fe',
       icon: '📘',
-      subtitlePrefix: 'مخطط / بطاقة متجهية معتمدة',
+      subtitlePrefix: 'مخطط / بطاقة متجهية',
       explainLabel: 'الخلاصة اللغوية والتطبيقية',
       formulaLabel: 'القاعدة / الصيغة',
       openFn: 'openEnglishDiagramModal'
@@ -2799,7 +2799,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       bgSoft: '#f0fdfa',
       borderSoft: '#99f6e4',
       icon: '🗺️',
-      subtitlePrefix: 'خريطة / لوحة تفاعلية معتمدة',
+      subtitlePrefix: 'خريطة / لوحة تفاعلية',
       explainLabel: 'الخلاصة الجغرافية / التاريخية',
       formulaLabel: 'المحور الأساسي',
       openFn: 'openSocialDiagramModal'
@@ -2814,7 +2814,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       bgSoft: '#ecfdf5',
       borderSoft: '#a7f3d0',
       icon: '🕌',
-      subtitlePrefix: 'لوحة إسلامية وتجويدية معتمدة',
+      subtitlePrefix: 'لوحة إسلامية وتجويدية',
       explainLabel: 'الخلاصة الشرعية المرافقة',
       formulaLabel: 'الضابط الشرعي / التجويدي',
       openFn: 'openIslamicDiagramModal'
@@ -2829,7 +2829,7 @@ function renderLessonMediaGallery(lesson, chapter, chunks) {
       bgSoft: '#fffbeb',
       borderSoft: '#fde68a',
       icon: '🖋️',
-      subtitlePrefix: 'مخطط نحوي / إملائي معتمد',
+      subtitlePrefix: 'مخطط نحوي / إملائي',
       explainLabel: 'الخلاصة النحوية المرافقة',
       formulaLabel: 'القاعدة النحوية / الإملائية',
       openFn: 'openArabicDiagramModal'
