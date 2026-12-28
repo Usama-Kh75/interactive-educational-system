@@ -439,7 +439,7 @@ ${g5Note(240, 408, 'اللون الأزرق للتمييز فقط، فالدم �
       ],
       initialState: () => ({ rubbed: false }),
       onPick(inst, partId) {
-        if (partId === 'wool') inst.state.rubbed = !inst.state.rubbed;
+        if (partId === 'wool') inst.state.rubbed = true; // إعادة الدلك تعيد الحركة ولا تفرّغ الشحنة
       },
       getStepScopeLabel() {
         return 'كيف يُشحن الجسم؟';

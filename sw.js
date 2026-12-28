@@ -103,7 +103,7 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_data_chemistry.js': '1789c415edec',
   './curriculum_diagrams_biology.js': '5523e1880576',
   './curriculum_data_biology.js': '9c2144a08635',
-  './curriculum_diagrams_g5_science.js': '6fa66fcb313d',
+  './curriculum_diagrams_g5_science.js': '4c4adc9bf29b',
   './curriculum_data_g5_science.js': 'c9138be2231c',
   './curriculum_diagrams_g5_math.js': '27ce052a219b',
   './curriculum_data_g5_math.js': '0907735a284b',
