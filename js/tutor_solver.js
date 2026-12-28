@@ -409,7 +409,8 @@ var TutorSolver = (() => {
     if (/\d/.test(rest)) return refuse('في السؤال رقم بلا وحدة أو بوحدة لا أعرفها. اكتب كل قيمة مع وحدتها (كغم، نيوتن، م/ث، ثانية).');
     if (/عمودي/.test(text) && /قوه|شغل/.test(text)) return refuse('القوة العمودية على اتجاه الحركة لا تنجز شغلاً. تأكد من اتجاه القوة قبل الحساب.');
     if (list.some(q => q.type === 'force') && (/(?:عكس|ضد) (?:ال)?(?:اتجاه|حرك)|معاكس/.test(text) ||
-        /احتكاك/.test(text) && !/(?:اهمال|مهمل|بدون|بلا|عديم|دون|لا يوجد)[^.]*احتكاك|احتكاك[^.]*مهمل/.test(text)))
+        /(?:غير|ليس) مهمل|(?:لا|لم|عدم|دون|بدون) (?:يمكن |يجوز |نستطيع )?(?:[ينت]همل|اهمال)/.test(text) ||
+        /احتكاك/.test(text.replace(/(?:اهمال|اهملنا|اهمل|بدون|بلا|عديم|عديمه|دون|لا يوجد) (?:قوه |قوي )?(?:ال)?احتكاك|احتكاك (?:ال)?مهمل/g, ' '))))
       return refuse('في السؤال قوة تعاكس الحركة، وإشارتها تغيّر الجواب. حدّد القوة المحصلة واتجاهها، ثم اسأل عنها وحدها.');
     if (/القمر|المريخ|الكواكب|كوكب/.test(text) && !list.some(q => q.type === 'accel')) return refuse('أحتاج مقدار تعجيل الجاذبية في ذلك المكان.');
     if (!target && list.length < 2 && !/احسب|اوجد|(?:^|\s)جد\s/.test(text)) return null;
@@ -861,14 +862,14 @@ var TutorSolver = (() => {
     if (!/^[\d\s+\-*×÷/^²³()|√∛.]+$/.test(s) || !/\d/.test(s) || !/[+\-*×÷/^²³√∛]/.test(s.replace(/^-/, ''))) return null;
     const hasFraction = /(?<![\d.])\d+\s*\/\s*\d+(?![\d.])/.test(s);
     const expression = s;
-    // الكسر وحدة واحدة ما لم يتصل طرفه بأس أو جذر أو فاصلة عشرية، فتسري عندها أولوية العمليات
+    // العدد الكسري (2 1/2) والمقسوم عليه (÷ 1/2) وحدة واحدة، وما عداهما يتبع أولوية العمليات
     s = s.replace(/\s*\^\s*/g, '^')
-      .replace(/(?<![\d.^√∛]|\^-)(\d+)\s+(\d+)\s*\/\s*(\d+)(?!\s*[\^²³]|[\d.])/g, '($1+$2/$3)')
-      .replace(/(?<![\d.^√∛]|\^-)(\d+)\s*\/\s*(\d+)(?!\s*[\^²³]|[\d.])/g, '($1/$2)');
+      .replace(/(?<![\d.^√∛/]\s*|\^-)(\d+)\s+(\d+)\s*\/\s*(\d+)(?!\s*[\^²³/]|[\d.])/g, '($1+$2/$3)')
+      .replace(/÷\s*(\d+)\s*\/\s*(\d+)(?!\s*[\^²³/]|[\d.])/g, '÷($1/$2)');
     if (/\d\s+\d/.test(s)) return null;
     const loose = s.replace(/\(\d+\/\d+\)|\(\d+\+\d+\/\d+\)/g, '1');
     if (/[√∛]\s*[\d.]+\s*\//.test(loose) || /÷[^+\-×*÷()]*\//.test(loose)) return refuse('العبارة تحتمل معنيين. ضع البسط والمقام بين أقواس، مثل «√(16/4)» أو «(√16)/4».');
-    const mixed = /\//.test(loose) || (/[\^²³]/.test(loose) && /[×÷*]/.test(loose));
+    const mixed = /[\^²³]/.test(loose) && /[×÷*/]/.test(loose);
     const v = evaluate(s);
     if (!isConst(v)) return null;
     const r = v.p[0], number = rnum(r);
@@ -1010,6 +1011,7 @@ var TutorSolver = (() => {
     const total = sources.reduce((sum, s) => radd(sum, rmul(parseR(s.n), R(s.unit[3]))), Z);
     const result = rdiv(total, R(to[3]));
     const exact = !rstr(result).includes('/');
+    if (!exact && fmt(rnum(result)) === '0') return refuse('الناتج أصغر من أن يُعرض بهذه الوحدة. اختر وحدة أصغر.');
     const value = round(rnum(result)), shown = (exact ? '= ' + rstr(result) : '≈ ' + fmt(value)) + ' ' + to[1], line = sources.map(s => s.n + ' ' + s.unit[1]).join(' و ');
     return solved({ ...src(true, to[0]), topic: 'تحويل الوحدات', target: 'convert', value, unit: to[1],
       rule: 'عند التحويل إلى وحدة أصغر نضرب، وإلى وحدة أكبر نقسم.',
