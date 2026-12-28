@@ -17,8 +17,9 @@ window.PhotoSort = (() => {
     return out;
   }
 
+  // الاسم مكتوب بجانب الصورة دائماً، فالبديل فارغ كي لا يقرأه قارئ الشاشة مرتين
   function img(item, cls) {
-    return `<img class="${cls}" src="${attr(item.src)}" alt="${attr(item.name)}" decoding="async">`;
+    return `<img class="${cls}" src="${attr(item.src)}" alt="" decoding="async">`;
   }
 
   function mount(host, data) {
@@ -121,7 +122,6 @@ window.PhotoSort = (() => {
           <button type="button" class="btn btn-primary photo-sort-again">أعد اللعب</button>
         </div>
       `;
-      live.textContent = summary;
       stage.querySelector('.photo-sort-again').addEventListener('click', () => {
         start();
         stage.querySelector('.photo-sort-card').focus();

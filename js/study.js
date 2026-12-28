@@ -1058,6 +1058,7 @@ async function renderCurrentLessonContent(currId, chapters) {
 
   // تحديث المعرض البصري والرسوم التوضيحية لصفحات الكتاب والبطاقات المصممة
   renderLessonMediaGallery(activeLesson, activeChapter, chunks);
+  cacheCurriculumFigures(appData.currentCurriculumId);
 
   // تحديث مختبر التشريح التفاعلي للمنظومات المرتبطة بالدرس (Interactive Anatomy - تحميل كسول عند الحاجة)
   const anatomyHostEl = document.getElementById('lessonAnatomyContainer');
@@ -2975,13 +2976,46 @@ function buildChunkFiguresHtml(displayText, figures, formatPart, currId) {
   return html;
 }
 
+// تنزيل صور الوسائل المقتطعة للمادة المفتوحة في الخلفية كي تعمل دروسها كلها بلا إنترنت.
+// يخزّنها عامل الخدمة في مخزن الصور، ولا يُنزَّل شيء لمن لا يفتح المادة أو يفعّل توفير البيانات.
+const cachedFigureCurricula = new Set();
+
+function cacheCurriculumFigures(currId) {
+  const id = Number(currId);
+  if (cachedFigureCurricula.has(id) || !navigator.onLine) return;
+  if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const meta = typeof SubjectRegistry !== 'undefined' ? SubjectRegistry.getById(id) : null;
+  if (!meta || !window[meta.globalKey]) return;
+  cachedFigureCurricula.add(id);
+
+  const run = async () => {
+    const source = JSON.stringify([window[meta.globalKey], window[meta.diagramsGlobalKey] || []]);
+    const urls = [...new Set(source.match(/book_images\/[\w/-]+\/fig\/[\w.-]+\.webp/g) || [])];
+    for (const url of urls) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(String(res.status));
+        await res.blob();
+      } catch {
+        // انقطع الاتصال: تُعاد المحاولة عند فتح الدرس التالي
+        cachedFigureCurricula.delete(id);
+        return;
+      }
+    }
+  };
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 5000 });
+  else setTimeout(run, 2000);
+}
+
 // تركيب الوسائل التفاعلية داخل المقطع بعد النص (تحميل كسول)
 function mountChunkWidgets(box, ch, currId, lessonId) {
   if (!ch.interactive && !ch.sort) return;
   const addHost = (className) => {
     const host = document.createElement('div');
     host.className = className;
-    const textEl = box.querySelector('.chunk-content-text');
+    // في المقطع المقسّم تُدرج الوسيلة بعد الأقسام كلها لا داخل القسم الأول
+    const textEl = box.querySelector('.chunk-sections-stack') || box.querySelector('.chunk-content-text');
     if (textEl) textEl.after(host);
     else box.appendChild(host);
     return host;
@@ -2993,8 +3027,12 @@ function mountChunkWidgets(box, ch, currId, lessonId) {
         && Number(appData.currentCurriculumId) === Number(currId)
         && String(appData.currentLessonId) === String(lessonId);
       if (!stillSameLesson) return;
+      if (!ok) {
+        host.innerHTML = window.CurriculumLoader.renderErrorHTML(label, 'renderStudyView()');
+        return;
+      }
       host.innerHTML = '';
-      if (ok) mountFn();
+      mountFn();
     });
   };
   // الترتيب معكوس لأن كل حاوية تُدرج مباشرة بعد النص
