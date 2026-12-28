@@ -3576,6 +3576,10 @@ html[data-contrast="high"] .math-lab .ml-btn[aria-pressed="true"] {
   .ml-grid-2 .ml-step-box {
     gap: 0.1rem;
   }
+  .math-lab .ml-grid-2 .ml-square {
+    width: 40px;
+    min-width: 40px;
+  }
   .ml-bar-label {
     flex-basis: 2.6rem;
   }
