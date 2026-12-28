@@ -335,7 +335,9 @@
   .anatomy-header-actions,
   .anatomy-controls-box,
   .anatomy-step-nav,
-  .anatomy-part-actions {
+  .anatomy-part-actions,
+  .anatomy-clock-btn,
+  .anatomy-clock-stepper {
     display: none !important;
   }
   .inline-svg-canvas svg {
@@ -392,10 +394,18 @@
   /* بطاقات المفردات: تُطبع بصورها ومعانيها، بلا أزرار ولا اختبار */
   .vocab-tabs,
   .vocab-quiz,
-  .vocab-live,
   .vocab-speaker,
   .vocab-ex-speak {
     display: none !important;
+  }
+
+  .vocab-no-voice {
+    display: none !important;
+  }
+
+  .vocab-count {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .vocab-panel-cards {

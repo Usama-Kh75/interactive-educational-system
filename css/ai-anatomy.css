@@ -1396,6 +1396,9 @@ html[data-reduced-motion="true"] :is(.anat-flower-bee, .anat-flower-grain, .anat
 html[data-contrast="high"] :is(.anatomy-clock-btn, .anatomy-clock-readout) {
   border-color: var(--slate-900);
 }
+html[data-contrast="high"] .anatomy-clock-btn[aria-pressed="true"] {
+  text-decoration: underline;
+}
 
 /* حركات نماذج العلوم (الدم، التنفس، الكهرباء) — القاعدة بلا حركة هي الحالة النهائية */
 .anat-g5-flow { animation: anatG5Flow 0.7s linear infinite; }

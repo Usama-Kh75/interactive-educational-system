@@ -2479,8 +2479,7 @@ mark.ans-blank-highlight {
   border-radius: 6px;
   flex-shrink: 0;
 }
-.photo-sort-live,
-.vocab-live {
+.photo-sort-live {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2630,6 +2629,16 @@ mark.ans-blank-highlight {
   border-radius: 8px;
   cursor: pointer;
 }
+.vocab-no-voice {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.vocab-asked:focus,
+.vocab-feedback:focus,
+.vocab-summary:focus {
+  outline: none;
+}
 .vocab-quiz {
   max-width: 460px;
   margin: 0 auto;
@@ -2729,6 +2738,12 @@ html[data-contrast="high"] .vocab-tab[aria-pressed="true"] {
 @media (max-width: 380px) {
   .vocab-cards {
     padding: 0.4rem;
+  }
+  .vocab-tabs > *,
+  .vocab-quiz-actions > * {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.3rem;
   }
   .vocab-grid {
     gap: 0.35rem;
