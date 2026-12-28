@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v8.3.4';
+const CACHE_NAME = 'interactive-edu-pwa-v8.4.0';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -27,6 +27,7 @@ const APP_SHELL_ASSETS = [
   './js/navigation.js',
   './js/dashboard.js',
   './js/study.js',
+  './js/tutor_solver.js',
   './js/tutor.js',
   './js/grammar.js',
   './js/quizzes.js',
@@ -84,27 +85,27 @@ const CURRICULUM_DATA_ASSETS = [
 
 // BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)
 const DATA_ASSET_REVISIONS = Object.freeze({
-  './curriculum_chapter_quizzes.js': '956311953fb6',
-  './curriculum_data.js': '123c43f9e91a',
-  './curriculum_diagrams_english.js': '145834232c5f',
-  './curriculum_data_arabic.js': '8c779bb31dcb',
-  './curriculum_diagrams_arabic.js': '0de7a8cd6449',
-  './curriculum_data_islamic.js': 'b499bf1f2c11',
+  './curriculum_chapter_quizzes.js': '2d0a311fb1fb',
+  './curriculum_data.js': '3df09d31bf9d',
+  './curriculum_diagrams_english.js': 'dd701e4a7fa0',
+  './curriculum_data_arabic.js': 'dce88c3d164f',
+  './curriculum_diagrams_arabic.js': '57e0e92e203e',
+  './curriculum_data_islamic.js': '8f4022fd3735',
   './curriculum_diagrams_islamic.js': '37060f9527f7',
-  './curriculum_data_physics.js': 'eb4761c74f5f',
+  './curriculum_data_physics.js': '83aad6538945',
   './curriculum_diagrams_physics.js': 'c414b8745164',
-  './curriculum_data_math.js': 'ae49c4834966',
+  './curriculum_data_math.js': '67d7c0760acb',
   './curriculum_diagrams_math.js': '18241ee210e6',
-  './curriculum_data_social.js': '2dccffd9b3ab',
+  './curriculum_data_social.js': 'e642803cc28a',
   './curriculum_diagrams_social.js': 'e2beb42bcba7',
   './curriculum_diagrams_chemistry.js': 'c7a19f993f89',
-  './curriculum_data_chemistry.js': 'c869a5cc842f',
-  './curriculum_diagrams_biology.js': '57fc7caa7525',
-  './curriculum_data_biology.js': '2ecd81d1ad9f',
+  './curriculum_data_chemistry.js': '1789c415edec',
+  './curriculum_diagrams_biology.js': '5523e1880576',
+  './curriculum_data_biology.js': '9c2144a08635',
   './curriculum_diagrams_g5_science.js': 'f259d9510bd8',
   './curriculum_data_g5_science.js': 'a30912ea809a',
   './curriculum_diagrams_g5_math.js': '27ce052a219b',
-  './curriculum_data_g5_math.js': '88b06964eaad',
+  './curriculum_data_g5_math.js': '0907735a284b',
   './curriculum_diagrams_g5_english.js': 'a658b542d211',
   './curriculum_data_g5_english.js': '8c2f5eabb0e0',
   './curriculum_diagrams_g5_arabic_grammar.js': '0c7558c647eb',

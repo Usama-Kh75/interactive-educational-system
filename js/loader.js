@@ -49,6 +49,7 @@ window.CurriculumLoader = (() => {
     tutor: {
       key: 'tutor',
       src: 'js/tutor.js',
+      deps: [['js/tutor_solver.js', 'TutorSolver']],
       readyKey: '__TUTOR_MODULE_READY__',
       label: 'المعلم الذكي التفاعلي'
     },
@@ -491,6 +492,9 @@ window.CurriculumLoader = (() => {
 
     if (!silent) showToast(spec.label);
     try {
+      for (const [src, globalKey] of spec.deps || []) {
+        if (!(await loadScript(src, globalKey))) return false;
+      }
       const ok = await loadScript(spec.src, spec.readyKey);
       const ready = Boolean(ok && window[spec.readyKey]);
       if (ready) {

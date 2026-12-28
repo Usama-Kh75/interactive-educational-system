@@ -669,7 +669,8 @@ const TutorDirect = (() => {
     const title=velocity?'مقدار السرعة المتوسطة':'معدل الانطلاق';
     const reason=velocity?'نقسم مقدار الإزاحة على الزمن المستغرق.':'نقسم المسافة الكلية على الزمن المستغرق.';
     return answer('**'+title+' ≈ '+fmtTutorNum(ms*3.6)+' كم/ساعة ≈ '+fmtTutorNum(ms)+' م/ث'+(dir?' '+dir+'اً':'')+'.**\n'+reason,
-      velocity?18:15, title, {topic:velocity?'السرعة المتوسطة':'معدل الانطلاق',steps:[
+      velocity?18:15, title, {topic:velocity?'السرعة المتوسطة':'معدل الانطلاق',subjectKey:'physics',
+        solver:{target:'v',value:Number(ms.toPrecision(12)),unit:'m/s'},steps:[
         {title:'توحيد الوحدات',body:fmtTutorNum(meters)+' م، '+fmtTutorNum(seconds)+' ث',why:'نستخدم المتر والثانية لحساب الناتج بوحدات النظام الدولي.'},
         {title:'حساب المعدل',body:fmtTutorNum(meters)+' ÷ '+fmtTutorNum(seconds)+' ≈ '+fmtTutorNum(ms)+' م/ث',why:'للتحويل إلى كم/ساعة نضرب في 3.6.'}
       ]});
@@ -774,17 +775,7 @@ const TutorDirect = (() => {
       const right=Math.abs(sum-c*c)<=1e-12*c*c;
       return answer('**المثلث '+(right?'قائم الزاوية':'غير قائم الزاوية')+'.**\n'+a+'² + '+b+'² = '+fmtTutorNum(sum)+(right?' = ':' ≠ ')+c+'².',42,'عكس نظرية فيثاغورس',{topic:'عكس فيثاغورس'});
     }
-    if (nums.length!==2) return clarify('ما طولا الضلعين المعلومين؟ حدّد أيهما الوتر إن كان معلوماً.');
-    const hyp=q.match(/وتر(?:ه)?\s*(?:طوله|يساوي|=|:|هو)?\s*(\d+(?:\.\d+)?)/);
-    if (!hyp && !/المتبقي|الاخر|الضلع الثالث/.test(q)) {
-      if (/طول وتره|وتره|وتره يساوي/.test(q)) return clarify('ما طول الوتر وما طول الضلع القائم المعلوم؟');
-      return null;
-    }
-    if (!hyp) return clarify('هل أحد الضلعين هو الوتر؟ اكتب مثلاً «الوتر 13 سم والضلع 5 سم».');
-    const c=Number(hyp[1]), a=nums[0]===c?nums[1]:nums[0];
-    if (a>=c) return clarify('يجب أن يكون الوتر أطول من كل ضلع قائم. راجع الطولين.');
-    const square=c*c-a*a;
-    return answer('**طول الضلع الآخر '+(Number.isInteger(Math.sqrt(square))?'= ':'≈ ')+fmtTutorNum(Math.sqrt(square))+unit+'.**\nمربع الضلع المطلوب = '+c+'² − '+a+'² = '+fmtTutorNum(square)+'، ثم نأخذ الجذر الموجب.',41,'نظرية فيثاغورس',{topic:'فيثاغورس'});
+    return null;
   }
 
   // نطابق مفردات العنوان الكاملة مع استبعاد ألفاظ السؤال الشائعة.
@@ -853,8 +844,20 @@ const TutorDirect = (() => {
     if (id===11 && /التسميه الثناييه/.test(q) && /من (?:هو|الذي|وضع)|اسم العالم/.test(q)) {
       return answer('**كارلوس لينيوس** هو واضع نظام التسمية الثنائية.\nيتألف الاسم العلمي من اسم الجنس ثم الصفة النوعية.',7,'إسهامات لينيوس',{topic:'التسمية الثنائية'});
     }
-    if (id===7) return travelRate(q) || motion(q);
-    if (id===8) return triangle(q);
+    const solve = () => window.TutorSolver ? window.TutorSolver.solve(query,id) : null;
+    if (id===7) {
+      // المعدل والإزاحة أولاً إن حُلّا، ثم المحلّل العام، ثم رسالة الامتناع الأخص
+      const known = travelRate(q) || motion(q);
+      if (known && !known.meta.uncertain) return known;
+      const solved = solve();
+      return solved && !solved.meta.uncertain ? solved : known || solved;
+    }
+    if (id===8) {
+      const solved = solve();
+      if (solved && !solved.meta.uncertain) return solved;
+      return triangle(q) || solved;
+    }
+    if (id===502) return solve();
     if (id===9) return strait(q);
     if (id===10) {
       const previous=window.__tutorSessionState?.lastContext;
@@ -1574,7 +1577,7 @@ function generatePhysicsLocalAnswer(query, lessonId, curr) {
   // 5. الرد العام الذكي لمادة الفيزياء
   return {
     content: `أهلاً بك! أنا **معلم الفيزياء الذكي للصف الثاني المتوسط** ⚛️.\n\n` +
-             `تم فحص استفسارك في كتاب الفيزياء المعتمد (وزارة التربية العراقية).\n` +
+             `تم فحص استفسارك في كتاب الفيزياء (وزارة التربية العراقية).\n` +
              `يمكنك سؤالي عن:\n` +
              `1. **الحركة والقوة:** عناصر القياس، البادئات، المسافة والإزاحة، السرعة والتعجيل، وقوانين نيوتن الثلاثة.\n` +
              `2. **الشغل والقدرة والطاقة:** حساب الشغل بالجول، القدرة بالواط، الطاقة الحركية والكامنة، وحفظ الطاقة.\n` +
@@ -1692,7 +1695,7 @@ function generateIslamicLocalAnswer(query, lessonId, curr) {
 
   return {
     content: `أهلاً بك! أنا **معلم التربية الإسلامية الذكي للصف الثاني المتوسط** 🕌.\n\n` +
-             `تم فحص استفسارك في كتاب التربية الإسلامية المعتمد (وزارة التربية العراقية).\n` +
+             `تم فحص استفسارك في كتاب التربية الإسلامية (وزارة التربية العراقية).\n` +
              `يمكنك سؤالي عن:\n` +
              `• **القرآن الكريم والتلاوة:** أحكام المد العارض للسكون، وتفسير سور: النبأ، القيامة، المزمل، الجمعة، والصف.\n` +
              `• **الحديث النبوي الشريف:** علامات المنافق، الأمر بالمعروف، حرمة المسلم، في الأخلاق، ومنع الضرر.\n` +
@@ -1828,7 +1831,7 @@ function generateArabicLocalAnswer(query, lessonId, curr) {
 
   return {
     content: `أهلاً بك! أنا **معلم اللغة العربية الذكي للصف الثاني المتوسط** 📖.\n\n` +
-             `تم فحص استفسارك في كتابي اللغة العربية المعتمدين (الجزء الأول والثاني).\n` +
+             `تم فحص استفسارك في كتابي اللغة العربية (الجزء الأول والثاني).\n` +
              `يمكنك سؤالي عن علامات الإعراب، الأسماء الخمسة، الميزان الصرفي، نائب الفاعل، المفاعيل، الحال، الاستثناء، أسلوب النداء، أسلوب الاستفهام، المثنى، وجموع السالم والتكسير.\n\n` +
              `💡 **جرّب النقر على أحد الأسئلة المقترحة أسفل الشاشة أو اكتب سؤالك وسأجيبك فوراً مع توثيق الصفحة.**`,
     sources: [{ page: 5, heading: 'كتاب اللغة العربية' }]
@@ -2064,9 +2067,9 @@ function generateMathLocalAnswer(query, lessonId, curr) {
 
   return {
     content: 'أهلاً بك! أنا **معلم الرياضيات الذكي للصف الثاني المتوسط** 📐.\n\n' +
-             'تم فحص استفسارك في كتاب الرياضيات المعتمد بجزأيه الأول والثاني.\n' +
+             'تم فحص استفسارك في كتاب الرياضيات بجزأيه الأول والثاني.\n' +
              'يمكنك سؤالي عن: مبرهنة فيثاغورس، المسافة بين نقطتين، تمثيل المتباينات على مستقيم الأعداد، ميل المستقيم، تحليل المقادير الجبرية، الأشكال الرباعية والمجسمات، والتحويلات الهندسية والإحصاء والاحتمالات مع الرسومات التوضيحية المتجهية.\n\n' +
-             '💡 **اكتب مسألتك أو استفسارك وسأزودك بالقانون وخطوات الحل والرسم التوضيحي والصفحة المعتمدة فوراً.**',
+             '💡 **اكتب مسألتك أو استفسارك وسأزودك بالقانون وخطوات الحل والرسم التوضيحي والصفحة فوراً.**',
     sources: [{ page: 6, heading: 'كتاب الرياضيات' }]
   };
 }
@@ -2138,7 +2141,7 @@ function generateSocialLocalAnswer(query, lessonId, curr) {
 
   return {
     content: 'أهلاً بك! أنا **معلم الاجتماعيات الذكي للصف الثاني المتوسط** 🌍.\n\n' +
-             'تم فحص استفسارك في كتاب الاجتماعيات المعتمد (جغرافية وتاريخ العالم العربي).\n' +
+             'تم فحص استفسارك في كتاب الاجتماعيات (جغرافية وتاريخ العالم العربي).\n' +
              'يمكنك سؤالي عن: جغرافية العالم العربي وتضاريسه، سلاسل الجبال (الأطلس، شمال العراق، بلاد الشام)، شبكة الأنهار (دجلة والفرات والنيل)، الأقاليم المناخية، النفط والثروات المعدنية، أحوال مكة وحلف الفضول، والسيرة النبوية والغزوات ووثيقة المدينة المنورة.\n\n' +
              '💡 **اكتب استفسارك وسأزودك بالإجابة الموثقة مع رقم الصفحة فوراً.**',
     sources: [{ page: 4, heading: 'كتاب الاجتماعيات' }]
@@ -2294,9 +2297,9 @@ function generateChemistryLocalAnswer(query, lessonId, curr) {
 
   return {
     content: 'أهلاً بك! أنا **معلم الكيمياء الذكي للصف الثاني المتوسط** 🧪.\n\n' +
-             'تم فحص استفسارك في كتاب الكيمياء المعتمد بكافة فصوله الستة.\n' +
+             'تم فحص استفسارك في كتاب الكيمياء بكافة فصوله الستة.\n' +
              'يمكنك سؤالي عن: رسم التوزيع الإلكتروني للذرة والأيون (مثل: ارسم ذرة وأيون الألمنيوم 13)، أعداد التأكسد، الروابط الأيونية والتساهمية، قوى فان در فال والروابط الهيدروجينية، كتابة الصيغ الكيميائية وموازنة المعادلات، طرائق فصل المخاليط، الحوامض والقواعد، ومقياس الرقم الهيدروجيني pH مع الرسوم التوضيحية المتجهية.\n\n' +
-             '💡 **اكتب سؤالك وسأجيبك فوراً مع الصيغ الكيميائية والرسوم المتجهية والصفحة المعتمدة.**',
+             '💡 **اكتب سؤالك وسأجيبك فوراً مع الصيغ الكيميائية والرسوم المتجهية والصفحة.**',
     sources: [{ page: 5, heading: 'كتاب الكيمياء' }]
   };
 }
@@ -2448,11 +2451,41 @@ function generateBiologyLocalAnswer(query, lessonId, curr) {
 
   return {
     content: 'أهلاً بك! أنا **معلم علم الأحياء الذكي للصف الثاني المتوسط** 🧬.\n\n' +
-             'تم فحص استفسارك في كتاب علم الأحياء المعتمد بكافة وحداته وفصوله السبعة.\n' +
+             'تم فحص استفسارك في كتاب علم الأحياء بكافة وحداته وفصوله السبعة.\n' +
              'يمكنك سؤالي عن: علم التصنيف والممالك الخمس، التسمية الثنائية (مثل: Canis familiaris)، الطليعيات (الأميبا، البراميسيوم، اليوغلينا)، الفطريات والأشنات، مملكة النباتات (الحزازيات، السرخسيات، البذرية)، مملكة الحيوانات (اللافقريات والفقريات)، هرم الطاقة، دورات العناصر في الطبيعة، والمشكلات البيئية واستدامة الموارد مع الرسوم التوضيحية المتجهية.\n\n' +
              '💡 **اكتب استفسارك وسأزودك بالإجابة الموثقة والرسوم المتجهية والصفحة فوراً.**',
     sources: [{ page: 4, heading: 'كتاب علم الأحياء' }]
   };
+}
+
+// أفضل قاعدة لسؤال مفهومي في مناهج الخامس: بالكلمات الدالة في العنوان ثم الملخص، لا بأي كلمة
+const G5_STOP_WORDS = new Set(('ما ماذا هو هي كم في من علي الي عن مع او ثم هل كيف لماذا متي اين بين الفرق فرق عدد اعداد احسب جد اوجد اشرح اذكر عرف وضح ' +
+  'هذا هذه التي الذي كل اذا كان يكون عند بعد قبل لي ان به بها له لها ناتج قيمه مثال امثله درس فصل صفحه معني ' +
+  'what is are the an how do does of in on to with when use we explain difference between and or').split(' '));
+function g5Stems(text) {
+  return new Set((normalizeArabicSearchText(text).match(/[ء-ي]+|[a-z]+/g) || []).map(word => {
+    let w = word.replace(/^(?:وال|بال|كال|فال|ال|لل)(?=.{2})/, '').replace(/^[ول](?=ا.{2})/, '');
+    if (G5_STOP_WORDS.has(w)) return '';
+    if (/^(?:تقريب|اقرب|نقرب|قرب)$/.test(w)) return 'قرب';
+    w = w.replace(/^(.)وا(..)$/, '$1ا$2').replace(/(?:ات|ون|ين|ان|ها|ه)$/, m => (w.length - m.length >= 3 ? '' : m));
+    return G5_STOP_WORDS.has(w) ? '' : w;
+  }).filter(w => w.length >= 2));
+}
+function pickG5Rule(rules, query) {
+  const words = [...g5Stems(query)];
+  if (!words.length) return null;
+  // مسألة بأرقام ليست سؤالاً عن مفهوم ما لم تسمِّ عنوانه بكلمتين
+  const isProblem = (toEnglishDigits(query).match(/\d+/g) || []).length >= 2;
+  let best = null, top = [0, 0, 0];
+  for (const rule of rules) {
+    const title = g5Stems(rule.title), summary = g5Stems((rule.formula || '') + ' ' + (rule.summary || ''));
+    const inTitle = words.filter(w => title.has(w)).length;
+    if (isProblem && inTitle < 2) continue;
+    const score = [words.filter(w => title.has(w) || summary.has(w)).length, inTitle, inTitle / (title.size || 1)];
+    const better = score.findIndex((v, i) => v !== top[i]);
+    if (score[0] && better >= 0 && score[better] > top[better]) { best = rule; top = score; }
+  }
+  return best;
 }
 
 // محرك الإجابة المحلي الذكي الموثق الشامل
@@ -2489,10 +2522,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const diags = Array.isArray(window.G5_SCIENCE_DIAGRAMS) ? window.G5_SCIENCE_DIAGRAMS : [];
     const chapters = Array.isArray(window.G5_SCIENCE_CURRICULUM) ? window.G5_SCIENCE_CURRICULUM : [];
     const qTokens = qClean.split(/\s+/).filter((t) => t.length >= 2);
-    const matchedRule = rules.find((r) => {
-      const hay = normalizeArabicSearchText(`${r.title} ${r.category} ${r.summary} ${r.details}`);
-      return qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok));
-    });
+    const matchedRule = pickG5Rule(rules, query);
     if (matchedRule) {
       const diag = diags.find((d) => normalizeArabicSearchText(d.category) === normalizeArabicSearchText(matchedRule.category)) || null;
       return {
@@ -2524,10 +2554,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const diags = Array.isArray(window.G5_MATH_DIAGRAMS) ? window.G5_MATH_DIAGRAMS : [];
     const chapters = Array.isArray(window.G5_MATH_CURRICULUM) ? window.G5_MATH_CURRICULUM : [];
     const qTokens = qClean.split(/\s+/).filter((t) => t.length >= 2);
-    const matchedRule = rules.find((r) => {
-      const hay = normalizeArabicSearchText(`${r.title} ${r.category} ${r.summary} ${r.details}`);
-      return qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok));
-    });
+    const matchedRule = pickG5Rule(rules, query);
     if (matchedRule) {
       const diag = diags.find((d) => normalizeArabicSearchText(d.category).includes(normalizeArabicSearchText(matchedRule.category))) || null;
       return {
@@ -2551,7 +2578,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
         }
       }
     }
-    return TutorDirect.clarify('لم أجد في منهج رياضيات الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن المليار، القيمة المكانية، التقريب، القسمة، الكسور العشرية، توحيد المقامات، الجذر التربيعي، التوازي والتعامد، مساحة المثلث، أو الوسط الحسابي.');
+    return TutorDirect.clarify('لم أجد في منهج رياضيات الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن التقريب، القسمة، الكسور العشرية، توحيد المقامات، الجذر التربيعي، التوازي والتعامد، مساحة المثلث، أو الوسط الحسابي.');
   }
   if (isG5English) {
     const qClean = normalizeArabicSearchText(query);
@@ -2559,10 +2586,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const diags = Array.isArray(window.G5_ENGLISH_DIAGRAMS) ? window.G5_ENGLISH_DIAGRAMS : [];
     const chapters = Array.isArray(window.G5_ENGLISH_CURRICULUM) ? window.G5_ENGLISH_CURRICULUM : [];
     const qTokens = qClean.split(/\s+/).filter((t) => t.length >= 2);
-    const matchedRule = rules.find((r) => {
-      const hay = normalizeArabicSearchText(`${r.title} ${r.category} ${r.formula || ''} ${r.summary} ${r.details}`);
-      return qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok));
-    });
+    const matchedRule = pickG5Rule(rules, query);
     if (matchedRule) {
       const diag = diags.find((d) => normalizeArabicSearchText(d.category).includes(normalizeArabicSearchText(matchedRule.category))) || null;
       return {
@@ -2594,10 +2618,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const diags = Array.isArray(window.G5_ARABIC_GRAMMAR_DIAGRAMS) ? window.G5_ARABIC_GRAMMAR_DIAGRAMS : [];
     const chapters = Array.isArray(window.G5_ARABIC_GRAMMAR_CURRICULUM) ? window.G5_ARABIC_GRAMMAR_CURRICULUM : [];
     const qTokens = qClean.split(/\s+/).filter((t) => t.length >= 2);
-    const matchedRule = rules.find((r) => {
-      const hay = normalizeArabicSearchText(`${r.title} ${r.category} ${r.formula || ''} ${r.summary} ${r.details}`);
-      return qTokens.length > 0 && qTokens.some((tok) => hay.includes(tok));
-    });
+    const matchedRule = pickG5Rule(rules, query);
     if (matchedRule) {
       const diag = diags.find((d) => normalizeArabicSearchText(d.category).includes(normalizeArabicSearchText(matchedRule.category))) || null;
       const exTxt = (matchedRule.examples || []).map((e) => `• ${e.sentence} — ${e.parse}`).join('\n');
@@ -3226,7 +3247,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
 
   // إجابة عامة موثقة بالدرس الحالي
   return {
-    content: `أهلاً بك! لقد تم فحص استفسارك في نصوص المنهج المعتمد. يمكنك الاستفسار عن أي قاعدة نحوية (مثل s التملك، for و since، أفعال الرياضة)، أو معاني الكلمات والمفردات، أو تفاصيل دروس مجلة المدرسة والقصص المقررة. تفضل بطرح سؤالك وسأجيبك بدقة مع رقم الصفحة.`,
+    content: `أهلاً بك! لقد تم فحص استفسارك في نصوص المنهج. يمكنك الاستفسار عن أي قاعدة نحوية (مثل s التملك، for و since، أفعال الرياضة)، أو معاني الكلمات والمفردات، أو تفاصيل دروس مجلة المدرسة والقصص المقررة. تفضل بطرح سؤالك وسأجيبك بدقة مع رقم الصفحة.`,
     sources: [{ page: 4, heading: 'منهج اللغة الإنجليزية' }],
     speakText: "Welcome! Ask me any question about the curriculum, grammar rules, vocabulary, or lesson contents."
   };
@@ -3360,65 +3381,7 @@ function trySolveDynamicProblem(query, subjectKey, lessonId) {
   const qClean = normalizeArabicSearchText(qNorm);
 
   if (subjectKey === 'math') {
-    // 1) معادلة خطية مثل: 2x + 4 = 10 أو 3س - 5 = 16
-    if (qNorm.includes('=') && !/[<>≥≤]/.test(qNorm) && !qClean.includes('قانون') && !qClean.includes('نص') && !qNorm.includes('|') && !qNorm.includes('²') && !qNorm.includes('^2')) {
-      const eqClean = qNorm
-        .replace(/س/g, 'x')
-        .replace(/ص/g, 'y')
-        .replace(/[^\dxXyY+\-=. ]/g, ' ')
-        .replace(/\s+/g, '');
-      const m = eqClean.match(/^([+-]?\d*(?:\.\d+)?)([xy])([+-]\d+(?:\.\d+)?)?=([+-]?\d+(?:\.\d+)?)$/);
-      if (m) {
-        const aRaw = m[1];
-        const varName = m[2];
-        const b = m[3] ? parseFloat(m[3]) : 0;
-        const c = parseFloat(m[4]);
-        const a = (aRaw === '' || aRaw === '+') ? 1 : (aRaw === '-' ? -1 : parseFloat(aRaw));
-        if (Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(c) && a !== 0) {
-          const rhs = c - b;
-          const xVal = rhs / a;
-          const bSign = b >= 0 ? `+ ${fmtTutorNum(b)}` : `- ${fmtTutorNum(Math.abs(b))}`;
-          const steps = [];
-          if (b !== 0) {
-            steps.push({
-              title: 'نقل الحد الثابت للطرف الآخر',
-              body: `<span dir="ltr" class="phy-formula">${fmtTutorNum(a)}${varName} = ${fmtTutorNum(c)} ${b > 0 ? '-' : '+'} ${fmtTutorNum(Math.abs(b))} = ${fmtTutorNum(rhs)}</span>`,
-              why: `ننقل العدد (${fmtTutorNum(b)}) إلى الطرف الأيمن بعكس إشارته ليبقى المتغير وحده في اليسار.`
-            });
-          }
-          if (a !== 1) {
-            steps.push({
-              title: 'القسمة على معامل المتغير',
-              body: `<span dir="ltr" class="phy-formula">${varName} = ${fmtTutorNum(rhs)} ÷ ${fmtTutorNum(a)} = ${fmtTutorNum(xVal)}</span>`,
-              why: `نقسم طرفي المعادلة على المعامل (${fmtTutorNum(a)}) لإيجاد قيمة ${varName} واحدة.`
-            });
-          } else {
-            steps.push({
-              title: 'الناتج النهائي',
-              body: `<span dir="ltr" class="phy-formula">${varName} = ${fmtTutorNum(xVal)}</span>`,
-              why: 'المعامل يساوي 1 فالمعادلة محلولة مباشرة.'
-            });
-          }
-          steps.push({
-            title: 'التحقق من صحة الحل',
-            body: `<span dir="ltr" class="phy-formula">${fmtTutorNum(a)}(${fmtTutorNum(xVal)})${b !== 0 ? ' ' + bSign : ''} = ${fmtTutorNum(a * xVal + b)} = ${fmtTutorNum(c)} ✓</span>`,
-            why: 'نعوّض الناتج في المعادلة الأصلية للتأكد من تساوي الطرفين.'
-          });
-          return {
-            content: `📐 **حل المعادلة الخطية خطوة بخطوة (<span dir="ltr" class="phy-formula">${fmtTutorNum(a)}${varName}${b !== 0 ? ' ' + bSign : ''} = ${fmtTutorNum(c)}</span>):**\n\n✅ **مجموعة الحل:** <span dir="ltr" class="phy-formula">${varName} = ${fmtTutorNum(xVal)}</span>`,
-            sources: [{ page: 92, heading: 'حل معادلات الدرجة الأولى' }],
-            meta: {
-              subjectKey: 'math',
-              steps,
-              ruleBox: 'لعزل المجهول: ننقل الأعداد الثابتة بعكس إشارتها أولاً، ثم نقسم على معامل المجهول.',
-              mistakeBox: detectCommonMistakeForTopic('math', 'معادلة')
-            }
-          };
-        }
-      }
-    }
-
-    // 2) متباينة خطية مع خط الأعداد
+    // 1) متباينة خطية مع خط الأعداد
     const ineqClean = qNorm
       .replace(/س/g, 'x')
       .replace(/≥/g, '>=')
@@ -3478,105 +3441,7 @@ function trySolveDynamicProblem(query, subjectKey, lessonId) {
       }
     }
 
-    // 3) فيثاغورس بأي أرقام مثل (6, 8) أو 5 و 12 أو (3, 4, 5)
-    if (qClean.includes('فيثاغورس') || qClean.includes('مثلث قائم') || qClean.includes('وتر')) {
-      const nums = (qNorm.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n > 0 && n < 10000);
-      if (nums.length === 2) {
-        const unit = qNorm.match(/(?:\d|\s)\s*(سم|كم|مم|م|cm|mm|km|m)(?![a-zء-ي])/i)?.[1] || '';
-        const a = nums[0], b = nums[1];
-        const cSq = a * a + b * b;
-        const c = Math.sqrt(cSq);
-        const steps = [
-          {
-            title: 'كتابة قانون مبرهنة فيثاغورس',
-            body: '<span dir="ltr" class="phy-formula">c² = a² + b²</span>',
-            why: 'مربع طول الوتر يساوي مجموع مربعي الضلعين القائمين.'
-          },
-          {
-            title: 'التعويض والتربيع',
-            body: `<span dir="ltr" class="phy-formula">c² = ${fmtTutorNum(a)}² + ${fmtTutorNum(b)}² = ${fmtTutorNum(a * a)} + ${fmtTutorNum(b * b)} = ${fmtTutorNum(cSq)}</span>`,
-            why: `نربع الضلع الأول (${fmtTutorNum(a)}×${fmtTutorNum(a)}) والضلع الثاني (${fmtTutorNum(b)}×${fmtTutorNum(b)}) ثم نجمعهما.`
-          },
-          {
-            title: 'أخذ الجذر التربيعي الموجب',
-            body: `<span dir="ltr" class="phy-formula">c = √${fmtTutorNum(cSq)} = ${fmtTutorNum(c)}</span>`,
-            why: 'نأخذ الجذر التربيعي الموجب لأن الأطوال موجبة دائماً.'
-          }
-        ];
-        const sign = Number.isInteger(c) ? '=' : '≈';
-        const contentStr = '**طول الوتر** <span dir="ltr" class="phy-formula">c ' + sign + ' ' + fmtTutorNum(c) + '</span> ' + unit + '.';
-        const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: contentStr }) : [];
-        return {
-          content: contentStr,
-          sources: [{ page: 41, heading: 'تطبيقات نظرية فيثاغورس' }],
-          diagrams: resolved,
-          meta: {
-            subjectKey: 'math',
-            steps,
-            ruleBox: 'c = √(a² + b²) عندما يكون المطلوب إيجاد الوتر.',
-            mistakeBox: detectCommonMistakeForTopic('math', 'فيثاغورس')
-          }
-        };
-      }
-    }
-
-    // 4) الميل والمسافة بين نقطتين (x1, y1) و (x2, y2)
-    const ptMatches = [...qNorm.matchAll(/\(\s*([+-]?\d+(?:\.\d+)?)\s*[,،]\s*([+-]?\d+(?:\.\d+)?)\s*\)/g)];
-    if (ptMatches.length >= 2 && (qClean.includes('مساف') || qClean.includes('ميل') || qClean.includes('نقطت') || qClean.includes('مستوي'))) {
-      const x1 = parseFloat(ptMatches[0][1]), y1 = parseFloat(ptMatches[0][2]);
-      const x2 = parseFloat(ptMatches[1][1]), y2 = parseFloat(ptMatches[1][2]);
-      const dx = x2 - x1, dy = y2 - y1;
-      const distSq = dx * dx + dy * dy;
-      const dist = Math.sqrt(distSq);
-      const isSlopeQuery = qClean.includes('ميل') && !qClean.includes('مساف');
-      const steps = isSlopeQuery ? [
-        {
-          title: 'كتابة قانون الميل',
-          body: '<span dir="ltr" class="phy-formula">m = (y₂ - y₁) / (x₂ - x₁)</span>',
-          why: 'الميل يساوي التغير الصادي مقسوماً على التغير السيني.'
-        },
-        {
-          title: 'التعويض وحساب الفرقين',
-          body: `<span dir="ltr" class="phy-formula">m = (${fmtTutorNum(y2)} - ${fmtTutorNum(y1)}) / (${fmtTutorNum(x2)} - ${fmtTutorNum(x1)}) = ${fmtTutorNum(dy)} / ${fmtTutorNum(dx)}</span>`,
-          why: 'نطرح إحداثيات النقطة الأولى من الثانية بنفس الترتيب.'
-        },
-        {
-          title: 'النتيجة النهائية',
-          body: dx === 0
-            ? 'المقام يساوي صفراً ➔ **الميل غير محدد (مستقيم عمودي)**'
-            : `<span dir="ltr" class="phy-formula">m = ${fmtTutorNum(dy / dx)}</span>`,
-          why: dx === 0 ? 'القسمة على صفر غير معرفة لذا المستقيم يوازي محور الصادات.' : (dy === 0 ? 'البسط صفر لذا المستقيم أفقي يوازي محور السينات.' : 'نبسّط الكسر لإيجاد قيمة الميل.')
-        }
-      ] : [
-        {
-          title: 'حساب التغير في الإحداثيات',
-          body: `<span dir="ltr" class="phy-formula">Δx = ${fmtTutorNum(x2)} - (${fmtTutorNum(x1)}) = ${fmtTutorNum(dx)} ,  Δy = ${fmtTutorNum(y2)} - (${fmtTutorNum(y1)}) = ${fmtTutorNum(dy)}</span>`,
-          why: 'نجد المسافة الأفقية والرأسية بين النقطتين.'
-        },
-        {
-          title: 'تربيع الفرقين والجمع',
-          body: `<span dir="ltr" class="phy-formula">d² = (${fmtTutorNum(dx)})² + (${fmtTutorNum(dy)})² = ${fmtTutorNum(dx * dx)} + ${fmtTutorNum(dy * dy)} = ${fmtTutorNum(distSq)}</span>`,
-          why: 'نطبق نظرية فيثاغورس على مثلث التغير القائم.'
-        },
-        {
-          title: 'أخذ الجذر التربيعي الموجب',
-          body: `<span dir="ltr" class="phy-formula">d = √${fmtTutorNum(distSq)} = ${fmtTutorNum(dist)}</span>`,
-          why: 'المسافة دائماً كمية موجبة.'
-        }
-      ];
-      const ansText = isSlopeQuery
-        ? `📈 **ميل المستقيم المار بالنقطتين A(${fmtTutorNum(x1)}, ${fmtTutorNum(y1)}) و B(${fmtTutorNum(x2)}, ${fmtTutorNum(y2)}):**\n\n✅ ${dx === 0 ? 'الميل غير محدد (رأسي)' : `<span dir="ltr" class="phy-formula">m = ${fmtTutorNum(dy / dx)}</span>`}`
-        : `📏 **المسافة بين النقطتين A(${fmtTutorNum(x1)}, ${fmtTutorNum(y1)}) و B(${fmtTutorNum(x2)}, ${fmtTutorNum(y2)}):**\n\n✅ <span dir="ltr" class="phy-formula">d = √${fmtTutorNum(distSq)} = ${fmtTutorNum(dist)}</span>`;
-      const resolved = window.InlineDiagramEngine ? window.InlineDiagramEngine.resolveForTutor({ currId: 8, lessonId, query, content: ansText }) : [];
-      return {
-        content: ansText,
-        sources: [{ page: isSlopeQuery ? 12 : 52, heading: isSlopeQuery ? 'ميل المستقيم' : 'قانون المسافة' }],
-        diagrams: resolved,
-        meta: { subjectKey: 'math', steps, mistakeBox: detectCommonMistakeForTopic('math', isSlopeQuery ? 'ميل' : 'مسافة') }
-      };
-    }
-
-    // 5) تحليل فرق بين مربعين مثل x^2 - 49 أو 4x² - 9
+    // 2) تحليل فرق بين مربعين مثل x^2 - 49 أو 4x² - 9
     const dosClean = qNorm.replace(/س/g, 'x').replace(/²/g, '^2').replace(/\s+/g, '');
     const dosM = dosClean.match(/(\d*)x\^2-(\d+)/i);
     if (dosM && !qClean.includes('مجموع')) {
@@ -3600,47 +3465,6 @@ function trySolveDynamicProblem(query, subjectKey, lessonId) {
           }
         };
       }
-    }
-  }
-
-  if (subjectKey === 'physics') {
-    const nums = (qNorm.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(Number.isFinite);
-    // حساب نيوتن الثاني F = m * a
-    if ((qClean.includes('قوه') || qClean.includes('نيوتن')) && qClean.includes('كتل') && qClean.includes('تعجيل') && nums.length >= 2) {
-      const m = nums[0], a = nums[1], f = m * a;
-      return {
-        content: `⚛️ **حساب القوة (قانون نيوتن الثاني):**\n\n✅ <span dir="ltr" class="phy-formula">F = ${fmtTutorNum(m)} × ${fmtTutorNum(a)} = ${fmtTutorNum(f)} N</span>`,
-        sources: [{ page: 26, heading: 'قانون نيوتن الثاني' }],
-        meta: {
-          subjectKey: 'physics',
-          steps: [
-            { title: 'تحديد المعطيات والقانون', body: `<span dir="ltr" class="phy-formula">m = ${fmtTutorNum(m)} kg , a = ${fmtTutorNum(a)} m/s²  ➔  F = m · a</span>`, why: 'القوة تساوي حاصل ضرب الكتلة في التعجيل.' },
-            { title: 'التعويض وحساب الناتج', body: `<span dir="ltr" class="phy-formula">F = ${fmtTutorNum(f)} N</span>`, why: 'وحدة القوة في النظام الدولي هي النيوتن (N).' }
-          ],
-          mistakeBox: detectCommonMistakeForTopic('physics', 'نيوتن')
-        }
-      };
-    }
-    const rate = TutorDirect.resolve(query,lessonId);
-    if (rate) return rate;
-    // حساب عمق الصدى d = v * t / 2
-    if ((qClean.includes('صدى') || qClean.includes('عمق')) && nums.length >= 2) {
-      const a = nums[0], b = nums[1];
-      const v = Math.max(a, b) > 50 ? Math.max(a, b) : 340;
-      const t = Math.max(a, b) > 50 ? Math.min(a, b) : a;
-      const dist = (v * t) / 2;
-      return {
-        content: `🔊 **حساب البعد أو العمق باستخدام الصدى:**\n\n✅ <span dir="ltr" class="phy-formula">d = (${fmtTutorNum(v)} × ${fmtTutorNum(t)}) ÷ 2 = ${fmtTutorNum(dist)} m</span>`,
-        sources: [{ page: 65, heading: 'صدى الصوت وتطبيقاته' }],
-        meta: {
-          subjectKey: 'physics',
-          steps: [
-            { title: 'كتابة قانون الصدى', body: '<span dir="ltr" class="phy-formula">d = (v × t) / 2</span>', why: 'نقسم على 2 لأن الموجة الصوتية تقطع المسافة ذهاباً وإياباً.' },
-            { title: 'التعويض والنتيجة', body: `<span dir="ltr" class="phy-formula">d = (${fmtTutorNum(v)} × ${fmtTutorNum(t)}) / 2 = ${fmtTutorNum(dist)} m</span>`, why: 'نضرب السرعة في الزمن ثم نقسم على 2.' }
-          ],
-          mistakeBox: detectCommonMistakeForTopic('physics', 'صدى')
-        }
-      };
     }
   }
 
@@ -3920,7 +3744,7 @@ function analyzeSolutionSteps(subjectKey, qObj, ex, chunk, lesson) {
     steps = rawSteps.map((st, idx) => ({
       title: `نقطة الفهم ${idx + 1}`,
       body: st,
-      why: 'نركز على الفكرة المفتاحية والربط بالسبب أو التعليل المعتمد في الكتاب.'
+      why: 'نركز على الفكرة المفتاحية والربط بالسبب أو التعليل الوارد في الكتاب.'
     }));
   }
 
@@ -4189,7 +4013,10 @@ function askTutorAboutSelection(selectedText, chunkIdx = 0) {
   const allowExternal = Boolean((document.getElementById('allowExternalCheck') || {}).checked);
 
   // محاولة الحل أو المطابقة المباشرة عبر محرك المادة
-  const dynAns = TutorDirect.resolve(cleanSel, appData.currentLessonId) || trySolveDynamicProblem(cleanSel, subjectKey, appData.currentLessonId);
+  let directAns = TutorDirect.resolve(cleanSel, appData.currentLessonId);
+  // نص الكتاب المحدد ليس سؤالاً: لا نعرض امتناع الحساب بل نكمل الشرح
+  if (directAns?.meta?.uncertain && [7, 8, 502].includes(Number(appData.currentCurriculumId))) directAns = null;
+  const dynAns = directAns || trySolveDynamicProblem(cleanSel, subjectKey, appData.currentLessonId);
   if (dynAns) {
     const adapted = adaptAnswerByLevel(dynAns, levelSelectVal, { query: cleanSel, allowExternal });
     renderBotResponse(botDiv, adapted.content, adapted.sources, adapted.speakText, adapted.diagrams || null, cleanSel, adapted.meta || {});
