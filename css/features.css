@@ -744,6 +744,14 @@ svg {
   word-break: break-word;
 }
 
+/* تحت 1100px يلتصق الرأس وشريط أدوات الدرس معاً */
+@media (max-width: 1100px) {
+  .lesson-anatomy-host,
+  #lessonAnatomyContainer {
+    scroll-margin-top: calc(var(--app-header-h, 59px) + var(--study-toolbar-h, 60px) + 8px);
+  }
+}
+
 @media (max-width: 768px) {
   body {
     padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
@@ -784,11 +792,6 @@ svg {
     max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
-  }
-
-  .lesson-anatomy-host,
-  #lessonAnatomyContainer {
-    scroll-margin-top: 124px;
   }
 
   .brand-author {
@@ -1213,11 +1216,6 @@ svg {
 
   .study-mobile-toolbar {
     top: var(--app-header-h, 99px);
-  }
-
-  .lesson-anatomy-host,
-  #lessonAnatomyContainer {
-    scroll-margin-top: 152px;
   }
 }
 

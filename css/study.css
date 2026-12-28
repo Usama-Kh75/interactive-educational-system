@@ -1577,11 +1577,6 @@ button.chapter-quiz-tree-item {
   .live-teleprompter-card {
     top: calc(var(--app-header-h, 59px) + var(--study-toolbar-h, 60px) + 4px);
   }
-
-  .lesson-anatomy-host,
-  #lessonAnatomyContainer {
-    scroll-margin-top: 132px;
-  }
 }
 
 
