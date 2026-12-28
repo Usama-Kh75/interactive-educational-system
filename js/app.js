@@ -304,6 +304,7 @@ function switchTab(tabId, options = {}) {
 
   const activeSec = document.getElementById('tab-' + resolvedTab);
   if (activeSec) activeSec.classList.remove('hidden');
+  if (window.StudentSafety) window.StudentSafety.onTabShown(resolvedTab);
 
   const targetActiveTab = resolvedTab;
   document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -686,6 +687,7 @@ function exportDataBackup() {
   downloadAnchor.click();
   downloadAnchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  if (window.StudentSafety) window.StudentSafety.markBackupDone();
 }
 
 function importDataBackup(e) {
@@ -1500,7 +1502,8 @@ window.addEventListener('keydown', (e) => {
 
   if (e.key !== 'Escape') return;
   const modalCloseMap = [
-    ['flashcardsModal', () => typeof closeFlashcardsModal === 'function' && closeFlashcardsModal()],
+    ['reportErrorModal', () => window.StudentSafety && window.StudentSafety.closeReport()],
+    ['flashcardsModal',() => typeof closeFlashcardsModal === 'function' && closeFlashcardsModal()],
     ['customQuizBuilderModal', () => typeof closeCustomQuizBuilder === 'function' && closeCustomQuizBuilder()],
     ['globalSearchModal', () => typeof closeGlobalSearchModal === 'function' && closeGlobalSearchModal()],
     ['reportsCenterModal', () => typeof closeReportsCenterModal === 'function' && closeReportsCenterModal()],

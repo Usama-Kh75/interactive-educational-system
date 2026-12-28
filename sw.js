@@ -42,6 +42,7 @@ const APP_SHELL_ASSETS = [
   './js/a11y.js',
   './js/search.js',
   './js/reports.js',
+  './js/safety.js',
   './js/app.js',
   './manifest.json',
   './icons/icon-192.png',

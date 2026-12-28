@@ -482,6 +482,9 @@ function renderQuizQuestions() {
             ? '<p>هذه اللوحة لتوضيح الفكرة. اعتمد على معطيات السؤال عند الحل.</p>' : '';
           return note + window.InlineDiagramEngine.renderCardHTML(quizDiag, { mode: 'quiz' });
         })()}
+        <div class="quiz-report-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="open-report-modal" data-qid="${q.id}">🚩 خطأ في هذا السؤال؟ بلّغ</button>
+        </div>
       </div>
     `;
     container.appendChild(qDiv);

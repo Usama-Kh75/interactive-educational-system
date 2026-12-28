@@ -981,6 +981,9 @@ async function renderCurrentLessonContent(currId, chapters) {
           <button type="button" class="btn btn-ghost btn-sm" id="toggleVisualBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" style="font-size: 0.74rem; padding: 0.24rem 0.6rem;">
             🎨 المعرض البصري
           </button>
+          <button type="button" class="btn btn-ghost btn-sm lesson-report-btn" data-action="open-report-modal" aria-label="بلّغ عن خطأ في هذا الدرس" title="بلّغ عن خطأ في هذا الدرس">
+            🚩 بلّغ
+          </button>
           ${(appData.currentCurriculumId === 3 && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(activeLesson.id).length > 0) ? `
             <button type="button" class="btn btn-sm" id="toggleEnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="englishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
               📘 المخطط التفاعلي

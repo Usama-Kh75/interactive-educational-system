@@ -199,6 +199,14 @@
       <!-- شريط المتابعة السريعة: تابع من حيث توقفت -->
       <div id="portalResumeStrip" class="portal-resume-strip hidden" aria-live="polite"></div>
 
+      <div id="backupReminder" class="backup-reminder hidden" role="region" aria-label="تذكير بالنسخة الاحتياطية">
+        <p>💾 <strong>احمِ تقدمك:</strong> تقدمك محفوظ على هذا الجهاز وحده. خذ نسخة احتياطية واحتفظ بها.</p>
+        <div class="backup-reminder-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-action="export-backup">صدّر نسخة الآن</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="snooze-backup-reminder">لاحقاً</button>
+        </div>
+      </div>
+
       <!-- خطة الطالب اليومية (المرحلة السادسة) -->
       <section id="dailyPlanSection" class="daily-plan-section hidden" aria-label="خطة الطالب اليومية" tabindex="-1">
         <button type="button" class="btn btn-secondary btn-sm daily-plan-back" data-action="daily-plan-close">العودة إلى كل البوابات</button>
@@ -1028,8 +1036,13 @@
 
         <h3 class="settings-section-h3">النسخ الاحتياطي ونقل البيانات</h3>
         <p class="settings-desc-sm">
-          يمكنك تصدير كافة المناهج والأسئلة كملف JSON محلي لاستعادتها في أي وقت دون فقدان أي بيانات.
+          تحفظ النسخة الاحتياطية تقدمك ونتائج اختباراتك وبطاقاتك وبياناتك وإعداداتك في ملف تستعيده متى شئت.
         </p>
+        <p class="settings-desc-sm" id="lastBackupStatus"></p>
+        <div class="storage-protection-row">
+          <p class="settings-desc-sm" id="storageProtectionStatus" role="status"></p>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="protectStorageBtn" data-action="protect-storage">🛡️ فعّل حماية التخزين</button>
+        </div>
 
         <div class="u-flex-wrap u-gap-md settings-backup-actions">
           <button type="button" class="btn btn-secondary btn-sm" data-action="export-backup">
@@ -1831,6 +1844,40 @@
   <!-- حاوية الطباعة النظيفة للتقارير والدروس والمراجعات -->
   <div id="printableReportArea" class="printable-report-area" aria-hidden="true"></div>
 
+  <!-- نافذة الإبلاغ عن خطأ -->
+  <div class="modal-overlay hidden report-error-overlay" id="reportErrorModal" role="dialog" aria-modal="true" aria-labelledby="reportErrorTitle" data-overlay-close="close-report-modal">
+    <div class="modal-box report-error-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-title-lg" id="reportErrorTitle">🚩 بلّغ عن خطأ</h3>
+        <button type="button" class="modal-icon-close-plain" data-action="close-report-modal" aria-label="إغلاق نافذة الإبلاغ">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="reportType">نوع الخطأ</label>
+        <select id="reportType" class="form-control">
+          <option value="text">نص أو شرح</option>
+          <option value="answer">جواب أو حل</option>
+          <option value="image">صورة أو رسم</option>
+          <option value="app">شيء لا يعمل</option>
+          <option value="other">غير ذلك</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="reportNote">ما الخطأ؟ وما الصحيح برأيك؟</label>
+        <textarea id="reportNote" class="form-control" rows="3" maxlength="600"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="reportPreview">نص البلاغ الذي سيُرسل</label>
+        <textarea id="reportPreview" class="form-control report-preview" rows="6" readonly></textarea>
+      </div>
+      <p class="settings-desc-sm">لا يُرسل شيء تلقائياً. أرسل البلاغ إلى مدرّسك أو إلى من أعطاك التطبيق.</p>
+      <p class="settings-desc-sm" id="reportStatus" role="status" aria-live="polite"></p>
+      <div class="u-flex-end u-gap-sm">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="copy-report">📋 انسخ</button>
+        <button type="button" class="btn btn-primary btn-sm" id="shareReportBtn" data-action="share-report">📤 شارك</button>
+      </div>
+    </div>
+  </div>
+
   <!-- مؤشر التحميل الكسول للمناهج -->
   <div id="lazyLoadToast" class="lazy-toast hidden" role="status" aria-live="polite"></div>
 
@@ -1852,6 +1899,7 @@
   <script src="js/exams.js"></script>
   <script src="js/modals.js"></script>
   <script src="js/search.js"></script>
+  <script src="js/safety.js"></script>
   <script src="js/app.js"></script>
   <!-- تُحمَّل كسولاً عند الطلب: js/interactive_anatomy.js, js/tutor.js, js/quiz_builder.js, js/flashcards.js, js/reports.js -->
 </body>

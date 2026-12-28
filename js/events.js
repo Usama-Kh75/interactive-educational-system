@@ -490,6 +490,12 @@
     'save-student-profile-settings': () => callGlobal('saveStudentProfileFromSettings'),
     'clear-student-progress': () => callGlobal('clearStudentProgressHistory'),
     'export-backup': () => callGlobal('exportDataBackup'),
+    'protect-storage': () => global.StudentSafety && global.StudentSafety.protectStorage(),
+    'snooze-backup-reminder': () => global.StudentSafety && global.StudentSafety.snoozeReminder(),
+    'open-report-modal': (el) => global.StudentSafety && global.StudentSafety.openReport(el.dataset.qid),
+    'close-report-modal': () => global.StudentSafety && global.StudentSafety.closeReport(),
+    'copy-report': () => global.StudentSafety && global.StudentSafety.copyReport(),
+    'share-report': () => global.StudentSafety && global.StudentSafety.shareReport(),
     'trigger-file-input': (el) => {
       const targetId = el.dataset.target || el.dataset.arg;
       const inp = targetId ? global.document.getElementById(targetId) : null;
