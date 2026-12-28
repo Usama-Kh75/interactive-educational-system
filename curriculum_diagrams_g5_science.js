@@ -269,12 +269,12 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الرئة اليمنى تتكون من ثلاثة فصوص، والرئة اليسرى من فصين.',
       'التبادل الغازي يحدث داخل الرئتين بين الهواء والدم.'
     ],
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="480" height="440" rx="12" fill="#f0f9ff"/>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 456" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="456" rx="12" fill="#f0f9ff"/>
   <rect x="10" y="10" width="460" height="42" rx="9" fill="#0369a1"/>
   <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">شهيق ثم زفير</text>
-  <rect x="246" y="62" width="224" height="292" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
-  <rect x="10" y="62" width="224" height="292" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/>
+  <rect x="246" y="62" width="224" height="300" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+  <rect x="10" y="62" width="224" height="300" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/>
   <text x="358" y="92" font-size="22" font-weight="700" fill="#0369a1" text-anchor="middle">الشهيق</text>  <text x="122" y="92" font-size="22" font-weight="700" fill="#be123c" text-anchor="middle">الزفير</text>
   <path d="M296 152Q266 170 266 230V330H450V230Q450 170 420 152" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
   <path d="M358 118V186M358 184L332 206M358 184L384 206" stroke="#0369a1" stroke-width="9" stroke-linecap="round" fill="none"/>
@@ -287,10 +287,10 @@ window.G5_SCIENCE_DIAGRAMS = [
   <g transform="translate(136 190) scale(0.86)"><path d="M6 -8C46 -14 62 40 58 88C56 98 20 92 8 80Z" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/></g>
   <path d="M32 294Q122 256 212 294" fill="none" stroke="#7c3aed" stroke-width="8" stroke-linecap="round"/>
   <path d="M398 108V146" fill="none" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/><path d="M0 0L-15 -9V9Z" transform="translate(398 160) rotate(90)" fill="#0369a1"/>  <path d="M162 160V124" fill="none" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><path d="M0 0L-15 -9V9Z" transform="translate(162 108) rotate(-90)" fill="#be123c"/>
-  <text x="358" y="348" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">الحجاب الحاجز ينزل</text>  <text x="122" y="348" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">الحجاب الحاجز يرتفع</text>
-  <rect x="246" y="364" width="224" height="50" rx="9" fill="#e0f2fe"/>  <text x="358" y="396" font-size="18" font-weight="700" fill="#075985" text-anchor="middle">يدخل الأوكسجين</text>
-  <rect x="10" y="364" width="224" height="50" rx="9" fill="#ffe4e6"/>  <text x="122" y="387" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">يخرج ثنائي</text>  <text x="122" y="407" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">أوكسيد الكاربون</text>
-  <text x="240" y="431" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
+  <text x="358" y="350" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">الحجاب الحاجز ينزل</text>  <text x="122" y="350" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">الحجاب الحاجز يرتفع</text>
+  <rect x="246" y="372" width="224" height="58" rx="9" fill="#e0f2fe"/>  <text x="358" y="407" font-size="18" font-weight="700" fill="#075985" text-anchor="middle">يدخل الأوكسجين</text>
+  <rect x="10" y="372" width="224" height="58" rx="9" fill="#ffe4e6"/>  <text x="122" y="395" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">يخرج ثنائي</text>  <text x="122" y="418" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">أوكسيد الكاربون</text>
+  <text x="240" y="447" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -502,12 +502,12 @@ window.G5_SCIENCE_DIAGRAMS = [
     id: 'diag_g5_sci_water_cycle_renewable',
     lessonId: 50192,
     chapterId: 50109,
-    title: 'البحار والمحيطات ومصادر الطاقة المتجددة',
+    title: 'مصادر الطاقة المتجددة الأربعة',
     category: 'الأرض ومواردها',
     formula: 'الطاقة المتجددة = الشمسية + الرياح + المياه (المد والجزر) + الطاقة الحرارية الأرضية',
-    summary: 'يغطي الماء نحو 71% من سطح الأرض، بينما توفّر الطاقة المتجددة بديلاً نظيفاً غير قابل للنفاد وغير ملوث للبيئة مقارنة بالوقود الأحفوري.',
+    summary: 'الطاقة المتجددة لا تنفد ولا تلوث البيئة كما يلوثها الوقود الأحفوري، ومن مصادرها الشمس والرياح والمياه وحرارة باطن الأرض.',
     keyPoints: [
-      'تنقسم البحار إلى خارجية وداخلية ومغلقة، وفي قاعها جبال وسهول وخنادق.',
+      'حرارة باطن الأرض تُستعمل في تدفئة المنازل وتوليد الكهرباء.',
       'الطاقة الشمسية وطاقة الرياح والمياه غير قابلة للنفاد وصديقة للبيئة.',
       'يُستفاد من ظاهرتَي المد والجزر في توليد الطاقة الكهربائية.'
     ],
@@ -531,12 +531,12 @@ window.G5_SCIENCE_DIAGRAMS = [
     id: 'diag_g5_sci_geological_processes',
     lessonId: 501102,
     chapterId: 50110,
-    title: 'طبقات الأرض والعمليات الجيولوجية (التجوية، التعرية، الترسيب)',
+    title: 'العمليات الجيولوجية: التجوية والتعرية والترسيب',
     category: 'الأرض والكون',
     formula: 'العمليات الجيولوجية السطحية: التجوية (تفتيت في المكان) ← التعرية (نقل الفتات) ← الترسيب (تجميع الرواسب)',
     summary: 'يتغير سطح الأرض باستمرار بفعل العمليات الجيولوجية الثلاث: التجوية الفيزيائية والكيميائية، ثم التعرية بالرياح والمياه، ثم الترسيب الذي يكوّن الصخور الرسوبية.',
     keyPoints: [
-      'طبقات الأرض الرئيسة: القشرة الأرضية (الأقل حرارة)، الستار، واللب.',
+      'الترسيب يجمع الفتات في المناطق المنخفضة، فتتكون الصخور الرسوبية.',
       'التجوية تفتت الصخور وتبقى نواتجها في موقعها، أما التعرية فتنقل الفتات إلى مكان آخر.',
       'التشجير يقلل من أخطار التعرية وزحف التربة والرمال.'
     ],

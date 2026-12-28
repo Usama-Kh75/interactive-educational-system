@@ -114,7 +114,7 @@ window.CurriculumLoader = (() => {
       subjectKey: 'g5_science',
       icon: '⚡',
       title: 'الكهربائية الساكنة',
-      subtitle: 'ادلك المسطرة بالصوف وراقب الشحنات',
+      subtitle: 'المس الصوف لتدلك به المسطرة، وراقب الشحنات',
       lessonIds: [50181]
     },
     {
