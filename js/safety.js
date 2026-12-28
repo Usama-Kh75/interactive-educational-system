@@ -49,7 +49,7 @@
 
   function plainText(value) {
     return String(value === null || value === undefined ? '' : value)
-      .replace(/<\/?(?:b|i|u|em|strong|br|span|div|p|sub|sup|mark|code|small|ul|ol|li)\b[^<>]*>/gi, '')
+      .replace(/<\/?(?:b|i|u|em|strong|br|span|div|p|sub|sup|mark|code|small|ul|ol|li)(?:\s+[\w-]+\s*=\s*(?:"[^"]*"|'[^']*'))*\s*\/?>/gi, '')
       .replace(/&nbsp;/g, ' ')
       .replace(/\*\*/g, '')
       .replace(/\s+/g, ' ')
@@ -80,7 +80,8 @@
       ['الملاحظة', note]
     ];
     return [`بلاغ عن خطأ — النظام التعليمي التفاعلي ${c.version || ''}`.trim()]
-      .concat(rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`))
+      // عزل القيم التي فيها لاتينية كي لا تنقلب علامة ترقيمها داخل سطر عربي
+      .concat(rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${/[A-Za-z]/.test(v) ? `\u2068${v}\u2069` : v}`))
       .join('\n');
   }
 

@@ -1849,7 +1849,7 @@
     <div class="modal-box report-error-box">
       <div class="modal-header-bar">
         <h3 class="modal-title-lg" id="reportErrorTitle">🚩 بلّغ عن خطأ</h3>
-        <button type="button" class="modal-icon-close-plain" data-action="close-report-modal" aria-label="إغلاق نافذة الإبلاغ">✕</button>
+        <button type="button" class="modal-close-circle" data-action="close-report-modal" aria-label="إغلاق نافذة الإبلاغ">✕</button>
       </div>
       <div class="form-group">
         <label for="reportType">نوع الخطأ</label>
@@ -1863,11 +1863,11 @@
       </div>
       <div class="form-group">
         <label for="reportNote">ما الخطأ؟ وما الصحيح برأيك؟</label>
-        <textarea id="reportNote" class="form-control" rows="3" maxlength="600"></textarea>
+        <textarea id="reportNote" class="form-control" dir="auto" rows="3" maxlength="600"></textarea>
       </div>
       <div class="form-group">
         <label for="reportPreview">نص البلاغ الذي سيُرسل</label>
-        <textarea id="reportPreview" class="form-control report-preview" rows="6" readonly></textarea>
+        <textarea id="reportPreview" class="form-control report-preview" dir="auto" rows="6" readonly></textarea>
       </div>
       <p class="settings-desc-sm">لا يُرسل شيء تلقائياً. أرسل البلاغ إلى مدرّسك أو إلى من أعطاك التطبيق.</p>
       <p class="settings-desc-sm" id="reportStatus" role="status" aria-live="polite"></p>

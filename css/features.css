@@ -4187,7 +4187,7 @@ html[data-reduced-motion="true"] .fc-card-3d,
   gap: 0.6rem;
   margin-bottom: 0.85rem;
   padding: 0.7rem 0.95rem;
-  border: 1px solid var(--slate-300);
+  border: 1px solid var(--border-strong);
   border-inline-start: 4px solid var(--primary);
   border-radius: 10px;
   background: var(--slate-50);
@@ -4201,5 +4201,9 @@ html[data-reduced-motion="true"] .fc-card-3d,
 .storage-protection-row p { margin: 0; flex: 1 1 16rem; }
 .report-error-overlay { z-index: 140; }
 .report-error-box { max-height: calc(100dvh - 2rem); overflow-y: auto; }
-.report-preview { font-size: 0.78rem; line-height: 1.6; resize: vertical; }
+.report-preview { line-height: 1.6; resize: vertical; }
+/* على الهاتف يبقى خط الحقول 16px كي لا يكبّر Safari الشاشة */
+@media (min-width: 769px) { .report-preview { font-size: 0.78rem; } }
+@media (max-width: 768px) { .report-error-box .form-control { font-size: 16px; } }
+html[data-contrast="high"] .backup-reminder { border-width: 2px; border-inline-start-width: 4px; }
 .quiz-report-row { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
