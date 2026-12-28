@@ -2947,7 +2947,7 @@ function formatTextHighlights(text, highlightEnglish = true) {
 
 // صورة واحدة بجانب فقرتها؛ النقر يكبّرها
 function buildChunkFigureHtml(fig, currId) {
-  return `<figure class="chunk-fig"><button type="button" class="chunk-fig-btn" data-action="open-figure" data-page="${Number(fig.page) || 1}" data-curr-id="${Number(currId)}" aria-label="${escapeForAttribute('تكبير الصورة: ' + fig.alt)}"><img loading="lazy" decoding="async" width="${Number(fig.w) || 4}" height="${Number(fig.h) || 3}" src="${escapeForAttribute(fig.src)}" alt="${escapeForAttribute(fig.alt)}"></button><figcaption>${escapeHtml(fig.caption)}</figcaption></figure>`;
+  return `<figure class="chunk-fig"><button type="button" class="chunk-fig-btn" data-action="open-figure" data-page="${Number(fig.page) || 1}" data-curr-id="${Number(currId)}" aria-label="${escapeForAttribute('تكبير الصورة: ' + fig.alt)}"><img loading="lazy" decoding="async" width="${Number(fig.w) || 4}" height="${Number(fig.h) || 3}" src="${escapeForAttribute(fig.src)}" alt="${escapeForAttribute(fig.alt)}"></button><figcaption dir="auto">${escapeHtml(fig.caption)}</figcaption></figure>`;
 }
 
 // يقسم النص بحسب الأسطر: كل سطر له صور يصير صفاً (النص + صوره)، والباقي يبقى كتلاً متصلة
@@ -3019,7 +3019,7 @@ function cacheCurriculumFigures(currId) {
 
 // تركيب الوسائل التفاعلية داخل المقطع بعد النص (تحميل كسول)
 function mountChunkWidgets(box, ch, currId, lessonId) {
-  if (!ch.interactive && !ch.sort) return;
+  if (!ch.vocab && !ch.interactive && !ch.sort) return;
   const addHost = (className) => {
     const host = document.createElement('div');
     host.className = className;
@@ -3055,6 +3055,10 @@ function mountChunkWidgets(box, ch, currId, lessonId) {
       window.InteractiveAnatomyEngine.mount(host, ch.interactive, { compact: false, lessonId });
     });
   }
+  if (ch.vocab) {
+    const host = addHost('chunk-vocab-host');
+    load('vocab_cards', host, 'بطاقات المفردات', () => window.VocabCards.mount(host, ch.vocab));
+  }
 }
 
 // نافذة تكبير صورة المقطع (تُنشأ عند أول استعمال)
@@ -3069,7 +3073,7 @@ function openFigureDialog(button) {
     dialog.id = 'figureDialog';
     dialog.className = 'figure-dialog';
     dialog.setAttribute('aria-labelledby', 'figureDialogCaption');
-    dialog.innerHTML = `<div class="figure-dialog-body" dir="rtl"><img alt=""><p id="figureDialogCaption"></p><div class="figure-dialog-actions"><button type="button" class="btn btn-secondary" data-action="open-figure-page">📖 افتح صفحة الكتاب</button><button type="button" class="btn btn-primary" data-action="close-figure">إغلاق</button></div></div>`;
+    dialog.innerHTML = `<div class="figure-dialog-body" dir="rtl"><img alt=""><p id="figureDialogCaption" dir="auto"></p><div class="figure-dialog-actions"><button type="button" class="btn btn-secondary" data-action="open-figure-page">📖 افتح صفحة الكتاب</button><button type="button" class="btn btn-primary" data-action="close-figure">إغلاق</button></div></div>`;
     // النقر على الخلفية يصيب عنصر dialog نفسه لا محتواه
     dialog.addEventListener('click', (e) => { if (e.target === dialog) closeFigureDialog(); });
     dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') e.stopPropagation(); });

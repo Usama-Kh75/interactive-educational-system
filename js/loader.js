@@ -76,11 +76,26 @@ window.CurriculumLoader = (() => {
       src: 'js/photo_sort.js',
       readyKey: '__PHOTO_SORT_MODULE_READY__',
       label: 'لعبة التصنيف بالصور'
+    },
+    vocab_cards: {
+      key: 'vocab_cards',
+      src: 'js/vocab_cards.js',
+      readyKey: '__VOCAB_CARDS_MODULE_READY__',
+      label: 'بطاقات المفردات'
     }
   };
 
   // فهرس خفيف للنماذج التفاعلية لتسريع عرض الشارات والتبويبات قبل تحميل interactive_anatomy.js
   const ANATOMY_MANIFEST = [
+    {
+      id: 'anatomy_g5_en_clock',
+      currId: 503,
+      subjectKey: 'g5_english',
+      icon: '🕒',
+      title: 'الساعة التفاعلية',
+      subtitle: 'حرّك العقربين واقرأ الوقت بالإنجليزية',
+      lessonIds: [503021]
+    },
     {
       id: 'anatomy_g5_sci_flower',
       currId: 501,

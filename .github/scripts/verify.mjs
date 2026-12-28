@@ -1154,6 +1154,22 @@ function runVerification() {
               fail(`[Aids] ${label}: "after" matches no line start: ${fig.after}`);
             }
           }
+          if (chunk.vocab) {
+            const items = chunk.vocab.items || [];
+            const words = new Set(items.map((item) => item.word));
+            if (!filled(chunk.vocab.title)) fail(`[Aids] ${label}: vocab needs a title`);
+            if (items.length < 3) fail(`[Aids] ${label}: vocab needs at least 3 items`);
+            if (words.size !== items.length) fail(`[Aids] ${label}: vocab has a repeated word`);
+            for (const item of items) {
+              if (!filled(item.src) || !fileExists(item.src)) fail(`[Aids] ${label}: missing vocab image ${item.src}`);
+              if (!filled(item.word) || !filled(item.ar) || !filled(item.ex)) {
+                fail(`[Aids] ${label}: vocab item ${item.word || item.src} needs word, ar and ex`);
+              }
+              for (const other of item.not || []) {
+                if (!words.has(other)) fail(`[Aids] ${label}: vocab "not" entry ${other} is not in the set`);
+              }
+            }
+          }
           if (chunk.sort) {
             const bins = new Set((chunk.sort.bins || []).map((b) => b.id));
             if (!(chunk.sort.items || []).length) fail(`[Aids] ${label}: sort has no items`);

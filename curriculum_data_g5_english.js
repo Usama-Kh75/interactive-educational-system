@@ -131,7 +131,76 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_countries"
+            "diagram_id": "diag_g5_en_countries",
+            "vocab": {
+              "title": "ثماني دول وأعلامها",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p8_iraq.webp",
+                  "w": 460,
+                  "h": 313,
+                  "word": "Iraq",
+                  "ar": "العراق",
+                  "ex": "I'm from Iraq."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_england.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "England",
+                  "ar": "إنكلترا",
+                  "ex": "Peter is from England."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_france.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "France",
+                  "ar": "فرنسا",
+                  "ex": "Chloe and Amelie are from France."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_italy.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Italy",
+                  "ar": "إيطاليا",
+                  "ex": "Enzo is from Italy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_egypt.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Egypt",
+                  "ar": "مصر",
+                  "ex": "Dalia is from Egypt."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_turkey.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Turkey",
+                  "ar": "تركيا",
+                  "ex": "Murad and Ali are from Turkey."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_japan.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Japan",
+                  "ar": "اليابان",
+                  "ex": "Hiroshi and Minoru are from Japan."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_thailand.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Thailand",
+                  "ar": "تايلند",
+                  "ex": "Kanda is from Thailand."
+                }
+              ]
+            }
           },
           {
             "id": 50300102,
@@ -199,6 +268,16 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "They're from France."
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p8_iraq.webp",
+                "page": 8,
+                "w": 460,
+                "h": 313,
+                "alt": "علم العراق",
+                "caption": "This is my flag. I love my country."
               }
             ]
           },
@@ -270,7 +349,76 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_be_questions"
+            "diagram_id": "diag_g5_en_be_questions",
+            "vocab": {
+              "title": "الجنسيات",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p8_iraq.webp",
+                  "w": 460,
+                  "h": 313,
+                  "word": "Iraqi",
+                  "ar": "عراقي",
+                  "ex": "I'm Iraqi."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_japan.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Japanese",
+                  "ar": "ياباني",
+                  "ex": "Hiroshi and Minoru are Japanese."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_italy.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Italian",
+                  "ar": "إيطالي",
+                  "ex": "Enzo is Italian."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_thailand.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Thai",
+                  "ar": "تايلندي",
+                  "ex": "Kanda is Thai."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_france.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "French",
+                  "ar": "فرنسي",
+                  "ex": "Chloe and Amelie are French."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_egypt.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Egyptian",
+                  "ar": "مصري",
+                  "ex": "Dalia is Egyptian."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_turkey.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "Turkish",
+                  "ar": "تركي",
+                  "ex": "Murad and Ali are Turkish."
+                },
+                {
+                  "src": "book_images/g5/english/fig/flag_england.webp",
+                  "w": 480,
+                  "h": 320,
+                  "word": "English",
+                  "ar": "إنكليزي",
+                  "ex": "Peter is English."
+                }
+              ]
+            }
           },
           {
             "id": 50300106,
@@ -339,7 +487,95 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "حيوانات ونباتات وأطعمة من العالم",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p29_panda.webp",
+                  "w": 335,
+                  "h": 353,
+                  "word": "panda",
+                  "ar": "الباندا",
+                  "ex": "Pandas are from China."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_elephant.webp",
+                  "w": 117,
+                  "h": 133,
+                  "word": "elephant",
+                  "ar": "فيل",
+                  "ex": "Elephants are from Africa and Asia."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_wolf.webp",
+                  "w": 150,
+                  "h": 139,
+                  "word": "grey wolf",
+                  "ar": "ذئب رمادي",
+                  "ex": "The grey wolf is an animal from Turkey."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_robin.webp",
+                  "w": 267,
+                  "h": 122,
+                  "word": "robin",
+                  "ar": "أبو الحناء (طائر)",
+                  "ex": "The robin is a bird from England."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_tulip.webp",
+                  "w": 203,
+                  "h": 120,
+                  "word": "tulip",
+                  "ar": "زهرة التوليب",
+                  "ex": "The tulip is a plant from Turkey."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_rose.webp",
+                  "w": 127,
+                  "h": 122,
+                  "word": "rose",
+                  "ar": "وردة",
+                  "ex": "The rose is a plant from England.",
+                  "not": [
+                    "tulip"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_blossom.webp",
+                  "w": 195,
+                  "h": 126,
+                  "word": "cherry blossom",
+                  "ar": "زهر الكرز",
+                  "ex": "Cherry blossom is from Japan."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_kebab.webp",
+                  "w": 203,
+                  "h": 120,
+                  "word": "kebab",
+                  "ar": "كباب",
+                  "ex": "Kebab is from Turkey."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_curry.webp",
+                  "w": 135,
+                  "h": 126,
+                  "word": "curry",
+                  "ar": "كاري (أكلة هندية)",
+                  "ex": "Curry is from India."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p12_chips.webp",
+                  "w": 122,
+                  "h": 122,
+                  "word": "fish and chips",
+                  "ar": "سمك وبطاطا مقلية",
+                  "ex": "People in England eat fish and chips."
+                }
+              ]
+            }
           },
           {
             "id": 50300108,
@@ -407,6 +643,44 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "because (لأن)."
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p14_books.webp",
+                "page": 14,
+                "w": 382,
+                "h": 278,
+                "alt": "رفوف مكتبة مليئة بالكتب",
+                "caption": "There are lots of books in English.",
+                "after": "• I want to learn English because I want to study"
+              },
+              {
+                "src": "book_images/g5/english/fig/p14_people.webp",
+                "page": 14,
+                "w": 278,
+                "h": 278,
+                "alt": "خريطة العالم وفوقها فقاعات كلام",
+                "caption": "Lots of people in the world speak English.",
+                "after": "• I want to learn English because lots of people"
+              },
+              {
+                "src": "book_images/g5/english/fig/p14_internet.webp",
+                "page": 14,
+                "w": 352,
+                "h": 245,
+                "alt": "كرة أرضية وأمامها الحروف www",
+                "caption": "There is a lot of English on the internet.",
+                "after": "• I want to learn English because I want to use"
+              },
+              {
+                "src": "book_images/g5/english/fig/p14_travel.webp",
+                "page": 14,
+                "w": 296,
+                "h": 267,
+                "alt": "كرة أرضية حولها معالم من دول مختلفة",
+                "caption": "I want to travel to other countries.",
+                "after": "• I want to learn English because I want to use"
               }
             ]
           },
@@ -477,6 +751,53 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p16_bridge.webp",
+                "page": 16,
+                "w": 340,
+                "h": 278,
+                "alt": "جسر البرج في لندن",
+                "caption": "Tower Bridge",
+                "after": "1. Tower Bridge"
+              },
+              {
+                "src": "book_images/g5/english/fig/p16_palace.webp",
+                "page": 16,
+                "w": 352,
+                "h": 269,
+                "alt": "حرس بملابس حمراء أمام القصر الملكي في لندن",
+                "caption": "The palace where the king lives",
+                "after": "2. The palace"
+              },
+              {
+                "src": "book_images/g5/english/fig/p16_eye.webp",
+                "page": 16,
+                "w": 340,
+                "h": 286,
+                "alt": "عجلة لندن الكبيرة على ضفة النهر",
+                "caption": "The London Eye",
+                "after": "3. The London Eye"
+              },
+              {
+                "src": "book_images/g5/english/fig/p17_minaret.webp",
+                "page": 17,
+                "w": 507,
+                "h": 402,
+                "alt": "منارة قطب في دلهي",
+                "caption": "The famous minaret of Qutub in Delhi",
+                "after": "In Unit 1"
+              },
+              {
+                "src": "book_images/g5/english/fig/p17_city.webp",
+                "page": 17,
+                "w": 352,
+                "h": 278,
+                "alt": "أبنية عالية في مدينة مومباي",
+                "caption": "Mumbai is the biggest city in India.",
+                "after": "In Unit 1"
+              }
             ]
           },
           {
@@ -546,7 +867,52 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "أماكن جميلة ومعالم",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p19_babylon.webp",
+                  "w": 232,
+                  "h": 181,
+                  "word": "Babylon",
+                  "ar": "بابل",
+                  "ex": "Babylon is a famous place in Iraq."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p19_marshes.webp",
+                  "w": 269,
+                  "h": 185,
+                  "word": "the Marshes",
+                  "ar": "الأهوار",
+                  "ex": "The Marshes are in the south of Iraq."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p19_malwiya.webp",
+                  "w": 225,
+                  "h": 381,
+                  "word": "minaret",
+                  "ar": "مئذنة",
+                  "ex": "This is the Malwiya Minaret in Iraq."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p19_waterfall.webp",
+                  "w": 273,
+                  "h": 179,
+                  "word": "waterfall",
+                  "ar": "شلال",
+                  "ex": "Bekhal waterfall is in Iraq."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p18_cedar.webp",
+                  "w": 256,
+                  "h": 149,
+                  "word": "cedar tree",
+                  "ar": "شجرة الأرز",
+                  "ex": "The cedar tree is the symbol of Lebanon."
+                }
+              ]
+            }
           },
           {
             "id": 50300114,
@@ -614,6 +980,40 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "Where are you from? / What nationality are you?"
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p21_muscat.webp",
+                "page": 21,
+                "w": 395,
+                "h": 280,
+                "alt": "مدينة مسقط ومسجدها",
+                "caption": "The capital of Oman is Muscat."
+              },
+              {
+                "src": "book_images/g5/english/fig/p21_oryx.webp",
+                "page": 21,
+                "w": 361,
+                "h": 311,
+                "alt": "المها العربي بقرنيه الطويلين",
+                "caption": "The national animal of Oman is the Arabian oryx."
+              },
+              {
+                "src": "book_images/g5/english/fig/p21_door.webp",
+                "page": 21,
+                "w": 410,
+                "h": 358,
+                "alt": "باب خشبي مزخرف",
+                "caption": "Oman is famous for its beautiful doors."
+              },
+              {
+                "src": "book_images/g5/english/fig/p21_halva.webp",
+                "page": 21,
+                "w": 484,
+                "h": 242,
+                "alt": "أوعية فيها حلوى عمانية",
+                "caption": "Omani halva is a delicious type of sweet."
               }
             ]
           },
@@ -692,7 +1092,70 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_telling_time"
+            "diagram_id": "diag_g5_en_telling_time",
+            "interactive": "anatomy_g5_en_clock",
+            "vocab": {
+              "title": "يوم Jena: ماذا تفعل؟ ومتى؟",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p23_getup.webp",
+                  "w": 338,
+                  "h": 221,
+                  "word": "get up",
+                  "ar": "يستيقظ من النوم",
+                  "ex": "I get up at 7 o'clock.",
+                  "not": [
+                    "go to bed"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p23_go.webp",
+                  "w": 340,
+                  "h": 221,
+                  "word": "go to school",
+                  "ar": "يذهب إلى المدرسة",
+                  "ex": "I go to school at 8 o'clock.",
+                  "not": [
+                    "finish school"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p23_finish.webp",
+                  "w": 333,
+                  "h": 221,
+                  "word": "finish school",
+                  "ar": "ينهي دوام المدرسة",
+                  "ex": "I finish school at 12:30."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p23_lunch.webp",
+                  "w": 335,
+                  "h": 221,
+                  "word": "have lunch",
+                  "ar": "يتناول الغداء",
+                  "ex": "I have lunch at 1 o'clock.",
+                  "not": [
+                    "have supper"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p23_supper.webp",
+                  "w": 333,
+                  "h": 221,
+                  "word": "have supper",
+                  "ar": "يتناول العشاء",
+                  "ex": "I have supper at 7 o'clock."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p23_bed.webp",
+                  "w": 340,
+                  "h": 221,
+                  "word": "go to bed",
+                  "ar": "يذهب إلى النوم",
+                  "ex": "I go to bed at 9 o'clock."
+                }
+              ]
+            }
           },
           {
             "id": 50300202,
@@ -762,7 +1225,79 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_present_simple"
+            "diagram_id": "diag_g5_en_present_simple",
+            "vocab": {
+              "title": "يوم السيد هادي",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p24_getsup.webp",
+                  "w": 509,
+                  "h": 238,
+                  "word": "gets up",
+                  "ar": "يستيقظ من النوم",
+                  "ex": "Mr Hadi gets up at six thirty."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p24_breakfast.webp",
+                  "w": 516,
+                  "h": 207,
+                  "word": "has breakfast",
+                  "ar": "يتناول الفطور",
+                  "ex": "He has breakfast at seven o'clock."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p24_leaves.webp",
+                  "w": 509,
+                  "h": 214,
+                  "word": "leaves the house",
+                  "ar": "يغادر البيت",
+                  "ex": "He leaves the house at seven thirty."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p24_opens.webp",
+                  "w": 513,
+                  "h": 214,
+                  "word": "opens the zoo",
+                  "ar": "يفتح حديقة الحيوان",
+                  "ex": "First, he opens the zoo at eight o'clock.",
+                  "not": [
+                    "closes the zoo"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p24_cleans.webp",
+                  "w": 509,
+                  "h": 205,
+                  "word": "cleans the cages",
+                  "ar": "ينظف الأقفاص",
+                  "ex": "Then, he cleans the cages at ten thirty."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p24_feeds.webp",
+                  "w": 513,
+                  "h": 214,
+                  "word": "feeds the animals",
+                  "ar": "يطعم الحيوانات",
+                  "ex": "After that, he feeds the animals at eleven fifteen."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p24_closes.webp",
+                  "w": 509,
+                  "h": 236,
+                  "word": "closes the zoo",
+                  "ar": "يغلق حديقة الحيوان",
+                  "ex": "He closes the zoo at five fifteen."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p24_home.webp",
+                  "w": 513,
+                  "h": 225,
+                  "word": "gets home",
+                  "ar": "يرجع إلى البيت",
+                  "ex": "Finally, he gets home at five forty-five."
+                }
+              ]
+            }
           },
           {
             "id": 50300204,
@@ -831,7 +1366,68 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "أعمال كل يوم",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p26_cook.webp",
+                  "w": 445,
+                  "h": 258,
+                  "word": "cook",
+                  "ar": "يطبخ",
+                  "ex": "She cooks on Saturday."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_tv.webp",
+                  "w": 441,
+                  "h": 258,
+                  "word": "watch TV",
+                  "ar": "يشاهد التلفاز",
+                  "ex": "She watches TV on Sunday."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_help.webp",
+                  "w": 445,
+                  "h": 259,
+                  "word": "help my children",
+                  "ar": "أساعد أطفالي",
+                  "ex": "She helps her children on Friday."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_clean.webp",
+                  "w": 441,
+                  "h": 259,
+                  "word": "clean the house",
+                  "ar": "ينظف البيت",
+                  "ex": "She cleans the house on Thursday."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_wash.webp",
+                  "w": 331,
+                  "h": 239,
+                  "word": "wash clothes",
+                  "ar": "يغسل الملابس",
+                  "ex": "She washes clothes on Wednesday."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_friends.webp",
+                  "w": 330,
+                  "h": 239,
+                  "word": "see friends",
+                  "ar": "يلتقي الأصدقاء",
+                  "ex": "She sees her friends on Tuesday."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_shop.webp",
+                  "w": 328,
+                  "h": 239,
+                  "word": "go shopping",
+                  "ar": "يتسوّق",
+                  "ex": "She goes shopping on Monday."
+                }
+              ]
+            }
           },
           {
             "id": 50300206,
@@ -901,7 +1497,85 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_animals_adjectives"
+            "diagram_id": "diag_g5_en_animals_adjectives",
+            "vocab": {
+              "title": "صفات الحيوانات",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p28_horse.webp",
+                  "w": 317,
+                  "h": 324,
+                  "word": "fast",
+                  "ar": "سريع",
+                  "ex": "A horse is fast."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p28_shark.webp",
+                  "w": 311,
+                  "h": 324,
+                  "word": "dangerous",
+                  "ar": "خطِر",
+                  "ex": "A shark is dangerous."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p28_cat.webp",
+                  "w": 322,
+                  "h": 322,
+                  "word": "playful",
+                  "ar": "كثير اللعب",
+                  "ex": "A cat is playful.",
+                  "not": [
+                    "friendly"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_monkey.webp",
+                  "w": 327,
+                  "h": 353,
+                  "word": "intelligent",
+                  "ar": "ذكي",
+                  "ex": "The monkey is intelligent. It's reading a book.",
+                  "not": [
+                    "playful"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_dog.webp",
+                  "w": 331,
+                  "h": 360,
+                  "word": "friendly",
+                  "ar": "ودود",
+                  "ex": "The little dogs are very friendly."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_mouse.webp",
+                  "w": 327,
+                  "h": 360,
+                  "word": "greedy",
+                  "ar": "شره (يأكل كثيراً)",
+                  "ex": "The little mouse is very greedy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p28_lazy.webp",
+                  "w": 273,
+                  "h": 261,
+                  "word": "lazy",
+                  "ar": "كسول",
+                  "ex": "This ladybird is lazy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p28_gentle.webp",
+                  "w": 132,
+                  "h": 285,
+                  "word": "gentle",
+                  "ar": "لطيف",
+                  "ex": "This ladybird is gentle.",
+                  "not": [
+                    "friendly"
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": 50300208,
@@ -970,7 +1644,94 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p30_zoo.webp",
+                "page": 30,
+                "w": 560,
+                "h": 287,
+                "alt": "رسم حديقة حيوان فيها أسود وقرود وقرش وحصان وأفعى",
+                "caption": "At the zoo: find the lions, the monkeys, the shark, the horse and the snake."
+              }
+            ],
+            "vocab": {
+              "title": "حيوانات",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p29_panda.webp",
+                  "w": 335,
+                  "h": 353,
+                  "word": "panda",
+                  "ar": "الباندا",
+                  "ex": "Pandas eat bamboo."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_monkey.webp",
+                  "w": 327,
+                  "h": 353,
+                  "word": "monkey",
+                  "ar": "قرد",
+                  "ex": "Monkeys are intelligent animals."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_lion.webp",
+                  "w": 326,
+                  "h": 353,
+                  "word": "lion",
+                  "ar": "أسد",
+                  "ex": "The lion is very dangerous."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_dolphin.webp",
+                  "w": 331,
+                  "h": 360,
+                  "word": "dolphin",
+                  "ar": "دلفين",
+                  "ex": "Dolphins live in the sea."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_mouse.webp",
+                  "w": 327,
+                  "h": 360,
+                  "word": "mouse",
+                  "ar": "فأر",
+                  "ex": "The mouse is eating cheese."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p29_dog.webp",
+                  "w": 331,
+                  "h": 360,
+                  "word": "dog",
+                  "ar": "كلب",
+                  "ex": "I think dogs are friendly."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p31_snake.webp",
+                  "w": 283,
+                  "h": 155,
+                  "word": "snake",
+                  "ar": "أفعى",
+                  "ex": "The snake sleeps a lot."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p31_shark.webp",
+                  "w": 298,
+                  "h": 164,
+                  "word": "shark",
+                  "ar": "سمك القرش",
+                  "ex": "The shark has very big teeth."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p31_horse.webp",
+                  "w": 296,
+                  "h": 166,
+                  "word": "horse",
+                  "ar": "حصان",
+                  "ex": "The horse eats grass."
+                }
+              ]
+            }
           },
           {
             "id": 50300210,
@@ -1039,7 +1800,68 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "الحشرات في حياتنا",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p34_butterfly.webp",
+                  "w": 335,
+                  "h": 331,
+                  "word": "butterfly",
+                  "ar": "فراشة",
+                  "ex": "Butterflies have four wings."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p32_bee.webp",
+                  "w": 383,
+                  "h": 353,
+                  "word": "bee",
+                  "ar": "نحلة",
+                  "ex": "Bees make honey."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p34_fly.webp",
+                  "w": 326,
+                  "h": 331,
+                  "word": "fly",
+                  "ar": "ذبابة",
+                  "ex": "Flies have two wings."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p32_ladybird.webp",
+                  "w": 506,
+                  "h": 265,
+                  "word": "ladybird",
+                  "ar": "دعسوقة",
+                  "ex": "The ladybird is red and black."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p34_ant.webp",
+                  "w": 335,
+                  "h": 331,
+                  "word": "ant",
+                  "ar": "نملة",
+                  "ex": "Most ants live together in a colony."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p33_caterpillar.webp",
+                  "w": 177,
+                  "h": 137,
+                  "word": "caterpillar",
+                  "ar": "يرقة الفراشة",
+                  "ex": "The caterpillar changes into a butterfly."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p32_spider.webp",
+                  "w": 473,
+                  "h": 375,
+                  "word": "spider",
+                  "ar": "عنكبوت (ليس حشرة)",
+                  "ex": "A spider has eight legs."
+                }
+              ]
+            }
           },
           {
             "id": 50300212,
@@ -1177,7 +1999,68 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "شخصيات قصة The competition",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p36_lion.webp",
+                  "w": 278,
+                  "h": 410,
+                  "word": "lion",
+                  "ar": "أسد",
+                  "ex": "Lion is a good king."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p36_flamingo.webp",
+                  "w": 524,
+                  "h": 634,
+                  "word": "flamingo",
+                  "ar": "طائر الفلامنغو",
+                  "ex": "Flamingo is good at dancing."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p36_pigeon.webp",
+                  "w": 513,
+                  "h": 522,
+                  "word": "pigeon",
+                  "ar": "حمام",
+                  "ex": "Pigeon is good at singing."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p36_dove.webp",
+                  "w": 176,
+                  "h": 252,
+                  "word": "dove",
+                  "ar": "حمامة بيضاء",
+                  "ex": "Dove is gentle and nice."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p36_eagle.webp",
+                  "w": 524,
+                  "h": 261,
+                  "word": "eagle",
+                  "ar": "نسر",
+                  "ex": "Eagle is good at fixing things."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p37_yellow.webp",
+                  "w": 520,
+                  "h": 693,
+                  "word": "yellow bird",
+                  "ar": "الطائر الأصفر",
+                  "ex": "Yellow bird thinks of good ideas."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p37_owl.webp",
+                  "w": 515,
+                  "h": 568,
+                  "word": "owl",
+                  "ar": "بومة",
+                  "ex": "Owl likes to sleep."
+                }
+              ]
+            }
           },
           {
             "id": 50300216,
@@ -1253,7 +2136,92 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "الرياضات",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p39_football.webp",
+                  "w": 216,
+                  "h": 212,
+                  "word": "football",
+                  "ar": "كرة القدم",
+                  "ex": "I play football."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_basketball.webp",
+                  "w": 214,
+                  "h": 212,
+                  "word": "basketball",
+                  "ar": "كرة السلة",
+                  "ex": "I play basketball."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_tennis.webp",
+                  "w": 216,
+                  "h": 209,
+                  "word": "tennis",
+                  "ar": "التنس",
+                  "ex": "I like tennis."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_swimming.webp",
+                  "w": 216,
+                  "h": 216,
+                  "word": "swimming",
+                  "ar": "السباحة",
+                  "ex": "I go swimming."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_cycling.webp",
+                  "w": 212,
+                  "h": 212,
+                  "word": "cycling",
+                  "ar": "ركوب الدراجات",
+                  "ex": "I go cycling."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_running.webp",
+                  "w": 214,
+                  "h": 216,
+                  "word": "running",
+                  "ar": "الجري",
+                  "ex": "I go running."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_rowing.webp",
+                  "w": 214,
+                  "h": 209,
+                  "word": "rowing",
+                  "ar": "التجذيف",
+                  "ex": "I go rowing."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_karate.webp",
+                  "w": 214,
+                  "h": 212,
+                  "word": "karate",
+                  "ar": "الكاراتيه",
+                  "ex": "I do karate."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_gymnastics.webp",
+                  "w": 214,
+                  "h": 209,
+                  "word": "gymnastics",
+                  "ar": "الجمباز",
+                  "ex": "I do gymnastics."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_boxing.webp",
+                  "w": 214,
+                  "h": 216,
+                  "word": "boxing",
+                  "ar": "الملاكمة",
+                  "ex": "I don't like boxing."
+                }
+              ]
+            }
           },
           {
             "id": 50300302,
@@ -1462,7 +2430,63 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "في عطلة نهاية الأسبوع",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p44_film.webp",
+                  "w": 340,
+                  "h": 315,
+                  "word": "see a film",
+                  "ar": "يشاهد فلماً",
+                  "ex": "I'm going to see a film."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p44_museum.webp",
+                  "w": 333,
+                  "h": 318,
+                  "word": "go to a museum",
+                  "ar": "يذهب إلى متحف",
+                  "ex": "I go to a museum once a year."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p44_park.webp",
+                  "w": 340,
+                  "h": 318,
+                  "word": "play in the park",
+                  "ar": "يلعب في المتنزه",
+                  "ex": "We play in the park on Friday."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p69_picnic.webp",
+                  "w": 560,
+                  "h": 255,
+                  "word": "have a picnic",
+                  "ar": "يخرج في نزهة",
+                  "ex": "We have a picnic at the weekend."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_tv.webp",
+                  "w": 441,
+                  "h": 258,
+                  "word": "watch TV",
+                  "ar": "يشاهد التلفاز",
+                  "ex": "I'm going to watch TV.",
+                  "not": [
+                    "see a film"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p26_friends.webp",
+                  "w": 330,
+                  "h": 239,
+                  "word": "see friends",
+                  "ar": "يلتقي الأصدقاء",
+                  "ex": "She sees her friends twice a week."
+                }
+              ]
+            }
           },
           {
             "id": 50300308,
@@ -1530,6 +2554,16 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "Example: \"What is your favourite sport?\" — \"I like cycling.\""
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p47_chart.webp",
+                "page": 47,
+                "w": 560,
+                "h": 255,
+                "alt": "مخطط أعمدة ملوّنة يبين عدد مرات قيام التلاميذ بخمسة أنشطة",
+                "caption": "Class A’s chart: how often do the pupils do these activities?"
               }
             ]
           },
@@ -1600,6 +2634,53 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p39_swimming.webp",
+                "page": 39,
+                "w": 216,
+                "h": 216,
+                "alt": "رسم سبّاح في المسبح",
+                "caption": "Swimming is a good way to keep healthy.",
+                "after": "a) keep healthy"
+              },
+              {
+                "src": "book_images/g5/english/fig/p53_team.webp",
+                "page": 53,
+                "w": 353,
+                "h": 336,
+                "alt": "رسم فريق كرة طائرة من ستة لاعبين",
+                "caption": "Being in a team is a good way to make friends.",
+                "after": "b) make friends"
+              },
+              {
+                "src": "book_images/g5/english/fig/p39_karate.webp",
+                "page": 39,
+                "w": 214,
+                "h": 212,
+                "alt": "رسم لاعبة كاراتيه بملابسها البيضاء",
+                "caption": "There are lots of rules to learn in karate.",
+                "after": "c) learn rules"
+              },
+              {
+                "src": "book_images/g5/english/fig/p39_cycling.webp",
+                "page": 39,
+                "w": 212,
+                "h": 212,
+                "alt": "رسم ولد يركب دراجة",
+                "caption": "I want to ride my bicycle at the sports club.",
+                "after": "e) learn a new sport"
+              },
+              {
+                "src": "book_images/g5/english/fig/p44_park.webp",
+                "page": 44,
+                "w": 340,
+                "h": 318,
+                "alt": "ألعاب ملوّنة في متنزه",
+                "caption": "I like to be in the park or outside.",
+                "after": "f) play outside"
+              }
             ]
           },
           {
@@ -1669,7 +2750,90 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "sort": {
+              "title": "play أم go أم do؟",
+              "prompt": "انظر إلى الرياضة، ثم اختر الفعل المناسب لها.",
+              "bins": [
+                {
+                  "id": "play",
+                  "label": "play",
+                  "note": "ألعاب الكرة"
+                },
+                {
+                  "id": "go",
+                  "label": "go",
+                  "note": "أنشطة تنتهي بـ -ing"
+                },
+                {
+                  "id": "do",
+                  "label": "do",
+                  "note": "رياضات بلا فريق"
+                }
+              ],
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p39_football.webp",
+                  "name": "football",
+                  "bin": "play",
+                  "why": "كرة القدم لعبة كرة: I play football."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_basketball.webp",
+                  "name": "basketball",
+                  "bin": "play",
+                  "why": "كرة السلة لعبة كرة: I play basketball."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_tennis.webp",
+                  "name": "tennis",
+                  "bin": "play",
+                  "why": "التنس لعبة كرة: I play tennis."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_swimming.webp",
+                  "name": "swimming",
+                  "bin": "go",
+                  "why": "السباحة تنتهي بـ -ing: I go swimming."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_cycling.webp",
+                  "name": "cycling",
+                  "bin": "go",
+                  "why": "ركوب الدراجات ينتهي بـ -ing: I go cycling."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_running.webp",
+                  "name": "running",
+                  "bin": "go",
+                  "why": "الجري ينتهي بـ -ing: I go running."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_rowing.webp",
+                  "name": "rowing",
+                  "bin": "go",
+                  "why": "التجذيف ينتهي بـ -ing: I go rowing."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_karate.webp",
+                  "name": "karate",
+                  "bin": "do",
+                  "why": "الكاراتيه رياضة بلا فريق: I do karate."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_gymnastics.webp",
+                  "name": "gymnastics",
+                  "bin": "do",
+                  "why": "الجمباز رياضة بلا فريق: I do gymnastics."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p39_boxing.webp",
+                  "name": "boxing",
+                  "bin": "do",
+                  "why": "انتبه، الملاكمة تنتهي بـ -ing لكنها استثناء: I do boxing."
+                }
+              ]
+            }
           },
           {
             "id": 50300314,
@@ -1738,7 +2902,52 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "الكرة الطائرة (volleyball)",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p53_ball.webp",
+                  "w": 163,
+                  "h": 165,
+                  "word": "ball",
+                  "ar": "كرة",
+                  "ex": "The ball looks like a football, but it is softer."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p53_team.webp",
+                  "w": 353,
+                  "h": 336,
+                  "word": "team",
+                  "ar": "فريق",
+                  "ex": "A volleyball team has six players."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p53_court.webp",
+                  "w": 361,
+                  "h": 282,
+                  "word": "court",
+                  "ar": "ملعب",
+                  "ex": "You play volleyball on a court with a big net in the middle."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p53_hit.webp",
+                  "w": 289,
+                  "h": 322,
+                  "word": "hit the ball",
+                  "ar": "اضرب الكرة",
+                  "ex": "Hit the ball over the net."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p53_ground.webp",
+                  "w": 327,
+                  "h": 254,
+                  "word": "ground",
+                  "ar": "سطح الأرض",
+                  "ex": "Don't let the ball touch the ground."
+                }
+              ]
+            }
           },
           {
             "id": 50300316,
@@ -1813,7 +3022,27 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_u4_review"
+            "diagram_id": "diag_g5_en_u4_review",
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p105_mansaf.webp",
+                "page": 105,
+                "w": 302,
+                "h": 302,
+                "alt": "رسم صحن منسف",
+                "caption": "The national food of Jordan is mansaf.",
+                "after": "Hello. My name is Nour"
+              },
+              {
+                "src": "book_images/g5/english/fig/p105_petra.webp",
+                "page": 105,
+                "w": 342,
+                "h": 239,
+                "alt": "رسم ولد ينظر إلى مدينة البتراء الصخرية",
+                "caption": "The old city of Petra",
+                "after": "Hello. My name is Nour"
+              }
+            ]
           },
           {
             "id": 50300402,
@@ -1878,6 +3107,24 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "Model answer: A dolphin is friendly, but a shark is dangerous."
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p55_bird.webp",
+                "page": 55,
+                "w": 315,
+                "h": 322,
+                "alt": "طائر أخضر وأصفر يقف على يد",
+                "caption": "Rose’s bird is green and yellow."
+              },
+              {
+                "src": "book_images/g5/english/fig/p55_cat.webp",
+                "page": 55,
+                "w": 331,
+                "h": 330,
+                "alt": "قطة سوداء وبيضاء تلعب بخيط",
+                "caption": "Mum’s cat is playful and intelligent."
               }
             ]
           },
@@ -1944,6 +3191,16 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "He gets up at seven thirty."
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p56_court.webp",
+                "page": 56,
+                "w": 560,
+                "h": 242,
+                "alt": "ملعب تنس بأرض خضراء وحمراء",
+                "caption": "A tennis court at the sports club"
               }
             ]
           },
@@ -2086,7 +3343,108 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "الطعام والشراب",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p58_apples.webp",
+                  "w": 340,
+                  "h": 234,
+                  "word": "apples",
+                  "ar": "تفاح",
+                  "ex": "I like apples."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_strawberries.webp",
+                  "w": 340,
+                  "h": 234,
+                  "word": "strawberries",
+                  "ar": "فراولة",
+                  "ex": "There are lots of strawberries."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_cherries.webp",
+                  "w": 347,
+                  "h": 234,
+                  "word": "cherries",
+                  "ar": "كرز",
+                  "ex": "Are there any cherries?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_bread.webp",
+                  "w": 340,
+                  "h": 232,
+                  "word": "bread",
+                  "ar": "خبز",
+                  "ex": "Is there any bread?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_rice.webp",
+                  "w": 337,
+                  "h": 234,
+                  "word": "rice",
+                  "ar": "رز",
+                  "ex": "Is there any rice?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_salad.webp",
+                  "w": 337,
+                  "h": 232,
+                  "word": "salad",
+                  "ar": "سلطة",
+                  "ex": "Would you like some salad?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_chicken.webp",
+                  "w": 347,
+                  "h": 234,
+                  "word": "chicken",
+                  "ar": "دجاج",
+                  "ex": "Is there any chicken?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_meat.webp",
+                  "w": 347,
+                  "h": 232,
+                  "word": "meat",
+                  "ar": "لحم",
+                  "ex": "Is there any meat for dinner?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_fish.webp",
+                  "w": 347,
+                  "h": 234,
+                  "word": "fish",
+                  "ar": "سمك",
+                  "ex": "Do you like fish?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_cookies.webp",
+                  "w": 340,
+                  "h": 234,
+                  "word": "cookies",
+                  "ar": "كعك محلّى (بسكويت)",
+                  "ex": "How many cookies are there?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_milk.webp",
+                  "w": 337,
+                  "h": 234,
+                  "word": "milk",
+                  "ar": "حليب",
+                  "ex": "Do you have milk in your lunch box?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_water.webp",
+                  "w": 337,
+                  "h": 234,
+                  "word": "water",
+                  "ar": "ماء",
+                  "ex": "Would you like some water?"
+                }
+              ]
+            }
           },
           {
             "id": 50300502,
@@ -2156,7 +3514,44 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_countable_uncountable"
+            "diagram_id": "diag_g5_en_countable_uncountable",
+            "vocab": {
+              "title": "أوعية نعدّ بها",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p61_chocolates.webp",
+                  "w": 249,
+                  "h": 308,
+                  "word": "a box of chocolates",
+                  "ar": "علبة شوكولاتة",
+                  "ex": "You can count a box of chocolates."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p61_water.webp",
+                  "w": 245,
+                  "h": 308,
+                  "word": "a bottle of water",
+                  "ar": "قنينة ماء",
+                  "ex": "I always have a bottle of water."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p61_tea.webp",
+                  "w": 247,
+                  "h": 308,
+                  "word": "a cup of tea",
+                  "ar": "فنجان شاي",
+                  "ex": "I'd like a cup of tea, please."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p61_lemonade.webp",
+                  "w": 250,
+                  "h": 308,
+                  "word": "a tin of lemonade",
+                  "ar": "علبة ليمونادة",
+                  "ex": "You can count a tin of lemonade."
+                }
+              ]
+            }
           },
           {
             "id": 50300504,
@@ -2226,7 +3621,17 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_some_any_would_like"
+            "diagram_id": "diag_g5_en_some_any_would_like",
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p62_picnic.webp",
+                "page": 62,
+                "w": 560,
+                "h": 681,
+                "alt": "رسم عائلة في نزهة حولها أطعمة ومشروبات",
+                "caption": "A family picnic: read the questions and the answers."
+              }
+            ]
           },
           {
             "id": 50300506,
@@ -2365,7 +3770,97 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p66_box1.webp",
+                "page": 66,
+                "w": 533,
+                "h": 353,
+                "alt": "علبة طعام خضراء فيها شطيرة وفاكهة، وبجانبها حليب",
+                "caption": "Lunch box 1: cucumber, milk and an apple"
+              },
+              {
+                "src": "book_images/g5/english/fig/p66_box2.webp",
+                "page": 66,
+                "w": 423,
+                "h": 465,
+                "alt": "علبة طعام حمراء فيها برغر، وبجانبها كولا وحلويات",
+                "caption": "Lunch box 2: a burger, cola and sweets"
+              }
+            ],
+            "sort": {
+              "title": "صحي أم غير صحي؟",
+              "prompt": "ماذا تضع في علبة طعامك كل يوم؟",
+              "bins": [
+                {
+                  "id": "h",
+                  "label": "healthy ✓",
+                  "note": "صحي: نتناوله كثيراً"
+                },
+                {
+                  "id": "u",
+                  "label": "unhealthy ✗",
+                  "note": "غير صحي: نقلّل منه"
+                }
+              ],
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p67_apple.webp",
+                  "name": "apple",
+                  "bin": "h",
+                  "why": "التفاح فاكهة: Eat lots of fruit."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p67_banana.webp",
+                  "name": "banana",
+                  "bin": "h",
+                  "why": "الموز فاكهة: Eat lots of fruit."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_salad.webp",
+                  "name": "salad",
+                  "bin": "h",
+                  "why": "في السلطة خضراوات: Eat lots of vegetables."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p67_water.webp",
+                  "name": "water",
+                  "bin": "h",
+                  "why": "اشرب ما يكفي من الماء: Drink enough water."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p66_milk.webp",
+                  "name": "milk",
+                  "bin": "h",
+                  "why": "الحليب شراب صحي: Milk is healthy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p66_cola.webp",
+                  "name": "cola",
+                  "bin": "u",
+                  "why": "في الكولا سكر كثير: Cola is unhealthy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p97_sweets.webp",
+                  "name": "sweets",
+                  "bin": "u",
+                  "why": "في الحلويات سكر كثير: Don't eat lots of sweets."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_cookies.webp",
+                  "name": "cookies",
+                  "bin": "u",
+                  "why": "في الكعك المحلّى سكر كثير: Don't eat lots of biscuits."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p61_chocolates.webp",
+                  "name": "chocolates",
+                  "bin": "u",
+                  "why": "في الشوكولاتة سكر كثير: Chocolates are sweets."
+                }
+              ]
+            }
           },
           {
             "id": 50300510,
@@ -2434,7 +3929,66 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "قصة Picnic by the lake",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p68_car.webp",
+                  "w": 498,
+                  "h": 340,
+                  "word": "drive",
+                  "ar": "يقود السيارة",
+                  "ex": "Dad is driving to the lake."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p68_unpack.webp",
+                  "w": 560,
+                  "h": 187,
+                  "word": "unpack",
+                  "ar": "يفرّغ (الحقيبة)",
+                  "ex": "They unpack the picnic bag."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p69_fishing.webp",
+                  "w": 526,
+                  "h": 346,
+                  "word": "go fishing",
+                  "ar": "يصيد السمك",
+                  "ex": "Dad goes fishing in the lake."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p69_fire.webp",
+                  "w": 526,
+                  "h": 379,
+                  "word": "make a fire",
+                  "ar": "يوقد ناراً",
+                  "ex": "The children collect sticks of wood, and Dad makes a fire.",
+                  "not": [
+                    "cook the fish"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p69_cook.webp",
+                  "w": 525,
+                  "h": 370,
+                  "word": "cook the fish",
+                  "ar": "يطبخ السمكة",
+                  "ex": "The fish cooks on the fire."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p69_picnic.webp",
+                  "w": 560,
+                  "h": 255,
+                  "word": "have a picnic",
+                  "ar": "يخرج في نزهة",
+                  "ex": "They have a lovely picnic.",
+                  "not": [
+                    "unpack"
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": 50300512,
@@ -2503,7 +4057,85 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "sort": {
+              "title": "هل تستطيع عدّه؟",
+              "prompt": "هل نقول one, two, three …؟ اختر المجموعة.",
+              "bins": [
+                {
+                  "id": "c",
+                  "label": "countable",
+                  "note": "معدود: Are there any …?"
+                },
+                {
+                  "id": "u",
+                  "label": "uncountable",
+                  "note": "غير معدود: Is there any …?"
+                }
+              ],
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p58_apples.webp",
+                  "name": "apples",
+                  "bin": "c",
+                  "why": "التفاح نعدّه: Are there any apples?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_strawberries.webp",
+                  "name": "strawberries",
+                  "bin": "c",
+                  "why": "الفراولة نعدّها: Are there any strawberries?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_cherries.webp",
+                  "name": "cherries",
+                  "bin": "c",
+                  "why": "الكرز نعدّه: Are there any cherries?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_cookies.webp",
+                  "name": "cookies",
+                  "bin": "c",
+                  "why": "الكعك المحلّى نعدّه: Are there any cookies?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_rice.webp",
+                  "name": "rice",
+                  "bin": "u",
+                  "why": "الرز لا نعدّه: Is there any rice?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_bread.webp",
+                  "name": "bread",
+                  "bin": "u",
+                  "why": "الخبز في الإنكليزية لا نعدّه: Is there any bread?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_milk.webp",
+                  "name": "milk",
+                  "bin": "u",
+                  "why": "الحليب سائل لا نعدّه: Is there any milk?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_water.webp",
+                  "name": "water",
+                  "bin": "u",
+                  "why": "الماء سائل لا نعدّه: Is there any water?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_meat.webp",
+                  "name": "meat",
+                  "bin": "u",
+                  "why": "اللحم لا نعدّه: Is there any meat?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_salad.webp",
+                  "name": "salad",
+                  "bin": "u",
+                  "why": "السلطة هنا لا نعدّها: Is there any salad?"
+                }
+              ]
+            }
           },
           {
             "id": 50300514,
@@ -2572,7 +4204,68 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "أطعمة الأنشودة Grapes and apples",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p72_grapes.webp",
+                  "w": 261,
+                  "h": 194,
+                  "word": "grapes",
+                  "ar": "عنب",
+                  "ex": "I like grapes."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_apples.webp",
+                  "w": 340,
+                  "h": 234,
+                  "word": "apples",
+                  "ar": "تفاح",
+                  "ex": "I like apples."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p72_cheese.webp",
+                  "w": 186,
+                  "h": 128,
+                  "word": "cheese",
+                  "ar": "جبن",
+                  "ex": "Is there any cheese?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p72_eggs.webp",
+                  "w": 194,
+                  "h": 135,
+                  "word": "eggs",
+                  "ar": "بيض",
+                  "ex": "Are there any eggs?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p72_cake.webp",
+                  "w": 243,
+                  "h": 203,
+                  "word": "cake",
+                  "ar": "كعكة",
+                  "ex": "Would you like some cake?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p72_icecream.webp",
+                  "w": 230,
+                  "h": 144,
+                  "word": "ice cream",
+                  "ar": "مثلّجات",
+                  "ex": "Is there any ice cream?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p58_fish.webp",
+                  "w": 347,
+                  "h": 234,
+                  "word": "fish",
+                  "ar": "سمك",
+                  "ex": "Is there any fish?"
+                }
+              ]
+            }
           },
           {
             "id": 50300516,
@@ -2648,7 +4341,76 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "محلات المدينة",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p74_bakery.webp",
+                  "w": 335,
+                  "h": 269,
+                  "word": "bakery",
+                  "ar": "مخبز",
+                  "ex": "You can get bread from the bakery."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p74_butcher.webp",
+                  "w": 340,
+                  "h": 276,
+                  "word": "butcher's",
+                  "ar": "محل قصابة",
+                  "ex": "You can get meat from the butcher's."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p74_pharmacy.webp",
+                  "w": 340,
+                  "h": 275,
+                  "word": "pharmacy",
+                  "ar": "صيدلية",
+                  "ex": "You can get medicine from the pharmacy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p74_bank.webp",
+                  "w": 335,
+                  "h": 274,
+                  "word": "bank",
+                  "ar": "مصرف",
+                  "ex": "You can get money from the bank."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p74_fruit.webp",
+                  "w": 331,
+                  "h": 274,
+                  "word": "fruit and vegetable stall",
+                  "ar": "بسطية فواكه وخضر",
+                  "ex": "You can get apples from the fruit and vegetable stall."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p74_toys.webp",
+                  "w": 331,
+                  "h": 272,
+                  "word": "toy shop",
+                  "ar": "محل ألعاب",
+                  "ex": "You can get a teddy bear from the toy shop."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p74_clothes.webp",
+                  "w": 335,
+                  "h": 269,
+                  "word": "clothes shop",
+                  "ar": "محل ملابس",
+                  "ex": "You can get a shirt from the clothes shop."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p74_shoes.webp",
+                  "w": 331,
+                  "h": 269,
+                  "word": "shoe shop",
+                  "ar": "محل أحذية",
+                  "ex": "You can get boots from the shoe shop."
+                }
+              ]
+            }
           },
           {
             "id": 50300602,
@@ -2718,7 +4480,54 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_prepositions_town"
+            "diagram_id": "diag_g5_en_prepositions_town",
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p75_map.webp",
+                "page": 75,
+                "w": 560,
+                "h": 516,
+                "alt": "خريطة شوارع فيها جامع ومتنزه ومدرسة ومحلات",
+                "caption": "Look at the map. Where’s the shoe shop?"
+              }
+            ],
+            "vocab": {
+              "title": "أين المكان؟",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p75_next.webp",
+                  "w": 217,
+                  "h": 230,
+                  "word": "next to",
+                  "ar": "بجانب",
+                  "ex": "The pharmacy is next to the bank."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p75_between.webp",
+                  "w": 241,
+                  "h": 195,
+                  "word": "between",
+                  "ar": "بين",
+                  "ex": "The shoe shop is between the clothes shop and the bakery."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p75_opposite.webp",
+                  "w": 304,
+                  "h": 195,
+                  "word": "opposite",
+                  "ar": "مقابل",
+                  "ex": "The fruit and vegetable stall is opposite the butcher's."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p75_behind.webp",
+                  "w": 168,
+                  "h": 267,
+                  "word": "behind",
+                  "ar": "خلف",
+                  "ex": "The mosque is behind the park."
+                }
+              ]
+            }
           },
           {
             "id": 50300604,
@@ -2788,7 +4597,17 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_was_were"
+            "diagram_id": "diag_g5_en_was_were",
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p78_street.webp",
+                "page": 78,
+                "w": 560,
+                "h": 225,
+                "alt": "رسم شارع فيه ستة محلات وفوق كل محل وقت",
+                "caption": "Who was at the shops? Read the times."
+              }
+            ]
           },
           {
             "id": 50300606,
@@ -2857,7 +4676,71 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "ألعاب Fun City",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p80_wheel.webp",
+                  "w": 265,
+                  "h": 265,
+                  "word": "big wheel",
+                  "ar": "دولاب الهواء",
+                  "ex": "Would you like to go on the big wheel?"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p80_coaster.webp",
+                  "w": 264,
+                  "h": 256,
+                  "word": "roller coaster",
+                  "ar": "قطار الملاهي",
+                  "ex": "There was a roller coaster."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p80_swing.webp",
+                  "w": 267,
+                  "h": 256,
+                  "word": "super swing",
+                  "ar": "الأرجوحة الكبيرة",
+                  "ex": "The super swing is my favourite."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p80_bumper.webp",
+                  "w": 267,
+                  "h": 258,
+                  "word": "bumper cars",
+                  "ar": "سيارات التصادم",
+                  "ex": "There were bumper cars. I love them!"
+                },
+                {
+                  "src": "book_images/g5/english/fig/p80_karting.webp",
+                  "w": 267,
+                  "h": 261,
+                  "word": "karting",
+                  "ar": "سباق السيارات الصغيرة",
+                  "ex": "Would you like to go karting?",
+                  "not": [
+                    "bumper cars"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p80_merry.webp",
+                  "w": 124,
+                  "h": 142,
+                  "word": "merry-go-round",
+                  "ar": "دوامة الخيل",
+                  "ex": "My little sister likes the merry-go-round."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p80_clowns.webp",
+                  "w": 265,
+                  "h": 256,
+                  "word": "clowns",
+                  "ar": "مهرّجون",
+                  "ex": "The clowns were very funny."
+                }
+              ]
+            }
           },
           {
             "id": 50300608,
@@ -2926,7 +4809,60 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "هدايا تذكارية",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p83_postcard.webp",
+                  "w": 454,
+                  "h": 240,
+                  "word": "postcard",
+                  "ar": "بطاقة بريدية",
+                  "ex": "You can write to your friends on a postcard."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p83_mug.webp",
+                  "w": 452,
+                  "h": 245,
+                  "word": "mug",
+                  "ar": "كوب",
+                  "ex": "The mug has a cedar tree on it."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p83_tshirt.webp",
+                  "w": 450,
+                  "h": 245,
+                  "word": "T-shirt",
+                  "ar": "قميص",
+                  "ex": "The T-shirt is red, white and blue."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p83_keyring.webp",
+                  "w": 452,
+                  "h": 247,
+                  "word": "key ring",
+                  "ar": "حلقة مفاتيح",
+                  "ex": "I can keep my keys on a key ring."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p83_cap.webp",
+                  "w": 459,
+                  "h": 254,
+                  "word": "baseball cap",
+                  "ar": "قبعة",
+                  "ex": "You wear a baseball cap on your head."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p83_doll.webp",
+                  "w": 452,
+                  "h": 263,
+                  "word": "doll",
+                  "ar": "دمية",
+                  "ex": "The doll has black hair and a red bow."
+                }
+              ]
+            }
           },
           {
             "id": 50300610,
@@ -2994,6 +4930,33 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "1,500 IQD (children over 5)."
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p84_coaster.webp",
+                "page": 84,
+                "w": 560,
+                "h": 467,
+                "alt": "قطار ملاهٍ عالٍ وعليه عربات",
+                "caption": "Fun City: roller coasters",
+                "after": "Fun City — Rides"
+              },
+              {
+                "src": "book_images/g5/english/fig/p85_water.webp",
+                "page": 85,
+                "w": 560,
+                "h": 210,
+                "alt": "مسبح فيه زلاقات مائية ملوّنة",
+                "caption": "Water World: water slides and three pools"
+              },
+              {
+                "src": "book_images/g5/english/fig/p85_castle.webp",
+                "page": 85,
+                "w": 527,
+                "h": 456,
+                "alt": "رسم قلعة بأبراج وأعلام",
+                "caption": "Magic Castles: climb to the top of your favourite castle"
               }
             ]
           },
@@ -3115,7 +5078,7 @@ window.G5_ENGLISH_CURRICULUM = [
               89
             ],
             "heading": "Lesson 8: The shopping list — Pupil's Book (p. 88–89)",
-            "text": "Story: The shopping list. Listen and read how the characters visit different shops to buy items from the shopping list and check the correct places.",
+            "text": "Story: The shopping list.\nMum asked Sami to go to the shop. She gave him a shopping list: a bag of rice, a big cake, a red pen and 12 eggs.\nOn the way, Sami lost the shopping list! He tried to remember everything.\nHe walked past the zoo and said, \"A bag of rice, a big snake, a red pen and 12 eggs.\"\nHe walked past Grandma and her chickens and said, \"A bag of rice, a big snake, a red hen and 12 eggs.\"\nAt the supermarket, the shopkeeper was surprised, but he put everything in a big box.\nSami took the box of shopping home. Mum was not happy!",
             "exercises": [
               {
                 "id": "g5_en_u6_l8_sb",
@@ -3132,6 +5095,35 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "It helps you remember everything you need to buy."
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p88_list.webp",
+                "page": 88,
+                "w": 524,
+                "h": 388,
+                "alt": "رسم أم تعطي ابنها قائمة تسوق مكتوبة",
+                "caption": "A bag of rice, a big cake, a red pen and 12 eggs",
+                "after": "Mum asked Sami"
+              },
+              {
+                "src": "book_images/g5/english/fig/p89_hens.webp",
+                "page": 89,
+                "w": 560,
+                "h": 206,
+                "alt": "رسم جدة تطعم الدجاج وولد يفكر",
+                "caption": "A big snake and a red hen? Oh no!",
+                "after": "He walked past Grandma"
+              },
+              {
+                "src": "book_images/g5/english/fig/p89_box.webp",
+                "page": 89,
+                "w": 560,
+                "h": 182,
+                "alt": "رسم الولد وأمه وأمامهما رز وبيض ودجاجة وأفعى",
+                "caption": "Mum was not happy!",
+                "after": "Sami took the box"
               }
             ]
           },
@@ -3210,7 +5202,44 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_seasons_weather"
+            "diagram_id": "diag_g5_en_seasons_weather",
+            "vocab": {
+              "title": "الفصول الأربعة",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p91_winter.webp",
+                  "w": 522,
+                  "h": 311,
+                  "word": "winter",
+                  "ar": "الشتاء",
+                  "ex": "It's cold, rainy and cloudy in winter."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p91_spring.webp",
+                  "w": 525,
+                  "h": 302,
+                  "word": "spring",
+                  "ar": "الربيع",
+                  "ex": "It's cool, rainy and mild in spring."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p91_summer.webp",
+                  "w": 518,
+                  "h": 300,
+                  "word": "summer",
+                  "ar": "الصيف",
+                  "ex": "It's sunny, hot and dry in summer."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p91_autumn.webp",
+                  "w": 513,
+                  "h": 296,
+                  "word": "autumn",
+                  "ar": "الخريف",
+                  "ex": "It's warm and windy in autumn."
+                }
+              ]
+            }
           },
           {
             "id": 50300702,
@@ -3279,7 +5308,60 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "أماكن العطلة ونشاطاتها",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p99_snow.webp",
+                  "w": 331,
+                  "h": 324,
+                  "word": "mountains",
+                  "ar": "جبال",
+                  "ex": "We went to the mountains in the north of Iraq."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p99_marsh.webp",
+                  "w": 333,
+                  "h": 357,
+                  "word": "marshes",
+                  "ar": "أهوار",
+                  "ex": "We went to the marshes in the south of Iraq."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p98_beach.webp",
+                  "w": 506,
+                  "h": 241,
+                  "word": "beach",
+                  "ar": "شاطئ",
+                  "ex": "We went to the beach. It was sunny and very hot."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p98_market.webp",
+                  "w": 506,
+                  "h": 269,
+                  "word": "market",
+                  "ar": "سوق",
+                  "ex": "We went shopping in a famous market."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p92_pyramids.webp",
+                  "w": 210,
+                  "h": 139,
+                  "word": "pyramids",
+                  "ar": "أهرامات",
+                  "ex": "We're going to visit the pyramids."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p92_camel.webp",
+                  "w": 210,
+                  "h": 139,
+                  "word": "ride a camel",
+                  "ar": "يركب جملاً",
+                  "ex": "I'm going to ride a camel in the desert."
+                }
+              ]
+            }
           },
           {
             "id": 50300704,
@@ -3348,7 +5430,47 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "في المطار",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p94_airport.webp",
+                  "w": 560,
+                  "h": 260,
+                  "word": "airport",
+                  "ar": "مطار",
+                  "ex": "The family is at the airport.",
+                  "not": [
+                    "flight"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p94_board.webp",
+                  "w": 465,
+                  "h": 260,
+                  "word": "flight",
+                  "ar": "رحلة جوية",
+                  "ex": "Look! That's our flight to Egypt."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p95_suitcase.webp",
+                  "w": 226,
+                  "h": 155,
+                  "word": "suitcase",
+                  "ar": "حقيبة سفر",
+                  "ex": "This big, black suitcase is very heavy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p105_plane.webp",
+                  "w": 437,
+                  "h": 204,
+                  "word": "plane",
+                  "ar": "طائرة",
+                  "ex": "We're going to fly there by plane."
+                }
+              ]
+            }
           },
           {
             "id": 50300706,
@@ -3418,7 +5540,68 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_possessive_pronouns"
+            "diagram_id": "diag_g5_en_possessive_pronouns",
+            "vocab": {
+              "title": "هدايا للجميع",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p97_flowers.webp",
+                  "w": 298,
+                  "h": 234,
+                  "word": "flowers",
+                  "ar": "أزهار",
+                  "ex": "Flowers! They're lovely."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p97_chocolates.webp",
+                  "w": 300,
+                  "h": 234,
+                  "word": "chocolates",
+                  "ar": "شوكولاتة",
+                  "ex": "Chocolates! Thank you! What a big box."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p97_sweets.webp",
+                  "w": 300,
+                  "h": 234,
+                  "word": "sweets",
+                  "ar": "حلويات",
+                  "ex": "Sweets! Yummy! Let's eat them now."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p97_crayons.webp",
+                  "w": 300,
+                  "h": 232,
+                  "word": "crayons",
+                  "ar": "أقلام تلوين",
+                  "ex": "Crayons! I'm going to take them to school tomorrow."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p97_watch.webp",
+                  "w": 307,
+                  "h": 236,
+                  "word": "watch",
+                  "ar": "ساعة يد",
+                  "ex": "A watch! That's great! I lost my old one."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p96_keyring.webp",
+                  "w": 146,
+                  "h": 118,
+                  "word": "key ring",
+                  "ar": "حلقة مفاتيح",
+                  "ex": "I bought you a key ring."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p96_scarf.webp",
+                  "w": 148,
+                  "h": 124,
+                  "word": "scarf",
+                  "ar": "وشاح",
+                  "ex": "The scarf is red and white."
+                }
+              ]
+            }
           },
           {
             "id": 50300708,
@@ -3488,7 +5671,63 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_past_irregular"
+            "diagram_id": "diag_g5_en_past_irregular",
+            "vocab": {
+              "title": "الطقس في العطلة",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p92_sunny.webp",
+                  "w": 210,
+                  "h": 142,
+                  "word": "sunny",
+                  "ar": "مشمس",
+                  "ex": "It's going to be hot and sunny.",
+                  "not": [
+                    "humid"
+                  ]
+                },
+                {
+                  "src": "book_images/g5/english/fig/p98_rain.webp",
+                  "w": 513,
+                  "h": 287,
+                  "word": "rainy",
+                  "ar": "ممطر",
+                  "ex": "The weather was cool and rainy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p92_windy.webp",
+                  "w": 223,
+                  "h": 142,
+                  "word": "windy",
+                  "ar": "عاصف (فيه ريح)",
+                  "ex": "We didn't take any photos because it was windy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p98_cloudy.webp",
+                  "w": 296,
+                  "h": 297,
+                  "word": "cloudy",
+                  "ar": "غائم",
+                  "ex": "It was cloudy, and I didn't see much."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p99_snow.webp",
+                  "w": 331,
+                  "h": 324,
+                  "word": "snowy",
+                  "ar": "مثلج",
+                  "ex": "It was very cold and snowy."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p99_hot.webp",
+                  "w": 330,
+                  "h": 357,
+                  "word": "humid",
+                  "ar": "رطب",
+                  "ex": "It was hot and humid in Basra."
+                }
+              ]
+            }
           },
           {
             "id": 50300710,
@@ -3557,7 +5796,44 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "كيف نسافر؟",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p100_cars.webp",
+                  "w": 520,
+                  "h": 407,
+                  "word": "by car",
+                  "ar": "بالسيارة",
+                  "ex": "My dad goes to work by car."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p100_train.webp",
+                  "w": 515,
+                  "h": 410,
+                  "word": "by train",
+                  "ar": "بالقطار",
+                  "ex": "My brother went there by train."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p100_ferry.webp",
+                  "w": 522,
+                  "h": 412,
+                  "word": "by ferry boat",
+                  "ar": "بالعبّارة",
+                  "ex": "We are going by ferry boat on the river."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p100_plane.webp",
+                  "w": 518,
+                  "h": 408,
+                  "word": "by plane",
+                  "ar": "بالطائرة",
+                  "ex": "She flew there by plane."
+                }
+              ]
+            }
           },
           {
             "id": 50300712,
@@ -3696,7 +5972,60 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_correction_marks"
+            "diagram_id": "diag_g5_en_correction_marks",
+            "vocab": {
+              "title": "عطلتي في الأردن: أفعال في الماضي",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p105_plane.webp",
+                  "w": 437,
+                  "h": 204,
+                  "word": "went",
+                  "ar": "ذهبتُ (go)",
+                  "ex": "I went by plane."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p105_mansaf.webp",
+                  "w": 302,
+                  "h": 302,
+                  "word": "ate",
+                  "ar": "أكلتُ (eat)",
+                  "ex": "I ate mansaf."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p105_deadsea.webp",
+                  "w": 379,
+                  "h": 194,
+                  "word": "floated",
+                  "ar": "طفوتُ (float)",
+                  "ex": "I floated in the Dead Sea."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p105_petra.webp",
+                  "w": 342,
+                  "h": 239,
+                  "word": "saw",
+                  "ar": "رأيتُ (see)",
+                  "ex": "I saw the caves in Petra."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p105_camel.webp",
+                  "w": 406,
+                  "h": 331,
+                  "word": "rode",
+                  "ar": "ركبتُ (ride)",
+                  "ex": "I rode on a camel."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p105_souvenirs.webp",
+                  "w": 551,
+                  "h": 265,
+                  "word": "bought",
+                  "ar": "اشتريتُ (buy)",
+                  "ex": "I bought lots of souvenirs."
+                }
+              ]
+            }
           },
           {
             "id": 50300716,
@@ -3771,7 +6100,25 @@ window.G5_ENGLISH_CURRICULUM = [
                 ]
               }
             ],
-            "diagram_id": "diag_g5_en_plurals_ordinals"
+            "diagram_id": "diag_g5_en_plurals_ordinals",
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p106_table1.webp",
+                "page": 106,
+                "w": 506,
+                "h": 408,
+                "alt": "رسم مائدة عليها خبز وجبن وسكر وشطيرة وزيتون وكرز",
+                "caption": "Table 1: which items can you count?"
+              },
+              {
+                "src": "book_images/g5/english/fig/p106_table2.webp",
+                "page": 106,
+                "w": 509,
+                "h": 408,
+                "alt": "رسم مائدة عليها طحين وحليب مجفف وملح وتفاح ورز وبيضة ولحم",
+                "caption": "Table 2: which items can’t you count?"
+              }
+            ]
           },
           {
             "id": 50300802,
@@ -3836,6 +6183,16 @@ window.G5_ENGLISH_CURRICULUM = [
                     "a": "1st first, 2nd second, 3rd third, 4th fourth, 5th fifth, 6th sixth."
                   }
                 ]
+              }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p107_map.webp",
+                "page": 107,
+                "w": 560,
+                "h": 271,
+                "alt": "مخطط شوارع عليه أسماء محلات وجامع ومدرسة",
+                "caption": "Look at the map. The bakery is next to the shoe shop."
               }
             ]
           },
@@ -3903,6 +6260,16 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
+            ],
+            "figures": [
+              {
+                "src": "book_images/g5/english/fig/p108_planner.webp",
+                "page": 108,
+                "w": 560,
+                "h": 464,
+                "alt": "جدول أسبوعي بخطط جينا",
+                "caption": "Jena’s planner: what is she going to do?"
+              }
             ]
           },
           {
@@ -3969,7 +6336,60 @@ window.G5_ENGLISH_CURRICULUM = [
                   }
                 ]
               }
-            ]
+            ],
+            "vocab": {
+              "title": "حفلة الوداع (Our goodbye party)",
+              "items": [
+                {
+                  "src": "book_images/g5/english/fig/p109_cake.webp",
+                  "w": 274,
+                  "h": 214,
+                  "word": "cake",
+                  "ar": "كعكة",
+                  "ex": "We're going to have cake."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p109_jelly.webp",
+                  "w": 181,
+                  "h": 107,
+                  "word": "jelly",
+                  "ar": "جلي",
+                  "ex": "We're going to have jelly."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p109_strawberries.webp",
+                  "w": 203,
+                  "h": 208,
+                  "word": "strawberries",
+                  "ar": "فراولة",
+                  "ex": "We're going to have strawberries."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p109_cherries.webp",
+                  "w": 177,
+                  "h": 175,
+                  "word": "cherries",
+                  "ar": "كرز",
+                  "ex": "I like big, red cherries."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p109_race.webp",
+                  "w": 198,
+                  "h": 199,
+                  "word": "race",
+                  "ar": "سباق",
+                  "ex": "There are going to be races."
+                },
+                {
+                  "src": "book_images/g5/english/fig/p109_quiz.webp",
+                  "w": 216,
+                  "h": 296,
+                  "word": "quiz",
+                  "ar": "مسابقة أسئلة",
+                  "ex": "There's going to be a quiz."
+                }
+              ]
+            }
           },
           {
             "id": 50300808,

@@ -1295,6 +1295,108 @@ html[data-reduced-motion="true"] :is(.anat-flower-bee, .anat-flower-grain, .anat
   }
 }
 
+/* الساعة التفاعلية — إنجليزية الخامس */
+.anatomy-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: center;
+  color: var(--text-primary);
+}
+.anatomy-clock-readout {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--primary-border);
+  border-radius: 10px;
+  padding: 0.35rem;
+  background: var(--surface);
+}
+.anatomy-clock-digital {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.anatomy-clock-words {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.anatomy-clock-btn {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0.3rem 0.7rem;
+  font-family: inherit;
+  font-weight: 800;
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.anatomy-clock-btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.anatomy-clock-btn[aria-pressed="true"],
+.anatomy-clock-check {
+  color: #ffffff;
+  background: #4338ca;
+  border-color: #4338ca;
+}
+.anatomy-clock-stepper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+}
+.anatomy-clock-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-weight: 800;
+}
+.anatomy-clock-pair {
+  display: flex;
+  gap: 0.35rem;
+}
+.anatomy-clock-pair .anatomy-clock-btn {
+  font-size: 1.35rem;
+}
+.anatomy-clock-times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.anatomy-clock-times .anatomy-clock-btn {
+  min-width: 0;
+  padding-inline: 0.2rem;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  .anatomy-clock-times {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.anatomy-clock-note {
+  margin: 0;
+  font-size: 0.86rem;
+}
+.anatomy-clock-result {
+  margin: 0;
+  padding: 0.45rem;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.anatomy-clock-result.is-ok {
+  border: 2px solid var(--success);
+  background: var(--success-light);
+}
+.anatomy-clock-result.is-err {
+  border: 2px dashed var(--danger);
+  background: var(--danger-light);
+}
+html[data-contrast="high"] :is(.anatomy-clock-btn, .anatomy-clock-readout) {
+  border-color: var(--slate-900);
+}
+
 /* حركات نماذج العلوم (الدم، التنفس، الكهرباء) — القاعدة بلا حركة هي الحالة النهائية */
 .anat-g5-flow { animation: anatG5Flow 0.7s linear infinite; }
 .anat-g5-beat { transform-box: fill-box; transform-origin: center; animation: anatG5Beat 0.9s ease-in-out infinite; }

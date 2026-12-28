@@ -389,6 +389,33 @@
     display: none !important;
   }
 
+  /* بطاقات المفردات: تُطبع بصورها ومعانيها، بلا أزرار ولا اختبار */
+  .vocab-tabs,
+  .vocab-quiz,
+  .vocab-live,
+  .vocab-speaker,
+  .vocab-ex-speak {
+    display: none !important;
+  }
+
+  .vocab-panel-cards {
+    display: block !important;
+  }
+
+  .vocab-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .vocab-card-main {
+    display: block !important;
+    color: #0f172a !important;
+  }
+
+  .vocab-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
   .chunk-fig-row,
   .chunk-fig {
     break-inside: avoid;

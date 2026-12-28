@@ -445,7 +445,7 @@ async function main() {
       const quizzesLoaded = await window.CurriculumLoader.ensureQuizzesLoaded();
       const hasQuizzes = Boolean(window.CHAPTER_QUIZZES && Object.keys(window.CHAPTER_QUIZZES).length === 13);
 
-      const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder', 'photo_sort'];
+      const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder', 'photo_sort', 'vocab_cards'];
       const lazyResults = {};
       for (const key of lazyKeys) {
         lazyResults[key] = Boolean(await window.CurriculumLoader.ensureModuleLoaded(key));

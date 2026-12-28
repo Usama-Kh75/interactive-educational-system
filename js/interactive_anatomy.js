@@ -531,6 +531,157 @@ ${lit ? '<g class="anat-g5-flow" fill="none" stroke="#f59e0b" stroke-width="11" 
       }
     },
     // =====================================================================
+    // إنجليزية الخامس: الساعة التفاعلية — إعداد المهندس أسامة خليل هاشم
+    // الوقت محفوظ دقائقَ من 12:00 (من 0 إلى 719)
+    // =====================================================================
+    {
+      id: 'anatomy_g5_en_clock',
+      currId: 503,
+      subjectKey: 'g5_english',
+      subjectLabel: 'اللغة الإنجليزية - الخامس الابتدائي',
+      icon: '🕒',
+      accent: '#4338ca',
+      lessonIds: [503021],
+      title: 'الساعة التفاعلية',
+      subtitle: 'حرّك العقربين واقرأ الوقت بالإنجليزية',
+      keywords: ['الساعة', 'الوقت', 'clock', 'time', "o'clock"],
+      typeBadge: '⏰ ساعة تفاعلية',
+      modeLabels: { explore: '🔍 استكشف', mechanism: '⚙️ كيف نقرأ الوقت' },
+      keepFocus: true,
+      parts: [
+        { id: 'hour', name: 'عقرب الساعات', icon: '🔴', desc: 'القصير الأحمر، ويدل على الساعة.' },
+        { id: 'minute', name: 'عقرب الدقائق', icon: '🔵', desc: 'الطويل الأزرق، ويدل على الدقائق.' }
+      ],
+      // أوقات الكتاب ص22
+      bookTimes: [180, 570, 675, 465, 0, 75, 165, 510],
+      initialState: () => ({ minutes: 180, game: null }),
+      steps: [
+        { title: '1. العقرب القصير', desc: 'العقرب القصير الأحمر يدل على الساعة، وهو هنا عند 3.', focusPart: 'hour', time: 180 },
+        { title: '2. العقرب الطويل', desc: 'العقرب الطويل الأزرق يدل على الدقائق: عند 3 ربع ساعة، وعند 6 نصف ساعة، وعند 9 خمس وأربعون دقيقة.', focusPart: 'minute', time: 675 },
+        { title: '3. الساعة أولاً ثم الدقائق', desc: 'نقول الساعة أولاً ثم الدقائق. ولاحظ أن العقرب القصير تجاوز 9 إلى منتصف المسافة نحو 10.', focusPart: 'hour', time: 570 },
+        { title: "4. متى نقول o'clock؟", desc: "حين تكون الدقائق صفراً، أي والعقرب الطويل عند 12.", focusPart: 'minute', time: 0 }
+      ],
+      digital(t) {
+        return `${Math.floor(t / 60) || 12}:${String(t % 60).padStart(2, '0')}`;
+      },
+      words(t) {
+        const hours = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+        const minutes = { 0: "o'clock", 15: 'fifteen', 30: 'thirty', 45: 'forty-five' };
+        return `It's ${hours[Math.floor(t / 60)]} ${minutes[t % 60]}`;
+      },
+      currentTime(inst) {
+        if (inst.mode === 'mechanism') return this.steps[inst.stepIdx || 0].time;
+        if (inst.mode === 'quiz' && inst.state.game) return inst.state.game.minutes;
+        return inst.state.minutes;
+      },
+      newGame() {
+        // يبدأ العقربان عند 6:00، وليست من أوقات الكتاب
+        return { queue: shuffleCopy(this.bookTimes), idx: 0, score: 0, minutes: 360, result: null, missed: false };
+      },
+      handleControl(inst, act, val) {
+        if (act === 'clockRestart') {
+          inst.state.game = this.newGame();
+          return;
+        }
+        const game = inst.mode === 'quiz' ? inst.state.game : null;
+        if (act === 'clockSet') inst.state.minutes = Number(val);
+        if (act === 'clockStep') {
+          const holder = game || inst.state;
+          holder.minutes = (holder.minutes + Number(val) + 720) % 720;
+          if (game && game.result === 'err') game.result = null;
+        }
+        if (!game) return;
+        if (act === 'clockCheck' && game.result !== 'ok') {
+          const ok = game.minutes === game.queue[game.idx];
+          // النقطة للمحاولة الأولى وحدها
+          if (ok && !game.missed) game.score++;
+          if (!ok) game.missed = true;
+          game.result = ok ? 'ok' : 'err';
+        }
+        if (act === 'clockNext') {
+          Object.assign(game, { idx: game.idx + 1, minutes: 360, result: null, missed: false });
+        }
+      },
+      renderStepper(disabled) {
+        const btn = (delta, sign, label) => `<button type="button" class="anatomy-clock-btn" data-act="clockStep" data-val="${delta}" aria-label="${label}" ${disabled ? 'disabled' : ''}>${sign}</button>`;
+        const row = (name, delta, less, more) => `<div class="anatomy-clock-row"><span>${name}</span><span class="anatomy-clock-pair" dir="ltr">${btn(-delta, '−', less)}${btn(delta, '+', more)}</span></div>`;
+        return `<div class="anatomy-clock-stepper">${row('ساعة', 60, 'أنقص ساعة', 'زد ساعة')}${row('ربع ساعة', 15, 'أنقص ربع ساعة', 'زد ربع ساعة')}</div>`;
+      },
+      renderReadout(t) {
+        return `<div class="anatomy-clock-readout" dir="ltr" aria-live="polite">
+          <strong class="anatomy-clock-digital">${this.digital(t)}</strong>
+          <span class="anatomy-clock-words" lang="en">${escHtml(this.words(t))}</span>
+        </div>
+        <button type="button" class="anatomy-clock-btn" data-act="speakEnglish" data-val="${escAttr(this.words(t))}">🔊 استمع</button>`;
+      },
+      renderControls(inst) {
+        return `<div class="anatomy-clock">${this.renderReadout(this.currentTime(inst))}</div>`;
+      },
+      renderInspector(inst) {
+        if (inst.mode === 'mechanism') return null;
+        if (inst.mode === 'explore') {
+          const part = this.parts.find((p) => p.id === inst.selectedPartId) || this.parts[0];
+          return `<div class="anatomy-inspector-card anatomy-clock" dir="rtl">
+            ${this.renderReadout(inst.state.minutes)}
+            ${this.renderStepper(false)}
+            <p class="anatomy-clock-note">أوقات الكتاب:</p>
+            <div class="anatomy-clock-times" dir="ltr">
+              ${this.bookTimes.map((t) => `<button type="button" class="anatomy-clock-btn" data-act="clockSet" data-val="${t}" aria-pressed="${t === inst.state.minutes}">${this.digital(t)}</button>`).join('')}
+            </div>
+            <p class="anatomy-clock-note"><strong>${escHtml(part.name)}:</strong> ${escHtml(part.desc)}</p>
+            <p class="anatomy-clock-note">نقول الساعة أولاً ثم الدقائق، ونقول <bdi lang="en">o'clock</bdi> حين تكون الدقائق صفراً.</p>
+          </div>`;
+        }
+        if (!inst.state.game) inst.state.game = this.newGame();
+        const game = inst.state.game;
+        if (game.idx >= game.queue.length) {
+          return `<div class="anatomy-inspector-card anatomy-clock" dir="rtl">
+            <p class="anatomy-clock-result is-ok" role="status">نتيجتك من المحاولة الأولى: <strong>${game.score} من ${game.queue.length}</strong></p>
+            <button type="button" class="anatomy-clock-btn" data-act="clockRestart" data-focus>🔄 أعد الاختبار</button>
+          </div>`;
+        }
+        const words = this.words(game.queue[game.idx]);
+        const solved = game.result === 'ok';
+        return `<div class="anatomy-inspector-card anatomy-clock" dir="rtl">
+          <p class="anatomy-clock-note">السؤال ${game.idx + 1} من ${game.queue.length}. اضبط العقربين على:</p>
+          <div class="anatomy-clock-readout" dir="ltr"><span class="anatomy-clock-words" lang="en">${escHtml(words)}</span></div>
+          <button type="button" class="anatomy-clock-btn" data-act="speakEnglish" data-val="${escAttr(words)}">🔊 استمع</button>
+          ${this.renderStepper(solved)}
+          <button type="button" class="anatomy-clock-btn anatomy-clock-check" data-act="clockCheck" ${solved ? 'disabled' : ''}>✔ تحقق</button>
+          <div role="status">${game.result ? `<p class="anatomy-clock-result ${solved ? 'is-ok' : 'is-err'}">${solved ? '✔ أحسنت، الوقت صحيح.' : '✖ ليس بعد. انظر إلى العقربين وحاول ثانية.'}</p>` : ''}</div>
+          ${game.result ? `<button type="button" class="anatomy-clock-btn" data-act="clockNext" data-focus>${game.idx === game.queue.length - 1 ? 'النتيجة' : 'التالي'}</button>` : ''}
+        </div>`;
+      },
+      renderSvg(inst) {
+        const t = this.currentTime(inst);
+        const quiz = inst.mode === 'quiz';
+        const hourAngle = t * 0.5;
+        const minuteAngle = (t % 60) * 6;
+        const at = (r, deg) => [240 + r * Math.sin(deg * Math.PI / 180), 210 - r * Math.cos(deg * Math.PI / 180)].map((v) => v.toFixed(1));
+        const ticks = Array.from({ length: 60 }, (_, i) => {
+          const [x1, y1] = at(i % 5 ? 180 : 173, i * 6);
+          const [x2, y2] = at(188, i * 6);
+          return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#475569" stroke-width="${i % 5 ? 1.5 : 4}"/>`;
+        }).join('');
+        const numbers = Array.from({ length: 12 }, (_, i) => {
+          const [x, y] = at(148, (i + 1) * 30);
+          return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="800" fill="#0f172a">${i + 1}</text>`;
+        }).join('');
+        const hand = (part, name, angle, length, width, color) => {
+          const hot = quiz ? '' : ` data-anatomy-part="${part}" class="anat-hotspot" tabindex="0" role="button" aria-label="${name}"`;
+          return `<g${hot}><g transform="rotate(${angle} 240 210)" data-hand="${part}"><path d="M240 210V${210 - length}" stroke="transparent" stroke-width="30"/><path d="M240 228V${210 - length}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/></g></g>`;
+        };
+        const label = quiz
+          ? `ساعة: العقرب القصير عند ${Math.floor(t / 60) || 12}${t % 60 ? ' وما بعدها' : ''}، والعقرب الطويل عند ${(t % 60) / 5 || 12}`
+          : `ساعة تشير إلى ${this.digital(t)}`;
+        return g5Frame('anat-clock', `
+<g role="img" aria-label="${label}"><circle cx="240" cy="210" r="196" fill="#ffffff" stroke="#4338ca" stroke-width="10"/>${ticks}${numbers}</g>
+${hand('minute', 'عقرب الدقائق', minuteAngle, 168, 8, '#2563eb')}
+${hand('hour', 'عقرب الساعات', hourAngle, 98, 15, '#dc2626')}
+<circle cx="240" cy="210" r="11" fill="#0f172a" pointer-events="none"/>`);
+      }
+    },
+    // =====================================================================
     // 1. الفيزياء: منظومة العتلات الثلاث والفائدة الميكانيكية
     // =====================================================================
     {
@@ -5520,6 +5671,9 @@ ${lit ? '<g class="anat-g5-flow" fill="none" stroke="#f59e0b" stroke-width="11" 
 
   function renderInspectorHTML(inst) {
     const m = inst.model;
+    // نموذج يرسم لوحته الجانبية بنفسه (كالساعة)، وإلا فاللوحة العامة
+    const custom = typeof m.renderInspector === 'function' ? m.renderInspector(inst) : null;
+    if (custom) return custom;
     const parts = getActivePartsList(inst);
 
     if (inst.mode === 'explore') {
@@ -5681,7 +5835,7 @@ ${lit ? '<g class="anat-g5-flow" fill="none" stroke="#f59e0b" stroke-width="11" 
             <div>
               <div class="anatomy-header-badges">
                 <span class="anatomy-subject-badge">${escHtml(m.subjectLabel)}</span>
-                <span class="anatomy-type-badge">🧩 تشريح تفاعلي</span>
+                <span class="anatomy-type-badge">${escHtml(m.typeBadge || '🧩 تشريح تفاعلي')}</span>
               </div>
               <h3 class="anatomy-title">${escHtml(m.title)}</h3>
               ${!opts.compact ? `<p class="anatomy-subtitle">${escHtml(m.subtitle)}</p>` : ''}
@@ -5697,8 +5851,8 @@ ${lit ? '<g class="anat-g5-flow" fill="none" stroke="#f59e0b" stroke-width="11" 
         </div>
 
         <div class="anatomy-mode-tabs" role="tablist" aria-label="أوضاع التشريح التفاعلي" dir="rtl">
-          <button type="button" role="tab" aria-selected="${inst.mode === 'explore'}" class="anatomy-mode-btn ${inst.mode === 'explore' ? 'active' : ''}" data-act="setMode" data-val="explore">🔍 استكشف الأجزاء</button>
-          <button type="button" role="tab" aria-selected="${inst.mode === 'mechanism'}" class="anatomy-mode-btn ${inst.mode === 'mechanism' ? 'active' : ''}" data-act="setMode" data-val="mechanism">⚙️ كيف يعمل؟</button>
+          <button type="button" role="tab" aria-selected="${inst.mode === 'explore'}" class="anatomy-mode-btn ${inst.mode === 'explore' ? 'active' : ''}" data-act="setMode" data-val="explore">${(m.modeLabels && m.modeLabels.explore) || '🔍 استكشف الأجزاء'}</button>
+          <button type="button" role="tab" aria-selected="${inst.mode === 'mechanism'}" class="anatomy-mode-btn ${inst.mode === 'mechanism' ? 'active' : ''}" data-act="setMode" data-val="mechanism">${(m.modeLabels && m.modeLabels.mechanism) || '⚙️ كيف يعمل؟'}</button>
           <button type="button" role="tab" aria-selected="${inst.mode === 'quiz'}" class="anatomy-mode-btn ${inst.mode === 'quiz' ? 'active' : ''}" data-act="setMode" data-val="quiz">🎯 اختبر نفسك</button>
         </div>
 
@@ -5951,6 +6105,12 @@ ${lit ? '<g class="anat-g5-flow" fill="none" stroke="#f59e0b" stroke-width="11" 
           clearInstanceTimer(inst);
           inst.model.handleControl(inst, act, val);
           renderInstance(inst);
+          if (inst.model.keepFocus) {
+            // إعادة الرسم تحذف الزر المضغوط، فيعود التركيز إلى نظيره أو إلى الزر التالي المعلَّم
+            const sel = `[data-act="${act}"]${val === null ? '' : `[data-val="${val}"]`}:not([disabled])`;
+            const again = inst.container.querySelector(sel) || inst.container.querySelector('[data-focus]');
+            if (again) again.focus({ preventScroll: true });
+          }
         }
       });
     });

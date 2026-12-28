@@ -28,6 +28,7 @@ const APP_SHELL_ASSETS = [
   './js/dashboard.js',
   './js/study.js',
   './js/photo_sort.js',
+  './js/vocab_cards.js',
   './js/tutor_solver.js',
   './js/tutor.js',
   './js/grammar.js',
@@ -108,7 +109,7 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_diagrams_g5_math.js': '27ce052a219b',
   './curriculum_data_g5_math.js': '0907735a284b',
   './curriculum_diagrams_g5_english.js': '865e792be550',
-  './curriculum_data_g5_english.js': '8c2f5eabb0e0',
+  './curriculum_data_g5_english.js': '831176a9ca24',
   './curriculum_diagrams_g5_arabic_grammar.js': '0c7558c647eb',
   './curriculum_data_g5_arabic_grammar.js': 'c466e46a1b43'
 });
