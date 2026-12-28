@@ -3617,3 +3617,424 @@ html[data-reduced-motion="true"] .ml-piece {
     display: none !important;
   }
 }
+
+/* =========================================================================
+   مختبر القواعد (grammar_lab) — إعداد المهندس أسامة خليل هاشم
+   لون الحالة ثابت: رفع أزرق، نصب برتقالي، جر أخضر، مبني بنفسجي، حرف رمادي
+   ========================================================================= */
+.grammar-lab {
+  --gl-raf: #1d4ed8;
+  --gl-nasb: #c2410c;
+  --gl-jar: #15803d;
+  --gl-mabni: #7e22ce;
+  --gl-harf: #475569;
+  --gl-accent: #4338ca;
+  --gl-cat: #fbbf24;
+  --gl-crate: #d6b48a;
+  position: relative;
+  margin: 0.9rem 0;
+  padding: 0.7rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 2px solid var(--primary-border);
+  border-radius: 12px;
+  text-align: center;
+  white-space: normal;
+  /* لا تنكسر الكلمة العربية في وسطها */
+  overflow-wrap: normal;
+  word-break: normal;
+}
+@media screen {
+  html[data-theme="dark"] .grammar-lab {
+    --gl-raf: #93c5fd;
+    --gl-nasb: #fdba74;
+    --gl-jar: #86efac;
+    --gl-mabni: #d8b4fe;
+    --gl-harf: #cbd5e1;
+    --gl-accent: #a5b4fc;
+    --gl-cat: #b45309;
+    --gl-crate: #6b4f2f;
+  }
+}
+.grammar-lab [hidden] {
+  display: none !important;
+}
+.grammar-lab p {
+  margin: 0.35rem 0;
+  line-height: 1.9;
+}
+.gl-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.gl-prompt {
+  color: var(--text-secondary);
+}
+.gl-body {
+  max-width: 620px;
+  margin: 0 auto;
+}
+.grammar-lab [data-cas="raf"] { --gl-case: var(--gl-raf); }
+.grammar-lab [data-cas="nasb"] { --gl-case: var(--gl-nasb); }
+.grammar-lab [data-cas="jar"] { --gl-case: var(--gl-jar); }
+.grammar-lab [data-cas="mabni"] { --gl-case: var(--gl-mabni); }
+.grammar-lab [data-cas="harf"] { --gl-case: var(--gl-harf); }
+
+.gl-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.45rem 0;
+}
+.gl-row-label {
+  font-weight: 800;
+}
+.gl-btn {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 0.3rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.9;
+  white-space: normal;
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.gl-btn.gl-primary,
+.gl-btn[aria-pressed="true"] {
+  color: #ffffff;
+  background: #4338ca;
+  border-color: #4338ca;
+}
+.gl-btn:disabled,
+.gl-btn[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.45;
+}
+/* الكلمة المشكولة: خط كبير وسطر واسع كي لا تُقصّ الحركات */
+.grammar-lab .gl-word {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.gl-sign {
+  display: inline-block;
+  padding: 0 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.9;
+  border: 1px solid var(--gl-case, var(--border-strong));
+  border-radius: 999px;
+}
+.gl-mark {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* بدّل ولاحظ */
+.gl-scene-box:empty {
+  display: none;
+}
+.gl-scene {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0.4rem auto;
+  direction: ltr;
+}
+.gl-scene text {
+  fill: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+.gl-scene .gl-small { font-size: 13px; }
+.gl-scene .gl-line { stroke: var(--text-primary); stroke-width: 2; fill: none; }
+.gl-scene .gl-now { stroke: var(--gl-accent); stroke-width: 4; }
+.gl-scene .gl-dash { stroke: var(--text-primary); stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+.gl-scene .gl-head { fill: var(--text-primary); }
+.gl-scene .gl-box { fill: var(--surface-subtle); stroke: var(--text-primary); stroke-width: 1.5; }
+.gl-scene .gl-shade { fill: var(--gl-accent); opacity: 0.22; }
+.gl-scene .gl-event { fill: var(--gl-accent); }
+.gl-scene .gl-ink { fill: var(--text-primary); }
+.gl-scene .gl-page { stroke: var(--surface); stroke-width: 2; fill: none; }
+.gl-scene .gl-wood { fill: #92400e; }
+.gl-scene .gl-leafy { fill: #16a34a; }
+.gl-scene .gl-cat { fill: var(--gl-cat); stroke: var(--text-primary); stroke-width: 1.5; }
+.gl-scene .gl-tail { fill: none; stroke: var(--gl-cat); stroke-width: 5; stroke-linecap: round; }
+.gl-scene .gl-crate { fill: var(--gl-crate); stroke: var(--text-primary); stroke-width: 2; }
+
+.gl-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.45rem;
+  margin: 0.5rem 0;
+}
+.gl-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 5rem;
+  max-width: 100%;
+  padding: 0.3rem 0.6rem 0.45rem;
+  background: var(--surface-subtle);
+  border: 2px solid var(--gl-case, var(--border-strong));
+  border-top-width: 6px;
+  border-radius: 10px;
+}
+.gl-tile .gl-word,
+.gl-role {
+  color: var(--gl-case, var(--text-primary));
+}
+.gl-role {
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+.gl-tile.is-changed {
+  animation: gl-flash 1.6s ease-out;
+}
+@keyframes gl-flash {
+  0%, 45% { box-shadow: 0 0 0 5px var(--gl-accent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.gl-change {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  font-size: 1.35rem;
+}
+.gl-note,
+.gl-changed-line,
+.gl-made li {
+  padding: 0.35rem 0.6rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 5px solid var(--gl-accent);
+  border-radius: 10px;
+}
+.gl-try {
+  margin-top: 0.6rem;
+}
+.gl-quiz {
+  padding: 0.5rem;
+  border: 2px dashed var(--gl-accent);
+  border-radius: 12px;
+}
+.gl-question {
+  font-weight: 800;
+}
+.gl-answers .gl-answer {
+  font-size: 1.35rem;
+}
+.gl-feedback {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border-radius: 10px;
+  line-height: 1.9;
+}
+.gl-feedback.is-ok,
+.gl-answers .gl-btn.is-ok,
+.gl-match .gl-btn.is-ok {
+  color: var(--text-primary);
+  background: var(--success-light);
+  border: 2px solid var(--success);
+  opacity: 1;
+}
+.gl-feedback.is-err,
+.gl-answers .gl-btn.is-err {
+  color: var(--text-primary);
+  background: var(--danger-light);
+  border: 2px dashed var(--danger);
+  opacity: 1;
+}
+.gl-answers .gl-btn.is-ok::after,
+.gl-match .gl-btn.is-ok::after {
+  content: ' ✔';
+}
+.gl-answers .gl-btn.is-err::after {
+  content: ' ✖';
+}
+
+/* أعرب ورتّب وصِل */
+.gl-wordbtn[data-cas]:not([data-cas=""]) {
+  border-color: var(--gl-case);
+  border-bottom-width: 6px;
+}
+.gl-wordbtn.is-done .gl-word::after {
+  content: ' ✔';
+  font-size: 0.85rem;
+}
+.gl-wordbtn[aria-pressed="true"] .gl-word {
+  color: #ffffff;
+}
+.gl-finished {
+  font-weight: 800;
+}
+.gl-parse-table ul,
+.gl-made {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+}
+.gl-parse-table li {
+  padding: 0.3rem 0.5rem;
+  line-height: 1.9;
+  text-align: right;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 0;
+}
+.gl-parse-table li:last-child {
+  border-bottom-width: 1px;
+}
+.gl-table-title {
+  font-weight: 800;
+}
+.gl-made li {
+  margin-bottom: 0.3rem;
+  font-size: 1.35rem;
+  line-height: 1.9;
+}
+.gl-line-box {
+  min-height: 72px;
+  padding: 0.35rem;
+  border-bottom: 3px dashed var(--border-strong);
+}
+.gl-bank {
+  min-height: 72px;
+}
+/* الجملة المرتبة الصحيحة تبقى واضحة */
+.grammar-lab .gl-line-box .gl-btn[aria-disabled="true"] {
+  opacity: 1;
+}
+.gl-progress {
+  font-weight: 800;
+}
+.gl-match {
+  display: grid;
+  /* عمودان، ويصيران واحداً إن لم تتسع الكلمات (خط متصفح كبير على شاشة ضيقة) */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+}
+.gl-column {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.gl-column-title {
+  font-weight: 800;
+}
+.gl-match .gl-card {
+  padding-inline: 0.35rem;
+}
+
+/* صائد الكلمات */
+.gl-tagbtn[data-cas] {
+  border-color: var(--gl-case, var(--border-strong));
+}
+.gl-count {
+  font-size: 0.85rem;
+}
+.grammar-lab .gl-hunt-text {
+  line-height: 3.2;
+  text-align: center;
+}
+.gl-token {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.gl-punct {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.gl-huntword {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.3rem;
+  border-width: 2px;
+  border-color: transparent;
+  background: transparent;
+  vertical-align: middle;
+}
+.gl-huntword:hover {
+  border-color: var(--border-strong);
+}
+.gl-huntword.is-found {
+  color: var(--gl-case, var(--text-primary));
+  background: var(--surface-subtle);
+  border-color: var(--gl-case, var(--border-strong));
+}
+.gl-huntword.is-shown {
+  border-style: dashed;
+}
+.gl-badge {
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+html[data-contrast="high"] .grammar-lab :is(.gl-btn:not(.gl-huntword, .is-ok, .is-err, [data-cas]), .gl-note, .gl-changed-line, .gl-quiz) {
+  border-color: var(--text-primary);
+}
+html[data-contrast="high"] .grammar-lab .gl-huntword {
+  text-decoration: underline dotted;
+}
+html[data-contrast="high"] .grammar-lab .gl-btn[aria-pressed="true"] {
+  text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+  .grammar-lab {
+    padding: 0.35rem;
+  }
+  .grammar-lab .gl-btn {
+    padding-inline: 0.4rem;
+  }
+  .gl-tile {
+    min-width: 4rem;
+    padding-inline: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-tile.is-changed {
+    animation: none;
+    outline: 3px solid var(--gl-accent);
+  }
+}
+html[data-reduced-motion="true"] .gl-tile.is-changed {
+  animation: none;
+  outline: 3px solid var(--gl-accent);
+}
+
+/* لعبة التصنيف بالكلمات (بلا صور) */
+.photo-sort-name.is-word {
+  font-size: 1.6rem;
+  line-height: 1.9;
+  padding: 0.6rem;
+  border: 1px solid var(--slate-300);
+  border-radius: 10px;
+}
+
+@media print {
+  .chunk-grammar-host,
+  .grammar-lab {
+    display: none !important;
+  }
+}

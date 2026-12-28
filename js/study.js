@@ -1431,8 +1431,8 @@ async function renderCurrentLessonContent(currId, chapters) {
     }
 
             let chunkDiagramHtml = '';
-    // الوسيلة التفاعلية (الزهرة أو لعبة التصنيف) تغني عن بطاقة اللوحة في مقطعها
-    if (ch.diagram_id && !ch.interactive && !ch.sort) {
+    // الوسيلة التفاعلية (الزهرة أو لعبة التصنيف بالصور) تغني عن بطاقة اللوحة في مقطعها
+    if (ch.diagram_id && !ch.interactive && (!ch.sort || ch.sort.words)) {
       const diagPools = [
         window.ENGLISH_DIAGRAMS,
         window.G5_SCIENCE_DIAGRAMS,
@@ -3019,7 +3019,7 @@ function cacheCurriculumFigures(currId) {
 
 // تركيب الوسائل التفاعلية داخل المقطع بعد النص (تحميل كسول)
 function mountChunkWidgets(box, ch, currId, lessonId) {
-  if (!ch.vocab && !ch.interactive && !ch.lab && !ch.sort) return;
+  if (!ch.vocab && !ch.interactive && !ch.lab && !ch.grammar && !ch.sort) return;
   const addHost = (className) => {
     const host = document.createElement('div');
     host.className = className;
@@ -3047,7 +3047,12 @@ function mountChunkWidgets(box, ch, currId, lessonId) {
   // الترتيب معكوس لأن كل حاوية تُدرج مباشرة بعد النص
   if (ch.sort) {
     const host = addHost('chunk-sort-host');
-    load('photo_sort', host, 'لعبة التصنيف بالصور', () => window.PhotoSort.mount(host, ch.sort));
+    const label = ch.sort.words ? 'لعبة التصنيف' : 'لعبة التصنيف بالصور';
+    load('photo_sort', host, label, () => window.PhotoSort.mount(host, ch.sort));
+  }
+  if (ch.grammar) {
+    const host = addHost('chunk-grammar-host');
+    load('grammar_lab', host, 'مختبر القواعد', () => window.GrammarLab.mount(host, ch.grammar));
   }
   if (ch.lab) {
     const host = addHost('chunk-lab-host');

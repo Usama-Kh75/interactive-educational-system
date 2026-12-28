@@ -1,5 +1,5 @@
 // =========================================================================
-// لعبة التصنيف بالصور (PhotoSort) — وحدة كسولة
+// لعبة التصنيف بالصور أو بالكلمات (PhotoSort) — وحدة كسولة
 // إعداد المهندس أسامة خليل هاشم
 // لا تحفظ شيئاً في التخزين.
 // =========================================================================
@@ -35,6 +35,8 @@ window.PhotoSort = (() => {
     `;
     const stage = host.querySelector('.photo-sort-stage');
     const live = host.querySelector('.photo-sort-live');
+    // words: عناصر بلا صور، تُعرض الكلمة أو الجملة كبيرة
+    const words = data.words === true;
     let order = [];
     let idx = 0;
     let score = 0;
@@ -57,8 +59,8 @@ window.PhotoSort = (() => {
           <progress max="${order.length}" value="${idx + 1}" aria-label="التقدم في اللعبة"></progress>
         </div>
         <div class="photo-sort-card" tabindex="-1">
-          ${img(item, 'photo-sort-img')}
-          <strong class="photo-sort-name">${esc(item.name)}</strong>
+          ${words ? '' : img(item, 'photo-sort-img')}
+          <strong class="photo-sort-name${words ? ' is-word' : ''}">${esc(item.name)}</strong>
         </div>
         <div class="photo-sort-bins">
           ${data.bins.map((b) => `
@@ -114,11 +116,11 @@ window.PhotoSort = (() => {
         <div class="photo-sort-card photo-sort-end" tabindex="-1">
           <strong class="photo-sort-score">${summary}</strong>
           ${wrong.length ? `
-            <p>راجع هذه الصور:</p>
+            <p>راجع هذه ${words ? 'الكلمات' : 'الصور'}:</p>
             <ul class="photo-sort-wrong">
               ${wrong.map((item) => `
-                <li>${img(item, 'photo-sort-thumb')}<span><strong>${esc(item.name)}:</strong> ${esc(item.why)}</span></li>`).join('')}
-            </ul>` : '<p>لم تخطئ في أي صورة.</p>'}
+                <li>${words ? '' : img(item, 'photo-sort-thumb')}<span><strong>${esc(item.name)}:</strong> ${esc(item.why)}</span></li>`).join('')}
+            </ul>` : `<p>لم تخطئ في أي ${words ? 'كلمة' : 'صورة'}.</p>`}
           <button type="button" class="btn btn-primary photo-sort-again">أعد اللعب</button>
         </div>
       `;

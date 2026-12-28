@@ -30,6 +30,7 @@ const APP_SHELL_ASSETS = [
   './js/photo_sort.js',
   './js/vocab_cards.js',
   './js/math_lab.js',
+  './js/grammar_lab.js',
   './js/tutor_solver.js',
   './js/tutor.js',
   './js/grammar.js',

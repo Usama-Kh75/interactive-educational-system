@@ -88,6 +88,12 @@ window.CurriculumLoader = (() => {
       src: 'js/math_lab.js',
       readyKey: '__MATH_LAB_MODULE_READY__',
       label: 'مختبر الرياضيات'
+    },
+    grammar_lab: {
+      key: 'grammar_lab',
+      src: 'js/grammar_lab.js',
+      readyKey: '__GRAMMAR_LAB_MODULE_READY__',
+      label: 'مختبر القواعد'
     }
   };
 

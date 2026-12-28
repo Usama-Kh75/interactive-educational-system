@@ -1167,6 +1167,91 @@ function runVerification() {
       .map((d, i) => (labRules[lab.type](d, lab) && (i === 0 || filled(d.label)) ? null : `${lab.type} has bad numbers in ${i ? `example ${i}` : 'data'}`))
       .filter(Boolean);
   };
+  // فحص بنية نماذج مختبر القواعد
+  const CASES = ['raf', 'nasb', 'jar', 'mabni', 'harf'];
+  const list = (v, min = 1) => Array.isArray(v) && v.length >= min;
+  const grammarRules = {
+    switch: (m) => {
+      if (!list(m.groups) || !m.groups.every((g) => filled(g.label) && list(g.options) && g.options.every((o) => filled(o.id) && filled(o.label)))) {
+        return ['needs groups with labelled options'];
+      }
+      if (!list(m.sentences)) return ['needs sentences'];
+      const problems = [];
+      m.sentences.forEach((s) => {
+        const states = Object.entries(s.states || {});
+        const forms = new Map();
+        if (!filled(s.label)) problems.push('has a sentence without label');
+        if (!s.states?.[m.start]) problems.push(`start "${m.start}" is missing in sentence ${s.label}`);
+        for (const [key, state] of states) {
+          const parts = key.split('|');
+          if (parts.length !== m.groups.length || !parts.every((id, i) => m.groups[i].options.some((o) => o.id === id))) {
+            problems.push(`has unknown state key ${key}`);
+          }
+          if (!list(state.tiles)) {
+            problems.push(`has no tiles in state ${key}`);
+            continue;
+          }
+          for (const t of state.tiles) {
+            if (!filled(t.w)) problems.push(`has an empty tile in state ${key}`);
+            if (t.cas !== undefined && !CASES.includes(t.cas)) problems.push(`has unknown cas ${t.cas}`);
+            if (t.k) forms.set(t.k, (forms.get(t.k) || new Set()).add(t.w));
+          }
+        }
+        if (![...forms.values()].some((set) => set.size > 1)) problems.push(`sentence ${s.label} has no k with two forms`);
+      });
+      return problems;
+    },
+    parse: (m) => {
+      if (!list(m.sentences)) return ['needs sentences'];
+      const problems = [];
+      const offered = (key, value) => list(m.options?.[key], 2) && m.options[key].includes(value);
+      for (const w of m.sentences.flatMap((s) => s.words || [])) {
+        if (!['noun', 'verb', 'particle'].includes(w.kind)) problems.push(`word ${w.w} has unknown kind`);
+        if (!filled(w.w) || !filled(w.full)) problems.push(`word ${w.w} needs w and full`);
+        if (w.cas !== undefined && !CASES.includes(w.cas)) problems.push(`word ${w.w} has unknown cas`);
+        if (!offered(w.kind, w.role)) problems.push(`word ${w.w}: role not in options.${w.kind} (2 or more)`);
+        if (w.kind !== 'particle' && !offered(`${w.kind}Sign`, w.sign)) {
+          problems.push(`word ${w.w}: sign not in options.${w.kind}Sign (2 or more)`);
+        }
+      }
+      if (!m.sentences.every((s) => list(s.words))) problems.push('has a sentence without words');
+      return problems;
+    },
+    hunt: (m) => {
+      if (!list(m.tags) || !m.tags.every((t) => filled(t.id) && filled(t.label))) return ['needs labelled tags'];
+      if (!list(m.text)) return ['needs text'];
+      const problems = [];
+      const ids = new Set(m.tags.map((t) => t.id));
+      const targets = m.text.filter(Array.isArray);
+      for (const [word, tag] of targets) {
+        if (!filled(word)) problems.push('has an empty target word');
+        if (tag !== null && !ids.has(tag)) problems.push(`has unknown tag ${tag}`);
+      }
+      for (const id of ids) {
+        if (!targets.some((t) => t[1] === id)) problems.push(`tag ${id} has no target`);
+      }
+      return problems;
+    },
+    order: (m) => {
+      if (!list(m.items)) return ['needs items'];
+      const same = (a) => [...a].sort().join(' ');
+      const ok = (it) => list(it.answers) && list(it.answers[0], 3)
+        && it.answers.every((a) => Array.isArray(a) && same(a) === same(it.answers[0]));
+      return m.items.every(ok) ? [] : ['items need 3 or more words, answers being permutations of them'];
+    },
+    match: (m) => {
+      if (!list(m.pairs, 3) || !filled(m.aLabel) || !filled(m.bLabel)) return ['needs aLabel, bLabel and 3 or more pairs'];
+      if (!m.pairs.every((p) => Array.isArray(p) && p.length === 3 && p.every(filled))) return ['pairs need two words and a sentence'];
+      const unique = [0, 1].every((side) => new Set(m.pairs.map((p) => p[side])).size === m.pairs.length);
+      return unique ? [] : ['has repeated words in pairs'];
+    }
+  };
+  const grammarProblems = (model) => {
+    if (!model || !Object.prototype.hasOwnProperty.call(grammarRules, model.type)) return [`unknown type "${model?.type}"`];
+    const head = filled(model.title) && filled(model.prompt) ? [] : ['needs title and prompt'];
+    return [...head, ...grammarRules[model.type](model)];
+  };
+
   for (const [, [globalName, chapters]] of Object.entries(curriculumMap)) {
     for (const ch of Array.isArray(chapters) ? chapters : []) {
       for (const l of ch?.lessons || []) {
@@ -1200,8 +1285,21 @@ function runVerification() {
             const bins = new Set((chunk.sort.bins || []).map((b) => b.id));
             if (!(chunk.sort.items || []).length) fail(`[Aids] ${label}: sort has no items`);
             for (const item of chunk.sort.items || []) {
-              if (!filled(item.src) || !fileExists(item.src)) fail(`[Aids] ${label}: missing sort image ${item.src}`);
+              if (chunk.sort.words) {
+                if (!filled(item.name) || !filled(item.why)) fail(`[Aids] ${label}: word sort item needs name and why`);
+              } else if (!filled(item.src) || !fileExists(item.src)) {
+                fail(`[Aids] ${label}: missing sort image ${item.src}`);
+              }
               if (!bins.has(item.bin)) fail(`[Aids] ${label}: sort item ${item.name} has unknown bin ${item.bin}`);
+            }
+          }
+          if (chunk.grammar !== undefined) {
+            if (!Array.isArray(chunk.grammar) || !chunk.grammar.length) {
+              fail(`[Aids] ${label}: grammar must be a non-empty array`);
+            } else {
+              chunk.grammar.forEach((model, i) => {
+                for (const problem of grammarProblems(model)) fail(`[Aids] ${label}: grammar[${i}] ${problem}`);
+              });
             }
           }
           if (chunk.lab) {
