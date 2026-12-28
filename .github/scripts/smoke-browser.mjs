@@ -1456,7 +1456,7 @@ async function main() {
       const g5EnHasData = Array.isArray(window.G5_ENGLISH_CURRICULUM) && window.G5_ENGLISH_CURRICULUM.length === 10;
       const g5EnHasDiagrams = Array.isArray(window.G5_ENGLISH_DIAGRAMS) && window.G5_ENGLISH_DIAGRAMS.length === 18;
       const g5AgHasData = Array.isArray(window.G5_ARABIC_GRAMMAR_CURRICULUM) && window.G5_ARABIC_GRAMMAR_CURRICULUM.length === 12;
-      const g5AgHasDiagrams = Array.isArray(window.G5_ARABIC_GRAMMAR_DIAGRAMS) && window.G5_ARABIC_GRAMMAR_DIAGRAMS.length === 16;
+      const g5AgHasDiagrams = Array.isArray(window.G5_ARABIC_GRAMMAR_DIAGRAMS) && window.G5_ARABIC_GRAMMAR_DIAGRAMS.length === 27;
       const g5Reg = window.SubjectRegistry ? window.SubjectRegistry.getById(501) : null;
       const g5MathReg = window.SubjectRegistry ? window.SubjectRegistry.getById(502) : null;
       const g5EnReg = window.SubjectRegistry ? window.SubjectRegistry.getById(503) : null;
