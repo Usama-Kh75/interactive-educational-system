@@ -1132,9 +1132,11 @@ async function renderCurrentLessonContent(currId, chapters) {
     const hasStructuredSections = isEnCurr && !isActivity && !ch.hide_text_when_exercises && Array.isArray(ch.sections) && ch.sections.length > 0;
     let textContentHtml = '';
     const hasChunkFigures = Array.isArray(ch.figures) && ch.figures.length > 0;
+    // نص المقطع في إنجليزية الخامس وقواعده هو الشرح نفسه (القاعدة والحوار)، فيظهر مع أسئلته
+    const textIsLesson = [503, 504].includes(Number(currId)) && Boolean(String(text || '').trim());
     if (hasStructuredSections) {
       textContentHtml = renderEnglishSectionsHTML(ch, isEnCurr, idx);
-    } else if (!hasExercises || hasChunkFigures || (ch.display_text_before_exercises && ch.display_text_before_exercises.trim())) {
+    } else if (!hasExercises || hasChunkFigures || textIsLesson || (ch.display_text_before_exercises && ch.display_text_before_exercises.trim())) {
       // مقطع له صور وتمارين معاً يعرض نصه، فالصور بلا نص لا معنى لها
       const displayText = (hasExercises && String(ch.display_text_before_exercises || '').trim())
         ? ch.display_text_before_exercises
@@ -1428,10 +1430,6 @@ async function renderCurrentLessonContent(currId, chapters) {
       exercisesContentHtml += `</div>`;
     }
 
-    const innerContentHtml = (textContentHtml && exercisesContentHtml)
-      ? `${textContentHtml}<div style="margin-top: 0.85rem;"></div>${exercisesContentHtml}`
-      : (textContentHtml || exercisesContentHtml);
-
             let chunkDiagramHtml = '';
     // الوسيلة التفاعلية (الزهرة أو لعبة التصنيف) تغني عن بطاقة اللوحة في مقطعها
     if (ch.diagram_id && !ch.interactive && !ch.sort) {
@@ -1543,6 +1541,12 @@ async function renderCurrentLessonContent(currId, chapters) {
     const plainChunkLen = String(text || '').replace(/<[^>]+>/g, '').trim().length;
     const canSimplifyChunk = !hasExercises && plainChunkLen > 60;
 
+    // في المقطع المصوّر تأتي اللوحة بعد الشرح وقبل الأسئلة
+    const diagramAfterText = hasChunkFigures && textContentHtml ? chunkDiagramHtml : '';
+    const innerContentHtml = [textContentHtml + diagramAfterText, exercisesContentHtml]
+      .filter(Boolean)
+      .join('<div style="margin-top: 0.85rem;"></div>');
+
     box.innerHTML = `
       <div class="chunk-meta" ${isActivity ? 'style="background: #e6fffa; border-color: #b2f5ea;"' : ''}>
         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
@@ -1563,7 +1567,7 @@ async function renderCurrentLessonContent(currId, chapters) {
         </div>
       </div>
       ${innerContentHtml}
-      ${chunkDiagramHtml}
+      ${diagramAfterText ? '' : chunkDiagramHtml}
     `;
     chunksContainer.appendChild(box);
     mountChunkWidgets(box, ch, currId, activeLesson.id);
