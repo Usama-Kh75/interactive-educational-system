@@ -4203,7 +4203,7 @@ html[data-reduced-motion="true"] .fc-card-3d,
 .report-error-box { max-height: calc(100dvh - 2rem); overflow-y: auto; }
 .report-preview { line-height: 1.6; resize: vertical; }
 /* على الهاتف يبقى خط الحقول 16px كي لا يكبّر Safari الشاشة */
-@media (min-width: 769px) { .report-preview { font-size: 0.78rem; } }
+.report-preview { font-size: 0.78rem; }
 @media (max-width: 768px) { .report-error-box .form-control { font-size: 16px; } }
 html[data-contrast="high"] .backup-reminder { border-width: 2px; border-inline-start-width: 4px; }
 .quiz-report-row { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
