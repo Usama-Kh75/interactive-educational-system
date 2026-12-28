@@ -167,7 +167,7 @@ async function renderGrammarRules() {
       filtersContainer.innerHTML = cats.map(([val, label]) =>
         `<button class="grammar-filter-pill ${currentActiveGrammarFilter === val ? 'active' : ''}" data-action="filter-grammar-unit" data-arg="${escapeForAttribute(val)}">${escapeHtml(label)}</button>`
       ).join('') +
-      `<button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="g5_arabic_grammar" style="background: #b45309; color: #ffffff; font-weight: 800; border: none; margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 أطلس المخططات (16)</button>`;
+      `<button class="btn btn-sm" data-action="open-diagrams-gallery" data-subject="g5_arabic_grammar" style="background: #b45309; color: #ffffff; font-weight: 800; border: none; margin-right: 0.5rem; border-radius: 6px; padding: 0.25rem 0.65rem;">🎨 أطلس المخططات (27)</button>`;
     }
 
     if (filteredG5Ag.length === 0) {

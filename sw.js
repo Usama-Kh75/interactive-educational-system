@@ -112,8 +112,8 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_data_g5_math.js': '72fea7f30968',
   './curriculum_diagrams_g5_english.js': '865e792be550',
   './curriculum_data_g5_english.js': '831176a9ca24',
-  './curriculum_diagrams_g5_arabic_grammar.js': '0c7558c647eb',
-  './curriculum_data_g5_arabic_grammar.js': 'c466e46a1b43'
+  './curriculum_diagrams_g5_arabic_grammar.js': '7b320e9adee7',
+  './curriculum_data_g5_arabic_grammar.js': 'cea8838d9cfb'
 });
 // END DATA_ASSET_REVISIONS
 

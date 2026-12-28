@@ -1212,14 +1212,14 @@ const SUBJECT_SHOWCASE_EXTRAS = {
   504: {
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (11 موضوعاً)', action: 'open-reviews-modal', arg: 'g5_arabic_grammar', title: 'عرض حلول تمرينات موضوعات قواعد الخامس الابتدائي' },
-      { icon: '🎨', label: 'أطلس المخططات (16 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_arabic_grammar', title: 'فتح أطلس مخططات قواعد الخامس الابتدائي' },
+      { icon: '🎨', label: 'أطلس المخططات (27 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_arabic_grammar', title: 'فتح أطلس مخططات قواعد الخامس الابتدائي' },
       { icon: '💡', label: 'القواعد الإعرابية (26)', action: 'open-subject-grammar', arg: '504', arg2: 'g5_ar_gram', title: 'فتح بنك قواعد الخامس الابتدائي' },
       { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '504', arg2: 'g5_ar_gram', title: 'فتح امتحانات قواعد الخامس الابتدائي' }
     ],
     metrics: [
       { label: 'الموضوعات والدروس', value: '11 موضوعاً + المدخل • 23 درساً' },
       { label: 'الكتاب', value: 'القواعد 84 صفحة (طبعة 17)' },
-      { label: 'المخططات والقواعد', value: '16 لوحة SVG • 26 قاعدة' },
+      { label: 'المخططات والقواعد', value: '27 لوحة SVG • 26 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '118 سؤال فصل + 46 تدريباً' }
     ]
   }
