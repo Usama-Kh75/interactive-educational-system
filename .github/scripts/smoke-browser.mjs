@@ -492,6 +492,15 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   const kept = await cachedPages(10);
   assert(removed.cached.length === 0, `504 images left after delete: ${removed.cached.length}`);
   assert(kept.cached.length === kept.total, 'Deleting 504 removed images of another book');
+  // إيقاف قبل حفظ أي صورة لا يترك سجلاً
+  await evaluate(`(() => { window.OfflineManager.startDownload(504); window.OfflineManager.stopDownload(504); })()`);
+  await until(`!('504' in window.StorageService.getJSON('offline_books_v1', {}))`, 'record dropped when nothing was downloaded', 5000);
+  // كتاب الصف الآخر يختفي صفه بعد الحذف، فينتقل التركيز إلى العنوان
+  await openBooks(0);
+  await evaluate(`window.OfflineManager.startDownload(504)`);
+  await waitState(504, 'done');
+  await evaluate(`(() => { const b = ${row(504)}.querySelector('[data-action="offline-remove"]'); b.focus(); b.click(); })()`);
+  await until(`!${row(504)} && document.activeElement?.id === 'offlineBooksTitle'`, 'focus moves to the title when the row disappears', 10000);
   console.log('✓ Offline 6: deleting a book removes only its images');
 
   // 7: لا نافذة ترحيب بعد إعادة التحميل

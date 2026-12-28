@@ -213,10 +213,19 @@
         reportError(job.currId, name === 'QuotaExceededError' ? QUOTA_ERROR : (name === 'DataNotSavedError' ? DATA_ERROR : OFFLINE_ERROR));
       })
       .finally(() => {
+        if (job.isNew && job.cached === 0) dropRecord(job.currId);
         active = null;
         pump();
         render();
       });
+  }
+
+  // محاولة أولى لم تحفظ صورة واحدة لا تترك سجلاً، وإلا بقيت دروس الكتاب في النطاق بلا زر حذف
+  function dropRecord(id) {
+    const map = records();
+    delete map[id];
+    saveRecords(map);
+    syncDataScope();
   }
 
   // يُعلن الخطأ مرة واحدة عند وقوعه، لا مع كل إعادة رسم
@@ -259,6 +268,7 @@
     // لا يُسجَّل الكتاب إلا حين يبدأ تنزيله فعلاً، فالملغى من الانتظار لا يترك أثراً
     const map = records();
     if (!map[job.currId]) {
+      job.isNew = true;
       map[job.currId] = { startedAt: new Date().toISOString() };
       saveRecords(map);
     }
@@ -470,7 +480,13 @@
     const id = focusedId || (lost ? pendingFocusId : null);
     if (!id) return;
     const row = list.querySelector(`[data-offline-book="${id}"]`);
-    const button = row && (row.querySelector(`button[data-action="${focusedAction}"]`) || row.querySelector('button'));
+    if (!row) {
+      // كتاب الصف الآخر يخرج من القائمة بعد حذفه
+      pendingFocusId = null;
+      el('offlineBooksTitle').focus({ preventScroll: true });
+      return;
+    }
+    const button = (row.querySelector(`button[data-action="${focusedAction}"]`) || row.querySelector('button'));
     // الصف بلا زر أثناء الحذف، فنعيد التركيز عند ظهوره
     pendingFocusId = button ? null : id;
     if (button) button.focus({ preventScroll: true });
