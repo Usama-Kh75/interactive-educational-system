@@ -2992,17 +2992,22 @@ function cacheCurriculumFigures(currId) {
   const run = async () => {
     const source = JSON.stringify([window[meta.globalKey], window[meta.diagramsGlobalKey] || []]);
     const urls = [...new Set(source.match(/book_images\/[\w/-]+\/fig\/[\w.-]+\.webp/g) || [])];
+    let failed = false;
     for (const url of urls) {
+      if (!navigator.onLine) {
+        failed = true;
+        break;
+      }
       try {
         const res = await fetch(url);
-        if (!res.ok) throw new Error(String(res.status));
-        await res.blob();
+        if (res.ok) await res.blob();
+        else failed = true;
       } catch {
-        // انقطع الاتصال: تُعاد المحاولة عند فتح الدرس التالي
-        cachedFigureCurricula.delete(id);
-        return;
+        failed = true;
       }
     }
+    // صورة تعذّرت لا توقف ما بعدها، وتُعاد المحاولة عند فتح الدرس التالي
+    if (failed) cachedFigureCurricula.delete(id);
   };
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 5000 });
   else setTimeout(run, 2000);
