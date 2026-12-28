@@ -44,16 +44,26 @@
     else if (days === 2) when = 'قبل يومين';
     else if (days >= 3 && days <= 10) when = `قبل ${days} أيام`;
     else if (days > 10) when = `قبل ${days} يوماً`;
-    return 'آخر نسخة احتياطية: ' + when;
+    return 'آخر تصدير لنسخة احتياطية: ' + when;
   }
 
   function plainText(value) {
     return String(value === null || value === undefined ? '' : value)
-      .replace(/<[^>]*>/g, '')
+      .replace(/<\/?(?:b|i|u|em|strong|br|span|div|p|sub|sup|mark|code|small|ul|ol|li)\b[^<>]*>/gi, '')
       .replace(/&nbsp;/g, ' ')
       .replace(/\*\*/g, '')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  // البلاغ من الدرس يذكر مدى صفحاته لا أولها، فالدرس يُعرض كله معاً
+  function lessonPages(lesson) {
+    const l = lesson || {};
+    const pages = [l.page].concat((l.chunks || []).map((ch) => ch.page)).map(Number).filter((n) => n > 0);
+    if (!pages.length) return '';
+    const first = Math.min(...pages);
+    const last = Math.max(...pages);
+    return first === last ? String(first) : `${first}–${last}`;
   }
 
   function buildReportText(ctx) {
@@ -65,7 +75,7 @@
       ['الصف', plainText(c.grade)],
       ['المادة', named(c.subject, c.currId)],
       ['الدرس', named(c.lessonTitle, c.lessonId)],
-      ['الصفحة', c.page ? String(c.page) : ''],
+      [String(c.page || '').includes('–') ? 'الصفحات' : 'الصفحة', c.page ? String(c.page) : ''],
       [c.questionNumber ? `السؤال ${c.questionNumber}` : 'السؤال', plainText(c.questionText)],
       ['الملاحظة', note]
     ];
@@ -185,8 +195,7 @@
       if (lesson) {
         ctx.lessonTitle = lesson.title;
         ctx.lessonId = lesson.id;
-        const first = (lesson.chunks || []).find((ch) => ch.page);
-        ctx.page = lesson.page || (first && first.page) || null;
+        ctx.page = lessonPages(lesson);
         break;
       }
     }
@@ -275,6 +284,7 @@
     countVisitedLessons,
     shouldRemindBackup,
     describeLastBackup,
+    lessonPages,
     buildReportText,
     renderReminder,
     renderProtectionStatus,
