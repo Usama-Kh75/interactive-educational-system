@@ -214,10 +214,20 @@
       })
       .finally(() => {
         if (job.isNew && job.cached === 0) dropRecord(job.currId);
+        // تبويب آخر فشل في الكتاب نفسه قد يكون حذف سجله
+        else if (job.cached > 0 && addRecord(job.currId)) syncDataScope();
         active = null;
         pump();
         render();
       });
+  }
+
+  function addRecord(id) {
+    const map = records();
+    if (map[id]) return false;
+    map[id] = { startedAt: new Date().toISOString() };
+    saveRecords(map);
+    return true;
   }
 
   // محاولة أولى لم تحفظ صورة واحدة لا تترك سجلاً، وإلا بقيت دروس الكتاب في النطاق بلا زر حذف
@@ -266,12 +276,7 @@
     const { signal } = job.controller;
     const entry = bookEntry(job.currId);
     // لا يُسجَّل الكتاب إلا حين يبدأ تنزيله فعلاً، فالملغى من الانتظار لا يترك أثراً
-    const map = records();
-    if (!map[job.currId]) {
-      job.isNew = true;
-      map[job.currId] = { startedAt: new Date().toISOString() };
-      saveRecords(map);
-    }
+    job.isNew = addRecord(job.currId);
     syncDataScope();
     const manifest = await loadManifest();
     if (!manifest) throw new Error('Book manifest unavailable');

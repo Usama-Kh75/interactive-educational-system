@@ -497,7 +497,13 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   await until(`!('504' in window.StorageService.getJSON('offline_books_v1', {}))`, 'record dropped when nothing was downloaded', 5000);
   // كتاب الصف الآخر يختفي صفه بعد الحذف، فينتقل التركيز إلى العنوان
   await openBooks(0);
-  await evaluate(`window.OfflineManager.startDownload(504)`);
+  // حذف السجل أثناء التنزيل كما يفعله تبويب آخر: يعود عند الانتهاء، وإلا لم يظهر صف الكتاب
+  await evaluate(`(() => {
+    window.OfflineManager.startDownload(504);
+    const map = window.StorageService.getJSON('offline_books_v1', {});
+    delete map[504];
+    window.StorageService.setJSON('offline_books_v1', map);
+  })()`);
   await waitState(504, 'done');
   await evaluate(`(() => { const b = ${row(504)}.querySelector('[data-action="offline-remove"]'); b.focus(); b.click(); })()`);
   await until(`!${row(504)} && document.activeElement?.id === 'offlineBooksTitle'`, 'focus moves to the title when the row disappears', 10000);
