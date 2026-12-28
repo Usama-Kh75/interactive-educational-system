@@ -347,7 +347,7 @@ window.MathLab = (() => {
       handle.setPointerCapture(e.pointerId);
     });
     handle.addEventListener('pointermove', (e) => {
-      if (handle.hasPointerCapture(e.pointerId)) move(e);
+      if (handle.hasPointerCapture(e.pointerId) && !handle.closest('.is-locked')) move(e);
     });
   }
 
