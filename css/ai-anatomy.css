@@ -1294,3 +1294,52 @@ html[data-reduced-motion="true"] :is(.anat-flower-bee, .anat-flower-grain, .anat
     animation: none !important;
   }
 }
+
+/* حركات نماذج العلوم (الدم، التنفس، الكهرباء) — القاعدة بلا حركة هي الحالة النهائية */
+.anat-g5-flow { animation: anatG5Flow 0.7s linear infinite; }
+.anat-g5-beat { transform-box: fill-box; transform-origin: center; animation: anatG5Beat 0.9s ease-in-out infinite; }
+.anat-lung-small, .anat-lung-deflate { transform-box: fill-box; transform-origin: 50% 0; transform: scale(0.62); }
+.anat-lung-inflate { transform-box: fill-box; transform-origin: 50% 0; animation: anatLungGrow 1.8s ease-in-out both; }
+.anat-lung-deflate { animation: anatLungShrink 1.8s ease-in-out both; }
+.anat-lung-flat, .anat-lung-release { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0.08); }
+.anat-lung-pull { transform-box: fill-box; transform-origin: 50% 0; animation: anatLungStretch 1.8s ease-in-out both; }
+.anat-lung-release { animation: anatLungRelax 1.8s ease-in-out both; }
+.anat-lung-knob-rest, .anat-lung-knob-up { transform: translateY(-46px); }
+.anat-lung-knob-down { animation: anatKnobPull 1.8s ease-in-out both; }
+.anat-lung-knob-up { animation: anatKnobRelease 1.8s ease-in-out both; }
+.anat-air-in, .anat-air-out { animation: anatAirIn 0.9s ease-in-out infinite; }
+.anat-air-out { animation-name: anatAirOut; }
+.anat-static-rub { animation: anatStaticRub 0.5s ease-in-out 4; }
+.anat-static-hop { animation: anatFlowerMove 1.8s ease-in-out 0.4s both; }
+.anat-static-lift { animation: anatStaticLift 1.6s ease-in 0.3s both; }
+.anat-static-swing { transform: rotate(var(--a)); animation: anatStaticSwing 1.6s ease-in-out both; }
+.anat-circuit-close { transform-box: view-box; transform-origin: 200px 320px; animation: anatCircuitClose 0.7s ease-in both; }
+.anat-circuit-glow { animation: anatCircuitGlow 0.5s ease-in both; }
+
+@keyframes anatG5Flow { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+@keyframes anatG5Beat { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.14); } }
+@keyframes anatLungGrow { from { transform: scale(0.62); } to { transform: scale(1); } }
+@keyframes anatLungShrink { from { transform: scale(1); } to { transform: scale(0.62); } }
+@keyframes anatLungStretch { from { transform: scaleY(0.08); } to { transform: scaleY(1); } }
+@keyframes anatLungRelax { from { transform: scaleY(1); } to { transform: scaleY(0.08); } }
+@keyframes anatKnobPull { from { transform: translateY(-46px); } to { transform: translateY(0); } }
+@keyframes anatKnobRelease { from { transform: translateY(0); } to { transform: translateY(-46px); } }
+@keyframes anatAirIn { from { transform: translateY(-8px); } to { transform: translateY(6px); } }
+@keyframes anatAirOut { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
+@keyframes anatStaticRub { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-16px); } 75% { transform: translateX(16px); } }
+@keyframes anatStaticLift { from { transform: translateY(96px); } to { transform: translateY(0); } }
+@keyframes anatStaticSwing { from { transform: rotate(0deg); } to { transform: rotate(var(--a)); } }
+@keyframes anatCircuitClose { from { transform: rotate(-38deg); } to { transform: rotate(0deg); } }
+@keyframes anatCircuitGlow { from { opacity: 0; } to { opacity: 1; } }
+
+html[data-reduced-motion="true"] :is(.anat-g5-flow, .anat-g5-beat, .anat-lung-inflate, .anat-lung-deflate, .anat-lung-pull, .anat-lung-release, .anat-lung-knob-down, .anat-lung-knob-up, .anat-air-in, .anat-air-out, .anat-static-rub, .anat-static-hop, .anat-static-lift, .anat-static-swing, .anat-circuit-close, .anat-circuit-glow) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anat-g5-flow, .anat-g5-beat, .anat-lung-inflate, .anat-lung-deflate, .anat-lung-pull, .anat-lung-release,
+  .anat-lung-knob-down, .anat-lung-knob-up, .anat-air-in, .anat-air-out, .anat-static-rub, .anat-static-hop,
+  .anat-static-lift, .anat-static-swing, .anat-circuit-close, .anat-circuit-glow {
+    animation: none !important;
+  }
+}

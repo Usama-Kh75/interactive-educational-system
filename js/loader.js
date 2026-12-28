@@ -79,7 +79,7 @@ window.CurriculumLoader = (() => {
     }
   };
 
-  // فهرس خفيف للنماذج التفاعلية الـ 15 لتسريع عرض الشارات والتبويبات قبل تحميل interactive_anatomy.js
+  // فهرس خفيف للنماذج التفاعلية لتسريع عرض الشارات والتبويبات قبل تحميل interactive_anatomy.js
   const ANATOMY_MANIFEST = [
     {
       id: 'anatomy_g5_sci_flower',
@@ -89,6 +89,42 @@ window.CurriculumLoader = (() => {
       title: 'أجزاء الزهرة',
       subtitle: 'المس كل جزء لتعرف اسمه وعمله، ثم شاهد كيف تتكون الثمرة',
       lessonIds: [50111]
+    },
+    {
+      id: 'anatomy_g5_sci_circulation',
+      currId: 501,
+      subjectKey: 'g5_science',
+      icon: '🫀',
+      title: 'رحلة الدم في الجسم',
+      subtitle: 'المس كل جزء لتعرف عمله، ثم تابع الدم من القلب وإليه',
+      lessonIds: [50131]
+    },
+    {
+      id: 'anatomy_g5_sci_lung_model',
+      currId: 501,
+      subjectKey: 'g5_science',
+      icon: '🎈',
+      title: 'أنموذج الجهاز التنفسي',
+      subtitle: 'المس الغشاء لتسحبه، وشاهد البالونين',
+      lessonIds: [50133]
+    },
+    {
+      id: 'anatomy_g5_sci_static',
+      currId: 501,
+      subjectKey: 'g5_science',
+      icon: '⚡',
+      title: 'الكهربائية الساكنة',
+      subtitle: 'ادلك المسطرة بالصوف وراقب الشحنات',
+      lessonIds: [50181]
+    },
+    {
+      id: 'anatomy_g5_sci_circuit',
+      currId: 501,
+      subjectKey: 'g5_science',
+      icon: '💡',
+      title: 'الدارة الكهربائية البسيطة',
+      subtitle: 'المس المفتاح لتغلق الدارة وتضيء المصباح',
+      lessonIds: [50182]
     },
     {
       id: 'anatomy_phys_levers',

@@ -239,45 +239,21 @@ window.G5_SCIENCE_DIAGRAMS = [
       'خلايا الدم الحمراء تنقل الغازات، وخلايا الدم البيضاء دفاعية، والصفيحات تساعد على تخثر الدم.',
       'الدورة الدموية في الإنسان مغلقة؛ إذ يعود الدم إلى القلب الذي بدأ منه.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="400" rx="12" fill="#fff1f2"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#be123c"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">جهاز الدوران والدورة الدموية المغلقة (الفصل 3 — الدرس 1)</text>
-  <g transform="translate(36, 78)">
-    <rect width="340" height="282" rx="14" fill="#ffffff" stroke="#fb7185" stroke-width="2"/>
-    <circle cx="170" cy="54" r="28" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-    <text x="170" y="59" font-size="12" font-weight="bold" fill="#0369a1" text-anchor="middle">الرئتان</text>
-    <path d="M170 116 C140 88 106 108 118 142 C126 164 170 188 170 188 C170 188 214 164 222 142 C234 108 200 88 170 116 Z" fill="#e11d48" stroke="#881337" stroke-width="2"/>
-    <text x="170" y="148" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">القلب</text>
-    <rect x="92" y="218" width="156" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-    <text x="170" y="244" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">أنحاء الجسم وخلاياه</text>
-    <path d="M148 82 L148 110" stroke="#2563eb" stroke-width="4" fill="none"/>
-    <path d="M192 110 L192 82" stroke="#dc2626" stroke-width="4" fill="none"/>
-    <path d="M126 160 C72 178 72 228 92 238" stroke="#dc2626" stroke-width="4.5" fill="none"/>
-    <text x="58" y="200" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">شرايين</text>
-    <text x="58" y="214" font-size="9.5" fill="#7f1d1d" text-anchor="middle">(O₂ + غذاء)</text>
-    <path d="M248 238 C268 228 268 178 214 160" stroke="#2563eb" stroke-width="4.5" fill="none"/>
-    <text x="284" y="200" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle">أوردة</text>
-    <text x="284" y="214" font-size="9.5" fill="#1e3a8a" text-anchor="middle">(CO₂ + فضلات)</text>
-  </g>
-  <g transform="translate(396, 78)">
-    <rect width="348" height="282" rx="14" fill="#ffffff" stroke="#fda4af" stroke-width="2"/>
-    <rect width="348" height="38" rx="12" fill="#9f1239"/>
-    <text x="174" y="24" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">مكونات الدم الرئيسة</text>
-    <rect x="18" y="54" width="312" height="44" rx="8" fill="#fefce8" stroke="#facc15"/>
-    <text x="318" y="75" font-size="12.5" font-weight="bold" fill="#854d0e" text-anchor="end">1. البلازما (سائل أصفر)</text>
-    <text x="318" y="92" font-size="11" fill="#713f12" text-anchor="end">نحو 55% من الدم — تنقل الغذاء والأملاح</text>
-    <rect x="18" y="108" width="312" height="44" rx="8" fill="#fee2e2" stroke="#f87171"/>
-    <text x="318" y="129" font-size="12.5" font-weight="bold" fill="#991b1b" text-anchor="end">2. خلايا الدم الحمراء</text>
-    <text x="318" y="146" font-size="11" fill="#7f1d1d" text-anchor="end">قرصية الشكل — تنقل الغازات وتعطي اللون الأحمر</text>
-    <rect x="18" y="162" width="312" height="44" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
-    <text x="318" y="183" font-size="12.5" font-weight="bold" fill="#075985" text-anchor="end">3. خلايا الدم البيضاء</text>
-    <text x="318" y="200" font-size="11" fill="#0c4a6e" text-anchor="end">دفاعية — تحمي الجسم من الأمراض والجراثيم</text>
-    <rect x="18" y="216" width="312" height="44" rx="8" fill="#f3e8ff" stroke="#c084fc"/>
-    <text x="318" y="237" font-size="12.5" font-weight="bold" fill="#6b21a8" text-anchor="end">4. الصفيحات الدموية</text>
-    <text x="318" y="254" font-size="11" fill="#581c87" text-anchor="end">تعمل على تخثر الدم عند حدوث جرح</text>
-  </g>
-  <text x="390" y="384" font-size="11" font-weight="bold" fill="#881337" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="360" rx="12" fill="#fef2f2"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#b91c1c"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">ماذا في الدم؟</text>
+  <rect x="330" y="64" width="138" height="268" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <path d="M366 80H432V278A33 33 0 0 1 366 278Z" fill="#fde68a" stroke="#475569" stroke-width="3"/>
+  <path d="M367.5 202H430.5V278A31.5 31.5 0 0 1 367.5 278Z" fill="#dc2626"/>
+  <text x="399" y="140" font-size="17" font-weight="700" fill="#713f12" text-anchor="middle">بلازما</text>  <text x="399" y="164" font-size="18" font-weight="700" fill="#713f12" text-anchor="middle">55%</text>  <text x="399" y="250" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">خلايا</text>
+  <rect x="12" y="64" width="306" height="84" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>  <text x="118" y="102" font-size="21" font-weight="700" fill="#b91c1c" text-anchor="middle">الخلايا الحمراء</text>  <text x="118" y="130" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">تنقل الغازات</text>
+  <rect x="12" y="156" width="306" height="84" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>  <text x="118" y="194" font-size="21" font-weight="700" fill="#475569" text-anchor="middle">الخلايا البيضاء</text>  <text x="118" y="222" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">تدافع عن الجسم</text>
+  <rect x="12" y="248" width="306" height="84" rx="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>  <text x="118" y="286" font-size="21" font-weight="700" fill="#a16207" text-anchor="middle">الصفيحات</text>  <text x="118" y="314" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">توقف النزف عند الجرح</text>
+  <g stroke="#7f1d1d" stroke-width="2.5"><ellipse cx="252" cy="96" rx="25" ry="17" fill="#ef4444"/><ellipse cx="252" cy="96" rx="11" ry="6" fill="#b91c1c" stroke="none"/><ellipse cx="282" cy="122" rx="25" ry="17" fill="#ef4444"/><ellipse cx="282" cy="122" rx="11" ry="6" fill="#b91c1c" stroke="none"/></g>
+  <path d="M267 166c10-4 14 4 20 6s14 2 14 12-4 10-2 18-4 14-14 14-10 6-20 4-8-8-16-12-8-12-4-20-2-14 6-18 8 0 16-4Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/><path d="M258 190q10-12 20 0t14 4q-4 14-18 10t-16-14Z" fill="#7c3aed"/>
+  <g fill="#fbbf24" stroke="#a16207" stroke-width="2.5"><path d="M246 282l8-7 9 3 3 9-6 8-10-1-5-5Z"/><path d="M276 270l9-5 8 6-1 10-9 3-8-6Z"/><path d="M272 304l8-6 10 3 1 9-8 6-10-3Z"/></g>
+  <text x="240" y="351" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -293,40 +269,28 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الرئة اليمنى تتكون من ثلاثة فصوص، والرئة اليسرى من فصين.',
       'التبادل الغازي يحدث داخل الرئتين بين الهواء والدم.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#f0f9ff"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#0284c7"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">جهاز التنفس والتبادل الغازي (الفصل 3 — الدرس 2)</text>
-  <g transform="translate(46, 80)">
-    <rect width="310" height="270" rx="14" fill="#ffffff" stroke="#7dd3fc" stroke-width="2"/>
-    <ellipse cx="155" cy="42" rx="20" ry="12" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
-    <text x="155" y="46" font-size="10.5" font-weight="bold" fill="#0c4a6e" text-anchor="middle">الأنف</text>
-    <rect x="142" y="56" width="26" height="28" rx="6" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>
-    <text x="155" y="74" font-size="9" font-weight="bold" fill="#0c4a6e" text-anchor="middle">بلعوم</text>
-    <rect x="145" y="84" width="20" height="58" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-    <path d="M145 140 L108 168 M165 140 L202 168" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
-    <ellipse cx="94" cy="184" rx="44" ry="62" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
-    <ellipse cx="216" cy="184" rx="44" ry="62" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
-    <text x="94" y="182" font-size="11.5" font-weight="bold" fill="#881337" text-anchor="middle">الرئة اليمنى</text>
-    <text x="94" y="198" font-size="10" fill="#9f1239" text-anchor="middle">(3 فصوص)</text>
-    <text x="216" y="182" font-size="11.5" font-weight="bold" fill="#881337" text-anchor="middle">الرئة اليسرى</text>
-    <text x="216" y="198" font-size="10" fill="#9f1239" text-anchor="middle">(فصان)</text>
-    <path d="M48 250 Q155 228 262 250" stroke="#0f766e" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <text x="155" y="264" font-size="10.5" font-weight="bold" fill="#0f766e" text-anchor="middle">عضلة الحجاب الحاجز</text>
-  </g>
-  <g transform="translate(382, 80)">
-    <rect width="352" height="126" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-    <text x="334" y="28" font-size="14" font-weight="bold" fill="#065f46" text-anchor="end">عملية الشهيق (دخول الهواء)</text>
-    <text x="334" y="54" font-size="12" fill="#1e293b" text-anchor="end">• يدخل الهواء الغني بالأوكسجين (O₂) إلى الرئتين.</text>
-    <text x="334" y="79" font-size="12" fill="#1e293b" text-anchor="end">• تنبسط الرئتان ويتسع القفص الصدري.</text>
-    <text x="334" y="104" font-size="12" fill="#047857" text-anchor="end">• تتحرك عضلة الحجاب الحاجز نحو الأسفل.</text>
-    <rect y="144" width="352" height="126" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
-    <text x="334" y="172" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="end">عملية الزفير (خروج الهواء)</text>
-    <text x="334" y="198" font-size="12" fill="#1e293b" text-anchor="end">• يطرح الهواء المحمّل بثنائي أوكسيد الكاربون (CO₂).</text>
-    <text x="334" y="223" font-size="12" fill="#1e293b" text-anchor="end">• تضيق مساحة القفص الصدري لخروج الهواء.</text>
-    <text x="334" y="248" font-size="12" fill="#c2410c" text-anchor="end">• تعود عضلة الحجاب الحاجز نحو الأعلى.</text>
-  </g>
-  <text x="390" y="374" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="440" rx="12" fill="#f0f9ff"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#0369a1"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">شهيق ثم زفير</text>
+  <rect x="246" y="62" width="224" height="292" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+  <rect x="10" y="62" width="224" height="292" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/>
+  <text x="358" y="92" font-size="22" font-weight="700" fill="#0369a1" text-anchor="middle">الشهيق</text>  <text x="122" y="92" font-size="22" font-weight="700" fill="#be123c" text-anchor="middle">الزفير</text>
+  <path d="M296 152Q266 170 266 230V330H450V230Q450 170 420 152" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <path d="M358 118V186M358 184L332 206M358 184L384 206" stroke="#0369a1" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <g transform="translate(344 190) scale(1.12)"><path d="M-6 -8C-46 -14 -62 40 -58 88C-56 98 -20 92 -8 80Z" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/></g>
+  <g transform="translate(372 190) scale(1.12)"><path d="M6 -8C46 -14 62 40 58 88C56 98 20 92 8 80Z" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/></g>
+  <path d="M268 316Q358 316 448 316" fill="none" stroke="#7c3aed" stroke-width="8" stroke-linecap="round"/>
+  <path d="M60 152Q30 170 30 230V330H214V230Q214 170 184 152" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <path d="M122 118V186M122 184L96 206M122 184L148 206" stroke="#0369a1" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <g transform="translate(108 190) scale(0.86)"><path d="M-6 -8C-46 -14 -62 40 -58 88C-56 98 -20 92 -8 80Z" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/></g>
+  <g transform="translate(136 190) scale(0.86)"><path d="M6 -8C46 -14 62 40 58 88C56 98 20 92 8 80Z" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/></g>
+  <path d="M32 294Q122 256 212 294" fill="none" stroke="#7c3aed" stroke-width="8" stroke-linecap="round"/>
+  <path d="M398 108V146" fill="none" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/><path d="M0 0L-15 -9V9Z" transform="translate(398 160) rotate(90)" fill="#0369a1"/>  <path d="M162 160V124" fill="none" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><path d="M0 0L-15 -9V9Z" transform="translate(162 108) rotate(-90)" fill="#be123c"/>
+  <text x="358" y="348" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">الحجاب الحاجز ينزل</text>  <text x="122" y="348" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle">الحجاب الحاجز يرتفع</text>
+  <rect x="246" y="364" width="224" height="50" rx="9" fill="#e0f2fe"/>  <text x="358" y="396" font-size="18" font-weight="700" fill="#075985" text-anchor="middle">يدخل الأوكسجين</text>
+  <rect x="10" y="364" width="224" height="50" rx="9" fill="#ffe4e6"/>  <text x="122" y="387" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">يخرج ثنائي</text>  <text x="122" y="407" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">أوكسيد الكاربون</text>
+  <text x="240" y="431" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -342,42 +306,21 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الأمعاء الدقيقة أنبوب طويل ملتف يتم فيه استكمال الهضم وامتصاص الغذاء.',
       'الكبد يفرز المادة الصفراء لهضم الدهون، والبنكرياس يفرز الإنسولين وعصارة الهضم.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#fffbeb"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#d97706"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">مسار الغذاء في الجهاز الهضمي والغدد الملحقة (الفصل 4 — الدرس 1)</text>
-  <g transform="translate(36, 86)">
-    <rect x="590" y="20" width="118" height="48" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
-    <text x="649" y="49" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">1. الفم</text>
-    <path d="M590 44 L548 44" stroke="#b45309" stroke-width="3"/>
-    <rect x="424" y="20" width="124" height="48" rx="10" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
-    <text x="486" y="49" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">2. البلعوم</text>
-    <path d="M424 44 L382 44" stroke="#b45309" stroke-width="3"/>
-    <rect x="258" y="20" width="124" height="48" rx="10" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
-    <text x="320" y="49" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">3. المريء</text>
-    <path d="M258 44 L216 44" stroke="#b45309" stroke-width="3"/>
-    <rect x="92" y="20" width="124" height="48" rx="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
-    <text x="154" y="49" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. المعدة</text>
-    <path d="M154 68 L154 110" stroke="#9a3412" stroke-width="3"/>
-    <rect x="64" y="110" width="180" height="58" rx="10" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
-    <text x="154" y="136" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5. الأمعاء الدقيقة</text>
-    <text x="154" y="154" font-size="10.5" fill="#fff7ed" text-anchor="middle">(هضم نهائي + امتصاص)</text>
-    <path d="M244 139 L298 139" stroke="#9a3412" stroke-width="3"/>
-    <rect x="298" y="110" width="188" height="58" rx="10" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
-    <text x="392" y="136" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6. الأمعاء الغليظة</text>
-    <text x="392" y="154" font-size="10.5" fill="#fff7ed" text-anchor="middle">(امتصاص الماء + فضلات)</text>
-    <path d="M486 139 L536 139" stroke="#7c2d12" stroke-width="3"/>
-    <rect x="536" y="110" width="144" height="58" rx="10" fill="#9a3412" stroke="#431407" stroke-width="2"/>
-    <text x="608" y="144" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7. فتحة المخرج</text>
-    <!-- Accessory Glands -->
-    <rect x="64" y="198" width="292" height="68" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-    <text x="340" y="224" font-size="13.5" font-weight="bold" fill="#991b1b" text-anchor="end">الغدة الملحقة (1): الكبد</text>
-    <text x="340" y="248" font-size="11.5" fill="#7f1d1d" text-anchor="end">مثلث الشكل — يفرز المادة الصفراء المساعدة في هضم الدهون</text>
-    <rect x="388" y="198" width="292" height="68" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-    <text x="664" y="224" font-size="13.5" font-weight="bold" fill="#166534" text-anchor="end">الغدة الملحقة (2): البنكرياس</text>
-    <text x="664" y="248" font-size="11.5" fill="#14532d" text-anchor="end">يفرز مواد تساعد على الهضم ومادة الإنسولين لتنظيم السكر</text>
-  </g>
-  <text x="390" y="374" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 586" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="586" rx="12" fill="#fff7ed"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#c2410c"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">رحلة اللقمة</text>
+  <rect x="10" y="62" width="460" height="498" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p73_digestive.webp" x="108" y="68" width="264" height="458" preserveAspectRatio="xMidYMid meet" aria-label="رسم أعضاء الجهاز الهضمي داخل الجسم"/>
+  <path d="M112 164L198 158" stroke="#b91c1c" stroke-width="2.5"/><circle cx="198" cy="158" r="4.5" fill="#b91c1c"/>  <path d="M366 250L246 250" stroke="#9d174d" stroke-width="2.5"/><circle cx="246" cy="250" r="4.5" fill="#9d174d"/>  <path d="M112 330L196 322" stroke="#7f1d1d" stroke-width="2.5"/><circle cx="196" cy="322" r="4.5" fill="#7f1d1d"/>  <path d="M366 338L284 334" stroke="#b45309" stroke-width="2.5"/><circle cx="284" cy="334" r="4.5" fill="#b45309"/>  <path d="M140 446L232 446" stroke="#c2410c" stroke-width="2.5"/><circle cx="232" cy="446" r="4.5" fill="#c2410c"/>  <path d="M340 446L293 446" stroke="#92400e" stroke-width="2.5"/><circle cx="293" cy="446" r="4.5" fill="#92400e"/>
+  <rect x="16" y="142" width="100" height="48" rx="9" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>  <text x="66" y="164" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">1. الفم</text>  <text x="66" y="183" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">يقطع ويرطّب</text>
+  <rect x="352" y="228" width="112" height="48" rx="9" fill="#ffffff" stroke="#9d174d" stroke-width="2.5"/>  <text x="408" y="250" font-size="18" font-weight="700" fill="#9d174d" text-anchor="middle">2. المريء</text>  <text x="408" y="269" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">ينقل الطعام</text>
+  <rect x="356" y="316" width="108" height="48" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>  <text x="410" y="338" font-size="18" font-weight="700" fill="#b45309" text-anchor="middle">3. المعدة</text>  <text x="410" y="357" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">تمزج الطعام</text>
+  <rect x="16" y="424" width="128" height="48" rx="9" fill="#ffffff" stroke="#c2410c" stroke-width="2.5"/>  <text x="80" y="446" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">4. الأمعاء الدقيقة</text>  <text x="80" y="465" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">تمتص الغذاء</text>
+  <rect x="338" y="424" width="128" height="48" rx="9" fill="#ffffff" stroke="#92400e" stroke-width="2.5"/>  <text x="402" y="446" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">5. الأمعاء الغليظة</text>  <text x="402" y="465" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">تمتص الماء</text>
+  <rect x="16" y="308" width="100" height="48" rx="9" fill="#ffffff" stroke="#7f1d1d" stroke-width="2.5"/>  <text x="66" y="330" font-size="18" font-weight="700" fill="#7f1d1d" text-anchor="middle">الكبد</text>  <text x="66" y="349" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">يفرز الصفراء</text>
+  <rect x="96" y="528" width="288" height="26" rx="7" fill="#ffedd5"/>  <text x="240" y="547" font-size="16" font-weight="700" fill="#7c2d12" text-anchor="middle">البنكرياس يقع خلف المعدة</text>
+  <text x="240" y="577" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -393,41 +336,23 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الحالب أنبوب يصل الكلية بالمثانة لنقل البول.',
       'المثانة عضو عضلي كروي يختزن البول، ويشكّل الماء نحو 95% منه.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#f0fdfa"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#0d9488"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">أعضاء الجهاز البولي وتنقية الدم (الفصل 4 — الدرس 2)</text>
-  <g transform="translate(46, 80)">
-    <rect width="310" height="270" rx="14" fill="#ffffff" stroke="#5eead4" stroke-width="2"/>
-    <ellipse cx="95" cy="86" rx="34" ry="48" fill="#99f6e4" stroke="#0f766e" stroke-width="2.5"/>
-    <ellipse cx="95" cy="86" rx="18" ry="28" fill="#5eead4" stroke="#115e59" stroke-width="1.5"/>
-    <ellipse cx="215" cy="86" rx="34" ry="48" fill="#99f6e4" stroke="#0f766e" stroke-width="2.5"/>
-    <ellipse cx="215" cy="86" rx="18" ry="28" fill="#5eead4" stroke="#115e59" stroke-width="1.5"/>
-    <text x="95" y="90" font-size="10.5" font-weight="bold" fill="#134e4a" text-anchor="middle">كلية يمنى</text>
-    <text x="215" y="90" font-size="10.5" font-weight="bold" fill="#134e4a" text-anchor="middle">كلية يسرى</text>
-    <path d="M114 114 Q122 162 140 184" stroke="#0d9488" stroke-width="5" fill="none"/>
-    <path d="M196 114 Q188 162 170 184" stroke="#0d9488" stroke-width="5" fill="none"/>
-    <text x="155" y="156" font-size="10.5" font-weight="bold" fill="#0f766e" text-anchor="middle">الحالبان</text>
-    <ellipse cx="155" cy="204" rx="44" ry="30" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
-    <text x="155" y="209" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">المثانة</text>
-    <rect x="148" y="234" width="14" height="24" rx="4" fill="#d97706"/>
-    <text x="196" y="250" font-size="10" font-weight="bold" fill="#92400e">الإحليل</text>
-  </g>
-  <g transform="translate(382, 80)">
-    <rect width="352" height="58" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="336" y="24" font-size="13" font-weight="bold" fill="#115e59" text-anchor="end">1. الكليتان (طبقتا القشرة واللب)</text>
-    <text x="336" y="45" font-size="11.5" fill="#134e4a" text-anchor="end">تنقية الدم من الفضلات والأملاح والماء الزائد</text>
-    <rect y="70" width="352" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="336" y="94" font-size="13" font-weight="bold" fill="#075985" text-anchor="end">2. الحالبان</text>
-    <text x="336" y="115" font-size="11.5" fill="#0c4a6e" text-anchor="end">أنبوبان يصلان الكليتين بالمثانة لنقل البول</text>
-    <rect y="140" width="352" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-    <text x="336" y="164" font-size="13" font-weight="bold" fill="#92400e" text-anchor="end">3. المثانة (خزن البول)</text>
-    <text x="336" y="185" font-size="11.5" fill="#78350f" text-anchor="end">عضو كروي مرن يختزن البول قبل طرحه</text>
-    <rect y="210" width="352" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="336" y="234" font-size="13" font-weight="bold" fill="#166534" text-anchor="end">4. نسبة الماء والإخراج</text>
-    <text x="336" y="255" font-size="11.5" fill="#14532d" text-anchor="end">يشكّل الماء نحو 95% من البول والباقي أملاح ويوريا</text>
-  </g>
-  <text x="390" y="374" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 470" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="470" rx="12" fill="#fefce8"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#a16207"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">كيف يخرج البول؟</text>
+  <rect x="10" y="62" width="460" height="380" rx="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
+  <path d="M176 172C196 210 214 250 222 312M304 172C284 210 266 250 258 312" fill="none" stroke="#ca8a04" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(140 150) scale(1 1)"><path d="M-10 -72C-66 -78 -74 72 -10 72C22 72 20 30 4 12C-6 2 -6 -4 4 -14C20 -32 22 -70 -10 -72Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/></g>
+  <g transform="translate(340 150) scale(-1 1)"><path d="M-10 -72C-66 -78 -74 72 -10 72C22 72 20 30 4 12C-6 2 -6 -4 4 -14C20 -32 22 -70 -10 -72Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/><path d="M-14 -58C-54 -62 -60 58 -14 58C6 56 6 30 -6 14C-14 4 -14 -4 -6 -16C6 -32 6 -56 -14 -58Z" fill="#fecaca"/><g fill="#dc2626"><path d="M-44 -26L-14 -8L-34 -44Z"/><path d="M-50 2L-16 4L-48 -16Z"/><path d="M-44 34L-14 14L-50 16Z"/><path d="M-26 52L-10 24L-42 42Z"/></g></g>
+  <path d="M240 296C196 296 184 330 196 358C206 382 274 382 284 358C296 330 284 296 240 296Z" fill="#fde68a" stroke="#a16207" stroke-width="3.5"/><path d="M203 340Q222 332 240 340T277 340C280 366 262 374 240 374S200 366 203 340Z" fill="#facc15"/>
+  <path d="M240 376V416" stroke="#a16207" stroke-width="10" stroke-linecap="round"/>
+  <path d="M172 112L146 112" stroke="#b91c1c" stroke-width="2.5"/><circle cx="146" cy="112" r="4.5" fill="#b91c1c"/>  <path d="M308 112L334 112" stroke="#b91c1c" stroke-width="2.5"/><circle cx="334" cy="112" r="4.5" fill="#b91c1c"/>  <rect x="172" y="82" width="136" height="48" rx="9" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>  <text x="240" y="104" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">1. الكليتان</text>  <text x="240" y="123" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">تنقيان الدم</text>
+  <path d="M348 262L274 244" stroke="#a16207" stroke-width="2.5"/><circle cx="274" cy="244" r="4.5" fill="#a16207"/>  <rect x="348" y="236" width="112" height="48" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>  <text x="404" y="258" font-size="18" font-weight="700" fill="#a16207" text-anchor="middle">2. الحالبان</text>  <text x="404" y="277" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">ينقلان البول</text>
+  <path d="M348 334L274 338" stroke="#a16207" stroke-width="2.5"/><circle cx="274" cy="338" r="4.5" fill="#a16207"/>  <rect x="348" y="308" width="112" height="48" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>  <text x="404" y="330" font-size="18" font-weight="700" fill="#a16207" text-anchor="middle">3. المثانة</text>  <text x="404" y="349" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">تخزن البول</text>
+  <path d="M348 404L246 404" stroke="#a16207" stroke-width="2.5"/><circle cx="246" cy="404" r="4.5" fill="#a16207"/>  <rect x="348" y="378" width="112" height="48" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>  <text x="404" y="400" font-size="18" font-weight="700" fill="#a16207" text-anchor="middle">4. الإحليل</text>  <text x="404" y="419" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">يطرح البول</text>
+  <rect x="24" y="290" width="150" height="66" rx="10" fill="#e0f2fe"/>  <text x="99" y="317" font-size="20" font-weight="700" fill="#075985" text-anchor="middle">95% من البول</text>  <text x="99" y="343" font-size="20" font-weight="700" fill="#075985" text-anchor="middle">ماء</text>
+  <path d="M424 112L387 128" stroke="#7f1d1d" stroke-width="2.5"/><circle cx="387" cy="128" r="4.5" fill="#7f1d1d"/>  <path d="M424 186L366 166" stroke="#dc2626" stroke-width="2.5"/><circle cx="366" cy="166" r="4.5" fill="#dc2626"/>  <rect x="406" y="84" width="60" height="32" rx="9" fill="#ffffff" stroke="#7f1d1d" stroke-width="2.5"/>  <text x="436" y="106" font-size="15" font-weight="700" fill="#7f1d1d" text-anchor="middle">القشرة</text>  <rect x="410" y="174" width="56" height="32" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>  <text x="438" y="196" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle">اللب</text>
+  <text x="240" y="461" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -443,43 +368,25 @@ window.G5_SCIENCE_DIAGRAMS = [
       'اللافلزات ليس لها بريق معدني ورديئة التوصيل للحرارة والكهرباء.',
       'أشباه الفلزات تجمع صفات بين الفلزات واللافلزات مثل السيليكون.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#f8fafc"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#4f46e5"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">تصنيف العناصر الكيميائية وحالاتها في الطبيعة (الفصل 5 — الدرس 1)</text>
-  <g transform="translate(28, 78)">
-    <rect width="230" height="222" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-    <rect width="230" height="38" rx="10" fill="#d97706"/>
-    <text x="115" y="25" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">الفلزات</text>
-    <text x="214" y="68" font-size="12" fill="#78350f" text-anchor="end">• لها بريق ولمعان معدني</text>
-    <text x="214" y="96" font-size="12" fill="#78350f" text-anchor="end">• موصلة للحرارة والكهرباء</text>
-    <text x="214" y="124" font-size="12" fill="#78350f" text-anchor="end">• قابلة للطرق والسحب</text>
-    <text x="214" y="152" font-size="12" fill="#78350f" text-anchor="end">• أغلبها صلب (عدا الزئبق)</text>
-    <text x="214" y="190" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="end">أمثلة: الحديد، النحاس، الذهب</text>
-  </g>
-  <g transform="translate(275, 78)">
-    <rect width="230" height="222" rx="12" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
-    <rect width="230" height="38" rx="10" fill="#4338ca"/>
-    <text x="115" y="25" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">أشباه الفلزات</text>
-    <text x="214" y="72" font-size="12" fill="#312e81" text-anchor="end">• خواصها وسط بين الفلزات</text>
-    <text x="214" y="94" font-size="12" fill="#312e81" text-anchor="end">واللافلزات</text>
-    <text x="214" y="126" font-size="12" fill="#312e81" text-anchor="end">• توصيلها للكهرباء أقل من</text>
-    <text x="214" y="148" font-size="12" fill="#312e81" text-anchor="end">الفلزات وأكبر من اللافلزات</text>
-    <text x="214" y="190" font-size="11.5" font-weight="bold" fill="#3730a3" text-anchor="end">مثال: السيليكون (الخلايا الشمسية)</text>
-  </g>
-  <g transform="translate(522, 78)">
-    <rect width="230" height="222" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-    <rect width="230" height="38" rx="10" fill="#475569"/>
-    <text x="115" y="25" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">اللافلزات</text>
-    <text x="214" y="68" font-size="12" fill="#1e293b" text-anchor="end">• ليس لها بريق معدني</text>
-    <text x="214" y="96" font-size="12" fill="#1e293b" text-anchor="end">• رديئة التوصيل للحرارة</text>
-    <text x="214" y="124" font-size="12" fill="#1e293b" text-anchor="end">• غير قابلة للطرق والسحب</text>
-    <text x="214" y="152" font-size="12" fill="#1e293b" text-anchor="end">• صلبة أو سائلة أو غازية</text>
-    <text x="214" y="190" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="end">أمثلة: الكاربون، الأوكسجين، الكبريت</text>
-  </g>
-  <rect x="28" y="314" width="724" height="42" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-  <text x="390" y="340" font-size="12.5" font-weight="bold" fill="#065f46" text-anchor="middle">العناصر الشائعة: الكاربون (الماس والكرافيت) • الأوكسجين (التنفس والاحتراق) • الهيدروجين (أخف العناصر) • الحديد (البناء)</text>
-  <text x="390" y="378" font-size="11" font-weight="bold" fill="#4338ca" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 418" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="418" rx="12" fill="#f8fafc"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#334155"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">كيف نميز العناصر؟</text>
+  <rect x="327" y="62" width="143" height="166" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p89_copper.webp" x="332" y="67" width="133" height="96" preserveAspectRatio="xMidYMid slice" aria-label="لفافة نحاس"/>
+  <text x="398.5" y="188" font-size="21" font-weight="700" fill="#b45309" text-anchor="middle">فلز</text>
+  <text x="398.5" y="213" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">النحاس، الحديد</text>
+  <rect x="168" y="62" width="144" height="166" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p90_silicon.webp" x="173" y="67" width="134" height="96" preserveAspectRatio="xMidYMid slice" aria-label="قطعة سيليكون"/>
+  <text x="240" y="188" font-size="21" font-weight="700" fill="#475569" text-anchor="middle">شبه فلز</text>
+  <text x="240" y="213" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">السيليكون</text>
+  <rect x="10" y="62" width="143" height="166" rx="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p89_sulfur.webp" x="15" y="67" width="133" height="96" preserveAspectRatio="xMidYMid slice" aria-label="قطع كبريت"/>
+  <text x="81.5" y="188" font-size="21" font-weight="700" fill="#a16207" text-anchor="middle">لافلز</text>
+  <text x="81.5" y="213" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">الكبريت، الكاربون</text>
+  <rect x="10" y="242" width="460" height="28" rx="7" fill="#e2e8f0"/>  <text x="240" y="262" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">هل له بريق معدني؟</text><rect x="328" y="275" width="140" height="38" rx="8" fill="#dcfce7"/>  <text x="398" y="301" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle">نعم</text><rect x="170" y="275" width="140" height="38" rx="8" fill="#fef9c3"/>  <text x="240" y="301" font-size="19" font-weight="700" fill="#a16207" text-anchor="middle">وسط</text><rect x="11" y="275" width="140" height="38" rx="8" fill="#fee2e2"/>  <text x="81" y="301" font-size="19" font-weight="700" fill="#b91c1c" text-anchor="middle">لا</text>
+  <rect x="10" y="322" width="460" height="28" rx="7" fill="#e2e8f0"/>  <text x="240" y="342" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">هل يوصل الكهرباء؟</text><rect x="328" y="355" width="140" height="38" rx="8" fill="#dcfce7"/>  <text x="398" y="381" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle">جيداً</text><rect x="170" y="355" width="140" height="38" rx="8" fill="#fef9c3"/>  <text x="240" y="381" font-size="19" font-weight="700" fill="#a16207" text-anchor="middle">قليلاً</text><rect x="11" y="355" width="140" height="38" rx="8" fill="#fee2e2"/>  <text x="81" y="381" font-size="19" font-weight="700" fill="#b91c1c" text-anchor="middle">رديء</text>
+  <text x="240" y="409" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -495,33 +402,29 @@ window.G5_SCIENCE_DIAGRAMS = [
       'المخلوط غير المتجانس يمكن تمييز مكوناته كالرمل والماء، والمتجانس كالملح والماء لا تُميّز مكوناته.',
       'من طرائق فصل المخاليط: اليد، المغناطيس، الطفو، الترشيح، الغربال، والتبخر.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#f5f3ff"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#7c3aed"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">المركب مقابل المخلوط وطرائق الفصل الفيزيائية (الفصل 6)</text>
-  <g transform="translate(36, 78)">
-    <rect width="340" height="218" rx="12" fill="#ffffff" stroke="#a78bfa" stroke-width="2"/>
-    <rect width="340" height="38" rx="10" fill="#6d28d9"/>
-    <text x="170" y="25" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">المركب الكيميائي</text>
-    <text x="322" y="70" font-size="12" fill="#1e293b" text-anchor="end">• اتحاد عنصرين أو أكثر بنسب ثابتة</text>
-    <text x="322" y="98" font-size="12" fill="#1e293b" text-anchor="end">• تنتج مادة جديدة تختلف في خواصها</text>
-    <text x="322" y="126" font-size="12" fill="#1e293b" text-anchor="end">• يصعب فصل مكوناته بطرائق فيزيائية</text>
-    <text x="322" y="160" font-size="12" font-weight="bold" fill="#5b21b6" text-anchor="end">أنواعه: الحوامض • القواعد • الأملاح</text>
-    <text x="322" y="190" font-size="11.5" fill="#475569" text-anchor="end">أمثلة: الماء (H₂O)، ملح الطعام، الخل</text>
-  </g>
-  <g transform="translate(404, 78)">
-    <rect width="340" height="218" rx="12" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
-    <rect width="340" height="38" rx="10" fill="#059669"/>
-    <text x="170" y="25" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">المخلوط (متجانس / غير متجانس)</text>
-    <text x="322" y="70" font-size="12" fill="#1e293b" text-anchor="end">• خلط مادتين أو أكثر بأي نسبة</text>
-    <text x="322" y="98" font-size="12" fill="#1e293b" text-anchor="end">• تحتفظ كل مادة بخواصها الأصلية</text>
-    <text x="322" y="126" font-size="12" fill="#1e293b" text-anchor="end">• يمكن فصل مكوناته بطرائق فيزيائية</text>
-    <text x="322" y="160" font-size="12" font-weight="bold" fill="#047857" text-anchor="end">متجانس (محلول): سكر وماء، هواء، سبائك</text>
-    <text x="322" y="190" font-size="11.5" fill="#475569" text-anchor="end">غير متجانس: برادة حديد ورمل، زيت وماء</text>
-  </g>
-  <rect x="36" y="310" width="708" height="46" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="390" y="338" font-size="12.5" font-weight="bold" fill="#854d0e" text-anchor="middle">طرائق فصل المخاليط: بسيطة (اليد، المغناطيس، الطفو، الترشيح، الغربال) • غير بسيطة (التبخر والغليان)</text>
-  <text x="390" y="378" font-size="11" font-weight="bold" fill="#6d28d9" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 558" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="558" rx="12" fill="#f8fafc"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#0f766e"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">مركب أم مخلوط؟</text>
+  <rect x="247" y="62" width="223" height="206" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p104_salt.webp" x="252" y="67" width="213" height="136" preserveAspectRatio="xMidYMid slice" aria-label="ملح طعام"/>
+  <text x="358.5" y="228" font-size="21" font-weight="700" fill="#6d28d9" text-anchor="middle">المركب</text>
+  <text x="358.5" y="253" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">مادة جديدة يصعب فصلها</text>
+  <rect x="10" y="62" width="223" height="206" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p110_iron_sand.webp" x="15" y="67" width="213" height="136" preserveAspectRatio="xMidYMid slice" aria-label="مغناطيس يجذب برادة الحديد من الرمل"/>
+  <text x="121.5" y="228" font-size="21" font-weight="700" fill="#0f766e" text-anchor="middle">المخلوط</text>
+  <text x="121.5" y="253" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">مواد يمكن فصلها</text>
+  <rect x="10" y="278" width="460" height="32" rx="8" fill="#ccfbf1"/>
+  <text x="240" y="300" font-size="18" font-weight="700" fill="#115e59" text-anchor="middle">المخلوط نوعان</text>
+  <rect x="247" y="318" width="223" height="216" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p112_hand.webp" x="252" y="323" width="213" height="146" preserveAspectRatio="xMidYMid meet" aria-label="سلال عنب أخضر وأسود"/>
+  <text x="358.5" y="494" font-size="21" font-weight="700" fill="#b45309" text-anchor="middle">غير متجانس</text>
+  <text x="358.5" y="519" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">نميز مكوناته بالعين</text>
+  <rect x="10" y="318" width="223" height="216" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p108_tea.webp" x="15" y="323" width="213" height="146" preserveAspectRatio="xMidYMid meet" aria-label="قدح شاي"/>
+  <text x="121.5" y="494" font-size="21" font-weight="700" fill="#0369a1" text-anchor="middle">متجانس</text>
+  <text x="121.5" y="519" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">لا نميز مكوناته</text>
+  <text x="240" y="549" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -537,45 +440,26 @@ window.G5_SCIENCE_DIAGRAMS = [
       'كلما زاد وزن الجسم المتحرك زادت قوة الاحتكاك.',
       'نقلل الاحتكاك باستخدام الزيوت والشحوم والكرات المعدنية والعجلات.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#fff7ed"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#ea580c"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">أنواع قوة الاحتكاك واتجاهها (الفصل 7 — الدرسان 1 و 2)</text>
-  <rect x="36" y="74" width="708" height="84" rx="12" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
-  <rect x="320" y="92" width="130" height="44" rx="8" fill="#f97316"/>
-  <text x="385" y="119" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">جسم متحرك</text>
-  <line x1="462" y1="114" x2="620" y2="114" stroke="#16a34a" stroke-width="5"/>
-  <polygon points="620,104 642,114 620,124" fill="#16a34a"/>
-  <text x="546" y="102" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">اتجاه الحركة</text>
-  <line x1="308" y1="114" x2="152" y2="114" stroke="#dc2626" stroke-width="5"/>
-  <polygon points="152,104 130,114 152,124" fill="#dc2626"/>
-  <text x="225" y="102" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">قوة الاحتكاك (معاكسة)</text>
-  <line x1="80" y1="138" x2="700" y2="138" stroke="#64748b" stroke-width="4"/>
-  <g transform="translate(36, 174)">
-    <rect width="166" height="122" rx="10" fill="#fee2e2" stroke="#f87171"/>
-    <text x="83" y="28" font-size="13" font-weight="bold" fill="#991b1b" text-anchor="middle">السكوني</text>
-    <text x="83" y="56" font-size="11" fill="#7f1d1d" text-anchor="middle">عندما لا توجد حركة</text>
-    <text x="83" y="76" font-size="11" fill="#7f1d1d" text-anchor="middle">بين السطحين</text>
-    <text x="83" y="104" font-size="10.5" font-weight="bold" fill="#991b1b" text-anchor="middle">مثل: دفع برميل ثقيل</text>
-    <rect x="180" width="166" height="122" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
-    <text x="263" y="28" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">الانزلاقي</text>
-    <text x="263" y="56" font-size="11" fill="#78350f" text-anchor="middle">عند انزلاق جسم</text>
-    <text x="263" y="76" font-size="11" fill="#78350f" text-anchor="middle">فوق سطح آخر</text>
-    <text x="263" y="104" font-size="10.5" font-weight="bold" fill="#92400e" text-anchor="middle">مثل: سحب صندوق</text>
-    <rect x="360" width="166" height="122" rx="10" fill="#dcfce7" stroke="#22c55e"/>
-    <text x="443" y="28" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">التدحرجي</text>
-    <text x="443" y="56" font-size="11" fill="#14532d" text-anchor="middle">عند دحرجة جسم</text>
-    <text x="443" y="76" font-size="11" fill="#14532d" text-anchor="middle">مستدير (أسهل وأقل)</text>
-    <text x="443" y="104" font-size="10.5" font-weight="bold" fill="#166534" text-anchor="middle">مثل: عجلات السيارة</text>
-    <rect x="540" width="168" height="122" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
-    <text x="624" y="28" font-size="13" font-weight="bold" fill="#075985" text-anchor="middle">الهواء والماء</text>
-    <text x="624" y="56" font-size="11" fill="#0c4a6e" text-anchor="middle">مقاومة الموائع لحركة</text>
-    <text x="624" y="76" font-size="11" fill="#0c4a6e" text-anchor="middle">الأجسام فيها</text>
-    <text x="624" y="104" font-size="10.5" font-weight="bold" fill="#075985" text-anchor="middle">يقللها الشكل الانسيابي</text>
-  </g>
-  <rect x="36" y="310" width="708" height="44" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-  <text x="390" y="337" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">تقليل الاحتكاك: الزيوت والشحوم • الكرات المعدنية • العجلات والأنابيب الدوارة • التصميم الانسيابي للسيارات والطائرات</text>
-  <text x="390" y="378" font-size="11" font-weight="bold" fill="#c2410c" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 322" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="322" rx="12" fill="#fff7ed"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#c2410c"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">أيها أسهل؟</text>
+  <rect x="327" y="62" width="143" height="188" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p128_static.webp" x="332" y="67" width="133" height="118" preserveAspectRatio="xMidYMid meet" aria-label="رجل يدفع برميلاً لا يتحرك"/>
+  <text x="398.5" y="210" font-size="21" font-weight="700" fill="#b91c1c" text-anchor="middle">سكوني</text>
+  <text x="398.5" y="235" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">البرميل لا يتحرك</text>
+  <rect x="168" y="62" width="144" height="188" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p128_slide.webp" x="173" y="67" width="134" height="118" preserveAspectRatio="xMidYMid meet" aria-label="رجل يزلق برميلاً"/>
+  <text x="240" y="210" font-size="21" font-weight="700" fill="#c2410c" text-anchor="middle">انزلاقي</text>
+  <text x="240" y="235" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">البرميل ينزلق</text>
+  <rect x="10" y="62" width="143" height="188" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p128_roll.webp" x="15" y="67" width="133" height="118" preserveAspectRatio="xMidYMid meet" aria-label="رجل يدحرج برميلاً"/>
+  <text x="81.5" y="210" font-size="21" font-weight="700" fill="#15803d" text-anchor="middle">تدحرجي</text>
+  <text x="81.5" y="235" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">البرميل يتدحرج</text>
+  <path d="M470 264H44V254L10 276L44 298V288H470Z" fill="#fed7aa"/>
+  <text x="400" y="283" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">احتكاك كبير</text>
+  <text x="112" y="283" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">احتكاك قليل</text>
+  <text x="240" y="313" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -591,36 +475,27 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الأقطاب المغناطيسية المتشابهة تتنافر والمختلفة تتجاذب.',
       'إذا قُطّع المغناطيس إلى أجزاء صغيرة يكون لكل جزء قطبان شمالي وجنوبي.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#eff6ff"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#1d4ed8"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">الدارة الكهربائية البسيطة والمغناطيسية (الفصل 8 — الدرسان 2 و 3)</text>
-  <g transform="translate(36, 78)">
-    <rect width="340" height="274" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
-    <text x="170" y="28" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">الدارة الكهربائية البسيطة (مغلقة)</text>
-    <rect x="58" y="64" width="224" height="148" rx="16" fill="none" stroke="#f59e0b" stroke-width="5"/>
-    <rect x="34" y="108" width="48" height="60" rx="6" fill="#334155"/>
-    <text x="58" y="143" font-size="11" font-weight="bold" fill="#facc15" text-anchor="middle">بطارية</text>
-    <circle cx="170" cy="64" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
-    <text x="170" y="69" font-size="10.5" font-weight="bold" fill="#854d0e" text-anchor="middle">مصباح</text>
-    <rect x="130" y="198" width="80" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-    <text x="170" y="217" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">مفتاح مغلق</text>
-    <text x="170" y="252" font-size="11.5" fill="#1e3a8a" text-anchor="middle">يسري التيار فقط عندما تكون الدارة مغلقة</text>
-  </g>
-  <g transform="translate(404, 78)">
-    <rect width="340" height="274" rx="14" fill="#ffffff" stroke="#c084fc" stroke-width="2"/>
-    <text x="170" y="28" font-size="14" font-weight="bold" fill="#6b21a8" text-anchor="middle">المغناطيس والمجال المغناطيسي</text>
-    <ellipse cx="170" cy="116" rx="136" ry="58" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6,4"/>
-    <ellipse cx="170" cy="116" rx="108" ry="38" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5,4"/>
-    <rect x="92" y="96" width="78" height="40" rx="6" fill="#ef4444"/>
-    <rect x="170" y="96" width="78" height="40" rx="6" fill="#2563eb"/>
-    <text x="131" y="121" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">شمالي N</text>
-    <text x="209" y="121" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">جنوبي S</text>
-    <text x="170" y="196" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">مختلفان (N ← S) : تجاذب ✓</text>
-    <text x="170" y="220" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">متشابهان (N ↔ N) : تنافر ✗</text>
-    <text x="170" y="252" font-size="11" fill="#475569" text-anchor="middle">المغناطيس الكهربائي: مغناطيس مؤقت</text>
-  </g>
-  <text x="390" y="376" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 626" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="626" rx="12" fill="#f8fafc"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#1d4ed8"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">الدارة والمغناطيس</text>
+  <rect x="247" y="62" width="223" height="296" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p145_closed.webp" x="252" y="67" width="213" height="226" preserveAspectRatio="xMidYMid meet" aria-label="دارة مغلقة ومصباح مضيء"/>
+  <text x="358.5" y="318" font-size="21" font-weight="700" fill="#15803d" text-anchor="middle">دارة مغلقة</text>
+  <text x="358.5" y="343" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">يضيء المصباح</text>
+  <rect x="10" y="62" width="223" height="296" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p145_open.webp" x="15" y="67" width="213" height="226" preserveAspectRatio="xMidYMid meet" aria-label="دارة مفتوحة ومصباح مطفأ"/>
+  <text x="121.5" y="318" font-size="21" font-weight="700" fill="#b91c1c" text-anchor="middle">دارة مفتوحة</text>
+  <text x="121.5" y="343" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">لا يضيء المصباح</text>
+  <rect x="247" y="372" width="223" height="220" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p151_attract.webp" x="252" y="377" width="213" height="150" preserveAspectRatio="xMidYMid slice" aria-label="قطبان مختلفان وبرادة الحديد بينهما"/>
+  <text x="358.5" y="552" font-size="21" font-weight="700" fill="#15803d" text-anchor="middle">قطبان مختلفان</text>
+  <text x="358.5" y="577" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">يتجاذبان</text>
+  <rect x="10" y="372" width="223" height="220" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p151_repel.webp" x="15" y="377" width="213" height="150" preserveAspectRatio="xMidYMid slice" aria-label="قطبان متشابهان وبرادة الحديد تبتعد"/>
+  <text x="121.5" y="552" font-size="21" font-weight="700" fill="#b91c1c" text-anchor="middle">قطبان متشابهان</text>
+  <text x="121.5" y="577" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">يتنافران</text>
+  <text x="240" y="617" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -636,44 +511,20 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الطاقة الشمسية وطاقة الرياح والمياه غير قابلة للنفاد وصديقة للبيئة.',
       'يُستفاد من ظاهرتَي المد والجزر في توليد الطاقة الكهربائية.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#ecfeff"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#0e7490"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">مصادر الطاقة المتجددة النظيفة ومياه الأرض (الفصل 9)</text>
-  <g transform="translate(36, 78)">
-    <rect width="166" height="172" rx="12" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
-    <circle cx="83" cy="54" r="24" fill="#facc15"/>
-    <text x="83" y="102" font-size="13" font-weight="bold" fill="#854d0e" text-anchor="middle">الطاقة الشمسية</text>
-    <text x="83" y="128" font-size="11" fill="#713f12" text-anchor="middle">ألواح الخلايا الشمسية</text>
-    <text x="83" y="148" font-size="11" fill="#713f12" text-anchor="middle">توليد الكهرباء والتدفئة</text>
-    <rect x="180" width="166" height="172" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-    <line x1="263" y1="80" x2="263" y2="42" stroke="#0369a1" stroke-width="4"/>
-    <circle cx="263" cy="42" r="5" fill="#0284c7"/>
-    <line x1="263" y1="42" x2="238" y2="56" stroke="#0284c7" stroke-width="4"/>
-    <line x1="263" y1="42" x2="288" y2="56" stroke="#0284c7" stroke-width="4"/>
-    <line x1="263" y1="42" x2="263" y2="18" stroke="#0284c7" stroke-width="4"/>
-    <text x="263" y="102" font-size="13" font-weight="bold" fill="#075985" text-anchor="middle">طاقة الرياح</text>
-    <text x="263" y="128" font-size="11" fill="#0c4a6e" text-anchor="middle">تدوير المراوح الهوائية</text>
-    <text x="263" y="148" font-size="11" fill="#0c4a6e" text-anchor="middle">إنتاج كهرباء نظيفة</text>
-    <rect x="360" width="166" height="172" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-    <path d="M402 58 Q422 40 442 58 T482 58" stroke="#0d9488" stroke-width="4" fill="none"/>
-    <path d="M402 72 Q422 54 442 72 T482 72" stroke="#14b8a6" stroke-width="4" fill="none"/>
-    <text x="443" y="102" font-size="13" font-weight="bold" fill="#115e59" text-anchor="middle">طاقة المياه</text>
-    <text x="443" y="128" font-size="11" fill="#134e4a" text-anchor="middle">السدود والأمواج</text>
-    <text x="443" y="148" font-size="11" fill="#134e4a" text-anchor="middle">وظاهرتا المد والجزر</text>
-    <rect x="540" width="168" height="172" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-    <circle cx="624" cy="54" r="22" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
-    <text x="624" y="102" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">ميزات الطاقة المتجددة</text>
-    <text x="624" y="128" font-size="11" fill="#14532d" text-anchor="middle">• غير قابلة للنفاد</text>
-    <text x="624" y="148" font-size="11" fill="#14532d" text-anchor="middle">• غير ملوثة للبيئة</text>
-  </g>
-  <rect x="36" y="266" width="708" height="84" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <text x="390" y="294" font-size="13.5" font-weight="bold" fill="#0e7490" text-anchor="middle">توزيع سطح الكرة الأرضية: 71% مياه (بحار ومحيطات) مقابل 29% يابسة (قارات)</text>
-  <rect x="86" y="308" width="430" height="24" rx="8" fill="#0284c7"/>
-  <rect x="520" y="308" width="174" height="24" rx="8" fill="#ca8a04"/>
-  <text x="301" y="325" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">المياه ≈ 71%</text>
-  <text x="607" y="325" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">اليابسة ≈ 29%</text>
-  <text x="390" y="374" font-size="11" font-weight="bold" fill="#155e75" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 430" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="430" rx="12" fill="#f0fdf4"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#15803d"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">طاقة لا تنفد</text>
+  <rect x="247" y="62" width="223" height="164" rx="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>  <text x="358" y="212" font-size="20" font-weight="700" fill="#a16207" text-anchor="middle">الشمس</text>
+  <rect x="10" y="62" width="223" height="164" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>  <text x="121" y="212" font-size="20" font-weight="700" fill="#0369a1" text-anchor="middle">الرياح</text>
+  <rect x="247" y="234" width="223" height="164" rx="10" fill="#ffffff" stroke="#0e7490" stroke-width="2.5"/>  <text x="358" y="384" font-size="20" font-weight="700" fill="#0e7490" text-anchor="middle">المياه</text>
+  <rect x="10" y="234" width="223" height="164" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>  <text x="121" y="384" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle">حرارة باطن الأرض</text>
+  <circle cx="430" cy="98" r="19" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/><path d="M25 0H34" transform="translate(430 98) rotate(0)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><path d="M25 0H34" transform="translate(430 98) rotate(45)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><path d="M25 0H34" transform="translate(430 98) rotate(90)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><path d="M25 0H34" transform="translate(430 98) rotate(135)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><path d="M25 0H34" transform="translate(430 98) rotate(180)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><path d="M25 0H34" transform="translate(430 98) rotate(225)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><path d="M25 0H34" transform="translate(430 98) rotate(270)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><path d="M25 0H34" transform="translate(430 98) rotate(315)" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>
+  <path d="M276 172L306 104H396L366 172Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/><path d="M291 138H381M306 172L336 104M336 172L366 104" stroke="#bfdbfe" stroke-width="2.5"/><path d="M321 172V190M300 190H342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <path d="M121 190V112" stroke="#64748b" stroke-width="8" stroke-linecap="round"/><path d="M0 0C10 -14 8 -40 0 -50C-6 -40 -6 -14 0 0Z" transform="translate(121 118) rotate(18)" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/><path d="M0 0C10 -14 8 -40 0 -50C-6 -40 -6 -14 0 0Z" transform="translate(121 118) rotate(138)" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/><path d="M0 0C10 -14 8 -40 0 -50C-6 -40 -6 -14 0 0Z" transform="translate(121 118) rotate(258)" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/><circle cx="121" cy="118" r="7" fill="#475569"/><path d="M28 96H70q12-2 8-12M26 124H64M30 152H74q10 2 8 12" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M258 266H330V356H258Z" fill="#7dd3fc"/><path d="M326 252H350L384 356H326Z" fill="#94a3b8" stroke="#475569" stroke-width="3"/><path d="M352 300Q392 306 400 348" fill="none" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/><path d="M366 356H460" stroke="#7dd3fc" stroke-width="14"/><path d="M262 276q10-7 20 0t20 0t20 0" fill="none" stroke="#0369a1" stroke-width="3"/>
+  <path d="M20 316Q70 304 106 316L112 356H20ZM222 316Q172 304 136 316L130 356H222Z" fill="#a16207"/><path d="M110 356Q116 310 104 262M121 356V252M132 356Q126 310 138 262" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/><path d="M40 346q8-10 0-20M66 348q8-10 0-20M176 348q8-10 0-20M202 346q8-10 0-20" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+  <text x="240" y="421" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -689,36 +540,23 @@ window.G5_SCIENCE_DIAGRAMS = [
       'التجوية تفتت الصخور وتبقى نواتجها في موقعها، أما التعرية فتنقل الفتات إلى مكان آخر.',
       'التشجير يقلل من أخطار التعرية وزحف التربة والرمال.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#fafaf9"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#57534e"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">تركيب الأرض والعمليات الجيولوجية الثلاث (الفصل 10 — الدرسان 1 و 2)</text>
-  <g transform="translate(36, 80)">
-    <rect width="260" height="270" rx="14" fill="#ffffff" stroke="#a8a29e" stroke-width="2"/>
-    <text x="130" y="28" font-size="13.5" font-weight="bold" fill="#44403c" text-anchor="middle">طبقات الأرض الرئيسة</text>
-    <circle cx="130" cy="144" r="96" fill="#78716c" stroke="#292524" stroke-width="2"/>
-    <circle cx="130" cy="144" r="76" fill="#ea580c"/>
-    <circle cx="130" cy="144" r="42" fill="#facc15"/>
-    <text x="130" y="148" font-size="12" font-weight="bold" fill="#713f12" text-anchor="middle">اللب</text>
-    <text x="130" y="92" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">الستار</text>
-    <text x="130" y="61" font-size="10.5" font-weight="bold" fill="#fafaf9" text-anchor="middle">القشرة الأرضية</text>
-    <text x="130" y="256" font-size="11" fill="#57534e" text-anchor="middle">القشرة أقل الطبقات حرارة</text>
-  </g>
-  <g transform="translate(320, 80)">
-    <rect width="424" height="78" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-    <text x="406" y="28" font-size="14" font-weight="bold" fill="#92400e" text-anchor="end">1. التجوية (تفتيت الصخور في موقعها)</text>
-    <text x="406" y="54" font-size="11.5" fill="#78350f" text-anchor="end">• فيزيائية: تغير الحرارة والماء دون تغيير التركيب الكيميائي.</text>
-    <text x="406" y="70" font-size="11.5" fill="#78350f" text-anchor="end">• كيميائية: تغير تركيب الصخور بفعل الأمطار والأحماض.</text>
-    <rect y="96" width="424" height="78" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-    <text x="406" y="124" font-size="14" font-weight="bold" fill="#075985" text-anchor="end">2. التعرية (نقل الفتات الصخري)</text>
-    <text x="406" y="150" font-size="11.5" fill="#0c4a6e" text-anchor="end">• نقل نواتج التجوية من مكان لآخر بواسطة الرياح والمياه.</text>
-    <text x="406" y="166" font-size="11.5" fill="#0c4a6e" text-anchor="end">• تقلل حملات التشجير من أخطار التعرية وزحف الرمال.</text>
-    <rect y="192" width="424" height="78" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-    <text x="406" y="220" font-size="14" font-weight="bold" fill="#166534" text-anchor="end">3. الترسيب (تجميع الرواسب)</text>
-    <text x="406" y="246" font-size="11.5" fill="#14532d" text-anchor="end">• تجميع الرواسب الناتجة عن التجوية والتعرية في أماكن منخفضة.</text>
-    <text x="406" y="262" font-size="11.5" fill="#14532d" text-anchor="end">• يساعد في تكوين الصخور الرسوبية وحفظ الأحافير.</text>
-  </g>
-  <text x="390" y="376" font-size="11" font-weight="bold" fill="#44403c" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="420" rx="12" fill="#f8fafc"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#92400e"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">رحلة الصخر</text>
+  <rect x="10" y="62" width="460" height="330" rx="10" fill="#e0f2fe" stroke="#92400e" stroke-width="2.5"/>
+  <path d="M468 392V120L430 96L396 132L360 118L326 196Q250 226 196 296L150 318H12V382Q12 390 20 390H460Q468 390 468 392Z" fill="#b45309"/>
+  <path d="M468 120L430 96L396 132L360 118L346 150L384 160L410 146L440 160L468 148Z" fill="#d6d3d1"/>
+  <path d="M430 100l-8 34 10 26-8 34M384 134l-6 30 8 26" fill="none" stroke="#451a03" stroke-width="4"/>
+  <g fill="#78350f" stroke="#451a03" stroke-width="2"><path d="M352 190l12-6 8 9-8 9-12-3Z"/><path d="M376 204l10-5 8 8-7 8-11-3Z"/><path d="M336 210l10-4 6 8-7 7-9-4Z"/><path d="M402 196l9-5 8 8-7 8-10-4Z"/></g>
+  <path d="M340 236Q250 254 206 318Q190 330 150 332" fill="none" stroke="#38bdf8" stroke-width="22" stroke-linecap="round"/>
+  <g fill="#78350f"><circle cx="300" cy="248" r="6"/><circle cx="262" cy="268" r="5"/><circle cx="236" cy="288" r="5"/><circle cx="212" cy="314" r="4.5"/></g>
+  <path d="M12 318H168Q176 330 160 338H12Z" fill="#38bdf8"/><path d="M12 338H160L172 352H12Z" fill="#fcd34d"/><path d="M12 352H172L182 370H12Z" fill="#f59e0b"/><path d="M12 370H182L190 390H20Q12 390 12 382Z" fill="#b45309"/><path d="M12 352H172M12 370H182" stroke="#78350f" stroke-width="2"/>
+  <rect x="204" y="74" width="128" height="48" rx="9" fill="#ffffff" stroke="#92400e" stroke-width="2.5"/>  <text x="268" y="96" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">1. التجوية</text>  <text x="268" y="115" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">يتفتت الصخر</text>
+  <rect x="65" y="184" width="150" height="48" rx="9" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>  <text x="140" y="206" font-size="18" font-weight="700" fill="#0369a1" text-anchor="middle">2. التعرية</text>  <text x="140" y="225" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">الماء ينقل الفتات</text>
+  <rect x="15" y="262" width="130" height="48" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>  <text x="80" y="284" font-size="18" font-weight="700" fill="#a16207" text-anchor="middle">3. الترسيب</text>  <text x="80" y="303" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">يتجمع الفتات</text>
+  <path d="M216 214Q236 222 240 250" fill="none" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round"/><path d="M0 0L-15 -9V9Z" transform="translate(243 262) rotate(80)" fill="#0369a1"/>
+  <text x="240" y="411" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   }
 ];

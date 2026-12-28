@@ -234,6 +234,19 @@ window.InteractiveAnatomyEngine = (() => {
     }
   };
 
+  // إطار ونص مشترك لنماذج العلوم - الخامس الابتدائي
+  function g5Note(x, y, text, size = 17) {
+    return `<text x="${x}" y="${y}" direction="rtl" text-anchor="middle" font-size="${size}" font-weight="800" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">${text}</text>`;
+  }
+
+  function g5Frame(cls, body) {
+    return `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" width="100%" class="${cls}" style="direction:ltr;display:block;width:100%;height:auto;max-height:460px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+      <rect width="480" height="440" rx="10" fill="#f8fafc"/>
+      ${body}
+      <text x="388" y="432" direction="rtl" text-anchor="middle" font-size="11" fill="#475569">إعداد المهندس أسامة خليل هاشم</text>
+    </svg>`;
+  }
+
   const MODELS = [
     {
       id: 'anatomy_g5_sci_flower',
@@ -310,6 +323,203 @@ window.InteractiveAnatomyEngine = (() => {
             <text x="388" y="430" direction="rtl" text-anchor="middle" font-size="11" fill="#475569">إعداد المهندس أسامة خليل هاشم</text>
           </svg>
         `;
+      }
+    },
+    {
+      id: 'anatomy_g5_sci_circulation',
+      currId: 501,
+      subjectKey: 'g5_science',
+      subjectLabel: 'العلوم - الخامس الابتدائي',
+      icon: '🫀',
+      accent: '#dc2626',
+      lessonIds: [50131],
+      title: 'رحلة الدم في الجسم',
+      subtitle: 'المس كل جزء لتعرف عمله، ثم تابع الدم من القلب وإليه',
+      keywords: ['الدم', 'القلب', 'الشرايين', 'الأوردة', 'الرئتان', 'الدورة الدموية', 'جهاز الدوران'],
+      parts: [
+        { id: 'heart', name: 'القلب', en: 'Heart', icon: '🫀', desc: 'عضلة تنقبض وتنبسط فتدفع الدم إلى أنحاء الجسم.', hint: 'العضلة التي في الوسط.' },
+        { id: 'arteries', name: 'الشرايين', en: 'Arteries', icon: '🔴', desc: 'تنقل الدم المحمّل بالغذاء والأوكسجين من القلب إلى أنحاء الجسم.', hint: 'الأنبوب الأحمر النازل إلى الجسم.' },
+        { id: 'veins', name: 'الأوردة', en: 'Veins', icon: '🔵', desc: 'تعيد الدم المحمّل بالفضلات وثنائي أوكسيد الكاربون إلى القلب.', hint: 'الأنبوب الأزرق الصاعد من الجسم.' },
+        { id: 'lungs', name: 'الرئتان', en: 'Lungs', icon: '🫁', desc: 'يترك فيهما الدم ثنائي أوكسيد الكاربون ويأخذ الأوكسجين.', hint: 'العضوان في أعلى الرسم.' }
+      ],
+      getStepScopeLabel() {
+        return 'كيف يدور الدم؟';
+      },
+      steps: [
+        { title: '1. القلب ينبض', desc: 'تنقبض عضلات القلب فتدفع الدم.', focusPart: 'heart' },
+        { title: '2. إلى أنحاء الجسم', desc: 'تحمل الشرايين الدم والأوكسجين والغذاء.', focusPart: 'arteries' },
+        { title: '3. العودة إلى القلب', desc: 'تعيد الأوردة الدم ومعه الفضلات.', focusPart: 'veins' },
+        { title: '4. إلى الرئتين ثم القلب', desc: 'يتجدد الأوكسجين، ويعود الدم إلى القلب لتبدأ الدورة من جديد.', focusPart: 'lungs' }
+      ],
+      renderSvg(inst) {
+        const step = inst.mode === 'mechanism' ? (inst.stepIdx || 0) + 1 : 0;
+        const dim = (...on) => (step && !on.includes(step) ? ' opacity="0.22"' : '');
+        const pipe = (d, fill, edge) => `<path d="${d}" fill="none" stroke="transparent" stroke-width="40"/><path d="${d}" fill="none" stroke="${edge}" stroke-width="24" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="18" stroke-linejoin="round"/>`;
+        const flow = (d, core) => `<g class="anat-g5-flow" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 31.9" pointer-events="none"><path d="${d}" stroke="#ffffff" stroke-width="15"/><path d="${d}" stroke="${core}" stroke-width="10"/></g>`;
+        const head = (x, y, angle) => `<path d="M-6-8L5 0L-6 8" transform="translate(${x} ${y}) rotate(${angle})" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const body = 'M272 228H390V355H318';
+        const back = 'M162 355H90V228H208';
+        const toLungs = 'M208 188H90V82H166';
+        const fromLungs = 'M314 82H390V188H272';
+        const lung = 'M222 40C190 26 152 62 150 104C148 138 160 146 186 140C212 134 228 130 228 112V58C228 48 227 42 222 40Z';
+        return g5Frame(`anat-circ${step ? ` anat-circ-step${step}` : ''}`, `
+<g data-anatomy-part="arteries" class="anat-hotspot" tabindex="0" role="button" aria-label="الشرايين"><g${dim(1, 2)}>${pipe(body, '#ef4444', '#991b1b')}${head(345, 228, 0)}${head(390, 296, 90)}${head(350, 355, 180)}${step === 1 || step === 2 ? flow(body, '#7f1d1d') : ''}</g></g>
+<g data-anatomy-part="veins" class="anat-hotspot" tabindex="0" role="button" aria-label="الأوردة"><g${dim(3)}>${pipe(back, '#3b82f6', '#1e40af')}${head(130, 355, 180)}${head(90, 296, -90)}${head(150, 228, 0)}${step === 3 ? flow(back, '#1e3a8a') : ''}</g></g>
+<g data-anatomy-part="lungs" class="anat-hotspot" tabindex="0" role="button" aria-label="الرئتان"><g${dim(1, 4)}>${pipe(toLungs, '#3b82f6', '#1e40af')}${pipe(fromLungs, '#ef4444', '#991b1b')}<path d="${lung}" fill="#f9a8d4" stroke="#be185d" stroke-width="3"/><path d="${lung}" transform="translate(480 0) scale(-1 1)" fill="#f9a8d4" stroke="#be185d" stroke-width="3"/>${head(128, 188, 180)}${head(90, 135, -90)}${head(128, 82, 0)}${head(352, 82, 0)}${head(390, 135, 90)}${head(340, 188, 180)}${step === 1 || step === 4 ? flow(toLungs, '#1e3a8a') : ''}${step === 4 ? flow(fromLungs, '#7f1d1d') : ''}</g></g>
+<g data-anatomy-part="heart" class="anat-hotspot" tabindex="0" role="button" aria-label="القلب"><g class="${step === 1 ? 'anat-g5-beat' : ''}"><path d="M240 176C224 156 182 160 182 200C182 236 214 258 240 276Z" fill="#60a5fa" stroke="#1e40af" stroke-width="3.5" stroke-linejoin="round"/><path d="M240 176C256 156 298 160 298 200C298 236 266 258 240 276Z" fill="#f87171" stroke="#991b1b" stroke-width="3.5" stroke-linejoin="round"/></g></g>
+<rect x="162" y="322" width="156" height="66" rx="30" fill="#fde68a" stroke="#b45309" stroke-width="3"${dim(2, 3)}/>
+<g class="anat-label" pointer-events="none">${g5Note(240, 362, 'أنحاء الجسم')}${g5Note(240, 162, 'القلب')}${g5Note(240, 24, 'الرئتان')}</g>
+${g5Note(240, 408, 'اللون الأزرق للتمييز فقط، فالدم كله أحمر', 17)}`);
+      }
+    },
+    {
+      id: 'anatomy_g5_sci_lung_model',
+      currId: 501,
+      subjectKey: 'g5_science',
+      subjectLabel: 'العلوم - الخامس الابتدائي',
+      icon: '🎈',
+      accent: '#0d9488',
+      lessonIds: [50133],
+      title: 'أنموذج الجهاز التنفسي',
+      subtitle: 'المس الغشاء لتسحبه، وشاهد البالونين',
+      keywords: ['التنفس', 'الجهاز التنفسي', 'الشهيق', 'الزفير', 'الحجاب الحاجز', 'الرئتان', 'القصبة الهوائية'],
+      parts: [
+        { id: 'tube', name: 'التوصيلة الثلاثية', icon: '🔱', desc: 'تمثل القصبة الهوائية وفرعيها.', hint: 'الأنبوبة المتفرعة.' },
+        { id: 'balloons', name: 'البالونان', icon: '🎈', desc: 'يمثلان الرئتين.', hint: 'الكيسان المنتفخان داخل القارورة.' },
+        { id: 'membrane', name: 'الغشاء المطاطي', icon: '🟣', desc: 'يمثل عضلة الحجاب الحاجز.', hint: 'المشدود أسفل القارورة.' },
+        { id: 'bottle', name: 'القارورة', icon: '🧴', desc: 'تمثل القفص الصدري.', hint: 'الوعاء الشفاف الذي يحيط بالبالونين.' }
+      ],
+      initialState: () => ({ pulled: null }),
+      onPick(inst, partId) {
+        if (partId === 'membrane') inst.state.pulled = !inst.state.pulled;
+      },
+      getStepScopeLabel() {
+        return 'كيف نتنفس؟';
+      },
+      steps: [
+        { title: '1. قبل السحب', desc: 'الغشاء مستوٍ والبالونان صغيران.', focusPart: 'balloons' },
+        { title: '2. الشهيق', desc: 'نسحب الغشاء إلى الأسفل فيدخل الهواء وينتفخ البالونان.', focusPart: 'membrane' },
+        { title: '3. الزفير', desc: 'نترك الغشاء فيعود إلى مكانه ويخرج الهواء من البالونين.', focusPart: 'membrane' }
+      ],
+      renderSvg(inst) {
+        const step = inst.mode === 'mechanism' ? (inst.stepIdx || 0) + 1 : 0;
+        const pulled = step ? (step === 1 ? null : step === 2) : inst.state.pulled;
+        const pick = (inhale, exhale, rest) => (pulled === true ? inhale : pulled === false ? exhale : rest);
+        const balloonCls = pick('anat-lung-inflate', 'anat-lung-deflate', 'anat-lung-small');
+        const membraneCls = pick('anat-lung-pull', 'anat-lung-release', 'anat-lung-flat');
+        const knobCls = pick('anat-lung-knob-down', 'anat-lung-knob-up', 'anat-lung-knob-rest');
+        const balloon = (cx, fill) => `<g class="${balloonCls}"><path d="M${cx - 7} 198H${cx + 7}V212C${cx + 30} 216 ${cx + 46} 240 ${cx + 46} 266C${cx + 46} 298 ${cx + 24} 320 ${cx} 320C${cx - 24} 320 ${cx - 46} 298 ${cx - 46} 266C${cx - 46} 240 ${cx - 30} 216 ${cx - 7} 212Z" fill="${fill}" stroke="#9f1239" stroke-width="3" stroke-linejoin="round"/><ellipse cx="${cx - 20}" cy="250" rx="8" ry="15" fill="#ffffff" opacity="0.55"/></g>`;
+        const air = (down) => `<g class="${down ? 'anat-air-in' : 'anat-air-out'}"><path d="${down ? 'M190 22V62M176 48L190 64L204 48' : 'M190 66V26M176 40L190 24L204 40'}" fill="none" stroke="#0284c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+        const yTube = 'M240 30V150M240 150L188 198M240 150L292 198';
+        return g5Frame(`anat-lung${step ? ` anat-lung-step${step}` : ''}`, `
+<g data-anatomy-part="bottle" class="anat-hotspot" tabindex="0" role="button" aria-label="القارورة"><path d="M218 72H262V96C262 116 356 122 356 168V340H124V168C124 122 218 116 218 96Z" fill="#e0f2fe" fill-opacity="0.65" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/><path d="M140 180V322" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/></g>
+<g data-anatomy-part="membrane" class="anat-hotspot" tabindex="0" role="button" aria-label="الغشاء المطاطي"><rect x="124" y="322" width="232" height="80" fill="transparent"/><path class="${membraneCls}" d="M124 340Q240 440 356 340Z" fill="#c084fc" stroke="#6b21a8" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M122 340H358" stroke="#6b21a8" stroke-width="7" stroke-linecap="round"/><g class="${knobCls}"><path d="M240 390V398" stroke="#6b21a8" stroke-width="7"/><circle cx="240" cy="405" r="11" fill="#a855f7" stroke="#6b21a8" stroke-width="3"/></g></g>
+<g data-anatomy-part="tube" class="anat-hotspot" tabindex="0" role="button" aria-label="التوصيلة الثلاثية"><path d="${yTube}" fill="none" stroke="transparent" stroke-width="40"/><path d="${yTube}" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="${yTube}" fill="none" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="66" width="52" height="16" rx="5" fill="#475569"/></g>
+<g data-anatomy-part="balloons" class="anat-hotspot" tabindex="0" role="button" aria-label="البالونان">${balloon(188, '#fb7185')}${balloon(292, '#fb7185')}</g>
+<g pointer-events="none">${pick(`${air(true)}${g5Note(318, 50, 'شهيق', 24)}`, `${air(false)}${g5Note(318, 50, 'زفير', 24)}`, '')}</g>`);
+      }
+    },
+    {
+      id: 'anatomy_g5_sci_static',
+      currId: 501,
+      subjectKey: 'g5_science',
+      subjectLabel: 'العلوم - الخامس الابتدائي',
+      icon: '⚡',
+      accent: '#7c3aed',
+      lessonIds: [50181],
+      title: 'الكهربائية الساكنة',
+      subtitle: 'ادلك المسطرة بالصوف وراقب الشحنات',
+      keywords: ['الكهربائية الساكنة', 'الشحنات', 'الدلك', 'التجاذب', 'التنافر', 'مسطرة', 'صوف'],
+      parts: [
+        { id: 'ruler', name: 'المسطرة', icon: '📏', desc: 'تكتسب شحنات سالبة عند دلكها بالصوف.', hint: 'القطعة البلاستيكية الطويلة.' },
+        { id: 'wool', name: 'الصوف', icon: '🧶', desc: 'يفقد شحنات سالبة عند الدلك فيصير موجب الشحنة.', hint: 'القطعة الناعمة في الأعلى.' },
+        { id: 'paper', name: 'قصاصات الورق', icon: '📄', desc: 'متعادلة كهربائياً، وتنجذب إلى المسطرة المشحونة.', hint: 'القطع الصغيرة.' }
+      ],
+      getStepScopeLabel() {
+        return 'كيف يُشحن الجسم؟';
+      },
+      steps: [
+        { title: '1. قبل الدلك', desc: 'عدد الشحنات الموجبة والسالبة متساوٍ، فالجسمان متعادلان.', focusPart: null },
+        { title: '2. الدلك', desc: 'تنتقل شحنات سالبة من الصوف إلى المسطرة.', focusPart: null },
+        { title: '3. الجذب', desc: 'المسطرة المشحونة تجذب قصاصات الورق.', focusPart: 'paper' },
+        { title: '4. قاعدة الشحنات', desc: 'المتشابهة تتنافر، والمختلفة تتجاذب.', focusPart: null }
+      ],
+      renderSvg(inst) {
+        const step = inst.mode === 'mechanism' ? (inst.stepIdx || 0) + 1 : 0;
+        // الموجبة ثابتة في مكانها دائماً؛ السالبة وحدها تنتقل
+        const charge = (x, y, plus, r = 13) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${plus ? '#dc2626' : '#2563eb'}" stroke="#ffffff" stroke-width="2"/><path d="M${x - r * 0.55} ${y}H${x + r * 0.55}${plus ? `M${x} ${y - r * 0.55}V${y + r * 0.55}` : ''}" stroke="#ffffff" stroke-width="${r > 16 ? 6 : 3.5}" stroke-linecap="round"/>`;
+        if (step === 4) {
+          const hang = (x, angle, plus) => `<g class="anat-static-swing" style="--a:${angle}deg;transform-origin:${x}px 90px;"><path d="M${x} 90V250" stroke="#64748b" stroke-width="3"/>${charge(x, 260, plus, 24)}</g>`;
+          return g5Frame('anat-static anat-static-step4', `
+<path d="M24 88H216M264 88H456" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>
+${hang(334, 16, false)}${hang(386, -16, false)}${hang(60, -10, true)}${hang(180, 10, false)}
+${g5Note(360, 342, 'تتنافر', 24)}${g5Note(120, 342, 'تتجاذب', 24)}`);
+        }
+        const charged = step === 2 || step === 3;
+        const slots = [180, 220, 260, 300];
+        const woolMinus = (charged ? slots.slice(0, 1) : slots).map(x => charge(x, 118, false)).join('');
+        const rulerCharges = [95, 175, 255, 335].map(x => charge(x, 222, true) + charge(x, 254, false)).join('');
+        // ثلاث شحنات سالبة: من مواضعها في الصوف إلى المسطرة
+        const moved = charged ? [[135, 220], [215, 260], [295, 300]].map(([to, from]) => `<g class="${step === 2 ? 'anat-static-hop' : ''}" style="--dx:${from - to}px;--dy:-136px;">${charge(to, 254, false)}</g>`).join('') : '';
+        const up = step === 3;
+        const scraps = [[118, 0], [158, 1], [200, 2], [244, 0], [284, 1], [322, 2]].map(([x, k]) => {
+          const y = up ? 288 : 384 + (k === 1 ? 6 : 0);
+          const shape = ['M-13-7L11-9L14 8L-9 10Z', 'M-12-9L13-4L6 11L-14 5Z', 'M-8-11L13-7L9 9L-13 6Z'][k];
+          return `<path d="${shape}" transform="translate(${x} ${y})" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>`;
+        }).join('');
+        return g5Frame(`anat-static${step ? ` anat-static-step${step}` : ''}`, `
+<g data-anatomy-part="wool" class="anat-hotspot" tabindex="0" role="button" aria-label="الصوف"><g class="${step === 2 ? 'anat-static-rub' : ''}"><path d="M160 66Q170 36 204 52Q224 26 250 50Q282 30 298 56Q334 48 332 80Q356 96 334 116Q344 148 310 144Q294 164 266 146Q240 168 214 146Q186 164 170 142Q136 146 146 116Q124 94 148 82Q140 62 160 66Z" fill="#fde68a" stroke="#b45309" stroke-width="3.5" stroke-linejoin="round"/>${slots.map(x => charge(x, 84, true)).join('')}${woolMinus}</g></g>
+<g data-anatomy-part="ruler" class="anat-hotspot" tabindex="0" role="button" aria-label="المسطرة"><rect x="62" y="202" width="356" height="72" rx="8" fill="#a7f3d0" stroke="#047857" stroke-width="3.5"/><path d="M82 204v10M112 204v10M142 204v10M172 204v10M202 204v10M232 204v10M262 204v10M292 204v10M322 204v10M352 204v10M382 204v10" stroke="#047857" stroke-width="2"/>${rulerCharges}</g>
+<g pointer-events="none">${moved}</g>
+<path d="M60 404H390" stroke="#a16207" stroke-width="6" stroke-linecap="round"/>
+<g data-anatomy-part="paper" class="anat-hotspot" tabindex="0" role="button" aria-label="قصاصات الورق"><rect x="98" y="${up ? 276 : 356}" width="244" height="44" fill="transparent"/><g class="${up ? 'anat-static-lift' : ''}">${scraps}</g></g>
+<g class="anat-label" pointer-events="none">${g5Note(388, 88, 'صوف')}${g5Note(449, 244, 'مسطرة')}${g5Note(up ? 372 : 428, up ? 300 : 390, 'ورق')}</g>
+<g pointer-events="none">${step === 1 ? `${g5Note(86, 100, 'متعادل')}${g5Note(116, 312, 'متعادلة')}` : ''}${charged ? g5Note(86, 100, 'موجب') : ''}${step === 2 ? g5Note(116, 312, 'سالبة') : ''}${up ? g5Note(68, 300, 'سالبة') : ''}</g>`);
+      }
+    },
+    {
+      id: 'anatomy_g5_sci_circuit',
+      currId: 501,
+      subjectKey: 'g5_science',
+      subjectLabel: 'العلوم - الخامس الابتدائي',
+      icon: '💡',
+      accent: '#d97706',
+      lessonIds: [50182],
+      title: 'الدارة الكهربائية البسيطة',
+      subtitle: 'المس المفتاح لتغلق الدارة وتضيء المصباح',
+      keywords: ['الدارة الكهربائية', 'البطارية', 'المفتاح', 'المصباح', 'الأسلاك', 'التيار الكهربائي'],
+      parts: [
+        { id: 'battery', name: 'البطارية', icon: '🔋', desc: 'مصدر الطاقة في الدارة.', hint: 'عليها علامتا + و−.' },
+        { id: 'switch', name: 'المفتاح', icon: '🔘', desc: 'يفتح الدارة أو يغلقها.', hint: 'له ذراع متحرك.' },
+        { id: 'bulb', name: 'المصباح', icon: '💡', desc: 'يضيء عندما يمر فيه التيار.', hint: 'الكرة الزجاجية.' },
+        { id: 'wires', name: 'الأسلاك', icon: '➰', desc: 'توصل التيار بين أجزاء الدارة.', hint: 'الخطوط التي تربط الأجزاء.' }
+      ],
+      initialState: () => ({ closed: false }),
+      onPick(inst, partId) {
+        if (partId === 'switch') inst.state.closed = !inst.state.closed;
+      },
+      getStepScopeLabel() {
+        return 'متى يضيء المصباح؟';
+      },
+      steps: [
+        { title: '1. المفتاح مفتوح', desc: 'المسار مقطوع، فلا يمر التيار ولا يضيء المصباح.', focusPart: 'switch' },
+        { title: '2. نغلق المفتاح', desc: 'صار المسار مغلقاً، فيمر التيار ويضيء المصباح.', focusPart: 'bulb' },
+        { title: '3. سلك مقطوع', desc: 'المفتاح مغلق لكن السلك مقطوع، فلا يضيء المصباح.', focusPart: 'wires' }
+      ],
+      renderSvg(inst) {
+        const step = inst.mode === 'mechanism' ? (inst.stepIdx || 0) + 1 : 0;
+        const closed = step ? step > 1 : Boolean(inst.state.closed);
+        const cut = step === 3;
+        const lit = closed && !cut;
+        // المسار من القطب الموجب إلى السالب خارج البطارية
+        const wire = cut ? 'M80 160V100H400V178M400 246V320H80V280' : 'M80 160V100H400V320H80V280';
+        return g5Frame(`anat-circuit${step ? ` anat-circuit-step${step}` : ''}`, `
+<g data-anatomy-part="wires" class="anat-hotspot" tabindex="0" role="button" aria-label="الأسلاك"><path d="${wire}" fill="none" stroke="transparent" stroke-width="40"/><path d="M80 160V100H204M276 100H400V${cut ? '178M400 246V' : ''}320H282M198 320H80V280" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${cut ? '<path d="M400 178l-13 15M400 178l2 19M400 178l15 13M400 246l-15-13M400 246l-2-19M400 246l13-15" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>' : ''}</g>
+${lit ? '<g class="anat-g5-flow" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 31.9" pointer-events="none"><path d="M80 160V100H204"/><path d="M276 100H400V320H282"/><path d="M198 320H80V280"/></g>' : ''}
+<g data-anatomy-part="bulb" class="anat-hotspot" tabindex="0" role="button" aria-label="المصباح">${lit ? '<g class="anat-circuit-glow"><circle cx="240" cy="66" r="52" fill="#fde047" opacity="0.4"/><path d="M168 66H184M296 66H312M189 26l11 9M291 26l-11 9M240 6V14" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></g>' : ''}<circle cx="240" cy="62" r="38" fill="${lit ? '#facc15' : '#f1f5f9'}" stroke="#475569" stroke-width="3.5"/><path d="M226 92L228 70L234 58L240 70L246 58L252 70L254 92" fill="none" stroke="${lit ? '#b45309' : '#64748b'}" stroke-width="3" stroke-linejoin="round"/><rect x="218" y="92" width="44" height="28" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="3"/><path d="M204 100H218M262 100H276" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/></g>
+<g data-anatomy-part="battery" class="anat-hotspot" tabindex="0" role="button" aria-label="البطارية"><rect x="68" y="156" width="24" height="16" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="3"/><rect x="50" y="170" width="60" height="110" rx="10" fill="#334155" stroke="#0f172a" stroke-width="3"/><rect x="50" y="170" width="60" height="46" rx="10" fill="#f97316" stroke="#0f172a" stroke-width="3"/><path d="M68 193H92M80 181V205M68 254H92" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/></g>
+<g data-anatomy-part="switch" class="anat-hotspot" tabindex="0" role="button" aria-label="المفتاح"><rect x="176" y="260" width="128" height="88" rx="10" fill="transparent"/><rect x="186" y="326" width="108" height="16" rx="5" fill="#d6a86c" stroke="#78350f" stroke-width="2.5"/><path class="${step === 2 ? 'anat-circuit-close' : ''}" d="${closed ? 'M200 320H280' : 'M200 320L263 271'}" stroke="#0369a1" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="200" cy="320" r="9" fill="#e2e8f0" stroke="#1e293b" stroke-width="3.5"/><circle cx="280" cy="320" r="9" fill="#e2e8f0" stroke="#1e293b" stroke-width="3.5"/></g>
+<g pointer-events="none">${g5Note(240, 204, lit ? 'الدارة مغلقة' : 'الدارة مفتوحة', 22)}${cut ? g5Note(332, 256, 'سلك مقطوع') : ''}</g>`);
       }
     },
     // =====================================================================
@@ -5528,6 +5738,14 @@ window.InteractiveAnatomyEngine = (() => {
       // Allow clicking a part in mechanism mode to inspect or stay in mechanism; switch smoothly to explore for that part
       inst.mode = 'explore';
       clearInstanceTimer(inst);
+    } else if (typeof inst.model.onPick === 'function') {
+      // تفاعل خاص بالنموذج (كمفتاح الدارة) عند لمس الجزء في وضع الاستكشاف؛ نعيد التركيز لمستخدم لوحة المفاتيح
+      inst.model.onPick(inst, partId);
+      inst.selectedPartId = partId;
+      renderInstance(inst);
+      const picked = inst.container.querySelector(`[data-anatomy-part="${partId}"]`);
+      if (picked) picked.focus({ preventScroll: true });
+      return;
     }
     inst.selectedPartId = partId;
     renderInstance(inst);
