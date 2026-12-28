@@ -1034,6 +1034,16 @@
 
         <hr class="settings-divider">
 
+        <h3 class="settings-section-h3">الكتب بلا إنترنت</h3>
+        <p class="settings-desc-sm">
+          نزّل صور صفحات الكتاب كاملة لتقرأها حين تنقطع الشبكة.
+        </p>
+        <div class="u-flex-wrap u-gap-sm">
+          <button type="button" class="btn btn-secondary btn-sm offline-settings-btn" data-action="open-offline-books">⬇️ كتبي بلا إنترنت</button>
+        </div>
+
+        <hr class="settings-divider">
+
         <h3 class="settings-section-h3">النسخ الاحتياطي ونقل البيانات</h3>
         <p class="settings-desc-sm">
           تحفظ النسخة الاحتياطية تقدمك ونتائج اختباراتك وبطاقاتك وبياناتك وإعداداتك في ملف تستعيده متى شئت.
@@ -1878,6 +1888,32 @@
     </div>
   </div>
 
+  <!-- اختيار الصف في أول زيارة -->
+  <div class="modal-overlay hidden grade-welcome-overlay" id="gradeWelcomeModal" role="dialog" aria-modal="true" aria-labelledby="gradeWelcomeTitle" data-overlay-close="close-grade-welcome">
+    <div class="modal-box offline-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-title-lg" id="gradeWelcomeTitle" tabindex="-1" data-autofocus>أهلاً بك! في أيّ صف أنت؟</h3>
+        <button type="button" class="modal-close-circle" data-action="close-grade-welcome" aria-label="إغلاق نافذة اختيار الصف" title="إغلاق (Esc)">✕</button>
+      </div>
+      <div class="grade-welcome-choices" id="gradeWelcomeChoices"></div>
+      <p class="settings-desc-sm">يحفظ التطبيق دروس صفك وأسئلته على جهازك لتعمل بلا إنترنت. تستطيع تغيير الصف لاحقاً من الصفحة الرئيسية.</p>
+      <p class="offline-signature">إعداد المهندس أسامة خليل هاشم</p>
+    </div>
+  </div>
+
+  <!-- كتبي بلا إنترنت -->
+  <div class="modal-overlay hidden offline-books-overlay" id="offlineBooksModal" role="dialog" aria-modal="true" aria-labelledby="offlineBooksTitle" data-overlay-close="close-offline-books">
+    <div class="modal-box offline-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-title-lg" id="offlineBooksTitle">⬇️ كتبي بلا إنترنت</h3>
+        <button type="button" class="modal-close-circle" data-action="close-offline-books" aria-label="إغلاق نافذة الكتب" title="إغلاق (Esc)">✕</button>
+      </div>
+      <p class="settings-desc-sm" id="offlineDataStatus" role="status"></p>
+      <ul class="offline-book-list" id="offlineBooksList"></ul>
+      <p class="settings-desc-sm" id="offlineBooksNote">يستمر التنزيل بعد إغلاق هذه النافذة ما دام التطبيق مفتوحاً. يُفضّل استعمال Wi-Fi.</p>
+    </div>
+  </div>
+
   <!-- مؤشر التحميل الكسول للمناهج -->
   <div id="lazyLoadToast" class="lazy-toast hidden" role="status" aria-live="polite"></div>
 
@@ -1900,6 +1936,7 @@
   <script src="js/modals.js"></script>
   <script src="js/search.js"></script>
   <script src="js/safety.js"></script>
+  <script src="js/offline.js"></script>
   <script src="js/app.js"></script>
   <!-- تُحمَّل كسولاً عند الطلب: js/interactive_anatomy.js, js/tutor.js, js/quiz_builder.js, js/flashcards.js, js/reports.js -->
 </body>

@@ -248,6 +248,9 @@
 
   function getOpenModalCloser() {
     const modalCloseMap = [
+      ['gradeWelcomeModal', () => window.OfflineManager && window.OfflineManager.closeWelcome()],
+      ['offlineBooksModal', () => window.OfflineManager && window.OfflineManager.close()],
+      ['reportErrorModal', () => window.StudentSafety && window.StudentSafety.closeReport()],
       ['flashcardsModal', () => typeof closeFlashcardsModal === 'function' && closeFlashcardsModal()],
       ['diagramViewerModal', () => typeof closeDiagramViewerModal === 'function' && closeDiagramViewerModal()],
       ['diagramsGalleryModal', () => typeof closeDiagramsGalleryModal === 'function' && closeDiagramsGalleryModal()],

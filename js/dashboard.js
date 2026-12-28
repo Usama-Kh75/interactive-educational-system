@@ -1246,7 +1246,7 @@ const SUBJECT_SHOWCASE_CONFIG = Object.fromEntries(
       isArabic: Boolean(s.isArabic),
       activePartNum: s.activePartNum,
       description: s.showcaseDescription || s.description,
-      actions: ext.actions,
+      actions: s.hasScannedPages === false ? ext.actions : ext.actions.concat({ icon: '⬇️', label: 'نزّل هذا الكتاب', action: 'open-offline-books', arg: String(s.id), title: 'حفظ صور الكتاب للقراءة بلا إنترنت' }),
       metrics: ext.metrics
     }];
   })
@@ -1821,6 +1821,8 @@ function renderPortalStage(activePortalId) {
           </div>
         `;
       }
+      const hasDual = typeof hasActivityBookCurriculum === 'function' && hasActivityBookCurriculum(id);
+      const dualPill = (bookType, label) => `<button type="button" class="wave-lib-pill" data-action="select-library-book-portal" data-curr-id="${id}" data-page="${defaultPage}" data-book-type="${bookType}" data-stop-propagation="true">${label}</button>`;
       return `
         <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" data-action="select-library-book-portal" data-curr-id="${id}" data-page="${defaultPage}" data-book-type="student" data-activate-keys="true">
           <div class="portal-wave-card-thumb">
@@ -1831,13 +1833,11 @@ function renderPortalStage(activePortalId) {
               <strong>${cfg.icon} ${escapeHtml(cfg.shortName)}</strong>
               ${isLast ? '<span class="wave-last-pill">آخر كتاب</span>' : `<span class="wave-meta-pill">${escapeHtml(cfg.coverPagesText)}</span>`}
             </div>
-            <div class="portal-wave-card-sub">${isEng ? 'كتاب الطالب (SB) وكراس النشاط (AB)' : 'تصفح صفحات الكتاب الأصلية بالصوت والتكبير'}</div>
-            ${isEng ? `
-              <div class="wave-lib-subbtns">
-                <button type="button" class="wave-lib-pill" data-action="select-library-book-portal" data-curr-id="3" data-page="4" data-book-type="student" data-stop-propagation="true">📖 الطالب SB</button>
-                <button type="button" class="wave-lib-pill" data-action="select-library-book-portal" data-curr-id="3" data-page="4" data-book-type="activity" data-stop-propagation="true">📝 الكراس AB</button>
-              </div>
-            ` : ''}
+            <div class="portal-wave-card-sub">${isEng ? 'كتاب الطالب (SB) وكراس النشاط (AB)' : (hasDual ? 'كتاب التلميذ وكتاب التمرينات' : 'تصفح صفحات الكتاب الأصلية بالصوت والتكبير')}</div>
+            <div class="wave-lib-subbtns">
+              ${hasDual ? dualPill('student', isEng ? '📖 الطالب SB' : '📖 كتاب التلميذ') + dualPill('activity', isEng ? '📝 الكراس AB' : '📝 التمرينات') : ''}
+              <button type="button" class="wave-lib-pill" data-action="open-offline-books" data-curr-id="${id}" data-stop-propagation="true">⬇️ نزّل هذا الكتاب</button>
+            </div>
           </div>
         </div>
       `;
@@ -1883,7 +1883,7 @@ function renderStudySubjectTools(currId) {
   }
   // عرض أزرار الأدوات المتخصصة للمادة (المراجعات، الأطلس، الكتاب) داخل شريط سياق قاعة المذاكرة
   const relevant = cfg.actions.filter(a =>
-    a && a.action && a.action !== 'switch-tab' && a.action !== 'open-subject-grammar' && a.action !== 'open-subject-exams' && a.action !== 'open-past-exams-tab' && a.action !== 'open-digital-library-reader'
+    a && a.action && a.action !== 'switch-tab' && a.action !== 'open-subject-grammar' && a.action !== 'open-subject-exams' && a.action !== 'open-past-exams-tab' && a.action !== 'open-digital-library-reader' && a.action !== 'open-offline-books'
   );
   strip.innerHTML = relevant.map(act => `
     <button type="button" class="btn btn-ghost btn-sm study-tool-pill" data-action="${act.action}"${act.arg !== undefined ? ` data-arg="${escapeHtml(String(act.arg))}"` : ''}${act.arg2 !== undefined ? ` data-arg2="${escapeHtml(String(act.arg2))}"` : ''}${act.arg3 !== undefined ? ` data-arg3="${escapeHtml(String(act.arg3))}"` : ''} title="${escapeHtml(act.title || act.label)}">

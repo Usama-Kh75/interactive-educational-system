@@ -208,6 +208,7 @@ function setActiveGrade(nextGradeId, options = {}) {
   if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
     window.A11yManager.announce(`تم التبديل إلى ${gradeDef.fullName}`);
   }
+  if (window.OfflineManager) window.OfflineManager.syncDataScope();
   return true;
 }
 window.setActiveGrade = setActiveGrade;
@@ -410,6 +411,8 @@ function switchTab(tabId, options = {}) {
 function initApp() {
   // يُفحص قبل أي كتابة في التخزين أثناء الإقلاع، وإلا بدت الزيارة الأولى زيارة عائدة
   const isFirstVisit = isFirstEverVisit();
+  // يُلتقط قبل NavManager.init لأنه يكتب رابطاً من عنده
+  const hadRoute = !['', '#', '#/', '#dashboard', '#curriculums'].includes(window.location.hash);
   audioPlayer.init();
   try {
     const isCustomUserCurr = (c) => c &&
@@ -495,6 +498,7 @@ function initApp() {
   }
 
   checkWhatsNewOnStartup(isFirstVisit);
+  if (window.OfflineManager) window.OfflineManager.init({ isFirstVisit, hadRoute });
 
   setTimeout(() => {
     checkForSystemUpdate(false);
@@ -1500,6 +1504,8 @@ window.addEventListener('keydown', (e) => {
 
   if (e.key !== 'Escape') return;
   const modalCloseMap = [
+    ['gradeWelcomeModal', () => window.OfflineManager && window.OfflineManager.closeWelcome()],
+    ['offlineBooksModal', () => window.OfflineManager && window.OfflineManager.close()],
     ['reportErrorModal', () => window.StudentSafety && window.StudentSafety.closeReport()],
     ['flashcardsModal',() => typeof closeFlashcardsModal === 'function' && closeFlashcardsModal()],
     ['customQuizBuilderModal', () => typeof closeCustomQuizBuilder === 'function' && closeCustomQuizBuilder()],

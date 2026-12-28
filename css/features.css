@@ -4207,3 +4207,59 @@ html[data-reduced-motion="true"] .fc-card-3d,
 @media (max-width: 768px) { .report-error-box .form-control { font-size: 16px; } }
 html[data-contrast="high"] .backup-reminder { border-width: 2px; border-inline-start-width: 4px; }
 .quiz-report-row { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
+
+/* اختيار الصف وكتبي بلا إنترنت */
+.offline-books-overlay { z-index: 145; }
+.grade-welcome-overlay { z-index: 150; }
+#gradeWelcomeTitle:focus { outline: none; }
+.offline-box { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+.grade-welcome-choices { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }
+.grade-welcome-btn {
+  flex: 1 1 12rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.1rem 0.75rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--slate-50);
+  color: var(--slate-800);
+  font-family: inherit;
+  cursor: pointer;
+}
+.grade-welcome-btn:hover,
+.grade-welcome-btn:focus-visible { border-color: var(--primary); }
+.grade-welcome-icon { font-size: 2.2rem; }
+.offline-signature { margin: 0; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--slate-500); }
+.offline-book-list { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; }
+.offline-book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--slate-50);
+  color: var(--slate-800);
+  font-size: 0.82rem;
+}
+.offline-book.is-highlighted { border: 2px solid var(--primary); }
+.offline-book-name { display: flex; flex-direction: column; min-width: 0; }
+.offline-book-name > span { font-size: 0.72rem; color: var(--slate-500); }
+.offline-book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.offline-book-actions progress { width: 7rem; accent-color: var(--primary); }
+.offline-book-error { flex-basis: 100%; margin: 0; font-weight: 700; color: var(--slate-800); }
+.offline-book-error::before { content: '⚠️ '; }
+html[data-contrast="high"] .offline-book,
+html[data-contrast="high"] .grade-welcome-btn { border-width: 2px; border-color: currentColor; }
+html[data-contrast="high"] .offline-book.is-highlighted { border-width: 4px; }
+@media (max-width: 768px) {
+  .offline-box .btn,
+  .offline-box .modal-close-circle,
+  .offline-settings-btn,
+  .wave-lib-pill { min-height: 44px; }
+  .offline-box .modal-close-circle { min-width: 44px; }
+}

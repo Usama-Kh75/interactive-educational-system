@@ -1884,6 +1884,7 @@ function renderDigitalLibraryPage(lessonTitle = '') {
       if (missingActions) {
         missingActions.innerHTML = `
           <button type="button" class="btn btn-primary btn-sm" data-action="book-modal-goto-study" data-curr-id="${currId}">📚 الانتقال لقاعة المذاكرة</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="open-offline-books" data-curr-id="${currId}">⬇️ نزّل هذا الكتاب</button>
         `;
       }
       missingNotice.classList.remove('hidden');

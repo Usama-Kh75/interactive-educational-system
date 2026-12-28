@@ -43,6 +43,8 @@ const APP_SHELL_ASSETS = [
   './js/search.js',
   './js/reports.js',
   './js/safety.js',
+  './js/offline.js',
+  './js/book_manifest.js',
   './js/app.js',
   './manifest.json',
   './icons/icon-192.png',
@@ -156,11 +158,25 @@ async function pruneOldDataRevisions(dataCache, canonicalPath, keepRevUrl) {
   }
 }
 
+// ملفات صف الطالب كما أرسلتها الصفحة، فلا يُنزَّل منهج الصف الآخر
+const DATA_SCOPE_KEY = './__data_scope__.json';
+
+async function readDataScope(dataCache) {
+  const saved = await dataCache.match(DATA_SCOPE_KEY);
+  if (!saved) return [];
+  const { files } = await saved.json();
+  return Array.isArray(files) ? files : [];
+}
+
 async function warmCurriculumDataCache() {
   try {
     const dataCache = await caches.open(DATA_CACHE_NAME);
+    const scope = await readDataScope(dataCache);
+    // بلا نطاق لا تدفئة: بنك الأسئلة يُجهَّز في install
+    if (!scope.length) return;
+    const targets = CURRICULUM_DATA_ASSETS.filter((url) => url === './curriculum_chapter_quizzes.js' || scope.includes(url));
     await Promise.allSettled(
-      CURRICULUM_DATA_ASSETS.map(async (url) => {
+      targets.map(async (url) => {
         const revUrl = getVersionedDataUrl(url) || url;
         const existing = await dataCache.match(revUrl);
         if (existing) {
@@ -211,6 +227,18 @@ self.addEventListener('install', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data === 'skipWaiting') {
     self.skipWaiting();
+  }
+  if (event.data && event.data.type === 'set-data-scope' && Array.isArray(event.data.files)) {
+    const files = event.data.files.filter((f) => CURRICULUM_DATA_ASSETS.includes(f));
+    if (files.length) {
+      event.waitUntil((async () => {
+        const dataCache = await caches.open(DATA_CACHE_NAME);
+        await dataCache.put(DATA_SCOPE_KEY, new Response(JSON.stringify({ files }), {
+          headers: { 'Content-Type': 'application/json' }
+        }));
+        await warmCurriculumDataCache();
+      })());
+    }
   }
   if (event.data === 'refresh-shell' && event.ports && event.ports[0]) {
     event.waitUntil((async () => {
@@ -309,6 +337,8 @@ self.addEventListener('fetch', (event) => {
 
   // لصور صفحات الكتب المدرسية الثابتة وخلفيات الواجهة: البحث في مخزن الصور ثم مخزن التطبيق الأساسي
   if (url.pathname.includes('/book_images/')) {
+    // تنزيل الكتاب يطلب بـ reload ويكتب في المخزن بنفسه
+    if (event.request.cache === 'reload') return;
     event.respondWith(
       caches.match(event.request, { cacheName: IMAGES_CACHE_NAME })
         .then((cached) => cached || caches.match(event.request, { cacheName: CACHE_NAME }))

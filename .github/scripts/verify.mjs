@@ -81,6 +81,58 @@ function syncSwHashes() {
   }
 }
 
+const BOOK_MANIFEST_PATH = 'js/book_manifest.js';
+
+// يبني بيان صور الكتب من القرص، ويعيد معه الصفحات الناقصة
+function buildBookManifest() {
+  const sandbox = { window: { location: { protocol: 'file:', hostname: '' } }, console: { log() {}, warn() {}, error() {} } };
+  vm.createContext(sandbox);
+  const registry = vm.runInContext(`${readText('js/config.js')}\n;SUBJECT_REGISTRY`, sandbox, { filename: 'js/config.js' });
+  const missing = [];
+  const rows = [];
+  for (const s of [...registry].sort((a, b) => a.id - b.id)) {
+    if (s.hasScannedPages === false) continue;
+    let bytes = 0;
+    const addPages = (folder, count) => {
+      for (let p = 1; p <= (Number(count) || 0); p++) {
+        const rel = path.posix.join('book_images', folder || '', `page_${p}.webp`);
+        if (fileExists(rel)) bytes += fs.statSync(path.join(ROOT, rel)).size;
+        else missing.push(rel);
+      }
+    };
+    addPages(s.image_folder, s.pagesCount);
+    if (s.activity_image_folder) addPages(s.activity_image_folder, s.activityPagesCount);
+
+    const figDir = path.join(ROOT, 'book_images', s.image_folder || '', 'fig');
+    const figs = fs.existsSync(figDir)
+      ? fs.readdirSync(figDir).filter((f) => f.endsWith('.webp')).sort()
+      : [];
+    for (const f of figs) bytes += fs.statSync(path.join(figDir, f)).size;
+    rows.push(`  ${s.id}: { bytes: ${bytes}, figs: [${figs.map((f) => `'${f.slice(0, -5)}'`).join(', ')}] }`);
+  }
+  const source = [
+    '// =========================================================================',
+    '// بيان صور الكتب (مولَّد: node .github/scripts/verify.mjs --sync-books)',
+    '// إعداد المهندس أسامة خليل هاشم',
+    '// =========================================================================',
+    'window.BOOK_MANIFEST = Object.freeze({',
+    rows.join(',\n'),
+    '});',
+    ''
+  ].join('\n');
+  return { source, missing, count: rows.length };
+}
+
+function syncBookManifest() {
+  const { source, missing, count } = buildBookManifest();
+  if (missing.length) {
+    console.error(`❌ Missing book pages (${missing.length}): ${missing.slice(0, 5).join(', ')}`);
+    process.exit(1);
+  }
+  fs.writeFileSync(path.join(ROOT, BOOK_MANIFEST_PATH), source, 'utf8');
+  console.log(`✅ Wrote ${BOOK_MANIFEST_PATH} for ${count} books`);
+}
+
 function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -1335,6 +1387,26 @@ function runVerification() {
   }
   console.log('✓ Check 5: Security guard (no inline handlers in index.html) checked');
 
+  // 6. Offline books: manifest matches disk, cache names match sw.js
+  try {
+    const { source, missing } = buildBookManifest();
+    for (const rel of missing) fail(`[Books] Missing book page: ${rel}`);
+    if (!fileExists(BOOK_MANIFEST_PATH) || readText(BOOK_MANIFEST_PATH).replace(/\r\n/g, '\n') !== source) {
+      fail(`[Books] ${BOOK_MANIFEST_PATH} does not match book_images. Run: node .github/scripts/verify.mjs --sync-books`);
+    }
+  } catch (e) {
+    fail(`[Books] Failed to build book manifest: ${e.message}`);
+  }
+  if (swMeta) {
+    const offlineSource = readText('js/offline.js');
+    for (const name of ['DATA_CACHE_NAME', 'IMAGES_CACHE_NAME']) {
+      if (!offlineSource.includes(`const ${name} = '${swMeta[name]}';`)) {
+        fail(`[Books] js/offline.js ${name} does not match sw.js (${swMeta[name]})`);
+      }
+    }
+  }
+  console.log('✓ Check 6: Offline book manifest & cache names checked');
+
   if (errors.length > 0) {
     console.error(`\n❌ Verification failed with ${errors.length} error(s):`);
     for (const err of errors) {
@@ -1343,11 +1415,13 @@ function runVerification() {
     process.exit(1);
   }
 
-  console.log(`\n🎉 All 5 static verification checks passed (v${versionData.version}, ${seenQuestionIds.size} unique quiz IDs).`);
+  console.log(`\n🎉 All 6 static verification checks passed (v${versionData.version}, ${seenQuestionIds.size} unique quiz IDs).`);
 }
 
 if (process.argv.includes('--sync-sw-hashes')) {
   syncSwHashes();
+} else if (process.argv.includes('--sync-books')) {
+  syncBookManifest();
 } else {
   runVerification();
 }

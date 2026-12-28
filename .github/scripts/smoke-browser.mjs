@@ -56,6 +56,7 @@ function readExpectedSwRevisions() {
 function startStaticServer() {
   const requestCounts = new Map();
   const abortedPaths = new Set();
+  let imageDelayMs = 0;
 
   const server = http.createServer((req, res) => {
     const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
@@ -66,6 +67,13 @@ function startStaticServer() {
       if (target) abortedPaths.add(target);
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: true, aborted: [...abortedPaths] }));
+      return;
+    }
+
+    if (pathname === '/__test/image-delay') {
+      imageDelayMs = Number(reqUrl.searchParams.get('ms')) || 0;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true }));
       return;
     }
 
@@ -100,7 +108,9 @@ function startStaticServer() {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
       'Cache-Control': 'no-cache'
     });
-    fs.createReadStream(filePath).pipe(res);
+    const delay = pathname.startsWith('/book_images/') ? imageDelayMs : 0;
+    if (delay) setTimeout(() => fs.createReadStream(filePath).pipe(res), delay);
+    else fs.createReadStream(filePath).pipe(res);
   });
 
   return new Promise((resolve, reject) => {
@@ -320,7 +330,167 @@ async function closeChromeCleanly(chromeProc, ws, debugPort, tmpDir) {
   }
 }
 
-async function main() {
+async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, requestCounts, swMeta, setExpectedAborts }) {
+  // انتظار شرط داخل الصفحة مع مهلة واضحة
+  const until = (expression, label, timeoutMs = 20000) => evaluate(`(async () => {
+    const deadline = Date.now() + ${timeoutMs};
+    while (Date.now() < deadline) {
+      if (await (${expression})) return true;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    throw new Error(${JSON.stringify(`Timed out: ${label}`)});
+  })()`);
+  const load = async (method, params) => {
+    const loaded = waitForPageLoad();
+    await send(method, params);
+    await loaded;
+  };
+  const dataNames = () => evaluate(`(async () => {
+    const cache = await caches.open(${JSON.stringify(swMeta.DATA_CACHE_NAME)});
+    return [...new Set((await cache.keys()).map((r) => new URL(r.url).pathname).filter((p) => p.startsWith('/curriculum_')).map((p) => '.' + p))];
+  })()`);
+  const gradeFiles = (gradeId) => evaluate(`window.OfflineManager.dataFilesForGrade(${JSON.stringify(gradeId)}, window.SUBJECT_REGISTRY)`);
+  const waitForData = (gradeId) => until(`(async () => {
+    const cache = await caches.open(${JSON.stringify(swMeta.DATA_CACHE_NAME)});
+    const files = window.OfflineManager.dataFilesForGrade(${JSON.stringify(gradeId)}, window.SUBJECT_REGISTRY);
+    return (await Promise.all(files.map((f) => cache.match(f, { ignoreSearch: true })))).every(Boolean);
+  })()`, `${gradeId} data files cached`);
+  const cachedPages = (currId) => evaluate(`(async () => {
+    await window.CurriculumLoader.loadScript('js/book_manifest.js', 'BOOK_MANIFEST');
+    const entry = window.SUBJECT_REGISTRY.find((s) => s.id === ${currId});
+    const urls = window.OfflineManager.bookImageUrls(entry, window.BOOK_MANIFEST[${currId}]);
+    const cache = await caches.open(${JSON.stringify(swMeta.IMAGES_CACHE_NAME)});
+    const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
+    const paths = urls.map((u) => new URL(u, location.href).pathname);
+    return { total: urls.length, cached: paths.filter((p) => have.has(p)) };
+  })()`);
+  const row = (currId) => `document.querySelector('[data-offline-book="${currId}"]')`;
+  const waitState = (currId, state) => until(`${row(currId)}?.dataset.state === '${state}'`, `book ${currId} to be ${state}`);
+  const clickRow = async (currId, action) => {
+    await until(`Boolean(${row(currId)}?.querySelector('[data-action="${action}"]'))`, `${action} button of ${currId}`);
+    await evaluate(`${row(currId)}.querySelector('[data-action="${action}"]').click()`);
+  };
+  const openBooks = (currId) => evaluate(`window.OfflineManager.open(${currId})`);
+  const noOverflowAt320 = async (modalId) => {
+    await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 2, mobile: true });
+    const res = await evaluate(`(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+      const box = document.querySelector('#${modalId} .modal-box');
+      const small = [...box.querySelectorAll('button')].filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.textContent.trim());
+      return { box: box.scrollWidth - box.clientWidth, right: box.getBoundingClientRect().right, small };
+    })()`);
+    assert(res.box <= 1 && res.right <= 321 && res.small.length === 0, `#${modalId} at 320px: ${JSON.stringify(res)}`);
+    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  };
+
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await load('Page.navigate', { url: `${baseUrl}/` });
+  await until(`Boolean(window.OfflineManager) && !document.getElementById('gradeWelcomeModal').classList.contains('hidden')`, 'welcome modal on first visit');
+  await noOverflowAt320('gradeWelcomeModal');
+  // من أغلق التطبيق قبل الجواب يُسأل ثانية
+  await load('Page.reload', { ignoreCache: false });
+  await until(`Boolean(window.OfflineManager) && !document.getElementById('gradeWelcomeModal').classList.contains('hidden')`, 'welcome modal asked again while unanswered');
+
+  // 1 + 2: نطاق البيانات يتبع الصف
+  await evaluate(`document.querySelector('[data-action="choose-grade"][data-arg="g5"]').click()`);
+  await waitForData('g5');
+  const g5 = await gradeFiles('g5');
+  const afterG5 = await dataNames();
+  const allowed = new Set([...g5, './curriculum_chapter_quizzes.js']);
+  assert(afterG5.every((f) => allowed.has(f)), `Files outside g5 scope were cached: ${JSON.stringify(afterG5.filter((f) => !allowed.has(f)))}`);
+  await evaluate(`window.setActiveGrade('g8')`);
+  await waitForData('g8');
+  const afterG8 = await dataNames();
+  assert(g5.every((f) => afterG8.includes(f)), 'g5 files were removed after switching to g8');
+  console.log('✓ Offline 1-2: data scope follows the chosen grade (g5 only, then g8 added)');
+
+  // 3: تنزيل كامل ثم عرض صفحة يرفضها الخادم
+  await openBooks(504);
+  await clickRow(504, 'offline-start');
+  await waitState(504, 'done');
+  const full = await cachedPages(504);
+  assert(full.total === 97 && full.cached.length === 97, `504 expected 97 images, got ${full.cached.length}/${full.total}`);
+  await noOverflowAt320('offlineBooksModal');
+  const blocked = '/book_images/g5/arabic_grammar/page_50.webp';
+  setExpectedAborts([blocked]);
+  await fetch(`${baseUrl}/__test/abort-path?path=${encodeURIComponent(blocked)}`);
+  await evaluate(`window.OfflineManager.close(); window.openBookPageModal(50, '', 'student', 504)`);
+  await until(`(() => { const i = document.getElementById('bookPageModalImg'); return i.src.endsWith('/page_50.webp') && i.complete && i.naturalWidth > 0; })()`, 'downloaded page shown while the server refuses it');
+  await evaluate(`window.closeBookPageModal()`);
+  await fetch(`${baseUrl}/__test/clear-abort`);
+  setExpectedAborts([]);
+  console.log('✓ Offline 3: book 504 downloaded (97 images) and shown without the server');
+
+  // 4: الإيقاف ثم الإكمال
+  await fetch(`${baseUrl}/__test/image-delay?ms=80`);
+  await openBooks(10);
+  await clickRow(10, 'offline-start');
+  await until(`Number(${row(10)}?.querySelector('progress')?.value) >= 8`, 'download in progress');
+  await clickRow(10, 'offline-stop');
+  await waitState(10, 'partial');
+  await sleep(600);
+  const half = await cachedPages(10);
+  assert(half.cached.length >= 8 && half.cached.length < half.total, `Stop did not keep a partial book: ${half.cached.length}/${half.total}`);
+  const hitsBefore = half.cached.map((p) => requestCounts.get(p) || 0);
+  await fetch(`${baseUrl}/__test/image-delay?ms=0`);
+  await clickRow(10, 'offline-start');
+  await waitState(10, 'done');
+  const again = half.cached.filter((p, i) => (requestCounts.get(p) || 0) !== hitsBefore[i]);
+  assert(again.length === 0, `Resume re-requested cached images: ${again.join(', ')}`);
+  console.log(`✓ Offline 4: stopped at ${half.cached.length}/${half.total}, resumed without re-requesting cached images`);
+
+  // 5: خطأ في صورة
+  const broken = '/book_images/biology/page_30.webp';
+  setExpectedAborts([broken]);
+  await fetch(`${baseUrl}/__test/abort-path?path=${encodeURIComponent(broken)}`);
+  await openBooks(11);
+  await clickRow(11, 'offline-start');
+  await waitState(11, 'partial');
+  const message = await evaluate(`${row(11)}.querySelector('.offline-book-error')?.textContent || ''`);
+  assert(message.includes('انقطع الاتصال'), `Missing connection error message: "${message}"`);
+  await fetch(`${baseUrl}/__test/clear-abort`);
+  setExpectedAborts([]);
+  await clickRow(11, 'offline-start');
+  await waitState(11, 'done');
+  console.log('✓ Offline 5: broken image leaves the book partial with a message, resume succeeds');
+
+  // 6: الحذف
+  await evaluate(`window.confirm = () => true`);
+  await openBooks(504);
+  await clickRow(504, 'offline-remove');
+  await waitState(504, 'none');
+  const removed = await cachedPages(504);
+  const kept = await cachedPages(10);
+  assert(removed.cached.length === 0, `504 images left after delete: ${removed.cached.length}`);
+  assert(kept.cached.length === kept.total, 'Deleting 504 removed images of another book');
+  console.log('✓ Offline 6: deleting a book removes only its images');
+
+  // 7: لا نافذة ترحيب بعد إعادة التحميل
+  await load('Page.reload', { ignoreCache: false });
+  await until(`Boolean(window.OfflineManager) && document.readyState === 'complete'`, 'reload');
+  await sleep(500);
+  assert(await evaluate(`document.getElementById('gradeWelcomeModal').classList.contains('hidden')`), 'Welcome modal reappeared after reload');
+  console.log('✓ Offline 7: welcome modal not shown again');
+
+  // زر الرجوع يغلق النافذة
+  await evaluate(`window.NavManager.navigate({ view: 'settings' })`);
+  await openBooks(504);
+  await evaluate(`history.back()`);
+  await until(`document.getElementById('offlineBooksModal').classList.contains('hidden')`, 'back button closes the books modal', 5000);
+
+  // 8: زرّا الكتابين يحملان معرّف كتابهما
+  const pills = await evaluate(`(async () => {
+    window.setActiveGrade('g5');
+    await new Promise((r) => setTimeout(r, 300));
+    await window.openVisualPortal('library');
+    await new Promise((r) => setTimeout(r, 300));
+    return [502, 503].map((id) => [...document.querySelectorAll(\`.portal-wave-library-card[data-curr-id="\${id}"] .wave-lib-pill[data-book-type]\`)].map((b) => b.dataset.currId + ':' + b.dataset.bookType));
+  })()`);
+  assert(JSON.stringify(pills) === JSON.stringify([['502:student', '502:activity'], ['503:student', '503:activity']]), `Dual-book buttons are wrong: ${JSON.stringify(pills)}`);
+  console.log('✓ Offline 8: dual-book buttons open their own book');
+}
+
+async function main(suite) {
   const versionData = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'));
   const expectedVerLabel = `v${versionData.version}`;
   const swMeta = readExpectedSwRevisions();
@@ -389,6 +559,18 @@ async function main() {
       });
     };
 
+    if (suite === 'offline') {
+      await runOfflineSuite({
+        send, evaluate, waitForPageLoad, baseUrl, requestCounts, swMeta,
+        setExpectedAborts: (paths) => { expectedAbortPaths = new Set(paths); }
+      });
+      assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
+      assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);
+      assert(httpErrors.length === 0, `HTTP errors detected:\n${httpErrors.join('\n')}`);
+      console.log('\n🎉 Offline suite passed (0 console errors, 0 exceptions, 0 HTTP errors).');
+      return;
+    }
+
     // Group A: Desktop 1280x800
     await send('Emulation.setDeviceMetricsOverride', {
       width: 1280,
@@ -412,6 +594,14 @@ async function main() {
       }
       await new Promise((r) => setTimeout(r, 1500));
     })()`);
+
+    const welcome = await evaluate(`(() => {
+      const modal = document.getElementById('gradeWelcomeModal');
+      const shown = !modal.classList.contains('hidden');
+      document.querySelector('[data-action="choose-grade"][data-arg="g8"]')?.click();
+      return { shown, closed: modal.classList.contains('hidden') };
+    })()`);
+    assert(welcome.shown && welcome.closed, `Grade welcome modal failed: ${JSON.stringify(welcome)}`);
 
     const groupA = await evaluate(`(async () => {
       const badge = document.getElementById('headerVersionBadge');
@@ -1583,7 +1773,15 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+const suiteArg = (process.argv.find((a) => a.startsWith('--suite=')) || '').slice('--suite='.length);
+if (suiteArg && !['core', 'offline'].includes(suiteArg)) {
+  console.error(`Unknown suite: ${suiteArg} (use core or offline)`);
+  process.exit(1);
+}
+
+(async () => {
+  for (const suite of suiteArg ? [suiteArg] : ['core', 'offline']) await main(suite);
+})().catch((err) => {
   console.error(`\n❌ Smoke test failed: ${err.message}`);
   process.exit(1);
 });

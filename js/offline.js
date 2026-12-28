@@ -1,0 +1,438 @@
+// =========================================================================
+// اختيار الصف وتنزيل الكتاب للعمل بلا إنترنت
+// إعداد المهندس أسامة خليل هاشم
+// =========================================================================
+
+(function (global) {
+  'use strict';
+
+  // الاسمان مطابقان لـ sw.js ويتحقق verify.mjs من ذلك
+  const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
+  const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
+  const RECORDS_KEY = 'offline_books_v1';
+  const WELCOME_PENDING_KEY = 'grade_welcome_pending';
+  const QUIZ_BANK = './curriculum_chapter_quizzes.js';
+  const PARALLEL = 4;
+  const OFFLINE_ERROR = 'انقطع الاتصال. ما نُزّل محفوظ، واضغط «أكمل» لاحقاً.';
+  const QUOTA_ERROR = 'امتلأت مساحة التخزين. احذف كتاباً لا تحتاجه ثم أكمل.';
+
+  // ---------------------------------------------------------------- دوال خالصة
+  function dataFilesForBook(entry) {
+    if (!entry) return [];
+    const files = (entry.scripts || []).concat(entry.diagramsScript || [])
+      .filter(Boolean)
+      .map((f) => './' + String(f).replace(/^\.\//, ''));
+    return [...new Set(files)];
+  }
+
+  function dataFilesForGrade(gradeId, registry) {
+    const files = (registry || [])
+      .filter((s) => (s.gradeId || 'g8') === gradeId)
+      .flatMap(dataFilesForBook);
+    return [...new Set(files)];
+  }
+
+  function bookImageUrls(entry, manifestEntry) {
+    if (!entry || entry.hasScannedPages === false) return [];
+    const dir = (folder) => (folder ? `book_images/${String(folder).replace(/\/$/, '')}/` : 'book_images/');
+    const pages = (folder, count) => Array.from({ length: Number(count) || 0 }, (_, i) => `${dir(folder)}page_${i + 1}.webp`);
+    const activity = entry.activity_image_folder ? pages(entry.activity_image_folder, entry.activityPagesCount) : [];
+    const figs = ((manifestEntry && manifestEntry.figs) || []).map((name) => `${dir(entry.image_folder)}fig/${name}.webp`);
+    return pages(entry.image_folder, entry.pagesCount).concat(activity, figs);
+  }
+
+  function formatMB(bytes) {
+    return `${((Number(bytes) || 0) / 1048576).toFixed(1)} م.ب`;
+  }
+
+  // «ناقص» لمن بدأ التنزيل فقط: الصور المخزنة بالتصفح لا تعني أن الطالب طلب الكتاب
+  function bookState({ cached, total, record, active, queued }) {
+    if (active) return 'downloading';
+    if (queued) return 'queued';
+    if (total > 0 && cached === total) return 'done';
+    return record ? 'partial' : 'none';
+  }
+
+  // ---------------------------------------------------------------- المتصفح
+  let initialized = false;
+  let active = null;
+  const queue = [];
+  const errors = new Map();
+  let highlightId = null;
+  let scrollPending = false;
+  let renderSeq = 0;
+  let statusTimer = null;
+
+  function el(id) {
+    return global.document ? global.document.getElementById(id) : null;
+  }
+
+  function isOpen(id) {
+    const modal = el(id);
+    return Boolean(modal && !modal.classList.contains('hidden'));
+  }
+
+  function setHidden(id, hidden) {
+    const modal = el(id);
+    if (modal) modal.classList.toggle('hidden', hidden);
+  }
+
+  function esc(value) {
+    return global.escapeHtml(String(value));
+  }
+
+  function registry() {
+    return typeof SUBJECT_REGISTRY !== 'undefined' ? SUBJECT_REGISTRY : [];
+  }
+
+  function bookEntry(currId) {
+    return registry().find((s) => s.id === Number(currId)) || null;
+  }
+
+  function activeGradeId() {
+    return GradeRegistry.getActiveId();
+  }
+
+  function records() {
+    const map = global.StorageService ? global.StorageService.getJSON(RECORDS_KEY, {}) : {};
+    return map && typeof map === 'object' ? map : {};
+  }
+
+  function saveRecords(map) {
+    if (global.StorageService) global.StorageService.setJSON(RECORDS_KEY, map);
+  }
+
+  function isSupported() {
+    return 'caches' in global && Boolean(global.navigator && global.navigator.serviceWorker)
+      && /^http/.test(global.location.protocol);
+  }
+
+  async function loadManifest() {
+    await global.CurriculumLoader.loadScript('js/book_manifest.js', 'BOOK_MANIFEST');
+    return global.BOOK_MANIFEST || null;
+  }
+
+  function absolutePath(url) {
+    return new URL(url, global.location.href).pathname;
+  }
+
+  async function cachedPaths(cacheName) {
+    const cache = await global.caches.open(cacheName);
+    return new Set((await cache.keys()).map((req) => new URL(req.url).pathname));
+  }
+
+  // ---------------------------------------------------------------- نطاق البيانات
+  function syncDataScope() {
+    if (!initialized || isOpen('gradeWelcomeModal') || !isSupported()) return;
+    const files = dataFilesForGrade(activeGradeId(), registry())
+      .concat(Object.keys(records()).flatMap((id) => dataFilesForBook(bookEntry(id))));
+    const message = { type: 'set-data-scope', files: [...new Set(files)] };
+    global.navigator.serviceWorker.ready.then((reg) => {
+      if (reg.active) reg.active.postMessage(message);
+    });
+  }
+
+  // ---------------------------------------------------------------- اختيار الصف
+  function openWelcome() {
+    const host = el('gradeWelcomeChoices');
+    if (!host) return false;
+    host.innerHTML = GradeRegistry.all().map((g) => {
+      const count = registry().filter((s) => (s.gradeId || 'g8') === g.id).length;
+      return `
+        <button type="button" class="grade-welcome-btn" data-action="choose-grade" data-arg="${esc(g.id)}">
+          <span class="grade-welcome-icon" aria-hidden="true">${esc(g.icon)}</span>
+          <strong>${esc(g.fullName)}</strong>
+          <span>${count} ${count >= 3 && count <= 10 ? 'كتب' : 'كتاباً'}</span>
+        </button>`;
+    }).join('');
+    // يبقى السؤال معلّقاً إن أُغلق التطبيق قبل الجواب، فالزيارة التالية لا تبدو أولى
+    if (global.StorageService) global.StorageService.set(WELCOME_PENDING_KEY, '1');
+    setHidden('gradeWelcomeModal', false);
+    return true;
+  }
+
+  function hideWelcome() {
+    if (global.StorageService) global.StorageService.remove(WELCOME_PENDING_KEY);
+    setHidden('gradeWelcomeModal', true);
+  }
+
+  function chooseGrade(gradeId) {
+    hideWelcome();
+    global.setActiveGrade(gradeId);
+  }
+
+  function closeWelcome() {
+    hideWelcome();
+    syncDataScope();
+  }
+
+  function init({ isFirstVisit = false, hadRoute = false } = {}) {
+    // الاستيراد يستدعي initApp ثانية، فلا تُفتح النافذة من جديد
+    if (!initialized) {
+      initialized = true;
+      const pending = global.StorageService && global.StorageService.get(WELCOME_PENDING_KEY) === '1';
+      if ((isFirstVisit || pending) && !hadRoute && openWelcome()) return;
+    }
+    syncDataScope();
+  }
+
+  // ---------------------------------------------------------------- التنزيل
+  function isDownloading(currId) {
+    return Boolean(active && active.currId === currId && !active.controller.signal.aborted);
+  }
+
+  function startDownload(currId) {
+    const id = Number(currId);
+    if (!isSupported() || !bookEntry(id) || isDownloading(id) || queue.includes(id)) return;
+    const map = records();
+    if (!map[id]) {
+      map[id] = { startedAt: new Date().toISOString() };
+      saveRecords(map);
+    }
+    errors.delete(id);
+    queue.push(id);
+    if (global.StudentSafety) global.StudentSafety.protectStorage();
+    syncDataScope();
+    pump();
+    render();
+  }
+
+  function pump() {
+    if (active || !queue.length) return;
+    const job = { currId: queue.shift(), controller: new AbortController(), cached: 0, total: 0 };
+    active = job;
+    job.promise = runDownload(job)
+      .catch((err) => {
+        if (job.controller.signal.aborted) return;
+        console.warn('[OfflineManager] Download stopped:', err);
+        errors.set(job.currId, err && err.name === 'QuotaExceededError' ? QUOTA_ERROR : OFFLINE_ERROR);
+      })
+      .finally(() => {
+        active = null;
+        pump();
+        render();
+      });
+  }
+
+  async function fetchInto(cache, url, signal) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        // reload: عامل الخدمة لا يتدخل، والصفحة تكتب في المخزن بنفسها
+        const res = await fetch(url, { cache: 'reload', signal });
+        const type = res.headers.get('content-type') || '';
+        if (!res.ok || res.status !== 200 || type.startsWith('text/html')) throw new Error(`Bad response for ${url}: ${res.status}`);
+        await cache.put(url, res);
+        return;
+      } catch (err) {
+        if (signal.aborted || err.name === 'QuotaExceededError' || attempt === 2) throw err;
+      }
+    }
+  }
+
+  async function runDownload(job) {
+    const { signal } = job.controller;
+    const entry = bookEntry(job.currId);
+    const manifest = await loadManifest();
+    if (!manifest) throw new Error('Book manifest unavailable');
+
+    await Promise.all(dataFilesForBook(entry).map(async (file) => {
+      const res = await fetch(file, { signal });
+      if (!res.ok) throw new Error(`Failed to fetch ${file}`);
+      await res.arrayBuffer();
+    }));
+
+    const cache = await global.caches.open(IMAGES_CACHE_NAME);
+    const urls = bookImageUrls(entry, manifest[job.currId]);
+    const have = await cachedPaths(IMAGES_CACHE_NAME);
+    const pending = urls.filter((url) => !have.has(absolutePath(url)));
+    job.total = urls.length;
+    job.cached = urls.length - pending.length;
+    render();
+
+    let next = 0;
+    let failure = null;
+    const worker = async () => {
+      while (!failure && !signal.aborted && next < pending.length) {
+        try {
+          await fetchInto(cache, pending[next++], signal);
+        } catch (err) {
+          failure = failure || err;
+          return;
+        }
+        job.cached++;
+        showProgress(job);
+      }
+    };
+    await Promise.all(Array.from({ length: PARALLEL }, worker));
+    if (failure) throw failure;
+    if (!signal.aborted) notifyDone(entry);
+  }
+
+  function stopDownload(currId) {
+    const id = Number(currId);
+    const at = queue.indexOf(id);
+    if (at >= 0) queue.splice(at, 1);
+    if (isDownloading(id)) active.controller.abort();
+    render();
+  }
+
+  async function removeBook(currId) {
+    const id = Number(currId);
+    const entry = bookEntry(id);
+    if (!entry || !global.confirm(`حذف صور «${entry.shortName}» من جهازك؟ دروس الكتاب لا تُحذف.`)) return;
+    stopDownload(id);
+    // ننتظر انتهاء الطلبات الجارية كي لا تعيد صورة إلى المخزن بعد الحذف
+    if (active && active.currId === id) await active.promise;
+    const manifest = await loadManifest();
+    if (!manifest) return;
+    const cache = await global.caches.open(IMAGES_CACHE_NAME);
+    await Promise.all(bookImageUrls(entry, manifest[id]).map((url) => cache.delete(url)));
+    const map = records();
+    delete map[id];
+    saveRecords(map);
+    errors.delete(id);
+    syncDataScope();
+    render();
+  }
+
+  function notifyDone(entry) {
+    if (isOpen('offlineBooksModal')) return;
+    const text = `✅ اكتمل تنزيل ${entry.shortName}`;
+    if (global.A11yManager) global.A11yManager.announce(text);
+    // الإشعار مشترك مع محرك التحميل: لا نكتب فوقه ولا نخفي ما كتبه بعدنا
+    const toast = el('lazyLoadToast');
+    if (!toast || !toast.classList.contains('hidden')) return;
+    toast.textContent = text;
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+      if (toast.textContent === text) toast.classList.add('hidden');
+    }, 4000);
+  }
+
+  // ---------------------------------------------------------------- النافذة
+  function showProgress(job) {
+    const row = global.document.querySelector(`[data-offline-book="${job.currId}"][data-state="downloading"]`);
+    if (!row) return;
+    const bar = row.querySelector('progress');
+    const count = row.querySelector('.offline-count');
+    if (bar) bar.value = job.cached;
+    if (count) count.textContent = `${job.cached} من ${job.total}`;
+  }
+
+  function rowHtml(entry, manifestEntry, have, map) {
+    const id = entry.id;
+    const urls = bookImageUrls(entry, manifestEntry);
+    const total = urls.length;
+    const running = isDownloading(id);
+    const cached = running && active.total ? active.cached : urls.filter((u) => have.has(absolutePath(u))).length;
+    const state = bookState({ cached, total, record: map[id], active: running, queued: queue.includes(id) });
+    const size = formatMB(manifestEntry && manifestEntry.bytes);
+    const name = esc(entry.shortName);
+    const button = (action, label, tone = 'secondary') => `<button type="button" class="btn btn-${tone} btn-sm" data-action="${action}" data-curr-id="${id}" aria-label="${esc(label)} — ${name}">${esc(label)}</button>`;
+    const views = {
+      none: () => button('offline-start', `⬇️ نزّل (${size})`, 'primary'),
+      queued: () => `<span>في الانتظار</span>${button('offline-stop', 'إلغاء')}`,
+      downloading: () => `<progress max="${total}" value="${cached}" aria-label="تقدم تنزيل ${name}"></progress><span class="offline-count">${cached} من ${total}</span>${button('offline-stop', '⏹️ إيقاف')}`,
+      partial: () => `<span class="offline-count">نُزّل ${cached} من ${total}</span>${button('offline-start', '▶️ أكمل', 'primary')}${button('offline-remove', '🗑️ احذف')}`,
+      done: () => `<span>✅ منزّل</span>${button('offline-remove', '🗑️ احذف')}`
+    };
+    const error = state === 'partial' && errors.get(id);
+    return `
+      <li class="offline-book${highlightId === id ? ' is-highlighted' : ''}" data-offline-book="${id}" data-state="${state}">
+        <div class="offline-book-name"><strong><span aria-hidden="true">${esc(entry.icon)}</span> ${name}</strong><span>${size} • ${total} صورة</span></div>
+        <div class="offline-book-actions">${views[state]()}</div>
+        ${error ? `<p class="offline-book-error" role="alert">${esc(error)}</p>` : ''}
+      </li>`;
+  }
+
+  async function renderDataStatus() {
+    clearTimeout(statusTimer);
+    const status = el('offlineDataStatus');
+    if (!status || !isOpen('offlineBooksModal')) return;
+    const gradeId = activeGradeId();
+    const grade = GradeRegistry.getById(gradeId);
+    const cache = await global.caches.open(DATA_CACHE_NAME);
+    const files = dataFilesForGrade(gradeId, registry()).concat(QUIZ_BANK);
+    const hits = await Promise.all(files.map((f) => cache.match(f, { ignoreSearch: true })));
+    const saved = hits.every(Boolean);
+    status.textContent = saved
+      ? `✅ دروس ${grade.fullName} وأسئلته محفوظة على جهازك`
+      : `⏳ يجري حفظ دروس ${grade.fullName} وأسئلته`;
+    clearTimeout(statusTimer);
+    if (!saved) statusTimer = setTimeout(renderDataStatus, 2000);
+  }
+
+  async function render() {
+    const list = el('offlineBooksList');
+    const status = el('offlineDataStatus');
+    if (!list || !status || !isOpen('offlineBooksModal')) return;
+    const note = el('offlineBooksNote');
+    const supported = isSupported();
+    if (note) note.classList.toggle('hidden', !supported);
+    if (!supported) {
+      status.textContent = 'هذا المتصفح لا يتيح التنزيل.';
+      list.innerHTML = '';
+      return;
+    }
+    const seq = ++renderSeq;
+    renderDataStatus();
+    const manifest = await loadManifest();
+    const have = await cachedPaths(IMAGES_CACHE_NAME);
+    if (seq !== renderSeq) return;
+    if (!manifest) {
+      list.innerHTML = '<li class="offline-book-error">تعذّر تحميل قائمة الكتب. تأكد من الاتصال ثم أعد فتح النافذة.</li>';
+      return;
+    }
+    const map = records();
+    const gradeId = activeGradeId();
+    const own = registry().filter((s) => (s.gradeId || 'g8') === gradeId);
+    const others = registry().filter((s) => (s.gradeId || 'g8') !== gradeId && (map[s.id] || s.id === highlightId));
+
+    const focused = global.document.activeElement;
+    const focusedRow = focused && list.contains(focused) ? focused.closest('[data-offline-book]') : null;
+    list.innerHTML = own.concat(others)
+      .filter((s) => s.hasScannedPages !== false)
+      .map((s) => rowHtml(s, manifest[s.id], have, map))
+      .join('');
+    if (focusedRow) {
+      const again = list.querySelector(`[data-offline-book="${focusedRow.dataset.offlineBook}"] button`);
+      if (again) again.focus({ preventScroll: true });
+    }
+    if (scrollPending) {
+      scrollPending = false;
+      const row = list.querySelector('.offline-book.is-highlighted');
+      if (row) row.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function open(currId) {
+    highlightId = Number(currId) || null;
+    scrollPending = highlightId !== null;
+    setHidden('offlineBooksModal', false);
+    render();
+  }
+
+  function close() {
+    clearTimeout(statusTimer);
+    setHidden('offlineBooksModal', true);
+  }
+
+  global.OfflineManager = {
+    DATA_CACHE_NAME,
+    IMAGES_CACHE_NAME,
+    dataFilesForGrade,
+    dataFilesForBook,
+    bookImageUrls,
+    formatMB,
+    bookState,
+    init,
+    chooseGrade,
+    closeWelcome,
+    syncDataScope,
+    startDownload,
+    stopDownload,
+    removeBook,
+    open,
+    close
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
