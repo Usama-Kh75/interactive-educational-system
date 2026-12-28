@@ -421,6 +421,16 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   setExpectedAborts([]);
   console.log('✓ Offline 3: book 504 downloaded (97 images) and shown without the server');
 
+  // صور كاملة بلا دروس ليست كتاباً منزّلاً
+  await evaluate(`(async () => {
+    const cache = await caches.open(${JSON.stringify(swMeta.DATA_CACHE_NAME)});
+    for (const req of await cache.keys()) if (req.url.includes('g5_arabic_grammar')) await cache.delete(req);
+  })()`);
+  await openBooks(504);
+  await waitState(504, 'partial');
+  await clickRow(504, 'offline-start');
+  await waitState(504, 'done');
+
   // 4: الإيقاف ثم الإكمال
   await fetch(`${baseUrl}/__test/image-delay?ms=80`);
   await openBooks(10);
@@ -458,6 +468,8 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   await evaluate(`window.confirm = () => true`);
   await openBooks(504);
   await clickRow(504, 'offline-remove');
+  // الصف مقفل أثناء الحذف
+  await evaluate(`window.OfflineManager.startDownload(504)`);
   await waitState(504, 'none');
   const removed = await cachedPages(504);
   const kept = await cachedPages(10);

@@ -14,6 +14,7 @@
   const QUIZ_BANK = './curriculum_chapter_quizzes.js';
   const PARALLEL = 4;
   const OFFLINE_ERROR = 'انقطع الاتصال. ما نُزّل محفوظ، واضغط «أكمل» لاحقاً.';
+  const DATA_ERROR = 'لم تُحفظ دروس الكتاب بعد. اضغط «أكمل».';
   const QUOTA_ERROR = 'امتلأت مساحة التخزين. احذف كتاباً لا تحتاجه ثم أكمل.';
 
   // ---------------------------------------------------------------- دوال خالصة
@@ -46,10 +47,10 @@
   }
 
   // «ناقص» لمن بدأ التنزيل فقط: الصور المخزنة بالتصفح لا تعني أن الطالب طلب الكتاب
-  function bookState({ cached, total, record, active, queued }) {
+  function bookState({ cached, total, dataSaved, record, active, queued }) {
     if (active) return 'downloading';
     if (queued) return 'queued';
-    if (total > 0 && cached === total) return 'done';
+    if (total > 0 && cached === total && dataSaved) return 'done';
     return record ? 'partial' : 'none';
   }
 
@@ -57,6 +58,7 @@
   let initialized = false;
   let active = null;
   const queue = [];
+  const removing = new Set();
   const errors = new Map();
   let highlightId = null;
   let scrollPending = false;
@@ -121,6 +123,10 @@
     return new Set((await cache.keys()).map((req) => new URL(req.url).pathname));
   }
 
+  function hasBookData(entry, dataPaths) {
+    return dataFilesForBook(entry).every((file) => dataPaths.has(absolutePath(file)));
+  }
+
   // ---------------------------------------------------------------- نطاق البيانات
   function syncDataScope() {
     if (!initialized || isOpen('gradeWelcomeModal') || !isSupported()) return;
@@ -183,7 +189,7 @@
 
   function startDownload(currId) {
     const id = Number(currId);
-    if (!isSupported() || !bookEntry(id) || isDownloading(id) || queue.includes(id)) return;
+    if (!isSupported() || !bookEntry(id) || isDownloading(id) || queue.includes(id) || removing.has(id)) return;
     const map = records();
     if (!map[id]) {
       map[id] = { startedAt: new Date().toISOString() };
@@ -205,7 +211,8 @@
       .catch((err) => {
         if (job.controller.signal.aborted) return;
         console.warn('[OfflineManager] Download stopped:', err);
-        errors.set(job.currId, err && err.name === 'QuotaExceededError' ? QUOTA_ERROR : OFFLINE_ERROR);
+        const name = err && err.name;
+        errors.set(job.currId, name === 'QuotaExceededError' ? QUOTA_ERROR : (name === 'DataNotSavedError' ? DATA_ERROR : OFFLINE_ERROR));
       })
       .finally(() => {
         active = null;
@@ -227,6 +234,18 @@
         if (signal.aborted || err.name === 'QuotaExceededError' || attempt === 2) throw err;
       }
     }
+  }
+
+  // عامل الخدمة هو من يحفظ ملفات الدروس، وقد يتأخر أو يفشل بصمت، فنتأكد قبل إعلان الاكتمال
+  async function waitForBookData(entry, signal) {
+    for (let i = 0; i < 40 && !signal.aborted; i++) {
+      if (hasBookData(entry, await cachedPaths(DATA_CACHE_NAME))) return;
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    if (signal.aborted) return;
+    const err = new Error(`Lesson data was not cached for book ${entry.id}`);
+    err.name = 'DataNotSavedError';
+    throw err;
   }
 
   async function runDownload(job) {
@@ -265,6 +284,7 @@
     };
     await Promise.all(Array.from({ length: PARALLEL }, worker));
     if (failure) throw failure;
+    await waitForBookData(entry, signal);
     if (!signal.aborted) notifyDone(entry);
   }
 
@@ -280,7 +300,23 @@
     const id = Number(currId);
     const entry = bookEntry(id);
     if (!entry || !global.confirm(`حذف صور «${entry.shortName}» من جهازك؟ دروس الكتاب لا تُحذف.`)) return;
+    // الصف مقفل حتى ينتهي الحذف، وإلا بدأ «أكمل» تنزيلاً يتخطى صوراً على وشك الحذف
+    if (removing.has(id)) return;
+    removing.add(id);
     stopDownload(id);
+    try {
+      await deleteBookImages(entry);
+    } catch (err) {
+      console.warn('[OfflineManager] Delete failed:', err);
+    } finally {
+      removing.delete(id);
+    }
+    syncDataScope();
+    render();
+  }
+
+  async function deleteBookImages(entry) {
+    const { id } = entry;
     // ننتظر انتهاء الطلبات الجارية كي لا تعيد صورة إلى المخزن بعد الحذف
     if (active && active.currId === id) await active.promise;
     const manifest = await loadManifest();
@@ -291,8 +327,6 @@
     delete map[id];
     saveRecords(map);
     errors.delete(id);
-    syncDataScope();
-    render();
   }
 
   function notifyDone(entry) {
@@ -319,21 +353,24 @@
     if (count) count.textContent = `${job.cached} من ${job.total}`;
   }
 
-  function rowHtml(entry, manifestEntry, have, map) {
+  function rowHtml(entry, manifestEntry, have, dataPaths, map) {
     const id = entry.id;
     const urls = bookImageUrls(entry, manifestEntry);
     const total = urls.length;
     const running = isDownloading(id);
     const cached = running && active.total ? active.cached : urls.filter((u) => have.has(absolutePath(u))).length;
-    const state = bookState({ cached, total, record: map[id], active: running, queued: queue.includes(id) });
+    const state = removing.has(id)
+      ? 'removing'
+      : bookState({ cached, total, dataSaved: hasBookData(entry, dataPaths), record: map[id], active: running, queued: queue.includes(id) });
     const size = formatMB(manifestEntry && manifestEntry.bytes);
     const name = esc(entry.shortName);
     const button = (action, label, tone = 'secondary') => `<button type="button" class="btn btn-${tone} btn-sm" data-action="${action}" data-curr-id="${id}" aria-label="${esc(label)} — ${name}">${esc(label)}</button>`;
     const views = {
+      removing: () => '<span>يجري الحذف…</span>',
       none: () => button('offline-start', `⬇️ نزّل (${size})`, 'primary'),
       queued: () => `<span>في الانتظار</span>${button('offline-stop', 'إلغاء')}`,
       downloading: () => `<progress max="${total}" value="${cached}" aria-label="تقدم تنزيل ${name}"></progress><span class="offline-count">${cached} من ${total}</span>${button('offline-stop', '⏹️ إيقاف')}`,
-      partial: () => `<span class="offline-count">نُزّل ${cached} من ${total}</span>${button('offline-start', '▶️ أكمل', 'primary')}${button('offline-remove', '🗑️ احذف')}`,
+      partial: () => `<span class="offline-count">${cached === total ? 'بقيت دروس الكتاب' : `نُزّل ${cached} من ${total}`}</span>${button('offline-start', '▶️ أكمل', 'primary')}${button('offline-remove', '🗑️ احذف')}`,
       done: () => `<span>✅ منزّل</span>${button('offline-remove', '🗑️ احذف')}`
     };
     const error = state === 'partial' && errors.get(id);
@@ -377,7 +414,7 @@
     const seq = ++renderSeq;
     renderDataStatus();
     const manifest = await loadManifest();
-    const have = await cachedPaths(IMAGES_CACHE_NAME);
+    const [have, dataPaths] = await Promise.all([cachedPaths(IMAGES_CACHE_NAME), cachedPaths(DATA_CACHE_NAME)]);
     if (seq !== renderSeq) return;
     if (!manifest) {
       list.innerHTML = '<li class="offline-book-error">تعذّر تحميل قائمة الكتب. تأكد من الاتصال ثم أعد فتح النافذة.</li>';
@@ -392,7 +429,7 @@
     const focusedRow = focused && list.contains(focused) ? focused.closest('[data-offline-book]') : null;
     list.innerHTML = own.concat(others)
       .filter((s) => s.hasScannedPages !== false)
-      .map((s) => rowHtml(s, manifest[s.id], have, map))
+      .map((s) => rowHtml(s, manifest[s.id], have, dataPaths, map))
       .join('');
     if (focusedRow) {
       const again = list.querySelector(`[data-offline-book="${focusedRow.dataset.offlineBook}"] button`);
