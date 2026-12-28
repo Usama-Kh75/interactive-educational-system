@@ -13,8 +13,6 @@ export const CHAPTER_LIMIT = 50;
 
 // مواد لم تُراجع بدائلها بعد: السقف هو نسبتها الحالية، فلا تزيد. احذف المادة من هنا عند إنجازها.
 const PENDING = {
-  3: { longest: 77.5 },
-  6: { longest: 81.7 },
   7: { longest: 66.7 },
   9: { longest: 75 },
   10: { longest: 68.4 },

@@ -26,12 +26,12 @@ window.CHAPTER_QUIZZES = {
       "questions": [
         {
           "id": 19001,
-          "question": "In the school magazine, what section includes jokes, short funny stories, and riddles?",
+          "question": "Which section of the school magazine has short, funny stories that make readers laugh?",
           "options": [
-            "Jokes (نكات وقصص مضحكة)",
-            "Sports reports",
-            "Interviews",
-            "School news"
+            "Jokes",
+            "Sports",
+            "Puzzles",
+            "Poems"
           ],
           "correct": 0,
           "explanation": "The 'Jokes' section in the school magazine contains short, funny stories and humour (Page 4).",
@@ -44,10 +44,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19002,
           "question": "Which punctuation mark shows possession for singular nouns, as in 'The teacher... bag is on the desk'?",
           "options": [
-            "Apostrophe s ('s)",
-            "s apostrophe (s')",
-            "A comma (,)",
-            "A hyphen (-)"
+            "Apostrophe + s",
+            "s + apostrophe",
+            "Comma + s",
+            "Hyphen + s"
           ],
           "correct": 0,
           "explanation": "We add ('s) to singular nouns to show possession: The teacher's bag, the boy's coat (SB Page 4, AB Page 5).",
@@ -60,10 +60,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19003,
           "question": "Where do we place the apostrophe when plural nouns end in 's', as in 'The girls... school is nearby'?",
           "options": [
-            "After the final s (girls')",
-            "Before the s ('s)",
-            "Inside the word",
-            "No apostrophe is needed"
+            "After the final s",
+            "Before the final s",
+            "After an added es",
+            "Before the first s"
           ],
           "correct": 0,
           "explanation": "For regular plural nouns ending in -s, we only add an apostrophe after the s: girls' school, boys' bags (SB Page 4, AB Page 5).",
@@ -94,8 +94,8 @@ window.CHAPTER_QUIZZES = {
           "options": [
             "since",
             "for",
-            "from",
-            "at"
+            "ago",
+            "by"
           ],
           "correct": 0,
           "explanation": "We use 'since' with a fixed point in time: since 2018, since Monday, since 8 o'clock (Page 7).",
@@ -110,8 +110,8 @@ window.CHAPTER_QUIZZES = {
           "options": [
             "should / shouldn't",
             "must / mustn't",
-            "will / won't",
-            "shall"
+            "have to / don't have to",
+            "can / can't"
           ],
           "correct": 0,
           "explanation": "We use 'should' and 'shouldn't' followed by a base verb to give advice: 'You should do your homework' (Pages 8 & 17).",
@@ -124,10 +124,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19007,
           "question": "What verb form follows verbs of feeling and preference like (enjoy, like, hate, love)?",
           "options": [
-            "Verb + -ing (gerund)",
-            "Base infinitive without to",
-            "Past participle (V3)",
-            "Past simple verb"
+            "Verb + -ing",
+            "Verb + -ed",
+            "Bare infinitive",
+            "Past participle"
           ],
           "correct": 0,
           "explanation": "Verbs like enjoy, like, love, and hate are followed by a verb with -ing: 'I enjoy writing poetry' (Page 7).",
@@ -140,10 +140,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19008,
           "question": "What is the meaning of the adjective 'embarrassed' in Unit 1 Lesson 7?",
           "options": [
-            "Feeling shy, awkward, or uncomfortable because of a silly mistake",
-            "Extremely angry and violent",
-            "Very hungry and thirsty",
-            "Excited about a holiday"
+            "Feeling shy or uncomfortable after making a silly mistake",
+            "Feeling very angry after losing something important",
+            "Feeling worried before a very difficult examination",
+            "Feeling very excited before a holiday with friends"
           ],
           "correct": 0,
           "explanation": "'Embarrassed' means feeling self-conscious, shy, or uncomfortable in front of others after an awkward mistake (Page 10).",
@@ -156,10 +156,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19009,
           "question": "In Jad and Johnny's Story Time in London, what famous clock tower did they visit?",
           "options": [
-            "Big Ben (Elizabeth Tower)",
-            "The Eiffel Tower",
-            "The Leaning Tower of Pisa",
-            "The Empire State Building"
+            "Big Ben",
+            "Tower Bridge",
+            "The London Eye",
+            "Nelson's Column"
           ],
           "correct": 0,
           "explanation": "Jad and Johnny visited Big Ben and the Houses of Parliament on their London sightseeing tour (Page 14).",
@@ -172,10 +172,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19010,
           "question": "What is an 'interview' in journalism?",
           "options": [
-            "A meeting where a reporter asks someone questions about their life, work, or opinions",
-            "A formal grammar test",
-            "A printed advertisement for food",
-            "A list of spelling rules"
+            "A meeting where a reporter asks a person some questions",
+            "A report where a reporter describes a match he saw",
+            "A letter where a reader asks an expert for advice",
+            "A meeting where a teacher gives a class a test"
           ],
           "correct": 0,
           "explanation": "An interview is a meeting where someone is asked questions to gather information for an article or broadcast (Page 6).",
@@ -195,10 +195,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19101,
           "question": "According to the advice in 'Keep Fit', what kind of exercise is recommended to stay healthy?",
           "options": [
-            "Regular exercise like swimming, cycling, running, and playing football",
-            "Sitting on the sofa watching television all day",
-            "Playing video games for eight hours",
-            "Sleeping after every meal"
+            "Regular exercise such as swimming or cycling",
+            "Very hard exercise for one day every month",
+            "Short exercise only during the summer holiday",
+            "Heavy weight lifting immediately after meals"
           ],
           "correct": 0,
           "explanation": "Taking regular exercise keeps the heart strong, helps you stay fit, and prevents becoming breathless easily (Page 17).",
@@ -227,10 +227,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19103,
           "question": "Which quantifier is used with UNCOUNTABLE nouns to mean an excessive amount?",
           "options": [
-            "too much (e.g., too much sugar / salt)",
+            "too much",
             "too many",
-            "a few",
-            "many"
+            "too few",
+            "a lot of"
           ],
           "correct": 0,
           "explanation": "We use 'too much' with uncountable nouns (sugar, fat, salt) and 'too many' with countable plural nouns (crisps, sweets) (Page 18).",
@@ -243,10 +243,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19104,
           "question": "Complete the sentence: 'There are _____ apples in the basket, so we need to buy some more.'",
           "options": [
-            "a few (with countable plural nouns)",
+            "a few",
             "a little",
             "much",
-            "too much"
+            "a bit of"
           ],
           "correct": 0,
           "explanation": "We use 'a few' with countable plural nouns (apples, biscuits) to express a small number (Page 18).",
@@ -307,10 +307,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19108,
           "question": "In Jalal's story, why was his younger brother Ibrahim crying and suffering from severe abdominal pain?",
           "options": [
-            "He had acute appendicitis and needed an urgent operation at the hospital",
-            "He was just pretending to get sweets",
-            "He had fallen off his bicycle",
-            "He had lost his school bag"
+            "He had appendicitis and needed an urgent operation",
+            "He had food poisoning and needed some medicine",
+            "He had broken a rib after falling off his bicycle",
+            "He had a bad toothache and needed a dentist"
           ],
           "correct": 0,
           "explanation": "Ibrahim had appendicitis; the doctor warned Jalal that the appendix could have burst without immediate surgery (Page 21).",
@@ -323,10 +323,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19109,
           "question": "What is a 'limerick' in English literature?",
           "options": [
-            "A short, funny five-line poem with an AABBA rhyming scheme",
-            "A long newspaper report about football",
-            "A formal letter of complaint",
-            "A medical recipe"
+            "A funny five-line poem with an AABBA rhyme",
+            "A funny four-line poem with an AABB rhyme",
+            "A sad fourteen-line poem with an ABAB rhyme",
+            "A short five-line poem with no rhyme at all"
           ],
           "correct": 0,
           "explanation": "A limerick is a humorous five-line poem with a distinctive rhythm and AABBA rhyme pattern (Page 24).",
@@ -340,9 +340,9 @@ window.CHAPTER_QUIZZES = {
           "question": "Which modal phrase expresses strong obligation and necessity in English?",
           "options": [
             "have to / has to",
-            "might",
-            "could",
-            "would"
+            "may / might",
+            "can / could",
+            "would / would like to"
           ],
           "correct": 0,
           "explanation": "'Have to' expresses objective necessity or obligation, as in Jameel's sentence on SB Page 20: 'He gave me some drops. I have to put them in twice a day.'",
@@ -362,7 +362,7 @@ window.CHAPTER_QUIZZES = {
           "id": 19201,
           "question": "Which verb is used with team sports and ball games like (football, basketball, tennis)?",
           "options": [
-            "play (e.g., play football, play tennis)",
+            "play",
             "do",
             "go",
             "make"
@@ -378,10 +378,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19202,
           "question": "Which verb is used with individual activities and martial arts like (judo, karate, gymnastics)?",
           "options": [
-            "do (e.g., do judo, do gymnastics)",
+            "do",
             "play",
             "go",
-            "watch"
+            "make"
           ],
           "correct": 0,
           "explanation": "We use 'do' for martial arts and non-team recreational exercises: do karate, do judo, do athletics (Page 28).",
@@ -394,10 +394,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19203,
           "question": "Which verb is used with sports and outdoor activities ending in '-ing' like (swimming, cycling, running)?",
           "options": [
-            "go (e.g., go swimming, go horse riding)",
+            "go",
             "play",
             "do",
-            "run"
+            "take"
           ],
           "correct": 0,
           "explanation": "We use 'go' with activities that end in -ing: go swimming, go fishing, go climbing (Page 28).",
@@ -408,12 +408,12 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 19204,
-          "question": "How do we form the structure used to describe a past habit that is no longer true in the present?",
+          "question": "Which structure describes a past habit that is no longer true now?",
           "options": [
-            "used to + base verb (e.g., I used to play tennis, but now I don't)",
+            "used to + base verb",
             "use to + verb-ing",
-            "was used + past participle",
-            "am using to"
+            "am used to + verb",
+            "was use + verb-ed"
           ],
           "correct": 0,
           "explanation": "'Used to' + infinitive describes actions or states in the past that have changed in the present (Page 34).",
@@ -426,10 +426,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19205,
           "question": "What is the negative form of 'used to' in past habitual sentences?",
           "options": [
-            "didn't use to + base verb",
-            "used not to",
-            "didn't used to",
-            "never use to"
+            "didn't use to + verb",
+            "not used to + verb",
+            "don't use to + verb",
+            "didn't use + verb"
           ],
           "correct": 0,
           "explanation": "The negative is 'didn't use to' (with 'use' in the base form because of 'didn't'): 'He didn't use to like sports' (Page 34).",
@@ -442,10 +442,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19206,
           "question": "How are regular adverbs of manner formed from adjectives in English?",
           "options": [
-            "By adding -ly to the adjective (e.g., quick -> quickly, careful -> carefully)",
+            "By adding -ly",
             "By adding -er",
             "By adding -ing",
-            "By doubling the first consonant"
+            "By adding -ness"
           ],
           "correct": 0,
           "explanation": "Most adverbs of manner are formed by adding -ly to adjectives: slow -> slowly, quiet -> quietly (Page 114).",
@@ -459,10 +459,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19207,
           "question": "What is the irregular adverb form of the adjective 'good'?",
           "options": [
-            "well (e.g., She plays the piano very well)",
+            "well",
             "goodly",
-            "betterly",
-            "good"
+            "better",
+            "best"
           ],
           "correct": 0,
           "explanation": "The adverb form of 'good' is 'well': 'He speaks English well' (Page 114).",
@@ -476,13 +476,13 @@ window.CHAPTER_QUIZZES = {
           "id": 19208,
           "question": "Where did the ancient Olympic Games originate thousands of years ago?",
           "options": [
-            "Ancient Greece (Olympia)",
-            "Ancient Egypt",
-            "The Roman Empire in Italy",
-            "Great Britain"
+            "Greece",
+            "Egypt",
+            "Italy",
+            "England"
           ],
           "correct": 0,
-          "explanation": "The old Olympic Games took place in ancient Greece around 2,000 years ago (historically 776 BC) (Page 32).",
+          "explanation": "The old Olympic Games took place in ancient Greece thousands of years ago; the first recorded Games were in 776 BC (Page 32).",
           "difficulty": "easy",
           "lessonId": 287,
           "topic": "Lesson 5: The Olympic Games (الألعاب الأولمبية: التاريخ والميثاق والميداليات)",
@@ -508,10 +508,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19210,
           "question": "In Jad and Johnny's Story Time in Unit 3, what major sporting event in Munich did they attend?",
           "options": [
-            "A big football match (Bayern Munich vs Real Madrid)",
+            "A football match",
             "A basketball final",
-            "A horse racing derby",
-            "An archery tournament"
+            "A horse race",
+            "A boxing fight"
           ],
           "correct": 0,
           "explanation": "Jad and Johnny attended an exciting football match at the Allianz Arena in Munich (Page 38).",
@@ -531,10 +531,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19301,
           "question": "When listening to English speakers to take notes, what should a student do?",
           "options": [
-            "Write down key content words and numbers, and use clear abbreviations",
-            "Try to write down everything word-for-word",
-            "Close your eyes and write nothing",
-            "Translate every word into another language first"
+            "Write the key words and numbers using abbreviations",
+            "Write every word exactly as the speaker says it",
+            "Copy complete sentences and skip all the numbers",
+            "Write only the first word of each sentence"
           ],
           "correct": 0,
           "explanation": "Effective note-taking strategy involves capturing key content words, figures, and standard abbreviations (Page 43).",
@@ -547,10 +547,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19302,
           "question": "What is the best reading strategy when you need to find a specific phone number or date in a text?",
           "options": [
-            "Scanning (moving your eyes quickly to spot specific information)",
-            "Skimming for general gist",
-            "Reading aloud word by word",
-            "Memorising the whole article"
+            "Scanning",
+            "Skimming",
+            "Reading aloud",
+            "Memorising"
           ],
           "correct": 0,
           "explanation": "Scanning is reading quickly to search for specific items such as names, dates, numbers, or key facts (Page 44).",
@@ -563,10 +563,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19303,
           "question": "What reading strategy is used to get the general overall idea (gist) of a paragraph quickly?",
           "options": [
-            "Skimming (reading headings, topic sentences, and fast glance)",
-            "Proofreading for spelling errors",
-            "Intensive linguistic analysis",
-            "Reciting line by line"
+            "Skimming",
+            "Scanning",
+            "Proofreading",
+            "Reading aloud"
           ],
           "correct": 0,
           "explanation": "Skimming involves quickly reading the heading, introductory sentence, and conclusion to identify the main idea (Page 44).",
@@ -579,10 +579,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19304,
           "question": "What is a 'topic sentence' in an English paragraph?",
           "options": [
-            "The main sentence that states the central controlling idea of the paragraph",
-            "The last sentence of the essay",
-            "A question written by the examiner",
-            "A list of new vocabulary words"
+            "The sentence that states the main idea",
+            "The sentence that adds a small detail",
+            "The sentence that repeats an example",
+            "The sentence that asks for an opinion"
           ],
           "correct": 0,
           "explanation": "The topic sentence introduces the main topic and directs the development of the paragraph (Page 46).",
@@ -612,9 +612,9 @@ window.CHAPTER_QUIZZES = {
           "question": "Which of the following sentences has correct punctuation and capitalization?",
           "options": [
             "Ali lives in Baghdad, and he loves learning English.",
-            "ali lives in baghdad and he loves learning english",
-            "Ali lives in baghdad, And he Loves learning English.",
-            "ali Lives In Baghdad."
+            "Ali lives in baghdad, and he loves learning English.",
+            "Ali lives in Baghdad, and He loves learning English.",
+            "Ali lives in Baghdad, and he loves learning english."
           ],
           "correct": 0,
           "explanation": "Proper nouns (Ali, Baghdad, English) must be capitalized, and the sentence begins with a capital and ends with a full stop (Page 46).",
@@ -625,12 +625,12 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 19307,
-          "question": "Which reading tip suggests looking at the title first and asking what you already know about the topic?",
+          "question": "Which reading tip helps you use what you already know about a topic?",
           "options": [
-            "Before you read (Reading tip 2)",
-            "Listening tip 1",
-            "Writing tip 8",
-            "Dictionary tip 6"
+            "Look at the title before you start reading",
+            "Read every new word aloud twice",
+            "Look up each word in the dictionary",
+            "Copy the last paragraph into your notes"
           ],
           "correct": 0,
           "explanation": "Reading tip 2 advises looking at the title before reading to activate background knowledge (Page 44).",
@@ -643,10 +643,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19308,
           "question": "What is the synonym of 'exhausted'?",
           "options": [
-            "extremely tired",
-            "very energetic",
-            "full of food",
-            "angry"
+            "very tired",
+            "very hungry",
+            "very angry",
+            "very excited"
           ],
           "correct": 0,
           "explanation": "'Exhausted' means completely worn out or extremely tired after hard physical work or lack of sleep (Page 45).",
@@ -660,9 +660,9 @@ window.CHAPTER_QUIZZES = {
           "question": "Choose the correct sentence showing possession for more than one boy:",
           "options": [
             "The boys' bicycles are parked in the school yard.",
-            "The boy's bicycles are parked.",
-            "The boys's bicycles are parked.",
-            "The boy bicycles are parked."
+            "The boy's bicycles are parked in the school yard.",
+            "The boys's bicycles are parked in the school yard.",
+            "The boys bicycles are parked in the school yard."
           ],
           "correct": 0,
           "explanation": "Plural noun ending in -s takes an apostrophe at the end: boys' bicycles (Pages 4 & 110).",
@@ -676,10 +676,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19310,
           "question": "What intonation pattern is typical for Yes/No questions in English?",
           "options": [
-            "Rising intonation at the end of the question",
-            "Falling intonation at the end",
-            "Monotone flat intonation",
-            "Whispering"
+            "Rising at the end",
+            "Falling at the end",
+            "Flat all the way",
+            "Rising on the first word only"
           ],
           "correct": 0,
           "explanation": "Yes/No questions typically have a rising pitch at the end: 'Are you ready? ↗' (Page 45).",
@@ -699,10 +699,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19401,
           "question": "How did people send urgent messages across long distances in ancient times before modern technology?",
           "options": [
-            "By smoke signals, beating drums, carrier pigeons, and horseback riders",
-            "By sending text messages via mobile phones",
-            "By browsing the world wide web",
-            "By satellite television"
+            "By smoke signals, drums and carrier pigeons",
+            "By telephone lines, radios and telegrams",
+            "By newspapers, posters and magazines",
+            "By steam trains, motor cars and aeroplanes"
           ],
           "correct": 0,
           "explanation": "Ancient methods included carrier pigeons, smoke beacons, drum codes, and horse messengers (Page 47).",
@@ -715,7 +715,7 @@ window.CHAPTER_QUIZZES = {
           "id": 19402,
           "question": "Who invented the telephone in 1876, revolutionizing voice communication worldwide?",
           "options": [
-            "Alexander Graham Bell",
+            "Alexander Bell",
             "Thomas Edison",
             "Guglielmo Marconi",
             "John Baird"
@@ -747,10 +747,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19404,
           "question": "What is the passive voice structure in the present simple tense?",
           "options": [
-            "Object + is / are / am + Past Participle (V3)",
-            "Subject + verb + object",
-            "Object + will + be",
-            "Object + was / were + ing"
+            "Object + is / are / am + past participle",
+            "Object + was / were + past participle",
+            "Object + has / have + past participle",
+            "Object + is / are / am + verb-ing"
           ],
           "correct": 0,
           "explanation": "Present simple passive: is / are + past participle: 'Newspapers are printed every morning' (Page 51).",
@@ -764,9 +764,9 @@ window.CHAPTER_QUIZZES = {
           "question": "Transform into the passive voice: 'The reporter writes the article in Cairo.'",
           "options": [
             "The article is written in Cairo by the reporter.",
-            "The article was written in Cairo.",
-            "The article writes by the reporter.",
-            "The reporter is written by the article."
+            "The article was written in Cairo by the reporter.",
+            "The article is wrote in Cairo by the reporter.",
+            "The article is writing in Cairo by the reporter."
           ],
           "correct": 0,
           "explanation": "Present simple passive: The article (singular) + is + written (past participle) + in Cairo (Pages 50–51).",
@@ -779,10 +779,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19406,
           "question": "What is the passive voice structure in the past simple tense?",
           "options": [
-            "Object + was / were + Past Participle (V3)",
-            "Object + is / are + V3",
-            "Object + had + been",
-            "Object + would be + V3"
+            "Object + was / were + past participle",
+            "Object + is / are + past participle",
+            "Object + has / have been + past participle",
+            "Object + was / were + verb-ing"
           ],
           "correct": 0,
           "explanation": "Past simple passive: was / were + past participle: 'The television was invented by Baird' (Page 52).",
@@ -812,8 +812,8 @@ window.CHAPTER_QUIZZES = {
           "question": "Which reference book should you use if you want to look up the capital of Madagascar?",
           "options": [
             "An atlas",
-            "A storybook",
-            "A comic magazine",
+            "A diary",
+            "A dictionary",
             "A telephone directory"
           ],
           "correct": 0,
@@ -827,10 +827,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19409,
           "question": "What is the modern international network of connected computers that allows global information sharing?",
           "options": [
-            "The Internet (World Wide Web)",
-            "The postal telegraph",
-            "The fax machine",
-            "The radio antenna"
+            "The Internet",
+            "The telegraph",
+            "The telephone",
+            "Satellite TV"
           ],
           "correct": 0,
           "explanation": "The Internet connects millions of digital devices globally to exchange data and websites (Pages 48 & 58).",
@@ -843,7 +843,7 @@ window.CHAPTER_QUIZZES = {
           "id": 19410,
           "question": "Which of the following is an irregular past participle (V3) form?",
           "options": [
-            "spoken (from speak)",
+            "spoken",
             "walked",
             "opened",
             "cleaned"
@@ -867,10 +867,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19501,
           "question": "What is the job of an 'architect'?",
           "options": [
-            "A professional who designs buildings and oversees their construction",
-            "A person who puts out fires",
-            "A doctor who operates on eyes",
-            "Someone who flies aeroplanes"
+            "A person who plans and designs new buildings",
+            "A person who paints and decorates houses",
+            "A person who repairs pipes in buildings",
+            "A person who buys and sells buildings"
           ],
           "correct": 0,
           "explanation": "An architect plans, designs, and supervises the construction of buildings and architectural structures (Page 60).",
@@ -885,9 +885,9 @@ window.CHAPTER_QUIZZES = {
           "question": "What does a 'veterinarian' (vet) do?",
           "options": [
             "Treats sick and injured animals",
-            "Fixes car engines in a garage",
-            "Repairs broken pipes and water tanks",
-            "Teaches students at university"
+            "Looks after animals at a zoo",
+            "Studies the life of wild animals",
+            "Feeds and sells animals on a farm"
           ],
           "correct": 0,
           "explanation": "A vet is an animal doctor who provides medical treatment to sick and hurt animals (Unit 6 Jobs Vocabulary / AB Page 96).",
@@ -900,10 +900,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19503,
           "question": "Which relative pronoun is used to refer to people in defining relative clauses?",
           "options": [
-            "who (e.g., The teacher who taught us is very kind)",
+            "who",
             "which",
-            "where",
-            "when"
+            "what",
+            "where"
           ],
           "correct": 0,
           "explanation": "We use 'who' for people: 'A pilot is a person who flies planes' (Page 60).",
@@ -916,10 +916,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19504,
           "question": "According to Page 65, what is Firas going to do after passing his final school exam?",
           "options": [
-            "He is going to go to university to study animals and become a zoologist.",
-            "He is going to work in a hospital as a doctor.",
-            "He is going to become a pilot and fly aeroplanes.",
-            "He is going to open a restaurant."
+            "Study animals at university to be a zoologist",
+            "Study medicine at university to be a doctor",
+            "Study engineering at university to be an engineer",
+            "Work at a zoo and learn to be a zoo keeper"
           ],
           "correct": 0,
           "explanation": "SB Page 65 states about Firas: 'If he passes, he is going to go to university to study animals. He wants to be a zoologist.'",
@@ -932,10 +932,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19505,
           "question": "In 'Jad and Johnny – The Alps' (Page 70), why did Johnny ski down the dangerous black route?",
           "options": [
-            "He mistakenly thought Tom had said the black routes were easy.",
-            "He wanted to take photographs from the top of the trees.",
-            "Jad told him to take the black route to win a race.",
-            "The ski lift carried him straight onto the black route."
+            "He thought Tom had said the black routes were easy",
+            "He wanted to show Jad he could ski a black route",
+            "He followed Tom, who had gone down it before him",
+            "He could not stop and slid onto it by accident"
           ],
           "correct": 0,
           "explanation": "On SB Page 70, Johnny saw a blue route and a black route and thought: 'I think Tom said the black routes are easy,' so he went down the steep hill by mistake.",
@@ -948,10 +948,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19506,
           "question": "How do we express future plans and firm intentions when a decision has already been made?",
           "options": [
-            "be going to + base verb (e.g., I am going to study medicine next year)",
-            "will + past verb",
-            "used to + verb",
-            "would have"
+            "be going to + base verb",
+            "used to + base verb",
+            "be going to + verb-ing",
+            "would have + past participle"
           ],
           "correct": 0,
           "explanation": "'Be going to' expresses prior intentions and planned future actions (Pages 65 & 117).",
@@ -964,10 +964,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19507,
           "question": "When is 'will' used for future actions instead of 'going to'?",
           "options": [
-            "For instant decisions made at the moment of speaking, offers, and general predictions",
-            "For plans arranged three weeks ago",
-            "For past habits",
-            "For actions happening right now"
+            "For decisions made at the moment of speaking",
+            "For plans that were arranged some weeks ago",
+            "For habits that we had a long time in the past",
+            "For actions that are happening at this moment"
           ],
           "correct": 0,
           "explanation": "'Will' is used for spontaneous decisions ('The phone is ringing, I'll answer it') and promises (Pages 65 & 72).",
@@ -980,10 +980,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19508,
           "question": "What is a 'mechanic' responsible for?",
           "options": [
-            "Repairing car engines, brakes, and motor vehicles in a workshop",
-            "Designing high-rise towers",
-            "Serving meals in a restaurant",
-            "Writing newspaper articles"
+            "Repairing car engines and brakes",
+            "Driving buses and large lorries",
+            "Selling new cars and spare parts",
+            "Building roads and large bridges"
           ],
           "correct": 0,
           "explanation": "A mechanic diagnoses and repairs vehicles and mechanical equipment (Page 60).",
@@ -996,10 +996,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19509,
           "question": "What qualities are essential for a good firefighter?",
           "options": [
-            "Bravery, physical fitness, and calm quick thinking under pressure",
-            "Being afraid of heat and smoke",
-            "Slow reaction times",
-            "Poor physical health"
+            "Courage, fitness and calm clear thinking",
+            "Strength, anger and careless speed",
+            "Courage, slowness and poor fitness",
+            "Patience, neat writing and drawing"
           ],
           "correct": 0,
           "explanation": "Firefighting demands physical stamina, courage, teamwork, and quick decision-making (SB Pages 60 & 62, AB Pages 88–89).",
@@ -1035,10 +1035,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19601,
           "question": "What is meant by an 'endangered species' in environmental science?",
           "options": [
-            "A species of animal or plant that is at serious risk of extinction if not protected",
-            "An animal that lives in houses",
-            "A very common insect found everywhere",
-            "A domestic farm animal"
+            "A kind of animal or plant that may soon die out completely",
+            "A kind of animal or plant that lives only in zoos",
+            "A kind of animal that hunts and kills other animals",
+            "A kind of animal that travels far every winter"
           ],
           "correct": 0,
           "explanation": "Endangered species face high threats of dying out completely due to hunting, pollution, and habitat loss (Page 73).",
@@ -1051,10 +1051,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19602,
           "question": "Why is the golden toad in danger of disappearing according to Unit 7 Lesson 3?",
           "options": [
-            "Because people are draining water from the wetlands where it lives",
-            "Because it is hunted for its long horns",
-            "Because it lives on Arctic sea ice",
-            "Because it eats only bamboo"
+            "People are draining water from the wetlands where it lives",
+            "People are hunting it for its golden skin",
+            "People are cutting down the forests around it",
+            "Factories are putting chemicals into its water"
           ],
           "correct": 0,
           "explanation": "Student's Book Page 73 states that people are draining water from the places where golden toads live; when the water goes completely, the golden toad will disappear (Page 73).",
@@ -1067,10 +1067,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19603,
           "question": "What is the grammatical structure of the First Conditional in English?",
           "options": [
-            "If + Present Simple, will / won't + Base Verb",
-            "If + Past Simple, would + Base Verb",
-            "If + Past Perfect, would have + V3",
-            "If + Future, Present"
+            "If + present simple, will + base verb",
+            "If + past simple, would + base verb",
+            "If + past perfect, would have + V3",
+            "If + will + base verb, present simple"
           ],
           "correct": 0,
           "explanation": "First conditional expresses real and probable future conditions: 'If it rains tomorrow, we will stay at home' (Page 76).",
@@ -1099,10 +1099,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19605,
           "question": "Which tense combination is used when a short past action interrupts a longer ongoing past action?",
           "options": [
-            "Past Continuous (was / were + -ing) interrupted by Past Simple",
-            "Present Perfect and Future",
-            "Past Simple and Past Simple only",
-            "Present Continuous and Past"
+            "Past continuous and past simple",
+            "Present perfect and past simple",
+            "Past simple and past simple",
+            "Present continuous and past simple"
           ],
           "correct": 0,
           "explanation": "While I was walking in the park (long action), I found a lost wallet (short interruption) (Pages 10 & 89).",
@@ -1117,12 +1117,12 @@ window.CHAPTER_QUIZZES = {
           "question": "Choose the correct sentence: 'While Noor _____ dinner, the telephone rang.'",
           "options": [
             "was cooking",
-            "cooked",
-            "cooks",
-            "has cooked"
+            "is cooking",
+            "has been cooking",
+            "cooks"
           ],
           "correct": 0,
-          "explanation": "'While' is followed by the Past Continuous (was cooking) for the background action in progress (Pages 10 & 89).",
+          "explanation": "We use the past continuous (was cooking) after 'while' for a longer action that was in progress when a short one happened (rang) (Pages 10 & 89).",
           "difficulty": "medium",
           "chapterOnly": true,
           "lessonId": null,
@@ -1133,10 +1133,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19607,
           "question": "What is 'deforestation' and how does it harm our planet?",
           "options": [
-            "The large-scale clearing and destruction of forests, which accelerates climate change and destroys biodiversity",
-            "Planting new trees in cities",
-            "Cleaning rubbish from beaches",
-            "Conserving fresh water"
+            "Cutting down forests, which destroys animals' homes",
+            "Burning waste in forests, which pollutes the rivers",
+            "Planting too many trees, which uses up all the water",
+            "Hunting forest animals, which breaks food chains"
           ],
           "correct": 0,
           "explanation": "Deforestation destroys animal habitats and increases atmospheric CO2, causing severe global warming (Page 71).",
@@ -1149,10 +1149,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19608,
           "question": "What natural adaptation helps polar bears survive in the freezing Arctic snow?",
           "options": [
-            "Thick white fur for camouflage, dense waterproof undercoat, and a heavy layer of fat (blubber)",
-            "Light brown skin and thin hair",
-            "Living underwater permanently",
-            "Migrating to tropical jungles in winter"
+            "Thick white fur and a thick layer of fat",
+            "Thick brown fur and long thin legs",
+            "Thin white fur and very large ears to lose heat",
+            "Smooth grey skin and a wide flat tail"
           ],
           "correct": 0,
           "explanation": "Polar bears have thick insulative fat and fur that keep them warm and camouflage them against white ice (Page 73).",
@@ -1165,10 +1165,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19609,
           "question": "What does 'recycling' mean?",
           "options": [
-            "Processing used materials (like glass, paper, and plastic) so they can be manufactured into new products",
-            "Throwing rubbish into rivers",
-            "Burning plastic in backyards",
-            "Buying single-use items"
+            "Treating used materials to make new products",
+            "Throwing used materials into holes in the ground",
+            "Burning used materials to get rid of them",
+            "Using the same bag or bottle again and again"
           ],
           "correct": 0,
           "explanation": "Recycling reduces waste, saves raw resources, and protects the environment from toxic pollution (Pages 82–85).",
@@ -1181,10 +1181,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19610,
           "question": "Complete the sentence: 'If you _____ hard for your examinations, you will pass with high marks.'",
           "options": [
-            "study (present simple)",
+            "study",
+            "studies",
             "will study",
-            "studied",
-            "studying"
+            "studied"
           ],
           "correct": 0,
           "explanation": "In the if-clause of the First Conditional, we use the Present Simple (study) without 'will' (Page 76).",
@@ -1204,10 +1204,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19701,
           "question": "In the reading aloud strategy in Unit 8, how should a proficient student read aloud in English?",
           "options": [
-            "In connected thought groups of words, keeping the eyes moving ahead of the voice",
-            "Stopping after every single word to take a breath",
-            "Rushing as fast as possible without pauses",
-            "Focusing only on spelling individual letters"
+            "In groups of words, keeping the eyes ahead of the voice",
+            "One word at a time, stopping to breathe after each one",
+            "As fast as you can, without stopping at full stops",
+            "Letter by letter, so that every sound is very clear"
           ],
           "correct": 0,
           "explanation": "Good oral reading involves phrasing words in natural thought chunks and looking ahead to maintain flow (Page 87).",
@@ -1220,10 +1220,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19702,
           "question": "When applying for an advertised job over the telephone, which opening is polite and professional?",
           "options": [
-            "'Hello, my name is Tariq. I am calling about your job advertisement in yesterday's paper.'",
-            "'Hey, give me the job.'",
-            "'Who is speaking? Why do you want workers?'",
-            "'Tell me your salary immediately.'"
+            "'Hello, I'm Tariq. I'm calling about your job advertisement.'",
+            "'Hello, who are you? Tell me all about the job that you have.'",
+            "'Hi, it's me. I saw your paper and I want to start the job now.'",
+            "'Good morning. How much money will you pay me every month?'"
           ],
           "correct": 0,
           "explanation": "Polite telephone etiquette requires greeting the listener, stating your full name, and clearly explaining the purpose of your call (Page 87).",
@@ -1236,10 +1236,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19703,
           "question": "What mistake did Susan make when she attempted to telephone Liz at 6 o'clock (Page 86)?",
           "options": [
-            "She wrote down the incorrect phone number (432147 instead of the true digits)",
-            "She dialled before waking up",
-            "She called London instead of Baghdad",
-            "She forgot her own name"
+            "She wrote down the wrong phone number",
+            "She telephoned too early in the morning",
+            "She forgot to say who was calling",
+            "She called Liz at her old office number"
           ],
           "correct": 0,
           "explanation": "Susan had noted down the wrong telephone number, so a stranger answered the call (Page 86).",
@@ -1252,10 +1252,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19704,
           "question": "What mistake did Jalal make when he took a taxi in England late at night (Page 86)?",
           "options": [
-            "He gave the taxi driver the wrong street suffix (West Street instead of West Road/Drive)",
-            "He lost his passport at the airport",
-            "He forgot to pay the taxi driver",
-            "He took a train instead"
+            "He wrote down the address wrongly",
+            "He left the address at the airport",
+            "He forgot to take money for the taxi",
+            "He went there on the wrong day"
           ],
           "correct": 0,
           "explanation": "Jalal had written down the wrong street address, so he was stranded outside a dark house (Page 86).",
@@ -1268,10 +1268,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19705,
           "question": "Why did Jane Smith miss her important job interview with Miss Brown (Page 86)?",
           "options": [
-            "She wrote the wrong day in her diary, arriving a day after the interview had taken place",
-            "She arrived four hours late because of traffic",
-            "The company had moved to another city",
-            "She decided not to work"
+            "She wrote down the wrong day for it in her diary",
+            "She went to the office of another company",
+            "She was held up in heavy traffic for hours",
+            "She forgot to telephone and say she was coming"
           ],
           "correct": 0,
           "explanation": "Jane had noted the interview on the wrong calendar day, missing her appointment completely (Page 86).",
@@ -1286,9 +1286,9 @@ window.CHAPTER_QUIZZES = {
           "question": "Choose the correct passive voice sentence in the present tense:",
           "options": [
             "Arabic and English are taught in Iraqi schools.",
-            "Arabic and English is taught.",
-            "Schools are taught Arabic.",
-            "Teachers are teaches English."
+            "Arabic and English is taught in Iraqi schools.",
+            "Arabic and English are teach in Iraqi schools.",
+            "Arabic and English are teaching in Iraqi schools."
           ],
           "correct": 0,
           "explanation": "'Arabic and English' is a compound plural subject, requiring 'are + taught (past participle)' (AB Page 127 / Unit 5).",
@@ -1337,9 +1337,9 @@ window.CHAPTER_QUIZZES = {
           "question": "Change to past passive: 'The famous author wrote three novels in 1995.'",
           "options": [
             "Three novels were written in 1995 by the famous author.",
-            "Three novels was written.",
-            "Three novels are written.",
-            "The author was wrote novels."
+            "Three novels was written in 1995 by the famous author.",
+            "Three novels have been written in 1995 by the famous author.",
+            "Three novels were wrote in 1995 by the famous author."
           ],
           "correct": 0,
           "explanation": "Plural object 'Three novels' takes 'were + written' in the past simple passive (AB Page 127 / Unit 5).",
@@ -1352,10 +1352,10 @@ window.CHAPTER_QUIZZES = {
           "id": 19710,
           "question": "In the cumulative memory speaking game 'Going on holiday', what is the linguistic objective?",
           "options": [
-            "Practising sequential memory, listing intonation, and expanding active travel vocabulary",
-            "Translating words into Latin",
-            "Shouting as loudly as possible",
-            "Writing a 1000-word essay"
+            "Practising memory, list intonation and new travel vocabulary",
+            "Practising handwriting, punctuation and spelling from memory",
+            "Practising skimming, scanning and note-taking skills",
+            "Practising the passive voice and relative pronouns"
           ],
           "correct": 0,
           "explanation": "The game tests listening, memory, correct list intonation, and spontaneous vocabulary recall (Page 87).",
@@ -1829,7 +1829,7 @@ window.CHAPTER_QUIZZES = {
             "مكسورة بعد فتح أو ضم، أو ساكنة بعد كسر"
           ],
           "correct": 0,
-          "explanation": "تُكتب الهمزة المتوسطة على الألف في ثلاث حالات: مفتوحة بعد مفتوح (سَأَلَ)، مفتوحة بعد ساكن (يَنْأَى)، ساكنة بعد مفتوح (رَأْيَ) (الصفحة 45).",
+          "explanation": "تُكتب الهمزة المتوسطة على الألف في ثلاث حالات: مفتوحة بعد مفتوح (سَأَلَ)، مفتوحة بعد ساكن صحيح (يَنْأَى)، ساكنة بعد مفتوح (رَأْيَ) (الصفحة 45).",
           "difficulty": "medium",
           "lessonId": 4034,
           "topic": "الدرس الثالث: الإملاء والخط (الهمزة المتوسطة على الألف) والنص التقويمي",
@@ -1839,9 +1839,9 @@ window.CHAPTER_QUIZZES = {
           "id": 40309,
           "question": "لماذا كُتبت الهمزة مدةً (آ) فوق الألف في كلمة (مِرْآة) وفي كلمة (مَبْدَآنِ)؟",
           "options": [
-            "لأنها مفتوحة وبعدها ألف مد أو ألف تثنية",
+            "لأنها مفتوحة بعد فتح أو ساكن، وبعدها ألف مد أو تثنية",
+            "لأنها مفتوحة بعد ضم أو كسر، وبعدها ألف مد أو تثنية",
             "لأنها همزة متطرفة وقبلها حرف ساكن صحيح",
-            "لأنها همزة وصل جاء بعدها حرف ساكن",
             "لأنها همزة مكسورة وقبلها ياء ساكنة"
           ],
           "correct": 0,
@@ -2815,7 +2815,7 @@ window.CHAPTER_QUIZZES = {
             "ما فُصل فيه بين إلا والمستثنى بفاصل طويل من الكلام"
           ],
           "correct": 0,
-          "explanation": "في الاستثناء المنقطع لا ينتمي المستثنى للكل، فالأمتعة ليست من جنس البشر (المسافرين)، وحكمه وجوب النصب دائماً (الصفحة 124).",
+          "explanation": "في الاستثناء المنقطع لا ينتمي المستثنى للكل، فالأمتعة ليست من جنس البشر (المسافرين)، وحكمه في الدرس النصب (الصفحة 124).",
           "difficulty": "medium",
           "lessonId": 4093,
           "topic": "الدرس الثاني: قواعد اللغة العربية (الاستثناء بـ إلا)",
@@ -4387,10 +4387,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60001,
           "question": "ما هو التعريف الدقيق لـ (المد العارض للسكون) في أحكام التلاوة؟",
           "options": [
-            "هو أن يأتي بعد أحد حروف المد الثلاثة (الألف الساكنة المفتوح ما قبلها، الواو الساكنة المضموم ما قبلها، الياء الساكنة المكسور ما قبلها) حرف متحرك سكن لأجل الوقف",
-            "هو مد الحرف إذا وقعت بعده همزة متصلة في نفس الكلمة",
-            "هو الوقف على التنوين بالفتح",
-            "هو مد حروف اللين فقط"
+            "مد يأتي فيه بعد حرف المد حرف متحرك سُكّن لأجل الوقف",
+            "مد تأتي فيه همزة بعد حرف المد في كلمة واحدة",
+            "مد يأتي فيه بعد حرف المد حرف ساكن سكوناً أصلياً",
+            "مد تأتي فيه الهمزة قبل حرف المد"
           ],
           "correct": 0,
           "explanation": "المد العارض للسكون يحدث عندما نقف بالسكون على الحرف الأخير من الكلمة وكان الحرف الذي يسبقه حرف مد طبيعي (الصفحة 4).",
@@ -4404,9 +4404,9 @@ window.CHAPTER_QUIZZES = {
           "question": "بحسب المقدار الذي يعتمده الدرس، كم حركة يُمدّ حرف المد عند الوقف على الكلمة في المد العارض للسكون؟",
           "options": [
             "أربع حركات",
-            "حركتان",
+            "حركتان اثنتان",
             "ست حركات",
-            "لا يمد في الوقف"
+            "ثماني حركات"
           ],
           "correct": 0,
           "explanation": "يعتمد الدرس أربع حركات للمد العارض للسكون عند الوقف، ويذكر حركتين للمد الطبيعي في الوصل.",
@@ -4419,10 +4419,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60003,
           "question": "في قوله تعالى: ﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾، عند الوقف على كلمة (الْعَالَمِينَ)، ما نوع المد؟",
           "options": [
-            "مد عارض للسكون (لأن الياء حرف مد جاء بعدها النون وسكنت للوقف)",
-            "مد متصل واجب",
-            "مد بدل",
-            "مد لين فقط"
+            "مد عارض للسكون",
+            "مد لين عارض للسكون",
+            "مد منفصل جائز",
+            "مد لازم كلمي"
           ],
           "correct": 0,
           "explanation": "الوقف على كلمة (الْعَالَمِينَ) يسكن النون وقبلها ياء ساكنة مكسور ما قبلها، فيكون مداً عارضاً للسكون ويُمدّ أربع حركات وفق ما يورده الدرس (الصفحة 4).",
@@ -4435,10 +4435,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60004,
           "question": "في قوله تعالى: ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾، إذا وصل القارئ كلمة (نَسْتَعِينُ) بما بعدها، فكم حركة يمدها؟",
           "options": [
-            "يمدها حركتين فقط (مداً طبيعياً) لزوال سبب السكون العارض بالوصل",
-            "يمدها 6 حركات وجوباً",
-            "لا يلفظ حرف الياء",
-            "يمدها 4 حركات فقط"
+            "حركتين، لزوال السكون العارض بالوصل",
+            "أربع حركات، لبقاء السكون العارض مع الوصل",
+            "ست حركات، لأن النون تُشدَّد عند الوصل",
+            "حركة واحدة، لأن الياء تُحذف عند الوصل"
           ],
           "correct": 0,
           "explanation": "المد العارض للسكون يثبت وقفاً فقط، أما عند الوصل فيزول السكون وتتحرك النون بالضم فيعود المد طبيعياً بمقدار حركتين (الصفحة 4).",
@@ -4467,10 +4467,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60006,
           "question": "ما هي حروف المد الثلاثة في اللغة وتلاوة القرآن الكريم؟",
           "options": [
-            "الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها (مجموعة في كلمة نُوحِيهَا)",
-            "أحرف الحلق الستة",
-            "أحرف القلقلة (قطب جد)",
-            "أحرف الإدغام (يرملون)"
+            "الألف والواو والياء الساكنة المجانسة لحركة ما قبلها",
+            "النون والميم واللام الساكنة المدغمة فيما بعدها",
+            "القاف والطاء والباء الساكنة المقلقلة عند الوقف",
+            "الهمزة والهاء والعين الساكنة في وسط الكلمة"
           ],
           "correct": 0,
           "explanation": "حروف المد الثلاثة بشروط سكونها ومجانسة حركة ما قبلها تجمعها كلمة ﴿نُوحِيهَا﴾ (الصفحة 4).",
@@ -4483,10 +4483,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60007,
           "question": "في قوله تعالى: ﴿لإِيلافِ قُرَيْشٍ * إِيلافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ﴾، الوقف على (قُرَيْشٍ) و (الصَّيْفِ) هو مد:",
           "options": [
-            "مد لين عارض للسكون (لأن الياء ساكنة ومفتوح ما قبلها)",
-            "مد لازم حرفي",
-            "مد صلة كبرى",
-            "مد بدل"
+            "مد لين عارض للسكون",
+            "مد عوض عن تنوين الفتح",
+            "مد لازم حرفي مخفف",
+            "مد صلة كبرى"
           ],
           "correct": 0,
           "explanation": "حرفا اللين هما الواو والياء الساكنتان المفتوح ما قبلهما، ويمدان عند الوقف كالعارض للسكون (الصفحة 4).",
@@ -4499,10 +4499,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60008,
           "question": "ما مقدار (الحركة) الزمنية في علم التجويد؟",
           "options": [
-            "بمقدار قبض الإصبع أو بسطه بحالة متوسطة غير متسرعة ولا متمهلة (زمن نطق حرف متحرك)",
-            "ثانية كاملة على الساعة بدقة",
-            "دقيقة كاملة",
-            "طرفة عين خاطفة"
+            "زمن قبض الإصبع أو بسطه باعتدال",
+            "زمن ثانية كاملة بدقة الساعة",
+            "زمن قراءة كلمة كاملة بتأنٍّ",
+            "زمن أخذ النفس قبل الآية"
           ],
           "correct": 0,
           "explanation": "يقدر علماء التجويد زمن الحركة الواحدة بالزمن الذي يستغرقه نطق حرف متحرك (كبسط الإصبع أو ثنيه باعتدال) (الصفحة 4).",
@@ -4554,10 +4554,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60101,
           "question": "عن أي شيء يتساءل المشركون في مطلع سورة النبأ: ﴿عَمَّ يَتَسَاءَلُونَ * عَنِ النَّبَإِ الْعَظِيمِ﴾؟",
           "options": [
-            "عن البعث والنشور بعد الموت ويوم القيامة والقرآن الكريم وصدق رسالة النبي ﷺ",
-            "عن موعد هطول الأمطار",
-            "عن تجارة قريش في الشتاء والصيف",
-            "عن فتح بلاد الروم"
+            "عن البعث والحساب بعد الموت",
+            "عن موعد نزول المطر بعد القحط",
+            "عن تجارة الشتاء والصيف وأرباحها",
+            "عن الهجرة من مكة إلى يثرب"
           ],
           "correct": 0,
           "explanation": "النبأ العظيم هو أمر البعث والحساب والجزاء الذي كذب به مشركو قريش واستنكروه وجادلوا فيه النبي ﷺ (الصفحة 9).",
@@ -4570,10 +4570,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60102,
           "question": "ما معنى قوله تعالى: ﴿وَجَعَلْنَا نَوْمَكُمْ سُبَاتاً﴾ في سورة النبأ؟",
           "options": [
-            "راحة لأبدانكم وقاطعة للحركة لتستريحوا من كد النهار وتتجدد طاقاتكم",
-            "وقتاً للعب واللهو",
-            "مرضاً مستمراً",
-            "عقاباً لكم"
+            "راحة لأبدانكم بانقطاع الحركة",
+            "وقتاً لطلب الرزق والسعي في المعاش",
+            "أصنافاً من الذكور والإناث",
+            "ضياءً تبصرون به طريقكم"
           ],
           "correct": 0,
           "explanation": "السبات يعني انقطاع الحركة والنشاط ليستريح الجسم ويهدأ الدماغ بعد عناء العمل بالنهار (الصفحة 8).",
@@ -4587,9 +4587,9 @@ window.CHAPTER_QUIZZES = {
           "question": "بمَ يوضح الدرس معنى ﴿وَالْجِبَالَ أَوْتَادًا﴾؟",
           "options": [
             "تثبيت الجبال في الأرض كتثبيت الخيمة بالأوتاد",
-            "امتداد الجبال في عرض الأرض دون ثبات",
-            "تشابه الجبال مع السحب العالية",
-            "كون الجبال موضعًا لراحة الأبدان"
+            "ارتفاع الجبال كارتفاع السقف على الأعمدة",
+            "انبساط الأرض كانبساط الفراش للنائم",
+            "تعدد ألوان الجبال كتعدد ألوان الثياب"
           ],
           "correct": 0,
           "explanation": "يشبّه شرح الكلمات تثبيت الجبال بالأرض بتثبيت الخيمة بالأوتاد.",
@@ -4602,10 +4602,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60104,
           "question": "ما هو التعريف الشرعي لـ (المعجزة) الإلهية المؤيدة للأنبياء؟",
           "options": [
-            "أمر خارق للعادة يظهره الله تعالى على يد نبي صادق تأييداً لنبوته، مقرونة بالتحدي، يعجز البشر عن معارضتها",
-            "حيلة سحرية يستطيع السحرة تكرارها",
-            "ظاهرة طبيعية كالمطر والكسوف",
-            "عمل يقوم به أي شخص صالح"
+            "أمر خارق للعادة يظهره الله لنبي مع التحدي وعجز المعارضين",
+            "أمر خارق للعادة يظهره الله لرجل صالح دون ادعاء للنبوة",
+            "أمر غريب يتعلمه صاحبه بالتمرين ويمكن للناس أن يعارضوه بمثله",
+            "ظاهرة كونية تتكرر بنظام ثابت ويشهدها الناس جميعاً"
           ],
           "correct": 0,
           "explanation": "المعجزة أمر خارج عن القوانين الطبيعية يجريه الله ليكون برهاناً ساطعاً على صدق نبوة الرسول مع عجز المنكرين عن الإتيان بمثله (الصفحة 12).",
@@ -4618,10 +4618,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60105,
           "question": "من شروط المعجزة الأساسية أن:",
           "options": [
-            "تكون خارقة للعادة، وتقع على يد مدعي النبوة، وتطابق دعواه، وتكون مقرونة بالتحدي دون معارضة",
-            "تحدث سراً دون أن يراها أحد",
-            "يقوم بها إنسان يطلب المال",
-            "تتكرر يومياً في كل مكان"
+            "تقع على يد مدّعي النبوة مطابقةً لدعواه",
+            "تكون مما يمكن تعلمه بالدراسة والتمرين",
+            "تقع على خلاف ما ادّعاه صاحبها قبل وقوعها",
+            "يستطيع المنكرون أن يأتوا بمثلها"
           ],
           "correct": 0,
           "explanation": "يشترط في المعجزة خرق العادة، ومطابقة دعوى النبي، والتحدي مع عجز الأقوام عن معارضتها، وألا تكون بالتعلم كالسحر (الصفحة 12).",
@@ -4634,10 +4634,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60106,
           "question": "ما هي المعجزة الخالدة الباقية للنبي محمد ﷺ التي تحدى بها الإنس والجن على مر العصور؟",
           "options": [
-            "القرآن الكريم المعجز في بلاغته وتشريعه وعلومه وبيانه",
-            "انشقاق القمر في مكة فقط",
-            "نبع الماء من بين أصابعه الشريفة فقط",
-            "تسبيح الحصى"
+            "القرآن الكريم المعجز في بلاغته وعلومه",
+            "انشقاق القمر الذي شهده أهل مكة",
+            "نبع الماء من بين أصابعه الشريفة",
+            "الإسراء من المسجد الحرام إلى المسجد الأقصى"
           ],
           "correct": 0,
           "explanation": "القرآن الكريم هو المعجزة الكبرى الخالدة لرسول الله ﷺ الباقية إلى قيام الساعة حجة على العالمين (الصفحة 13).",
@@ -4650,10 +4650,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60107,
           "question": "في الحديث الشريف: 'آية المنافق ثلاث...' ما هي العلامات الثلاث الواردة في الحديث؟",
           "options": [
-            "إذا حدّث كذب، وإذا وعد أخلف، وإذا اؤتمن خان",
-            "إذا صام أفطر، وإذا صلى سها، وإذا تكلم سكت",
-            "إذا سئل غضب، وإذا مشى تعجل، وإذا أكل شبع",
-            "إذا سافر نام، وإذا حضر غاب، وإذا نطق صمت"
+            "الكذب، وإخلاف الوعد، وخيانة الأمانة",
+            "الغيبة، والنميمة، والتجسس على الناس",
+            "التكبر، وحسد الإخوان، وسوء الظن بهم",
+            "ترك الصلاة، ومنع الزكاة، وعقوق الوالدين"
           ],
           "correct": 0,
           "explanation": "قال رسول الله ﷺ: 'آية المنافق ثلاث: إذا حدّث كذب، وإذا وعد أخلف، وإذا اؤتمن خان' متفق عليه (الصفحة 14).",
@@ -4667,9 +4667,9 @@ window.CHAPTER_QUIZZES = {
           "question": "أي مجموعة يذكرها الدرس ضمن واجبات الصلاة؟",
           "options": [
             "النية وتكبيرة الإحرام والقيام والركوع والسجود",
-            "الأذان والإقامة قبل الصلاة",
-            "الدعاء بعد التسليم فقط",
-            "القنوت دون تكبيرة الإحرام"
+            "القنوت ورفع اليدين والنظر إلى موضع السجود",
+            "السواك والتطيب ولبس أحسن الثياب",
+            "الأذان والإقامة والقنوت والتسبيح"
           ],
           "correct": 0,
           "explanation": "النية والتكبير والقيام والركوع والسجود واردة ضمن واجبات الصلاة في الدرس.",
@@ -4682,10 +4682,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60110,
           "question": "في فتح مكة المكرمة في السنة 8 هـ، كيف تعامل النبي ﷺ مع كفار قريش الذين آذوه وعذبوا أصحابه؟",
           "options": [
-            "عفا عنهم بقمة التسامح قائلاً: 'ما ترون أني فاعل بكم؟ قالوا: أخ كريم وابن أخ كريم، فقال: اذهبوا فأنتم الطلقاء'",
-            "أمر بحبس جميع رجالهم",
-            "فرض عليهم غرامات باهظة وهدم بيوتهم",
-            "أجلاهم جميعاً عن جزيرة العرب"
+            "عفا عنهم وقال: اذهبوا فأنتم الطلقاء",
+            "صالحهم على هدنة بينهم مدتها عشر سنين",
+            "قبل منهم الفدية مقابل إطلاق سراحهم",
+            "أمهلهم أربعة أشهر ثم خيّرهم في أمرهم"
           ],
           "correct": 0,
           "explanation": "ضرب النبي ﷺ أروع أمثلة العفو عند المقدرة والرحمة المهداة حين أطلق سراحهم جميعاً دون انتقام، فدخل الناس في دين الله أفواجاً (الصفحة 21).",
@@ -4705,10 +4705,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60201,
           "question": "أقسم الله تعالى في مطلع سورة القيامة بـ: ﴿لا أُقْسِمُ بِيَوْمِ الْقِيَامَةِ * وَلا أُقْسِمُ بِالنَّفْسِ اللَّوَّامَةِ﴾. فما هي (النفس اللوامة)؟",
           "options": [
-            "النفس المؤمنة الحية التي تلوم صاحبها على التقصير في الطاعات وتوبخه إذا وقع في ذنب ليتوب",
-            "النفس الأمارة بالسوء والفواحش",
-            "النفس الميتة الكافرة التي لا تبالي بالمنكرات",
-            "نفس الحيوانات والبهائم"
+            "النفس التي تحاسب صاحبها على التقصير والذنب",
+            "النفس التي تأمر صاحبها بالسوء والذنب",
+            "النفس التي اطمأنت بذكر الله ورضيت",
+            "النفس التي تغفل عن الآخرة ولا تبالي"
           ],
           "correct": 0,
           "explanation": "النفس اللوامة نفس شريفة يقظة تلوم صاحبها على الخير لِمَ لم يستكثر منه، وعلى الشر لمَ فعله وتدفعه للتوبة (الصفحة 31).",
@@ -4721,10 +4721,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60202,
           "question": "إلى ماذا يشير البنان في قوله تعالى ﴿بَلَى قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ﴾؟",
           "options": [
-            "أطراف الأصابع التي يعيد الله خلقها كما كانت",
-            "عظام الذراعين التي يُسوّي طولها",
-            "أظافر اليدين دون بقية الأصابع",
-            "عظام القدمين بعد أن تتفرق"
+            "أطراف الأصابع",
+            "عظام الذراعين",
+            "مفاصل الأيدي والأرجل",
+            "فقرات العمود الفقري"
           ],
           "correct": 0,
           "explanation": "يشرح الدرس أن البنان أطراف الأصابع، ويبيّن أن الله يعيد خلقها كما كانت بعد جمع العظام.",
@@ -4738,9 +4738,9 @@ window.CHAPTER_QUIZZES = {
           "question": "كيف يصف شرح الدرس الوجوه الناضرة في سورة القيامة؟",
           "options": [
             "مشرقة حسنة تتمتع برحمة خالقها",
-            "شاحبة كالحة تتوقع المصيبة",
-            "باسرة تنتظر نزول العذاب",
-            "عابسة يأست من كل نعيم"
+            "متعجبة من شدة ما ترى من الأهوال",
+            "خاضعة ذليلة تنتظر فصل الحساب",
+            "متعبة مرهقة من طول الوقوف"
           ],
           "correct": 0,
           "explanation": "يصف الدرس وجوه أهل السعادة بالإشراق والحسن والتمتع برحمة الله.",
@@ -4769,10 +4769,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60205,
           "question": "ما هي منزلة فريضة (الأمر بالمعروف والنهي عن المنكر) في الشريعة الإسلامية؟",
           "options": [
-            "واجب شرعي وصمام أمان للمجتمع من الفساد والانهيار والظلم وبها نالت الأمة خيريتها",
-            "عادة مستحبة تترك لمن يشاء دون محاسبة",
-            "مقصورة على الأنبياء والحكام فقط",
-            "مكروهة في أوقات السلم"
+            "واجب شرعي يحمي المجتمع من الفساد",
+            "عمل مستحب يثاب فاعله ولا يأثم تاركه",
+            "واجب على الحكام وحدهم دون سائر الناس",
+            "أمر مباح يرجع إلى رغبة كل إنسان"
           ],
           "correct": 0,
           "explanation": "قال تعالى: ﴿كُنْتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ تَأْمُرُونَ بِالْمَعْرُوفِ وَتَنْهَوْنَ عَنِ الْمُنْكَرِ﴾ وهو حماية للأخلاق العامة (الصفحة 39).",
@@ -4785,10 +4785,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60206,
           "question": "كيف يغير المسلم المنكر وفق التوجيه النبوي: 'من رأى منكم منكراً فليغيره...'؟",
           "options": [
-            "بيده (إن كان صاحب ولاية وسلطة)، فإن لم يستطع فبلسانه (بالنصيحة والموعظة)، فإن لم يستطع فبقلبه (وهو أضعف الإيمان)",
-            "بالسلاح والعنف العشوائي فوراً",
-            "بالصمت وتأييد المنكر علناً",
-            "بترك البلاد والهجرة فوراً"
+            "بيده إن كان ذا سلطة، وإلا فبلسانه، وإلا فبقلبه",
+            "بالقوة في كل حال ولو ترتب على استعمالها ضرر أكبر",
+            "بقلبه فقط ولو كان قادراً على النصح والتغيير",
+            "بالتشهير بفاعله أولاً، ثم بهجره، ثم بمعاقبته"
           ],
           "correct": 0,
           "explanation": "درجات إنكار المنكر تكون بالحكمة والقدرة والمسؤولية: باليد لولي الأمر، وباللسان بالحوار والنصح، وبالقلب بكراهية المعصية (الصفحة 40).",
@@ -4801,10 +4801,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60207,
           "question": "ما هي صلاة الليل (التهجد) وما فضلها في الإسلام؟",
           "options": [
-            "صلاة نافلة تؤدى ليلاً بعد الاستيقاظ من النوم، وهي من أعظم القربات التي تكفر السيئات وترفع الدرجات وتورث نور الوجه",
-            "صلاة مفروضة سادسة يعاقب تاركها",
-            "صلاة تؤدى في شهر رمضان فقط",
-            "صلاة تقام نهاراً عند الظهر"
+            "نافلة تؤدى ليلاً بعد النوم، وترفع الدرجات",
+            "فريضة سادسة تؤدى ليلاً ويأثم تاركها",
+            "نافلة تؤدى قبل المغرب في رمضان",
+            "نافلة تؤدى عند الضحى بعد الشروق"
           ],
           "correct": 0,
           "explanation": "صلاة الليل دأب الصالحين وقربة إلى الله ومطردة للداء عن الجسد ونور في القبر ومقام محمود للمؤمن (الصفحة 43).",
@@ -4833,10 +4833,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60209,
           "question": "من أخلاق النبي ﷺ في بيته ومع أصحابه وأهله أنه كان:",
           "options": [
-            "في مهنة أهله يخدم نفسه ويخصف نعله ويرقع ثوبه ويبتسم في وجوه الناس ويزور مريضهم ويجيب دعوتهم",
-            "يأمرهم بخدمته ولا يتحرك",
-            "شديد الغضب سريع الانتقام لنفسه",
-            "يعتزل الناس في حجرته ولا يقابل أحداً"
+            "يشارك أهله أعمال البيت ويخدم نفسه بتواضع",
+            "يخص وقته في البيت للعبادة ويترك شؤونه لأهله",
+            "يقسم أعمال البيت على أهله ويتفرغ لأمور الدعوة",
+            "يجعل خدمة بيته إلى أصحابه الذين يزورونه"
           ],
           "correct": 0,
           "explanation": "كان النبي ﷺ في غاية التواضع والبشر، يحلب شاته ويخدم أهله ويمازح الأطفال ويعود المساكين ويقبل عذر المعتذر (الصفحة 48).",
@@ -4849,10 +4849,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60210,
           "question": "من الآداب الشخصية الإسلامية في التعامل مع الآخرين:",
           "options": [
-            "إفشاء السلام، خفض الصوت، طلاقة الوجه، والاستئذان قبل الدخول ثلاثاً",
-            "الدخول إلى البيوت دون إذن أو استئذان",
-            "التحدث بصوت صاخب ومقاطعة المتكلم",
-            "التكبر على الفقراء واحتقارهم"
+            "إفشاء السلام وطلاقة الوجه والاستئذان",
+            "رفع الصوت ومقاطعة المتحدث وإطالة الزيارة",
+            "الدخول قبل الإذن والنظر إلى داخل البيت",
+            "تخصيص السلام بالأغنياء ومن يعرفه فقط"
           ],
           "correct": 0,
           "explanation": "علمنا الإسلام آداب المجلس والاستئذان، والابتسامة صدقة، وخفض الصوت أدب قرآني ﴿وَاغْضُضْ مِنْ صَوْتِكَ﴾ (الصفحة 51).",
@@ -4888,10 +4888,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60301,
           "question": "ما معنى نداء الله تعالى لنبيه في مطلع سورة المزمل: ﴿يَا أَيُّهَا الْمُزَّمِّلُ﴾؟",
           "options": [
-            "يا أيها المتلفف بثيابه والمتغطي بردائه",
-            "يا أيها المسافر في الصحراء",
-            "يا أيها القائد المنتصر",
-            "يا أيها الواعظ في الناس"
+            "أيها المتلفف بثيابه",
+            "أيها المعتكف في الغار",
+            "أيها المهاجر من بلده",
+            "أيها الساجد في محرابه"
           ],
           "correct": 0,
           "explanation": "المزمل هو الملتف بثيابه حين نزل عليه الوحي في أول الأمر فقال: زملوني زملوني دثروني دثروني (الصفحة 54).",
@@ -4904,10 +4904,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60302,
           "question": "ما معنى قوله تعالى: ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلاً﴾؟",
           "options": [
-            "اقرأه بتمهل وتؤدة وتبيين للحروف مع تدبر معانيه وأحكامه دون عجلة",
-            "اقرأه بسرعة فائقة لختمه في ساعة",
-            "احفظ كلماته دون فهم المعنى",
-            "اقرأه بصوت خفي لا يسمعه أحد"
+            "اقرأه بتمهل مع تبيين الحروف وتدبر المعاني",
+            "اقرأه بسرعة لتزيد عدد ختماتك",
+            "احفظه قبل أن تنشغل بفهم معانيه",
+            "ارفع صوتك به ليسمعه من حولك"
           ],
           "correct": 0,
           "explanation": "الترتيل هو الترسل في القراءة والتأني وإخراج الحروف من مخارجها وتدبر الآيات للاتعاظ والخشوع (الصفحة 54).",
@@ -4921,9 +4921,9 @@ window.CHAPTER_QUIZZES = {
           "question": "أي آيتين أُمر موسى أن يذهب بهما إلى فرعون؟",
           "options": [
             "العصا التي تنقلب حيّة واليد التي تخرج بيضاء",
-            "انفلاق البحر وتفجير العيون من الحجر",
-            "إنزال المن والسلوى وتظليل الغمام",
-            "إحياء الموتى وإبراء الأكمه"
+            "انفلاق البحر بضربة العصا وتفجير العيون من الحجر",
+            "إنزال المن والسلوى وتظليل بني إسرائيل بالغمام",
+            "إحياء الموتى وإبراء الأكمه والأبرص"
           ],
           "correct": 0,
           "explanation": "يذكر الدرس أن الله أظهر لموسى انقلاب العصا وخروج يده بيضاء، وأرسله بهاتين الآيتين إلى فرعون.",
@@ -4937,9 +4937,9 @@ window.CHAPTER_QUIZZES = {
           "question": "في الحديث النبوي الشريف: 'كل المسلم على المسلم حرام...' ما هي الحرمات الثلاث المذكورة في الحديث؟",
           "options": [
             "دمه وماله وعرضه",
-            "بيته وسيارته وثوبه",
-            "سفره وإقامته وعمله",
-            "صومه وصلاته وحجه"
+            "عقله ودينه ونسبه",
+            "أهله وولده وجاره",
+            "سره وأهله وداره"
           ],
           "correct": 0,
           "explanation": "قال رسول الله ﷺ: 'كل المسلم على المسلم حرام: دمه، وماله، وعرضه'، فحرم الاعتداء على حياة الإنسان وكرامته وممتلكاته (الصفحة 62).",
@@ -4953,9 +4953,9 @@ window.CHAPTER_QUIZZES = {
           "question": "أي حالة يذكرها الدرس صراحة ضمن أسباب صلاة الآيات؟",
           "options": [
             "كسوف الشمس ولو جزئيًا",
-            "ابتداء كل شهر قمري",
-            "نزول المطر المعتاد",
-            "السفر بين مدينتين"
+            "رؤية الهلال أول كل شهر قمري",
+            "نزول المطر المعتاد في موسمه",
+            "طلوع الفجر الصادق كل يوم"
           ],
           "correct": 0,
           "explanation": "يذكر الدرس الكسوف الجزئي ضمن الأسباب، مع خسوف القمر والزلزلة وغيرها.",
@@ -4968,10 +4968,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60306,
           "question": "كم ركوعًا في كل ركعة من صلاة الآيات بحسب الصيغتين المذكورتين في الدرس؟",
           "options": [
-            "خمسة ركوعات في إحدى الصيغتين وركوعان في الأخرى",
-            "ثلاثة ركوعات في الأولى وأربعة في الأخرى",
-            "ركوع واحد في الصيغتين",
-            "خمسة ركوعات في الصيغتين"
+            "خمسة في صيغة واثنان في الأخرى",
+            "ثلاثة في صيغة وأربعة في الأخرى",
+            "أربعة في صيغة واثنان في الأخرى",
+            "خمسة في صيغة وثلاثة في الأخرى"
           ],
           "correct": 0,
           "explanation": "يعرض الدرس عددين للركوع في كل ركعة بحسب اختلاف الكيفية المذكورة.",
@@ -4984,10 +4984,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60307,
           "question": "من هي أولى أمهات المؤمنين وزوجة النبي ﷺ التي واسته بمالها ونفسها وصدقته حين كذبه الناس؟",
           "options": [
-            "أم المؤمنين خديجة بنت خويلد رضي الله عنها",
-            "أم المؤمنين عائشة بنت أبي بكر",
-            "أم المؤمنين حفصة بنت عمر",
-            "أم المؤمنين أم سلمة"
+            "خديجة بنت خويلد رضي الله عنها",
+            "عائشة بنت أبي بكر رضي الله عنها",
+            "حفصة بنت عمر رضي الله عنها",
+            "أم سلمة هند بنت أبي أمية رضي الله عنها"
           ],
           "correct": 0,
           "explanation": "خديجة رضي الله عنها هي سيدة نساء قريش وفضليات أهل الجنة، ناصرت النبي ﷺ ودعمته بقلبها وثروتها وبشرها جبريل ببيت في الجنة من قصب (الصفحة 68).",
@@ -5001,9 +5001,9 @@ window.CHAPTER_QUIZZES = {
           "question": "من هو الصحابي الجليل وثاني الخلفاء الراشدين الملقب بـ (الفاروق) لعدله وتفريقه بين الحق والباطل؟",
           "options": [
             "عمر بن الخطاب رضي الله عنه",
-            "أبو بكر الصديق",
-            "عثمان بن عفان",
-            "علي بن أبي طالب"
+            "أبو بكر الصديق رضي الله عنه",
+            "عثمان بن عفان رضي الله عنه",
+            "علي بن أبي طالب عليه السلام"
           ],
           "correct": 0,
           "explanation": "الفاروق عمر بن الخطاب (رض) كان عنواناً للعدل والزهد وإقامة الحق وتوسعت في عهده الفتوحات وأرسى الدواوين (الصفحة 71).",
@@ -5016,10 +5016,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60309,
           "question": "ما هو خلق (الإيثار) الذي مدح الله به أهل الإيمان في القرآن الكريم؟",
           "options": [
-            "تقديم حاجة الآخرين ومصلحتهم على النفس ولو كان بالإنسان حاجة وفقر شديد",
-            "الاستئثار بكل شيء ومنع الآخرين منه",
-            "الإنفاق فقط من الفائض الفاسد",
-            "مدح النفس في المجالس"
+            "تقديم حاجة غيرك على حاجتك وإن كنت محتاجاً",
+            "إنفاق ما زاد على حاجتك على الفقراء",
+            "مقابلة إحسان الناس إليك بمثله",
+            "التوسط بين الإسراف والتقتير"
           ],
           "correct": 0,
           "explanation": "يعرّف الدرس الإيثار بإعطاء غيرك شيئًا تحتاج إليه أنت طلبًا لمرضاة الله (الصفحة 75).",
@@ -5032,10 +5032,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60310,
           "question": "ما معنى قوله تعالى: ﴿إِنَّ نَاشِئَةَ اللَّيْلِ هِيَ أَشَدُّ وَطْئاً وَأَقْوَمُ قِيلاً﴾ في سورة المزمل؟",
           "options": [
-            "العبادة والصلاة التي تنشأ وتقوم بالليل بعد هدوء الأصوات تكون أشد مواطأة وتوافقاً بين القلب واللسان وأثبت فهماً للقرآن",
-            "المشي في الليل في التجارة",
-            "حراسة السلاح ليلاً",
-            "النوم الطويل في الفراش"
+            "قيام الليل أشد توافقاً بين القلب واللسان",
+            "نوم الليل أشد راحة للأبدان من نوم النهار",
+            "ظلمة الليل أشد ستراً للإنسان من ضوء النهار",
+            "سير الليل في السفر أقل مشقة من سير النهار"
           ],
           "correct": 0,
           "explanation": "قيام الليل بعد النوم يجمع القلب ويزيل شواغل النهار فيكون اللسان والقلب متواطئين خاشعين متدبرين للذكر (الصفحة 55).",
@@ -5071,10 +5071,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60402,
           "question": "ضرب الله تعالى مثلاً للذين كلفوا التوراة ولم يعملوا بأحكامها فقال: ﴿كَمَثَلِ الْحِمَارِ يَحْمِلُ أَسْفَاراً﴾، فما المقصود بـ (الأسفار)؟",
           "options": [
-            "الكتب الكبيرة النافعة التي تحتوي العلم والحكمة ولا ينتفع الحمار منها إلا بثقل حملها",
-            "حقائب السفر والملابس",
-            "أدوات الحرب والسلاح",
-            "أكياس الحبوب والشعير"
+            "الكتب الكبيرة",
+            "أمتعة المسافرين",
+            "أدوات الحرب",
+            "أحمال التجارة"
           ],
           "correct": 0,
           "explanation": "السفر هو الكتاب الكبير، والمثل تصوير شنيع لمن يحمل العلم الشريف ولا يفهمه ولا يعمل بمقتضاه كالحمار يحمل كتباً ولا يدري ما فيها (الصفحة 80).",
@@ -5085,12 +5085,12 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 60403,
-          "question": "ما هي المعجزات الكبرى التي أيد الله بها نبيه عيسى بن مريم عليه السلام؟",
+          "question": "أي مما يأتي من المعجزات التي أيد الله بها نبيه عيسى بن مريم عليه السلام؟",
           "options": [
-            "التكلم في المهد صبياً، وخلق كهيئة الطير من الطين فينفخ فيه فيكون طيراً بإذن الله، وإبراء الأكمه والأبرص وإحياء الموتى بإذن الله",
-            "شق البحر الأحمر بالعصا",
-            "بناء الكعبة المشرفة",
-            "تطويع الجبال والحديد"
+            "الكلام في المهد وإحياء الموتى بإذن الله",
+            "شق البحر بالعصا وتفجير الماء من الحجر",
+            "تليين الحديد وتسبيح الجبال والطير معه",
+            "تسخير الريح له وتعليمه منطق الطير وفهم كلام النمل"
           ],
           "correct": 0,
           "explanation": "أيد الله المسيح عيسى (ع) بمعجزات باهرة في الطب وإحياء الموتى وإبراء العاهات المستعصية كلها مقترنة بقوله (بإذن الله) دلالة على عبوديته لله (الصفحة 84).",
@@ -5103,10 +5103,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60404,
           "question": "ما هو التعريف الشرعي لـ (الصيام - Fasting) في شهر رمضان المبارك؟",
           "options": [
-            "الإمساك بنية التقرب إلى الله عن جميع المفطرات (طعام، شراب، وجماع) من طلوع الفجر الصادق إلى غروب الشمس",
-            "الامتناع عن شرب الماء فقط طوال اليوم",
-            "الامتناع عن الطعام لمدة أسبوع متواصل دون إفطار",
-            "الامتناع عن الكلام فقط كصيام مريم"
+            "الإمساك عن المفطرات من الفجر إلى الغروب بنية القربة",
+            "الإمساك عن المفطرات من شروق الشمس إلى غروبها بنية القربة",
+            "الإمساك عن الطعام والشراب دون سواهما من الفجر إلى الغروب",
+            "الإمساك عن المفطرات من الفجر إلى العشاء دون اشتراط النية"
           ],
           "correct": 0,
           "explanation": "الصيام ركن من أركان الإسلام وهو إمساك تعبدي عن المفطرات من الفجر للمغرب بنية خالصة لله تعالى (الصفحة 87).",
@@ -5119,10 +5119,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60405,
           "question": "أي حالة يذكرها الدرس ضمن مفسدات الصوم؟",
           "options": [
-            "تعمد القيء",
-            "غلبة القيء دون تعمد",
+            "تعمّد الصائم القيء في نهار رمضان",
+            "غلبة القيء على الصائم دون قصد منه",
             "تأخير السحور إلى ما قبل الفجر",
-            "الاغتسال للتبرد بالماء"
+            "الاحتلام أثناء نوم الصائم في النهار"
           ],
           "correct": 0,
           "explanation": "يفرّق الدرس بين تعمد القيء، وهو مفسد، وبين غلبته دون تعمد.",
@@ -5136,9 +5136,9 @@ window.CHAPTER_QUIZZES = {
           "question": "من هو الصحابي الجليل ذو النورين وثالث الخلفاء الراشدين الذي جهز جيش العسرة واشترى بئر رومة وجعلها وقفاً للمسلمين؟",
           "options": [
             "عثمان بن عفان رضي الله عنه",
-            "أبو عبيدة عامر بن الجراح",
-            "طلحة بن عبيد الله",
-            "سعد بن أبي وقاص"
+            "عمر بن الخطاب رضي الله عنه",
+            "طلحة بن عبيد الله رضي الله عنه",
+            "سعد بن أبي وقاص رضي الله عنه"
           ],
           "correct": 0,
           "explanation": "عثمان بن عفان (رض) استحق لقب ذي النورين لزواجه من ابنتي النبي رقية وأم كلثوم، وكان جواداً حييّاً تستحيي منه الملائكة (الصفحة 90).",
@@ -5151,10 +5151,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60407,
           "question": "من هو الصحابي البطل الذي استشهد في معركة مؤتة وقُطعت يداه وهو يحمل راية الإسلام وعوضه الله جناحين يطير بهما في الجنة؟",
           "options": [
-            "جعفر بن أبي طالب (جعفر الطيار) رضي الله عنه",
-            "زيد بن حارثة",
-            "عبد الله بن رواحة",
-            "مصعب بن عمير"
+            "جعفر بن أبي طالب رضي الله عنه",
+            "زيد بن حارثة رضي الله عنه",
+            "عبد الله بن رواحة رضي الله عنه",
+            "مصعب بن عمير رضي الله عنه"
           ],
           "correct": 0,
           "explanation": "جعفر الطيار ابن عم النبي دافع عن الإسلام أمام النجاشي واستشهد بطلاً في مؤتة وبشره النبي بجناحين يطير بهما مع الملائكة في الجنة (الصفحة 95).",
@@ -5167,7 +5167,7 @@ window.CHAPTER_QUIZZES = {
           "id": 60408,
           "question": "ما معنى الإسراف في الإنفاق وفق تعريف الدرس؟",
           "options": [
-            "مجاوزة الحدّ في الإنفاق",
+            "مجاوزة حد الاعتدال في صرف المال",
             "الاقتصار على الحاجة المعتادة",
             "ادخار جزء من المال لوقت الحاجة",
             "التوسط بين الإفراط والتفريط"
@@ -5181,12 +5181,12 @@ window.CHAPTER_QUIZZES = {
         },
         {
           "id": 60409,
-          "question": "في الحديث الشريف: 'إن أحبكم إليّ وأقربكم مني مجلساً يوم القيامة...'",
+          "question": "في الحديث الشريف: 'إن أحبكم إليّ وأقربكم مني مجلساً يوم القيامة...' بأي صفة يتميز أصحاب هذه المنزلة كما يبينها الحديث؟",
           "options": [
-            "أحسنكم أخلاقاً الموطؤون أكنافاً الذين يألفون ويؤلفون",
-            "أكثركم مالاً وثروة",
-            "أطولكم عمراً فقط",
-            "أشدكم بأساً وقوة في النزاع"
+            "حسن الخلق ولين الجانب",
+            "كثرة الصيام والقيام",
+            "كثرة الإنفاق في الخير",
+            "طول الملازمة للمسجد"
           ],
           "correct": 0,
           "explanation": "يربط الحديث القرب من النبي ﷺ بحسن الخلق والتواضع والألفة مع الناس.",
@@ -5199,10 +5199,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60410,
           "question": "رخص الله تعالى للمسافر والمريض الفطر في نهار رمضان تيسيراً ورحمة، وعليهما:",
           "options": [
-            "قضاء الأيام التي أفطراها بعد انقضاء رمضان وزوال العذر ﴿فَعِدَّةٌ مِنْ أَيَّامٍ أُخَرَ﴾",
-            "دفع فدية مالية فقط دون قضاء الصوم",
-            "إعادة صيام شهرين متتابعين",
-            "لا شيء عليهما إطلاقاً"
+            "قضاء ما أفطراه من أيام بعد زوال العذر",
+            "دفع فدية عن كل يوم دون قضاء",
+            "صيام شهرين متتابعين كفارةً",
+            "القضاء مع كفارة عن كل يوم"
           ],
           "correct": 0,
           "explanation": "دين الإسلام يسر ورفع للحرج، فمن كان مريضاً أو على سفر فله الفطر وعليه قضاء الأيام التي أفطرها حين يصح ويقيم (الصفحة 88).",
@@ -5222,10 +5222,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60501,
           "question": "ما التحذير الإلهي الشديد الوارد في مطلع سورة الصف في قوله تعالى: ﴿كَبُرَ مَقْتاً عِنْدَ اللَّهِ أَنْ تَقُولُوا مَا لا تَفْعَلُونَ﴾؟",
           "options": [
-            "التحذير من النفاق وخلف الوعود ومخالفة الأفعال للأقوال عند الله تعالى",
-            "التحذير من تجارة القوافل",
-            "النهي عن السفر ليلاً",
-            "التحذير من التصدق سراً"
+            "التحذير من مخالفة الأفعال للأقوال",
+            "التحذير من التنازع بين المؤمنين",
+            "التحذير من السخرية بالناس",
+            "التحذير من البخل بالمال"
           ],
           "correct": 0,
           "explanation": "المقت هو أشد البغض، والله يبغض من يدعي الاستعداد للتضحية والعمل الصالح ثم يخالف فعله قوله عند الامتحان (الصفحة 102).",
@@ -5238,10 +5238,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60502,
           "question": "ما هي التجارة الرابحة المنجية من العذاب الأليم المذكورة في سورة الصف: ﴿هَلْ أَدُلُّكُمْ عَلَى تِجَارَةٍ تُنْجِيكُمْ مِنْ عَذَابٍ أَلِيمٍ﴾؟",
           "options": [
-            "الإيمان بالله ورسوله والجهاد في سبيل الله بالأموال والأنفس لنصرة الحق",
-            "تجارة الأقمشة والعطور بين مكة واليمن",
-            "شراء العقارات والأراضي الواسعة",
-            "ادخار الذهب والفضة"
+            "الإيمان والجهاد بالأموال والأنفس",
+            "الهجرة إلى المدينة وترك الديار والأموال",
+            "بناء المساجد وإطعام الفقراء والأيتام",
+            "طلب العلم ونشره بين الناس"
           ],
           "correct": 0,
           "explanation": "التجارة الرابحة الخالدة هي الإيمان بالله ورسوله وبذل المال والنفس في نصرة دين الله ونيل مغفرة الذنوب وجنات عدن (الصفحة 103).",
@@ -5254,10 +5254,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60503,
           "question": "في قصة (أصحاب البستان) في القرآن الكريم، ما كان ذنبهم الذي عاقبهم الله عليه بإحراق بستانهم بالكامل؟",
           "options": [
-            "عزمهم على حرمان الفقراء والمساكين من حقهم في الثمار ومنع الصدقة التي كان يخرجها أبوهم الصالح",
-            "قطعهم لأشجار النخيل",
-            "بيع الثمار بأسعار مضاعفة",
-            "سفرهم في موسم الحصاد"
+            "عزمهم على منع الفقراء من حقهم في الثمار",
+            "قطعهم أشجار البستان قبل أن تنضج ثمارها",
+            "بيعهم الثمار للفقراء بأسعار مضاعفة",
+            "إهمالهم سقي البستان ورعاية أشجاره"
           ],
           "correct": 0,
           "explanation": "أقسم أبناء صاحب البستان أن يصرمنها مصبحين دون أن يستثنوا حق الفقراء، فطاف عليها طائف من ربك فأصبحت كالصريم عقاباً لبخلهم (الصفحة 106).",
@@ -5270,7 +5270,7 @@ window.CHAPTER_QUIZZES = {
           "id": 60504,
           "question": "ما المبدأ الذي يعلّمه حديث السفينة في منع الضرر؟",
           "options": [
-            "منع الفعل الضار يحفظ سلامة فاعله وسلامة الآخرين",
+            "كفّ يد المخطئ ينجيه وينجي الجميع معه",
             "للإنسان أن يتصرف متى شاء في كل موضع مشترك",
             "نجاة كل راكب متوقفة على تصرفه وحده",
             "يُترك الفعل دون تدخل إذا بدأ في حصة فاعله"
@@ -5287,9 +5287,9 @@ window.CHAPTER_QUIZZES = {
           "question": "ما سجدة التلاوة كما يعرّفها الدرس؟",
           "options": [
             "سجدة واحدة عند قراءة آية فيها سجدة أو سماعها",
-            "ركعتان بعد الفراغ من قراءة كل سورة",
+            "ركعتان بعد الفراغ من قراءة كل سورة من القرآن",
             "سجدة عند تجدد نعمة خارج الصلاة",
-            "سجدتان لجبر سهو في الصلاة"
+            "سجدتان بعد التسليم لجبر ما وقع في الصلاة من سهو"
           ],
           "correct": 0,
           "explanation": "يذكر الدرس أن سجدة التلاوة تكون عند قراءة أو سماع آية من آيات السجود.",
@@ -5302,10 +5302,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60506,
           "question": "ما هو (سجود الشكر) في الإسلام؟",
           "options": [
-            "سجدة شكر يخر بها العبد ساجداً لله تعالى فور تجدد نعمة عظيمة أو اندفاع نقمة وبلاء عنه",
-            "صلاة فرض تقام كل صباح",
-            "سجود يقام في شهر رمضان فقط",
-            "سجدة تؤدى قبل تناول الطعام"
+            "سجدة لله عند تجدد نعمة أو اندفاع نقمة",
+            "سجدة لله عند سماع آية فيها موضع سجود",
+            "سجدتان لله بعد الصلاة لجبر السهو فيها",
+            "سجدة لله يؤديها المأموم متابعةً لإمامه"
           ],
           "correct": 0,
           "explanation": "سجود الشكر مستحب عند حدوث ما يسر العبد كشفاء مريض أو نجاح أو سلامة من حادث اعترافاً بفضل الله (الصفحة 112).",
@@ -5319,9 +5319,9 @@ window.CHAPTER_QUIZZES = {
           "question": "من هي الصحابية الجليلة الملقبة بـ (ذات النطاقين) التي خاطرت بحياتها لتوصيل الطعام والماء للنبي وأبيها بغار ثور أثناء الهجرة؟",
           "options": [
             "أسماء بنت أبي بكر رضي الله عنها",
-            "عائشة بنت أبي بكر",
+            "عائشة بنت أبي بكر رضي الله عنها",
             "فاطمة الزهراء عليها السلام",
-            "أم سلمة هند بنت أبي أمية"
+            "أم سلمة هند بنت أبي أمية رضي الله عنها"
           ],
           "correct": 0,
           "explanation": "شقت أسماء رضي الله عنها نطاقها نصفين لتربط بهما سفرة الطعام وقربة الماء فدعا لها النبي ﷺ بنطاقين في الجنة (الصفحة 113).",
@@ -5334,10 +5334,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60508,
           "question": "الصحابي الجليل (جليبيب الأنصاري) رضي الله عنه الذي زوجه النبي بنفسه وقال عنه بعد استشهاده: 'هذا مني وأنا منه' يمثل في الإسلام نموذجاً لـ:",
           "options": [
-            "المساواة وإلغاء الطبقية والجاه والنسب في الإسلام حيث ميزان التفاضل الوحيد هو التقوى والعمل الصالح",
-            "التاجر الثري",
-            "الشاعر المدافع عن القبيلة",
-            "سفير المسلمين إلى الروم"
+            "المساواة بين الناس وأن التفاضل بالتقوى",
+            "تقديم ذوي النسب الرفيع على من سواهم في المنزلة",
+            "أثر الشعر في الدفاع عن القبيلة والدين",
+            "نجاح السفارة إلى ملوك البلاد المجاورة"
           ],
           "correct": 0,
           "explanation": "كان جليبيب فقيراً لا نسب عريض له في الجاهلية، لكن رسول الله ﷺ احتضنه ورفع شأنه وأعلن أنه منه دلالة على قدسية كرامة الإنسان بالإيمان (الصفحة 115).",
@@ -5350,10 +5350,10 @@ window.CHAPTER_QUIZZES = {
           "id": 60509,
           "question": "ما هو فضل وثواب (صلة الرحم) وزيارة الأقارب وتفقدهم في الشريعة الإسلامية؟",
           "options": [
-            "تبسط الرزق، وتزيد وتبارك في العمر، وتدخل الجنة، والواصل لرحمه تصله رحمة الله تعالى",
-            "تحقق الشهرة في وسائل الإعلام فقط",
-            "تضيع الوقت والجهد بلا ثواب",
-            "تسقط عن العبد جميع الصلوات الخمس"
+            "سعة الرزق والبركة في العمر ودخول الجنة",
+            "شهرة بين الناس لا أجر بعدها في الآخرة",
+            "إسقاط الزكاة الواجبة عن الواصل لأقاربه",
+            "أجر يقتصر على من يصل من وصله دون سواه"
           ],
           "correct": 0,
           "explanation": "قال رسول الله ﷺ: 'من أحب أن يبسط له في رزقه ويُنسأ له في أثره فليصل رحمه' فقطيعة الرحم من كبائر الذنوب (الصفحة 118).",
@@ -41552,7 +41552,7 @@ Object.assign(window.CHAPTER_QUIZZES, {
         "id": 55400115,
         "lessonId": 504112,
         "page": 82,
-        "question": "ما إعراب (والأخلاقِ) في (تسودُ الأممُ بالعلمِ والأخلاقِ)؟",
+        "question": "ما إعراب (الأخلاقِ) في (تسودُ الأممُ بالعلمِ والأخلاقِ)؟",
         "options": [
           "مفعول به منصوب وعلامة نصبه الفتحة",
           "معطوف منصوب وعلامة نصبه الفتحة",
