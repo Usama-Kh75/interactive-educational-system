@@ -12,10 +12,7 @@ export const LIMIT = 40;
 export const CHAPTER_LIMIT = 50;
 
 // مواد لم تُراجع بدائلها بعد: السقف هو نسبتها الحالية، فلا تزيد. احذف المادة من هنا عند إنجازها.
-const PENDING = {
-  7: { longest: 66.7 },
-  10: { longest: 68.4 }
-};
+const PENDING = {};
 
 export function measure(questions) {
   let longest = 0, shortest = 0, onlyParen = 0;
