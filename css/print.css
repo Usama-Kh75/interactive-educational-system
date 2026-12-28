@@ -380,3 +380,18 @@
   }
 }
 
+
+/* صور المقاطع تُطبع، والوسائل التفاعلية تُخفى */
+@media print {
+  .chunk-anatomy-host,
+  .chunk-sort-host,
+  .figure-dialog {
+    display: none !important;
+  }
+
+  .chunk-fig-row,
+  .chunk-fig {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

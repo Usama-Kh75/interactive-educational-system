@@ -292,7 +292,15 @@
       if (sectionId) callGlobal('toggleMediaSection', targetId, sectionId);
       else callGlobal('toggleMediaSection', targetId);
     },
+    'open-figure': (el) => callGlobal('openFigureDialog', el),
+    'close-figure': () => callGlobal('closeFigureDialog'),
+    'open-figure-page': () => callGlobal('openFigureBookPage'),
     'scroll-to-lesson-anatomy': () => {
+      const inline = global.document.querySelector('#lessonChunksContainer .chunk-anatomy-host');
+      if (inline) {
+        inline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const host = global.document.getElementById('lessonAnatomyContainer');
       const sec = global.document.getElementById('lessonAnatomySec');
       if (host) {

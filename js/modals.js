@@ -1965,7 +1965,7 @@ let activeAnatomyHubSubject = 'all';
 let activeAnatomyHubQuery = '';
 
 const ANATOMY_HUB_SUBJECT_ORDER = (() => {
-  const keysOrder = ['physics', 'math', 'chemistry', 'social', 'biology', 'arabic', 'english', 'islamic'];
+  const keysOrder = ['g5_science', 'physics', 'math', 'chemistry', 'social', 'biology', 'arabic', 'english', 'islamic'];
   const regByKey = typeof SUBJECT_REGISTRY_BY_KEY !== 'undefined' ? SUBJECT_REGISTRY_BY_KEY : {};
   return [
     { key: 'all', label: '🌐 الكل' },
@@ -2013,11 +2013,16 @@ async function openAnatomyHubModal(subjectFilter) {
   }
 
   if (!window.InteractiveAnatomyEngine) return;
-  const allModels = window.InteractiveAnatomyEngine.getAll();
+  const allModels = getAnatomyHubModels();
+  if (activeAnatomyHubSubject !== 'all' && !allModels.some(m => m.subjectKey === activeAnatomyHubSubject)) {
+    activeAnatomyHubSubject = 'all';
+  }
   const countBadge = document.getElementById('anatomyHubCountBadge');
   if (countBadge) {
     const distinctSubs = new Set(allModels.map(m => m.subjectKey)).size;
-    countBadge.innerText = `${allModels.length} منظومة • ${distinctSubs} مواد`;
+    countBadge.innerText = allModels.length === 1
+      ? 'منظومة واحدة • مادة واحدة'
+      : `${allModels.length} منظومة • ${distinctSubs} مواد`;
   }
 
   const tabsEl = document.getElementById('anatomyHubFilterTabs');
@@ -2037,6 +2042,12 @@ async function openAnatomyHubModal(subjectFilter) {
   }
 
   renderAnatomyHubGrid();
+}
+
+// منظومات الصف النشط فقط: لا تظهر منظومة الخامس في الثاني المتوسط ولا العكس
+function getAnatomyHubModels() {
+  const gradeId = GradeRegistry.getActiveId();
+  return window.InteractiveAnatomyEngine.getAll().filter(m => SubjectRegistry.getGradeIdForCurr(m.currId) === gradeId);
 }
 
 function closeAnatomyHubModal() {
@@ -2067,7 +2078,7 @@ function renderAnatomyHubGrid() {
   const grid = document.getElementById('anatomyHubGrid');
   if (!grid || !window.InteractiveAnatomyEngine) return;
 
-  const allModels = window.InteractiveAnatomyEngine.getAll();
+  const allModels = getAnatomyHubModels();
   const q = activeAnatomyHubQuery.trim();
   const filtered = allModels.filter(m => {
     if (activeAnatomyHubSubject !== 'all' && m.subjectKey !== activeAnatomyHubSubject) return false;

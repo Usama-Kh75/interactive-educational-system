@@ -18,70 +18,32 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الطلع: العضو الذكري في الزهرة وينتج حبوب اللقاح.',
       'المتاع: العضو الأنثوي في الزهرة ويحتوي على المبيض الذي يكوّن البذور.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="420" rx="12" fill="#f0fdf4"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#059669"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">تركيب الزهرة وأجزاؤها الأربعة (النباتات الزهرية — الخامس الابتدائي)</text>
-
-  <!-- Flower drawing centered left -->
-  <g transform="translate(230, 215)">
-    <!-- Stem -->
-    <rect x="-8" y="62" width="16" height="105" rx="6" fill="#15803d"/>
-    <!-- Calyx / Sepals -->
-    <path d="M-8 66 Q-58 84 -78 46 Q-36 42 -6 56 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
-    <path d="M8 66 Q58 84 78 46 Q36 42 6 56 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
-    <!-- Corolla / Petals -->
-    <ellipse cx="-62" cy="-24" rx="48" ry="26" transform="rotate(-28 -62 -24)" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
-    <ellipse cx="62" cy="-24" rx="48" ry="26" transform="rotate(28 62 -24)" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
-    <ellipse cx="-52" cy="24" rx="44" ry="22" transform="rotate(18 -52 24)" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
-    <ellipse cx="52" cy="24" rx="44" ry="22" transform="rotate(-18 52 24)" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
-    <ellipse cx="0" cy="-68" rx="32" ry="44" fill="#f43f5e" stroke="#be123c" stroke-width="2"/>
-    <!-- Stamens (Androecium) -->
-    <path d="M-26 30 Q-42 -15 -40 -48" stroke="#ca8a04" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="-40" cy="-52" rx="9" ry="5" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>
-    <path d="M26 30 Q42 -15 40 -48" stroke="#ca8a04" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="40" cy="-52" rx="9" ry="5" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>
-    <!-- Pistil (Gynoecium) -->
-    <path d="M0 58 C-28 56 -32 16 -10 2 L-8 -44 L8 -44 L10 2 C32 16 28 56 0 58 Z" fill="#fef08a" stroke="#15803d" stroke-width="2.5"/>
-    <ellipse cx="0" cy="-47" rx="14" ry="6" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
-    <!-- Ovules -->
-    <circle cx="-7" cy="26" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
-    <circle cx="7" cy="26" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
-    <circle cx="0" cy="39" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
-
-    <!-- Callout Lines -->
-    <line x1="78" y1="-34" x2="178" y2="-92" stroke="#be123c" stroke-width="2" stroke-dasharray="4,3"/>
-    <line x1="45" y1="-52" x2="178" y2="-28" stroke="#a16207" stroke-width="2" stroke-dasharray="4,3"/>
-    <line x1="12" y1="20" x2="178" y2="38" stroke="#15803d" stroke-width="2" stroke-dasharray="4,3"/>
-    <line x1="60" y1="62" x2="178" y2="108" stroke="#166534" stroke-width="2" stroke-dasharray="4,3"/>
-  </g>
-
-  <!-- Info Cards Right -->
-  <g transform="translate(415, 84)">
-    <rect width="335" height="62" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
-    <text x="318" y="25" font-size="13.5" font-weight="bold" fill="#9f1239" text-anchor="end">1. التويج (الأوراق الملونة - البتلات)</text>
-    <text x="318" y="47" font-size="11.5" fill="#4c0519" text-anchor="end">تجذب الحشرات كالنحل والفراشات للمساعدة في التلقيح</text>
-  </g>
-
-  <g transform="translate(415, 160)">
-    <rect width="335" height="62" rx="10" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
-    <text x="318" y="25" font-size="13.5" font-weight="bold" fill="#854d0e" text-anchor="end">2. الطلع (عضو التكاثر الذكري)</text>
-    <text x="318" y="47" font-size="11.5" fill="#713f12" text-anchor="end">يكوّن حبوب اللقاح اللازمة لإتمام عملية التكاثر</text>
-  </g>
-
-  <g transform="translate(415, 236)">
-    <rect width="335" height="62" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
-    <text x="318" y="25" font-size="13.5" font-weight="bold" fill="#065f46" text-anchor="end">3. المتاع (عضو التكاثر الأنثوي)</text>
-    <text x="318" y="47" font-size="11.5" fill="#064e3b" text-anchor="end">يضم المبيض الذي يحتوي على البويضات وتتحول لبذور</text>
-  </g>
-
-  <g transform="translate(415, 312)">
-    <rect width="335" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-    <text x="318" y="25" font-size="13.5" font-weight="bold" fill="#14532d" text-anchor="end">4. الكأس (الأوراق الخضراء)</text>
-    <text x="318" y="47" font-size="11.5" fill="#166534" text-anchor="end">مجموعة أوراق خضر تحمي برعم الزهرة قبل تفتحه</text>
-  </g>
-
-  <text x="390" y="402" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 500" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="500" rx="12" fill="#f0fdf4"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#047857"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">أجزاء الزهرة الأربعة</text>
+  <g transform="translate(0 34)"><path d="M240 330V430" stroke="#15803d" stroke-width="13" stroke-linecap="round" fill="none"/>
+<g data-part="corolla"><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(-72)" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(72)" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(0)" fill="#f9a8d4" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(-36)" fill="#ec4899" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(36)" fill="#ec4899" stroke="#be185d" stroke-width="2.5"/></g>
+<g data-part="calyx"><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(-108)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(108)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(-150)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(150)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><ellipse cx="240" cy="332" rx="30" ry="16" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/></g>
+<g data-part="stamen"><path d="M226 316Q180 251 158 186" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="158" cy="180" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><path d="M232 316Q201 237 194 158" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="194" cy="152" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><path d="M248 316Q279 237 286 158" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="286" cy="152" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><path d="M254 316Q300 251 322 186" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="322" cy="180" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/></g>
+<g data-part="pistil"><path d="M233 262V142H247V262Z" fill="#a3e635" stroke="#4d7c0f" stroke-width="2.5"/><ellipse cx="240" cy="138" rx="17" ry="9" fill="#84cc16" stroke="#4d7c0f" stroke-width="2.5"/><path d="M240 248C214 258 206 288 214 308C222 326 258 326 266 308C274 288 266 258 240 248Z" fill="#bef264" stroke="#4d7c0f" stroke-width="2.5"/><circle cx="231" cy="284" r="7" fill="#fefce8" stroke="#4d7c0f" stroke-width="2"/><circle cx="249" cy="284" r="7" fill="#fefce8" stroke="#4d7c0f" stroke-width="2"/><circle cx="240" cy="301" r="7" fill="#fefce8" stroke="#4d7c0f" stroke-width="2"/></g></g>
+  <path d="M360 126L330 196" stroke="#be185d" stroke-width="2.5"/><circle cx="330" cy="196" r="4.5" fill="#be185d"/>
+  <rect x="329" y="70" width="142" height="56" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="2.5"/>
+  <text x="400" y="93" font-size="20" font-weight="700" fill="#be185d" text-anchor="middle">التويج</text>
+  <text x="400" y="115" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">يجذب الحشرات</text>
+  <path d="M100 126L152 208" stroke="#a16207" stroke-width="2.5"/><circle cx="152" cy="208" r="4.5" fill="#a16207"/>
+  <rect x="9" y="70" width="142" height="56" rx="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
+  <text x="80" y="93" font-size="20" font-weight="700" fill="#a16207" text-anchor="middle">الطلع</text>
+  <text x="80" y="115" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">يكوّن حبوب اللقاح</text>
+  <path d="M352 398L262 336" stroke="#4d7c0f" stroke-width="2.5"/><circle cx="262" cy="336" r="4.5" fill="#4d7c0f"/>
+  <rect x="331" y="398" width="142" height="56" rx="10" fill="#ffffff" stroke="#4d7c0f" stroke-width="2.5"/>
+  <text x="402" y="421" font-size="20" font-weight="700" fill="#4d7c0f" text-anchor="middle">المتاع</text>
+  <text x="402" y="443" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">فيه المبيض</text>
+  <path d="M110 398L152 398" stroke="#15803d" stroke-width="2.5"/><circle cx="152" cy="398" r="4.5" fill="#15803d"/>
+  <rect x="9" y="398" width="142" height="56" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <text x="80" y="421" font-size="20" font-weight="700" fill="#15803d" text-anchor="middle">الكأس</text>
+  <text x="80" y="443" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">يحمي الزهرة</text>
+  <text x="240" y="491" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -97,47 +59,21 @@ window.G5_SCIENCE_DIAGRAMS = [
       'ذوات الفلقتين: تتكون البذرة من كتلتين متقابلتين كالباقلاء والفاصوليا والحمص.',
       'النباتات الزهرية تُنتج أزهاراً تتحول إلى ثمار تحتوي على البذور.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#f8fafc"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#0d9488"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">تصنيف النباتات الزهرية: ذوات الفلقة الواحدة مقابل ذوات الفلقتين</text>
-
-  <!-- Dicot Left -->
-  <g transform="translate(36, 78)">
-    <rect width="338" height="270" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
-    <rect width="338" height="42" rx="12" fill="#047857"/>
-    <text x="169" y="27" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">ذوات الفلقتين (كتلتان متقابلتان)</text>
-    <!-- Two halves seed -->
-    <g transform="translate(169, 98)">
-      <ellipse cx="-26" cy="0" rx="22" ry="30" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
-      <ellipse cx="26" cy="0" rx="22" ry="30" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
-      <line x1="0" y1="-26" x2="0" y2="26" stroke="#92400e" stroke-width="2" stroke-dasharray="4,3"/>
-    </g>
-    <text x="169" y="152" font-size="12.5" font-weight="bold" fill="#065f46" text-anchor="middle">البذرة: تنقسم إلى فلقتين (نصفين)</text>
-    <text x="315" y="182" font-size="12" fill="#1e293b" text-anchor="end">• الأوراق: عريضة ذات تعرّق شبكي غالباً</text>
-    <text x="315" y="208" font-size="12" fill="#1e293b" text-anchor="end">• الجذور: جذر رئيسي وتدي متفرّع</text>
-    <text x="315" y="234" font-size="12" font-weight="bold" fill="#047857" text-anchor="end">• أمثلة: الباقلاء، الحمص، الفاصوليا، التفاح</text>
-    <text x="315" y="256" font-size="11.5" fill="#475569" text-anchor="end">• تتكاثر بالبذور الناتجة عن الأزهار</text>
-  </g>
-
-  <!-- Monocot Right -->
-  <g transform="translate(406, 78)">
-    <rect width="338" height="270" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
-    <rect width="338" height="42" rx="12" fill="#d97706"/>
-    <text x="169" y="27" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">ذوات الفلقة الواحدة (كتلة واحدة)</text>
-    <!-- Single seed -->
-    <g transform="translate(169, 98)">
-      <ellipse cx="0" cy="0" rx="34" ry="26" fill="#fde047" stroke="#a16207" stroke-width="2.5"/>
-      <path d="M-8 16 Q0 -2 12 -14" stroke="#ca8a04" stroke-width="2" fill="none"/>
-    </g>
-    <text x="169" y="152" font-size="12.5" font-weight="bold" fill="#92400e" text-anchor="middle">البذرة: كتلة واحدة غير مقسومة</text>
-    <text x="315" y="182" font-size="12" fill="#1e293b" text-anchor="end">• الأوراق: رفيعة طويلة ذات تعرّق متوازٍ</text>
-    <text x="315" y="208" font-size="12" fill="#1e293b" text-anchor="end">• الجذور: ليفية متفرّعة متساوية</text>
-    <text x="315" y="234" font-size="12" font-weight="bold" fill="#b45309" text-anchor="end">• أمثلة: القمح، الذرة، الشعير، النخيل</text>
-    <text x="315" y="256" font-size="11.5" fill="#475569" text-anchor="end">• تتكاثر بالبذور الناتجة عن الأزهار</text>
-  </g>
-
-  <text x="390" y="373" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="330" rx="12" fill="#fffbeb"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#b45309"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">كم فلقة في البذرة؟</text>
+  <rect x="246" y="64" width="222" height="238" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <rect x="12" y="64" width="222" height="238" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <path d="M357 84C392 96 398 164 357 196C316 164 322 96 357 84Z" fill="#fcd34d" stroke="#92400e" stroke-width="3"/><path d="M357 100V184" stroke="#92400e" stroke-width="2.5" stroke-dasharray="3 5"/>
+  <path d="M116 86C66 80 48 128 66 166C80 196 112 198 114 172C100 150 100 118 116 86Z" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><path d="M130 86C180 80 198 128 180 166C166 196 134 198 132 172C146 150 146 118 130 86Z" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><path d="M88 180Q98 158 112 172" fill="none" stroke="#15803d" stroke-width="3"/>
+  <text x="357" y="226" font-size="20" font-weight="700" fill="#92400e" text-anchor="middle">ذوات الفلقة الواحدة</text>
+  <text x="357" y="253" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">كتلة واحدة</text>
+  <text x="357" y="282" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">القمح، الذرة، الشعير</text>
+  <text x="123" y="226" font-size="20" font-weight="700" fill="#15803d" text-anchor="middle">ذوات الفلقتين</text>
+  <text x="123" y="253" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">كتلتان متقابلتان</text>
+  <text x="123" y="282" font-size="18" font-weight="700" fill="#15803d" text-anchor="middle">الباقلاء، الحمص</text>
+  <text x="240" y="321" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -153,70 +89,25 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الحزازيات: نباتات خضراء صغيرة تعيش في الأماكن الرطبة الظليلة ولا أزهار لها.',
       'السرخسيات: نباتات لها سيقان وأوراق وجذور وتوجد أكياس الأبواغ على السطح السفلي لأوراقها.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#f0fdf4"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#15803d"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">النباتات اللازهرية: لا أزهار ولا بذور (تتكاثر بالأبواغ)</text>
-
-  <!-- Mosses -->
-  <g transform="translate(36, 80)">
-    <rect width="225" height="260" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
-    <rect width="225" height="36" rx="10" fill="#16a34a"/>
-    <text x="112" y="24" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1. الحزازيات</text>
-    <g transform="translate(112, 112)">
-      <rect x="-65" y="16" width="130" height="14" rx="5" fill="#78350f"/>
-      <path d="M-45 16 Q-35 -20 -25 16 M-20 16 Q-10 -26 0 16 M5 16 Q15 -22 25 16 M30 16 Q40 -18 50 16" stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <line x1="-10" y1="-12" x2="-10" y2="-40" stroke="#854d0e" stroke-width="2"/>
-      <circle cx="-10" cy="-42" r="6" fill="#ca8a04"/>
-      <line x1="15" y1="-10" x2="15" y2="-36" stroke="#854d0e" stroke-width="2"/>
-      <circle cx="15" cy="-38" r="6" fill="#ca8a04"/>
-    </g>
-    <text x="112" y="168" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">نباتات صغيرة رطبة الظل</text>
-    <text x="208" y="196" font-size="11.5" fill="#334155" text-anchor="end">• تعيش على الصخور الرطبة</text>
-    <text x="208" y="218" font-size="11.5" fill="#334155" text-anchor="end">• لا تمتلك أزهاراً ولا بذوراً</text>
-    <text x="208" y="240" font-size="11.5" fill="#15803d" font-weight="bold" text-anchor="end">• تتكاثر بالأبواغ في الكيس</text>
-  </g>
-
-  <!-- Ferns -->
-  <g transform="translate(278, 80)">
-    <rect width="225" height="260" rx="12" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
-    <rect width="225" height="36" rx="10" fill="#059669"/>
-    <text x="112" y="24" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2. السرخسيات</text>
-    <g transform="translate(112, 118)">
-      <path d="M0 32 Q-8 -18 28 -48" stroke="#065f46" stroke-width="3.5" fill="none"/>
-      <ellipse cx="-2" cy="8" rx="16" ry="5" transform="rotate(-15 -2 8)" fill="#10b981"/>
-      <ellipse cx="4" cy="-6" rx="18" ry="5" transform="rotate(-12 4 -6)" fill="#10b981"/>
-      <ellipse cx="11" cy="-20" rx="16" ry="4.5" transform="rotate(-10 11 -20)" fill="#34d399"/>
-      <ellipse cx="19" cy="-34" rx="12" ry="4" transform="rotate(-8 19 -34)" fill="#34d399"/>
-      <circle cx="8" cy="-4" r="2.2" fill="#92400e"/>
-      <circle cx="-4" cy="9" r="2.2" fill="#92400e"/>
-      <circle cx="14" cy="-19" r="2.2" fill="#92400e"/>
-    </g>
-    <text x="112" y="168" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">أوراقها تحمل أكياس أبواغ</text>
-    <text x="208" y="196" font-size="11.5" fill="#334155" text-anchor="end">• أكبر حجماً من الحزازيات</text>
-    <text x="208" y="218" font-size="11.5" fill="#334155" text-anchor="end">• لها جذور وسيقان وأوراق</text>
-    <text x="208" y="240" font-size="11.5" fill="#047857" font-weight="bold" text-anchor="end">• أبواغها أسفل الورقة</text>
-  </g>
-
-  <!-- Spores Cycle -->
-  <g transform="translate(520, 80)">
-    <rect width="224" height="260" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
-    <rect width="224" height="36" rx="10" fill="#ca8a04"/>
-    <text x="112" y="24" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3. آلية التكاثر بالأبواغ</text>
-    <g transform="translate(112, 92)">
-      <rect x="-82" y="-16" width="164" height="32" rx="8" fill="#fef08a" stroke="#ca8a04"/>
-      <text x="0" y="5" font-size="12" font-weight="bold" fill="#713f12" text-anchor="middle">كيس الأبواغ ينضج</text>
-      <text x="0" y="34" font-size="18" fill="#a16207" text-anchor="middle">↓</text>
-      <rect x="-82" y="42" width="164" height="32" rx="8" fill="#fef08a" stroke="#ca8a04"/>
-      <text x="0" y="63" font-size="12" font-weight="bold" fill="#713f12" text-anchor="middle">ينفتح فتنتشر الأبواغ</text>
-      <text x="0" y="92" font-size="18" fill="#a16207" text-anchor="middle">↓</text>
-      <rect x="-82" y="100" width="164" height="44" rx="8" fill="#dcfce7" stroke="#16a34a"/>
-      <text x="0" y="119" font-size="11.5" font-weight="bold" fill="#14532d" text-anchor="middle">تنمو عند توفر الرطوبة</text>
-      <text x="0" y="135" font-size="11.5" font-weight="bold" fill="#14532d" text-anchor="middle">وتكوّن نباتاً لازهرياً جديداً</text>
-    </g>
-  </g>
-
-  <text x="390" y="370" font-size="11" font-weight="bold" fill="#14532d" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="300" rx="12" fill="#f0fdf4"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#15803d"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">كيف تتكاثر النباتات اللازهرية؟</text>
+  <rect x="327" y="64" width="144" height="208" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="168" y="64" width="144" height="208" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="9" y="64" width="144" height="208" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <path d="M399 188V88" stroke="#15803d" stroke-width="5" stroke-linecap="round"/><ellipse cx="372" cy="166" rx="25" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><ellipse cx="426" cy="166" rx="25" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="372" cy="166" r="4.5" fill="#b45309"/><circle cx="426" cy="166" r="4.5" fill="#b45309"/><ellipse cx="375" cy="146" rx="22" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><ellipse cx="423" cy="146" rx="22" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="375" cy="146" r="4.5" fill="#b45309"/><circle cx="423" cy="146" r="4.5" fill="#b45309"/><ellipse cx="378" cy="126" rx="19" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><ellipse cx="420" cy="126" rx="19" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="378" cy="126" r="4.5" fill="#b45309"/><circle cx="420" cy="126" r="4.5" fill="#b45309"/><ellipse cx="381" cy="106" rx="16" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><ellipse cx="417" cy="106" rx="16" ry="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="381" cy="106" r="4.5" fill="#b45309"/><circle cx="417" cy="106" r="4.5" fill="#b45309"/>
+  <path d="M240 190V160" stroke="#92400e" stroke-width="5"/><path d="M208 140A32 32 0 0 0 272 140L258 128L240 142L222 128Z" fill="#d97706" stroke="#92400e" stroke-width="3"/><circle cx="206" cy="112" r="5" fill="#b45309"/><circle cx="222" cy="96" r="5" fill="#b45309"/><circle cx="240" cy="108" r="5" fill="#b45309"/><circle cx="256" cy="90" r="5" fill="#b45309"/><circle cx="276" cy="108" r="5" fill="#b45309"/><circle cx="290" cy="128" r="5" fill="#b45309"/><circle cx="190" cy="130" r="5" fill="#b45309"/>
+  <path d="M26 186H136" stroke="#92400e" stroke-width="8" stroke-linecap="round"/><path d="M81 182C78 150 80 130 81 116M81 160Q56 156 48 134Q76 134 81 154M81 146Q106 142 116 118Q88 118 81 138M81 126Q70 110 81 92Q92 110 81 126" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+  <text x="399" y="218" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle">١. كيس الأبواغ</text>
+  <text x="399" y="246" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">أسفل ورقة السرخس</text>
+  <text x="240" y="218" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle">٢. ينفتح الكيس</text>
+  <text x="240" y="246" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">فتنتشر الأبواغ</text>
+  <text x="81" y="218" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle">٣. نبات جديد</text>
+  <text x="81" y="246" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">في مكان رطب ظليل</text>
+  <path d="M331 140H311M319 131L309 140L319 149" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M172 140H152M160 131L150 140L160 149" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="291" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -232,88 +123,35 @@ window.G5_SCIENCE_DIAGRAMS = [
       'متغيرة درجة الحرارة: تتغيّر حرارة جسمها تبعاً للبيئة المحيطة (الأسماك والبرمائيات والزواحف).',
       'تتكيف كل مجموعة بغطاء جسم وأعضاء تنفس تناسب بيئتها.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 410" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="410" rx="12" fill="#f0f9ff"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#0284c7"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">الحيوانات الفقرية الخمس (تمتلك عموداً فقرياً في الجهة الظهرية)</text>
-
-  <!-- Group Labels -->
-  <rect x="30" y="70" width="290" height="30" rx="8" fill="#dcfce7" stroke="#16a34a"/>
-  <text x="175" y="90" font-size="12.5" font-weight="bold" fill="#14532d" text-anchor="middle">ثابتة درجة الحرارة (لا تتغير مع الجو)</text>
-  <rect x="336" y="70" width="414" height="30" rx="8" fill="#ffedd5" stroke="#ea580c"/>
-  <text x="543" y="90" font-size="12.5" font-weight="bold" fill="#9a3412" text-anchor="middle">متغيرة درجة الحرارة (تتغير مع الجو المحيط)</text>
-
-  <!-- 1. Mammals -->
-  <g transform="translate(30, 114)">
-    <rect width="138" height="238" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-    <text x="69" y="38" font-size="30" text-anchor="middle">🦁</text>
-    <text x="69" y="66" font-size="14" font-weight="bold" fill="#14532d" text-anchor="middle">الثدييات</text>
-    <line x1="16" y1="78" x2="122" y2="78" stroke="#bbf7d0"/>
-    <text x="69" y="102" font-size="11" fill="#334155" text-anchor="middle">تلد وترضع صغارها</text>
-    <text x="69" y="124" font-size="11" fill="#334155" text-anchor="middle">يغطيها الشعر/الفراء</text>
-    <text x="69" y="146" font-size="11" fill="#334155" text-anchor="middle">تتنفس بالرئتين</text>
-    <text x="69" y="182" font-size="11" font-weight="bold" fill="#15803d" text-anchor="middle">أمثلة:</text>
-    <text x="69" y="202" font-size="10.5" fill="#475569" text-anchor="middle">الأسد، الحصان،</text>
-    <text x="69" y="219" font-size="10.5" fill="#475569" text-anchor="middle">الدلفين، الخفاش</text>
-  </g>
-
-  <!-- 2. Birds -->
-  <g transform="translate(182, 114)">
-    <rect width="138" height="238" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-    <text x="69" y="38" font-size="30" text-anchor="middle">🦅</text>
-    <text x="69" y="66" font-size="14" font-weight="bold" fill="#14532d" text-anchor="middle">الطيور</text>
-    <line x1="16" y1="78" x2="122" y2="78" stroke="#bbf7d0"/>
-    <text x="69" y="102" font-size="11" fill="#334155" text-anchor="middle">تتكاثر بالبيض</text>
-    <text x="69" y="124" font-size="11" fill="#334155" text-anchor="middle">يغطيها الريش</text>
-    <text x="69" y="146" font-size="11" fill="#334155" text-anchor="middle">منقار وجناحان</text>
-    <text x="69" y="182" font-size="11" font-weight="bold" fill="#15803d" text-anchor="middle">أمثلة:</text>
-    <text x="69" y="202" font-size="10.5" fill="#475569" text-anchor="middle">الحمام، النسر،</text>
-    <text x="69" y="219" font-size="10.5" fill="#475569" text-anchor="middle">النعامة، البطريق</text>
-  </g>
-
-  <!-- 3. Reptiles -->
-  <g transform="translate(336, 114)">
-    <rect width="130" height="238" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-    <text x="65" y="38" font-size="30" text-anchor="middle">🐢</text>
-    <text x="65" y="66" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="middle">الزواحف</text>
-    <line x1="14" y1="78" x2="116" y2="78" stroke="#fed7aa"/>
-    <text x="65" y="102" font-size="11" fill="#334155" text-anchor="middle">تتكاثر بالبيض</text>
-    <text x="65" y="124" font-size="11" fill="#334155" text-anchor="middle">حراشف جافة</text>
-    <text x="65" y="146" font-size="11" fill="#334155" text-anchor="middle">تتنفس بالرئتين</text>
-    <text x="65" y="182" font-size="11" font-weight="bold" fill="#c2410c" text-anchor="middle">أمثلة:</text>
-    <text x="65" y="202" font-size="10.5" fill="#475569" text-anchor="middle">السلحفاة، الأفعى،</text>
-    <text x="65" y="219" font-size="10.5" fill="#475569" text-anchor="middle">التمساح، السحلية</text>
-  </g>
-
-  <!-- 4. Amphibians -->
-  <g transform="translate(478, 114)">
-    <rect width="130" height="238" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-    <text x="65" y="38" font-size="30" text-anchor="middle">🐸</text>
-    <text x="65" y="66" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="middle">البرمائيات</text>
-    <line x1="14" y1="78" x2="116" y2="78" stroke="#fed7aa"/>
-    <text x="65" y="102" font-size="11" fill="#334155" text-anchor="middle">ماء ويابسة</text>
-    <text x="65" y="124" font-size="11" fill="#334155" text-anchor="middle">جلد رطب أملس</text>
-    <text x="65" y="146" font-size="11" fill="#334155" text-anchor="middle">خياشيم ثم رئتان</text>
-    <text x="65" y="182" font-size="11" font-weight="bold" fill="#c2410c" text-anchor="middle">أمثلة:</text>
-    <text x="65" y="202" font-size="10.5" fill="#475569" text-anchor="middle">الضفدع،</text>
-    <text x="65" y="219" font-size="10.5" fill="#475569" text-anchor="middle">السمندل</text>
-  </g>
-
-  <!-- 5. Fish -->
-  <g transform="translate(620, 114)">
-    <rect width="130" height="238" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
-    <text x="65" y="38" font-size="30" text-anchor="middle">🐟</text>
-    <text x="65" y="66" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">الأسماك</text>
-    <line x1="14" y1="78" x2="116" y2="78" stroke="#bae6fd"/>
-    <text x="65" y="102" font-size="11" fill="#334155" text-anchor="middle">تعيش في الماء</text>
-    <text x="65" y="124" font-size="11" fill="#334155" text-anchor="middle">تغطيها القشور</text>
-    <text x="65" y="146" font-size="11" fill="#334155" text-anchor="middle">خياشيم وزعانف</text>
-    <text x="65" y="182" font-size="11" font-weight="bold" fill="#0284c7" text-anchor="middle">أمثلة:</text>
-    <text x="65" y="202" font-size="10.5" fill="#475569" text-anchor="middle">البني، الشبوط،</text>
-    <text x="65" y="219" font-size="10.5" fill="#475569" text-anchor="middle">القرش، السردين</text>
-  </g>
-
-  <text x="390" y="385" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 530" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="530" rx="12" fill="#f0f9ff"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#0369a1"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">الحيوانات الفقرية: خمس مجموعات</text>
+  <rect x="10" y="60" width="460" height="30" rx="8" fill="#ffedd5"/>
+  <text x="240" y="81" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">متغيرة درجة الحرارة</text>
+  <rect x="327" y="98" width="143" height="162" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p37_fish.webp" x="332" y="103" width="133" height="92" preserveAspectRatio="xMidYMid meet" aria-label="هيكل سمكة"/>
+  <text x="398.5" y="220" font-size="21" font-weight="700" fill="#0369a1" text-anchor="middle">الأسماك</text>
+  <text x="398.5" y="245" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">قشور وخياشيم</text>
+  <rect x="168" y="98" width="144" height="162" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p39_frog.webp" x="173" y="103" width="134" height="92" preserveAspectRatio="xMidYMid slice" aria-label="ضفدع"/>
+  <text x="240" y="220" font-size="21" font-weight="700" fill="#15803d" text-anchor="middle">البرمائيات</text>
+  <text x="240" y="245" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">ماء ثم يابسة</text>
+  <rect x="10" y="98" width="143" height="162" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p39_lizard.webp" x="15" y="103" width="133" height="92" preserveAspectRatio="xMidYMid slice" aria-label="سحلية"/>
+  <text x="81.5" y="220" font-size="21" font-weight="700" fill="#b45309" text-anchor="middle">الزواحف</text>
+  <text x="81.5" y="245" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">جلد بحراشف</text>
+  <rect x="10" y="272" width="460" height="30" rx="8" fill="#dcfce7"/>
+  <text x="240" y="293" font-size="17" font-weight="700" fill="#166534" text-anchor="middle">ثابتة درجة الحرارة</text>
+  <rect x="247" y="310" width="223" height="190" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p39_duck.webp" x="252" y="315" width="213" height="120" preserveAspectRatio="xMidYMid slice" aria-label="بطة بيضاء"/>
+  <text x="358.5" y="460" font-size="21" font-weight="700" fill="#6d28d9" text-anchor="middle">الطيور</text>
+  <text x="358.5" y="485" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">ريش وجناحان ومنقار</text>
+  <rect x="10" y="310" width="223" height="190" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p40_dog.webp" x="15" y="315" width="213" height="120" preserveAspectRatio="xMidYMid slice" aria-label="كلبة ترضع صغارها"/>
+  <text x="121.5" y="460" font-size="21" font-weight="700" fill="#be123c" text-anchor="middle">الثدييات</text>
+  <text x="121.5" y="485" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">ترضع صغارها الحليب</text>
+  <text x="240" y="521" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -329,54 +167,23 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الديدان: أجسامها رخوة طويلة لا أرجل لها (مثل دودة الأرض ودودة الأسكارس).',
       'المفصليات: تمتلك أرجلاً مفصلية وجسماً مقسماً وهيكل خارجياً (مثل النحلة، الفراشة، العنكبوت، الروبيان).'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#faf5ff"/>
-  <rect x="20" y="16" width="740" height="42" rx="8" fill="#7c3aed"/>
-  <text x="390" y="42" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">مجموعات الحيوانات اللافقرية (خالية من العمود الفقري)</text>
-
-  <!-- 1. Sponges -->
-  <g transform="translate(36, 82)">
-    <rect width="225" height="258" rx="14" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/>
-    <rect width="225" height="40" rx="12" fill="#0891b2"/>
-    <text x="112" y="26" font-size="14.5" font-weight="bold" fill="#ffffff" text-anchor="middle">1. المساميات</text>
-    <text x="112" y="88" font-size="40" text-anchor="middle">🧽</text>
-    <text x="208" y="128" font-size="12" fill="#1e293b" text-anchor="end">• أبسط الحيوانات اللافقرية</text>
-    <text x="208" y="152" font-size="12" fill="#1e293b" text-anchor="end">• جسمها مملوء بالثقوب والمسام</text>
-    <text x="208" y="176" font-size="12" fill="#1e293b" text-anchor="end">• تعيش ثابتة في قاع الماء</text>
-    <text x="208" y="200" font-size="12" fill="#1e293b" text-anchor="end">• تتغذى مما يدخل مع الماء</text>
-    <rect x="18" y="216" width="189" height="28" rx="6" fill="#ecfeff"/>
-    <text x="112" y="235" font-size="12" font-weight="bold" fill="#0e7490" text-anchor="middle">مثال: الإسفنج</text>
-  </g>
-
-  <!-- 2. Worms -->
-  <g transform="translate(278, 82)">
-    <rect width="225" height="258" rx="14" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
-    <rect width="225" height="40" rx="12" fill="#db2777"/>
-    <text x="112" y="26" font-size="14.5" font-weight="bold" fill="#ffffff" text-anchor="middle">2. الديدان</text>
-    <text x="112" y="88" font-size="40" text-anchor="middle">🪱</text>
-    <text x="208" y="128" font-size="12" fill="#1e293b" text-anchor="end">• أجسام رخوة ممدودة</text>
-    <text x="208" y="152" font-size="12" fill="#1e293b" text-anchor="end">• لا تمتلك أرجلاً للحركة</text>
-    <text x="208" y="176" font-size="12" fill="#1e293b" text-anchor="end">• بعضها نافع يهوي التربة</text>
-    <text x="208" y="200" font-size="12" fill="#1e293b" text-anchor="end">• بعضها متطفل يسبب الأمراض</text>
-    <rect x="18" y="216" width="189" height="28" rx="6" fill="#fdf2f8"/>
-    <text x="112" y="235" font-size="12" font-weight="bold" fill="#9d174d" text-anchor="middle">مثال: دودة الأرض، الأسكارس</text>
-  </g>
-
-  <!-- 3. Arthropods -->
-  <g transform="translate(520, 82)">
-    <rect width="224" height="258" rx="14" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/>
-    <rect width="224" height="40" rx="12" fill="#d97706"/>
-    <text x="112" y="26" font-size="14.5" font-weight="bold" fill="#ffffff" text-anchor="middle">3. المفصليات</text>
-    <text x="112" y="88" font-size="40" text-anchor="middle">🦋</text>
-    <text x="208" y="128" font-size="12" fill="#1e293b" text-anchor="end">• أكبر مجموعة حيوانية عدداً</text>
-    <text x="208" y="152" font-size="12" fill="#1e293b" text-anchor="end">• لها أرجل مفصلية</text>
-    <text x="208" y="176" font-size="12" fill="#1e293b" text-anchor="end">• جسم مقسم إلى أجزاء</text>
-    <text x="208" y="200" font-size="12" fill="#1e293b" text-anchor="end">• يغطيها هيكل خارجي صلب</text>
-    <rect x="16" y="216" width="192" height="28" rx="6" fill="#fffbeb"/>
-    <text x="112" y="235" font-size="11.5" font-weight="bold" fill="#b45309" text-anchor="middle">النحلة، الفراشة، العنكبوت، الروبيان</text>
-  </g>
-
-  <text x="390" y="369" font-size="11" font-weight="bold" fill="#5b21b6" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 268" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="268" rx="12" fill="#faf5ff"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#6d28d9"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">حيوانات بلا عمود فقري</text>
+  <rect x="327" y="64" width="143" height="174" rx="10" fill="#ffffff" stroke="#0e7490" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p45_sponge.webp" x="332" y="69" width="133" height="104" preserveAspectRatio="xMidYMid slice" aria-label="إسفنج"/>
+  <text x="398.5" y="198" font-size="21" font-weight="700" fill="#0e7490" text-anchor="middle">المساميات</text>
+  <text x="398.5" y="223" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">جسمها مليء بالثقوب</text>
+  <rect x="168" y="64" width="144" height="174" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p45_worm.webp" x="173" y="69" width="134" height="104" preserveAspectRatio="xMidYMid slice" aria-label="دودة الأرض"/>
+  <text x="240" y="198" font-size="21" font-weight="700" fill="#be185d" text-anchor="middle">الديدان</text>
+  <text x="240" y="223" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">رخوة بلا أرجل</text>
+  <rect x="10" y="64" width="143" height="174" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p21_bee.webp" x="15" y="69" width="133" height="104" preserveAspectRatio="xMidYMid slice" aria-label="نحلة على زهرة"/>
+  <text x="81.5" y="198" font-size="21" font-weight="700" fill="#b45309" text-anchor="middle">المفصليات</text>
+  <text x="81.5" y="223" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">أرجلها مفصلية</text>
+  <text x="240" y="259" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {
@@ -392,61 +199,31 @@ window.G5_SCIENCE_DIAGRAMS = [
       'الحيوانات تُصنّف إلى فقرية (5 مجموعات) ولافقرية (مساميات / ديدان / مفصليات).',
       'يساعد التصنيف العلماء على دراسة الكائنات الحية والتعرّف عليها بسهولة.'
     ],
-    svg: `<svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="100%" height="100%" style="direction:ltr;text-align:left;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
-  <rect width="780" height="390" rx="12" fill="#f8fafc"/>
-  <rect x="20" y="14" width="740" height="40" rx="8" fill="#0f172a"/>
-  <text x="390" y="40" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">خريطة الوحدة الأولى: التصنيف والتنوّع (الخامس الابتدائي)</text>
-
-  <!-- Root -->
-  <rect x="275" y="72" width="230" height="44" rx="12" fill="#059669"/>
-  <text x="390" y="99" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">التصنيف والتنوّع الحيوي</text>
-
-  <!-- Connectors -->
-  <path d="M330 116 L195 148 M450 116 L585 148" stroke="#64748b" stroke-width="3" fill="none"/>
-
-  <!-- Left Branch: Plants -->
-  <g transform="translate(36, 148)">
-    <rect width="318" height="40" rx="10" fill="#16a34a"/>
-    <text x="159" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">الفصل 1: النباتات</text>
-
-    <path d="M90 40 L76 68 M228 40 L242 68" stroke="#16a34a" stroke-width="2.5"/>
-
-    <rect x="0" y="68" width="152" height="126" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-    <text x="76" y="92" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">نباتات زهرية 🌸</text>
-    <text x="76" y="116" font-size="11" fill="#334155" text-anchor="middle">تتكوّن بذورها بالزهرة</text>
-    <text x="76" y="142" font-size="11" font-weight="bold" fill="#047857" text-anchor="middle">• فلقة واحدة: قمح، ذرة</text>
-    <text x="76" y="164" font-size="11" font-weight="bold" fill="#047857" text-anchor="middle">• فلقتين: باقلاء، حمص</text>
-
-    <rect x="166" y="68" width="152" height="126" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
-    <text x="242" y="92" font-size="13" font-weight="bold" fill="#854d0e" text-anchor="middle">نباتات لازهرية 🌿</text>
-    <text x="242" y="116" font-size="11" fill="#334155" text-anchor="middle">تتكاثر بالأبواغ</text>
-    <text x="242" y="142" font-size="11" font-weight="bold" fill="#a16207" text-anchor="middle">• الحزازيات</text>
-    <text x="242" y="164" font-size="11" font-weight="bold" fill="#a16207" text-anchor="middle">• السرخسيات</text>
-  </g>
-
-  <!-- Right Branch: Animals -->
-  <g transform="translate(426, 148)">
-    <rect width="318" height="40" rx="10" fill="#0284c7"/>
-    <text x="159" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">الفصل 2: الحيوانات</text>
-
-    <path d="M90 40 L76 68 M228 40 L242 68" stroke="#0284c7" stroke-width="2.5"/>
-
-    <rect x="0" y="68" width="152" height="126" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
-    <text x="76" y="92" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="middle">فقرية 🦴</text>
-    <text x="76" y="114" font-size="10.5" fill="#334155" text-anchor="middle">لها عمود فقري</text>
-    <text x="76" y="138" font-size="11" font-weight="bold" fill="#075985" text-anchor="middle">ثابتة: طيور، ثدييات</text>
-    <text x="76" y="160" font-size="11" font-weight="bold" fill="#c2410c" text-anchor="middle">متغيرة: أسماك،</text>
-    <text x="76" y="177" font-size="11" font-weight="bold" fill="#c2410c" text-anchor="middle">برمائيات، زواحف</text>
-
-    <rect x="166" y="68" width="152" height="126" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
-    <text x="242" y="92" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle">لافقرية 🦋</text>
-    <text x="242" y="114" font-size="10.5" fill="#334155" text-anchor="middle">بلا عمود فقري</text>
-    <text x="242" y="138" font-size="11" font-weight="bold" fill="#0e7490" text-anchor="middle">• المساميات (الإسفنج)</text>
-    <text x="242" y="159" font-size="11" font-weight="bold" fill="#9d174d" text-anchor="middle">• الديدان</text>
-    <text x="242" y="180" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">• المفصليات</text>
-  </g>
-
-  <text x="390" y="370" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">إعداد المهندس أسامة خليل هاشم • علوم الخامس الابتدائي (g5)</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 520" width="100%" height="100%" style="direction:rtl;display:block;width:100%;height:auto;background:#ffffff;border-radius:12px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+  <rect width="480" height="520" rx="12" fill="#f8fafc"/>
+  <rect x="10" y="10" width="460" height="42" rx="9" fill="#0f172a"/>
+  <text x="240" y="38" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">التصنيف والتنوع</text>
+  <rect x="247" y="60" width="223" height="34" rx="8" fill="#15803d"/>
+  <text x="358" y="84" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">النباتات</text>
+  <rect x="10" y="60" width="223" height="34" rx="8" fill="#0369a1"/>
+  <text x="121" y="84" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">الحيوانات</text>
+  <rect x="247" y="102" width="223" height="190" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p18_blossom.webp" x="252" y="107" width="213" height="120" preserveAspectRatio="xMidYMid slice" aria-label="أزهار بيضاء"/>
+  <text x="358.5" y="252" font-size="21" font-weight="700" fill="#15803d" text-anchor="middle">زهرية</text>
+  <text x="358.5" y="277" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">تتكاثر بالبذور</text>
+  <rect x="247" y="302" width="223" height="190" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p28_ferns.webp" x="252" y="307" width="213" height="120" preserveAspectRatio="xMidYMid slice" aria-label="سرخسيات"/>
+  <text x="358.5" y="452" font-size="21" font-weight="700" fill="#15803d" text-anchor="middle">لازهرية</text>
+  <text x="358.5" y="477" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">تتكاثر بالأبواغ</text>
+  <rect x="10" y="102" width="223" height="190" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p36_horse.webp" x="15" y="107" width="213" height="120" preserveAspectRatio="xMidYMid slice" aria-label="حصان يظهر عموده الفقري"/>
+  <text x="121.5" y="252" font-size="21" font-weight="700" fill="#0369a1" text-anchor="middle">فقرية</text>
+  <text x="121.5" y="277" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">لها عمود فقري</text>
+  <rect x="10" y="302" width="223" height="190" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+  <image href="book_images/g5/science/fig/p21_bee.webp" x="15" y="307" width="213" height="120" preserveAspectRatio="xMidYMid slice" aria-label="نحلة على زهرة"/>
+  <text x="121.5" y="452" font-size="21" font-weight="700" fill="#0369a1" text-anchor="middle">لافقرية</text>
+  <text x="121.5" y="477" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">بلا عمود فقري</text>
+  <text x="240" y="511" font-size="11" fill="#475569" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
 </svg>`
   },
   {

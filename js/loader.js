@@ -70,11 +70,26 @@ window.CurriculumLoader = (() => {
       src: 'js/quiz_builder.js',
       readyKey: '__QUIZ_BUILDER_MODULE_READY__',
       label: 'منشئ الاختبار المخصص'
+    },
+    photo_sort: {
+      key: 'photo_sort',
+      src: 'js/photo_sort.js',
+      readyKey: '__PHOTO_SORT_MODULE_READY__',
+      label: 'لعبة التصنيف بالصور'
     }
   };
 
-  // فهرس خفيف للنماذج التفاعلية الـ 14 لتسريع عرض الشارات والتبويبات قبل تحميل interactive_anatomy.js
+  // فهرس خفيف للنماذج التفاعلية الـ 15 لتسريع عرض الشارات والتبويبات قبل تحميل interactive_anatomy.js
   const ANATOMY_MANIFEST = [
+    {
+      id: 'anatomy_g5_sci_flower',
+      currId: 501,
+      subjectKey: 'g5_science',
+      icon: '🌸',
+      title: 'أجزاء الزهرة',
+      subtitle: 'المس كل جزء لتعرف اسمه وعمله، ثم شاهد كيف تتكون الثمرة',
+      lessonIds: [50111]
+    },
     {
       id: 'anatomy_phys_levers',
       currId: 7,

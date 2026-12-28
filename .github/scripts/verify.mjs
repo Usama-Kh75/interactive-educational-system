@@ -1136,6 +1136,39 @@ function runVerification() {
       fail(`[Diagrams] ${name} is missing or empty`);
     }
   }
+  // صور المقاطع والوسائل التفاعلية داخلها
+  const manifestBlock = readText('js/loader.js').match(/const\s+ANATOMY_MANIFEST\s*=\s*\[([\s\S]*?)\n  \];/);
+  if (!manifestBlock) fail('[Aids] Could not parse ANATOMY_MANIFEST in js/loader.js');
+  const anatomyIds = new Set([...(manifestBlock ? manifestBlock[1] : '').matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]));
+  const filled = (v) => typeof v === 'string' && v.trim().length > 0;
+  for (const [, [globalName, chapters]] of Object.entries(curriculumMap)) {
+    for (const ch of Array.isArray(chapters) ? chapters : []) {
+      for (const l of ch?.lessons || []) {
+        for (const chunk of l?.chunks || []) {
+          const label = `${globalName} chunk ${chunk.id}`;
+          const lines = String(chunk.content_text || chunk.text || '').split('\n');
+          for (const fig of chunk.figures || []) {
+            if (!filled(fig.src) || !fileExists(fig.src)) fail(`[Aids] ${label}: missing figure file ${fig.src}`);
+            if (!filled(fig.alt) || !filled(fig.caption)) fail(`[Aids] ${label}: figure ${fig.src} needs alt and caption`);
+            if (fig.after && !lines.some((line) => line.startsWith(fig.after))) {
+              fail(`[Aids] ${label}: "after" matches no line start: ${fig.after}`);
+            }
+          }
+          if (chunk.sort) {
+            const bins = new Set((chunk.sort.bins || []).map((b) => b.id));
+            if (!(chunk.sort.items || []).length) fail(`[Aids] ${label}: sort has no items`);
+            for (const item of chunk.sort.items || []) {
+              if (!filled(item.src) || !fileExists(item.src)) fail(`[Aids] ${label}: missing sort image ${item.src}`);
+              if (!bins.has(item.bin)) fail(`[Aids] ${label}: sort item ${item.name} has unknown bin ${item.bin}`);
+            }
+          }
+          if (chunk.interactive && !anatomyIds.has(chunk.interactive)) {
+            fail(`[Aids] ${label}: interactive "${chunk.interactive}" not in ANATOMY_MANIFEST`);
+          }
+        }
+      }
+    }
+  }
   console.log('✓ Check 4: Curricula, quiz banks, hints, and diagrams integrity checked');
 
   // 5. Phase 5 security guard: no inline event handlers in index.html

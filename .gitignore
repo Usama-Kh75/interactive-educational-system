@@ -45,6 +45,8 @@
 !book_images/*/page_*.webp
 !book_images/*/*/
 !book_images/*/*/page_*.webp
+!book_images/g5/*/fig/
+!book_images/g5/*/fig/*.webp
 
 # 7. اختبارات التحقق الآلي والتكامل المستمر (CI) - مستثناة تلقائياً من نشر GitHub Pages
 !.github/

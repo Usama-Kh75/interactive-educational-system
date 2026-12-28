@@ -1064,7 +1064,9 @@ async function renderCurrentLessonContent(currId, chapters) {
   const lessonHasAnatomy = window.InteractiveAnatomyEngine
     ? window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0
     : Boolean(window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id));
-  if (anatomyHostEl && lessonHasAnatomy) {
+  // إذا كان المختبر مضمّناً داخل أحد المقاطع فلا يُكرَّر أعلى الدرس
+  const hasInlineAnatomy = (chunks || []).some(ch => ch && ch.interactive);
+  if (anatomyHostEl && lessonHasAnatomy && !hasInlineAnatomy) {
     if (window.InteractiveAnatomyEngine) {
       window.InteractiveAnatomyEngine.renderLessonPanel(anatomyHostEl, appData.currentCurriculumId, activeLesson.id);
     } else if (window.CurriculumLoader && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
@@ -1089,6 +1091,9 @@ async function renderCurrentLessonContent(currId, chapters) {
   }
 
   if (countBadge) countBadge.innerText = `${chunks.length} مقاطع`;
+  if (window.InteractiveAnatomyEngine) {
+    window.InteractiveAnatomyEngine.cleanupContainerTimers(chunksContainer);
+  }
   chunksContainer.innerHTML = '';
 
   if (chunks.length === 0) {
@@ -1125,13 +1130,20 @@ async function renderCurrentLessonContent(currId, chapters) {
 
     const hasStructuredSections = isEnCurr && !isActivity && !ch.hide_text_when_exercises && Array.isArray(ch.sections) && ch.sections.length > 0;
     let textContentHtml = '';
+    const hasChunkFigures = Array.isArray(ch.figures) && ch.figures.length > 0;
     if (hasStructuredSections) {
       textContentHtml = renderEnglishSectionsHTML(ch, isEnCurr, idx);
-    } else if (!hasExercises || (ch.display_text_before_exercises && ch.display_text_before_exercises.trim())) {
-      const displayText = hasExercises ? ch.display_text_before_exercises : text;
-      const formattedChunkText = useSciMathFmt
-        ? formatPhysicsMath(formatTextHighlights(displayText, false))
-        : formatTextHighlights(displayText, isEnCurr);
+    } else if (!hasExercises || hasChunkFigures || (ch.display_text_before_exercises && ch.display_text_before_exercises.trim())) {
+      // مقطع له صور وتمارين معاً يعرض نصه، فالصور بلا نص لا معنى لها
+      const displayText = (hasExercises && String(ch.display_text_before_exercises || '').trim())
+        ? ch.display_text_before_exercises
+        : text;
+      const formatPart = (part) => useSciMathFmt
+        ? formatPhysicsMath(formatTextHighlights(part, false))
+        : formatTextHighlights(part, isEnCurr);
+      const formattedChunkText = hasChunkFigures
+        ? buildChunkFiguresHtml(displayText, ch.figures, formatPart, currId)
+        : formatPart(displayText);
       textContentHtml = `<div class="chunk-content-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.85; color: var(--slate-800); direction: ${(isEnCurr && /[a-zA-Z]{2,}/.test(displayText)) ? 'ltr' : 'rtl'}; text-align: ${(isEnCurr && /[a-zA-Z]{2,}/.test(displayText)) ? 'left' : 'right'}; unicode-bidi: plaintext;">${formattedChunkText}</div>`;
     }
 
@@ -1420,7 +1432,8 @@ async function renderCurrentLessonContent(currId, chapters) {
       : (textContentHtml || exercisesContentHtml);
 
             let chunkDiagramHtml = '';
-    if (ch.diagram_id) {
+    // الوسيلة التفاعلية (الزهرة أو لعبة التصنيف) تغني عن بطاقة اللوحة في مقطعها
+    if (ch.diagram_id && !ch.interactive && !ch.sort) {
       const diagPools = [
         window.ENGLISH_DIAGRAMS,
         window.G5_SCIENCE_DIAGRAMS,
@@ -1552,6 +1565,7 @@ async function renderCurrentLessonContent(currId, chapters) {
       ${chunkDiagramHtml}
     `;
     chunksContainer.appendChild(box);
+    mountChunkWidgets(box, ch, currId, activeLesson.id);
   });
 
   // بطاقة التحدي واختبار الفصل المخصص المباشر بنهاية الدرس - إعداد المهندس أسامة خليل هاشم
@@ -2915,6 +2929,8 @@ function formatTextHighlights(text, highlightEnglish = true) {
   if (typeof window !== 'undefined' && window.SecurityUtils && typeof window.SecurityUtils.sanitizeHtml === 'function') {
     clean = window.SecurityUtils.sanitizeHtml(clean);
   }
+  // **نص** في بيانات المناهج يعني خطاً غليظاً
+  clean = clean.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
   if (!highlightEnglish) return clean;
   // إبراز الكلمات المفتاحية النحوية بأسلوب جمالي دون المساس بسمات HTML
   return clean.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, txt) => {
@@ -2922,6 +2938,123 @@ function formatTextHighlights(text, highlightEnglish = true) {
     return txt.replace(/\b(Possessive 's'|A school magazine|article|cover|edit|editor|print|printer|report|reporter|for|since|used to|should|shouldn't|too much|too many|a few|a little|a lot of|headache|stomach ache|toothache|earache|painkiller|dentist|appendicitis|limerick|limericks|Stonehenge|healthy|unfit|exercise|regularly|fried|grilled|baked|boiled|starters|desserts|curry|marshmallow|marshmallows|ambulance|must|mustn't|play|go|do|passive|be going to)\b/gi,
       '<span style="background: #fef3c7; color: #92400e; font-weight: 700; padding: 0.05rem 0.25rem; border-radius: 3px;">$1</span>');
   });
+}
+
+// صورة واحدة بجانب فقرتها؛ النقر يكبّرها
+function buildChunkFigureHtml(fig, currId) {
+  return `<figure class="chunk-fig"><button type="button" class="chunk-fig-btn" data-action="open-figure" data-page="${Number(fig.page) || 1}" data-curr-id="${Number(currId)}" aria-label="${escapeForAttribute('تكبير الصورة: ' + fig.alt)}"><img loading="lazy" decoding="async" width="${Number(fig.w) || 4}" height="${Number(fig.h) || 3}" src="${escapeForAttribute(fig.src)}" alt="${escapeForAttribute(fig.alt)}"></button><figcaption>${escapeHtml(fig.caption)}</figcaption></figure>`;
+}
+
+// يقسم النص بحسب الأسطر: كل سطر له صور يصير صفاً (النص + صوره)، والباقي يبقى كتلاً متصلة
+function buildChunkFiguresHtml(displayText, figures, formatPart, currId) {
+  const lines = String(displayText || '').split('\n');
+  const byLine = new Map();
+  const tail = [];
+  figures.forEach((fig) => {
+    const at = fig.after ? lines.findIndex(line => line.startsWith(fig.after)) : -1;
+    if (at < 0) tail.push(fig);
+    else byLine.set(at, [...(byLine.get(at) || []), fig]);
+  });
+  const figsHtml = (list) => `<div class="chunk-figs${list.length > 1 ? ' is-multi' : ''}">${list.map(f => buildChunkFigureHtml(f, currId)).join('')}</div>`;
+  let html = '';
+  let buffer = [];
+  const flush = (beforeRow) => {
+    if (buffer.length) html += `<div>${formatPart(buffer.join('\n') + (beforeRow ? '\n' : ''))}</div>`;
+    buffer = [];
+  };
+  lines.forEach((line, i) => {
+    if (!byLine.has(i)) {
+      buffer.push(line);
+      return;
+    }
+    flush(true);
+    html += `<div class="chunk-fig-row"><div class="chunk-fig-text">${formatPart(line)}</div>${figsHtml(byLine.get(i))}</div>`;
+  });
+  flush(false);
+  if (tail.length) html += figsHtml(tail);
+  return html;
+}
+
+// تركيب الوسائل التفاعلية داخل المقطع بعد النص (تحميل كسول)
+function mountChunkWidgets(box, ch, currId, lessonId) {
+  if (!ch.interactive && !ch.sort) return;
+  const addHost = (className) => {
+    const host = document.createElement('div');
+    host.className = className;
+    const textEl = box.querySelector('.chunk-content-text');
+    if (textEl) textEl.after(host);
+    else box.appendChild(host);
+    return host;
+  };
+  const load = (moduleKey, host, label, mountFn) => {
+    host.innerHTML = window.CurriculumLoader.renderLoadingHTML(label);
+    window.CurriculumLoader.ensureModuleLoaded(moduleKey, { silent: true }).then((ok) => {
+      const stillSameLesson = host.isConnected
+        && Number(appData.currentCurriculumId) === Number(currId)
+        && String(appData.currentLessonId) === String(lessonId);
+      if (!stillSameLesson) return;
+      host.innerHTML = '';
+      if (ok) mountFn();
+    });
+  };
+  // الترتيب معكوس لأن كل حاوية تُدرج مباشرة بعد النص
+  if (ch.sort) {
+    const host = addHost('chunk-sort-host');
+    load('photo_sort', host, 'لعبة التصنيف بالصور', () => window.PhotoSort.mount(host, ch.sort));
+  }
+  if (ch.interactive) {
+    const host = addHost('chunk-anatomy-host');
+    load('interactive_anatomy', host, 'مختبر التشريح التفاعلي', () => {
+      window.InteractiveAnatomyEngine.mount(host, ch.interactive, { compact: false, lessonId });
+    });
+  }
+}
+
+// نافذة تكبير صورة المقطع (تُنشأ عند أول استعمال)
+let figureDialogOpener = null;
+
+function openFigureDialog(button) {
+  const img = button.querySelector('img');
+  if (!img) return;
+  let dialog = document.getElementById('figureDialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'figureDialog';
+    dialog.className = 'figure-dialog';
+    dialog.setAttribute('aria-labelledby', 'figureDialogCaption');
+    dialog.innerHTML = `<div class="figure-dialog-body" dir="rtl"><img alt=""><p id="figureDialogCaption"></p><div class="figure-dialog-actions"><button type="button" class="btn btn-secondary" data-action="open-figure-page">📖 افتح صفحة الكتاب</button><button type="button" class="btn btn-primary" data-action="close-figure">إغلاق</button></div></div>`;
+    // النقر على الخلفية يصيب عنصر dialog نفسه لا محتواه
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) closeFigureDialog(); });
+    dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') e.stopPropagation(); });
+    dialog.addEventListener('close', () => {
+      if (figureDialogOpener && figureDialogOpener.isConnected) figureDialogOpener.focus();
+      figureDialogOpener = null;
+    });
+    document.body.appendChild(dialog);
+  }
+  const caption = button.parentElement.querySelector('figcaption');
+  const big = dialog.querySelector('img');
+  big.src = img.getAttribute('src');
+  big.alt = img.alt;
+  dialog.querySelector('p').textContent = caption ? caption.textContent : '';
+  dialog.dataset.page = button.dataset.page;
+  dialog.dataset.currId = button.dataset.currId;
+  figureDialogOpener = button;
+  dialog.showModal();
+}
+
+function closeFigureDialog() {
+  const dialog = document.getElementById('figureDialog');
+  if (dialog && dialog.open) dialog.close();
+}
+
+function openFigureBookPage() {
+  const dialog = document.getElementById('figureDialog');
+  if (!dialog) return;
+  const page = Number(dialog.dataset.page);
+  const currId = Number(dialog.dataset.currId);
+  closeFigureDialog();
+  openBookPageModal(page, dialog.querySelector('p').textContent, 'student', currId);
 }
 
 // تنبيه القواعد المرتبطة بالدرس

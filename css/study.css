@@ -765,6 +765,8 @@
 
 .chunk-meta {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   justify-content: space-between;
   align-items: center;
   font-size: 0.75rem;
@@ -2250,5 +2252,255 @@ mark.ans-blank-highlight {
   #aiChatPanel.tutor-expanded.mobile-drawer-open {
     height: var(--drawer-height, 100dvh);
     border-radius: 0;
+  }
+}
+
+/* صور المقطع بجانب فقرتها ولعبة التصنيف — إعداد المهندس أسامة خليل هاشم */
+.chunk-fig-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+.chunk-fig-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.chunk-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+  align-content: start;
+  white-space: normal;
+}
+.chunk-fig-row > .chunk-figs {
+  flex: 0 0 40%;
+  min-width: 0;
+}
+.chunk-content-text > .chunk-figs {
+  max-width: 420px;
+  margin-top: 0.6rem;
+}
+.chunk-fig {
+  margin: 0;
+  min-width: 0;
+}
+.chunk-fig-btn {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid var(--slate-300);
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+.chunk-fig-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+  background: #ffffff;
+}
+.chunk-fig figcaption {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--slate-600);
+  margin-top: 0.25rem;
+}
+.chunk-anatomy-host,
+.chunk-sort-host {
+  margin: 0.85rem 0;
+}
+.chunk-anatomy-host .anatomy-stage {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+
+.figure-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(94vw, 760px);
+  max-height: 94dvh;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+.figure-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.72);
+}
+.figure-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  text-align: center;
+}
+.figure-dialog img {
+  width: 100%;
+  max-height: 68dvh;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+}
+.figure-dialog p {
+  margin: 0;
+  font-weight: 700;
+}
+.figure-dialog-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.photo-sort {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 2px solid var(--success-border);
+  border-radius: 12px;
+  padding: 0.85rem;
+  text-align: center;
+}
+.photo-sort-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.photo-sort-prompt {
+  margin: 0.2rem 0 0.6rem;
+}
+.photo-sort-stage {
+  max-width: 460px;
+  margin: 0 auto;
+}
+.photo-sort-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+}
+.photo-sort-progress progress {
+  flex: 1;
+  height: 10px;
+  accent-color: var(--success);
+}
+.photo-sort-card {
+  margin: 0.5rem 0;
+}
+.photo-sort-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--slate-300);
+  border-radius: 10px;
+}
+.photo-sort-name {
+  display: block;
+  font-size: 1.15rem;
+  margin-top: 0.35rem;
+}
+.photo-sort-bins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+}
+.photo-sort-bin {
+  min-height: 60px;
+  padding: 0.5rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.photo-sort-bin:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.photo-sort-bin.is-chosen {
+  opacity: 1;
+}
+.photo-sort-bin-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.photo-sort-bin-note {
+  display: block;
+  font-size: 0.82rem;
+}
+.photo-sort-bin.is-ok,
+.photo-sort-feedback.is-ok {
+  border: 2px solid var(--success);
+  background: var(--success-light);
+}
+.photo-sort-bin.is-err,
+.photo-sort-feedback.is-err {
+  border: 2px dashed var(--danger);
+  background: var(--danger-light);
+}
+.photo-sort-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-radius: 10px;
+  padding: 0.55rem;
+  margin: 0.6rem 0;
+}
+.photo-sort-next,
+.photo-sort-again {
+  min-height: 44px;
+  min-width: 140px;
+}
+.photo-sort-score {
+  display: block;
+  font-size: 1.15rem;
+}
+.photo-sort-wrong {
+  list-style: none;
+  padding: 0;
+  text-align: right;
+}
+.photo-sort-wrong li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+.photo-sort-thumb {
+  width: 84px;
+  height: 64px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.photo-sort-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+  .chunk-fig-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .chunk-fig-text {
+    flex: none;
+  }
+  .chunk-fig-row > .chunk-figs {
+    flex: none;
+    grid-template-columns: 1fr;
+  }
+  .chunk-fig-row > .chunk-figs.is-multi,
+  .chunk-content-text > .chunk-figs.is-multi {
+    grid-template-columns: 1fr 1fr;
   }
 }

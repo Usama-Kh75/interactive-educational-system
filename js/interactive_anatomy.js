@@ -235,6 +235,83 @@ window.InteractiveAnatomyEngine = (() => {
   };
 
   const MODELS = [
+    {
+      id: 'anatomy_g5_sci_flower',
+      currId: 501,
+      subjectKey: 'g5_science',
+      subjectLabel: 'العلوم - الخامس الابتدائي',
+      icon: '🌸',
+      accent: '#be185d',
+      lessonIds: [50111],
+      title: 'أجزاء الزهرة',
+      subtitle: 'المس كل جزء لتعرف اسمه وعمله، ثم شاهد كيف تتكون الثمرة',
+      keywords: ['الزهرة', 'أجزاء الزهرة', 'التويج', 'كأس الزهرة', 'الطلع', 'المتاع', 'حبوب اللقاح', 'المبيض', 'التلقيح', 'الإخصاب'],
+      parts: [
+        { id: 'corolla', name: 'التويج', en: 'Corolla', icon: '🌸', desc: 'أوراق ملوّنة تجذب الحشرات والطيور لتساعد في التكاثر.', hint: 'الأوراق الوردية الكبيرة.' },
+        { id: 'calyx', name: 'الكأس', en: 'Calyx', icon: '🌿', desc: 'أوراق خضر تحمي الزهرة.', hint: 'الأوراق الخضر أسفل الزهرة.' },
+        { id: 'stamen', name: 'الطلع', en: 'Stamen', icon: '🟡', desc: 'عضو التكاثر الذكري. يكوّن حبوب اللقاح.', hint: 'الخيوط الصفر وفي رؤوسها حبوب اللقاح.' },
+        { id: 'pistil', name: 'المتاع', en: 'Pistil', icon: '🟢', desc: 'عضو التكاثر الأنثوي. فيه المبيض وبداخله البويضات.', hint: 'العمود الأخضر وسط الزهرة، أسفله منتفخ.' }
+      ],
+      getStepScopeLabel() {
+        return 'كيف تتكون الثمرة؟';
+      },
+      steps: [
+        { title: '1. النحلة تزور الزهرة', desc: 'تنجذب النحلة إلى ألوان التويج ورائحته.', focusPart: 'corolla' },
+        { title: '2. التلقيح', desc: 'تنتقل حبوب اللقاح من الطلع إلى المتاع.', focusPart: 'stamen' },
+        { title: '3. الإخصاب', desc: 'تتحد حبة اللقاح بالبويضة داخل المبيض.', focusPart: 'pistil' },
+        { title: '4. الثمرة والبذور', desc: 'ينتفخ المبيض فيصير ثمرة، وتصير البويضات بذوراً.', focusPart: null }
+      ],
+      renderSvg(inst) {
+        const step = inst.mode === 'mechanism' ? (inst.stepIdx || 0) + 1 : 0;
+        const art = `<path d="M240 330V430" stroke="#15803d" stroke-width="13" stroke-linecap="round" fill="none"/>
+<g data-anatomy-part="corolla" class="anat-hotspot" tabindex="0" role="button" aria-label="التويج"><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(-72)" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(72)" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(0)" fill="#f9a8d4" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(-36)" fill="#ec4899" stroke="#be185d" stroke-width="2.5"/><path d="M0 0C-78 -58 -66 -168 0 -205C66 -168 78 -58 0 0Z" transform="translate(240 322) rotate(36)" fill="#ec4899" stroke="#be185d" stroke-width="2.5"/></g>
+<g data-anatomy-part="calyx" class="anat-hotspot" tabindex="0" role="button" aria-label="الكأس"><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(-108)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(108)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(-150)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><path d="M0 0C-26 -30 -22 -84 0 -118C22 -84 26 -30 0 0Z" transform="translate(240 330) rotate(150)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><ellipse cx="240" cy="332" rx="30" ry="16" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/></g>
+<g data-anatomy-part="stamen" class="anat-hotspot" tabindex="0" role="button" aria-label="الطلع"><path d="M226 316Q180 251 158 180" fill="none" stroke="transparent" stroke-width="24"/><path d="M232 316Q201 237 194 152" fill="none" stroke="transparent" stroke-width="24"/><path d="M248 316Q279 237 286 152" fill="none" stroke="transparent" stroke-width="24"/><path d="M254 316Q300 251 322 180" fill="none" stroke="transparent" stroke-width="24"/><path d="M226 316Q180 251 158 186" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="158" cy="180" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><path d="M232 316Q201 237 194 158" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="194" cy="152" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><path d="M248 316Q279 237 286 158" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="286" cy="152" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><path d="M254 316Q300 251 322 186" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><ellipse cx="322" cy="180" rx="13" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.5"/></g>
+<g data-anatomy-part="pistil" class="anat-hotspot" tabindex="0" role="button" aria-label="المتاع"><rect x="222" y="125" width="36" height="130" fill="transparent"/><path d="M233 262V142H247V262Z" fill="#a3e635" stroke="#4d7c0f" stroke-width="2.5"/><ellipse cx="240" cy="138" rx="17" ry="9" fill="#84cc16" stroke="#4d7c0f" stroke-width="2.5"/><path d="M240 248C214 258 206 288 214 308C222 326 258 326 266 308C274 288 266 258 240 248Z" fill="#bef264" stroke="#4d7c0f" stroke-width="2.5"/><circle cx="231" cy="284" r="7" fill="#fefce8" stroke="#4d7c0f" stroke-width="2"/><circle cx="249" cy="284" r="7" fill="#fefce8" stroke="#4d7c0f" stroke-width="2"/><circle cx="240" cy="301" r="7" fill="#fefce8" stroke="#4d7c0f" stroke-width="2"/></g>`;
+        const note = (x, y, text) => `<text x="${x}" y="${y}" direction="rtl" text-anchor="middle" font-size="17" font-weight="800" fill="#1e293b" stroke="#ffffff" stroke-width="4" paint-order="stroke">${text}</text>`;
+        const grain = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>`;
+        const arrow = (d, head) => `<path d="${d}" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="7 5"/><path d="${head}" fill="#b45309"/>`;
+        let scene = '';
+        if (step === 1) {
+          scene = `<path d="M28 40Q90 30 96 92" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <path d="M150 140q-14-8-8-22M164 128q-14-8-8-22" fill="none" stroke="#be185d" stroke-width="3" stroke-linecap="round"/>
+            <g class="anat-flower-bee"><g transform="translate(100 112)">
+              <ellipse cx="-6" cy="-18" rx="11" ry="16" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+              <ellipse cx="12" cy="-17" rx="10" ry="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+              <ellipse rx="27" ry="17" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+              <path d="M-7-16V16M8-16V16" stroke="#1e293b" stroke-width="6"/>
+              <circle cx="28" cy="0" r="10" fill="#1e293b"/>
+              <circle cx="31" cy="-3" r="2.5" fill="#ffffff"/>
+            </g></g>${note(100, 158, 'نحلة')}`;
+        } else if (step === 2) {
+          scene = `${arrow('M196 138Q212 100 232 124', 'M236 130l-12-5 10-9Z')}${arrow('M284 138Q268 100 248 124', 'M244 130l12-5-10-9Z')}
+            <g class="anat-flower-grain" style="--dx:-44px;--dy:20px;">${grain(232, 132)}</g>
+            <g class="anat-flower-grain" style="--dx:38px;--dy:20px;">${grain(248, 132)}</g>
+            ${note(240, 92, 'حبوب اللقاح')}`;
+        } else if (step === 3) {
+          scene = `<circle cx="240" cy="301" r="15" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+            ${arrow('M262 140Q286 210 262 282', 'M255 292l3-14 11 8Z')}
+            <g class="anat-flower-tube" style="--dy:-163px;">${grain(240, 301)}</g>
+            ${note(338, 302, 'البويضة')}`;
+        } else if (step === 4) {
+          scene = `<g class="anat-flower-fruit">
+              <ellipse cx="240" cy="284" rx="66" ry="70" fill="#fb923c" stroke="#9a3412" stroke-width="3.5"/>
+              <ellipse cx="240" cy="284" rx="46" ry="50" fill="#fed7aa"/>
+              <g fill="#78350f"><ellipse cx="220" cy="270" rx="9" ry="13"/><ellipse cx="260" cy="270" rx="9" ry="13"/><ellipse cx="240" cy="304" rx="9" ry="13"/></g>
+            </g>
+            <path d="M306 256L352 238M262 270L350 296" stroke="#475569" stroke-width="2" fill="none"/>
+            ${note(382, 240, 'ثمرة')}${note(380, 306, 'بذور')}`;
+        }
+        return `
+          <svg direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" width="100%" class="anat-flower${step ? ` anat-flower-step${step}` : ''}" style="direction:ltr;display:block;width:100%;height:auto;max-height:460px;font-family:system-ui,-apple-system,Cairo,Segoe UI,sans-serif;">
+            <rect width="480" height="440" rx="10" fill="#f0fdf4"/>
+            ${art}
+            <g pointer-events="none">${scene}</g>
+            <text x="388" y="430" direction="rtl" text-anchor="middle" font-size="11" fill="#475569">إعداد المهندس أسامة خليل هاشم</text>
+          </svg>
+        `;
+      }
+    },
     // =====================================================================
     // 1. الفيزياء: منظومة العتلات الثلاث والفائدة الميكانيكية
     // =====================================================================

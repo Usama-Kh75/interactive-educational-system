@@ -239,6 +239,7 @@
 .ex-tutor-btn,
 .sol-tutor-simplify-btn,
 .chunk-tutor-btn {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
@@ -1268,3 +1269,28 @@ html[data-reduced-motion="true"] .anat-wiggle {
   border-radius: 6px;
 }
 
+
+/* مشاهد تكوّن الثمرة في منظومة الزهرة — المشهد الثابت هو الحالة النهائية، والحركة إضافة */
+.anat-flower-bee { animation: anatFlowerFly 1.8s ease-out both; }
+.anat-flower-grain { animation: anatFlowerMove 2s ease-in-out both; }
+.anat-flower-tube { animation: anatFlowerMove 2s ease-in-out both; }
+.anat-flower-fruit { transform-box: fill-box; transform-origin: center; animation: anatFlowerGrow 1.8s ease-out both; }
+.anat-flower-step4 [data-anatomy-part="corolla"],
+.anat-flower-step4 [data-anatomy-part="stamen"] { opacity: 0.22; }
+
+@keyframes anatFlowerFly { from { transform: translate(-70px, -60px); } to { transform: translate(0, 0); } }
+@keyframes anatFlowerMove { from { transform: translate(var(--dx, 0px), var(--dy, 0px)); } to { transform: translate(0, 0); } }
+@keyframes anatFlowerGrow { from { transform: scale(0.45); } to { transform: scale(1); } }
+
+html[data-reduced-motion="true"] :is(.anat-flower-bee, .anat-flower-grain, .anat-flower-tube, .anat-flower-fruit) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anat-flower-bee,
+  .anat-flower-grain,
+  .anat-flower-tube,
+  .anat-flower-fruit {
+    animation: none !important;
+  }
+}
