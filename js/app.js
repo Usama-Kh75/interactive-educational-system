@@ -859,8 +859,6 @@ async function applySystemUpdate() {
     modalApplyBtn.innerHTML = '<span class="update-spinner"></span> جارٍ التحديث...';
   }
 
-  const targetVer = pendingUpdateData && pendingUpdateData.version ? String(pendingUpdateData.version) : CURRENT_VERSION;
-
   try {
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
@@ -894,24 +892,6 @@ async function applySystemUpdate() {
         const activeWorker = navigator.serviceWorker.controller || reg.active;
         if (activeWorker) {
           await requestServiceWorkerShellRefresh(activeWorker, 12000);
-        }
-      }
-    }
-
-    if (window.caches) {
-      const keys = await caches.keys();
-      const targetCacheName = 'interactive-edu-pwa-v' + targetVer;
-      if (keys.includes(targetCacheName)) {
-        for (const key of keys) {
-          if (
-            key.startsWith('interactive-edu-pwa-') &&
-            key !== targetCacheName &&
-            !key.startsWith('interactive-edu-pwa-images-') &&
-            !key.startsWith('interactive-edu-pwa-data-')
-          ) {
-            console.log('[PWA Update] Deleting old cache from window:', key);
-            await caches.delete(key);
-          }
         }
       }
     }

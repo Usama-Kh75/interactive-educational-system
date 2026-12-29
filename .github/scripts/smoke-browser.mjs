@@ -50,7 +50,7 @@ function readExpectedSwRevisions() {
     fetch: () => Promise.reject(new Error('disabled'))
   };
   vm.createContext(sandbox);
-  return vm.runInContext(`${swSource}\n;({ DATA_CACHE_NAME, IMAGES_CACHE_NAME, DATA_ASSET_REVISIONS });`, sandbox, { filename: 'sw.js' });
+  return vm.runInContext(`${swSource}\n;({ CACHE_NAME, DATA_CACHE_NAME, IMAGES_CACHE_NAME, DATA_ASSET_REVISIONS });`, sandbox, { filename: 'sw.js' });
 }
 
 function startStaticServer() {
@@ -583,6 +583,25 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   })`);
   await load('Page.reload', { ignoreCache: false });
   assert(await evaluate(isNewerPage), 'The newer page did not arrive after the update was requested');
+  // صفحة غابت من المخزن تُحفظ من جديد عند أول فتح
+  await evaluate(`(async () => {
+    const cache = await caches.open(${JSON.stringify(swMeta.CACHE_NAME)});
+    await cache.delete('./index.html');
+    await cache.delete('./');
+  })()`);
+  await load('Page.reload', { ignoreCache: false });
+  await until(`(async () => Boolean(await caches.match('./index.html', { cacheName: ${JSON.stringify(swMeta.CACHE_NAME)} })))()`, 'missing page stored again', 5000);
+  // مخزن إصدار لم يكتمل تثبيته لا يُسقط مخزن العامل النشط
+  await evaluate(`(async () => {
+    pendingUpdateData = { version: '99.0.0' };
+    await caches.open('interactive-edu-pwa-v99.0.0');
+  })()`);
+  const updated = waitForPageLoad();
+  await evaluate(`void applySystemUpdate()`);
+  await updated;
+  // الملف المفحوص لا تطلبه الصفحة عند الفتح، وإلا أعادت إعادة التحميل تخزينه فأخفت حذف المخزن
+  const kept99 = await evaluate(`(async () => ({ active: Boolean(await caches.match('./icons/maskable-icon-512.png',{ cacheName: ${JSON.stringify(swMeta.CACHE_NAME)} })), dropped: await caches.delete('interactive-edu-pwa-v99.0.0') }))()`);
+  assert(kept99.active, 'The update removed the cache of the active service worker');
   console.log('✓ Offline 9: page and code come from the same release until the update');
 }
 
