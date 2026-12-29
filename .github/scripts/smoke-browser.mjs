@@ -58,6 +58,7 @@ function startStaticServer() {
   const abortedPaths = new Set();
   let imageDelayMs = 0;
 
+  let newerPage = false;
   const server = http.createServer((req, res) => {
     const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
     const pathname = decodeURIComponent(reqUrl.pathname);
@@ -72,6 +73,14 @@ function startStaticServer() {
 
     if (pathname === '/__test/image-delay') {
       imageDelayMs = Number(reqUrl.searchParams.get('ms')) || 0;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true }));
+      return;
+    }
+
+    // صفحة إصدار أحدث على الخادم
+    if (pathname === '/__test/newer-page') {
+      newerPage = true;
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: true }));
       return;
@@ -108,6 +117,10 @@ function startStaticServer() {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
       'Cache-Control': 'no-cache'
     });
+    if (newerPage && filePath === path.join(ROOT, 'index.html')) {
+      res.end(fs.readFileSync(filePath, 'utf8').replace('</head>', '<meta name="test-newer-page" content="1"></head>'));
+      return;
+    }
     const delay = pathname.startsWith('/book_images/') ? imageDelayMs : 0;
     if (delay) setTimeout(() => fs.createReadStream(filePath).pipe(res), delay);
     else fs.createReadStream(filePath).pipe(res);
@@ -554,6 +567,23 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   })()`);
   assert(JSON.stringify(pills) === JSON.stringify([['502:student', '502:activity'], ['503:student', '503:activity']]), `Dual-book buttons are wrong: ${JSON.stringify(pills)}`);
   console.log('✓ Offline 8: dual-book buttons open their own book');
+
+  // 9: بعد نشر إصدار أحدث تبقى الصفحة من إصدار الكود المحفوظ نفسه حتى يُطلب التحديث
+  const isNewerPage = `Boolean(document.querySelector('meta[name="test-newer-page"]'))`;
+  await fetch(`${baseUrl}/__test/newer-page`);
+  for (const url of [`${baseUrl}/`, `${baseUrl}/index.html?from=home`]) {
+    await load('Page.navigate', { url });
+    await until(`Boolean(window.OfflineManager)`, 'app starts from the stored page');
+    assert(!(await evaluate(isNewerPage)), `${url} mixed a newer page with the stored code`);
+  }
+  await evaluate(`new Promise((resolve) => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = (e) => resolve(e.data);
+    navigator.serviceWorker.controller.postMessage('refresh-shell', [channel.port2]);
+  })`);
+  await load('Page.reload', { ignoreCache: false });
+  assert(await evaluate(isNewerPage), 'The newer page did not arrive after the update was requested');
+  console.log('✓ Offline 9: page and code come from the same release until the update');
 }
 
 async function main(suite) {

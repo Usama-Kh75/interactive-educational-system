@@ -318,7 +318,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // لصفحات HTML والتنقل: Network-First مع no-cache لضمان وصول التحديثات فوراً وعدم بقاء النسخ القديمة
+  // صفحة التطبيق من مخزن هذا الإصدار كملفات css وjs، فلا تختلط صفحة أحدث بكود أقدم. الجديد يصل مع «تحديث الآن»
+  const appRoot = new URL('./', self.location.href).pathname;
+  if (event.request.mode === 'navigate' && (url.pathname === appRoot || url.pathname === `${appRoot}index.html`)) {
+    event.respondWith(
+      caches.match('./index.html', { cacheName: CACHE_NAME })
+        .then((cached) => cached || fetch(event.request, { cache: 'no-cache' }))
+    );
+    return;
+  }
+
+  // لبقية صفحات HTML والتنقل: Network-First مع no-cache لضمان وصول التحديثات فوراً وعدم بقاء النسخ القديمة
   if (event.request.mode === 'navigate' || event.request.destination === 'document' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname.endsWith('/')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-cache' }).then((networkResponse) => {
