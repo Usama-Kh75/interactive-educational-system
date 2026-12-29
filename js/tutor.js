@@ -2668,7 +2668,8 @@ function _generateLocalAnswerRaw(query, lessonId) {
     // سؤال يسمّي درساً بعنوانه، أو يطلب خلاصة «هذا الدرس»: الجواب من الدرس نفسه
     const lessons = chapters.flatMap((ch) => ch.lessons || []);
     const qNorm = normalizeArabicSearchText(query);
-    // «هذا الدرس» هو المفتوح، و«الدرس الثاني» هو الثاني في وحدة المفتوح
+    const notFound = () => TutorDirect.clarify('لم أجد في منهج القرآن الكريم والتربية الإسلامية للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو السورة أو كلمة من الحديث أو الحكم الذي تسأل عنه.');
+    // «هذا الدرس» هو المفتوح، و«الدرس الثاني» هو الثاني في وحدة المفتوح، وfalse لدرس مسمّى غير موجود
     const lessonByReference = () => {
       const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?)?(?=\s|$)/);
       if (!ref) return null;
@@ -2677,15 +2678,18 @@ function _generateLocalAnswerRaw(query, lessonId) {
       const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
       const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
       // رقم أو ترتيب لا درس له في الوحدة (ومنه «الثاني عشر»): لا يُجاب بدرس آخر بدلاً منه
-      if (/^(عشره?|والعشر\S*|والثلاث\S*)$/.test(ref[2] || '')) return null;
-      if (!ordinal && (digit !== null || /^(السادس|السابع|الثامن|التاسع|العاشر|الحادي|العشرون|العشرين|الاخير|السابق|التالي|القادم)$/.test(word))) return null;
+      const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
+      if ((ordinal || word === 'الحادي') && new RegExp(`^(?:عشره?|و${tens})$`).test(ref[2] || '')) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:السادس|السابع|الثامن|التاسع|العاشر|الحادي|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
-      return (unit ? unit.lessons : []).find((l) => normalizeArabicSearchText(l.title).startsWith(`الدرس ${ordinal}`)) || null;
+      return (unit ? unit.lessons : []).find((l) => normalizeArabicSearchText(l.title).startsWith(`الدرس ${ordinal}`)) || false;
     };
     const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
       || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) ? lessonByReference() : null);
+    // لا يُكمَل إلى البحث العام: كلمة مثل «الأربعين» تلتقط هناك مفهوماً من درس آخر
+    if (askedLesson === false) return notFound();
     const lessonPages = askedLesson ? new Set((askedLesson.chunks || []).flatMap((ck) => ck.pages || [ck.page])) : null;
     const lessonRule = lessonPages ? rules.find((r) => lessonPages.has(pageOfRule(r))) || null : null;
     const matchedRule = askedLesson ? lessonRule : pickG5Rule(rules, query);
@@ -2715,7 +2719,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
         diagrams: diag ? [diag] : []
       };
     }
-    return TutorDirect.clarify('لم أجد في منهج القرآن الكريم والتربية الإسلامية للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو السورة أو كلمة من الحديث أو الحكم الذي تسأل عنه.');
+    return notFound();
   }
   if (isBiology) {
     return generateBiologyLocalAnswer(query, lessonId, curr);
