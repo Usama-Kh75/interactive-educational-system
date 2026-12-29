@@ -2668,8 +2668,17 @@ function _generateLocalAnswerRaw(query, lessonId) {
     // سؤال يسمّي درساً بعنوانه، أو يطلب خلاصة «هذا الدرس»: الجواب من الدرس نفسه
     const lessons = chapters.flatMap((ch) => ch.lessons || []);
     const qNorm = normalizeArabicSearchText(query);
+    // «هذا الدرس» هو المفتوح، و«الدرس الثاني» هو الثاني في وحدة المفتوح
+    const lessonByReference = () => {
+      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(الاول|الثاني|الثالث|الرابع|الخامس))?(?=\s|$)/);
+      if (!ref) return null;
+      const isCurrent = (l) => Number(l.id) === Number(lessonId);
+      if (!ref[1]) return lessons.find(isCurrent) || null;
+      const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
+      return (unit ? unit.lessons : []).find((l) => normalizeArabicSearchText(l.title).startsWith(`الدرس ${ref[1]}`)) || null;
+    };
     const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
-      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) && /(^|\s)(هذا )?الدرس(\s|$)/.test(qNorm.replace(/[؟?!.،]/g, ' ')) ? lessons.find((l) => Number(l.id) === Number(lessonId)) : null);
+      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) ? lessonByReference() : null);
     const lessonPages = askedLesson ? new Set((askedLesson.chunks || []).flatMap((ck) => ck.pages || [ck.page])) : null;
     const lessonRule = lessonPages ? rules.find((r) => lessonPages.has(pageOfRule(r))) || null : null;
     const matchedRule = askedLesson ? lessonRule : pickG5Rule(rules, query);
@@ -2677,7 +2686,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
       const rulePage = pageOfRule(matchedRule);
       const ruleChunk = rulePage ? chapters.flatMap((ch) => ch.lessons || []).flatMap((l) => l.chunks || []).find((ck) => ck.diagram_id && (ck.pages || [ck.page]).includes(rulePage)) : null;
       // لوحة الفئة الأقرب إلى نص السؤال أولاً، ثم لوحة صفحة المفهوم
-      const diag = pickG5Rule(diags.filter((d) => d.category === matchedRule.category), askedLesson ? matchedRule.title : query)
+      const diag = pickG5Rule(diags.filter((d) => (askedLesson ? (askedLesson.chunks || []).some((ck) => ck.diagram_id === d.id) : d.category === matchedRule.category)), askedLesson ? matchedRule.title : query)
         || (ruleChunk ? diags.find((d) => d.id === ruleChunk.diagram_id) || null : null);
       const exTxt = (matchedRule.examples || []).map((e) => `• ${e.sentence} — ${e.parse}`).join('\n');
       return {
