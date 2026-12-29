@@ -1605,6 +1605,15 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+// العدد مع تمييزه: one وtwo عبارتان كاملتان، والبقية يسبقها العدد
+function countAr(n, { one, two, few, many, hundred }) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  const rest = n % 100;
+  const form = n >= 100 && rest <= 2 ? hundred : (rest >= 11 ? many : few);
+  return `${n.toLocaleString('en-US')} ${form}`;
+}
+
 function escapeForAttribute(str) {
   if (typeof window !== 'undefined' && window.SecurityUtils && typeof window.SecurityUtils.escapeAttr === 'function') {
     return window.SecurityUtils.escapeAttr(str);

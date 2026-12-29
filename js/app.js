@@ -679,7 +679,8 @@ function exportDataBackup() {
     progress: window.ReportManager ? window.ReportManager.getProgressData() : null,
     flashcardsSRS: (window.FlashcardsEngine && typeof window.FlashcardsEngine.exportState === 'function')
       ? window.FlashcardsEngine.exportState()
-      : null
+      : null,
+    lessonSteps: window.LessonSteps ? window.LessonSteps.readStore() : null
   };
   const jsonText = JSON.stringify(backupPayload, null, 2);
   const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
@@ -737,6 +738,10 @@ function importDataBackup(e) {
         }
         if (imported.flashcardsSRS && window.FlashcardsEngine && typeof window.FlashcardsEngine.importState === 'function') {
           window.FlashcardsEngine.importState(imported.flashcardsSRS);
+        }
+        // نسخة قديمة بلا الحقل لا تمسح الموجود
+        if (imported.lessonSteps && window.LessonSteps) {
+          window.LessonSteps.writeStore(imported.lessonSteps);
         }
         initApp();
         alert('تم استعادة النسخة الاحتياطية بنجاح!');

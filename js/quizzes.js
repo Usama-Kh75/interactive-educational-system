@@ -1520,48 +1520,14 @@ function extractLessonSimpleExplanation(lesson, poolQuestions) {
   return parts;
 }
 
-async function collectLessonRemediationBundle(item) {
-  const cId = Number(item.currId) || 3;
-  const lId = String(item.lessonId);
-  if (window.CurriculumLoader) {
-    try {
-      if (typeof window.CurriculumLoader.ensureQuizzesLoaded === 'function' && !window.CurriculumLoader.isQuizzesLoaded()) {
-        await window.CurriculumLoader.ensureQuizzesLoaded({ silent: true });
-      }
-      if (typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(cId)) {
-        await window.CurriculumLoader.ensureCurriculumLoaded(cId, { includeDiagrams: false, silent: true });
-      }
-      if (!window.CustomQuizBuilder && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
-        await window.CurriculumLoader.ensureModuleLoaded('quiz_builder', { silent: true });
-      }
-      if (cId === 8 && typeof window.CurriculumLoader.ensureDiagramsLoaded === 'function') {
-        await window.CurriculumLoader.ensureDiagramsLoaded('math', { silent: true });
-      }
-    } catch {}
-  }
-
-  const lookup = buildLessonLookupForSubject(cId);
-  const info = lookup.get(lId) || null;
-  const lesson = info ? info.lesson : null;
-  const resolvedChapterId = item.chapterId || (info ? Number(info.chapterId) : null);
+// أسئلة الدرس من بنوكه المكتوبة وحدها، تستعملها خطة العلاج وخطوة «أتقن»
+function collectLessonBankQuestions(currId, lesson, chapterId, options = {}) {
+  const cId = Number(currId);
+  const rawLessonId = options.rawLessonId ?? (lesson && lesson.id);
+  const lId = String(options.lessonKey ?? rawLessonId);
+  const resolvedChapterId = chapterId;
+  const item = { rawLessonId, lessonTitle: options.lessonTitle };
   const rawList = [];
-
-  if (window.CustomQuizBuilder && typeof window.CustomQuizBuilder.extractChapterPools === 'function' && resolvedChapterId) {
-    try {
-      const extracted = window.CustomQuizBuilder.extractChapterPools(cId, resolvedChapterId);
-      if (extracted && extracted.poolsByLesson) {
-        let matchedPool = extracted.poolsByLesson.get(item.rawLessonId) || extracted.poolsByLesson.get(lId);
-        if (!matchedPool) {
-          for (const [k, v] of extracted.poolsByLesson.entries()) {
-            if (String(k) === lId) { matchedPool = v; break; }
-          }
-        }
-        if (matchedPool) {
-          rawList.push(...(matchedPool.level1 || []), ...(matchedPool.level2 || []), ...(matchedPool.level3 || []));
-        }
-      }
-    } catch {}
-  }
 
   const chaptersMap = window.CHAPTER_QUIZZES ? window.CHAPTER_QUIZZES[cId] : null;
   if (chaptersMap) {
@@ -1594,34 +1560,7 @@ async function collectLessonRemediationBundle(item) {
     });
   }
 
-  if (lesson && Array.isArray(lesson.chunks) && !window.CustomQuizBuilder) {
-    lesson.chunks.forEach((ck) => {
-      if (!ck || !Array.isArray(ck.exercises)) return;
-      const ckPage = Number(ck.is_activity_book ? (ck.activity_book_page || ck.page) : ck.page) || null;
-      ck.exercises.forEach((ex) => {
-        (ex && Array.isArray(ex.questions) ? ex.questions : []).forEach((qItem) => {
-          if (!qItem || !qItem.q || !qItem.a || !Array.isArray(qItem.options) || qItem.options.length < 2) return;
-          const ansNorm = cleanQuizText(String(qItem.a).replace(/^\s*(?:الحل النموذجي|الجواب|الإجابة|Answer)\s*[:：\-–]?\s*/i, ''));
-          const opts = qItem.options.map(cleanQuizText);
-          const idx = opts.indexOf(ansNorm);
-          if (idx < 0) return;
-          rawList.push({
-            question: cleanQuizText(qItem.q),
-            options: opts,
-            correct: idx,
-            answer: idx,
-            explanation: cleanQuizText(qItem.a),
-            page: ckPage,
-            activityBook: Boolean(ck.is_activity_book),
-            chapterId: resolvedChapterId,
-            lessonId: lesson.id,
-            lessonTitle: lesson.title,
-            source: 'exercise'
-          });
-        });
-      });
-    });
-  }
+  if (options.between) rawList.push(...options.between());
 
   if (window.LESSON_QUESTION_BANK && window.LESSON_QUESTION_BANK[item.rawLessonId]) {
     const bankEntry = window.LESSON_QUESTION_BANK[item.rawLessonId];
@@ -1671,6 +1610,92 @@ async function collectLessonRemediationBundle(item) {
       });
     }
   }
+
+  return rawList;
+}
+
+function collectLessonExerciseQuestions(lesson, resolvedChapterId) {
+  const rawList = [];
+  if (lesson && Array.isArray(lesson.chunks) && !window.CustomQuizBuilder) {
+    lesson.chunks.forEach((ck) => {
+      if (!ck || !Array.isArray(ck.exercises)) return;
+      const ckPage = Number(ck.is_activity_book ? (ck.activity_book_page || ck.page) : ck.page) || null;
+      ck.exercises.forEach((ex) => {
+        (ex && Array.isArray(ex.questions) ? ex.questions : []).forEach((qItem) => {
+          if (!qItem || !qItem.q || !qItem.a || !Array.isArray(qItem.options) || qItem.options.length < 2) return;
+          const ansNorm = cleanQuizText(String(qItem.a).replace(/^\s*(?:الحل النموذجي|الجواب|الإجابة|Answer)\s*[:：\-–]?\s*/i, ''));
+          const opts = qItem.options.map(cleanQuizText);
+          const idx = opts.indexOf(ansNorm);
+          if (idx < 0) return;
+          rawList.push({
+            question: cleanQuizText(qItem.q),
+            options: opts,
+            correct: idx,
+            answer: idx,
+            explanation: cleanQuizText(qItem.a),
+            page: ckPage,
+            activityBook: Boolean(ck.is_activity_book),
+            chapterId: resolvedChapterId,
+            lessonId: lesson.id,
+            lessonTitle: lesson.title,
+            source: 'exercise'
+          });
+        });
+      });
+    });
+  }
+  return rawList;
+}
+
+async function collectLessonRemediationBundle(item) {
+  const cId = Number(item.currId) || 3;
+  const lId = String(item.lessonId);
+  if (window.CurriculumLoader) {
+    try {
+      if (typeof window.CurriculumLoader.ensureQuizzesLoaded === 'function' && !window.CurriculumLoader.isQuizzesLoaded()) {
+        await window.CurriculumLoader.ensureQuizzesLoaded({ silent: true });
+      }
+      if (typeof window.CurriculumLoader.ensureCurriculumLoaded === 'function' && !window.CurriculumLoader.isCurriculumLoaded(cId)) {
+        await window.CurriculumLoader.ensureCurriculumLoaded(cId, { includeDiagrams: false, silent: true });
+      }
+      if (!window.CustomQuizBuilder && typeof window.CurriculumLoader.ensureModuleLoaded === 'function') {
+        await window.CurriculumLoader.ensureModuleLoaded('quiz_builder', { silent: true });
+      }
+      if (cId === 8 && typeof window.CurriculumLoader.ensureDiagramsLoaded === 'function') {
+        await window.CurriculumLoader.ensureDiagramsLoaded('math', { silent: true });
+      }
+    } catch {}
+  }
+
+  const lookup = buildLessonLookupForSubject(cId);
+  const info = lookup.get(lId) || null;
+  const lesson = info ? info.lesson : null;
+  const resolvedChapterId = item.chapterId || (info ? Number(info.chapterId) : null);
+  const rawList = [];
+
+  if (window.CustomQuizBuilder && typeof window.CustomQuizBuilder.extractChapterPools === 'function' && resolvedChapterId) {
+    try {
+      const extracted = window.CustomQuizBuilder.extractChapterPools(cId, resolvedChapterId);
+      if (extracted && extracted.poolsByLesson) {
+        let matchedPool = extracted.poolsByLesson.get(item.rawLessonId) || extracted.poolsByLesson.get(lId);
+        if (!matchedPool) {
+          for (const [k, v] of extracted.poolsByLesson.entries()) {
+            if (String(k) === lId) { matchedPool = v; break; }
+          }
+        }
+        if (matchedPool) {
+          rawList.push(...(matchedPool.level1 || []), ...(matchedPool.level2 || []), ...(matchedPool.level3 || []));
+        }
+      }
+    } catch {}
+  }
+
+  rawList.push(...collectLessonBankQuestions(cId, lesson, resolvedChapterId, {
+    rawLessonId: item.rawLessonId,
+    lessonKey: lId,
+    lessonTitle: item.lessonTitle,
+    between: () => collectLessonExerciseQuestions(lesson, resolvedChapterId)
+  }));
 
   const deduped = [];
   const seenKeys = new Set();

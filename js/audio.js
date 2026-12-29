@@ -598,7 +598,7 @@ const audioPlayer = {
       return;
     }
 
-    this.chunks = Array.from(chunkElements).map(el => {
+    const collect = () => Array.from(chunkElements).map(el => {
       const readingBodies = el.querySelectorAll('.chunk-speech-reading .chunk-reading-body');
       let text = '';
       if (readingBodies && readingBodies.length > 0) {
@@ -609,12 +609,16 @@ const audioPlayer = {
       }
       return { el, text };
     }).filter(item => item.text && /[a-zA-Z]{3,}/.test(item.text));
+    const steps = window.LessonSteps;
+    const step = steps ? steps.activeStep() : null;
+    this.chunks = step === null ? collect() : steps.withAllShown(collect);
 
     if (this.chunks.length === 0) {
       alert('لا توجد قطعة قراءة أو نص استماع في هذا الدرس؛ يمكنك استخدام زر «🔊 قراءة الأسئلة» داخل بطاقة النشاط عند الحاجة.');
       return;
     }
-    this.currentChunkIdx = 0;
+    // في عرض الخطوات تبدأ القراءة من الخطوة الحالية
+    this.currentChunkIdx = step === null ? 0 : Math.max(0, this.chunks.findIndex(item => Number(item.el.dataset.step) >= step));
     this.isLessonReading = true;
     this.isPlaying = true;
     this.isPaused = false;
@@ -632,13 +636,14 @@ const audioPlayer = {
     const current = this.chunks[this.currentChunkIdx];
     document.querySelectorAll('.chunk-box').forEach(b => b.classList.remove('active-reading'));
     current.el.classList.add('active-reading');
+    if (window.LessonSteps) window.LessonSteps.reveal(current.el);
     current.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
     this.updateStatus(`جارِ قراءة المقطع ${this.currentChunkIdx + 1} من ${this.chunks.length}... 🔊`);
     this.updateButtons();
 
     const chunkMetaSpan = current.el.querySelector('.chunk-meta span');
-    const chunkHeading = chunkMetaSpan ? chunkMetaSpan.innerText : `المقطع ${this.currentChunkIdx + 1}`;
+    const chunkHeading = chunkMetaSpan ? chunkMetaSpan.textContent.replace(/\s+/g, ' ').trim() : `المقطع ${this.currentChunkIdx + 1}`;
     this.showFloatingPlayer(current.text, chunkHeading);
 
     const isEnglish = /[a-zA-Z]{3,}/.test(current.text);

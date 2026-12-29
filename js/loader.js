@@ -1148,6 +1148,7 @@ window.CurriculumLoader = (() => {
     saveProgressDataLight({ visitedLessons: {}, lessonVisitsByDate: {}, quizHistory: [], remediation: {}, dailyPlan: {}, updatedAt: null });
     window.QuizDiagnostics?.render();
     window.DailyPlanManager?.render();
+    window.LessonSteps?.clearProgress();
     if (window.A11yManager && typeof window.A11yManager.announce === 'function') {
       window.A11yManager.announce('تم مسح سجل التقدم والاختبارات المحلي');
     }

@@ -27,6 +27,7 @@ const APP_SHELL_ASSETS = [
   './js/navigation.js',
   './js/dashboard.js',
   './js/study.js',
+  './js/lesson_steps.js',
   './js/photo_sort.js',
   './js/vocab_cards.js',
   './js/math_lab.js',

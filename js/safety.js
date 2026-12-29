@@ -161,7 +161,7 @@
   // ---------------------------------------------------------------- البلاغ
   let reportContext = null;
 
-  function collectContext(questionId) {
+  function collectContext(questionId, question) {
     const data = global.appData || {};
     const quizMeta = global.currentQuizMeta || {};
     const inQuiz = questionId !== undefined && questionId !== null;
@@ -187,6 +187,16 @@
         ctx.questionNumber = index + 1;
         ctx.questionText = q.question;
       }
+      return ctx;
+    }
+
+    // سؤال من خطوة «أتقن» ليس ضمن اختبار جارٍ
+    if (question) {
+      ctx.lessonTitle = question.lessonTitle;
+      ctx.lessonId = question.lessonId;
+      ctx.page = question.page || null;
+      ctx.questionNumber = question.number;
+      ctx.questionText = question.question;
       return ctx;
     }
 
@@ -218,10 +228,10 @@
     if (preview) preview.value = currentReportText();
   }
 
-  function openReport(questionId) {
+  function openReport(questionId, question) {
     const modal = el('reportErrorModal');
     if (!modal) return;
-    reportContext = collectContext(questionId);
+    reportContext = collectContext(questionId, question);
     const type = el('reportType');
     const note = el('reportNote');
     const status = el('reportStatus');

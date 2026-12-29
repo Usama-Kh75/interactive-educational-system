@@ -1362,7 +1362,7 @@ window.InlineDiagramEngine = (() => {
     if (!/(نهر\s+الفرات|نهر\s+دجله|نهر\s+النيل|شط\s+العرب|نهري\s+دجله|الانهار\s+الطويله)/.test(c)) return null;
     if (!/(مقارن|قارن|منبع|مصب|طول|فرات|دجله|نيل|روافد|شط)/.test(c)) return null;
     const svg = `
-      <svg viewBox="0 0 640 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+      <svg viewBox="0 0 640 250" width="100%" style="height: auto;" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
         <defs>
           <marker id="socRivArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
@@ -1418,7 +1418,7 @@ window.InlineDiagramEngine = (() => {
     if (!/(غزوه\s+بدر|غزوه\s+احد|غزوه\s+الخندق|الاحزاب|صلح\s+الحديبيه|فتح\s+مكه|الهجره\s+النبويه)/.test(c)) return null;
     if (!/(سنه|تاريخ|نتائج|اسباب|قارن|مقارنه|متى|خندق|سلمان|بدر|احد)/.test(c)) return null;
     const svg = `
-      <svg viewBox="0 0 640 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+      <svg viewBox="0 0 640 245" width="100%" style="height: auto;" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
         <rect x="0" y="0" width="640" height="245" rx="14" fill="#fffbeb"/>
         <text x="320" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">الخط الزمني لمحطات السيرة والغزوات النبوية في المدينة المنورة</text>
         <line x1="50" y1="88" x2="590" y2="88" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
@@ -1475,7 +1475,7 @@ window.InlineDiagramEngine = (() => {
     const sampleMatches = String(`${qRaw || ''} ${aRaw || ''}`).match(/(العالمين|نستعين|المفلحون|الرحيم|الدين|المستقيم|خوف|بيت|الشتاء|البصير)/);
     const exWord = sampleMatches ? sampleMatches[1] : 'العالمين / خوف';
     const svg = `
-      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+      <svg viewBox="0 0 640 220" width="100%" style="height: auto;" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
         <rect x="0" y="0" width="640" height="220" rx="14" fill="#ecfdf5"/>
         <text x="320" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="#065f46">المد العارض للسكون ومد اللين (مثال: ${escHtmlStr(exWord)})</text>
         <rect x="24" y="46" width="286" height="106" rx="11" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
@@ -1510,7 +1510,7 @@ window.InlineDiagramEngine = (() => {
     const c = normAr(`${qRaw || ''} ${aRaw || ''}`);
     if (!/(الميزان\s+الصرفي|ميزان\s+الكلم|زن\s+الكلمات|وزن\s+الكلمه|فعلل|حذف\s+الاصول)/.test(c)) return null;
     const svg = `
-      <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
+      <svg viewBox="0 0 640 230" width="100%" style="height: auto;" xmlns="http://www.w3.org/2000/svg" dir="rtl" font-family="Cairo, Tajawal, sans-serif">
         <rect x="0" y="0" width="640" height="230" rx="14" fill="#fffbeb"/>
         <text x="320" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="#92400e">الميزان الصرفي: مقابلة أصول الكلمة بـ (ف ـ ع ـ ل)</text>
 

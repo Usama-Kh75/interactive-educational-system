@@ -1944,3 +1944,33 @@ html[data-theme="dark"] .grade-pill-tag.is-pilot {
 html[data-theme="dark"] .grade-switcher-hint {
   color: #6ee7b7;
 }
+
+/* خطوة «أتقن» في الوضع الليلي */
+@media screen {
+  html[data-theme="dark"] .mastery-option.is-right {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border-color: #34d399;
+  }
+  html[data-theme="dark"] .mastery-option.is-wrong {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border-color: #f87171;
+  }
+}
+
+/* حالات خطوات الدرس في الوضع الليلي: --success-hover لا يُعاد تعريفه ليلاً */
+@media screen {
+  html[data-theme="dark"] .lesson-rail-btn.is-completed,
+  html[data-theme="dark"] .tree-item-progress.is-done {
+    color: var(--success);
+  }
+  html[data-theme="dark"] .lesson-rail-btn[aria-current="step"] {
+    color: #0f172a;
+  }
+  html[data-theme="dark"] .lesson-finish[aria-pressed="true"] {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: #6ee7b7;
+  }
+}

@@ -202,7 +202,7 @@ function renderGradeSwitcherUI() {
   if (eyebrowText) {
     eyebrowText.textContent = isPilot
       ? `${gradeDef.fullName} • وحدة تجريبية مستقلة (المرحلة العاشرة) • مع حفظ كامل لنتائج الثاني المتوسط`
-      : `نظام تعليمي تفاعلي مبني على كتب وزارة التربية العراقية • ${gradeDef ? gradeDef.fullName : 'الصف الثاني المتوسط'} • ${gSubs.length} كتب • ${totalScannedPages.toLocaleString('en-US')} صفحة`;
+      : homeEyebrowText();
   }
 
   const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -1614,6 +1614,17 @@ function resumeLastStudyPosition() {
   }
 }
 
+// أعداد النظام كله، فلا تتغير بتبديل الصف
+function homeEyebrowText() {
+  const subjects = SubjectRegistry.all();
+  const pages = subjects.filter(s => s.hasScannedPages !== false)
+    .reduce((acc, s) => acc + (s.pagesCount || 0) + (s.activityPagesCount || 0), 0);
+  const grades = countAr(GradeRegistry.all().length, { one: 'صف دراسي واحد', two: 'صفّان دراسيان', few: 'صفوف دراسية', many: 'صفاً دراسياً', hundred: 'صف دراسي' });
+  const books = countAr(subjects.length, { one: 'كتاب واحد', two: 'كتابان', few: 'كتب', many: 'كتاباً', hundred: 'كتاب' });
+  const pagesText = countAr(pages, { one: 'صفحة واحدة', two: 'صفحتان', few: 'صفحات', many: 'صفحة', hundred: 'صفحة' });
+  return `نظام تعليمي تفاعلي مبني على كتب وزارة التربية العراقية • ${grades} • ${books} • ${pagesText}`;
+}
+
 function renderPortalResumeStrip() {
   const strip = document.getElementById('portalResumeStrip');
   if (!strip) return;
@@ -1626,7 +1637,8 @@ function renderPortalResumeStrip() {
   const cfg = SUBJECT_SHOWCASE_CONFIG[Number(last.currId)];
   const subjName = cfg ? cfg.shortName : 'المادة الدراسية';
   const subjIcon = cfg ? cfg.icon : '📘';
-  const lessonPart = last.lessonTitle ? ` — ${escapeHtml(last.lessonTitle)}` : '';
+  const stepLabel = window.LessonSteps ? window.LessonSteps.resumeLabel(last.currId, last.lessonId) : '';
+  const lessonPart = (last.lessonTitle ? ` — ${escapeHtml(last.lessonTitle)}` : '') + (stepLabel ? ` • ${stepLabel}` : '');
 
   strip.classList.remove('hidden');
   strip.innerHTML = `

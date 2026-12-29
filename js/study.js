@@ -472,6 +472,8 @@ let studyRenderToken = 0;
 async function renderStudyView() {
   const reqToken = ++studyRenderToken;
   audioPlayer.stop();
+  // تُعاد كتابة الحاوية بعد هذا، فيبطل سياق الخطوات ومراقبوه قبلها
+  if (window.LessonSteps) window.LessonSteps.reset();
   populateStudyCurriculumSelect();
   const currId = Number(appData.currentCurriculumId) || 3;
   syncStudySubjectContextBar(currId);
@@ -654,6 +656,7 @@ async function renderStudyView() {
           if (typeof scrollToStudyContent === 'function') scrollToStudyContent();
         }
       };
+      if (window.LessonSteps) window.LessonSteps.paintTreeItem(item, currId, les);
       group.appendChild(item);
     });
 
@@ -764,6 +767,11 @@ async function renderCurrentLessonContent(currId, chapters) {
   const countBadge = document.getElementById('lessonChunksCountBadge');
   const breadcrumbEl = document.getElementById('lessonBreadcrumbBanner');
 
+  if (window.LessonSteps) window.LessonSteps.reset();
+  if (breadcrumbEl) breadcrumbEl.classList.remove('is-more-open');
+  document.querySelector('.study-unified-bar')?.classList.remove('is-tools-open');
+  document.querySelector('.study-tools-toggle')?.setAttribute('aria-expanded', 'false');
+
   // البحث عن الدرس المختار في الهيكلية
   let activeLesson = null;
   let activeChapter = null;
@@ -869,11 +877,11 @@ async function renderCurrentLessonContent(currId, chapters) {
     bookCoordHtml = `
       ${pages.length > 0 ? `
         <span class="coord-badge student-book" id="breadcrumbStudentBookPage">
-          📖 ${sbTag} ص ${studentPageText}
+          📖 <span class="coord-book-name">${sbTag}</span> ص ${studentPageText}
         </span>
       ` : ''}
       ${activityBookText ? `
-        <span class="coord-badge activity-book" id="breadcrumbActivityBookPage">
+        <span class="coord-badge activity-book lesson-more-item" id="breadcrumbActivityBookPage">
           📝 ${abTag} ص ${activityBookText}
         </span>
       ` : ''}
@@ -962,98 +970,101 @@ async function renderCurrentLessonContent(currId, chapters) {
     breadcrumbEl.innerHTML = `
       <div class="breadcrumb-coords-row compact-lesson-strip-row">
         <div class="compact-lesson-meta">
-          <span class="breadcrumb-unit-badge" id="breadcrumbUnitBadge">
+          <span class="breadcrumb-unit-badge lesson-more-item" id="breadcrumbUnitBadge">
             <span>📚</span> ${escapeHtml(unitTitle)}
           </span>
           ${bookCoordHtml}
         </div>
         <div class="compact-lesson-actions">
           ${(hasScannedBookPages && (!hasDualBookActive || pages.length > 0 || !hasActPages)) ? `
-            <button type="button" class="btn btn-primary btn-sm" data-action="open-book-page-modal" data-page="${pages[0] || 4}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="student" data-curr-id="${currId}" style="font-size: 0.74rem; padding: 0.24rem 0.65rem;">
+            <button type="button" class="btn btn-primary btn-sm lesson-book-btn" data-action="open-book-page-modal" data-page="${pages[0] || 4}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="student" data-curr-id="${currId}" style="font-size: 0.74rem; padding: 0.24rem 0.65rem;">
               📖 فتح الكتاب (${pages[0] || 4})
             </button>
           ` : ''}
           ${hasActPages ? `
-            <button type="button" class="btn btn-sm" data-action="open-book-page-modal" data-page="${actPages[0]}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="activity" data-curr-id="${currId}" style="font-size: 0.74rem; padding: 0.24rem 0.65rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px; box-shadow: 0 1px 3px rgba(13,148,136,0.3);">
+            <button type="button" class="btn btn-sm lesson-activity-btn" data-action="open-book-page-modal" data-page="${actPages[0]}" data-title="${escapeForAttribute(lessonTitle)}" data-book-type="activity" data-curr-id="${currId}" style="font-size: 0.74rem; padding: 0.24rem 0.65rem; background: #0d9488; color: #ffffff; border: none; font-weight: 700; border-radius: 6px; box-shadow: 0 1px 3px rgba(13,148,136,0.3);">
               📝 ${escapeHtml(actBtnLabel)} (${escapeHtml(fmtPageRange(actPages))})
             </button>
           ` : ''}
-          <button type="button" class="btn btn-ghost btn-sm" id="toggleVisualBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" style="font-size: 0.74rem; padding: 0.24rem 0.6rem;">
+          <button type="button" class="btn btn-ghost btn-sm lesson-more-item" id="toggleVisualBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" style="font-size: 0.74rem; padding: 0.24rem 0.6rem;">
             🎨 المعرض البصري
           </button>
-          <button type="button" class="btn btn-ghost btn-sm lesson-report-btn" data-action="open-report-modal" aria-label="بلّغ عن خطأ في هذا الدرس" title="بلّغ عن خطأ في هذا الدرس">
+          <button type="button" class="btn btn-ghost btn-sm lesson-report-btn lesson-more-item" data-action="open-report-modal" aria-label="بلّغ عن خطأ في هذا الدرس" title="بلّغ عن خطأ في هذا الدرس">
             🚩 بلّغ
           </button>
           ${(appData.currentCurriculumId === 3 && window.getEnglishDiagramsForLesson && window.getEnglishDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleEnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="englishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleEnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="englishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
               📘 المخطط التفاعلي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 7 && window.getPhysicsDiagram && window.getPhysicsDiagram(activeLesson.id)) ? `
-            <button type="button" class="btn btn-sm" id="togglePhysicsDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="physicsDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(2,132,199,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="togglePhysicsDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="physicsDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(2,132,199,0.3);">
               🔬 الرسم التوضيحي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 8 && window.getMathDiagramsForLesson && window.getMathDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleMathDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="mathDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #7e22ce; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(126,34,206,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleMathDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="mathDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #7e22ce; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(126,34,206,0.3);">
               📐 الرسم الهندسي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 10 && window.getChemistryDiagramsForLesson && window.getChemistryDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleChemistryDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="chemistryDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleChemistryDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="chemistryDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
               🧪 الرسم التوضيحي
             </button>
           ` : ''}
           ${((appData.currentCurriculumId === 4 || appData.currentCurriculumId === 5) && window.getArabicDiagramsForLesson && window.getArabicDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleArabicDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="arabicDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleArabicDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="arabicDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
               🖋️ المخطط النحوي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 6 && window.getIslamicDiagramsForLesson && window.getIslamicDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleIslamicDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="islamicDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #047857; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleIslamicDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="islamicDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #047857; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(4,120,87,0.3);">
               🕌 المخطط التوضيحي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 9 && window.getSocialDiagramsForLesson && window.getSocialDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleSocialDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="socialDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0f766e; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleSocialDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="socialDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0f766e; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(15,118,110,0.3);">
               🗺️ الخريطة التفاعلية
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 11 && window.getBiologyDiagramsForLesson && window.getBiologyDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleBiologyDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="biologyDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #16a34a; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleBiologyDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="biologyDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #16a34a; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(22,163,74,0.3);">
               🧬 الرسم التوضيحي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 501 && window.getG5ScienceDiagramsForLesson && window.getG5ScienceDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleG5ScienceDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5ScienceDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleG5ScienceDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5ScienceDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #059669; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(5,150,105,0.3);">
               🌱 الرسم التوضيحي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 502 && window.getG5MathDiagramsForLesson && window.getG5MathDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleG5MathDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5MathDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #2563eb; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(37,99,235,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleG5MathDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5MathDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #2563eb; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(37,99,235,0.3);">
               📐 الرسم التوضيحي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 503 && window.getG5EnglishDiagramsForLesson && window.getG5EnglishDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleG5EnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5EnglishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleG5EnglishDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5EnglishDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(79,70,229,0.3);">
               📘 المخطط اللغوي
             </button>
           ` : ''}
           ${(appData.currentCurriculumId === 504 && window.getG5ArabicGrammarDiagramsForLesson && window.getG5ArabicGrammarDiagramsForLesson(activeLesson.id).length > 0) ? `
-            <button type="button" class="btn btn-sm" id="toggleG5ArabicGrammarDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5ArabicGrammarDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleG5ArabicGrammarDiagramBtn" data-action="toggle-media-section" data-target="lessonMediaVisualContainer" data-section="g5ArabicGrammarDiagramSec" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #b45309; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 1px 3px rgba(180,83,9,0.3);">
               🖋️ المخطط النحوي
             </button>
           ` : ''}
           ${((window.InteractiveAnatomyEngine && window.InteractiveAnatomyEngine.getForLesson(appData.currentCurriculumId, activeLesson.id).length > 0) || (!window.InteractiveAnatomyEngine && window.CurriculumLoader && window.CurriculumLoader.hasAnatomyForLesson(appData.currentCurriculumId, activeLesson.id))) ? `
-            <button type="button" class="btn btn-sm" id="scrollToLessonAnatomyBtn" data-action="scroll-to-lesson-anatomy" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: linear-gradient(135deg, #4338ca, #0284c7); color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 4px rgba(67,56,202,0.35);">
+            <button type="button" class="btn btn-sm lesson-more-item" id="scrollToLessonAnatomyBtn" data-action="scroll-to-lesson-anatomy" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: linear-gradient(135deg, #4338ca, #0284c7); color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 4px rgba(67,56,202,0.35);">
               🧩 التشريح التفاعلي
             </button>
           ` : ''}
           ${(chunks || []).filter(ch => ch.exercises && ch.exercises.length > 0).length > 1 ? `
-            <button type="button" class="btn btn-sm" id="toggleAllChunkReviewSolsBtn" data-action="toggle-all-review-solutions-in-page" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 3px rgba(2,132,199,0.3); border-radius: 6px;">
+            <button type="button" class="btn btn-sm lesson-more-item" id="toggleAllChunkReviewSolsBtn" data-action="toggle-all-review-solutions-in-page" style="font-size: 0.74rem; padding: 0.24rem 0.6rem; background: #0284c7; color: #ffffff; border: none; font-weight: 800; box-shadow: 0 1px 3px rgba(2,132,199,0.3); border-radius: 6px;">
               🎯 إظهار كافة الحلول
             </button>
           ` : ''}
+          <button type="button" class="btn btn-ghost btn-sm lesson-more-item lesson-more-only" data-action="print-current-lesson" data-arg="true">🖨️ طباعة</button>
+          <button type="button" class="btn btn-ghost btn-sm lesson-more-item lesson-more-only" data-action="open-reports-center" data-arg="lesson">📄 تصدير</button>
+          <button type="button" class="btn btn-ghost btn-sm lesson-more-toggle" data-action="lesson-more-toggle" aria-expanded="false">⋯ المزيد</button>
         </div>
       </div>
     `;
@@ -1544,16 +1555,29 @@ async function renderCurrentLessonContent(currId, chapters) {
     const plainChunkLen = String(text || '').replace(/<[^>]+>/g, '').trim().length;
     const canSimplifyChunk = !hasExercises && plainChunkLen > 60;
 
-    // في المقطع المصوّر تأتي اللوحة بعد الشرح وقبل الأسئلة
-    const diagramAfterText = hasChunkFigures && textContentHtml ? chunkDiagramHtml : '';
-    const innerContentHtml = [textContentHtml + diagramAfterText, exercisesContentHtml]
+    // اللوحة بعد الشرح وقبل الأسئلة
+    const diagramAfterText = textContentHtml ? chunkDiagramHtml : '';
+
+    // التمارين تُطوى في عرض الخطوات إن سبقها شرح، وإلا فهي خطوة التدريب نفسها
+    let exercisesBlockHtml = '';
+    if (exercisesContentHtml) {
+      exercisesBlockHtml = `<div class="chunk-exercises" id="chunkExercises_${idx}">${exercisesContentHtml}</div>`;
+      if (textContentHtml) {
+        const questionCount = ch.exercises.reduce((sum, ex) => sum + ((ex && ex.questions) || []).length, 0);
+        const countLabel = questionCount
+          ? countAr(questionCount, { one: 'سؤال واحد', two: 'سؤالان', few: 'أسئلة', many: 'سؤالاً', hundred: 'سؤال' })
+          : 'التمارين';
+        exercisesBlockHtml = `<button type="button" class="chunk-practice-toggle" data-action="chunk-practice-toggle" aria-expanded="false" aria-controls="chunkExercises_${idx}">✏️ تدرّب (${countLabel})</button>` + exercisesBlockHtml;
+      }
+    }
+    const innerContentHtml = [textContentHtml + diagramAfterText, exercisesBlockHtml]
       .filter(Boolean)
       .join('<div style="margin-top: 0.85rem;"></div>');
 
     box.innerHTML = `
       <div class="chunk-meta" ${isActivity ? 'style="background: #e6fffa; border-color: #b2f5ea;"' : ''}>
         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-          <span>📌 ${displayHeading} - ${pageLabel}</span>
+          <span>📌 <span class="chunk-meta-heading">${displayHeading} - </span>${pageLabel}</span>
           ${pageImgBtn}
         </div>
         <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
@@ -1602,6 +1626,10 @@ async function renderCurrentLessonContent(currId, chapters) {
       </div>
     `;
     chunksContainer.appendChild(quizBanner);
+  }
+
+  if (window.LessonSteps) {
+    window.LessonSteps.mount({ container: chunksContainer, currId, lesson: activeLesson, chapter: activeChapter, chapters, chunks });
   }
 
   // القفز والوميض عند الانتقال من محرك البحث الشامل أو شريط القفز السريع إلى مقطع أو تمرين محدد
@@ -1683,6 +1711,10 @@ async function renderCurrentLessonContent(currId, chapters) {
       }
 
       if (targetEl) {
+        if (window.LessonSteps) {
+          window.LessonSteps.openPractice(targetBox);
+          window.LessonSteps.reveal(targetEl);
+        }
         targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         targetEl.classList.remove('search-target-flash');
         void targetEl.offsetWidth;
@@ -2015,6 +2047,7 @@ function toggleAllReviewSolutionsInPage() {
   const solBoxes = container.querySelectorAll('.exam-model-answer-box');
   let anyHidden = false;
   solBoxes.forEach(b => { if (b.classList.contains('hidden')) anyHidden = true; });
+  if (anyHidden && window.LessonSteps) window.LessonSteps.openAllPractice();
   solBoxes.forEach(b => {
     if (anyHidden) b.classList.remove('hidden');
     else b.classList.add('hidden');

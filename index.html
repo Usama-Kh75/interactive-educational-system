@@ -176,7 +176,7 @@
       <div id="portalHomeHeader" class="portal-home-header">
         <div class="portal-home-header-main">
           <div class="portal-home-eyebrow" id="portalHomeEyebrow">
-            <span>🌟</span> <span id="portalHomeEyebrowText">نظام تعليمي تفاعلي مبني على كتب وزارة التربية العراقية • الصف الثاني المتوسط • 9 كتب • 1,251 صفحة</span>
+            <span>🌟</span> <span id="portalHomeEyebrowText">نظام تعليمي تفاعلي مبني على كتب وزارة التربية العراقية • صفّان دراسيان • 13 كتاباً • 2,027 صفحة</span>
           </div>
           <h2>اختر بوابتك التعليمية للانطلاق</h2>
           <p id="portalHomeSubtitle">انقر على أي صورة أدناه لتنساب أمامك المناهج والمواد بحركة متناغمة، ثم اختر مادتك للتركيز الكامل دون تشتيت.</p>
@@ -368,7 +368,7 @@
       <!-- شريط المادة وقاعة المذاكرة الموحد والأنيق (شريط نحيف يجمع المسار ومبدل المادة وأدواتها في سطر واحد) -->
       <div class="subject-context-bar study-unified-bar">
         <div class="study-unified-start">
-          <button type="button" class="ctx-crumb-link" data-action="open-visual-portal" data-arg="study" title="العودة إلى بوابة المناهج">🎓 بيئة تعليمية</button>
+          <button type="button" class="ctx-crumb-link" data-action="open-visual-portal" data-arg="study" title="العودة إلى بوابة المناهج" aria-label="العودة إلى بيئة تعليمية">🎓 <span class="ctx-crumb-text">بيئة تعليمية</span></button>
           <span class="ctx-crumb-sep" aria-hidden="true">‹</span>
           <span id="studyActiveSubjectIcon" class="hidden" aria-hidden="true">📘</span>
           <span id="studyActiveSubjectTitle" class="sr-only">اللغة الإنجليزية</span>
@@ -376,7 +376,8 @@
           </select>
           <span class="study-approved-tag">✅ وفق كتاب الوزارة</span>
         </div>
-        <div class="study-unified-end">
+        <button type="button" class="btn btn-ghost btn-sm study-tools-toggle" data-action="toggle-study-tools" aria-expanded="false" aria-controls="studyUnifiedEnd">أدوات المادة</button>
+        <div class="study-unified-end" id="studyUnifiedEnd">
           <div id="studySubjectToolsStrip" class="study-subject-tools-strip"></div>
           <button type="button" class="btn btn-ghost btn-sm study-tool-pill" id="studyQuickFontBtn" data-action="cycle-quick-font-scale" aria-label="تبديل حجم خط القراءة" title="تبديل حجم خط القراءة (100% / 112% / 125%)">
             <span>🔎</span> أ±
@@ -465,10 +466,10 @@
               <button type="button" class="btn btn-ghost btn-sm study-icon-btn" data-action="toggle-focus-mode" id="focusModeBtn" aria-pressed="false" aria-label="وضع التركيز" title="وضع التركيز (ملء الشاشة)">
                 <span>⛶</span>
               </button>
-              <button type="button" class="btn btn-ghost btn-sm study-icon-btn" data-action="print-current-lesson" data-arg="true" aria-label="طباعة ملخص الدرس" title="طباعة ملخص الدرس والتمارين بصيغة A4">
+              <button type="button" class="btn btn-ghost btn-sm study-icon-btn study-head-export" data-action="print-current-lesson" data-arg="true" aria-label="طباعة ملخص الدرس" title="طباعة ملخص الدرس والتمارين بصيغة A4">
                 <span>🖨️</span>
               </button>
-              <button type="button" class="btn btn-ghost btn-sm study-icon-btn" data-action="open-reports-center" data-arg="lesson" aria-label="تصدير ملخص الدرس" title="تصدير ملخص الدرس بصيغة HTML أو CSV أو JSON">
+              <button type="button" class="btn btn-ghost btn-sm study-icon-btn study-head-export" data-action="open-reports-center" data-arg="lesson" aria-label="تصدير ملخص الدرس" title="تصدير ملخص الدرس بصيغة HTML أو CSV أو JSON">
                 <span>📄</span>
               </button>
             </div>
@@ -483,7 +484,7 @@
               <button type="button" class="audio-btn danger" data-action="audio-stop" title="إيقاف القراءة الصوتية فوراً">
                 <span>⏹️</span> إيقاف
               </button>
-              <button type="button" class="audio-btn audio-btn-studio" data-action="open-voice-studio" title="استوديو ضبط ومعاينة الصوت البشري المتقدم">
+              <button type="button" class="audio-btn audio-btn-studio" data-action="open-voice-studio" aria-label="استوديو الصوت" title="استوديو ضبط ومعاينة الصوت البشري المتقدم">
                 <span>⚙️</span> استوديو الصوت
               </button>
               <span class="audio-status-pill" id="audioPlayerStatus">جاهز للاستماع</span>
@@ -1241,7 +1242,7 @@
           </div>
           <div class="u-min-w-0">
             <h3 id="unifiedReviewModalTitle" class="unified-review-title">مركز الحلول النموذجية لمراجعات الفصول</h3>
-            <span id="unifiedReviewModalSubtitle" class="unified-review-subtitle">الصف الثاني المتوسط • إعداد المهندس أسامة خليل هاشم</span>
+            <span id="unifiedReviewModalSubtitle" class="unified-review-subtitle">إعداد المهندس أسامة خليل هاشم</span>
           </div>
         </div>
         <div class="u-flex-wrap u-gap-xs">
@@ -1313,7 +1314,7 @@
           <span id="diagramViewerModalIcon" class="u-icon-lg">🔬</span>
           <div>
             <h3 id="diagramViewerModalTitle" class="modal-title-lg">الرسم التوضيحي</h3>
-            <span id="diagramViewerModalSubtitle" class="modal-sub-info">الصف الثاني المتوسط • إعداد المهندس أسامة خليل هاشم</span>
+            <span id="diagramViewerModalSubtitle" class="modal-sub-info">إعداد المهندس أسامة خليل هاشم</span>
           </div>
         </div>
         <div class="u-flex-wrap u-gap-xs">
@@ -1365,7 +1366,7 @@
           <span class="u-icon-lg" aria-hidden="true">🧩</span>
           <div>
             <h3 id="anatomyLabModalTitle" class="modal-title-lg">مختبر التشريح التفاعلي للمنظومات</h3>
-            <span class="modal-sub-primary">إعداد المهندس أسامة خليل هاشم • الصف الثاني المتوسط</span>
+            <span class="modal-sub-primary">إعداد المهندس أسامة خليل هاشم</span>
           </div>
         </div>
         <div class="u-flex u-gap-xs">
@@ -1930,6 +1931,7 @@
   <script src="js/navigation.js"></script>
   <script src="js/dashboard.js"></script>
   <script src="js/study.js"></script>
+  <script src="js/lesson_steps.js"></script>
   <script src="js/grammar.js"></script>
   <script src="js/quizzes.js"></script>
   <script src="js/exams.js"></script>

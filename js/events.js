@@ -295,9 +295,37 @@
     'open-figure': (el) => callGlobal('openFigureDialog', el),
     'close-figure': () => callGlobal('closeFigureDialog'),
     'open-figure-page': () => callGlobal('openFigureBookPage'),
+    'lesson-step-go': (el) => global.LessonSteps.go(el.dataset.step),
+    'lesson-step-prev': () => global.LessonSteps.prev(),
+    'lesson-step-forward': () => global.LessonSteps.forward(),
+    'lesson-step-restart': () => global.LessonSteps.restart(),
+    'lesson-view-toggle': () => global.LessonSteps.toggleView(),
+    'lesson-finish': () => global.LessonSteps.toggleFinish(),
+    'lesson-next': (el) => {
+      callGlobal('jumpToStudyTreeLesson', el.dataset.lessonId);
+      const wrapper = global.document.getElementById('lessonChunksContainerWrapper');
+      if (wrapper) {
+        wrapper.scrollTop = 0;
+        callGlobal('scrollToStudyContent');
+      }
+    },
+    'chunk-practice-toggle': (el) => global.LessonSteps.togglePractice(el),
+    'mastery-answer': (el) => global.LessonSteps.answer(el.dataset.q, el.dataset.opt),
+    'mastery-again': () => global.LessonSteps.again(),
+    'mastery-retry': () => global.LessonSteps.ensureMastery(),
+    'mastery-review': (el) => global.LessonSteps.review(el.dataset.q),
+    'mastery-report': (el) => global.LessonSteps.report(el.dataset.q),
+    'lesson-more-toggle': (el) => global.LessonSteps.toggleMore(el),
+    'toggle-study-tools': (el) => {
+      const bar = el.closest('.study-unified-bar');
+      const open = !bar.classList.contains('is-tools-open');
+      bar.classList.toggle('is-tools-open', open);
+      el.setAttribute('aria-expanded', String(open));
+    },
     'scroll-to-lesson-anatomy': () => {
       const inline = global.document.querySelector('#lessonChunksContainer .chunk-anatomy-host');
       if (inline) {
+        if (global.LessonSteps) global.LessonSteps.reveal(inline);
         inline.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
@@ -305,6 +333,7 @@
       const sec = global.document.getElementById('lessonAnatomySec');
       if (host) {
         host.classList.remove('hidden');
+        if (global.LessonSteps) global.LessonSteps.reveal(host);
         (sec || host).scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },

@@ -1824,6 +1824,181 @@ async function main(suite) {
     assert(groupE.g5AssetsCached.cover && groupE.g5AssetsCached.data && groupE.g5AssetsCached.diagrams && groupE.g5AssetsCached.mathCover && groupE.g5AssetsCached.mathData && groupE.g5AssetsCached.mathDiagrams && groupE.g5AssetsCached.enCover && groupE.g5AssetsCached.enData && groupE.g5AssetsCached.enDiagrams && groupE.g5AssetsCached.agCover && groupE.g5AssetsCached.agData && groupE.g5AssetsCached.agDiagrams, `G5 offline cache missing assets: ${JSON.stringify(groupE.g5AssetsCached)}`);
     console.log('✓ Group E (Phase 10: g8 <-> g5 switching, data/report isolation, and G5 offline SW cache) passed');
 
+    // Group F: الدرس خطوات وخطوة «أتقن» (390x844)
+    const inPage = (code) => evaluate(`(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const shown = (el) => Boolean(el && el.getClientRects().length);
+      const boxes = () => [...document.querySelectorAll('#lessonChunksContainer > .chunk-box')];
+      const open = async () => {
+        onCurriculumSelectChange(7, true);
+        switchTab('study', { skipScroll: true });
+        appData.currentLessonId = 7011;
+        await renderStudyView();
+        await wait(400);
+        window.scrollTo(0, 0);
+      };
+      ${code}
+    })()`);
+    const reload = async () => {
+      const loaded = waitForPageLoad();
+      await send('Page.reload', {});
+      await loaded;
+      await evaluate(`(async () => {
+        const deadline = Date.now() + 8000;
+        while (Date.now() < deadline && !(window.LessonSteps && window.CurriculumLoader)) await new Promise((r) => setTimeout(r, 100));
+        await new Promise((r) => setTimeout(r, 1500));
+      })()`);
+    };
+
+    const stepsStart = await inPage(`
+      window.StorageService.remove('lesson_steps_v1');
+      window.StorageService.remove('lesson_view_mode');
+      await open();
+      const all = boxes();
+      const practiced = all.find((b) => b.querySelector(':scope > .chunk-practice-toggle'));
+      const first = [...document.querySelector('.chunk-box.is-current').children].find((el) => !el.classList.contains('chunk-meta'));
+      const out = {
+        total: all.length,
+        visible: all.filter(shown).length,
+        firstContentTop: Math.round(first.getBoundingClientRect().top + window.scrollY),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        metaLast: document.querySelector('.chunk-box.is-current').lastElementChild.classList.contains('chunk-meta'),
+        metaElsewhere: all.filter((b) => !b.classList.contains('is-current') && !b.firstElementChild.classList.contains('chunk-meta')).length,
+        smallTargets: ['.lesson-view-toggle', '.study-tools-toggle', '.lesson-more-toggle', '.study-mobile-tool-btn']
+          .filter((s) => document.querySelector(s).getBoundingClientRect().height < 43.5)
+      };
+      LessonSteps.go(Number(practiced.dataset.step));
+      const exercises = practiced.querySelector('.chunk-exercises');
+      out.collapsed = !shown(exercises);
+      practiced.querySelector('.chunk-practice-toggle').click();
+      out.opened = shown(exercises) && practiced.querySelector('.chunk-practice-toggle').getAttribute('aria-expanded') === 'true';
+      LessonSteps.go(0);
+      document.querySelector('.lesson-forward').click();
+      out.tick = document.querySelector('.lesson-rail-btn[data-step="0"]').textContent;
+      out.tree = document.querySelector('.tree-item[data-lesson-id="7011"] .tree-item-progress')?.textContent;
+      return out;
+    `);
+    assert(stepsStart.visible === 1 && stepsStart.total > 1, `Steps view must show one chunk: ${JSON.stringify(stepsStart)}`);
+    assert(stepsStart.collapsed && stepsStart.opened, `Practice collapse/expand failed: ${JSON.stringify(stepsStart)}`);
+    assert(stepsStart.tick === '✓' && stepsStart.tree === `1 من ${stepsStart.total}`, `Progress mark failed: ${JSON.stringify(stepsStart)}`);
+    assert(stepsStart.metaLast && stepsStart.metaElsewhere === 0, `Chunk meta DOM position: ${JSON.stringify(stepsStart)}`);
+    assert(stepsStart.smallTargets.length === 0, `Touch targets under 44px: ${JSON.stringify(stepsStart)}`);
+    assert(stepsStart.overflow <= 1 && stepsStart.firstContentTop <= 470, `390 layout: ${JSON.stringify(stepsStart)}`);
+
+    await reload();
+    const stepsResume = await inPage(`
+      await open();
+      const resumed = boxes().findIndex((b) => b.classList.contains('is-current'));
+      const note = document.querySelector('.lesson-resume-note').textContent;
+      const label = LessonSteps.resumeLabel(7, 7011);
+      for (let i = resumed; i < boxes().length; i++) document.querySelector('.lesson-forward').click();
+      LessonSteps.go(0);
+      for (let i = 0; i < resumed; i++) document.querySelector('.lesson-forward').click();
+      return {
+        resumed, note, label,
+        done: Boolean(document.querySelector('.tree-item[data-lesson-id="7011"] .tree-item-progress.is-done'))
+      };
+    `);
+    assert(stepsResume.resumed === 1 && stepsResume.note.includes('الخطوة 2') && stepsResume.label.startsWith('الخطوة 2 من'),
+      `Resume failed: ${JSON.stringify(stepsResume)}`);
+    assert(stepsResume.done, `Completed lesson not marked in tree: ${JSON.stringify(stepsResume)}`);
+
+    const mastery = await inPage(`
+      const before = JSON.stringify(window.ReportManager.getProgressData().quizHistory);
+      LessonSteps.go(99);
+      const deadline = Date.now() + 8000;
+      while (Date.now() < deadline && !document.querySelector('.mastery-option')) await wait(100);
+      const questions = [...document.querySelectorAll('.mastery-q')];
+      questions.forEach((q) => q.querySelector('.mastery-option').click());
+      return {
+        count: questions.length,
+        result: document.querySelector('.mastery-result')?.textContent || '',
+        marked: document.querySelectorAll('.mastery-option.is-right').length,
+        saved: LessonSteps.getRecord(7, 7011, boxes().length).m,
+        historySame: before === JSON.stringify(window.ReportManager.getProgressData().quizHistory)
+      };
+    `);
+    assert(mastery.count === 4 && mastery.marked === 4 && mastery.result.includes('من 4 صحيحة'), `Mastery failed: ${JSON.stringify(mastery)}`);
+    assert(mastery.saved && mastery.saved.total === 4 && mastery.historySame, `Mastery storage failed: ${JSON.stringify(mastery)}`);
+
+    const jump = await inPage(`
+      await open();
+      LessonSteps.go(0);
+      const target = boxes().map((b, i) => ({ b, i })).reverse().find((x) => x.b.querySelector(':scope > .chunk-practice-toggle'));
+      window._pendingSearchHighlight = { currId: 7, lessonId: 7011, chunkIdx: target.i, bookType: 'student' };
+      await open();
+      await wait(500);
+      const box = boxes()[target.i];
+      return { index: target.i, visible: shown(box), practice: shown(box.querySelector('.chunk-exercises')) };
+    `);
+    assert(jump.index > 0 && jump.visible && jump.practice, `Search jump into a step failed: ${JSON.stringify(jump)}`);
+
+    await inPage(`document.querySelector('.lesson-view-toggle').click(); return true;`);
+    await reload();
+    const fullView = await inPage(`
+      await open();
+      const out = { total: boxes().length, visible: boxes().filter(shown).length, mode: LessonSteps.viewMode() };
+      document.querySelector('.lesson-view-toggle').click();
+      return out;
+    `);
+    assert(fullView.mode === 'full' && fullView.visible === fullView.total, `Full view failed: ${JSON.stringify(fullView)}`);
+
+    await send('Emulation.setEmulatedMedia', { media: 'print' });
+    // تغيّر وسيط العرض يصل الصفحة مع الإطار التالي
+    const printed = await inPage(`
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return {
+      total: boxes().length, visible: boxes().filter(shown).length, mode: LessonSteps.viewMode(),
+      metaFirst: boxes().every((b) => b.firstElementChild.classList.contains('chunk-meta'))
+    };`);
+    await send('Emulation.setEmulatedMedia', { media: '' });
+    assert(printed.mode === 'steps' && printed.visible === printed.total && printed.metaFirst, `Print must show all chunks: ${JSON.stringify(printed)}`);
+
+    await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 700, deviceScaleFactor: 2, mobile: true });
+    const narrow = await inPage(`
+      await open();
+      const widths = [document.documentElement.scrollWidth - window.innerWidth];
+      document.querySelector('.lesson-more-toggle').click();
+      document.querySelector('.study-tools-toggle').click();
+      await wait(200);
+      widths.push(document.documentElement.scrollWidth - window.innerWidth);
+      return widths;
+    `);
+    assert(narrow.every((extra) => extra <= 1), `320 horizontal overflow: ${JSON.stringify(narrow)}`);
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+
+    const backup = await inPage(`
+      const original = LessonSteps.readStore();
+      let blob = null;
+      const createUrl = URL.createObjectURL;
+      URL.createObjectURL = (value) => { blob = value; return createUrl(value); };
+      exportDataBackup();
+      URL.createObjectURL = createUrl;
+      const json = await blob.text();
+      const nativeAlert = window.alert;
+      window.alert = () => {};
+      const restore = async (text) => {
+        importDataBackup({ target: { files: [new File([text], 'b.json')] } });
+        await wait(1500);
+        return JSON.stringify(LessonSteps.readStore());
+      };
+      LessonSteps.writeStore({});
+      const restored = await restore(json);
+      const old = JSON.parse(json);
+      delete old.lessonSteps;
+      const kept = await restore(JSON.stringify(old));
+      window.alert = nativeAlert;
+      window.ReportManager.clearProgressData();
+      return {
+        lessons: Object.keys(original['7'] || {}).length,
+        restored: restored === JSON.stringify(original),
+        kept: kept === restored,
+        cleared: JSON.stringify(LessonSteps.readStore()) === '{}'
+      };
+    `);
+    assert(backup.lessons > 0 && backup.restored && backup.kept && backup.cleared, `Backup round trip failed: ${JSON.stringify(backup)}`);
+    console.log('✓ Group F (lesson steps, resume, mastery, search jump, full/print view, 320/390, backup) passed');
+
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);
     assert(consoleErrors.length === 0, `Console errors detected:\n${consoleErrors.join('\n')}`);
     assert(httpErrors.length === 0, `HTTP errors detected:\n${httpErrors.join('\n')}`);
