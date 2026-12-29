@@ -229,7 +229,7 @@
       out.flashcardsSRS = clean.flashcardsSRS;
     }
 
-    if (clean.lessonSteps && typeof clean.lessonSteps === 'object' && global.LessonSteps) {
+    if (clean.lessonSteps && typeof clean.lessonSteps === 'object' && !Array.isArray(clean.lessonSteps) && global.LessonSteps) {
       out.lessonSteps = global.LessonSteps.sanitizeStore(clean.lessonSteps);
     }
 

@@ -1987,16 +1987,43 @@ async function main(suite) {
       const old = JSON.parse(json);
       delete old.lessonSteps;
       const kept = await restore(JSON.stringify(old));
+      const damaged = await restore(JSON.stringify({ ...JSON.parse(json), lessonSteps: [] }));
+
+      const openMastery = async () => {
+        await open();
+        LessonSteps.go(99);
+        for (let i = 0; i < 50 && !document.querySelector('.mastery-option'); i++) await wait(100);
+      };
+      await openMastery();
+      const feedback = () => Array.from(document.querySelectorAll('.mastery-feedback')).filter((node) => node.textContent.trim()).length;
+      document.querySelector('.mastery-option').click();
+      const answered = feedback();
+      await restore(json);
+      await openMastery();
+      const leftover = feedback();
+
+      // تبويب آخر بدّل طريقة العرض: المعروض هنا ما زال خطوات
+      await open();
+      LessonSteps.go(0);
+      window.StorageService.set('lesson_view_mode', 'full');
+      LessonSteps.reveal(boxes()[2]);
+      const revealed = shown(boxes()[2]);
+      document.querySelector('.lesson-view-toggle').click();
+      const toggled = boxes().every(shown);
+      window.StorageService.set('lesson_view_mode', 'steps');
       window.alert = nativeAlert;
       window.ReportManager.clearProgressData();
       return {
         lessons: Object.keys(original['7'] || {}).length,
         restored: restored === JSON.stringify(original),
         kept: kept === restored,
+        damagedKept: damaged === restored,
+        answered, leftover, revealed, toggled,
         cleared: JSON.stringify(LessonSteps.readStore()) === '{}'
       };
     `);
-    assert(backup.lessons > 0 && backup.restored && backup.kept && backup.cleared, `Backup round trip failed: ${JSON.stringify(backup)}`);
+    assert(backup.lessons > 0 && backup.restored && backup.kept && backup.cleared
+      && backup.damagedKept && backup.answered === 1 && backup.leftover === 0 && backup.revealed && backup.toggled, `Backup round trip failed: ${JSON.stringify(backup)}`);
     console.log('✓ Group F (lesson steps, resume, mastery, search jump, full/print view, 320/390, backup) passed');
 
     assert(exceptions.length === 0, `Runtime exceptions detected:\n${exceptions.join('\n')}`);

@@ -741,7 +741,7 @@ function importDataBackup(e) {
         }
         // نسخة قديمة بلا الحقل لا تمسح الموجود
         if (imported.lessonSteps && window.LessonSteps) {
-          window.LessonSteps.writeStore(imported.lessonSteps);
+          window.LessonSteps.replaceStore(imported.lessonSteps);
         }
         initApp();
         alert('تم استعادة النسخة الاحتياطية بنجاح!');

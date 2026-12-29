@@ -121,6 +121,9 @@
     return (global.StorageService && global.StorageService.get(VIEW_KEY)) === 'full' ? 'full' : 'steps';
   }
 
+  // المعروض فعلاً في هذا التبويب: المحفوظ قد يغيّره تبويب آخر والدرس مفتوح هنا
+  const shownMode = () => (wrapper().getAttribute('data-lesson-view') === 'full' ? 'full' : 'steps');
+
   // ---------------------------------------------------------------- المتصفح
   let ctx = null;
   let current = 0;
@@ -269,7 +272,7 @@
   // على الهاتف تُنقل أزرار صفحات الخطوة الحالية إلى آخرها في DOM نفسه، فيطابق ترتيبُ القراءة المرئيَّ
   function placeMeta(printing = false) {
     if (!ctx) return;
-    const bottom = !printing && viewMode() === 'steps' && Boolean(narrow && narrow.matches);
+    const bottom = !printing && shownMode() === 'steps' && Boolean(narrow && narrow.matches);
     stepItems('.chunk-box').forEach((box) => {
       const meta = box.querySelector(':scope > .chunk-meta');
       if (!meta) return;
@@ -284,7 +287,7 @@
   function paint() {
     const n = lastStep();
     const rec = getRecord(ctx.currId, ctx.lesson.id, n) || normalizeRecord(null, n);
-    const steps = viewMode() === 'steps';
+    const steps = shownMode() === 'steps';
     wrapper().setAttribute('data-step-first', String(current === 0));
     stepItems('[data-step]').forEach((item) => {
       item.classList.toggle('is-current', Number(item.dataset.step) === current);
@@ -351,7 +354,7 @@
     if (changed) updateRecord(ctx.currId, ctx.lesson.id, lastStep(), (rec) => ({ ...rec, s: target }));
     paint();
     updateTreeItem(ctx.currId, ctx.lesson.id);
-    if (viewMode() === 'steps' && current === lastStep()) ensureMastery();
+    if (shownMode() === 'steps' && current === lastStep()) ensureMastery();
     if (manual) {
       scrollToHead();
       ctx.container.querySelector(current === lastStep() ? '.lesson-mastery-title' : '.lesson-step-title').focus({ preventScroll: true });
@@ -381,7 +384,7 @@
 
   function toggleView() {
     if (!ctx) return;
-    if (global.StorageService) global.StorageService.set(VIEW_KEY, viewMode() === 'full' ? 'steps' : 'full');
+    if (global.StorageService) global.StorageService.set(VIEW_KEY, shownMode() === 'full' ? 'steps' : 'full');
     applyView();
     scrollToHead();
   }
@@ -404,7 +407,7 @@
   }
 
   function reveal(node) {
-    if (!ctx || !node || viewMode() !== 'steps') return current;
+    if (!ctx || !node || shownMode() !== 'steps') return current;
     if (node.closest('#lessonAnatomyContainer, #lessonGrammarAlert')) {
       goTo(0);
       return current;
@@ -427,7 +430,7 @@
     }
   }
 
-  const activeStep = () => (ctx && viewMode() === 'steps' ? current : null);
+  const activeStep = () => (ctx && shownMode() === 'steps' ? current : null);
 
   // ---------------------------------------------------------------- أتقن
   const COUNT_FORMS = { one: 'سؤال واحد', two: 'سؤالان', few: 'أسئلة', many: 'سؤالاً', hundred: 'سؤال' };
@@ -612,7 +615,7 @@
     const q = state && state.questions[Number(questionIndex)];
     const box = q && sourceBox(q);
     if (!box) return;
-    if (viewMode() === 'steps') {
+    if (shownMode() === 'steps') {
       goTo(Number(box.dataset.step), { manual: true });
     } else {
       stopSpeech();
@@ -665,17 +668,22 @@
     });
   }
 
-  function clearProgress() {
-    writeStore({});
+  // استعادة نسخة أو مسح التقدم: جولات «أتقن» المفتوحة تعود إلى السجل القديم فتُمسح معه
+  function replaceStore(store) {
+    writeStore(store);
     rounds.clear();
     if (!ctx) return;
-    current = 0;
+    const rec = getRecord(ctx.currId, ctx.lesson.id, lastStep());
+    current = rec && !rec.done ? rec.s : 0;
+    ctx.container.querySelector('.lesson-resume-note').classList.add('hidden');
     const body = ctx.container.querySelector('.lesson-mastery-body');
     body.innerHTML = '';
     delete body.dataset.state;
     applyView();
     refreshTree();
   }
+
+  const clearProgress = () => replaceStore({});
 
   function resumeLabel(currId, lessonId) {
     if (viewMode() !== 'steps') return '';
@@ -736,6 +744,7 @@
     pickMasteryQuestions,
     readStore,
     writeStore,
+    replaceStore,
     getRecord,
     viewMode,
     mount,
