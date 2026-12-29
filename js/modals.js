@@ -603,7 +603,7 @@ function applyReviewModalTheme(cfg) {
   const subEl = document.getElementById('unifiedReviewModalSubtitle');
   if (subEl) {
     subEl.innerText = cfg.subtitle;
-    subEl.style.color = document.documentElement.dataset.theme === 'dark' ? '#93c5fd' : t.primary;
+    subEl.style.color = document.documentElement.dataset.theme === 'dark' ? '#93c5fd' : (t.accentText || t.primary);
   }
 
   const toggleAllBtn = document.getElementById('btnToggleAllUnifiedReviewSols');

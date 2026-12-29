@@ -1032,7 +1032,12 @@ html[data-reduced-motion="true"] *::after {
   }
 
   #chapterReviewsModal .modal-header-bar > div:first-child {
-    padding-inline-end: 3rem;
+    min-height: 44px;
+    padding-inline-end: 3.25rem;
+  }
+
+  #chapterReviewsModal .modal-header-bar .btn {
+    min-height: 44px;
   }
 
   /* الأيقونة زينة؛ إخفاؤها وتصغير الخط يُبقيان الترويسة قصيرة */
@@ -1052,6 +1057,8 @@ html[data-reduced-motion="true"] *::after {
   }
 
   #chapterReviewsModal .modal-header-bar .modal-icon-close {
+    width: 44px;
+    height: 44px;
     position: absolute;
     top: 0;
     inset-inline-end: 0;

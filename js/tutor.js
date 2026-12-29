@@ -2663,14 +2663,21 @@ function _generateLocalAnswerRaw(query, lessonId) {
     // الترقيم وكلمات السؤال لا تدخل في البحث داخل نصوص المقاطع
     const askWords = new Set(['ما', 'ماذا', 'من', 'هو', 'هي', 'هل', 'كم', 'كيف', 'لماذا', 'متى', 'اين', 'معني'].map((w) => normalizeArabicSearchText(w)));
     const qTokens = normalizeArabicSearchText(String(query).replace(/[؟?!،,.:؛;()\[\]{}«»﴿﴾"'“”‘’]/g, ' ')).split(' ').filter((t) => t.length >= 2 && !askWords.has(t));
-    const matchedRule = pickG5Rule(rules, query);
+    // رقم الصفحة مذكور في نص المفهوم «(ص N)»، ومنه درسه ولوحته
+    const pageOfRule = (r) => Number((`${r.summary} ${r.details}`.match(/ص\s*(\d+)/) || [])[1]) || null;
+    // سؤال يسمّي درساً بعنوانه، أو يطلب خلاصة «هذا الدرس»: الجواب من الدرس نفسه
+    const lessons = chapters.flatMap((ch) => ch.lessons || []);
+    const qNorm = normalizeArabicSearchText(query);
+    const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
+      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) && /(^|\s)(هذا )?الدرس(\s|$)/.test(qNorm.replace(/[؟?!.،]/g, ' ')) ? lessons.find((l) => Number(l.id) === Number(lessonId)) : null);
+    const lessonPages = askedLesson ? new Set((askedLesson.chunks || []).flatMap((ck) => ck.pages || [ck.page])) : null;
+    const lessonRule = lessonPages ? rules.find((r) => lessonPages.has(pageOfRule(r))) || null : null;
+    const matchedRule = askedLesson ? lessonRule : pickG5Rule(rules, query);
     if (matchedRule) {
-      // رقم الصفحة مذكور في نص المفهوم «(ص N)»، ومنه درسه ولوحته
-      const pageMatch = `${matchedRule.summary} ${matchedRule.details}`.match(/ص\s*(\d+)/);
-      const rulePage = pageMatch ? Number(pageMatch[1]) : null;
+      const rulePage = pageOfRule(matchedRule);
       const ruleChunk = rulePage ? chapters.flatMap((ch) => ch.lessons || []).flatMap((l) => l.chunks || []).find((ck) => ck.diagram_id && (ck.pages || [ck.page]).includes(rulePage)) : null;
       // لوحة الفئة الأقرب إلى نص السؤال أولاً، ثم لوحة صفحة المفهوم
-      const diag = pickG5Rule(diags.filter((d) => d.category === matchedRule.category), query)
+      const diag = pickG5Rule(diags.filter((d) => d.category === matchedRule.category), askedLesson ? matchedRule.title : query)
         || (ruleChunk ? diags.find((d) => d.id === ruleChunk.diagram_id) || null : null);
       const exTxt = (matchedRule.examples || []).map((e) => `• ${e.sentence} — ${e.parse}`).join('\n');
       return {
@@ -2682,7 +2689,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
     // العنوان الحاوي للكلمات كلها يُقدَّم على النص الحاوي لها
     const found = chapters.flatMap((ch) => ch.lessons || []).flatMap((les) => (les.chunks || []).map((ck) => ({ les, ck })));
     const hasAll = (text) => qTokens.length > 0 && qTokens.every((tok) => normalizeArabicSearchText(text).includes(tok));
-    const hit = found.find(({ ck }) => hasAll(ck.heading || '')) || found.find(({ ck }) => hasAll(`${ck.heading || ''} ${ck.text || ''}`));
+    const hit = (askedLesson && found.find(({ les }) => les === askedLesson)) || found.find(({ ck }) => hasAll(ck.heading || '')) || found.find(({ ck }) => hasAll(`${ck.heading || ''} ${ck.text || ''}`));
     if (hit) {
       const { les, ck } = hit;
       const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : null;

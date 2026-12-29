@@ -1884,17 +1884,17 @@ function renderDigitalLibraryPage(lessonTitle = '') {
       btnSb.textContent = isEn ? "📖 كتاب الطالب (SB)" : "📖 كتاب التلميذ";
       btnAb.textContent = isEn ? "📝 كراس النشاط (AB)" : "📝 كتاب التمرينات";
       if (isActivity) {
-        btnAb.style.background = '#0d9488';
+        btnAb.style.background = '#0f766e';
         btnAb.style.color = '#ffffff';
-        btnAb.style.border = '1px solid #0f766e';
-        btnSb.style.background = '#ffffff';
+        btnAb.style.border = '1px solid #115e59';
+        btnSb.style.background = 'var(--surface)';
         btnSb.style.color = 'var(--slate-700)';
         btnSb.style.border = '1px solid var(--slate-300)';
       } else {
-        btnSb.style.background = 'var(--primary)';
+        btnSb.style.background = '#4338ca';
         btnSb.style.color = '#ffffff';
         btnSb.style.border = '1px solid var(--primary-dark)';
-        btnAb.style.background = '#ffffff';
+        btnAb.style.background = 'var(--surface)';
         btnAb.style.color = 'var(--slate-700)';
         btnAb.style.border = '1px solid var(--slate-300)';
       }
