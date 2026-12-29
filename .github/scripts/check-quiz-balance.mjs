@@ -52,6 +52,21 @@ export function check(quizzes, pending = PENDING) {
   return { errors, rows };
 }
 
+// بنك أسئلة الدروس، ومنه خطوة «أتقن»: الحد نفسه لكل مادة
+export function checkLessonBank(bank) {
+  const byCurr = {}, errors = [], rows = [];
+  for (const entry of Object.values(bank)) (byCurr[entry.currId] ??= []).push(...entry.questions);
+  for (const [currId, questions] of Object.entries(byCurr)) {
+    if (!questions.length) continue;
+    const m = measure(questions);
+    rows.push({ currId, n: questions.length, ...m });
+    for (const key of Object.keys(LABELS)) {
+      if (m[key] > LIMIT) errors.push(`بنك الدروس، المادة ${currId}: ${LABELS[key]} في ${m[key].toFixed(1)}% من الأسئلة (الحد ${LIMIT}%)`);
+    }
+  }
+  return { errors, rows };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'curriculum_chapter_quizzes.js'), 'utf8'), sandbox);
@@ -60,6 +75,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(`${PENDING[r.currId] ? '…' : '✓'} ${r.currId} (${r.n}): الأطول ${r.longest.toFixed(1)}%، الأقصر ${r.shortest.toFixed(1)}%، القوسان ${r.onlyParen.toFixed(1)}%`);
   }
   if (!rows.length) errors.push('لم يُعثر على أسئلة');
+  const lessons = checkLessonBank(sandbox.window.LESSON_QUESTION_BANK || {});
+  console.log('\nبنك أسئلة الدروس:');
+  for (const r of lessons.rows) {
+    console.log(`${r.currId} (${r.n}): الأطول ${r.longest.toFixed(1)}%، الأقصر ${r.shortest.toFixed(1)}%، القوسان ${r.onlyParen.toFixed(1)}%`);
+  }
+  if (!lessons.rows.length) errors.push('لم يُعثر على بنك أسئلة الدروس');
+  errors.push(...lessons.errors);
   if (errors.length) {
     console.error('\n❌ ' + errors.join('\n❌ '));
     process.exit(1);

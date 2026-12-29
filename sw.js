@@ -93,7 +93,7 @@ const CURRICULUM_DATA_ASSETS = [
 
 // BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)
 const DATA_ASSET_REVISIONS = Object.freeze({
-  './curriculum_chapter_quizzes.js': '09782c09d25a',
+  './curriculum_chapter_quizzes.js': 'd57012159292',
   './curriculum_data.js': '3df09d31bf9d',
   './curriculum_diagrams_english.js': 'dd701e4a7fa0',
   './curriculum_data_arabic.js': 'dce88c3d164f',
@@ -323,7 +323,13 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate' && (url.pathname === appRoot || url.pathname === `${appRoot}index.html`)) {
     event.respondWith(
       caches.match('./index.html', { cacheName: CACHE_NAME })
-        .then((cached) => cached || fetch(event.request, { cache: 'no-cache' }))
+        .then((cached) => cached || fetch(event.request, { cache: 'no-cache' }).then((networkResponse) => {
+          if (networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', responseToCache)));
+          }
+          return networkResponse;
+        }))
     );
     return;
   }
