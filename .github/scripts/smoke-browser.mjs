@@ -1857,11 +1857,13 @@ async function main(suite) {
       const all = boxes();
       const practiced = all.find((b) => b.querySelector(':scope > .chunk-practice-toggle'));
       const first = [...document.querySelector('.chunk-box.is-current').children].find((el) => !el.classList.contains('chunk-meta'));
-      // خط الجهاز قد يلفّ العنوانين إلى سطر ثانٍ، فيُقاس الرأس بسطر واحد لكل منهما
+      // خط الجهاز قد يلفّ العنوانين إلى سطر ثانٍ، فيُطرح سطر واحد على الأكثر لكل منهما
       const wrappedLines = ['.study-lesson-main-title', '.lesson-step-title'].reduce((sum, selector) => {
         const title = document.querySelector(selector);
         const style = getComputedStyle(title);
-        return sum + Math.max(0, title.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - parseFloat(style.lineHeight));
+        const line = parseFloat(style.lineHeight);
+        const extra = title.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - line;
+        return sum + Math.min(line, Math.max(0, extra));
       }, 0);
       const out = {
         total: all.length,
