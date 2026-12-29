@@ -2670,14 +2670,15 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const qNorm = normalizeArabicSearchText(query);
     // «هذا الدرس» هو المفتوح، و«الدرس الثاني» هو الثاني في وحدة المفتوح
     const lessonByReference = () => {
-      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+))?(?=\s|$)/);
+      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?)?(?=\s|$)/);
       if (!ref) return null;
       const ordinals = ['الاول', 'الثاني', 'الثالث', 'الرابع', 'الخامس'];
       const word = ref[1] || '';
-      const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : 0;
-      const ordinal = digit ? ordinals[digit - 1] : ordinals.find((o) => o === word);
-      // رقم أو ترتيب لا درس له في الوحدة: لا يُجاب بالدرس المفتوح بدلاً منه
-      if (!ordinal && (digit || /^(السادس|السابع|الثامن|التاسع|العاشر|الاخير|السابق|التالي|القادم)$/.test(word))) return null;
+      const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
+      const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
+      // رقم أو ترتيب لا درس له في الوحدة (ومنه «الثاني عشر»): لا يُجاب بدرس آخر بدلاً منه
+      if (/^(عشره?|والعشر\S*|والثلاث\S*)$/.test(ref[2] || '')) return null;
+      if (!ordinal && (digit !== null || /^(السادس|السابع|الثامن|التاسع|العاشر|الحادي|العشرون|العشرين|الاخير|السابق|التالي|القادم)$/.test(word))) return null;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
