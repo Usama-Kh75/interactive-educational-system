@@ -505,6 +505,36 @@ html[data-reduced-motion="true"] *::after {
   margin-bottom: 1rem;
 }
 
+.grammar-filter-pill {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+
+.grammar-filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.grammar-filter-pill:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .grammar-filter-pill {
+    min-height: 44px;
+  }
+}
+
 .btn-tool-chip {
   font-size: 0.78rem;
   display: inline-flex;
@@ -989,6 +1019,43 @@ html[data-reduced-motion="true"] *::after {
 .modal-header-bar-lg {
   margin-bottom: 1rem;
   padding-bottom: 0.75rem;
+}
+
+/* على الهاتف: عنوان نافذة الحلول في سطر كامل وأزرارها تحته، وزر الإغلاق في ركنه */
+@media (max-width: 768px) {
+  #chapterReviewsModal .modal-header-bar {
+    position: relative;
+  }
+
+  #chapterReviewsModal .modal-header-bar > div {
+    flex: 1 1 100%;
+  }
+
+  #chapterReviewsModal .modal-header-bar > div:first-child {
+    padding-inline-end: 3rem;
+  }
+
+  /* الأيقونة زينة؛ إخفاؤها وتصغير الخط يُبقيان الترويسة قصيرة */
+  #chapterReviewsModal .unified-review-icon-box {
+    display: none;
+  }
+
+  #chapterReviewsModal .unified-review-title {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  #chapterReviewsModal .unified-review-subtitle {
+    display: block;
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  #chapterReviewsModal .modal-header-bar .modal-icon-close {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+  }
 }
 
 .modal-title-lg {

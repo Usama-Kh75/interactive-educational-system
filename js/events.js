@@ -89,7 +89,8 @@
       g5_science: 'openAllG5ScienceDiagramsGallery',
       g5_math: 'openAllG5MathDiagramsGallery',
       g5_english: 'openAllG5EnglishDiagramsGallery',
-      g5_arabic_grammar: 'openAllG5ArabicGrammarDiagramsGallery'
+      g5_arabic_grammar: 'openAllG5ArabicGrammarDiagramsGallery',
+      g5_islamic: 'openAllG5IslamicDiagramsGallery'
     };
     const fnName = map[subj];
     if (fnName) {
@@ -113,7 +114,8 @@
       g5_science: 'openG5ScienceDiagramModal',
       g5_math: 'openG5MathDiagramModal',
       g5_english: 'openG5EnglishDiagramModal',
-      g5_arabic_grammar: 'openG5ArabicGrammarDiagramModal'
+      g5_arabic_grammar: 'openG5ArabicGrammarDiagramModal',
+      g5_islamic: 'openG5IslamicDiagramModal'
     };
     const fnName = map[subj];
     if (fnName) callGlobal(fnName, id);
@@ -134,7 +136,8 @@
       g5_science: 'openG5ScienceReviewsModal',
       g5_math: 'openG5MathReviewsModal',
       g5_english: 'openG5EnglishReviewsModal',
-      g5_arabic_grammar: 'openG5ArabicGrammarReviewsModal'
+      g5_arabic_grammar: 'openG5ArabicGrammarReviewsModal',
+      g5_islamic: 'openG5IslamicReviewsModal'
     };
     if (map[key]) callGlobal(map[key]);
   }
@@ -215,7 +218,7 @@
         'openEnglishDiagramModal', 'openArabicDiagramModal', 'openIslamicDiagramModal',
         'openPhysicsDiagramModal', 'openMathDiagramModal', 'openSocialDiagramModal',
         'openChemistryDiagramModal', 'openBiologyDiagramModal', 'openG5ScienceDiagramModal',
-        'openG5MathDiagramModal', 'openG5EnglishDiagramModal', 'openG5ArabicGrammarDiagramModal'
+        'openG5MathDiagramModal', 'openG5EnglishDiagramModal', 'openG5ArabicGrammarDiagramModal', 'openG5IslamicDiagramModal'
       ]);
       if (el.dataset.openFn && fnAllow.has(el.dataset.openFn)) {
         callGlobal(el.dataset.openFn, el.dataset.id || el.dataset.arg2);

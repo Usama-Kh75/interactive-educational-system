@@ -202,6 +202,8 @@
 
     stepItems('.chunk-box').forEach((box, i) => { box.dataset.step = String(i); });
     const banner = container.querySelector(':scope > .study-chapter-quiz-banner');
+    const source = container.querySelector(':scope > .lesson-quran-source');
+    if (source) source.dataset.step = String(n);
     const mastery = create('section', 'lesson-mastery', `
       <h3 class="lesson-mastery-title" tabindex="-1">🎯 أتقن</h3>
       <p class="lesson-mastery-last hidden"></p>
@@ -209,6 +211,7 @@
     `);
     mastery.dataset.step = String(n);
     container.insertBefore(mastery, banner);
+    if (source) container.insertBefore(source, banner);
     if (banner) banner.dataset.step = String(n);
 
     const finish = create('button', 'btn btn-secondary lesson-finish', '✓ أنهيت الدرس');

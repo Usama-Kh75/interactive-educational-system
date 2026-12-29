@@ -1974,3 +1974,20 @@ html[data-theme="dark"] .grade-switcher-hint {
     color: #6ee7b7;
   }
 }
+
+/* إسلامية الخامس: عنوانا الأطلس يأخذان لون المادة من JavaScript */
+@media screen {
+  html[data-theme="dark"] #diagramViewerModalSubtitle[style*="color: rgb(6, 95, 70)"],
+  html[data-theme="dark"] #diagramsGallerySubtitle[style*="color: rgb(6, 95, 70)"] {
+    color: #6ee7b7 !important;
+  }
+}
+
+@media screen {
+  /* --primary فاتح ليلاً؛ يُثبَّت لون داكن للحبّة النشطة ليبقى النص الأبيض مقروءاً */
+  html[data-theme="dark"] .grammar-filter-pill.active {
+    background: #4338ca;
+    border-color: #818cf8;
+    color: #ffffff;
+  }
+}

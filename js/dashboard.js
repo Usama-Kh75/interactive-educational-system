@@ -1222,6 +1222,20 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { label: 'المخططات والقواعد', value: '27 لوحة SVG • 26 قاعدة' },
       { label: 'الاختبارات التفاعلية', value: '118 سؤال فصل + 46 تدريباً' }
     ]
+  },
+  506: {
+    actions: [
+      { icon: '🎯', label: 'المراجعات والحلول (5 وحدات)', action: 'open-reviews-modal', arg: 'g5_islamic', title: 'عرض حلول تمرينات وحدات إسلامية الخامس الابتدائي' },
+      { icon: '🎨', label: 'أطلس المخططات (30 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_islamic', title: 'فتح أطلس مخططات إسلامية الخامس الابتدائي' },
+      { icon: '💡', label: 'بنك المفاهيم (25)', action: 'open-subject-grammar', arg: '506', arg2: 'g5_islamic', title: 'فتح بنك مفاهيم إسلامية الخامس' },
+      { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '506', arg2: 'g5_islamic', title: 'فتح امتحانات إسلامية الخامس الابتدائي' }
+    ],
+    metrics: [
+      { label: 'الوحدات والدروس', value: '5 وحدات + المدخل • 26 درساً' },
+      { label: 'الكتاب', value: 'التربية الإسلامية 96 صفحة (طبعة 9)' },
+      { label: 'المخططات والمفاهيم', value: '30 لوحة SVG • 25 مفهوماً' },
+      { label: 'الاختبارات التفاعلية', value: '132 سؤال فصل + 53 تدريباً' }
+    ]
   }
 };
 
@@ -1924,7 +1938,8 @@ window.DailyPlanManager = (() => {
     501: { chapterId: 50101, lessonId: 50111, lessonTitle: 'الدرس 1: النباتات الزهرية' },
     502: { chapterId: 50201, lessonId: 502011, lessonTitle: 'الدرس 1: الأعداد ضمن المليارات' },
     503: { chapterId: 50301, lessonId: 503011, lessonTitle: "Lesson 1: I'm from ..." },
-    504: { chapterId: 50401, lessonId: 504011, lessonTitle: 'أقسام الفعل: الشرح والقاعدة والتمرين المحلول' }
+    504: { chapterId: 50401, lessonId: 504011, lessonTitle: 'أقسام الفعل: الشرح والقاعدة والتمرين المحلول' },
+    506: { chapterId: 50601, lessonId: 506011, lessonTitle: 'الدرس الأول: من سورة المُلك' }
   };
 
   function resolveStarterLessonFromCurriculum(currId, seed, fallbackId, fallbackTitle) {
@@ -2214,7 +2229,7 @@ window.DailyPlanManager = (() => {
       if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
         preferredOrder.push(Number(appData.currentCurriculumId));
       }
-      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503, 504].forEach((id) => preferredOrder.push(id));
+      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503, 504, 506].forEach((id) => preferredOrder.push(id));
     }
 
     const gradeSubjectIds = new Set(getRegistrySubjects().map((s) => Number(s.id)));

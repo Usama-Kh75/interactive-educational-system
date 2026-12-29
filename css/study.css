@@ -4487,3 +4487,20 @@ html[data-reduced-motion="true"] .gl-tile.is-changed {
     gap: 0.3rem;
   }
 }
+
+/* إسناد نص القرآن الكريم في نهاية الدرس */
+.lesson-quran-source {
+  margin: 1rem 0 0;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--slate-600);
+}
+.lesson-quran-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}

@@ -58,6 +58,8 @@ const ISLAMIC_REVIEW_UNITS_META = [
 
 const CHEMISTRY_CHAPTER_LESSON_MAP = { 1: 10013, 2: 10023, 3: 10034, 4: 10043, 5: 10053, 6: 10065 };
 
+const hasPageLabel = (pages) => /^\s*(ص|[A-Za-z])/.test(String(pages || ''));
+
 const REVIEW_MODAL_CONFIGS = {
   math: {
     key: 'math',
@@ -193,6 +195,40 @@ const REVIEW_MODAL_CONFIGS = {
       primaryLessonId: m.primaryLessonId
     })),
     getCurriculum: () => window.G5_ENGLISH_CURRICULUM || []
+  },
+  g5_islamic: {
+    key: 'g5_islamic',
+    currId: 506,
+    icon: '🕌',
+    title: 'حلول تمرينات التربية الإسلامية — الخامس الابتدائي',
+    subtitle: 'الطبعة التاسعة 2025م • 5 وحدات • 26 درساً • 96 صفحة • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50601,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'الوحدة',
+    theme: {
+      primary: '#065f46',
+      darkText: '#064e3b',
+      accentText: '#065f46',
+      lightBg: '#ecfdf5',
+      softBg: '#d1fae5',
+      border: '#6ee7b7',
+      cardBorder: '#6ee7b7',
+      solBg: '#ecfdf5',
+      solText: '#064e3b',
+      gradient: 'linear-gradient(135deg, #065f46, #047857)',
+      shadowRgba: 'rgba(6,95,70,0.28)'
+    },
+    getMetaList: () => (window.G5_ISLAMIC_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_ISLAMIC_CURRICULUM || []
   },
   g5_arabic_grammar: {
     key: 'g5_arabic_grammar',
@@ -849,7 +885,8 @@ function renderChapterReviewsModal() {
     titleEl.innerText = activeMeta.title + (activeMeta.subtitle ? ' • ' + activeMeta.subtitle : '');
   }
   if (pagesEl) {
-    pagesEl.innerText = activeMeta.pageRange || `الصفحات (${activeMeta.pages || ''})`;
+    // قيم مثل «ص 4–21» و«PB p. 6» تحمل وسمها فلا يُضاف إليها
+    pagesEl.innerText = activeMeta.pageRange || (hasPageLabel(activeMeta.pages) ? activeMeta.pages : `الصفحات (${activeMeta.pages || ''})`);
   }
 
   if (toggleAllBtn) {
@@ -865,7 +902,7 @@ function renderChapterReviewsModal() {
       return `
         <button type="button" aria-pressed="${isActive ? 'true' : 'false'}" class="btn btn-sm" data-action="switch-chapter-reviews-item" data-arg="${meta.itemKey}" style="font-size: 0.78rem; padding: 0.35rem 0.85rem; font-weight: 800; border-radius: 8px; ${isActive ? `background: ${t.primary}; color: white; border: none; box-shadow: 0 2px 6px ${t.shadowRgba};` : `background: ${t.lightBg}; color: ${t.accentText}; border: 1px solid ${t.border};`}">
           <span>${navLabel}</span>
-          ${meta.pages ? `<span style="font-size: 0.68rem; margin-inline-start: 0.3rem; opacity: 0.85;">(ص ${meta.pages})</span>` : ''}
+          ${meta.pages ? `<span style="font-size: 0.68rem; margin-inline-start: 0.3rem; opacity: 0.85;">(${hasPageLabel(meta.pages) ? '' : 'ص '}${meta.pages})</span>` : ''}
         </button>
       `;
     }).join('');
@@ -1122,6 +1159,7 @@ function openG5ScienceReviewsModal(targetId = 50101) { return openChapterReviews
 function openG5MathReviewsModal(targetId = 50201) { return openChapterReviewsModal('g5_math', targetId); }
 function openG5EnglishReviewsModal(targetId = 50301) { return openChapterReviewsModal('g5_english', targetId); }
 function openG5ArabicGrammarReviewsModal(targetId = 50401) { return openChapterReviewsModal('g5_arabic_grammar', targetId); }
+function openG5IslamicReviewsModal(targetId = 50601) { return openChapterReviewsModal('g5_islamic', targetId); }
 function closeBiologyReviewsModal() { closeChapterReviewsModal(); }
 function switchBiologyModalReviewChapter(id) { switchChapterReviewsItem(id); }
 function toggleAllBiologyModalSolutions() { toggleAllUnifiedReviewSolutions(); }
@@ -1474,6 +1512,19 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
         ['Unit 8: Revision', 'Unit 8']
       ]
     },
+    g5_islamic: {
+      galleryIcon: '🕌',
+      viewerIcon: '🕌',
+      galleryTitle: 'أطلس مخططات التربية الإسلامية — الخامس',
+      gallerySubtitle: 'لوحات متجهية تغطي وحدات المنهج • إعداد المهندس أسامة خليل هاشم',
+      viewerDefaultTitle: 'مخطط تعليمي — إسلامية الخامس الابتدائي',
+      viewerSubPrefix: 'القرآن الكريم والتربية الإسلامية للصف الخامس الابتدائي (طبعة 9 / 2025م) • إعداد المهندس أسامة خليل هاشم',
+      summaryLabel: '💡 خلاصة اللوحة:',
+      formulaIcon: '🕌',
+      formulaLabel: 'الخلاصة المركزة:',
+      categories: [['all', 'كل اللوحات']],
+      categoriesFromData: true
+    },
     g5_arabic_grammar: {
       galleryIcon: '🖋️',
       viewerIcon: '🖋️',
@@ -1595,7 +1646,7 @@ async function openDiagramViewerModal(subjectKey, diagId) {
   if (infoWrap) {
     const useMathFmt = isScientificFormulaCurriculum(cfg.currId) && typeof formatPhysicsMath === 'function';
     const fmtDiag = (s) => useMathFmt ? formatPhysicsMath(s) : s;
-    const isRtlForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
+    const isRtlForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'g5_islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
       <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
         <strong>${cfg.summaryLabel}</strong> ${fmtDiag(diag.summary)}
@@ -1652,7 +1703,7 @@ function openCustomDiagramViewerModal(diag) {
 
   if (infoWrap) {
     const fmtDiag = (s) => (typeof formatPhysicsMath === 'function') ? formatPhysicsMath(s) : s;
-    const isRtlCustomForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
+    const isRtlCustomForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'g5_islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
       ${diag.summary ? `
         <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
@@ -1698,6 +1749,25 @@ function resetUnifiedDiagramZoom() {
   if (target) target.style.transform = 'scale(1)';
 }
 
+function renderDiagramsGalleryTabs(subjectKey, cfg, tabsEl) {
+  if (tabsEl) {
+    const anatomyListForSub = window.InteractiveAnatomyEngine
+      ? window.InteractiveAnatomyEngine.getForSubject(subjectKey)
+      : (window.CurriculumLoader && typeof window.CurriculumLoader.getAnatomyMetaForSubject === 'function'
+          ? window.CurriculumLoader.getAnatomyMetaForSubject(subjectKey)
+          : []);
+    const categories = cfg.categoriesFromData
+      ? [['all', `كل اللوحات (${cfg.getList().length})`], ...[...new Set(cfg.getList().map(d => d.category).filter(Boolean))].map(c => [c, c])]
+      : cfg.categories;
+    const catsWithAnatomy = anatomyListForSub.length > 0
+      ? [...categories, ['__anatomy__', `🧩 المنظومات التفاعلية (${anatomyListForSub.length})`]]
+      : categories;
+    tabsEl.innerHTML = catsWithAnatomy.map(([cat, label]) => `
+      <button type="button" aria-pressed="${activeDiagramsFilter === cat ? 'true' : 'false'}" class="btn ${activeDiagramsFilter === cat ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-unified-diagrams" data-arg="${cfg.categoriesFromData ? escapeHtml(cat) : cat}">${cfg.categoriesFromData ? escapeHtml(label) : label}</button>
+    `).join('');
+  }
+}
+
 async function openDiagramsGalleryModal(subjectKey, filterCat = 'all') {
   const cfg = DIAGRAM_MODAL_CONFIGS[subjectKey];
   if (!cfg) return;
@@ -1722,19 +1792,7 @@ async function openDiagramsGalleryModal(subjectKey, filterCat = 'all') {
     subEl.style.color = cfg.accentColor;
   }
 
-  if (tabsEl) {
-    const anatomyListForSub = window.InteractiveAnatomyEngine
-      ? window.InteractiveAnatomyEngine.getForSubject(subjectKey)
-      : (window.CurriculumLoader && typeof window.CurriculumLoader.getAnatomyMetaForSubject === 'function'
-          ? window.CurriculumLoader.getAnatomyMetaForSubject(subjectKey)
-          : []);
-    const catsWithAnatomy = anatomyListForSub.length > 0
-      ? [...cfg.categories, ['__anatomy__', `🧩 المنظومات التفاعلية (${anatomyListForSub.length})`]]
-      : cfg.categories;
-    tabsEl.innerHTML = catsWithAnatomy.map(([cat, label]) => `
-      <button type="button" aria-pressed="${activeDiagramsFilter === cat ? 'true' : 'false'}" class="btn ${activeDiagramsFilter === cat ? 'btn-primary' : 'btn-secondary'} btn-sm" data-action="filter-unified-diagrams" data-arg="${cat}">${label}</button>
-    `).join('');
-  }
+  renderDiagramsGalleryTabs(subjectKey, cfg, tabsEl);
 
   modal.classList.remove('hidden');
 
@@ -1748,6 +1806,7 @@ async function openDiagramsGalleryModal(subjectKey, filterCat = 'all') {
     }
   }
 
+  if (cfg.categoriesFromData) renderDiagramsGalleryTabs(subjectKey, cfg, tabsEl);
   renderUnifiedDiagramsGrid();
 }
 
@@ -1884,6 +1943,8 @@ function openG5EnglishDiagramModal(diagId) { return openDiagramViewerModal('g5_e
 function openAllG5EnglishDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_english', filterCat); }
 function openG5ArabicGrammarDiagramModal(diagId) { return openDiagramViewerModal('g5_arabic_grammar', diagId); }
 function openAllG5ArabicGrammarDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_arabic_grammar', filterCat); }
+function openG5IslamicDiagramModal(diagId) { return openDiagramViewerModal('g5_islamic', diagId); }
+function openAllG5IslamicDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_islamic', filterCat); }
 
 function openMathDiagramModal(diagId) { return openDiagramViewerModal('math', diagId); }
 function closeMathDiagramModal() { closeDiagramViewerModal(); }

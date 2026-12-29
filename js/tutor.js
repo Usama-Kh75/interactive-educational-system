@@ -85,14 +85,17 @@ function resetAiChatForLesson(lesson) {
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isG5ArabicGrammar = curr.id === 504;
-  const isIslamic = curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
+  const isG5Islamic = curr.id === 506;
+  const isIslamic = !isG5Islamic && (curr.id === 6 || (curr.subject && curr.subject.includes('إسلام')));
   const isArabic = !isG5ArabicGrammar && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
 
   let greeting = '';
   const safeTitle = typeof escapeHtml === 'function' ? escapeHtml(lesson.title) : lesson.title;
-  if (isG5ArabicGrammar) {
+  if (isG5Islamic) {
+    greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🕌 (إسلامية الخامس الابتدائي). اسألني عن معنى آية أو حديث أو حكم أو تمرين وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
+  } else if (isG5ArabicGrammar) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🖋️ (قواعد الخامس الابتدائي). اسألني عن أي قاعدة أو علامة إعراب أو تمرين وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
   } else if (isBiology) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🧬. اسألني عن أي مفهوم أو تصنيف أو تجربة وسأشرحها لك موثقةً برقم الصفحة مع الرسومات التوضيحية.`;
@@ -127,17 +130,24 @@ function updateSuggestedChips(lesson, chunks = null) {
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
   const isG5ArabicGrammar = curr.id === 504;
+  const isG5Islamic = curr.id === 506;
   const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
   const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
-  const isIslamic = curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
+  const isIslamic = !isG5Islamic && (curr.id === 6 || (curr.subject && curr.subject.includes('إسلام')));
   const isArabic = !isG5ArabicGrammar && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   let suggestions = [];
 
-  if (isG5ArabicGrammar) {
+  if (isG5Islamic) {
+    suggestions = [
+      `ما أهم ما يعلمنا إياه درس «${lesson.title}»؟`,
+      'ما معنى التوحيد؟',
+      'ما آداب المتعلم؟'
+    ];
+  } else if (isG5ArabicGrammar) {
     suggestions = [
       'ما الفرق بين عمل كان وأخواتها وعمل إنّ وكأنّ؟',
       'كيف نُعرب جمع المؤنث السالم في حالة النصب؟',
@@ -2512,7 +2522,8 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const isSocial = currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
   const isMath = currIdNum === 8 || curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = currIdNum === 7 || curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
-  const isIslamic = currIdNum === 6 || curr.id === 6 || (curr.subject && curr.subject.includes('إسلام'));
+  const isG5Islamic = currIdNum === 506 || curr.id === 506;
+  const isIslamic = !isG5Islamic && (currIdNum === 6 || curr.id === 6 || (curr.subject && curr.subject.includes('إسلام')));
   const isArabic = !isG5ArabicGrammar && (currIdNum === 4 || currIdNum === 5 || curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   // توجيه السؤال مباشرة إلى محرك المادة المعتمد حصراً منعاً لأي تداخل بين المناهج
@@ -2644,6 +2655,44 @@ function _generateLocalAnswerRaw(query, lessonId) {
       }
     }
     return TutorDirect.clarify('لم أجد في منهج قواعد اللغة العربية للصف الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن أقسام الفعل، الفاعل، المفعول به، المبتدأ والخبر، كان وأخواتها، إنّ وكأنّ، الجار والمجرور، المثنى، جمع المذكر السالم، جمع المؤنث السالم، أو العطف.');
+  }
+  if (isG5Islamic) {
+    const rules = Array.isArray(window.G5_ISLAMIC_RULES) ? window.G5_ISLAMIC_RULES : [];
+    const diags = Array.isArray(window.G5_ISLAMIC_DIAGRAMS) ? window.G5_ISLAMIC_DIAGRAMS : [];
+    const chapters = Array.isArray(window.G5_ISLAMIC_CURRICULUM) ? window.G5_ISLAMIC_CURRICULUM : [];
+    // الترقيم وكلمات السؤال لا تدخل في البحث داخل نصوص المقاطع
+    const askWords = new Set(['ما', 'ماذا', 'من', 'هو', 'هي', 'هل', 'كم', 'كيف', 'لماذا', 'متى', 'اين', 'معني'].map((w) => normalizeArabicSearchText(w)));
+    const qTokens = normalizeArabicSearchText(String(query).replace(/[؟?!،,.:؛;()\[\]{}«»﴿﴾"'“”‘’]/g, ' ')).split(' ').filter((t) => t.length >= 2 && !askWords.has(t));
+    const matchedRule = pickG5Rule(rules, query);
+    if (matchedRule) {
+      // رقم الصفحة مذكور في نص المفهوم «(ص N)»، ومنه درسه ولوحته
+      const pageMatch = `${matchedRule.summary} ${matchedRule.details}`.match(/ص\s*(\d+)/);
+      const rulePage = pageMatch ? Number(pageMatch[1]) : null;
+      const ruleChunk = rulePage ? chapters.flatMap((ch) => ch.lessons || []).flatMap((l) => l.chunks || []).find((ck) => ck.diagram_id && (ck.pages || [ck.page]).includes(rulePage)) : null;
+      // لوحة الفئة الأقرب إلى نص السؤال أولاً، ثم لوحة صفحة المفهوم
+      const diag = pickG5Rule(diags.filter((d) => d.category === matchedRule.category), query)
+        || (ruleChunk ? diags.find((d) => d.id === ruleChunk.diagram_id) || null : null);
+      const exTxt = (matchedRule.examples || []).map((e) => `• ${e.sentence} — ${e.parse}`).join('\n');
+      return {
+        content: `📌 **${matchedRule.title} (إسلامية الخامس الابتدائي):**\n\n• ${matchedRule.formula ? `${matchedRule.formula}\n• ` : ''}${matchedRule.summary}\n${matchedRule.details}${exTxt ? `\n\n${exTxt}` : ''}`,
+        sources: [{ page: rulePage || 4, heading: matchedRule.category }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    // العنوان الحاوي للكلمات كلها يُقدَّم على النص الحاوي لها
+    const found = chapters.flatMap((ch) => ch.lessons || []).flatMap((les) => (les.chunks || []).map((ck) => ({ les, ck })));
+    const hasAll = (text) => qTokens.length > 0 && qTokens.every((tok) => normalizeArabicSearchText(text).includes(tok));
+    const hit = found.find(({ ck }) => hasAll(ck.heading || '')) || found.find(({ ck }) => hasAll(`${ck.heading || ''} ${ck.text || ''}`));
+    if (hit) {
+      const { les, ck } = hit;
+      const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : null;
+      return {
+        content: `📌 **${ck.heading || les.title} (إسلامية الخامس الابتدائي):**\n\n${ck.text || ''}`,
+        sources: [{ page: ck.page || 4, heading: les.title }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    return TutorDirect.clarify('لم أجد في منهج القرآن الكريم والتربية الإسلامية للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو السورة أو كلمة من الحديث أو الحكم الذي تسأل عنه.');
   }
   if (isBiology) {
     return generateBiologyLocalAnswer(query, lessonId, curr);
@@ -3297,6 +3346,7 @@ function getTutorRuleBankForSubject(subjectKey) {
     case 'biology': return window.BIOLOGY_RULES || [];
     case 'arabic': return window.ARABIC_RULES || [];
     case 'islamic': return window.ISLAMIC_RULES || [];
+    case 'g5_islamic': return window.G5_ISLAMIC_RULES || [];
     case 'social': return window.SOCIAL_RULES || [];
     default: return window.GRAMMAR_RULES || [];
   }
@@ -3364,7 +3414,7 @@ function detectCommonMistakeForTopic(subjectKey, text) {
   if (subjectKey === 'english') {
     return 'Pay attention to verb tense, subject-verb agreement, and whether the verb after modal/helping words (should, must, used to, going to) must be in the base infinitive form.';
   }
-  if (subjectKey === 'islamic') {
+  if (subjectKey === 'islamic' || subjectKey === 'g5_islamic') {
     return 'احرص على التمييز بين حفظ النص القرآني أو الحديث الشريف بدقة وبين فهم معاني الكلمات والحكم المستنبط في السؤال.';
   }
   if (subjectKey === 'biology') {
