@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v8.11.0';
+const CACHE_NAME = 'interactive-edu-pwa-v8.11.1';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -93,7 +93,7 @@ const CURRICULUM_DATA_ASSETS = [
 
 // BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)
 const DATA_ASSET_REVISIONS = Object.freeze({
-  './curriculum_chapter_quizzes.js': 'e9d5af9c42bd',
+  './curriculum_chapter_quizzes.js': '3dd2f771a214',
   './curriculum_data.js': '3df09d31bf9d',
   './curriculum_diagrams_english.js': 'dd701e4a7fa0',
   './curriculum_data_arabic.js': 'dce88c3d164f',
@@ -109,7 +109,7 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_diagrams_chemistry.js': '5363325b7ec5',
   './curriculum_data_chemistry.js': '1789c415edec',
   './curriculum_diagrams_biology.js': '5523e1880576',
-  './curriculum_data_biology.js': '9c2144a08635',
+  './curriculum_data_biology.js': '1ab3c3dc7cab',
   './curriculum_diagrams_g5_science.js': '4c4adc9bf29b',
   './curriculum_data_g5_science.js': 'c9138be2231c',
   './curriculum_diagrams_g5_math.js': 'bc454a03476a',
