@@ -85,15 +85,18 @@ function resetAiChatForLesson(lesson) {
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isG5ArabicGrammar = curr.id === 504;
+  const isG5ArabicReading = curr.id === 505;
   const isG5Islamic = curr.id === 506;
   const isIslamic = !isG5Islamic && (curr.id === 6 || (curr.subject && curr.subject.includes('إسلام')));
-  const isArabic = !isG5ArabicGrammar && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
+  const isArabic = !isG5ArabicGrammar && !isG5ArabicReading && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
 
   let greeting = '';
   const safeTitle = typeof escapeHtml === 'function' ? escapeHtml(lesson.title) : lesson.title;
-  if (isG5Islamic) {
+  if (isG5ArabicReading) {
+    greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 📖 (قراءة الخامس الابتدائي). اسألني عن معنى مفردة أو بيت شعري أو أحداث قصة أو تدريب وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
+  } else if (isG5Islamic) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🕌 (إسلامية الخامس الابتدائي). اسألني عن معنى آية أو حديث أو حكم أو تمرين وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
   } else if (isG5ArabicGrammar) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🖋️ (قواعد الخامس الابتدائي). اسألني عن أي قاعدة أو علامة إعراب أو تمرين وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
@@ -130,6 +133,7 @@ function updateSuggestedChips(lesson, chunks = null) {
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
   const isG5ArabicGrammar = curr.id === 504;
+  const isG5ArabicReading = curr.id === 505;
   const isG5Islamic = curr.id === 506;
   const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
@@ -137,11 +141,17 @@ function updateSuggestedChips(lesson, chunks = null) {
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isIslamic = !isG5Islamic && (curr.id === 6 || (curr.subject && curr.subject.includes('إسلام')));
-  const isArabic = !isG5ArabicGrammar && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
+  const isArabic = !isG5ArabicGrammar && !isG5ArabicReading && (curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   let suggestions = [];
 
-  if (isG5Islamic) {
+  if (isG5ArabicReading) {
+    suggestions = [
+      `لخّص هذا الدرس «${lesson.title}»`,
+      'ما المهارات الأربع في كتاب القراءة العربية؟',
+      'اشرح قاعدة الألف اللينة المقصورة والممدودة'
+    ];
+  } else if (isG5Islamic) {
     suggestions = [
       `ما أهم ما يعلمنا إياه درس «${lesson.title}»؟`,
       'ما معنى التوحيد؟',
@@ -2517,6 +2527,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const isG5Math = currIdNum === 502 || curr.id === 502;
   const isG5English = currIdNum === 503 || curr.id === 503;
   const isG5ArabicGrammar = currIdNum === 504 || curr.id === 504;
+  const isG5ArabicReading = currIdNum === 505 || curr.id === 505;
   const isBiology = currIdNum === 11 || curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = currIdNum === 10 || curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
   const isSocial = currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
@@ -2524,7 +2535,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const isPhysics = currIdNum === 7 || curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isG5Islamic = currIdNum === 506 || curr.id === 506;
   const isIslamic = !isG5Islamic && (currIdNum === 6 || curr.id === 6 || (curr.subject && curr.subject.includes('إسلام')));
-  const isArabic = !isG5ArabicGrammar && (currIdNum === 4 || currIdNum === 5 || curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
+  const isArabic = !isG5ArabicGrammar && !isG5ArabicReading && (currIdNum === 4 || currIdNum === 5 || curr.id === 4 || curr.id === 5 || (curr.subject && curr.subject.includes('عرب')));
 
   // توجيه السؤال مباشرة إلى محرك المادة المعتمد حصراً منعاً لأي تداخل بين المناهج
   if (isG5Science) {
@@ -2656,6 +2667,78 @@ function _generateLocalAnswerRaw(query, lessonId) {
     }
     return TutorDirect.clarify('لم أجد في منهج قواعد اللغة العربية للصف الخامس الابتدائي إجابة مطابقة مباشرة. جرّب سؤالاً عن أقسام الفعل، الفاعل، المفعول به، المبتدأ والخبر، كان وأخواتها، إنّ وكأنّ، الجار والمجرور، المثنى، جمع المذكر السالم، جمع المؤنث السالم، أو العطف.');
   }
+  if (isG5ArabicReading) {
+    const rules = Array.isArray(window.G5_ARABIC_READING_RULES) ? window.G5_ARABIC_READING_RULES : [];
+    const diags = Array.isArray(window.G5_ARABIC_READING_DIAGRAMS) ? window.G5_ARABIC_READING_DIAGRAMS : [];
+    const chapters = Array.isArray(window.G5_ARABIC_READING_CURRICULUM) ? window.G5_ARABIC_READING_CURRICULUM : [];
+    const askWords = new Set(['ما', 'ماذا', 'من', 'هو', 'هي', 'هل', 'كم', 'كيف', 'لماذا', 'متى', 'اين', 'معني', 'اشرح', 'وضح', 'لخص', 'خلاصه', 'ملخص', 'اهم', 'في', 'عن', 'على', 'الى'].map((w) => normalizeArabicSearchText(w)));
+    const qTokens = normalizeArabicSearchText(String(query).replace(/[؟?!،,.:؛;()\[\]{}«»﴿﴾"'“”‘’]/g, ' ')).split(' ').filter((t) => t.length >= 2 && !askWords.has(t));
+    const pageOfRule = (r) => Number((`${r.title} ${r.summary} ${r.details}`.match(/ص\s*(\d+)/) || [])[1]) || null;
+    const lessons = chapters.flatMap((ch) => ch.lessons || []);
+    const qNorm = normalizeArabicSearchText(query);
+    const notFound = () => TutorDirect.clarify('لم أجد في منهج القراءة العربية للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو القصيدة أو كلمة من النص أو المهارة التي تسأل عنها.');
+    const lessonByReference = () => {
+      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?)?(?=\s|$)/);
+      if (!ref) return null;
+      const ordinals = ['الاول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع'];
+      const word = ref[1] || '';
+      const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
+      const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
+      const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
+      if ((ordinal || word === 'الحادي') && new RegExp(`^(?:عشره?|و${tens})$`).test(ref[2] || '')) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      const isCurrent = (l) => Number(l.id) === Number(lessonId);
+      if (!ordinal) return lessons.find(isCurrent) || null;
+      const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
+      const idx = ordinals.indexOf(ordinal);
+      return (unit && unit.lessons && unit.lessons[idx]) ? unit.lessons[idx] : false;
+    };
+    const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
+      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) ? lessonByReference() : null);
+    if (askedLesson === false) return notFound();
+    const wantsSummary = Boolean(askedLesson && /(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm));
+    if (askedLesson && wantsSummary) {
+      const ck0 = (askedLesson.chunks || [])[0] || {};
+      const diag = (askedLesson.chunks || []).map((ck) => ck.diagram_id && diags.find((d) => d.id === ck.diagram_id)).find(Boolean) || null;
+      const enrich = (askedLesson.chunks || []).find((ck) => String(ck.heading || '').includes('إثراء')) || ck0;
+      return {
+        content: `📌 **${askedLesson.title} (قراءة الخامس الابتدائي):**\n\n• **الخلاصة:** ${askedLesson.summary}\n\n${String(enrich.text || ck0.text || '').slice(0, 750)}`,
+        sources: [{ page: ck0.page || 5, heading: askedLesson.title }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    const matchedRule = askedLesson ? null : pickG5Rule(rules, query);
+    if (matchedRule) {
+      const rulePage = pageOfRule(matchedRule);
+      const ruleLesson = rulePage ? lessons.find((l) => (l.chunks || []).some((ck) => (ck.pages || [ck.page]).includes(rulePage))) : null;
+      const ruleChunk = ruleLesson ? (ruleLesson.chunks || []).find((ck) => ck.diagram_id) : null;
+      const diag = pickG5Rule(diags.filter((d) => d.category === matchedRule.category), query)
+        || (ruleChunk ? diags.find((d) => d.id === ruleChunk.diagram_id) || null : null)
+        || (ruleLesson ? diags.find((d) => Number(d.lessonId) === Number(ruleLesson.id)) || null : null);
+      const exTxt = (matchedRule.examples || []).map((e) => `• ${e.sentence} — ${e.parse}`).join('\n');
+      return {
+        content: `📌 **${matchedRule.title} (قراءة الخامس الابتدائي):**\n\n• ${matchedRule.formula ? `${matchedRule.formula}\n• ` : ''}${matchedRule.summary}\n${matchedRule.details}${exTxt ? `\n\n${exTxt}` : ''}`,
+        sources: [{ page: rulePage || 5, heading: matchedRule.category }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    const found = lessons.flatMap((les) => (les.chunks || []).map((ck) => ({ les, ck })));
+    const hasAll = (text) => qTokens.length > 0 && qTokens.every((tok) => normalizeArabicSearchText(text).includes(tok));
+    const hit = (askedLesson && found.find(({ les }) => les === askedLesson))
+      || found.find(({ ck }) => hasAll(ck.heading || ''))
+      || found.find(({ les }) => hasAll(les.title || ''))
+      || found.find(({ ck }) => hasAll(`${ck.heading || ''} ${ck.text || ''}`));
+    if (hit) {
+      const { les, ck } = hit;
+      const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : (diags.find((d) => Number(d.lessonId) === Number(les.id)) || null);
+      return {
+        content: `📌 **${ck.heading || les.title} (قراءة الخامس الابتدائي):**\n\n${String(ck.text || '').slice(0, 1100)}`,
+        sources: [{ page: ck.page || 5, heading: les.title }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    return notFound();
+  }
   if (isG5Islamic) {
     const rules = Array.isArray(window.G5_ISLAMIC_RULES) ? window.G5_ISLAMIC_RULES : [];
     const diags = Array.isArray(window.G5_ISLAMIC_DIAGRAMS) ? window.G5_ISLAMIC_DIAGRAMS : [];
@@ -2664,7 +2747,7 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const askWords = new Set(['ما', 'ماذا', 'من', 'هو', 'هي', 'هل', 'كم', 'كيف', 'لماذا', 'متى', 'اين', 'معني'].map((w) => normalizeArabicSearchText(w)));
     const qTokens = normalizeArabicSearchText(String(query).replace(/[؟?!،,.:؛;()\[\]{}«»﴿﴾"'“”‘’]/g, ' ')).split(' ').filter((t) => t.length >= 2 && !askWords.has(t));
     // رقم الصفحة مذكور في نص المفهوم «(ص N)»، ومنه درسه ولوحته
-    const pageOfRule = (r) => Number((`${r.summary} ${r.details}`.match(/ص\s*(\d+)/) || [])[1]) || null;
+    const pageOfRule = (r) => Number((`${r.title} ${r.summary} ${r.details}`.match(/ص\s*(\d+)/) || [])[1]) || null;
     // سؤال يسمّي درساً بعنوانه، أو يطلب خلاصة «هذا الدرس»: الجواب من الدرس نفسه
     const lessons = chapters.flatMap((ch) => ch.lessons || []);
     const qNorm = normalizeArabicSearchText(query);
@@ -3373,6 +3456,7 @@ function getTutorRuleBankForSubject(subjectKey) {
     case 'biology': return window.BIOLOGY_RULES || [];
     case 'arabic': return window.ARABIC_RULES || [];
     case 'islamic': return window.ISLAMIC_RULES || [];
+    case 'g5_arabic_reading': return window.G5_ARABIC_READING_RULES || [];
     case 'g5_islamic': return window.G5_ISLAMIC_RULES || [];
     case 'social': return window.SOCIAL_RULES || [];
     default: return window.GRAMMAR_RULES || [];
@@ -3440,6 +3524,9 @@ function detectCommonMistakeForTopic(subjectKey, text) {
   }
   if (subjectKey === 'english') {
     return 'Pay attention to verb tense, subject-verb agreement, and whether the verb after modal/helping words (should, must, used to, going to) must be in the base infinitive form.';
+  }
+  if (subjectKey === 'g5_arabic_reading') {
+    return 'احرص على قراءة النص مشكولاً بفهم، وتمييز الفكرة العامة ومعاني المفردات والتدقيق في قواعد الإملاء والهمزات والألف اللينة.';
   }
   if (subjectKey === 'islamic' || subjectKey === 'g5_islamic') {
     return 'احرص على التمييز بين حفظ النص القرآني أو الحديث الشريف بدقة وبين فهم معاني الكلمات والحكم المستنبط في السؤال.';

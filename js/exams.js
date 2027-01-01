@@ -668,6 +668,7 @@ let examsRenderToken = 0;
 function inferExamSubjectFromExamId(examId) {
   const id = String(examId || '').toLowerCase();
   if (id.startsWith('g5_argram_')) return 'g5_ar_gram';
+  if (id.startsWith('g5_read_')) return 'g5_ar_read';
   if (id.startsWith('g5_isl_')) return 'g5_islamic';
   if (id.startsWith('g5_en_')) return 'g5_en';
   if (id.startsWith('g5_math_')) return 'g5_math';

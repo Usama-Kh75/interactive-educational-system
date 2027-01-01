@@ -196,6 +196,40 @@ const REVIEW_MODAL_CONFIGS = {
     })),
     getCurriculum: () => window.G5_ENGLISH_CURRICULUM || []
   },
+  g5_arabic_reading: {
+    key: 'g5_arabic_reading',
+    currId: 505,
+    icon: '📖',
+    title: 'حلول حوارات وتمرينات القراءة العربية — الخامس الابتدائي',
+    subtitle: 'الطبعة السابعة عشرة 2025م • 7 أقسام • 58 درساً • 162 صفحة • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50501,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'القسم',
+    theme: {
+      primary: '#be123c',
+      darkText: '#881337',
+      accentText: '#9f1239',
+      lightBg: '#fff1f2',
+      softBg: '#ffe4e6',
+      border: '#fda4af',
+      cardBorder: '#fda4af',
+      solBg: '#fff1f2',
+      solText: '#881337',
+      gradient: 'linear-gradient(135deg, #be123c, #9f1239)',
+      shadowRgba: 'rgba(190,18,60,0.28)'
+    },
+    getMetaList: () => (window.G5_ARABIC_READING_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_ARABIC_READING_CURRICULUM || []
+  },
   g5_islamic: {
     key: 'g5_islamic',
     currId: 506,
@@ -1159,6 +1193,7 @@ function openG5ScienceReviewsModal(targetId = 50101) { return openChapterReviews
 function openG5MathReviewsModal(targetId = 50201) { return openChapterReviewsModal('g5_math', targetId); }
 function openG5EnglishReviewsModal(targetId = 50301) { return openChapterReviewsModal('g5_english', targetId); }
 function openG5ArabicGrammarReviewsModal(targetId = 50401) { return openChapterReviewsModal('g5_arabic_grammar', targetId); }
+function openG5ArabicReadingReviewsModal(targetId = 50501) { return openChapterReviewsModal('g5_arabic_reading', targetId); }
 function openG5IslamicReviewsModal(targetId = 50601) { return openChapterReviewsModal('g5_islamic', targetId); }
 function closeBiologyReviewsModal() { closeChapterReviewsModal(); }
 function switchBiologyModalReviewChapter(id) { switchChapterReviewsItem(id); }
@@ -1511,6 +1546,19 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
         ['Unit 7: Seasons and holidays', 'Unit 7'],
         ['Unit 8: Revision', 'Unit 8']
       ]
+    },
+    g5_arabic_reading: {
+      galleryIcon: '📖',
+      viewerIcon: '📖',
+      galleryTitle: 'أطلس مخططات القراءة العربية — الخامس الابتدائي',
+      gallerySubtitle: '37 لوحة متجهية تغطي المهارات الأربع والقصص والمحفوظات والتراث • إعداد المهندس أسامة خليل هاشم',
+      viewerDefaultTitle: 'مخطط تعليمي — قراءة الخامس الابتدائي',
+      viewerSubPrefix: 'القراءة العربية للصف الخامس الابتدائي (طبعة 17 / 2025م) • إعداد المهندس أسامة خليل هاشم',
+      summaryLabel: '💡 خلاصة اللوحة:',
+      formulaIcon: '📖',
+      formulaLabel: 'الخلاصة المركزة:',
+      categories: [['all', 'كل اللوحات (37)']],
+      categoriesFromData: true
     },
     g5_islamic: {
       galleryIcon: '🕌',
@@ -1943,6 +1991,8 @@ function openG5EnglishDiagramModal(diagId) { return openDiagramViewerModal('g5_e
 function openAllG5EnglishDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_english', filterCat); }
 function openG5ArabicGrammarDiagramModal(diagId) { return openDiagramViewerModal('g5_arabic_grammar', diagId); }
 function openAllG5ArabicGrammarDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_arabic_grammar', filterCat); }
+function openG5ArabicReadingDiagramModal(diagId) { return openDiagramViewerModal('g5_arabic_reading', diagId); }
+function openAllG5ArabicReadingDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_arabic_reading', filterCat); }
 function openG5IslamicDiagramModal(diagId) { return openDiagramViewerModal('g5_islamic', diagId); }
 function openAllG5IslamicDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_islamic', filterCat); }
 

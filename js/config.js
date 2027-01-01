@@ -32,12 +32,12 @@ const GRADE_REGISTRY = Object.freeze([
     fullName: 'الصف الخامس الابتدائي',
     stageLabel: 'المرحلة الابتدائية',
     icon: '🌱',
-    statusBadge: '5 مواد مكتملة',
+    statusBadge: '6 مواد مكتملة',
     isPilot: false,
     defaultCurriculumId: 501,
     defaultGrammarMode: 'g5_sci',
     defaultExamMode: 'g5_sci',
-    description: 'توسعة الصف الخامس الابتدائي — كتب العلوم (200 ص) والرياضيات بكتابيه (198 + 54 ص) والإنجليزية بكتابيه (132 + 108 ص) وقواعد اللغة العربية (84 ص) والقرآن الكريم والتربية الإسلامية (96 ص) مكتملة 100% مع عزل كامل لنتائج الثاني المتوسط.',
+    description: 'توسعة الصف الخامس الابتدائي — كتب العلوم (200 ص) والرياضيات بكتابيه (198 + 54 ص) والإنجليزية بكتابيه (132 + 108 ص) وقواعد اللغة العربية (84 ص) والقراءة العربية (162 ص) والقرآن الكريم والتربية الإسلامية (96 ص) مكتملة 100% مع عزل كامل لنتائج الثاني المتوسط.',
     colors: {
       accent: '#059669',
       soft: '#ecfdf5',
@@ -1334,6 +1334,105 @@ const SUBJECT_REGISTRY = Object.freeze([
     flashcards: { promptStyle: 'concept', approxCards: '180+' }
   },
   {
+    id: 505,
+    gradeId: 'g5',
+    hasScannedPages: true,
+    key: 'g5_arabic_reading',
+    aliases: ['505', 'g5_ar_read', 'g5_arabic_reading', 'g5_reading', 'arabic_reading_g5'],
+    grammarMode: 'g5_ar_read',
+    examMode: 'g5_ar_read',
+    examBtnId: 'btnExamSubjectG5Read',
+    navBtnClass: 'g5read-btn',
+    curriculaTabId: 505,
+    curriculaTabClass: 'g5-reading',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'القراءة العربية - الخامس الابتدائي',
+    subject: 'القراءة العربية',
+    shortName: 'قراءة الخامس',
+    compactLabel: 'قراءة خ5',
+    navLabel: 'قراءة الخامس الابتدائي',
+    tabLabel: 'القراءة العربية',
+    quizLabel: 'القراءة العربية - الخامس الابتدائي',
+    quizOptionLabel: '📖 القراءة العربية - الخامس الابتدائي (220 سؤالاً)',
+    searchOptionLabel: '📖 قراءة الخامس الابتدائي',
+    studyOptionLabel: '📖 القراءة العربية (الخامس الابتدائي)',
+    libraryOptionLabel: '📖 كتاب القراءة العربية - الخامس الابتدائي (162 صفحة)',
+    auditName: 'القراءة العربية - الخامس الابتدائي',
+    auditShortName: 'قراءة الخامس',
+    flashcardsName: 'قراءة الخامس',
+    showcaseTitle: 'القراءة العربية - الصف الخامس الابتدائي',
+    bookName: 'كتاب القراءة العربية (الخامس الابتدائي)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب القراءة العربية',
+    grade: 'الخامس الابتدائي',
+    status: 'complete',
+    icon: '📖',
+    groupIcon: '📖',
+    diagramIcon: '📖',
+    quickBadge: '7 أقسام',
+    tabBadge: '7 أقسام',
+    quickSummary: '7 أقسام • 58 درساً • 162 صفحة',
+    gradeBadge: 'الصف الخامس الابتدائي • الطبعة السابعة عشرة 2025م',
+    metaBadge: '7 أقسام • 58 درساً • 162 ص • 37 لوحة SVG',
+    coverSrc: './book_images/g5/arabic_reading/page_1.webp',
+    fallbackCoverSrc: './icons/g5-arabic-reading-cover.svg',
+    coverAlt: 'غلاف كتاب القراءة العربية للصف الخامس الابتدائي',
+    coverPagesText: '162 صفحة',
+    colors: {
+      accent: '#be123c',
+      accentText: '#9f1239',
+      accentDark: '#881337',
+      soft: '#fff1f2',
+      border: '#fda4af',
+      tabBadgeBg: '#ffe4e6',
+      tabBadgeText: '#9f1239'
+    },
+    image_folder: 'g5/arabic_reading',
+    defaultBookPage: 5,
+    defaultBookType: 'student',
+    pagesCount: 162,
+    activityPagesCount: null,
+    actualDiskImages: 162,
+    description: 'المنهج الكامل للقراءة العربية للصف الخامس الابتدائي (الطبعة السابعة عشرة 1447هـ / 2025م): المدخل + 7 أقسام، 58 درساً، 162 صفحة WebP، 37 لوحة SVG، 30 مفهوماً ومهارة، تلميحات 100%، و220 سؤال فصل + 152 سؤال تدريب.',
+    showcaseDescription: 'منهاج تفاعلي متكامل للقراءة العربية للصف الخامس الابتدائي يشمل النصوص والقصص والمحفوظات وموضوعات المحادثة والتعبير الكتابي مع الضبط بالشكل، 30 مفهوماً ومهارة، 37 لوحة SVG، و5 نماذج امتحانات شاملة.',
+    scripts: ['curriculum_data_g5_arabic_reading.js'],
+    globalKey: 'G5_ARABIC_READING_CURRICULUM',
+    rulesKey: 'G5_ARABIC_READING_RULES',
+    examsGlobalKey: 'G5_ARABIC_READING_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_g5_arabic_reading.js',
+    diagramsGlobalKey: 'G5_ARABIC_READING_DIAGRAMS',
+    diagramsLabel: 'مخططات ولوحات القراءة العربية للخامس الابتدائي',
+    topicCardsKey: null,
+    metaChaptersCount: 8,
+    metaLessonsCount: 58,
+    metaRulesCount: 30,
+    metaQuizQuestionsCount: 220,
+    grammar: {
+      btnLabel: '📖 مفاهيم قراءة الخامس (30)',
+      switcherLabel: '📖 مفاهيم قراءة الخامس (30)',
+      cardBadge: '30 مفهوماً',
+      cardMeta: 'المهارات والمحفوظات والإملاء',
+      cardTitle: 'مفاهيم قراءة الخامس',
+      sectionTitle: '📖 بنك المفاهيم والمهارات — القراءة العربية للصف الخامس الابتدائي (30 مفهوماً)',
+      sectionSubtitle: 'ملخصات مركّزة للمهارات القرائية والمحفوظات والشخصيات والقواعد المضمّنة والإملاء.',
+      searchPlaceholder: 'ابحث في مفاهيم قراءة الخامس (مثلاً: الحجرات، الكندي، الزهاوي، الهمزة المتطرفة، الألف اللينة)...'
+    },
+    exams: {
+      btnLabel: '📖 قراءة الخامس (5 نماذج شاملة)',
+      switcherLabel: '📖 قراءة الخامس (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: '5 نماذج امتحانات + 220 سؤال فصل تفاعلي',
+      cardTitle: 'قراءة الخامس الابتدائي',
+      focusedTitle: '📖 مركز امتحانات قراءة الخامس الابتدائي',
+      modelsCount: 5
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '240+' }
+  },
+  {
     id: 506,
     gradeId: 'g5',
     hasScannedPages: true,
@@ -1660,6 +1759,7 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
     g5_math: 'G5_MATH',
     g5_english: 'G5_ENGLISH',
     g5_arabic_grammar: 'G5_ARABIC_GRAMMAR',
+    g5_arabic_reading: 'G5_ARABIC_READING',
     g5_islamic: 'G5_ISLAMIC'
   };
   const prefix = prefixMap[rawKey];
@@ -1673,10 +1773,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.12.0';
-const CURRENT_VERSION_LABEL = 'v8.12.0';
-const CURRENT_FEATURES_VERSION = '8.12.0';
-const SYSTEM_VERSION = 'v8.12.0';
+const CURRENT_VERSION = '8.13.0';
+const CURRENT_VERSION_LABEL = 'v8.13.0';
+const CURRENT_FEATURES_VERSION = '8.13.0';
+const SYSTEM_VERSION = 'v8.13.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

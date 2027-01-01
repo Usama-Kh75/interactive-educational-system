@@ -1223,6 +1223,20 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { label: 'الاختبارات التفاعلية', value: '118 سؤال فصل + 46 تدريباً' }
     ]
   },
+  505: {
+    actions: [
+      { icon: '🎯', label: 'المراجعات والحلول (7 أقسام)', action: 'open-reviews-modal', arg: 'g5_arabic_reading', title: 'عرض حلول تمرينات وحوارات قراءة الخامس الابتدائي' },
+      { icon: '🎨', label: 'أطلس المخططات (37 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_arabic_reading', title: 'فتح أطلس مخططات قراءة الخامس الابتدائي' },
+      { icon: '💡', label: 'المفاهيم والمهارات (30)', action: 'open-subject-grammar', arg: '505', arg2: 'g5_ar_read', title: 'فتح بنك مفاهيم ومهارات قراءة الخامس' },
+      { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '505', arg2: 'g5_ar_read', title: 'فتح امتحانات قراءة الخامس الابتدائي' }
+    ],
+    metrics: [
+      { label: 'الأقسام والدروس', value: '7 أقسام + المدخل • 58 درساً' },
+      { label: 'الكتاب', value: 'القراءة العربية 162 صفحة (طبعة 17)' },
+      { label: 'المخططات والمفاهيم', value: '37 لوحة SVG • 30 مفهوماً' },
+      { label: 'الاختبارات التفاعلية', value: '220 سؤال فصل + 152 تدريباً' }
+    ]
+  },
   506: {
     actions: [
       { icon: '🎯', label: 'المراجعات والحلول (5 وحدات)', action: 'open-reviews-modal', arg: 'g5_islamic', title: 'عرض حلول تمرينات وحدات إسلامية الخامس الابتدائي' },
@@ -1939,6 +1953,7 @@ window.DailyPlanManager = (() => {
     502: { chapterId: 50201, lessonId: 502011, lessonTitle: 'الدرس 1: الأعداد ضمن المليارات' },
     503: { chapterId: 50301, lessonId: 503011, lessonTitle: "Lesson 1: I'm from ..." },
     504: { chapterId: 50401, lessonId: 504011, lessonTitle: 'أقسام الفعل: الشرح والقاعدة والتمرين المحلول' },
+    505: { chapterId: 50501, lessonId: 505011, lessonTitle: 'من القرآن الكريم: سورة الحجرات (11–13)' },
     506: { chapterId: 50601, lessonId: 506011, lessonTitle: 'الدرس الأول: من سورة المُلك' }
   };
 
@@ -2229,7 +2244,7 @@ window.DailyPlanManager = (() => {
       if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
         preferredOrder.push(Number(appData.currentCurriculumId));
       }
-      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503, 504, 506].forEach((id) => preferredOrder.push(id));
+      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503, 504, 505, 506].forEach((id) => preferredOrder.push(id));
     }
 
     const gradeSubjectIds = new Set(getRegistrySubjects().map((s) => Number(s.id)));
