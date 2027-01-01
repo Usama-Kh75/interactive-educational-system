@@ -94,6 +94,12 @@ window.CurriculumLoader = (() => {
       src: 'js/grammar_lab.js',
       readyKey: '__GRAMMAR_LAB_MODULE_READY__',
       label: 'مختبر القواعد'
+    },
+    social_map: {
+      key: 'social_map',
+      src: 'js/social_map.js',
+      readyKey: '__SOCIAL_MAP_MODULE_READY__',
+      label: 'الخريطة التفاعلية'
     }
   };
 

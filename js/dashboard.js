@@ -1250,6 +1250,20 @@ const SUBJECT_SHOWCASE_EXTRAS = {
       { label: 'المخططات والمفاهيم', value: '30 لوحة SVG • 25 مفهوماً' },
       { label: 'الاختبارات التفاعلية', value: '132 سؤال فصل + 53 تدريباً' }
     ]
+  },
+  507: {
+    actions: [
+      { icon: '🎯', label: 'المراجعات والحلول (3 وحدات)', action: 'open-reviews-modal', arg: 'g5_social', title: 'عرض حلول أنشطة وأسئلة فصول اجتماعيات الخامس الابتدائي' },
+      { icon: '🎨', label: 'أطلس الخرائط والمخططات (35 لوحة)', action: 'open-diagrams-gallery', arg: 'g5_social', title: 'فتح أطلس خرائط ومخططات اجتماعيات الخامس الابتدائي' },
+      { icon: '💡', label: 'بنك المفاهيم (36)', action: 'open-subject-grammar', arg: '507', arg2: 'g5_social', title: 'فتح بنك مفاهيم اجتماعيات الخامس' },
+      { icon: '📝', label: 'الامتحانات (5 نماذج)', action: 'open-subject-exams', arg: '507', arg2: 'g5_social', title: 'فتح امتحانات اجتماعيات الخامس الابتدائي' }
+    ],
+    metrics: [
+      { label: 'الوحدات والدروس', value: '3 وحدات + المدخل • 34 درساً' },
+      { label: 'الكتاب', value: 'الاجتماعيات 104 صفحات (طبعة 12)' },
+      { label: 'الخرائط والمخططات', value: '6 خرائط تفاعلية • 35 لوحة SVG' },
+      { label: 'الاختبارات التفاعلية', value: '136 سؤال فصل + 136 تدريباً (7 أنماط)' }
+    ]
   }
 };
 
@@ -1954,7 +1968,8 @@ window.DailyPlanManager = (() => {
     503: { chapterId: 50301, lessonId: 503011, lessonTitle: "Lesson 1: I'm from ..." },
     504: { chapterId: 50401, lessonId: 504011, lessonTitle: 'أقسام الفعل: الشرح والقاعدة والتمرين المحلول' },
     505: { chapterId: 50501, lessonId: 505011, lessonTitle: 'من القرآن الكريم: سورة الحجرات (11–13)' },
-    506: { chapterId: 50601, lessonId: 506011, lessonTitle: 'الدرس الأول: من سورة المُلك' }
+    506: { chapterId: 50601, lessonId: 506011, lessonTitle: 'الدرس الأول: من سورة المُلك' },
+    507: { chapterId: 50701, lessonId: 507011, lessonTitle: 'موقع العراق والدول المجاورة وأهميته' }
   };
 
   function resolveStarterLessonFromCurriculum(currId, seed, fallbackId, fallbackTitle) {
@@ -2244,7 +2259,7 @@ window.DailyPlanManager = (() => {
       if (typeof appData !== 'undefined' && appData && appData.currentCurriculumId) {
         preferredOrder.push(Number(appData.currentCurriculumId));
       }
-      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503, 504, 505, 506].forEach((id) => preferredOrder.push(id));
+      [3, 7, 4, 8, 6, 9, 10, 11, 5, 501, 502, 503, 504, 505, 506, 507].forEach((id) => preferredOrder.push(id));
     }
 
     const gradeSubjectIds = new Set(getRegistrySubjects().map((s) => Number(s.id)));

@@ -670,6 +670,7 @@ function inferExamSubjectFromExamId(examId) {
   if (id.startsWith('g5_argram_')) return 'g5_ar_gram';
   if (id.startsWith('g5_read_')) return 'g5_ar_read';
   if (id.startsWith('g5_isl_')) return 'g5_islamic';
+  if (id.startsWith('g5_soc_')) return 'g5_social';
   if (id.startsWith('g5_en_')) return 'g5_en';
   if (id.startsWith('g5_math_')) return 'g5_math';
   if (id.startsWith('g5_sci_')) return 'g5_sci';

@@ -326,7 +326,8 @@ function runVerification() {
     503: ['G5_ENGLISH_CURRICULUM', w.G5_ENGLISH_CURRICULUM],
     504: ['G5_ARABIC_GRAMMAR_CURRICULUM', w.G5_ARABIC_GRAMMAR_CURRICULUM],
     505: ['G5_ARABIC_READING_CURRICULUM', w.G5_ARABIC_READING_CURRICULUM],
-    506: ['G5_ISLAMIC_CURRICULUM', w.G5_ISLAMIC_CURRICULUM]
+    506: ['G5_ISLAMIC_CURRICULUM', w.G5_ISLAMIC_CURRICULUM],
+    507: ['G5_SOCIAL_CURRICULUM', w.G5_SOCIAL_CURRICULUM]
   };
 
   const validChapters = new Map();
@@ -1015,7 +1016,8 @@ function runVerification() {
     'G5_ENGLISH_DIAGRAMS',
     'G5_ARABIC_GRAMMAR_DIAGRAMS',
     'G5_ARABIC_READING_DIAGRAMS',
-    'G5_ISLAMIC_DIAGRAMS'
+    'G5_ISLAMIC_DIAGRAMS',
+    'G5_SOCIAL_DIAGRAMS'
   ];
   // Grade 5 Primary Science pilot hints coverage check
   if (!w.G5_SCIENCE_EXERCISE_HINTS || typeof w.G5_SCIENCE_EXERCISE_HINTS !== 'object') {
@@ -1265,6 +1267,48 @@ function runVerification() {
         }
         if (!v || !v.hint?.trim() || !v.nextHint?.trim() || !v.focus?.trim()) {
           fail(`[Hints] G5_ISLAMIC_QUESTION_HINTS.${qk} missing hint/nextHint/focus`);
+        }
+      }
+    }
+  }
+  // Grade 5 Primary Social Studies hints coverage check (Intro + 7 Chapters / 34 Lessons)
+  if (!w.G5_SOCIAL_EXERCISE_HINTS || typeof w.G5_SOCIAL_EXERCISE_HINTS !== 'object') {
+    fail('[Hints] Missing G5_SOCIAL_EXERCISE_HINTS');
+  } else if (Array.isArray(w.G5_SOCIAL_CURRICULUM)) {
+    const g5SocExCounts = new Map();
+    for (const ch of w.G5_SOCIAL_CURRICULUM) {
+      for (const l of (ch.lessons || [])) {
+        for (const c of (l.chunks || [])) {
+          for (const ex of (c.exercises || [])) {
+            if (ex && ex.id) {
+              g5SocExCounts.set(ex.id, Array.isArray(ex.questions) ? ex.questions.length : 0);
+              if (!Object.prototype.hasOwnProperty.call(w.G5_SOCIAL_EXERCISE_HINTS, ex.id)) {
+                fail(`[Hints] G5_SOCIAL_EXERCISE_HINTS missing exercise: ${ex.id}`);
+              }
+            }
+          }
+        }
+      }
+    }
+    for (const [k, v] of Object.entries(w.G5_SOCIAL_EXERCISE_HINTS)) {
+      if (!g5SocExCounts.has(k)) fail(`[Hints] G5_SOCIAL_EXERCISE_HINTS unknown exercise id: ${k}`);
+      if (!v || !v.hint?.trim() || !v.nextHint?.trim() || !v.focus?.trim()) {
+        fail(`[Hints] G5_SOCIAL_EXERCISE_HINTS.${k} missing hint/nextHint/focus`);
+      }
+    }
+    if (w.G5_SOCIAL_QUESTION_HINTS && typeof w.G5_SOCIAL_QUESTION_HINTS === 'object') {
+      for (const [qk, v] of Object.entries(w.G5_SOCIAL_QUESTION_HINTS)) {
+        const m = qk.match(/^(.+):(\d+)$/);
+        if (!m || !g5SocExCounts.has(m[1])) {
+          fail(`[Hints] G5_SOCIAL_QUESTION_HINTS invalid key: ${qk}`);
+          continue;
+        }
+        const idx = Number(m[2]);
+        if (idx < 0 || idx >= g5SocExCounts.get(m[1])) {
+          fail(`[Hints] G5_SOCIAL_QUESTION_HINTS index out of range: ${qk}`);
+        }
+        if (!v || !v.hint?.trim() || !v.nextHint?.trim() || !v.focus?.trim()) {
+          fail(`[Hints] G5_SOCIAL_QUESTION_HINTS.${qk} missing hint/nextHint/focus`);
         }
       }
     }

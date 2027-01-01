@@ -424,6 +424,158 @@ function renderQuizQuestions() {
     const diffLabel = diffKey === 'easy' ? 'سهل' : (diffKey === 'hard' ? 'متقدم' : 'متوسط');
     const topicLabel = q.lessonTitle || q.topic || '';
     const pageNumLabel = escapeHtml(quizReference(q));
+    const qType = q.qType || 'mcq';
+    const typeLabelMap = {
+      tf: 'صح أو خطأ',
+      fill: 'أكمل الفراغ',
+      match: 'مطابقة',
+      order: 'ترتيب زمني',
+      map_pin: 'تحديد على الخريطة',
+      visual: 'تعرّف على الصورة'
+    };
+    const typeBadgeHtml = typeLabelMap[qType]
+      ? `<span class="quiz-type-pill type-${escapeForAttribute(qType)}">${typeLabelMap[qType]}</span>`
+      : '';
+
+    let answerUiHtml = '';
+    if (qType === 'tf') {
+      answerUiHtml = `
+        <div class="options-group quiz-tf-group">
+          ${q.options.map((opt, optIdx) => {
+            const isTrueOpt = /صحيح/.test(opt);
+            return `
+              <button type="button" class="quiz-option quiz-tf-btn ${isTrueOpt ? 'is-true' : 'is-false'}" id="opt-${q.id}-${optIdx}" data-action="select-quiz-answer" data-qid="${q.id}" data-opt-idx="${optIdx}" style="direction: ${textDir};">
+                ${fmtQuiz(opt)}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else if (qType === 'fill') {
+      answerUiHtml = `
+        <div class="quiz-fill-box" data-qid="${q.id}">
+          <div class="quiz-fill-row">
+            <input type="text" class="quiz-fill-input" id="fill-input-${q.id}" placeholder="اكتب الإجابة هنا..." autocomplete="off" dir="${textDir}">
+            <button type="button" class="btn btn-primary btn-sm" id="fill-check-${q.id}" data-qid="${q.id}">تحقّق</button>
+          </div>
+          <div class="quiz-fill-hint-wrap">
+            <button type="button" class="btn btn-ghost btn-sm" id="fill-toggle-opts-${q.id}">💡 أظهر خيارات مساعدة</button>
+          </div>
+          <div class="options-group quiz-fill-opts hidden" id="fill-opts-${q.id}">
+            ${q.options.map((opt, optIdx) => `
+              <button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}" data-action="select-quiz-answer" data-qid="${q.id}" data-opt-idx="${optIdx}" style="direction: ${textDir}; text-align: ${textAlign}; font-size: 0.86rem; font-weight: 600;">
+                <span style="display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: rgba(0,0,0,0.06); font-size: 0.72rem; font-weight: 800; margin-left: 0.5rem; margin-right: 0.5rem;">
+                  ${optionLetters[optIdx] || String.fromCharCode(65 + optIdx)}
+                </span>
+                ${fmtQuiz(opt)}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-widget-msg" id="fill-msg-${q.id}" aria-live="polite"></div>
+        </div>
+      `;
+    } else if (qType === 'match' && Array.isArray(q.pairs) && q.pairs.length >= 2) {
+      const rightPool = q.pairs.map((p) => p[1]).slice();
+      for (let i = rightPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rightPool[i], rightPool[j]] = [rightPool[j], rightPool[i]];
+      }
+      answerUiHtml = `
+        <div class="quiz-match-box" id="match-box-${q.id}">
+          <div class="quiz-match-rows">
+            ${q.pairs.map((pair, pi) => `
+              <div class="quiz-match-row" data-pair-idx="${pi}">
+                <span class="quiz-match-left">${escapeHtml(pair[0])}</span>
+                <span class="quiz-match-arrow">←</span>
+                <select class="quiz-match-select" data-pair-idx="${pi}" aria-label="${escapeForAttribute('اختر المطابقة لـ ' + pair[0])}">
+                  <option value="">-- اختر --</option>
+                  ${rightPool.map((rv) => `<option value="${escapeForAttribute(rv)}">${escapeHtml(rv)}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+          <div class="quiz-widget-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="match-check-${q.id}">تحقّق من المطابقة</button>
+            <span class="quiz-widget-msg" id="match-msg-${q.id}" aria-live="polite"></span>
+          </div>
+          <div class="options-group hidden" aria-hidden="true">
+            ${q.options.map((opt, optIdx) => `<button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}"></button>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (qType === 'order' && Array.isArray(q.sequence) && q.sequence.length >= 2) {
+      const initialOrder = q.sequence.map((txt, origIdx) => ({ txt, origIdx }));
+      for (let i = initialOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [initialOrder[i], initialOrder[j]] = [initialOrder[j], initialOrder[i]];
+      }
+      // Guarantee not already solved initially
+      if (initialOrder.every((it, k) => it.origIdx === k) && initialOrder.length >= 2) {
+        [initialOrder[0], initialOrder[1]] = [initialOrder[1], initialOrder[0]];
+      }
+      answerUiHtml = `
+        <div class="quiz-order-box" id="order-box-${q.id}">
+          <p class="quiz-order-tip">استخدم الأسهم لترتيب البطاقات من الأقدم/الأكبر إلى الأحدث/الأصغر:</p>
+          <ul class="quiz-order-list" id="order-list-${q.id}">
+            ${initialOrder.map((it) => `
+              <li class="quiz-order-item" data-orig="${it.origIdx}">
+                <span class="quiz-order-text">${escapeHtml(it.txt)}</span>
+                <span class="quiz-order-btns">
+                  <button type="button" class="quiz-order-move" data-dir="up" aria-label="تحريك لأعلى">▲</button>
+                  <button type="button" class="quiz-order-move" data-dir="down" aria-label="تحريك لأسفل">▼</button>
+                </span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="quiz-widget-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="order-check-${q.id}">تحقّق من الترتيب</button>
+            <span class="quiz-widget-msg" id="order-msg-${q.id}" aria-live="polite"></span>
+          </div>
+          <div class="options-group hidden" aria-hidden="true">
+            ${q.options.map((opt, optIdx) => `<button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}"></button>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (qType === 'map_pin' && q.mapSrc && Array.isArray(q.pins)) {
+      answerUiHtml = `
+        <div class="quiz-mappin-box" id="mappin-box-${q.id}">
+          <div class="quiz-mappin-stage" style="aspect-ratio: ${Number(q.w) || 800} / ${Number(q.h) || 600};">
+            <img src="${escapeForAttribute(q.mapSrc)}" alt="خريطة تحديد الموقع" loading="lazy" decoding="async" />
+            ${q.pins.map((pin) => `
+              <button type="button" class="quiz-mappin-dot" data-pin-label="${escapeForAttribute(pin.label)}" style="left:${Number(pin.x)}%; top:${Number(pin.y)}%;" aria-label="${escapeForAttribute('الموقع ' + pin.label)}">${escapeHtml(pin.label)}</button>
+            `).join('')}
+          </div>
+          <p class="quiz-order-tip">اضغط على الدبوس الصحيح على الخريطة أو اختر أحد الخيارات أدناه:</p>
+          <div class="options-group">
+            ${q.options.map((opt, optIdx) => `
+              <button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}" data-action="select-quiz-answer" data-qid="${q.id}" data-opt-idx="${optIdx}" style="direction: ${textDir}; text-align: ${textAlign}; font-size: 0.86rem; font-weight: 600;">
+                <span style="display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: rgba(0,0,0,0.06); font-size: 0.72rem; font-weight: 800; margin-left: 0.5rem; margin-right: 0.5rem;">
+                  ${optionLetters[optIdx] || String.fromCharCode(65 + optIdx)}
+                </span>
+                ${fmtQuiz(opt)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      const visualHtml = (qType === 'visual' && q.visualSrc)
+        ? `<div class="quiz-visual-media"><img src="${escapeForAttribute(q.visualSrc)}" alt="${escapeForAttribute(q.alt || 'صورة تعليمية')}" loading="lazy" decoding="async" /></div>`
+        : '';
+      answerUiHtml = `
+        ${visualHtml}
+        <div class="options-group">
+          ${q.options.map((opt, optIdx) => `
+            <button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}" data-action="select-quiz-answer" data-qid="${q.id}" data-opt-idx="${optIdx}" style="direction: ${textDir}; text-align: ${textAlign}; font-size: 0.88rem; font-weight: 600;">
+              <span style="display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: rgba(0,0,0,0.06); font-size: 0.72rem; font-weight: 800; margin-left: 0.5rem; margin-right: 0.5rem;">
+                ${optionLetters[optIdx] || String.fromCharCode(65 + optIdx)}
+              </span>
+              ${fmtQuiz(opt)}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
 
     qDiv.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.35rem;">
@@ -432,6 +584,7 @@ function renderQuizQuestions() {
             سؤال ${idx + 1} من ${currentQuizQuestions.length}
           </span>
           <span class="quiz-diff-pill diff-${diffKey}">${diffLabel}</span>
+          ${typeBadgeHtml}
           <span id="q-status-badge-${q.id}" style="font-size: 0.72rem; font-weight: 700; color: var(--slate-400);">لم يُجب بعد</span>
         </div>
         ${!isArabicText ? `
@@ -452,16 +605,7 @@ function renderQuizQuestions() {
         ${fmtQuiz(q.question)}
       </div>
 
-      <div class="options-group">
-        ${q.options.map((opt, optIdx) => `
-          <button type="button" class="quiz-option" id="opt-${q.id}-${optIdx}" data-action="select-quiz-answer" data-qid="${q.id}" data-opt-idx="${optIdx}" style="direction: ${textDir}; text-align: ${textAlign}; font-size: 0.88rem; font-weight: 600;">
-            <span style="display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: rgba(0,0,0,0.06); font-size: 0.72rem; font-weight: 800; margin-left: 0.5rem; margin-right: 0.5rem;">
-              ${optionLetters[optIdx] || String.fromCharCode(65 + optIdx)}
-            </span>
-            ${fmtQuiz(opt)}
-          </button>
-        `).join('')}
-      </div>
+      ${answerUiHtml}
 
       <div id="explanation-${q.id}" class="hidden" style="margin-top: 0.85rem; padding: 0.75rem 1rem; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.82rem; color: var(--slate-700); direction: ${textDir}; text-align: ${textAlign}; line-height: 1.65; box-shadow: var(--shadow-sm);">
         <strong style="color: var(--primary);">💡 التفسير والشرح النموذجي: </strong><span>${fmtQuiz(q.explanation || 'إجابة مبنية على كتاب وزارة التربية العراقية.')}</span>
@@ -488,9 +632,124 @@ function renderQuizQuestions() {
       </div>
     `;
     container.appendChild(qDiv);
+    wireRichQuizQuestion(qDiv, q);
   });
 
   renderQuestionJumpGrid();
+}
+
+// ربط التفاعلات الأصلية لأنماط الأسئلة الإضافية (أكمل الفراغ، المطابقة، الترتيب، تحديد موقع على الخريطة)
+function wireRichQuizQuestion(qDiv, q) {
+  const qType = q.qType || 'mcq';
+  const norm = (s) => (typeof normalizeArabicSearchText === 'function' ? normalizeArabicSearchText(s) : String(s || '').trim().toLowerCase());
+  const correctIdx = (q.correct !== undefined) ? q.correct : q.answer;
+  const firstWrongIdx = q.options.findIndex((_, i) => i !== correctIdx);
+
+  if (qType === 'fill') {
+    const inp = qDiv.querySelector(`#fill-input-${q.id}`);
+    const checkBtn = qDiv.querySelector(`#fill-check-${q.id}`);
+    const toggleBtn = qDiv.querySelector(`#fill-toggle-opts-${q.id}`);
+    const optsWrap = qDiv.querySelector(`#fill-opts-${q.id}`);
+    const msg = qDiv.querySelector(`#fill-msg-${q.id}`);
+    toggleBtn?.addEventListener('click', () => {
+      optsWrap?.classList.toggle('hidden');
+      toggleBtn.textContent = optsWrap?.classList.contains('hidden') ? '💡 أظهر خيارات مساعدة' : 'إخفاء الخيارات المساعدة';
+    });
+    const evaluate = () => {
+      if (quizSubmitted || !inp) return;
+      const val = norm(inp.value);
+      if (!val) {
+        if (msg) msg.textContent = 'اكتب إجابتك أولاً قبل التحقق.';
+        return;
+      }
+      const accepted = (Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length
+        ? q.acceptedAnswers
+        : [q.options[correctIdx]]).map(norm);
+      const ok = accepted.some((a) => a === val || (a.length >= 3 && val.includes(a)));
+      inp.classList.remove('is-ok', 'is-err');
+      inp.classList.add(ok ? 'is-ok' : 'is-err');
+      if (msg) {
+        msg.textContent = ok
+          ? `✔ أحسنت! الإجابة صحيحة: ${q.options[correctIdx]}`
+          : `✖ ليست مطابقة — الإجابة الصحيحة هي: ${q.options[correctIdx]}`;
+        msg.className = `quiz-widget-msg ${ok ? 'is-ok' : 'is-err'}`;
+      }
+      selectQuizAnswer(q.id, ok ? correctIdx : (firstWrongIdx >= 0 ? firstWrongIdx : 0));
+    };
+    checkBtn?.addEventListener('click', evaluate);
+    inp?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); evaluate(); } });
+  } else if (qType === 'match' && Array.isArray(q.pairs)) {
+    const checkBtn = qDiv.querySelector(`#match-check-${q.id}`);
+    const msg = qDiv.querySelector(`#match-msg-${q.id}`);
+    checkBtn?.addEventListener('click', () => {
+      if (quizSubmitted) return;
+      const selects = Array.from(qDiv.querySelectorAll('.quiz-match-select'));
+      if (selects.some((s) => !s.value)) {
+        if (msg) msg.textContent = 'اختر مطابقة لكل صف أولاً.';
+        return;
+      }
+      let okCount = 0;
+      selects.forEach((sel, idx) => {
+        const row = sel.closest('.quiz-match-row');
+        const isRowOk = sel.value === q.pairs[idx][1];
+        if (isRowOk) okCount++;
+        row?.classList.remove('is-ok', 'is-err');
+        row?.classList.add(isRowOk ? 'is-ok' : 'is-err');
+      });
+      const allOk = okCount === q.pairs.length;
+      if (msg) {
+        msg.textContent = allOk ? `✔ ممتاز! جميع المطابقات صحيحة (${okCount}/${q.pairs.length}).` : `✖ لديك ${okCount} من ${q.pairs.length} مطابقات صحيحة.`;
+        msg.className = `quiz-widget-msg ${allOk ? 'is-ok' : 'is-err'}`;
+      }
+      selectQuizAnswer(q.id, allOk ? correctIdx : (firstWrongIdx >= 0 ? firstWrongIdx : 0));
+    });
+  } else if (qType === 'order' && Array.isArray(q.sequence)) {
+    const list = qDiv.querySelector(`#order-list-${q.id}`);
+    const checkBtn = qDiv.querySelector(`#order-check-${q.id}`);
+    const msg = qDiv.querySelector(`#order-msg-${q.id}`);
+    list?.addEventListener('click', (e) => {
+      if (quizSubmitted) return;
+      const btn = e.target.closest('.quiz-order-move');
+      if (!btn) return;
+      const li = btn.closest('.quiz-order-item');
+      if (!li) return;
+      if (btn.dataset.dir === 'up' && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+      if (btn.dataset.dir === 'down' && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+    });
+    checkBtn?.addEventListener('click', () => {
+      if (quizSubmitted || !list) return;
+      const items = Array.from(list.querySelectorAll('.quiz-order-item'));
+      let allOk = true;
+      items.forEach((li, pos) => {
+        const isOk = Number(li.dataset.orig) === pos;
+        if (!isOk) allOk = false;
+        li.classList.remove('is-ok', 'is-err');
+        li.classList.add(isOk ? 'is-ok' : 'is-err');
+      });
+      if (msg) {
+        msg.textContent = allOk ? '✔ ترتيب صحيح تماماً!' : '✖ الترتيب غير صحيح — راجع التفسير النموذجي بالأسفل.';
+        msg.className = `quiz-widget-msg ${allOk ? 'is-ok' : 'is-err'}`;
+      }
+      selectQuizAnswer(q.id, allOk ? correctIdx : (firstWrongIdx >= 0 ? firstWrongIdx : 0));
+    });
+  } else if (qType === 'map_pin' && Array.isArray(q.pins)) {
+    const dots = Array.from(qDiv.querySelectorAll('.quiz-mappin-dot'));
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        if (quizSubmitted) return;
+        const lbl = dot.dataset.pinLabel || '';
+        const isCorrectPin = lbl === q.correctPinLabel;
+        dots.forEach((d) => {
+          d.classList.remove('is-selected', 'is-ok', 'is-err');
+          if (instantFeedbackMode && d.dataset.pinLabel === q.correctPinLabel) d.classList.add('is-ok');
+        });
+        dot.classList.add('is-selected', instantFeedbackMode ? (isCorrectPin ? 'is-ok' : 'is-err') : 'is-selected');
+        const matchedIdx = q.options.findIndex((opt) => opt.includes(`«${lbl}»`));
+        const chosenIdx = isCorrectPin ? correctIdx : (matchedIdx >= 0 ? matchedIdx : (firstWrongIdx >= 0 ? firstWrongIdx : 0));
+        selectQuizAnswer(q.id, chosenIdx);
+      });
+    });
+  }
 }
 
 // توليد شبكة أزرار القفز السريع بين الأسئلة (1 .. 10)

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" direction="rtl" role="img" aria-label="غلاف كتاب الاجتماعيات للصف الخامس الابتدائي">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="52%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="560" rx="22" fill="url(#bg)"/>
+  <rect x="16" y="16" width="388" height="528" rx="16" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-opacity="0.72"/>
+  <rect x="26" y="26" width="368" height="508" rx="12" fill="none" stroke="#ffedd5" stroke-width="1" stroke-opacity="0.38"/>
+
+  <!-- Decorative compass rose rings -->
+  <circle cx="210" cy="196" r="82" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="210" cy="196" r="62" fill="#fff7ed" stroke="url(#gold)" stroke-width="3"/>
+
+  <!-- Stylized Compass + Rivers Emblem -->
+  <g transform="translate(210,196)">
+    <polygon points="0,-44 10,-10 0,0 -10,-10" fill="#c2410c"/>
+    <polygon points="0,44 10,10 0,0 -10,10" fill="#7c2d12"/>
+    <polygon points="44,0 10,-10 0,0 10,10" fill="#ea580c"/>
+    <polygon points="-44,0 -10,-10 0,0 -10,10" fill="#9a3412"/>
+    <circle cx="0" cy="0" r="10" fill="#fbbf24" stroke="#7c2d12" stroke-width="2"/>
+    <path d="M-32 30 C-18 22 -8 24 0 30 C8 36 18 36 32 28" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <text x="0" y="-47" font-family="Cairo, Segoe UI, sans-serif" font-size="10" font-weight="900" fill="#7c2d12" text-anchor="middle">ش</text>
+  </g>
+
+  <text x="210" y="76" font-family="Cairo, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#ffedd5" text-anchor="middle">جمهورية العراق • وزارة التربية</text>
+  <rect x="115" y="90" width="190" height="2" rx="1" fill="url(#gold)"/>
+
+  <text x="210" y="330" font-family="Cairo, Segoe UI, sans-serif" font-size="40" font-weight="900" fill="#ffffff" text-anchor="middle">الاجتماعيات</text>
+  <text x="210" y="372" font-family="Cairo, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#fef08a" text-anchor="middle">للصف الخامس الابتدائي</text>
+
+  <rect x="66" y="398" width="288" height="38" rx="19" fill="#ffffff" fill-opacity="0.16" stroke="#fed7aa" stroke-width="1"/>
+  <text x="210" y="423" font-family="Cairo, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#fff7ed" text-anchor="middle">الطبعة الثانية عشرة • 104 صفحات • 3 وحدات</text>
+
+  <rect x="92" y="454" width="236" height="2" rx="1" fill="url(#gold)" opacity="0.65"/>
+  <text x="210" y="486" font-family="Cairo, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#fed7aa" text-anchor="middle">النظام التعليمي التفاعلي الشامل</text>
+  <text x="210" y="512" font-family="Cairo, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#fef08a" text-anchor="middle">إعداد المهندس أسامة خليل هاشم</text>
+</svg>

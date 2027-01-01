@@ -81,7 +81,8 @@ function resetAiChatForLesson(lesson) {
 
   const curr = (appData.curriculums || []).find(c => c.id === appData.currentCurriculumId) || {};
   const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
-  const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
+  const isG5Social = curr.id === 507;
+  const isSocial = !isG5Social && (curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع')));
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isG5ArabicGrammar = curr.id === 504;
@@ -94,7 +95,9 @@ function resetAiChatForLesson(lesson) {
 
   let greeting = '';
   const safeTitle = typeof escapeHtml === 'function' ? escapeHtml(lesson.title) : lesson.title;
-  if (isG5ArabicReading) {
+  if (isG5Social) {
+    greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🌍 (اجتماعيات الخامس الابتدائي). اسألني عن الخرائط، المحافظات، الأنهار، التضاريس، التاريخ، أو التربية الوطنية وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
+  } else if (isG5ArabicReading) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 📖 (قراءة الخامس الابتدائي). اسألني عن معنى مفردة أو بيت شعري أو أحداث قصة أو تدريب وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
   } else if (isG5Islamic) {
     greeting = `أهلاً بك في درس «<strong>${safeTitle}</strong>» 🕌 (إسلامية الخامس الابتدائي). اسألني عن معنى آية أو حديث أو حكم أو تمرين وسأشرحه لك مع رقم الصفحة والمخططات التوضيحية.`;
@@ -135,9 +138,10 @@ function updateSuggestedChips(lesson, chunks = null) {
   const isG5ArabicGrammar = curr.id === 504;
   const isG5ArabicReading = curr.id === 505;
   const isG5Islamic = curr.id === 506;
+  const isG5Social = curr.id === 507;
   const isBiology = curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
-  const isSocial = curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
+  const isSocial = !isG5Social && (curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع')));
   const isMath = curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isIslamic = !isG5Islamic && (curr.id === 6 || (curr.subject && curr.subject.includes('إسلام')));
@@ -145,7 +149,13 @@ function updateSuggestedChips(lesson, chunks = null) {
 
   let suggestions = [];
 
-  if (isG5ArabicReading) {
+  if (isG5Social) {
+    suggestions = [
+      `لخّص هذا الدرس «${lesson.title}»`,
+      'ما الدول المجاورة للعراق من الجهات الأربع؟',
+      'ما الأقسام التضاريسية الأربعة لسطح العراق؟'
+    ];
+  } else if (isG5ArabicReading) {
     suggestions = [
       `لخّص هذا الدرس «${lesson.title}»`,
       'ما المهارات الأربع في كتاب القراءة العربية؟',
@@ -2530,7 +2540,8 @@ function _generateLocalAnswerRaw(query, lessonId) {
   const isG5ArabicReading = currIdNum === 505 || curr.id === 505;
   const isBiology = currIdNum === 11 || curr.id === 11 || (curr.subject && curr.subject.includes('أحياء'));
   const isChemistry = currIdNum === 10 || curr.id === 10 || (curr.subject && curr.subject.includes('كيمياء'));
-  const isSocial = currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع'));
+  const isG5Social = currIdNum === 507 || curr.id === 507;
+  const isSocial = !isG5Social && (currIdNum === 9 || curr.id === 9 || (curr.subject && curr.subject.includes('اجتماع')));
   const isMath = currIdNum === 8 || curr.id === 8 || (curr.subject && curr.subject.includes('رياضيات'));
   const isPhysics = currIdNum === 7 || curr.id === 7 || (curr.subject && curr.subject.includes('فيزياء'));
   const isG5Islamic = currIdNum === 506 || curr.id === 506;
@@ -2798,6 +2809,137 @@ function _generateLocalAnswerRaw(query, lessonId) {
       const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : null;
       return {
         content: `📌 **${ck.heading || les.title} (إسلامية الخامس الابتدائي):**\n\n${ck.text || ''}`,
+        sources: [{ page: ck.page || 4, heading: les.title }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    return notFound();
+  }
+  if (isG5Social) {
+    const rules = Array.isArray(window.G5_SOCIAL_RULES) ? window.G5_SOCIAL_RULES : [];
+    const diags = Array.isArray(window.G5_SOCIAL_DIAGRAMS) ? window.G5_SOCIAL_DIAGRAMS : [];
+    const chapters = Array.isArray(window.G5_SOCIAL_CURRICULUM) ? window.G5_SOCIAL_CURRICULUM : [];
+    const askWords = new Set(['ما', 'ماذا', 'من', 'هو', 'هي', 'هل', 'كم', 'كيف', 'لماذا', 'متى', 'اين', 'معني', 'تعريف', 'اشرح', 'وضح', 'لخص', 'خلاصه', 'ملخص', 'اهم', 'اذكر', 'عدد', 'في', 'عن', 'على', 'الى', 'من', 'ان'].map((w) => normalizeArabicSearchText(w)));
+    const qTokens = normalizeArabicSearchText(String(query).replace(/[؟?!،,.:؛;()\[\]{}«»﴿﴾"'“”‘’]/g, ' ')).split(' ').filter((t) => t.length >= 2 && !askWords.has(t));
+    const pageOfRule = (r) => Number((`${r.title || ''} ${r.summary || ''} ${r.details || ''}`.match(/ص\s*(\d+)/) || [])[1]) || null;
+    const lessons = chapters.flatMap((ch) => ch.lessons || []);
+    const qNorm = normalizeArabicSearchText(query);
+    const notFound = () => TutorDirect.clarify('لم أجد في منهج الاجتماعيات للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو المحافظة أو النهر أو المدينة التاريخية أو المفهوم الذي تسأل عنه.');
+    const lessonByReference = () => {
+      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?)?(?=\s|$)/);
+      if (!ref) return null;
+      const ordinals = ['الاول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع'];
+      const word = ref[1] || '';
+      const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
+      const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
+      const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
+      if ((ordinal || word === 'الحادي') && new RegExp(`^(?:عشره?|و${tens})$`).test(ref[2] || '')) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      const isCurrent = (l) => Number(l.id) === Number(lessonId);
+      if (!ordinal) return lessons.find(isCurrent) || null;
+      const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
+      const idx = ordinals.indexOf(ordinal);
+      return (unit && unit.lessons && unit.lessons[idx]) ? unit.lessons[idx] : false;
+    };
+    const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
+      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) ? lessonByReference() : null);
+    if (askedLesson === false) return notFound();
+    const wantsSummary = Boolean(askedLesson && /(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm));
+    if (askedLesson && wantsSummary) {
+      const ck0 = (askedLesson.chunks || [])[0] || {};
+      const ownDiagIds = new Set((askedLesson.chunks || []).map((ck) => ck.diagram_id).filter(Boolean));
+      const diag = (askedLesson.chunks || []).map((ck) => ck.diagram_id && diags.find((d) => d.id === ck.diagram_id)).find(Boolean)
+        || diags.find((d) => ownDiagIds.has(d.id)) || null;
+      return {
+        content: `📌 **${askedLesson.title} (اجتماعيات الخامس الابتدائي):**\n\n• **الخلاصة:** ${askedLesson.summary || ''}\n\n${String(ck0.text || '').slice(0, 950)}`,
+        sources: [{ page: ck0.page || 4, heading: askedLesson.title }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    const matchedRule = (() => {
+      if (askedLesson) return null;
+      // تطابق صريح مع عنوان القاعدة أو تطابق كلمتين غير عامتين على الأقل
+      const genericSoc = new Set(['عراق', 'العراق', 'عراقي', 'وطن', 'الوطن', 'وطننا', 'ارض', 'قديم', 'قديمه', 'قديما', 'اربع', 'الاربع', 'جهات', 'الجهات']);
+      const qStems = [...g5Stems(query)];
+      const specStems = qStems.filter((w) => !genericSoc.has(w));
+      const directTitleRule = rules.find((r) => r.title && qNorm.includes(normalizeArabicSearchText(r.title)));
+      if (directTitleRule) return directTitleRule;
+      const cand = rules.filter((r) => {
+        const t = g5Stems(r.title);
+        const hits = specStems.filter((w) => t.has(w)).length;
+        return hits >= 2 || (specStems.length === 1 && hits === 1 && t.size <= 3);
+      });
+      return cand.length ? pickG5Rule(cand, query) : null;
+    })();
+    if (matchedRule) {
+      const rulePage = matchedRule.page || pageOfRule(matchedRule);
+      const ruleLesson = rulePage ? lessons.find((l) => (l.chunks || []).some((ck) => (ck.pages || [ck.page]).includes(rulePage))) : null;
+      const ruleChunk = ruleLesson ? (ruleLesson.chunks || []).find((ck) => ck.diagram_id) : null;
+      const diag = pickG5Rule(diags.filter((d) => d.category === matchedRule.category), query)
+        || (ruleChunk ? diags.find((d) => d.id === ruleChunk.diagram_id) || null : null)
+        || (ruleLesson ? diags.find((d) => Number(d.lessonId) === Number(ruleLesson.id)) || null : null);
+      const exTxt = (matchedRule.examples || []).map((e) => `• ${e.sentence} — ${e.parse}`).join('\n');
+      return {
+        content: `📌 **${matchedRule.title} (اجتماعيات الخامس الابتدائي):**\n\n• ${matchedRule.formula ? `${matchedRule.formula}\n• ` : ''}${matchedRule.summary || ''}\n${matchedRule.details || ''}${exTxt ? `\n\n${exTxt}` : ''}`,
+        sources: [{ page: rulePage || 4, heading: matchedRule.category || matchedRule.title }],
+        diagrams: diag ? [diag] : []
+      };
+    }
+    const found = lessons.flatMap((les) => (les.chunks || []).map((ck) => ({ les, ck })));
+    const hasAll = (text) => qTokens.length > 0 && qTokens.every((tok) => normalizeArabicSearchText(text).includes(tok));
+    const stopCore = new Set(['العراق', 'للعراق', 'عراق', 'وطننا', 'الجهات', 'الأربع', 'الأربعة', 'الثلاث', 'الثلاثة', 'جميع', 'بعض'].map((w) => normalizeArabicSearchText(w)));
+    const coreTokens = qTokens.filter((t) => !stopCore.has(t));
+    const toWordSet = (text) => {
+      const ws = new Set();
+      const parts = normalizeArabicSearchText(String(text || '').replace(/[^\u0600-\u06FF0-9a-zA-Z]+/g, ' ')).split(/\s+/).filter(Boolean);
+      for (const w of parts) {
+        ws.add(w);
+        if (w.length >= 4) {
+          const b = w.replace(/^(?:ال|وال|بال|كال|فال|لل)/, '');
+          if (b.length >= 3) ws.add(b);
+        }
+      }
+      return ws;
+    };
+    const tokenMatchedInWords = (tok, wordSet) => {
+      if (wordSet.has(tok)) return true;
+      const b1 = tok.replace(/^(?:ال|وال|بال|كال|فال|لل)/, '');
+      if (b1.length >= 3 && wordSet.has(b1)) return true;
+      const b2 = tok.replace(/^[وبفكل]/, '').replace(/^ال/, '');
+      if (b2.length >= 3 && wordSet.has(b2)) return true;
+      return false;
+    };
+    let bestChunkHit = null;
+    if (!askedLesson && coreTokens.length >= 1) {
+      let bestScore = 0;
+      const needed = coreTokens.length <= 2 ? coreTokens.length : Math.max(2, Math.ceil(coreTokens.length * 0.6));
+      for (const item of found) {
+        const headWords = toWordSet(`${item.ck.heading || ''} ${item.les.title || ''}`);
+        const allWords = toWordSet(`${item.ck.heading || ''} ${item.les.title || ''} ${item.ck.text || ''}`);
+        const headHits = coreTokens.filter((t) => tokenMatchedInWords(t, headWords)).length;
+        const uniqueHits = coreTokens.filter((t) => tokenMatchedInWords(t, allWords)).length;
+        const sc = headHits * 3 + uniqueHits;
+        if (uniqueHits >= needed && sc > bestScore) {
+          bestScore = sc;
+          bestChunkHit = item;
+        }
+      }
+    }
+    const hasAllWords = (text) => {
+      if (!qTokens.length) return false;
+      const ws = toWordSet(text);
+      return qTokens.every((t) => tokenMatchedInWords(t, ws));
+    };
+    const hit = (askedLesson && found.find(({ les }) => les === askedLesson))
+      || found.find(({ ck }) => hasAllWords(ck.heading || ''))
+      || found.find(({ les }) => hasAllWords(les.title || ''))
+      || found.find(({ ck }) => hasAllWords(`${ck.heading || ''} ${ck.text || ''}`))
+      || bestChunkHit;
+    if (hit) {
+      const { les, ck } = hit;
+      const diag = ck.diagram_id ? diags.find((d) => d.id === ck.diagram_id) : (diags.find((d) => Number(d.lessonId) === Number(les.id)) || null);
+      return {
+        content: `📌 **${ck.heading || les.title} (اجتماعيات الخامس الابتدائي):**\n\n${String(ck.text || '').slice(0, 1100)}`,
         sources: [{ page: ck.page || 4, heading: les.title }],
         diagrams: diag ? [diag] : []
       };
@@ -3458,6 +3600,7 @@ function getTutorRuleBankForSubject(subjectKey) {
     case 'islamic': return window.ISLAMIC_RULES || [];
     case 'g5_arabic_reading': return window.G5_ARABIC_READING_RULES || [];
     case 'g5_islamic': return window.G5_ISLAMIC_RULES || [];
+    case 'g5_social': return window.G5_SOCIAL_RULES || [];
     case 'social': return window.SOCIAL_RULES || [];
     default: return window.GRAMMAR_RULES || [];
   }
@@ -3530,6 +3673,9 @@ function detectCommonMistakeForTopic(subjectKey, text) {
   }
   if (subjectKey === 'islamic' || subjectKey === 'g5_islamic') {
     return 'احرص على التمييز بين حفظ النص القرآني أو الحديث الشريف بدقة وبين فهم معاني الكلمات والحكم المستنبط في السؤال.';
+  }
+  if (subjectKey === 'g5_social') {
+    return 'احرص على ربط كل معلومة بالخريطة ورقم الصفحة في كتاب الخامس، والتمييز بين الدول المجاورة والجهات الأربع، والأقسام التضاريسية ونسبها، والمدن التاريخية وحكامها.';
   }
   if (subjectKey === 'biology') {
     return 'انتبه لكتابة الاسم العلمي بصيغة التسمية الثنائية الصحيحة (الحرف الأول من الجنس كبيراً، والنوع صغيراً) والتمييز بين التراكيب المتشابهة في الممالك الخمس.';

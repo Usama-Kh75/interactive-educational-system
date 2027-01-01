@@ -1,4 +1,4 @@
-const CACHE_NAME = 'interactive-edu-pwa-v8.13.0';
+const CACHE_NAME = 'interactive-edu-pwa-v8.14.0';
 const DATA_CACHE_NAME = 'interactive-edu-pwa-data-v1';
 const IMAGES_CACHE_NAME = 'interactive-edu-pwa-images-v2';
 
@@ -32,6 +32,7 @@ const APP_SHELL_ASSETS = [
   './js/vocab_cards.js',
   './js/math_lab.js',
   './js/grammar_lab.js',
+  './js/social_map.js',
   './js/tutor_solver.js',
   './js/tutor.js',
   './js/grammar.js',
@@ -58,6 +59,7 @@ const APP_SHELL_ASSETS = [
   './icons/g5-arabic-grammar-cover.svg',
   './icons/g5-arabic-reading-cover.svg',
   './icons/g5-islamic-cover.svg',
+  './icons/g5-social-cover.svg',
   './book_images/atmosphere_classroom.webp',
   './book_images/atmosphere_library.webp',
   './book_images/atmosphere_exam.webp',
@@ -94,12 +96,14 @@ const CURRICULUM_DATA_ASSETS = [
   './curriculum_diagrams_g5_arabic_reading.js',
   './curriculum_data_g5_arabic_reading.js',
   './curriculum_diagrams_g5_islamic.js',
-  './curriculum_data_g5_islamic.js'
+  './curriculum_data_g5_islamic.js',
+  './curriculum_diagrams_g5_social.js',
+  './curriculum_data_g5_social.js'
 ];
 
 // BEGIN DATA_ASSET_REVISIONS (auto-synced by .github/scripts/verify.mjs --sync-sw-hashes)
 const DATA_ASSET_REVISIONS = Object.freeze({
-  './curriculum_chapter_quizzes.js': 'cef72b3c35ee',
+  './curriculum_chapter_quizzes.js': '4facefb8b793',
   './curriculum_data.js': '3df09d31bf9d',
   './curriculum_diagrams_english.js': 'dd701e4a7fa0',
   './curriculum_data_arabic.js': 'dce88c3d164f',
@@ -127,7 +131,9 @@ const DATA_ASSET_REVISIONS = Object.freeze({
   './curriculum_diagrams_g5_arabic_reading.js': '98e562b43a33',
   './curriculum_data_g5_arabic_reading.js': '84e69230b674',
   './curriculum_diagrams_g5_islamic.js': '0222d18d09ee',
-  './curriculum_data_g5_islamic.js': '5367ea5ca793'
+  './curriculum_data_g5_islamic.js': '5367ea5ca793',
+  './curriculum_diagrams_g5_social.js': '94a9982723f8',
+  './curriculum_data_g5_social.js': '9f93ea9a85b5'
 });
 // END DATA_ASSET_REVISIONS
 

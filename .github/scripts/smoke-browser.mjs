@@ -748,9 +748,9 @@ async function main(suite) {
       const hasEnglish = Array.isArray(window.CURRICULUM_DATA) && window.CURRICULUM_DATA.length > 0 && Boolean(window.ENGLISH_EXERCISE_HINTS);
 
       const quizzesLoaded = await window.CurriculumLoader.ensureQuizzesLoaded();
-      const hasQuizzes = Boolean(window.CHAPTER_QUIZZES && Object.keys(window.CHAPTER_QUIZZES).length === 15);
+      const hasQuizzes = Boolean(window.CHAPTER_QUIZZES && Object.keys(window.CHAPTER_QUIZZES).length === 16);
 
-      const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder', 'photo_sort', 'vocab_cards', 'math_lab', 'grammar_lab'];
+      const lazyKeys = ['interactive_anatomy', 'tutor', 'reports', 'flashcards', 'quiz_builder', 'photo_sort', 'vocab_cards', 'math_lab', 'grammar_lab', 'social_map'];
       const lazyResults = {};
       for (const key of lazyKeys) {
         lazyResults[key] = Boolean(await window.CurriculumLoader.ensureModuleLoaded(key));
@@ -774,7 +774,7 @@ async function main(suite) {
     assert(groupA.badgeText.includes(expectedVerLabel), `Header version badge "${groupA.badgeText}" missing ${expectedVerLabel}`);
     assert(groupA.noHorizontalOverflow, 'Desktop 1280x800 has horizontal overflow');
     assert(groupA.globalsReady.storage && groupA.globalsReady.security && groupA.globalsReady.loader, `Core globals missing: ${JSON.stringify(groupA.globalsReady)}`);
-    assert(groupA.globalsReady.registryCount === 15, `Expected 15 subjects in SUBJECT_REGISTRY, got ${groupA.globalsReady.registryCount}`);
+    assert(groupA.globalsReady.registryCount === 16, `Expected 16 subjects in SUBJECT_REGISTRY, got ${groupA.globalsReady.registryCount}`);
     assert(groupA.modalOpened && groupA.modalClosed, `What's New modal toggle failed: opened=${groupA.modalOpened}, closed=${groupA.modalClosed}`);
     assert(groupA.studyPortalFound, 'Study portal trigger button not found');
     assert(groupA.currLoaded && groupA.hasEnglish, 'English curriculum / hints failed to load');
@@ -1755,6 +1755,7 @@ async function main(suite) {
       const g5AgLoaded = await window.CurriculumLoader.ensureCurriculumLoaded(504, { includeDiagrams: true });
       const g5ReadLoaded = await window.CurriculumLoader.ensureCurriculumLoaded(505, { includeDiagrams: true });
       const g5IslLoaded = await window.CurriculumLoader.ensureCurriculumLoaded(506, { includeDiagrams: true });
+      const g5SocLoaded = await window.CurriculumLoader.ensureCurriculumLoaded(507, { includeDiagrams: true });
       await new Promise((r) => setTimeout(r, 150));
       const g5HasData = Array.isArray(window.G5_SCIENCE_CURRICULUM) && window.G5_SCIENCE_CURRICULUM.length === 11;
       const g5HasDiagrams = Array.isArray(window.G5_SCIENCE_DIAGRAMS) && window.G5_SCIENCE_DIAGRAMS.length === 16;
@@ -1768,6 +1769,8 @@ async function main(suite) {
       const g5ReadHasDiagrams = Array.isArray(window.G5_ARABIC_READING_DIAGRAMS) && window.G5_ARABIC_READING_DIAGRAMS.length === 37;
       const g5IslHasData = Array.isArray(window.G5_ISLAMIC_CURRICULUM) && window.G5_ISLAMIC_CURRICULUM.length === 6;
       const g5IslHasDiagrams = Array.isArray(window.G5_ISLAMIC_DIAGRAMS) && window.G5_ISLAMIC_DIAGRAMS.length === 30;
+      const g5SocHasData = Array.isArray(window.G5_SOCIAL_CURRICULUM) && window.G5_SOCIAL_CURRICULUM.length === 8;
+      const g5SocHasDiagrams = Array.isArray(window.G5_SOCIAL_DIAGRAMS) && window.G5_SOCIAL_DIAGRAMS.length === 35;
       const g5Reg = window.SubjectRegistry ? window.SubjectRegistry.getById(501) : null;
       const g5MathReg = window.SubjectRegistry ? window.SubjectRegistry.getById(502) : null;
       const g5EnReg = window.SubjectRegistry ? window.SubjectRegistry.getById(503) : null;
@@ -1776,6 +1779,8 @@ async function main(suite) {
       const g5ReadOk = Boolean(g5ReadReg && g5ReadReg.hasScannedPages === true && g5ReadReg.isArabic === false && g5ReadReg.isEnglish === false);
       const g5IslReg = window.SubjectRegistry ? window.SubjectRegistry.getById(506) : null;
       const g5IslOk = Boolean(g5IslReg && g5IslReg.hasScannedPages === true && g5IslReg.isArabic === false && g5IslReg.isEnglish === false);
+      const g5SocReg = window.SubjectRegistry ? window.SubjectRegistry.getById(507) : null;
+      const g5SocOk = Boolean(g5SocReg && g5SocReg.hasScannedPages === true && g5SocReg.isArabic === false && g5SocReg.isEnglish === false);
       const g5ScannedOk = Boolean(g5Reg && g5Reg.hasScannedPages === true);
       const g5MathDualOk = Boolean(g5MathReg && g5MathReg.hasScannedPages === true && typeof window.hasActivityBookCurriculum === 'function' && window.hasActivityBookCurriculum(502));
       const g5EnDualOk = Boolean(g5EnReg && g5EnReg.hasScannedPages === true && g5EnReg.isEnglish === true && typeof window.hasActivityBookCurriculum === 'function' && window.hasActivityBookCurriculum(503) && typeof window.isEnglishCurriculum === 'function' && window.isEnglishCurriculum(503));
@@ -1794,10 +1799,12 @@ async function main(suite) {
       const g5ReadPageHttpOk = g5ReadResp.ok;
       const g5IslResp = await fetch('./book_images/g5/islamic/page_4.webp');
       const g5IslPageHttpOk = g5IslResp.ok;
+      const g5SocResp = await fetch('./book_images/g5/social/page_4.webp');
+      const g5SocPageHttpOk = g5SocResp.ok;
       // v8.3.1: Verify GlobalSearch grade isolation & G5 Math Pretest page 79
       window.GlobalSearch.openModal('');
       const g5SearchOptVals = [...document.querySelectorAll('#globalSearchSubjectSelect option')].map(o => o.value);
-      const g5SearchIsolatedOpts = g5SearchOptVals.length === 7 && g5SearchOptVals.every(v => v === 'all' || Number(v) >= 500);
+      const g5SearchIsolatedOpts = g5SearchOptVals.length === 8 && g5SearchOptVals.every(v => v === 'all' || Number(v) >= 500);
       window.GlobalSearch.setSubjectFilter('502');
       window.GlobalSearch.applyQuery('79');
       await new Promise((r) => setTimeout(r, 120));
@@ -1819,7 +1826,7 @@ async function main(suite) {
       const g5Quiz = window.ReportManager.getProgressData().quizHistory.find((q) => q.title === 'Smoke G5 Quiz');
       const g8Quiz = window.ReportManager.getProgressData().quizHistory.find((q) => q.title === 'Smoke G8 Quiz');
       const swKeys = await caches.keys();
-      let g5AssetsCached = { cover: false, data: false, diagrams: false, mathCover: false, mathData: false, mathDiagrams: false, enCover: false, enData: false, enDiagrams: false, agCover: false, agData: false, agDiagrams: false, readCover: false, readData: false, readDiagrams: false, islCover: false, islData: false, islDiagrams: false };
+      let g5AssetsCached = { cover: false, data: false, diagrams: false, mathCover: false, mathData: false, mathDiagrams: false, enCover: false, enData: false, enDiagrams: false, agCover: false, agData: false, agDiagrams: false, readCover: false, readData: false, readDiagrams: false, islCover: false, islData: false, islDiagrams: false, socCover: false, socData: false, socDiagrams: false };
       for (const k of swKeys) {
         const c = await caches.open(k);
         if (await c.match('./icons/g5-science-cover.svg', { ignoreSearch: true })) g5AssetsCached.cover = true;
@@ -1840,6 +1847,9 @@ async function main(suite) {
         if (await c.match('./icons/g5-islamic-cover.svg', { ignoreSearch: true })) g5AssetsCached.islCover = true;
         if (await c.match('./curriculum_data_g5_islamic.js', { ignoreSearch: true })) g5AssetsCached.islData = true;
         if (await c.match('./curriculum_diagrams_g5_islamic.js', { ignoreSearch: true })) g5AssetsCached.islDiagrams = true;
+        if (await c.match('./icons/g5-social-cover.svg', { ignoreSearch: true })) g5AssetsCached.socCover = true;
+        if (await c.match('./curriculum_data_g5_social.js', { ignoreSearch: true })) g5AssetsCached.socData = true;
+        if (await c.match('./curriculum_diagrams_g5_social.js', { ignoreSearch: true })) g5AssetsCached.socDiagrams = true;
       }
       return {
         switchedToG5,
@@ -1883,6 +1893,11 @@ async function main(suite) {
         g5IslHasDiagrams,
         g5IslOk,
         g5IslPageHttpOk,
+        g5SocLoaded,
+        g5SocHasData,
+        g5SocHasDiagrams,
+        g5SocOk,
+        g5SocPageHttpOk,
         g5SearchIsolatedOpts,
         g5Search79HasPretest,
         g5SearchBlocksG8
@@ -1897,12 +1912,13 @@ async function main(suite) {
     assert(groupE.g5AgLoaded && groupE.g5AgHasData && groupE.g5AgHasDiagrams && groupE.g5AgOk && groupE.g5AgPageHttpOk, `G5 Arabic Grammar load check failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5ReadLoaded && groupE.g5ReadHasData && groupE.g5ReadHasDiagrams && groupE.g5ReadOk && groupE.g5ReadPageHttpOk, `G5 Arabic Reading load check failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5IslLoaded && groupE.g5IslHasData && groupE.g5IslHasDiagrams && groupE.g5IslOk && groupE.g5IslPageHttpOk, `G5 Islamic load check failed: ${JSON.stringify(groupE)}`);
+    assert(groupE.g5SocLoaded && groupE.g5SocHasData && groupE.g5SocHasDiagrams && groupE.g5SocOk && groupE.g5SocPageHttpOk, `G5 Social load check failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5ScannedOk && groupE.g5PageHttpOk, `G5 scanned book page check failed: ${JSON.stringify(groupE)}`);
-    assert(groupE.switchedBackToG8 && groupE.g8CurrAfter !== 501 && groupE.g8CurrAfter !== 502 && groupE.g8CurrAfter !== 503 && groupE.g8CurrAfter !== 504 && groupE.g8CurrAfter !== 505 && groupE.g8CurrAfter !== 506, `Return to G8 failed: ${JSON.stringify(groupE)}`);
+    assert(groupE.switchedBackToG8 && groupE.g8CurrAfter !== 501 && groupE.g8CurrAfter !== 502 && groupE.g8CurrAfter !== 503 && groupE.g8CurrAfter !== 504 && groupE.g8CurrAfter !== 505 && groupE.g8CurrAfter !== 506 && groupE.g8CurrAfter !== 507, `Return to G8 failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5GradeSaved === 'g5' && groupE.g8GradeSaved === 'g8', `Grade ID tagging failed: ${JSON.stringify(groupE)}`);
-    assert(groupE.g5SnapRows === 6 && groupE.g8SnapRows === 9, `Guardian subject row isolation failed: ${JSON.stringify(groupE)}`);
+    assert(groupE.g5SnapRows === 7 && groupE.g8SnapRows === 9, `Guardian subject row isolation failed: ${JSON.stringify(groupE)}`);
     assert(groupE.g5SnapQuizzes >= 1 && groupE.g8SnapQuizzes >= 1, `Guardian quiz count isolation failed: ${JSON.stringify(groupE)}`);
-    assert(groupE.g5AssetsCached.cover && groupE.g5AssetsCached.data && groupE.g5AssetsCached.diagrams && groupE.g5AssetsCached.mathCover && groupE.g5AssetsCached.mathData && groupE.g5AssetsCached.mathDiagrams && groupE.g5AssetsCached.enCover && groupE.g5AssetsCached.enData && groupE.g5AssetsCached.enDiagrams && groupE.g5AssetsCached.agCover && groupE.g5AssetsCached.agData && groupE.g5AssetsCached.agDiagrams && groupE.g5AssetsCached.readCover && groupE.g5AssetsCached.readData && groupE.g5AssetsCached.readDiagrams && groupE.g5AssetsCached.islCover && groupE.g5AssetsCached.islData && groupE.g5AssetsCached.islDiagrams, `G5 offline cache missing assets: ${JSON.stringify(groupE.g5AssetsCached)}`);
+    assert(groupE.g5AssetsCached.cover && groupE.g5AssetsCached.data && groupE.g5AssetsCached.diagrams && groupE.g5AssetsCached.mathCover && groupE.g5AssetsCached.mathData && groupE.g5AssetsCached.mathDiagrams && groupE.g5AssetsCached.enCover && groupE.g5AssetsCached.enData && groupE.g5AssetsCached.enDiagrams && groupE.g5AssetsCached.agCover && groupE.g5AssetsCached.agData && groupE.g5AssetsCached.agDiagrams && groupE.g5AssetsCached.readCover && groupE.g5AssetsCached.readData && groupE.g5AssetsCached.readDiagrams && groupE.g5AssetsCached.islCover && groupE.g5AssetsCached.islData && groupE.g5AssetsCached.islDiagrams && groupE.g5AssetsCached.socCover && groupE.g5AssetsCached.socData && groupE.g5AssetsCached.socDiagrams, `G5 offline cache missing assets: ${JSON.stringify(groupE.g5AssetsCached)}`);
     console.log('✓ Group E (Phase 10: g8 <-> g5 switching, data/report isolation, and G5 offline SW cache) passed');
 
     // Group F: الدرس خطوات وخطوة «أتقن» (390x844)

@@ -32,12 +32,12 @@ const GRADE_REGISTRY = Object.freeze([
     fullName: 'الصف الخامس الابتدائي',
     stageLabel: 'المرحلة الابتدائية',
     icon: '🌱',
-    statusBadge: '6 مواد مكتملة',
+    statusBadge: '7 مواد مكتملة',
     isPilot: false,
     defaultCurriculumId: 501,
     defaultGrammarMode: 'g5_sci',
     defaultExamMode: 'g5_sci',
-    description: 'توسعة الصف الخامس الابتدائي — كتب العلوم (200 ص) والرياضيات بكتابيه (198 + 54 ص) والإنجليزية بكتابيه (132 + 108 ص) وقواعد اللغة العربية (84 ص) والقراءة العربية (162 ص) والقرآن الكريم والتربية الإسلامية (96 ص) مكتملة 100% مع عزل كامل لنتائج الثاني المتوسط.',
+    description: 'توسعة الصف الخامس الابتدائي — كتب العلوم (200 ص) والرياضيات بكتابيه (198 + 54 ص) والإنجليزية بكتابيه (132 + 108 ص) وقواعد اللغة العربية (84 ص) والقراءة العربية (162 ص) والقرآن الكريم والتربية الإسلامية (96 ص) والاجتماعيات (104 ص) مكتملة 100% مع عزل كامل لنتائج الثاني المتوسط.',
     colors: {
       accent: '#059669',
       soft: '#ecfdf5',
@@ -1530,6 +1530,105 @@ const SUBJECT_REGISTRY = Object.freeze([
       modelsCount: 5
     },
     flashcards: { promptStyle: 'concept', approxCards: '150+' }
+  },
+  {
+    id: 507,
+    gradeId: 'g5',
+    hasScannedPages: true,
+    key: 'g5_social',
+    aliases: ['507', 'g5_soc', 'g5_social', 'social_g5'],
+    grammarMode: 'g5_social',
+    examMode: 'g5_social',
+    examBtnId: 'btnExamSubjectG5Soc',
+    navBtnClass: 'g5soc-btn',
+    curriculaTabId: 507,
+    curriculaTabClass: 'g5-social',
+    isPrimaryGroup: true,
+    isEnglish: false,
+    isArabic: false,
+    activePartNum: null,
+    isScientificFormula: false,
+    name: 'الاجتماعيات - الخامس الابتدائي',
+    subject: 'الاجتماعيات',
+    shortName: 'اجتماعيات الخامس',
+    compactLabel: 'اجتماعيات خ5',
+    navLabel: 'اجتماعيات الخامس الابتدائي',
+    tabLabel: 'الاجتماعيات',
+    quizLabel: 'الاجتماعيات - الخامس الابتدائي',
+    quizOptionLabel: '🗺️ الاجتماعيات - الخامس الابتدائي (136 سؤالاً)',
+    searchOptionLabel: '🗺️ اجتماعيات الخامس الابتدائي',
+    studyOptionLabel: '🗺️ الاجتماعيات (الخامس الابتدائي)',
+    libraryOptionLabel: '🗺️ كتاب الاجتماعيات - الخامس الابتدائي (104 صفحات)',
+    auditName: 'الاجتماعيات - الخامس الابتدائي',
+    auditShortName: 'اجتماعيات الخامس',
+    flashcardsName: 'اجتماعيات الخامس',
+    showcaseTitle: 'الاجتماعيات - الصف الخامس الابتدائي',
+    bookName: 'كتاب الاجتماعيات (الخامس الابتدائي)',
+    activityBookName: null,
+    studyBookLabel: 'كتاب الاجتماعيات',
+    grade: 'الخامس الابتدائي',
+    status: 'complete',
+    icon: '🗺️',
+    groupIcon: '🗺️',
+    diagramIcon: '🗺️',
+    quickBadge: '3 وحدات',
+    tabBadge: '3 وحدات',
+    quickSummary: '3 وحدات • 34 درساً • 104 صفحات',
+    gradeBadge: 'الصف الخامس الابتدائي • الطبعة الثانية عشرة 2025م',
+    metaBadge: '3 وحدات • 34 درساً • 104 ص • 35 لوحة SVG + 6 خرائط تفاعلية',
+    coverSrc: './book_images/g5/social/page_1.webp',
+    fallbackCoverSrc: './icons/g5-social-cover.svg',
+    coverAlt: 'غلاف كتاب الاجتماعيات للصف الخامس الابتدائي',
+    coverPagesText: '104 صفحات',
+    colors: {
+      accent: '#c2410c',
+      accentText: '#9a3412',
+      accentDark: '#7c2d12',
+      soft: '#fff7ed',
+      border: '#fdba74',
+      tabBadgeBg: '#ffedd5',
+      tabBadgeText: '#9a3412'
+    },
+    image_folder: 'g5/social',
+    defaultBookPage: 6,
+    defaultBookType: 'student',
+    pagesCount: 104,
+    activityPagesCount: null,
+    actualDiskImages: 104,
+    description: 'المنهج الكامل للاجتماعيات للصف الخامس الابتدائي (الطبعة الثانية عشرة 1447هـ / 2025م): المدخل + 3 وحدات، 34 درساً، 104 صفحات WebP، 35 لوحة SVG، 6 خرائط تفاعلية، 36 مفهوماً، تلميحات 100%، و272 سؤالاً متنوعاً (7 أنماط).',
+    showcaseDescription: 'منهاج تفاعلي متكامل للاجتماعيات للصف الخامس الابتدائي يشمل جغرافية وطننا العراق وتاريخه وحضاراته والتربية الوطنية، 6 خرائط تفاعلية صماء ومعلمّة، 35 لوحة SVG، 36 مفهوماً، و5 نماذج امتحانات شاملة.',
+    scripts: ['curriculum_data_g5_social.js'],
+    globalKey: 'G5_SOCIAL_CURRICULUM',
+    rulesKey: 'G5_SOCIAL_RULES',
+    examsGlobalKey: 'G5_SOCIAL_PAST_EXAMS',
+    diagramsScript: 'curriculum_diagrams_g5_social.js',
+    diagramsGlobalKey: 'G5_SOCIAL_DIAGRAMS',
+    diagramsLabel: 'خرائط ومخططات الاجتماعيات للخامس الابتدائي',
+    topicCardsKey: null,
+    metaChaptersCount: 8,
+    metaLessonsCount: 34,
+    metaRulesCount: 36,
+    metaQuizQuestionsCount: 136,
+    grammar: {
+      btnLabel: '🗺️ مفاهيم اجتماعيات الخامس (36)',
+      switcherLabel: '🗺️ مفاهيم اجتماعيات الخامس (36)',
+      cardBadge: '36 مفهوماً',
+      cardMeta: 'المصطلحات والمواقع والشخصيات',
+      cardTitle: 'مفاهيم اجتماعيات الخامس',
+      sectionTitle: '🗺️ بنك المفاهيم والمصطلحات — الاجتماعيات للصف الخامس الابتدائي (36 مفهوماً)',
+      sectionSubtitle: 'ملخصات مركّزة للمفاهيم الجغرافية والتاريخية والوطنية الواردة في الوحدات الثلاث مع أرقام الصفحات.',
+      searchPlaceholder: 'ابحث في مفاهيم اجتماعيات الخامس (مثلاً: السهل الرسوبي، حمورابي، سامراء، المستنصرية، أركان الدولة)...'
+    },
+    exams: {
+      btnLabel: '🗺️ اجتماعيات الخامس (5 نماذج شاملة)',
+      switcherLabel: '🗺️ اجتماعيات الخامس (5 نماذج)',
+      cardBadge: '5 نماذج',
+      cardMeta: '5 نماذج امتحانات + 272 سؤالاً تفاعلياً (7 أنماط)',
+      cardTitle: 'اجتماعيات الخامس الابتدائي',
+      focusedTitle: '🗺️ مركز امتحانات اجتماعيات الخامس الابتدائي',
+      modelsCount: 5
+    },
+    flashcards: { promptStyle: 'concept', approxCards: '220+' }
   }
 ]);
 
@@ -1760,7 +1859,8 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
     g5_english: 'G5_ENGLISH',
     g5_arabic_grammar: 'G5_ARABIC_GRAMMAR',
     g5_arabic_reading: 'G5_ARABIC_READING',
-    g5_islamic: 'G5_ISLAMIC'
+    g5_islamic: 'G5_ISLAMIC',
+    g5_social: 'G5_SOCIAL'
   };
   const prefix = prefixMap[rawKey];
   if (!prefix || typeof window === 'undefined') return null;
@@ -1773,10 +1873,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.13.0';
-const CURRENT_VERSION_LABEL = 'v8.13.0';
-const CURRENT_FEATURES_VERSION = '8.13.0';
-const SYSTEM_VERSION = 'v8.13.0';
+const CURRENT_VERSION = '8.14.0';
+const CURRENT_VERSION_LABEL = 'v8.14.0';
+const CURRENT_FEATURES_VERSION = '8.14.0';
+const SYSTEM_VERSION = 'v8.14.0';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';

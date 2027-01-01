@@ -1208,6 +1208,13 @@ window.ReportManager = (() => {
         if (gaps.length === 0) {
           gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتاب (${actualDiskImages} صورة WebP) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG.`);
         }
+      } else if (spec.id === 507) {
+        if (lessonsWithoutExercises > 0) {
+          gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في الاجتماعيات للخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
+        }
+        if (gaps.length === 0) {
+          gaps.push(`تغطية كاملة 100%؛ جميع الدروس الـ ${lessonsCount} تشتمل على تمارين تفاعلية وحلول نموذجية (${answeredQuestionsCount} سؤالاً عبر ${exerciseCardsCount} بطاقة)، وجميع صفحات الكتاب (${actualDiskImages} صورة WebP) مربوطة بمقاطعها مع ${diagramsCount} لوحة SVG و6 خرائط تفاعلية.`);
+        }
       } else if (spec.id === 501) {
         if (lessonsWithoutExercises > 0) {
           gaps.push(`${lessonsWithoutExercises} من ${lessonsCount} درساً في علوم الخامس الابتدائي بدون بطاقات تمارين تفاعلية داخلية.`);
@@ -1315,7 +1322,7 @@ window.ReportManager = (() => {
           status = 'ناقص ويحتاج استكمالاً';
           statusTone = 'danger';
         }
-      } else if (spec.id === 502 || spec.id === 503 || spec.id === 504 || spec.id === 505 || spec.id === 506) {
+      } else if (spec.id === 502 || spec.id === 503 || spec.id === 504 || spec.id === 505 || spec.id === 506 || spec.id === 507) {
         if (lessonsWithoutExercises === 0 && actualDiskImages >= spec.declaredPages && diagramsCount >= 16) {
           status = 'مكتمل وعالي';
           statusTone = 'success';
@@ -1470,6 +1477,7 @@ window.ReportManager = (() => {
     else if (cid === 504 && typeof window.getG5ArabicGrammarDiagramsForLesson === 'function') list = window.getG5ArabicGrammarDiagramsForLesson(lid);
     else if (cid === 505 && typeof window.getG5ArabicReadingDiagramsForLesson === 'function') list = window.getG5ArabicReadingDiagramsForLesson(lid);
     else if (cid === 506 && typeof window.getG5IslamicDiagramsForLesson === 'function') list = window.getG5IslamicDiagramsForLesson(lid);
+    else if (cid === 507 && typeof window.getG5SocialDiagramsForLesson === 'function') list = window.getG5SocialDiagramsForLesson(lid);
     return Array.isArray(list) ? list : [];
   }
 

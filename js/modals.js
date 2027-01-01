@@ -230,6 +230,40 @@ const REVIEW_MODAL_CONFIGS = {
     })),
     getCurriculum: () => window.G5_ARABIC_READING_CURRICULUM || []
   },
+  g5_social: {
+    key: 'g5_social',
+    currId: 507,
+    icon: '🗺️',
+    title: 'حلول أنشطة وأسئلة فصول الاجتماعيات — الخامس الابتدائي',
+    subtitle: 'الطبعة الثانية عشرة 2025م • 3 وحدات • 34 درساً • 104 صفحات • إعداد المهندس أسامة خليل هاشم',
+    mode: 'unit-exercises',
+    defaultItemId: 50701,
+    defaultSolutionsVisible: false,
+    bookOpenMode: 'page',
+    showChunkBookBtn: false,
+    usePhysicsMath: false,
+    itemTypeLabel: 'الفصل',
+    theme: {
+      primary: '#c2410c',
+      darkText: '#7c2d12',
+      accentText: '#9a3412',
+      lightBg: '#fff7ed',
+      softBg: '#ffedd5',
+      border: '#fdba74',
+      cardBorder: '#fdba74',
+      solBg: '#fff7ed',
+      solText: '#7c2d12',
+      gradient: 'linear-gradient(135deg, #c2410c, #9a3412)',
+      shadowRgba: 'rgba(194,65,12,0.28)'
+    },
+    getMetaList: () => (window.G5_SOCIAL_CHAPTER_REVIEWS || []).map(m => ({
+      ...m,
+      itemKey: m.unitId || m.chapterId,
+      chapterNum: m.chapterNum,
+      primaryLessonId: m.primaryLessonId
+    })),
+    getCurriculum: () => window.G5_SOCIAL_CURRICULUM || []
+  },
   g5_islamic: {
     key: 'g5_islamic',
     currId: 506,
@@ -1195,6 +1229,7 @@ function openG5EnglishReviewsModal(targetId = 50301) { return openChapterReviews
 function openG5ArabicGrammarReviewsModal(targetId = 50401) { return openChapterReviewsModal('g5_arabic_grammar', targetId); }
 function openG5ArabicReadingReviewsModal(targetId = 50501) { return openChapterReviewsModal('g5_arabic_reading', targetId); }
 function openG5IslamicReviewsModal(targetId = 50601) { return openChapterReviewsModal('g5_islamic', targetId); }
+function openG5SocialReviewsModal(targetId = 50701) { return openChapterReviewsModal('g5_social', targetId); }
 function closeBiologyReviewsModal() { closeChapterReviewsModal(); }
 function switchBiologyModalReviewChapter(id) { switchChapterReviewsItem(id); }
 function toggleAllBiologyModalSolutions() { toggleAllUnifiedReviewSolutions(); }
@@ -1560,6 +1595,19 @@ const DIAGRAM_MODAL_CONFIGS = (() => {
       categories: [['all', 'كل اللوحات (37)']],
       categoriesFromData: true
     },
+    g5_social: {
+      galleryIcon: '🗺️',
+      viewerIcon: '🗺️',
+      galleryTitle: 'أطلس خرائط ومخططات الاجتماعيات — الخامس الابتدائي',
+      gallerySubtitle: '35 لوحة ومخططاً متجهياً تغطي الجغرافية والتاريخ والحضارة والتربية الوطنية • إعداد المهندس أسامة خليل هاشم',
+      viewerDefaultTitle: 'خريطة/مخطط تعليمي — اجتماعيات الخامس الابتدائي',
+      viewerSubPrefix: 'الاجتماعيات للصف الخامس الابتدائي (طبعة 12 / 2025م) • إعداد المهندس أسامة خليل هاشم',
+      summaryLabel: '💡 خلاصة اللوحة:',
+      formulaIcon: '🗺️',
+      formulaLabel: 'الخلاصة المركزة:',
+      categories: [['all', 'كل اللوحات (35)']],
+      categoriesFromData: true
+    },
     g5_islamic: {
       galleryIcon: '🕌',
       viewerIcon: '🕌',
@@ -1694,7 +1742,7 @@ async function openDiagramViewerModal(subjectKey, diagId) {
   if (infoWrap) {
     const useMathFmt = isScientificFormulaCurriculum(cfg.currId) && typeof formatPhysicsMath === 'function';
     const fmtDiag = (s) => useMathFmt ? formatPhysicsMath(s) : s;
-    const isRtlForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'g5_islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
+    const isRtlForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'g5_islamic' || subjectKey === 'social' || subjectKey === 'g5_social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
       <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
         <strong>${cfg.summaryLabel}</strong> ${fmtDiag(diag.summary)}
@@ -1751,7 +1799,7 @@ function openCustomDiagramViewerModal(diag) {
 
   if (infoWrap) {
     const fmtDiag = (s) => (typeof formatPhysicsMath === 'function') ? formatPhysicsMath(s) : s;
-    const isRtlCustomForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'g5_islamic' || subjectKey === 'social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
+    const isRtlCustomForm = subjectKey !== 'english' && ((isScientificFormulaCurriculum(cfg.currId) && /^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/.test(diag.formula || '')) || subjectKey === 'arabic' || subjectKey === 'islamic' || subjectKey === 'g5_islamic' || subjectKey === 'social' || subjectKey === 'g5_social' || (/[\u0600-\u06FF]{2,}/.test(diag.formula || '') && !/[=→⇌]/.test(diag.formula || '')));
     infoWrap.innerHTML = `
       ${diag.summary ? `
         <div class="diagram-viewer-summary" style="background: #f0fdf4; border-right: 4px solid ${cfg.accentColor}; padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.84rem; color: #064e3b; margin-bottom: 0.5rem; line-height: 1.6;">
@@ -1995,6 +2043,8 @@ function openG5ArabicReadingDiagramModal(diagId) { return openDiagramViewerModal
 function openAllG5ArabicReadingDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_arabic_reading', filterCat); }
 function openG5IslamicDiagramModal(diagId) { return openDiagramViewerModal('g5_islamic', diagId); }
 function openAllG5IslamicDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_islamic', filterCat); }
+function openG5SocialDiagramModal(diagId) { return openDiagramViewerModal('g5_social', diagId); }
+function openAllG5SocialDiagramsGallery(filterCat) { return openDiagramsGalleryModal('g5_social', filterCat); }
 
 function openMathDiagramModal(diagId) { return openDiagramViewerModal('math', diagId); }
 function closeMathDiagramModal() { closeDiagramViewerModal(); }
