@@ -504,25 +504,260 @@
     }
     body.innerHTML = state.questions.map((q, i) => questionHtml(q, i)).join('')
       + '<div class="mastery-result" aria-live="polite"></div>';
+    wireMasteryWidgets(state, body);
     Object.keys(state.answers).forEach((i) => showAnswer(state, Number(i)));
     showResult(state);
   }
 
+  const masteryOrderMap = new Map();
+  let masteryOrderSeq = 0;
+
   function questionHtml(q, i) {
     const english = isEnglishCurriculum(ctx.currId) && !/[\u0600-\u06FF]/.test(q.question);
     const dir = english ? 'ltr' : 'rtl';
+    const qType = q.qType || 'mcq';
+    const visualHtml = (qType === 'visual' && q.visualSrc)
+      ? `<div class="quiz-visual-media"><img class="mastery-visual-img" src="${escapeForAttribute(q.visualSrc)}" alt="${escapeForAttribute(q.neutralAlt || 'صورة تعليمية توضيحية للسؤال')}" loading="lazy" decoding="async" /><div class="quiz-visual-error hidden" role="alert">⚠️ تعذّر تحميل الصورة.</div></div>`
+      : '';
+    if (qType === 'fill') {
+      return `
+        <fieldset class="mastery-q" dir="${dir}" data-q="${i}" data-qtype="fill">
+          <legend>${i + 1}. ${fmt(q.question)}</legend>
+          <div class="quiz-fill-row">
+            <input type="text" class="quiz-fill-input mastery-fill-input" placeholder="اكتب الإجابة هنا..." autocomplete="off" dir="${dir}" />
+            <button type="button" class="btn btn-primary btn-sm mastery-fill-check" data-q="${i}">تحقّق</button>
+          </div>
+          <div class="mastery-feedback" aria-live="polite"></div>
+        </fieldset>`;
+    }
+    if (qType === 'match' && Array.isArray(q.pairs) && q.pairs.length >= 2) {
+      const rightPool = q.pairs.map((p) => p[1]).slice();
+      for (let k = rightPool.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [rightPool[k], rightPool[j]] = [rightPool[j], rightPool[k]];
+      }
+      return `
+        <fieldset class="mastery-q" dir="${dir}" data-q="${i}" data-qtype="match">
+          <legend>${i + 1}. ${fmt(q.question)}</legend>
+          <div class="quiz-match-rows">
+            ${q.pairs.map((pair, pi) => `
+              <div class="quiz-match-row" data-pair-idx="${pi}">
+                <span class="quiz-match-left">${escapeHtml(pair[0])}</span>
+                <span class="quiz-match-arrow">←</span>
+                <select class="quiz-match-select mastery-match-select" data-pair-idx="${pi}" aria-label="${escapeForAttribute('اختر المطابقة لـ ' + pair[0])}">
+                  <option value="">-- اختر --</option>
+                  ${rightPool.map((rv) => `<option value="${escapeForAttribute(rv)}">${escapeHtml(rv)}</option>`).join('')}
+                </select>
+                <span class="quiz-match-row-note hidden" data-row-note="${pi}"></span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="quiz-widget-actions">
+            <button type="button" class="btn btn-primary btn-sm mastery-match-check" data-q="${i}">تحقّق من المطابقة</button>
+            <span class="quiz-widget-msg mastery-match-msg" aria-live="polite"></span>
+          </div>
+          <div class="mastery-feedback" aria-live="polite"></div>
+        </fieldset>`;
+    }
+    if (qType === 'order' && Array.isArray(q.sequence) && q.sequence.length >= 2) {
+      const items = q.sequence.map((txt, origIdx) => {
+        const token = `mord_${++masteryOrderSeq}_${Math.random().toString(36).slice(2, 6)}`;
+        masteryOrderMap.set(token, origIdx);
+        return { txt, origIdx, token };
+      });
+      for (let k = items.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [items[k], items[j]] = [items[j], items[k]];
+      }
+      if (items.every((it, pos) => it.origIdx === pos) && items.length >= 2) {
+        [items[0], items[1]] = [items[1], items[0]];
+      }
+      return `
+        <fieldset class="mastery-q" dir="${dir}" data-q="${i}" data-qtype="order">
+          <legend>${i + 1}. ${fmt(q.question)}</legend>
+          <p class="quiz-order-tip">استخدم الأسهم أو مفاتيح (↑ ↓) للترتيب الصحيح:</p>
+          <ul class="quiz-order-list mastery-order-list" role="listbox" aria-label="قائمة العناصر القابلة للترتيب">
+            ${items.map((it) => `
+              <li class="quiz-order-item" tabindex="0" data-token="${escapeForAttribute(it.token)}">
+                <span class="quiz-order-text">${escapeHtml(it.txt)}</span>
+                <span class="quiz-order-btns">
+                  <button type="button" class="quiz-order-move" data-dir="up" aria-label="تحريك لأعلى">▲</button>
+                  <button type="button" class="quiz-order-move" data-dir="down" aria-label="تحريك لأسفل">▼</button>
+                </span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="quiz-widget-actions">
+            <button type="button" class="btn btn-primary btn-sm mastery-order-check" data-q="${i}">تحقّق من الترتيب</button>
+          </div>
+          <div class="mastery-feedback" aria-live="polite"></div>
+        </fieldset>`;
+    }
+    if (qType === 'map_pin' && q.mapSrc && Array.isArray(q.pins)) {
+      const mapUrl = q.blankMapSrc || q.mapSrc;
+      return `
+        <fieldset class="mastery-q" dir="${dir}" data-q="${i}" data-qtype="map_pin">
+          <legend>${i + 1}. ${fmt(q.question)}</legend>
+          <div class="quiz-mappin-stage" dir="ltr" style="aspect-ratio: ${Number(q.w) || 800} / ${Number(q.h) || 600};">
+            <img src="${escapeForAttribute(mapUrl)}" alt="خريطة صماء لتحديد الموقع" loading="lazy" decoding="async" draggable="false" />
+            ${q.pins.map((pin) => {
+              const px = (pin.x !== null && pin.x !== undefined && pin.x !== '' && Number.isFinite(Number(pin.x))) ? Number(pin.x) : 50;
+              const py = (pin.y !== null && pin.y !== undefined && pin.y !== '' && Number.isFinite(Number(pin.y))) ? Number(pin.y) : 50;
+              return `<button type="button" class="quiz-mappin-dot mastery-pin-dot" data-q="${i}" data-pin-label="${escapeForAttribute(pin.label)}" style="left:${px}%; top:${py}%;" aria-label="${escapeForAttribute('الموقع ' + pin.label)}">${escapeHtml(pin.label)}</button>`;
+            }).join('')}
+          </div>
+          <div class="mastery-options">
+            ${q.options.map((option, j) => `
+              <button type="button" class="mastery-option" data-action="mastery-answer" data-q="${i}" data-opt="${j}">
+                <span class="mastery-mark" aria-hidden="true"></span><span>${fmt(option)}</span><span class="sr-only mastery-mark-text"></span>
+              </button>`).join('')}
+          </div>
+          <div class="mastery-feedback" aria-live="polite"></div>
+        </fieldset>`;
+    }
     return `
-      <fieldset class="mastery-q" dir="${dir}" data-q="${i}">
+      <fieldset class="mastery-q" dir="${dir}" data-q="${i}" data-qtype="${escapeForAttribute(qType)}">
         <legend>${i + 1}. ${fmt(q.question)}</legend>
+        ${visualHtml}
         ${english ? `<button type="button" class="mini-listen-btn" data-action="speak-snippet" data-text="${escapeForAttribute(q.question)}" data-lang="en">🔊 استمع للسؤال</button>` : ''}
         <div class="mastery-options">
-          ${q.options.map((option, j) => `
-            <button type="button" class="mastery-option" data-action="mastery-answer" data-q="${i}" data-opt="${j}">
+          ${q.options.map((option, j) => {
+            const tfKind = (qType === 'tf' && global.QuizGrader) ? global.QuizGrader.classifyTfOption(option) : '';
+            const tfCls = tfKind === 'true' ? ' is-true' : (tfKind === 'false' ? ' is-false' : '');
+            return `
+            <button type="button" class="mastery-option${tfCls}" data-action="mastery-answer" data-q="${i}" data-opt="${j}">
               <span class="mastery-mark" aria-hidden="true"></span><span>${fmt(option)}</span><span class="sr-only mastery-mark-text"></span>
-            </button>`).join('')}
+            </button>`;
+          }).join('')}
         </div>
         <div class="mastery-feedback" aria-live="polite"></div>
       </fieldset>`;
+  }
+
+  function wireMasteryWidgets(state, body) {
+    body.querySelectorAll('.mastery-visual-img').forEach((img) => {
+      const fail = () => {
+        img.classList.add('hidden');
+        img.parentElement?.querySelector('.quiz-visual-error')?.classList.remove('hidden');
+      };
+      img.addEventListener('error', fail);
+      if (img.complete && img.naturalWidth === 0) fail();
+    });
+    body.querySelectorAll('.mastery-fill-check').forEach((btn) => {
+      const i = Number(btn.dataset.q);
+      const q = state.questions[i];
+      const field = btn.closest('.mastery-q');
+      const inp = field?.querySelector('.mastery-fill-input');
+      const submitFill = () => {
+        if (!q || !inp || state.answers[i] !== undefined) return;
+        const graded = global.QuizGrader ? global.QuizGrader.gradeFill(inp.value, q) : { status: inp.value.trim() ? 'wrong' : 'unanswered', isCorrect: false };
+        if (graded.status === 'unanswered') return;
+        state.answers[i] = { type: 'fill', value: inp.value, isCorrect: graded.isCorrect };
+        inp.disabled = true;
+        btn.disabled = true;
+        inp.classList.add(graded.isCorrect ? 'is-ok' : 'is-err');
+        ctx.container.querySelector('.lesson-mastery-last').classList.add('hidden');
+        showAnswer(state, i);
+        maybeFinishRound(state);
+      };
+      btn.addEventListener('click', submitFill);
+      inp?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitFill(); } });
+    });
+    body.querySelectorAll('.mastery-match-check').forEach((btn) => {
+      const i = Number(btn.dataset.q);
+      const q = state.questions[i];
+      const field = btn.closest('.mastery-q');
+      const msg = field?.querySelector('.mastery-match-msg');
+      btn.addEventListener('click', () => {
+        if (!q || !field || state.answers[i] !== undefined) return;
+        const selects = Array.from(field.querySelectorAll('.mastery-match-select'));
+        const vals = selects.map((s) => s.value || '');
+        const graded = global.QuizGrader ? global.QuizGrader.gradeMatch(vals, q.pairs) : { status: 'incomplete', isCorrect: false, rowResults: [] };
+        if (graded.status === 'unanswered' || graded.status === 'incomplete') {
+          if (msg) msg.textContent = 'اختر مطابقة لكل صف أولاً.';
+          return;
+        }
+        if (msg) msg.textContent = '';
+        state.answers[i] = { type: 'match', values: vals, isCorrect: graded.isCorrect, rowResults: graded.rowResults };
+        btn.disabled = true;
+        selects.forEach((sel, pi) => {
+          sel.disabled = true;
+          const row = sel.closest('.quiz-match-row');
+          const okRow = Boolean(graded.rowResults[pi]);
+          row?.classList.add(okRow ? 'is-ok' : 'is-err');
+          const note = row?.querySelector(`[data-row-note="${pi}"]`);
+          if (note) { note.classList.toggle('hidden', okRow); note.textContent = okRow ? '' : `الصواب: ${q.pairs[pi][1]}`; }
+        });
+        ctx.container.querySelector('.lesson-mastery-last').classList.add('hidden');
+        showAnswer(state, i);
+        maybeFinishRound(state);
+      });
+    });
+    body.querySelectorAll('.mastery-order-list').forEach((list) => {
+      const moveLi = (li, dir) => {
+        const field = list.closest('.mastery-q');
+        const i = Number(field?.dataset.q);
+        if (!li || state.answers[i] !== undefined) return;
+        if (dir === 'up' && li.previousElementSibling) { list.insertBefore(li, li.previousElementSibling); li.focus?.(); }
+        if (dir === 'down' && li.nextElementSibling) { list.insertBefore(li.nextElementSibling, li); li.focus?.(); }
+      };
+      list.addEventListener('click', (e) => {
+        const b = e.target.closest('.quiz-order-move');
+        if (b) moveLi(b.closest('.quiz-order-item'), b.dataset.dir);
+      });
+      list.addEventListener('keydown', (e) => {
+        const li = e.target.closest?.('.quiz-order-item');
+        if (!li) return;
+        if (e.key === 'ArrowUp') { e.preventDefault(); moveLi(li, 'up'); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); moveLi(li, 'down'); }
+      });
+    });
+    body.querySelectorAll('.mastery-order-check').forEach((btn) => {
+      const i = Number(btn.dataset.q);
+      const q = state.questions[i];
+      const field = btn.closest('.mastery-q');
+      const list = field?.querySelector('.mastery-order-list');
+      btn.addEventListener('click', () => {
+        if (!q || !list || state.answers[i] !== undefined) return;
+        const items = Array.from(list.querySelectorAll('.quiz-order-item'));
+        const indices = items.map((li) => masteryOrderMap.get(li.dataset.token));
+        const texts = items.map((li) => (li.querySelector('.quiz-order-text')?.textContent || '').trim());
+        const graded = global.QuizGrader ? global.QuizGrader.gradeOrder(indices, q.sequence) : { isCorrect: false, itemResults: [] };
+        state.answers[i] = { type: 'order', texts, isCorrect: graded.isCorrect, itemResults: graded.itemResults };
+        btn.disabled = true;
+        items.forEach((li, pos) => li.classList.add(graded.itemResults[pos] ? 'is-ok' : 'is-err'));
+        list.querySelectorAll('.quiz-order-move').forEach((b) => { b.disabled = true; });
+        ctx.container.querySelector('.lesson-mastery-last').classList.add('hidden');
+        showAnswer(state, i);
+        maybeFinishRound(state);
+      });
+    });
+    body.querySelectorAll('.mastery-pin-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const i = Number(dot.dataset.q);
+        const q = state.questions[i];
+        if (!q || state.answers[i] !== undefined) return;
+        const lbl = dot.dataset.pinLabel || '';
+        const matchedIdx = q.options.findIndex((opt) => opt.includes(`«${lbl}»`));
+        const chosenIdx = matchedIdx >= 0 ? matchedIdx : (lbl === q.correctPinLabel ? q.correct : -1);
+        answer(i, chosenIdx);
+      });
+    });
+  }
+
+  function isAnswerCorrect(q, ans) {
+    if (ans && typeof ans === 'object' && (ans.type === 'fill' || ans.type === 'match' || ans.type === 'order')) {
+      return Boolean(ans.isCorrect);
+    }
+    return ans === q.correct;
+  }
+
+  function maybeFinishRound(state) {
+    if (Object.keys(state.answers).length === state.questions.length) {
+      const m = { score: score(state), total: state.questions.length, at: new Date().toISOString() };
+      updateRecord(ctx.currId, ctx.lesson.id, lastStep(), (rec) => ({ ...rec, m }));
+      showResult(state);
+    }
   }
 
   function sourceBox(q) {
@@ -553,7 +788,18 @@
   function showAnswer(state, i) {
     const q = state.questions[i];
     const chosen = state.answers[i];
+    const isRight = isAnswerCorrect(q, chosen);
     const field = ctx.container.querySelector(`.mastery-q[data-q="${i}"]`);
+    if (q.qType === 'visual' && q.alt) {
+      const img = field.querySelector('.mastery-visual-img');
+      if (img) img.alt = q.alt;
+    }
+    if (q.qType === 'map_pin') {
+      field.querySelectorAll('.mastery-pin-dot').forEach((d) => {
+        d.disabled = true;
+        d.classList.toggle('is-ok', d.dataset.pinLabel === q.correctPinLabel);
+      });
+    }
     field.querySelectorAll('.mastery-option').forEach((button) => {
       const j = Number(button.dataset.opt);
       button.setAttribute('aria-disabled', 'true');
@@ -564,10 +810,15 @@
       button.querySelector('.mastery-mark').textContent = right ? '✓' : (wrong ? '✗' : '');
       button.querySelector('.mastery-mark-text').textContent = right ? ' (الإجابة الصحيحة)' : (wrong ? ' (إجابتك، وهي خاطئة)' : '');
     });
-    const isRight = chosen === q.correct;
+    const extraDetail = (chosen && typeof chosen === 'object' && chosen.type === 'fill')
+      ? `<p><b>إجابتك:</b> ${escapeHtml(chosen.value)} · <b>الصواب:</b> ${escapeHtml(q.options[q.correct])}</p>`
+      : ((chosen && typeof chosen === 'object' && chosen.type === 'order')
+        ? `<p><b>ترتيبك:</b> ${escapeHtml((chosen.texts || []).join(' ← '))}<br><b>الترتيب النموذجي:</b> ${escapeHtml((q.sequence || []).join(' ← '))}</p>`
+        : '');
     field.querySelector('.mastery-feedback').innerHTML = `
       <div class="mastery-explanation">
         <strong>${isRight ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}</strong>
+        ${extraDetail}
         <p><b>💡 الشرح: </b>${fmt(q.explanation || 'إجابة مبنية على كتاب وزارة التربية العراقية.')}</p>
         ${diagramHtml(q)}
         <div class="mastery-actions">
@@ -578,7 +829,7 @@
   }
 
   function score(state) {
-    return state.questions.filter((q, i) => state.answers[i] === q.correct).length;
+    return state.questions.filter((q, i) => isAnswerCorrect(q, state.answers[i])).length;
   }
 
   function showResult(state) {
@@ -597,11 +848,7 @@
     state.answers[i] = Number(optionIndex);
     ctx.container.querySelector('.lesson-mastery-last').classList.add('hidden');
     showAnswer(state, i);
-    if (Object.keys(state.answers).length === state.questions.length) {
-      const m = { score: score(state), total: state.questions.length, at: new Date().toISOString() };
-      updateRecord(ctx.currId, ctx.lesson.id, lastStep(), (rec) => ({ ...rec, m }));
-      showResult(state);
-    }
+    maybeFinishRound(state);
   }
 
   function again() {

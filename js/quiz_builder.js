@@ -507,6 +507,7 @@ window.CustomQuizBuilder = (() => {
           const src = bq.source || 'practice';
           const correctIdx = bq.correct ?? bq.answer;
           pool.level1.push({
+            ...bq,
             id: Number(bq.id) || stableQuestionId(cId, les.id, src, bq.question),
             question: bq.question,
             options: [...bq.options],
@@ -931,7 +932,10 @@ window.CustomQuizBuilder = (() => {
     if (els.timedHint) {
       if (state.mode === 'timed') {
         const mins = Math.max(5, Math.ceil(Math.max(1, state.count) * 1.5));
-        els.timedHint.textContent = `سيتم تفعيل مؤقت تنازلي تلقائي (${mins} دقيقة) وإخفاء التصحيح حتى التسليم.`;
+        els.timedHint.textContent = `سيتم تفعيل مؤقت تنازلي تلقائي (${mins} دقيقة) وإيقاف وقفل التصحيح الفوري حتى التسليم.`;
+        els.timedHint.classList.remove('hidden');
+      } else if (state.mode === 'exam') {
+        els.timedHint.textContent = 'سيتم إخفاء التصحيح والتفسيرات والألوان حتى تضغط زر تسليم الاختبار.';
         els.timedHint.classList.remove('hidden');
       } else {
         els.timedHint.classList.add('hidden');
@@ -1036,7 +1040,7 @@ window.CustomQuizBuilder = (() => {
   }
 
   function setMode(mode) {
-    state.mode = mode === 'timed' ? 'timed' : 'instant';
+    state.mode = ['instant', 'exam', 'timed'].includes(mode) ? mode : 'instant';
     renderBuilderModalUI();
   }
 

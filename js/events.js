@@ -486,6 +486,7 @@
     'print-interactive-quiz': () => callGlobal('printInteractiveQuiz'),
     'submit-quiz': () => callGlobal('submitQuiz'),
     'select-quiz-answer': (el) => callGlobal('selectQuizAnswer', Number(el.dataset.qid), Number(el.dataset.optIdx)),
+    'zoom-quiz-visual': (el) => callGlobal('openQuizVisualZoom', Number(el.dataset.qid)),
     'open-lesson-for-review': (el) => callGlobal('openLessonForReview', Number(el.dataset.currId), numOrRaw(el.dataset.lessonId)),
 
     // --- منشئ الاختبار المخصص ---
@@ -645,6 +646,10 @@
     'report-set-include-solutions': (el) => {
       const rm = safeObj('ReportManager');
       if (rm && typeof rm.setIncludeLessonSolutions === 'function') rm.setIncludeLessonSolutions(Boolean(el.checked));
+    },
+    'report-toggle-quiz-review': (el) => {
+      const rm = safeObj('ReportManager');
+      if (rm && typeof rm.toggleQuizReview === 'function') rm.toggleQuizReview(el.dataset.arg);
     },
     'report-guardian-week': (el) => {
       const rm = safeObj('ReportManager');

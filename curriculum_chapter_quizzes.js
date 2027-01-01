@@ -52785,40 +52785,41 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "id": 55700007,
           "page": 7,
           "question": "اضغط على موقع الخليج العربي (المنفذ البحري الوحيد للعراق) في الخريطة:",
-          "explanation": "يطل العراق على الخليج العربي من جهة الجنوب عبر محافظة البصرة (ص 7).",
+          "explanation": "يطل العراق على الخليج العربي من جهة الجنوب عبر محافظة البصرة (ص 7). الدبوس «ج» في الخليج العربي، و«أ» في تركيا، و«ب» في سوريا، و«د» في البحر الأحمر.",
           "difficulty": "medium",
           "topic": "الخريطة",
           "qType": "map_pin",
           "options": [
-            "الدبوس «ج» عند الخليج العربي جنوباً",
-            "الدبوس «أ» شمال العراق",
-            "الدبوس «ب» غرب العراق",
-            "الدبوس «د» البحر الأحمر"
+            "الموقع «ج»",
+            "الموقع «أ»",
+            "الموقع «ب»",
+            "الموقع «د»"
           ],
           "correct": 0,
           "mapSrc": "./book_images/g5/social/fig/map_arab_world.webp",
+          "blankMapSrc": "./book_images/g5/social/fig/map_arab_world_blank.webp",
           "w": 960,
           "h": 500,
           "pins": [
             {
               "label": "أ",
-              "x": 64,
-              "y": 8
+              "x": 62,
+              "y": 9
             },
             {
               "label": "ب",
-              "x": 65,
+              "x": 66,
               "y": 16
             },
             {
               "label": "ج",
-              "x": 80,
-              "y": 36
+              "x": 79,
+              "y": 34
             },
             {
               "label": "د",
-              "x": 65,
-              "y": 42
+              "x": 66,
+              "y": 45
             }
           ],
           "correctPin": 2,
@@ -52882,40 +52883,41 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "id": 55700011,
           "page": 8,
           "question": "حدد موقع محافظة البصرة (منفذ العراق على الخليج العربي) على الخريطة:",
-          "explanation": "تقع محافظة البصرة في أقصى جنوب العراق وتطل على الخليج العربي (ص 8).",
+          "explanation": "تقع محافظة البصرة في أقصى جنوب العراق وتطل على الخليج العربي (ص 8). الدبوس «د» البصرة، و«أ» دهوك، و«ب» الأنبار، و«ج» بغداد.",
           "difficulty": "medium",
           "topic": "الخريطة الإدارية",
           "qType": "map_pin",
           "options": [
-            "الدبوس «أ» شمال العراق",
-            "الدبوس «ب» غرب العراق",
-            "الدبوس «د» أقصى الجنوب",
-            "الدبوس «ج» وسط العراق"
+            "الموقع «أ»",
+            "الموقع «ب»",
+            "الموقع «د»",
+            "الموقع «ج»"
           ],
           "correct": 2,
           "mapSrc": "./book_images/g5/social/fig/map_governorates.webp",
-          "w": 607,
-          "h": 675,
+          "blankMapSrc": "./book_images/g5/social/fig/map_blank_gov_colored.webp",
+          "w": 605,
+          "h": 618,
           "pins": [
             {
               "label": "أ",
-              "x": 45,
-              "y": 15
+              "x": 46,
+              "y": 8
             },
             {
               "label": "ب",
-              "x": 37,
-              "y": 49
+              "x": 31,
+              "y": 46
             },
             {
               "label": "ج",
-              "x": 56,
-              "y": 51
+              "x": 57,
+              "y": 48
             },
             {
               "label": "د",
-              "x": 83,
-              "y": 75
+              "x": 85,
+              "y": 79
             }
           ],
           "correctPin": 3,
@@ -53245,6 +53247,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 0,
           "visualSrc": "./book_images/g5/social/fig/fig_landforms.webp",
           "alt": "أشكال التضاريس ص 25",
+          "neutralAlt": "لوحة توضيحية من الكتاب المدرسي (ص 25)",
           "lessonId": 507022,
           "source": "bank"
         },
@@ -53322,18 +53325,19 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "id": 55700032,
           "page": 28,
           "question": "اضغط على موقع إقليم المناخ الصحراوي الحار في خريطة الأقاليم المناخية:",
-          "explanation": "يغطي المناخ الصحراوي الحار معظم وسط وجنوب وغرب العراق (خريطة 11 ص 28).",
+          "explanation": "يغطي المناخ الصحراوي الحار معظم وسط وجنوب وغرب العراق (خريطة 11 ص 28). الدبوس «ج» في الإقليم الصحراوي، و«أ» البحر المتوسط، و«ب» شبه الصحراوي، و«د» خارج حدود العراق غرباً.",
           "difficulty": "medium",
           "topic": "خريطة المناخ",
           "qType": "map_pin",
           "options": [
-            "الدبوس «أ» أقصى شمال العراق",
-            "الدبوس «ب» المنطقة المتموجة",
-            "الدبوس «ج» وسط وغرب وجنوب العراق",
-            "الدبوس «د» فوق تركيا"
+            "الموقع «أ»",
+            "الموقع «ب»",
+            "الموقع «ج»",
+            "الموقع «د»"
           ],
           "correct": 2,
           "mapSrc": "./book_images/g5/social/fig/map_climate.webp",
+          "blankMapSrc": "./book_images/g5/social/fig/map_climate_blank.webp",
           "w": 732,
           "h": 712,
           "pins": [
@@ -53344,18 +53348,18 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
             },
             {
               "label": "ب",
-              "x": 50,
-              "y": 19
+              "x": 51,
+              "y": 16
             },
             {
               "label": "ج",
-              "x": 46,
-              "y": 52
+              "x": 38,
+              "y": 54
             },
             {
               "label": "د",
-              "x": 25,
-              "y": 8
+              "x": 22,
+              "y": 16
             }
           ],
           "correctPin": 2,
@@ -53483,18 +53487,19 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "id": 55700039,
           "page": 32,
           "question": "اضغط على موقع التقاء دجلة والفرات (شط العرب عند القرنة) في الخريطة:",
-          "explanation": "يقع شط العرب في أقصى الجنوب الشرقي عند البصرة (خريطة 13 ص 31).",
+          "explanation": "يقع شط العرب في أقصى الجنوب الشرقي عند القرنة شمال البصرة (خريطة 13 ص 31). الدبوس «د» شط العرب، و«أ» مدخل دجلة، و«ب» مدخل الفرات، و«ج» بحيرة الثرثار.",
           "difficulty": "medium",
           "topic": "خريطة الأنهار",
           "qType": "map_pin",
           "options": [
-            "الدبوس «أ» مدخل دجلة شمالاً",
-            "الدبوس «د» جنوب شرق العراق قرب البصرة",
-            "الدبوس «ب» مدخل الفرات غرباً",
-            "الدبوس «ج» بحيرة الثرثار"
+            "الموقع «أ»",
+            "الموقع «د»",
+            "الموقع «ب»",
+            "الموقع «ج»"
           ],
           "correct": 1,
           "mapSrc": "./book_images/g5/social/fig/map_water.webp",
+          "blankMapSrc": "./book_images/g5/social/fig/map_water_blank.webp",
           "w": 701,
           "h": 742,
           "pins": [
@@ -53964,18 +53969,19 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "id": 55700063,
           "page": 42,
           "question": "اضغط على موقع مدينة أور (بلاد سومر في جنوب العراق) على الخريطة:",
-          "explanation": "تقع مدينة أور السومرية في أقصى جنوب بلاد الرافدين (خريطة ص 42).",
+          "explanation": "تقع مدينة أور السومرية في أقصى جنوب بلاد الرافدين (خريطة ص 42). الدبوس «د» أور، و«أ» نينوى، و«ب» آشور، و«ج» بابل.",
           "difficulty": "medium",
           "topic": "خريطة بلاد الرافدين",
           "qType": "map_pin",
           "options": [
-            "الدبوس «أ» نينوى شمالاً",
-            "الدبوس «ب» آشور",
-            "الدبوس «ج» بابل وسطاً",
-            "الدبوس «د» جنوب شرق الخريطة"
+            "الموقع «أ»",
+            "الموقع «ب»",
+            "الموقع «ج»",
+            "الموقع «د»"
           ],
           "correct": 3,
           "mapSrc": "./book_images/g5/social/fig/map_mesopotamia.webp",
+          "blankMapSrc": "./book_images/g5/social/fig/map_mesopotamia_blank.webp",
           "w": 844,
           "h": 611,
           "pins": [
@@ -54097,6 +54103,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 3,
           "visualSrc": "./book_images/g5/social/fig/fig_cuneiform.webp",
           "alt": "الرقم الطينية ص 45",
+          "neutralAlt": "صورة أثرية من الكتاب المدرسي (ص 45)",
           "lessonId": 507042,
           "source": "bank"
         },
@@ -54158,6 +54165,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 3,
           "visualSrc": "./book_images/g5/social/fig/fig_hammurabi.webp",
           "alt": "مسلة حمورابي ص 47",
+          "neutralAlt": "صورة معلم أثري من الكتاب المدرسي (ص 47)",
           "lessonId": 507043,
           "source": "bank"
         },
@@ -54254,6 +54262,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 0,
           "visualSrc": "./book_images/g5/social/fig/fig_ziggurat.webp",
           "alt": "زقورة أور ص 49",
+          "neutralAlt": "صورة معلم أثري من الكتاب المدرسي (ص 49)",
           "lessonId": 507044,
           "source": "bank"
         },
@@ -54413,6 +54422,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 0,
           "visualSrc": "./book_images/g5/social/fig/fig_kufic_script.webp",
           "alt": "الخط الكوفي ص 55",
+          "neutralAlt": "نموذج خط عربي من الكتاب المدرسي (ص 55)",
           "lessonId": 507051,
           "source": "bank"
         },
@@ -54550,6 +54560,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 1,
           "visualSrc": "./book_images/g5/social/fig/fig_malwiya.webp",
           "alt": "المئذنة الملوية ص 61",
+          "neutralAlt": "صورة معلم معماري من الكتاب المدرسي (ص 61)",
           "lessonId": 507053,
           "source": "bank"
         },
@@ -54730,6 +54741,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 2,
           "visualSrc": "./book_images/g5/social/fig/fig_mustansiriya.webp",
           "alt": "المدرسة المستنصرية ص 66",
+          "neutralAlt": "صورة صرح علمي تاريخي من الكتاب المدرسي (ص 66)",
           "lessonId": 507061,
           "source": "bank"
         },
@@ -54887,6 +54899,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 2,
           "visualSrc": "./book_images/g5/social/fig/fig_astrolabe.webp",
           "alt": "الإسطرلاب ص 72",
+          "neutralAlt": "صورة آلة فلكية تاريخية من الكتاب المدرسي (ص 72)",
           "lessonId": 507063,
           "source": "bank"
         },
@@ -54947,6 +54960,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 1,
           "visualSrc": "./book_images/g5/social/fig/fig_freedom_monument.webp",
           "alt": "نصب الحرية ص 77",
+          "neutralAlt": "صورة نصب تذكاري من الكتاب المدرسي (ص 77)",
           "lessonId": 507064,
           "source": "bank"
         },
@@ -55199,6 +55213,7 @@ if (typeof window !== 'undefined' && window.CHAPTER_QUIZZES) {
           "correct": 1,
           "visualSrc": "./book_images/g5/social/fig/fig_iraq_flag.webp",
           "alt": "علم العراق ص 86",
+          "neutralAlt": "صورة رمز وطني من الكتاب المدرسي (ص 86)",
           "lessonId": 507072,
           "source": "bank"
         },

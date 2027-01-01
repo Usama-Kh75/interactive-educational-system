@@ -4785,3 +4785,331 @@ body.dark-mode .quiz-order-move,
   .quiz-match-arrow { display: none; }
   .smap-pin-label { font-size: 0.58rem; padding: 1px 3px; }
 }
+
+/* =========================================================================
+   تحسينات الصيانة v8.14.1: أوضاع الاختبار، الأنماط السبعة، الخرائط الصماء وملء الشاشة
+   إعداد المهندس أسامة خليل هاشم
+   ========================================================================= */
+.quiz-session-notice {
+  margin: 0.5rem 0 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.quiz-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: #e0f2fe;
+  color: #075985;
+  border: 1px solid #7dd3fc;
+}
+.quiz-answer-compare {
+  margin-top: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #1e293b;
+}
+.quiz-match-row-note {
+  grid-column: 1 / -1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #b91c1c;
+  padding-top: 0.2rem;
+}
+.quiz-order-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  color: #64748b;
+  cursor: grab;
+  user-select: none;
+  font-weight: 900;
+}
+.quiz-order-item.is-dragging {
+  opacity: 0.55;
+  border-style: dashed;
+  border-color: #2563eb;
+}
+.quiz-widget-msg.is-warn { color: #b45309; }
+.quiz-visual-actions {
+  margin-top: 0.45rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.quiz-visual-error {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px dashed #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.quiz-visual-zoom-box {
+  width: min(96vw, 960px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+}
+.quiz-visual-zoom-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 800;
+  color: #0f172a;
+}
+.quiz-visual-zoom-body {
+  padding: 0.75rem;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8fafc;
+}
+.quiz-visual-zoom-body img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+.report-quiz-review-box {
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+.report-quiz-review-item {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.report-quiz-review-item:last-child { border-bottom: none; }
+
+/* أوضاع الخريطة الصماء والتدريب والمراجعة وملء الشاشة */
+.smap-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+.smap-mode-tab {
+  border: 1px solid #fdba74;
+  background: #ffffff;
+  color: #7c2d12;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 34px;
+}
+.smap-mode-tab.is-active {
+  background: #c2410c;
+  color: #ffffff;
+  border-color: #9a3412;
+}
+.smap-mode-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.social-map-viewport.is-zoomed { cursor: grab; }
+.social-map-viewport.is-dragging { cursor: grabbing; }
+.social-map-widget.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  margin: 0;
+  border-radius: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+}
+.social-map-widget.is-fullscreen .social-map-viewport {
+  flex: 1 1 auto;
+  max-height: none;
+  min-height: 55vh;
+}
+body.smap-fullscreen-open { overflow: hidden; }
+.smap-pin.is-stagger-up .smap-pin-label { transform: translateY(-105%); }
+.smap-pin.is-stagger-down .smap-pin-label { transform: translateY(105%); }
+.smap-pin.is-label-left { flex-direction: row-reverse; }
+.smap-pin.is-review-missed .smap-pin-dot { background: #dc2626 !important; }
+.smap-pin.is-muted { opacity: 0.45; }
+.smap-pin:focus-visible,
+.quiz-mappin-dot:focus-visible,
+.smap-btn:focus-visible,
+.smap-mode-tab:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+.smap-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+.smap-review-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.smap-review-row.is-ok { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.smap-review-row.is-err { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+.smap-review-row.is-focused { box-shadow: 0 0 0 2px #2563eb; }
+.quiz-mappin-stage { direction: ltr; }
+.quiz-mappin-dot {
+  min-width: 32px;
+  min-height: 32px;
+}
+@media (max-width: 640px) {
+  .quiz-mappin-dot {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    font-size: 0.72rem;
+  }
+  .quiz-mappin-dot::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+  .smap-pin-dot {
+    width: 15px;
+    height: 15px;
+    border-width: 1.5px;
+    font-size: 0.56rem;
+  }
+  .smap-pin.is-active .smap-pin-dot {
+    transform: scale(1.18);
+  }
+  .smap-pin {
+    padding: 7px;
+    min-width: 30px;
+    min-height: 30px;
+    justify-content: center;
+  }
+  .smap-review-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .smap-review-picked {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+  }
+}
+
+/* الوضع الليلي لإضافات v8.14.1 */
+body.dark-mode .quiz-session-notice,
+[data-theme="dark"] .quiz-session-notice {
+  background: #172554;
+  border-color: #3b82f6;
+  color: #dbeafe;
+}
+body.dark-mode .quiz-mode-chip,
+[data-theme="dark"] .quiz-mode-chip {
+  background: #0c4a6e;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+body.dark-mode .quiz-answer-compare,
+body.dark-mode .report-quiz-review-box,
+[data-theme="dark"] .quiz-answer-compare,
+[data-theme="dark"] .report-quiz-review-box {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+body.dark-mode .quiz-visual-error,
+[data-theme="dark"] .quiz-visual-error {
+  background: #451a03;
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+body.dark-mode .quiz-visual-zoom-box,
+body.dark-mode .quiz-visual-zoom-head,
+body.dark-mode .quiz-visual-zoom-body,
+[data-theme="dark"] .quiz-visual-zoom-box,
+[data-theme="dark"] .quiz-visual-zoom-head,
+[data-theme="dark"] .quiz-visual-zoom-body {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f8fafc;
+}
+body.dark-mode .smap-mode-tab,
+[data-theme="dark"] .smap-mode-tab {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f8fafc;
+}
+body.dark-mode .smap-mode-tab.is-active,
+[data-theme="dark"] .smap-mode-tab.is-active {
+  background: #c2410c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+body.dark-mode .smap-review-row,
+[data-theme="dark"] .smap-review-row {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+body.dark-mode .smap-review-row.is-ok,
+[data-theme="dark"] .smap-review-row.is-ok {
+  background: #052e16;
+  border-color: #22c55e;
+  color: #bbf7d0;
+}
+body.dark-mode .smap-review-row.is-err,
+[data-theme="dark"] .smap-review-row.is-err {
+  background: #450a0a;
+  border-color: #ef4444;
+  color: #fecaca;
+}
+body.dark-mode .social-map-viewport,
+[data-theme="dark"] .social-map-viewport {
+  background: #0f172a;
+  border-color: #9a3412;
+}
+body.dark-mode .social-map-quiz-bar,
+[data-theme="dark"] .social-map-quiz-bar {
+  background: #042f2e;
+  border-color: #14b8a6;
+  color: #ccfbf1;
+}

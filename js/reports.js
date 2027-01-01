@@ -61,6 +61,7 @@ window.ReportManager = (() => {
   let guardianWeekOffset = 0; // 0 = الأسبوع الحالي (آخر 7 أيام) | 1 = الأسبوع السابق (8–14 يوماً)
   let guardianSubjectFilter = 'all';
   let guardianHideIdentity = false;
+  let expandedQuizReviewId = null;
   let lastAuditResult = null;
   let auditLoading = false;
   let printSafetyTimer = null;
@@ -1692,19 +1693,47 @@ window.ReportManager = (() => {
                 <th>الدرجة</th>
                 <th>النسبة</th>
                 <th>التاريخ</th>
+                <th>التفاصيل</th>
               </tr>
             </thead>
             <tbody>
-              ${gradeQuizHistory.slice(0, 25).map((q, idx) => `
-                <tr>
-                  <td>${idx + 1}</td>
-                  <td>${getEscaped(q.subjectName)}</td>
-                  <td>${getEscaped(q.title)}</td>
-                  <td><strong>${q.score} / ${q.total}</strong></td>
-                  <td><span class="report-pill ${q.pct >= 75 ? 'ok' : (q.pct >= 50 ? 'warn' : 'bad')}">${q.pct}%</span></td>
-                  <td>${getEscaped(formatDateAr(q.date))}</td>
-                </tr>
-              `).join('')}
+              ${gradeQuizHistory.slice(0, 25).map((q, idx) => {
+                const hasDetails = Array.isArray(q.responses) && q.responses.length > 0;
+                const isOpen = expandedQuizReviewId !== null && String(expandedQuizReviewId) === String(q.id);
+                const statusMap = {
+                  first_attempt_correct: '✓ صحيحة (المحاولة الأولى)',
+                  wrong: '✗ خاطئة',
+                  corrected_after_reveal: '↺ صُحّحت بعد كشف الحل',
+                  unanswered: '— متروك',
+                  incomplete: '◐ غير مكتمل',
+                  technical_error: '⚠ عطل صورة (مستبعد)'
+                };
+                return `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td>${getEscaped(q.subjectName)}</td>
+                    <td>${getEscaped(q.title)}${q.sessionMode ? `<div style="font-size:0.72rem;color:#64748b;">${getEscaped(({ free_practice: 'تدريب حر', deferred_exam: 'اختبار مؤجل التصحيح', timed_exam: 'امتحان مؤقت', remediation_practice: 'تدريب علاجي', remediation_verify: 'اختبار تحقق' })[q.sessionMode] || q.sessionMode)}</div>` : ''}</td>
+                    <td><strong>${q.score} / ${q.total}</strong></td>
+                    <td><span class="report-pill ${q.pct >= 75 ? 'ok' : (q.pct >= 50 ? 'warn' : 'bad')}">${q.pct}%</span></td>
+                    <td>${getEscaped(formatDateAr(q.date))}</td>
+                    <td>${hasDetails ? `<button type="button" class="btn btn-secondary btn-sm no-print" data-action="report-toggle-quiz-review" data-arg="${getEscaped(q.id)}">${isOpen ? 'إخفاء' : '🔍 مراجعة'}</button>` : '<span style="font-size:0.74rem;color:#94a3b8;">سجل قديم</span>'}</td>
+                  </tr>
+                  ${hasDetails && isOpen ? `
+                    <tr>
+                      <td colspan="7" style="background:var(--slate-50);padding:0.65rem;">
+                        <div class="report-quiz-review-box" style="font-size:0.78rem;display:grid;gap:0.4rem;">
+                          ${q.responses.map((r, ri) => `
+                            <div style="padding:0.45rem 0.6rem;border-radius:8px;border:1px solid var(--slate-200);background:var(--white, #fff);">
+                              <div style="font-weight:800;">${ri + 1}. ${getEscaped(r.question)} <span style="font-weight:700;font-size:0.72rem;color:#475569;">(${getEscaped(statusMap[r.status] || r.status)})</span></div>
+                              <div><strong>إجابتك:</strong> ${getEscaped(r.studentAnswer || '—')} | <strong>النموذجية:</strong> ${getEscaped(r.modelAnswer || '—')}</div>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </td>
+                    </tr>
+                  ` : ''}
+                `;
+              }).join('')}
             </tbody>
           </table>
         `}
@@ -3387,6 +3416,12 @@ window.ReportManager = (() => {
     renderReportsModalBody();
   }
 
+  function toggleQuizReview(id) {
+    const key = String(id || '');
+    expandedQuizReviewId = String(expandedQuizReviewId) === key ? null : key;
+    if (activeReportTab === 'progress') renderReportsModalBody();
+  }
+
   async function refreshAudit() {
     lastAuditResult = null;
     await switchTab('audit');
@@ -3426,6 +3461,7 @@ window.ReportManager = (() => {
     closeModal,
     switchTab,
     setIncludeLessonSolutions,
+    toggleQuizReview,
     refreshAudit,
     buildGuardianWeeklySnapshot,
     buildGuardianPlainTextSummary,

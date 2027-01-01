@@ -921,6 +921,28 @@ window.CurriculumLoader = (() => {
     return Number(currId) >= 500 ? 'g5' : 'g8';
   }
 
+  function sanitizeQuizResponsesLight(list) {
+    if (!Array.isArray(list)) return [];
+    const ALLOWED_STATUS = new Set([
+      'first_attempt_correct', 'wrong', 'corrected_after_reveal',
+      'unanswered', 'incomplete', 'technical_error'
+    ]);
+    return list.slice(0, 40).filter((r) => r && typeof r === 'object').map((r) => ({
+      qId: Number(r.qId) || 0,
+      lessonId: r.lessonId !== undefined && r.lessonId !== null ? r.lessonId : null,
+      qType: String(r.qType || 'mcq').slice(0, 20),
+      question: String(r.question || '').slice(0, 220),
+      studentAnswer: String(r.studentAnswer || '').slice(0, 160),
+      modelAnswer: String(r.modelAnswer || '').slice(0, 160),
+      firstAttemptCorrect: Boolean(r.firstAttemptCorrect),
+      finalCorrect: Boolean(r.finalCorrect),
+      attempts: Math.max(0, Number(r.attempts) || 0),
+      solutionRevealed: Boolean(r.solutionRevealed),
+      status: ALLOWED_STATUS.has(r.status) ? r.status : 'wrong',
+      responseTimeMs: Number.isFinite(Number(r.responseTimeMs)) && Number(r.responseTimeMs) >= 0 ? Math.round(Number(r.responseTimeMs)) : null
+    }));
+  }
+
   function recordQuizResultLight(entry) {
     if (!entry) return;
     const data = getProgressDataLight();
@@ -937,17 +959,33 @@ window.CurriculumLoader = (() => {
       subjectName: String(entry.subjectName || ''),
       title: String(entry.title || 'اختبار تفاعلي'),
       score: Number(entry.score) || 0,
-      total: Number(entry.total) || 10,
+      total: Number(entry.total) || 0,
       pct: Number(entry.pct) || 0,
       wrongCount: Number(entry.wrongCount) || 0,
       skippedCount: Number(entry.skippedCount) || 0,
       date: new Date().toISOString()
     };
+    if (entry.schemaVersion === 2) {
+      record.schemaVersion = 2;
+      record.sessionMode = String(entry.sessionMode || 'free_practice');
+      record.incompleteCount = Math.max(0, Number(entry.incompleteCount) || 0);
+      record.correctedAfterRevealCount = Math.max(0, Number(entry.correctedAfterRevealCount) || 0);
+      record.technicalErrorCount = Math.max(0, Number(entry.technicalErrorCount) || 0);
+      if (Array.isArray(entry.responses)) {
+        record.responses = sanitizeQuizResponsesLight(entry.responses);
+      }
+    }
     if (Array.isArray(entry.lessonBreakdown)) {
       record.lessonBreakdown = sanitizeLessonBreakdownLight(entry.lessonBreakdown, currId, gradeId);
       record.unlinkedCount = Math.max(0, Number(entry.unlinkedCount) || 0);
     }
     data.quizHistory.unshift(record);
+    // حفظ تفاصيل الاستجابات لآخر 20 محاولة فقط للحفاظ على خفة التخزين المحلي
+    data.quizHistory.forEach((rec, idx) => {
+      if (idx >= 20 && rec && rec.responses) {
+        delete rec.responses;
+      }
+    });
     if (data.quizHistory.length > MAX_QUIZ_HISTORY) {
       data.quizHistory = data.quizHistory.slice(0, MAX_QUIZ_HISTORY);
     }
