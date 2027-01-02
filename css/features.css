@@ -4985,7 +4985,7 @@ body.smap-fullscreen-open { overflow: hidden; }
 .smap-pin.is-muted { opacity: 0.45; }
 /* التسمية المشار إليها لا تختفي تحت دبوس مجاور */
 .smap-pin:hover,
-.smap-pin:focus-visible { z-index: 13; }
+.smap-pin:focus-visible { z-index: 13; opacity: 1; }
 .smap-pin:focus-visible,
 .quiz-mappin-dot:focus-visible,
 .smap-btn:focus-visible,

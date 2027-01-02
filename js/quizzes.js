@@ -23,6 +23,7 @@ let quizOrderSeq = 0;
 let quizLastAutoSubmitNotice = null;
 let quizSessionNoticeText = '';
 let quizTimedFeedbackLocked = false;
+let quizPreTimerMode = null;
 let practiceOrigin = null;
 let activeRemediation = null;
 let lastNormalQuizSnapshot = null;
@@ -128,6 +129,7 @@ window.QuizGrader = (() => {
       .replace(/⅔/g, '2/3')
       .replace(/[إأآٱ]/g, 'ا')
       .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+      .replace(/^\s*([+-]?)[.,](?=\d)/, (_, sign) => `${sign}0.`)
       .replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2')
       .replace(/[«»“”"'`()[\]{},،؛:!؟?]/g, ' ')
       // التلميذ يختم جوابه بنقطة أو شرطة: تُحذف من الطرف وحده فتبقى الفاصلة العشرية والإشارة السالبة
@@ -199,6 +201,7 @@ window.QuizGrader = (() => {
       .replace(/\b(?:شمالا|جنوبا|شرقا|غربا|عرض|طول)\b/g, ' ')
       .replace(/\s*([\-–—~])\s*/g, ' $1 ')
       .replace(/\s+و(?=\d)/g, ' و ')
+      .replace(/^\s*([+-]?)[.,](?=\d)/, (_, sign) => `${sign}0.`)
       .replace(/[،,;«»“”"'`()[\]{}!؟?:؛]+/g, ' ')
       .replace(/[\s.\-–—~]+$/, '')
       .replace(/^[\s.]+/, '')
@@ -813,6 +816,7 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
   quizOrderSeq = 0;
   quizLastAutoSubmitNotice = null;
   quizTimedFeedbackLocked = Boolean(options.restoreTimedLock);
+  quizPreTimerMode = null;
   showQuizSessionNotice('');
   practiceOrigin = options.practiceOrigin || null;
   activeRemediation = options.remediation || null;
@@ -909,10 +913,11 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
   resetQuizTimer();
 
   // رسم الأسئلة وشريط التقدم وشبكة القفز ولوحة التشخيص والعلاج
-  renderQuizQuestions({ orderLayouts: options.orderLayouts });
+  // الاستعادة قبل الرسم: معالجات الأسئلة تمسك بسجلاتها عند الربط
   if (options.restoreResponseState) {
     quizResponseState = cloneQuizData(options.restoreResponseState) || {};
   }
+  renderQuizQuestions({ orderLayouts: options.orderLayouts });
   if (options.restoreQuestionStartMs) {
     quizQuestionStartMs = { ...options.restoreQuestionStartMs };
   }
@@ -966,7 +971,7 @@ function renderQuizQuestions(renderOpts = {}) {
 
     const correctIdx = (q.correct !== undefined) ? q.correct : q.answer;
     const modelAnswerSummary = getModelAnswerDisplayText(q);
-    quizResponseState[q.id] = {
+    quizResponseState[q.id] = quizResponseState[q.id] || {
       qId: q.id,
       currId,
       lessonId: q.lessonId ?? null,
@@ -2060,11 +2065,9 @@ function evaluateQuestionFinalResult(q) {
       ? 'first_attempt_correct'
       : (rec.solutionRevealed && latest.isCorrect
         ? 'corrected_after_reveal'
-        : (rec.status === 'corrected_after_reveal'
-          ? 'corrected_after_reveal'
-          : (rec.firstAttempt.status === 'incomplete'
-            ? 'incomplete'
-            : (rec.firstAttempt.status === 'unanswered' ? (rec.mediaLoadFailed ? 'technical_error' : 'unanswered') : 'wrong'))));
+        : (rec.firstAttempt.status === 'incomplete'
+          ? 'incomplete'
+          : (rec.firstAttempt.status === 'unanswered' ? (rec.mediaLoadFailed ? 'technical_error' : 'unanswered') : 'wrong')));
     return {
       isCorrect: firstOk,
       status,
@@ -2710,6 +2713,8 @@ function toggleQuizTimer() {
   if (quizSubmitted) return;
   quizTimerActive = !quizTimerActive;
   if (quizTimerActive) {
+    quizPreTimerMode = currentQuizMeta.sessionMode === 'timed_exam' ? null
+      : { sessionMode: currentQuizMeta.sessionMode, mode: currentQuizMeta.mode, instant: instantFeedbackMode };
     instantFeedbackMode = false;
     if (!activeRemediation) {
       currentQuizMeta.sessionMode = 'timed_exam';
@@ -2730,11 +2735,13 @@ function toggleQuizTimer() {
       showQuizSessionNotice('🔒 يبقى التصحيح الفوري مقفلاً لأنك بدأت الإجابة في امتحان مؤقت، ويُفتح فقط بعد التسليم أو بدء اختبار جديد.', 'warn');
     } else {
       quizTimedFeedbackLocked = false;
+      // جلسة بدأت مؤقتة ولم يُجَب فيها تصير تدريباً حراً، وغيرها تعود كما كانت
+      const prev = quizPreTimerMode || { sessionMode: 'free_practice', mode: 'instant', instant: true };
       if (!activeRemediation) {
-        currentQuizMeta.sessionMode = 'free_practice';
-        currentQuizMeta.mode = 'instant';
-        instantFeedbackMode = true;
+        currentQuizMeta.sessionMode = prev.sessionMode;
+        currentQuizMeta.mode = prev.mode;
       }
+      instantFeedbackMode = prev.instant;
       showQuizSessionNotice('');
     }
   }
@@ -3803,6 +3810,7 @@ function returnFromRemediationToOriginalQuiz() {
     const secs = quizTimerSecondsRemaining % 60;
     display.textContent = `⏳ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
+  quizPreTimerMode = snap.preTimerMode || null;
   selectedQuizAnswers = cloneQuizData(snap.answers) || {};
   quizLastAutoSubmitNotice = snap.lastAutoSubmitNotice || null;
   showQuizSessionNotice(snap.sessionNoticeText || '');
@@ -3841,6 +3849,7 @@ async function startLessonRemediationMode(key, mode) {
       questionStartMs: { ...quizQuestionStartMs },
       orderLayouts: captureOrderLayouts(),
       timedLockActive: quizTimedFeedbackLocked,
+      preTimerMode: quizPreTimerMode,
       sessionNoticeText: quizSessionNoticeText,
       lastAutoSubmitNotice: quizLastAutoSubmitNotice,
       submitted: quizSubmitted,

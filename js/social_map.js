@@ -217,7 +217,8 @@ window.SocialMap = (() => {
       const stageRect = stage.getBoundingClientRect();
       if (stageRect.width < 40 || stageRect.height < 40) return;
 
-      const entries = Array.from(pinsLayer.querySelectorAll('.smap-pin')).map((pinEl) => {
+      // كل الدبابيس تدخل الحساب ولو بلا تسمية، فالتسمية قد تُقرأ لجارها
+      const allPins = Array.from(pinsLayer.querySelectorAll('.smap-pin')).map((pinEl) => {
         const lbl = pinEl.querySelector('.smap-pin-label');
         const dot = pinEl.querySelector('.smap-pin-dot');
         if (!dot) return null;
@@ -234,17 +235,18 @@ window.SocialMap = (() => {
           w: lbl ? lbl.offsetWidth : 0,
           h: lbl ? lbl.offsetHeight : 0
         };
-      }).filter((e) => e && e.lbl && e.w > 0 && e.h > 0);
+      }).filter(Boolean);
+      const entries = allPins.filter((e) => e.lbl && e.w > 0 && e.h > 0);
 
       if (!entries.length) return;
       // الأكثر ازدحاماً يوضع أولاً وحوله متسع
-      const crowd = (a) => Math.min(...entries.filter((o) => o !== a).map((o) => Math.hypot(o.cx - a.cx, o.cy - a.cy)), Infinity);
+      const crowd = (a) => Math.min(...allPins.filter((o) => o !== a).map((o) => Math.hypot(o.cx - a.cx, o.cy - a.cy)), Infinity);
       entries.forEach((e) => { e.crowd = crowd(e); });
       entries.sort((a, b) => (a.crowd - b.crowd) || (a.cy - b.cy) || (a.cx - b.cx));
       const gapToBox = (x, y, box) => Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
 
       const placedLabels = [];
-      const allDots = entries.map((e) => e.dotBox);
+      const allDots = allPins.map((e) => e.dotBox);
       const maxX = stageRect.width - 2;
       const maxY = stageRect.height - 2;
       const minX = 2;
@@ -303,7 +305,7 @@ window.SocialMap = (() => {
           // تسمية أقرب إلى دبوس غيرها تُقرأ له، فهي أسوأ من تغطية دبوس
           const own = gapToBox(cx, cy, box);
           let misread = 0;
-          for (const o of entries) {
+          for (const o of allPins) {
             if (o !== e && gapToBox(o.cx, o.cy, box) <= own + 2) misread++;
           }
           const penalty = labelHits * 100000 + misread * 600 + dotHits * 400 + own * 12 + dist * 0.1;
