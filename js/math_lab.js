@@ -1009,7 +1009,12 @@ window.MathLab = (() => {
     const unify = button('وحّد المقامات', () => setPhase(1), 'ml-primary');
     const combine = button('اجمع', () => setPhase(2), 'ml-primary');
     const restart = button('من البداية', () => setPhase(0));
-    lab.controls.append(opChoice.el, row('ml-grid-2', ...steppers.map((s) => s.el)), row('', unify, combine, restart));
+    const fracCol = (numStep, denStep) => {
+      const col = el('div', 'ml-frac-col');
+      col.append(numStep.el, denStep.el);
+      return col;
+    };
+    lab.controls.append(opChoice.el, row('ml-grid-2', fracCol(steppers[0], steppers[1]), fracCol(steppers[2], steppers[3])), row('', unify, combine, restart));
 
     function load(source) {
       op = source.op === '+' ? '+' : '−';
@@ -1126,7 +1131,12 @@ window.MathLab = (() => {
       });
       return t;
     });
-    lab.controls.append(row('', ...toggles), row('ml-grid-2', ...steppers.map((s) => s.el)));
+    const fracCol = (numStep, denStep) => {
+      const col = el('div', 'ml-frac-col');
+      col.append(numStep.el, denStep.el);
+      return col;
+    };
+    lab.controls.append(row('', ...toggles), row('ml-grid-2', fracCol(steppers[0], steppers[1]), fracCol(steppers[2], steppers[3])));
 
     function load(source) {
       a = source.a.slice();

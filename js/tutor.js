@@ -2689,25 +2689,30 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const qNorm = normalizeArabicSearchText(query);
     const notFound = () => TutorDirect.clarify('لم أجد في منهج القراءة العربية للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو القصيدة أو كلمة من النص أو المهارة التي تسأل عنها.');
     const lessonByReference = () => {
-      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?)?(?=\s|$)/);
+      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?(?:\s+(\S+))?)?(?=\s|$)/);
       if (!ref) return null;
       const ordinals = ['الاول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع'];
       const word = ref[1] || '';
+      const w2 = ref[2] || '';
+      const w3 = ref[3] || '';
       const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
       const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
       const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
-      if ((ordinal || word === 'الحادي') && new RegExp(`^(?:عشره?|و${tens})$`).test(ref[2] || '')) return false;
-      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن[اي]|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
+      if (compoundFirst && (new RegExp('^عشر[ةه]?$').test(w2) || new RegExp(`^و${tens}$`).test(w2) || (w2 === 'و' && new RegExp(`^${tens}$`).test(w3)))) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|حادي|الواحد|واحد|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
       const idx = ordinals.indexOf(ordinal);
       return (unit && unit.lessons && unit.lessons[idx]) ? unit.lessons[idx] : false;
     };
-    const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
-      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) ? lessonByReference() : null);
-    if (askedLesson === false) return notFound();
-    const wantsSummary = Boolean(askedLesson && /(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm));
+    const isLessonReq = /(لخص|خلاصه|ملخص|اهم|يعلمنا|اشرح|شرح|وضح)/.test(qNorm);
+    const titleMatchedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)));
+    const refLesson = titleMatchedLesson ? null : lessonByReference();
+    if (refLesson === false) return notFound();
+    const askedLesson = titleMatchedLesson || (isLessonReq ? refLesson : null);
+    const wantsSummary = Boolean(askedLesson && isLessonReq);
     if (askedLesson && wantsSummary) {
       const ck0 = (askedLesson.chunks || [])[0] || {};
       const diag = (askedLesson.chunks || []).map((ck) => ck.diagram_id && diags.find((d) => d.id === ck.diagram_id)).find(Boolean) || null;
@@ -2765,23 +2770,29 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const notFound = () => TutorDirect.clarify('لم أجد في منهج القرآن الكريم والتربية الإسلامية للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو السورة أو كلمة من الحديث أو الحكم الذي تسأل عنه.');
     // «هذا الدرس» هو المفتوح، و«الدرس الثاني» هو الثاني في وحدة المفتوح، وfalse لدرس مسمّى غير موجود
     const lessonByReference = () => {
-      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?)?(?=\s|$)/);
+      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?(?:\s+(\S+))?)?(?=\s|$)/);
       if (!ref) return null;
       const ordinals = ['الاول', 'الثاني', 'الثالث', 'الرابع', 'الخامس'];
       const word = ref[1] || '';
+      const w2 = ref[2] || '';
+      const w3 = ref[3] || '';
       const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
       const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
-      // رقم أو ترتيب لا درس له في الوحدة (ومنه «الثاني عشر»): لا يُجاب بدرس آخر بدلاً منه
+      // رقم أو ترتيب لا درس له في الوحدة (ومنه «الثاني عشر» و«الواحد والعشرين»): لا يُجاب بدرس آخر بدلاً منه
       const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
-      if ((ordinal || word === 'الحادي') && new RegExp(`^(?:عشره?|و${tens})$`).test(ref[2] || '')) return false;
-      if (!ordinal && (digit !== null || new RegExp(`^(?:السادس|السابع|الثامن|التاسع|العاشر|الحادي|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن[اي]|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
+      if (compoundFirst && (new RegExp('^عشر[ةه]?$').test(w2) || new RegExp(`^و${tens}$`).test(w2) || (w2 === 'و' && new RegExp(`^${tens}$`).test(w3)))) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:السادس|السابع|الثامن|التاسع|العاشر|الحادي|حادي|الواحد|واحد|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
       return (unit ? unit.lessons : []).find((l) => normalizeArabicSearchText(l.title).startsWith(`الدرس ${ordinal}`)) || false;
     };
-    const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
-      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) ? lessonByReference() : null);
+    const isLessonReq = /(لخص|خلاصه|ملخص|اهم|يعلمنا|اشرح|شرح|وضح)/.test(qNorm);
+    const titleMatchedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)));
+    const refLesson = titleMatchedLesson ? null : lessonByReference();
+    if (refLesson === false) return notFound();
+    const askedLesson = titleMatchedLesson || (isLessonReq ? refLesson : null);
     // لا يُكمَل إلى البحث العام: كلمة مثل «الأربعين» تلتقط هناك مفهوماً من درس آخر
     if (askedLesson === false) return notFound();
     const lessonPages = askedLesson ? new Set((askedLesson.chunks || []).flatMap((ck) => ck.pages || [ck.page])) : null;
@@ -2826,25 +2837,30 @@ function _generateLocalAnswerRaw(query, lessonId) {
     const qNorm = normalizeArabicSearchText(query);
     const notFound = () => TutorDirect.clarify('لم أجد في منهج الاجتماعيات للصف الخامس الابتدائي إجابة مطابقة مباشرة. اكتب اسم الدرس أو المحافظة أو النهر أو المدينة التاريخية أو المفهوم الذي تسأل عنه.');
     const lessonByReference = () => {
-      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?)?(?=\s|$)/);
+      const ref = qNorm.replace(/[؟?!.،:]/g, ' ').match(/(?:^|\s)الدرس(?:\s+(?:رقم\s+)?(\S+)(?:\s+(\S+))?(?:\s+(\S+))?)?(?=\s|$)/);
       if (!ref) return null;
       const ordinals = ['الاول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع'];
       const word = ref[1] || '';
+      const w2 = ref[2] || '';
+      const w3 = ref[3] || '';
       const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
       const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
       const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
-      if ((ordinal || word === 'الحادي') && new RegExp(`^(?:عشره?|و${tens})$`).test(ref[2] || '')) return false;
-      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن[اي]|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
+      if (compoundFirst && (new RegExp('^عشر[ةه]?$').test(w2) || new RegExp(`^و${tens}$`).test(w2) || (w2 === 'و' && new RegExp(`^${tens}$`).test(w3)))) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|حادي|الواحد|واحد|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
       const idx = ordinals.indexOf(ordinal);
       return (unit && unit.lessons && unit.lessons[idx]) ? unit.lessons[idx] : false;
     };
-    const askedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)))
-      || (/(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm) ? lessonByReference() : null);
-    if (askedLesson === false) return notFound();
-    const wantsSummary = Boolean(askedLesson && /(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm));
+    const isLessonReq = /(لخص|خلاصه|ملخص|اهم|يعلمنا|اشرح|شرح|وضح)/.test(qNorm);
+    const titleMatchedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)));
+    const refLesson = titleMatchedLesson ? null : lessonByReference();
+    if (refLesson === false) return notFound();
+    const askedLesson = titleMatchedLesson || (isLessonReq ? refLesson : null);
+    const wantsSummary = Boolean(askedLesson && isLessonReq);
     if (askedLesson && wantsSummary) {
       const ck0 = (askedLesson.chunks || [])[0] || {};
       const ownDiagIds = new Set((askedLesson.chunks || []).map((ck) => ck.diagram_id).filter(Boolean));
@@ -4105,7 +4121,7 @@ function askTutorForExercise(chunkIdx, exIdx, qIdx, mode = 'simplify') {
 
   const subjectKey = getCurrentTutorSubjectKey();
   const ref = subjectKey === 'english' ? englishExerciseReference(chunk, ex, exIdx) : null;
-  const exNum = ref?.title || ex.num || 'تمرين ' + (exIdx + 1);
+  const exNum = ref?.title || (typeof formatExerciseNumDisplay === 'function' ? formatExerciseNumDisplay(ex.num) : ex.num) || 'تمرين ' + (exIdx + 1);
   const pageNum = chunk.activity_book_page || chunk.page || chunk.page_number || 1;
   const source = ref || { page: pageNum, heading: ex.title || exNum };
   setTutorContextStrip('📌 ' + exNum + (ref ? '، ' + ref.label : ' • ص ' + pageNum));

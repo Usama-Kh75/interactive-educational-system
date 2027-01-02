@@ -1873,10 +1873,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.14.2';
-const CURRENT_VERSION_LABEL = 'v8.14.2';
+const CURRENT_VERSION = '8.14.3';
+const CURRENT_VERSION_LABEL = 'v8.14.3';
 const CURRENT_FEATURES_VERSION = '8.14.0';
-const SYSTEM_VERSION = 'v8.14.2';
+const SYSTEM_VERSION = 'v8.14.3';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -2274,6 +2274,33 @@ function isolateInlineMathHTML(htmlText) {
     return out.replace(/<mark\b[^>]*><\/mark>/gi, '');
   }
 
+  function splitAtTopLevelColon(seg, lineHasArabic) {
+    if (!lineHasArabic) return [seg];
+    // لا تُقسَّم جمل الإنجليزية التي تحوي كلمات لاتينية طويلة (مثل he/she: plays)
+    if (/\b(?!(?:sin|cos|tan|cot|sec|csc|log|ln|lim|mod|gcd|lcm|mol|atm|deg|rad)\b)[A-Za-z]{3,}\b/i.test(seg)) {
+      return [seg];
+    }
+    const parts = [];
+    let start = 0;
+    let depth = 0;
+    for (let i = 0; i < seg.length; i++) {
+      const ch = seg[i];
+      if (ch === '(' || ch === '[' || ch === '{') depth++;
+      else if ((ch === ')' || ch === ']' || ch === '}') && depth > 0) depth--;
+      else if (depth === 0 && ch === ':' && i > 0 && !/\s/.test(seg[i - 1]) && (seg[i + 1] === ' ' || seg[i + 1] === '\t')) {
+        let j = i + 1;
+        while (j < seg.length && (seg[j] === ' ' || seg[j] === '\t')) j++;
+        parts.push(seg.slice(start, i));
+        parts.push(seg.slice(i, j));
+        start = j;
+        i = j - 1;
+      }
+    }
+    if (parts.length === 0) return [seg];
+    parts.push(seg.slice(start));
+    return parts;
+  }
+
   function isolateLines(work) {
     const lines = work.split(/(\r?\n)/);
     return lines.map((part, idx) => {
@@ -2293,14 +2320,22 @@ function isolateInlineMathHTML(htmlText) {
           return subParts.map((sub, sIdx) => {
             const subBeforeArabic = (chunkBeforeArabic && sIdx === 0) || (chunkBeforeArabic && sIdx > 0 && /\)\s*$/.test(subParts[sIdx - 1]));
             const subAfterArabic = (chunkAfterArabic && sIdx === subParts.length - 1) || (chunkAfterArabic && sIdx < subParts.length - 1 && /^\s*\(/.test(subParts[sIdx + 1]));
-            const trimmed = trimMathRun(sub, offset === 0 && pIdx === 0 && sIdx === 0, subBeforeArabic, subAfterArabic);
-            if (!isMathSpan(trimmed)) return sub;
-            // سنوات قبل الميلاد تنازلية لكنها مدى لا طرح
-            if (/^\d+\s*-\s*\d+$/.test(trimmed) && /^\s*ق\s*\.?\s*م/.test(part.slice(endIdx))) return sub;
-            const pos = sub.indexOf(trimmed);
-            const prefix = sub.slice(0, pos);
-            const suffix = sub.slice(pos + trimmed.length);
-            return `${prefix}${SPAN_OPEN}${trimmed}${SPAN_CLOSE}${suffix}`;
+            const colonParts = splitAtTopLevelColon(sub, lineHasArabic);
+            return colonParts.map((piece, cIdx) => {
+              if (cIdx % 2 === 1) return piece;
+              if (!piece) return piece;
+              const pieceAtLineStart = offset === 0 && pIdx === 0 && sIdx === 0 && cIdx === 0;
+              const pieceBeforeArabic = subBeforeArabic && cIdx === 0;
+              const pieceAfterArabic = subAfterArabic && cIdx === colonParts.length - 1;
+              const trimmed = trimMathRun(piece, pieceAtLineStart, pieceBeforeArabic, pieceAfterArabic);
+              if (!isMathSpan(trimmed)) return piece;
+              // سنوات قبل الميلاد تنازلية لكنها مدى لا طرح
+              if (/^\d+\s*-\s*\d+$/.test(trimmed) && /^\s*ق\s*\.?\s*م/.test(part.slice(endIdx))) return piece;
+              const pos = piece.indexOf(trimmed);
+              const prefix = piece.slice(0, pos);
+              const suffix = piece.slice(pos + trimmed.length);
+              return `${prefix}${SPAN_OPEN}${trimmed}${SPAN_CLOSE}${suffix}`;
+            }).join('');
           }).join('');
         }).join('');
       });
@@ -2329,6 +2364,14 @@ function isolateInlineMathHTML(htmlText) {
   }
   return result;
 }
+
+// عرض مدى أرقام الفقرات داخل عناوين مجموعات التمارين بصيغة «(من 5 إلى 8)» دون تغيير البيانات المخزنة
+function formatExerciseNumDisplay(numStr) {
+  const raw = String(numStr || '');
+  if (!raw) return '';
+  return raw.replace(/\(\s*([0-9٠-٩]+)\s*[-–−]\s*([0-9٠-٩]+)\s*\)/g, '(من $1 إلى $2)');
+}
+window.formatExerciseNumDisplay = formatExerciseNumDisplay;
 
 // العزل نفسه لنصوص <text> في الرسوم: SVG لا يقبل span، فتُستعمل محارف العزل (LRI وRLI وPDI)
 function isolateSvgTextMath(svgStr) {

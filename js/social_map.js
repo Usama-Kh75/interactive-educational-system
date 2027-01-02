@@ -73,7 +73,7 @@ window.SocialMap = (() => {
   function syncBodyFullscreenClass() {
     let anyFs = false;
     for (const inst of activeInstances) {
-      if (inst.isFullscreen() && inst.widget && inst.widget.isConnected) {
+      if (inst.isFullscreen() && inst.widget && inst.widget.isConnected && !inst.widget.closest('.hidden')) {
         anyFs = true;
         break;
       }
@@ -228,6 +228,7 @@ window.SocialMap = (() => {
         const r = Math.max(dr.width, dr.height) / 2;
         return {
           pinEl,
+          dot,
           lbl,
           cx,
           cy,
@@ -237,6 +238,31 @@ window.SocialMap = (() => {
         };
       }).filter(Boolean);
       const entries = allPins.filter((e) => e.lbl && e.w > 0 && e.h > 0);
+
+      // تكبير مساحة لمس كل دبوس بتمريرين دون تغيير حجم الدبوس المرئي أو مواضع الأسماء
+      for (const e of allPins) {
+        const dotSize = Math.ceil(Math.max(e.dot.offsetWidth || 15, e.dot.offsetHeight || 15));
+        const dotR = dotSize / 2;
+        let minCheb = Infinity;
+        for (const o of allPins) {
+          if (o === e) continue;
+          const d = Math.max(Math.abs(e.cx - o.cx), Math.abs(e.cy - o.cy));
+          if (d < minCheb) minCheb = d;
+        }
+        e.minCheb = minCheb;
+        e.rad = Number.isFinite(minCheb) ? Math.max(dotR, Math.min(22, (minCheb - 1) / 2)) : 22;
+      }
+      const relaxOrder = allPins.slice().sort((a, b) => b.minCheb - a.minCheb);
+      for (const e of relaxOrder) {
+        let avail = 22;
+        for (const o of allPins) {
+          if (o === e) continue;
+          const d = Math.max(Math.abs(e.cx - o.cx), Math.abs(e.cy - o.cy)) - o.rad - 1;
+          if (d < avail) avail = d;
+        }
+        e.rad = Math.max(e.rad, Math.min(22, Math.floor(avail)));
+        e.pinEl.style.setProperty('--pin-hit', `${Math.round(e.rad * 2)}px`);
+      }
 
       if (!entries.length) return;
       // الأكثر ازدحاماً يوضع أولاً وحوله متسع
@@ -711,6 +737,7 @@ window.SocialMap = (() => {
     const instance = {
       widget,
       isFullscreen: () => isFullscreen,
+      exitFullscreen: () => { if (isFullscreen) setFullscreen(false); },
       cleanup
     };
     function cleanup() {
@@ -790,7 +817,14 @@ window.SocialMap = (() => {
     }
   }
 
-  return { mount, unmount };
+  function exitAllFullscreen() {
+    for (const inst of Array.from(activeInstances)) {
+      if (typeof inst.exitFullscreen === 'function') inst.exitFullscreen();
+    }
+    syncBodyFullscreenClass();
+  }
+
+  return { mount, unmount, exitAllFullscreen };
 })();
 
 window.__SOCIAL_MAP_MODULE_READY__ = true;

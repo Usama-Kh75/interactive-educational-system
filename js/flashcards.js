@@ -630,7 +630,7 @@ window.FlashcardsEngine = (() => {
           if (!Array.isArray(ck.exercises) || ck.exercises.length === 0) return;
           const ckPage = ck.is_activity_book ? (ck.activity_book_page || ck.page) : ck.page;
           ck.exercises.forEach((ex, exIdx) => {
-            const exContextTitle = String(ex.title_ar || ex.title || ex.num || '').trim();
+            const exContextTitle = String(ex.title_ar || ex.title || (typeof formatExerciseNumDisplay === 'function' ? formatExerciseNumDisplay(ex.num) : ex.num) || '').trim();
             (ex.questions || []).forEach((qObj, qIdx) => {
               const rawQ = String(qObj && qObj.q ? qObj.q : '').trim();
               const rawA = String(qObj && qObj.a ? qObj.a : '').trim();

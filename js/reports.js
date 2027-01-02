@@ -2162,7 +2162,7 @@ window.ReportManager = (() => {
                     return `
                     <div class="report-ex-box">
                       <div class="report-ex-title">
-                        ${getEscaped(ex.num || ('تمرين ' + (exIdx + 1)))}: ${formatRichText(ex.title || '', snap.useMath)}
+                        ${getEscaped(typeof formatExerciseNumDisplay === 'function' ? formatExerciseNumDisplay(ex.num || ('تمرين ' + (exIdx + 1))) : (ex.num || ('تمرين ' + (exIdx + 1))))}: ${formatRichText(ex.title || '', snap.useMath)}
                         ${ex.title_ar ? `<div style="font-size:0.78rem;font-weight:600;color:#475569;margin-top:0.15rem;">${getEscaped(ex.title_ar)}</div>` : ''}
                       </div>
                       ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box"><strong>الكلمات / الخيارات المساعدة:</strong> ${ex.words_box.map(w => `<span>${formatRichText(w, snap.useMath)}</span>`).join(' • ')}</div>` : ''}
@@ -2461,7 +2461,7 @@ window.ReportManager = (() => {
               return `
               <div class="report-ex-box">
                 <div class="report-ex-title">
-                  ${getEscaped(ex.num || ('س' + (exIdx + 1)))}: ${formatRichText(ex.title || '', useMath)}
+                  ${getEscaped(typeof formatExerciseNumDisplay === 'function' ? formatExerciseNumDisplay(ex.num || ('س' + (exIdx + 1))) : (ex.num || ('س' + (exIdx + 1))))}: ${formatRichText(ex.title || '', useMath)}
                   ${ex.title_ar ? `<div style="font-size:0.78rem;font-weight:600;color:#475569;margin-top:0.15rem;">${getEscaped(ex.title_ar)}</div>` : ''}
                 </div>
                 ${(ex.words_box && ex.words_box.length > 0) ? `<div class="report-words-box"><strong>الكلمات / الخيارات المتاحة:</strong> ${ex.words_box.map(w => `<span>${formatRichText(w, useMath)}</span>`).join(' • ')}</div>` : ''}

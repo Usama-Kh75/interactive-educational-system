@@ -1056,6 +1056,69 @@ html[data-reduced-motion="true"] *::after {
     line-height: 1.5;
   }
 
+  /* على الهاتف: إبقاء زر الإغلاق في السطر الأول بأطلس والمختبر والاستوديو، بمساحة لمس ≥ 44px */
+  #diagramsGalleryModal .modal-header-bar,
+  #anatomyHubModal .modal-header-bar,
+  #voiceStudioModal .modal-header-bar {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  #diagramsGalleryModal .modal-header-bar > .u-flex,
+  #anatomyHubModal .modal-header-bar > .u-flex,
+  #voiceStudioModal .modal-header-bar > .u-flex {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  #diagramsGalleryModal .modal-header-bar > .u-flex > div,
+  #anatomyHubModal .modal-header-bar > .u-flex > div,
+  #voiceStudioModal .modal-header-bar > .u-flex > div {
+    min-width: 0;
+  }
+
+  #diagramsGalleryModal .modal-header-bar > .modal-icon-close,
+  #anatomyHubModal .modal-header-bar > .modal-close-circle,
+  #voiceStudioModal .modal-header-bar > .modal-icon-close-plain {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #anatomyLabModal .modal-header-bar {
+    position: relative;
+  }
+
+  #anatomyLabModal .modal-header-bar > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline-end: 3.25rem;
+  }
+
+  #anatomyLabModal .modal-header-bar > div:first-child > div {
+    min-width: 0;
+  }
+
+  #anatomyLabModal .modal-header-bar .btn {
+    min-height: 44px;
+  }
+
+  #anatomyLabModal .modal-header-bar .modal-close-circle {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   #chapterReviewsModal .modal-header-bar .modal-icon-close {
     width: 44px;
     height: 44px;
@@ -1478,6 +1541,7 @@ html[data-reduced-motion="true"] *::after {
   border-color: rgba(255, 255, 255, 0.3);
   font-size: 0.8rem;
   padding: 0.35rem 0.6rem;
+  min-height: 44px;
 }
 
 .floating-studio-btn {
@@ -1485,6 +1549,9 @@ html[data-reduced-motion="true"] *::after {
   color: var(--text-inverse);
   border: 1px solid rgba(255, 255, 255, 0.35);
   padding: 0.4rem 0.75rem;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
 }
 
 .whatsnew-close-btn {

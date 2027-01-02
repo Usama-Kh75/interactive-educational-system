@@ -890,7 +890,7 @@ function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {
           <div class="activity-exercise-card" style="background: ${t.cardBg}; border: 1px solid ${t.cardBorder}; border-radius: 10px; padding: 0.85rem; margin-bottom: 0.75rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
               <div>
-                <span class="badge" style="background: ${t.softBg}; color: ${t.accentText}; font-weight: 800; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 5px;">${ex.num || ('التمرين ' + (exIdx + 1))}</span>
+                <span class="badge" style="background: ${t.softBg}; color: ${t.accentText}; font-weight: 800; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 5px;">${typeof formatExerciseNumDisplay === 'function' ? formatExerciseNumDisplay(ex.num || ('التمرين ' + (exIdx + 1))) : (ex.num || ('التمرين ' + (exIdx + 1)))}</span>
                 <h4 style="display: inline; font-size: 0.92rem; font-weight: 800; margin-inline-start: 0.4rem; color: var(--slate-900);">${formatReviewText(cfg, ex.title || '')}</h4>
                 ${ex.title_ar ? `<div style="font-size: 0.78rem; color: ${t.accentText}; margin-top: 0.15rem; font-weight: 600;">${ex.title_ar}</div>` : ''}
               </div>

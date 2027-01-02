@@ -1107,10 +1107,6 @@ svg {
     max-height: 94dvh;
   }
 
-  #unifiedReviewModalTitle {
-    font-size: 1rem;
-  }
-
   input[type="text"],
   input[type="search"],
   select,
@@ -4446,6 +4442,9 @@ html[data-contrast="high"] .offline-book.is-highlighted { border-width: 4px; }
   border: none;
   background: transparent;
   padding: 0;
+  width: var(--pin-hit, 44px);
+  height: var(--pin-hit, 44px);
+  border-radius: 50%;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -5045,9 +5044,7 @@ body.smap-fullscreen-open { overflow: hidden; }
     transform: scale(1.18);
   }
   .smap-pin {
-    padding: 7px;
-    min-width: 30px;
-    min-height: 30px;
+    padding: 0;
     justify-content: center;
   }
   .smap-review-row {
@@ -5136,4 +5133,43 @@ body.dark-mode .social-map-quiz-bar,
   background: #042f2e;
   border-color: #14b8a6;
   color: #ccfbf1;
+}
+
+/* وضع التباين العالي لعناصر خرائط الاجتماعيات (البند 7) */
+html[data-contrast="high"] .smap-btn,
+html[data-contrast="high"] .smap-mode-tab {
+  border-color: #0f172a;
+  border-width: 2px;
+  background: #ffffff;
+  color: #020617;
+}
+html[data-contrast="high"] .smap-btn.is-active,
+html[data-contrast="high"] .smap-mode-tab.is-active {
+  background: #7c2d12;
+  color: #ffffff;
+  border-color: #020617;
+  text-decoration: underline;
+}
+html[data-contrast="high"] .smap-pin-label {
+  background: #020617;
+  color: #ffffff;
+  border: 2px solid #facc15;
+}
+html[data-theme="dark"][data-contrast="high"] .smap-btn,
+html[data-theme="dark"][data-contrast="high"] .smap-mode-tab {
+  border-color: #93c5fd;
+  border-width: 2px;
+  background: #020617;
+  color: #ffffff;
+}
+html[data-theme="dark"][data-contrast="high"] .smap-btn.is-active,
+html[data-theme="dark"][data-contrast="high"] .smap-mode-tab.is-active {
+  background: #fde047;
+  color: #020617;
+  border-color: #ffffff;
+}
+html[data-theme="dark"][data-contrast="high"] .smap-pin-label {
+  background: #020617;
+  color: #ffffff;
+  border: 2px solid #fde047;
 }

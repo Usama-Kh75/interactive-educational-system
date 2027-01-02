@@ -293,8 +293,11 @@ async function checkBackendConnection() {
 // التبديل بين التبويبات مع تفعيل التحميل الكسول عند الدخول الفعلي للتبويب
 function switchTab(tabId, options = {}) {
   const resolvedTab = (tabId === 'curriculums') ? 'dashboard' : tabId;
-  if (resolvedTab !== 'study' && typeof closeMobileStudyDrawers === 'function') {
-    closeMobileStudyDrawers(false);
+  if (resolvedTab !== 'study') {
+    if (typeof closeMobileStudyDrawers === 'function') closeMobileStudyDrawers(false);
+    if (window.SocialMap && typeof window.SocialMap.exitAllFullscreen === 'function') {
+      window.SocialMap.exitAllFullscreen();
+    }
   }
 
   const tabs = ['dashboard', 'study', 'grammar', 'exams', 'settings'];
