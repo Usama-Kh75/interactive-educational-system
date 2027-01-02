@@ -1433,8 +1433,8 @@ async function renderCurrentLessonContent(currId, chapters) {
                     <span style="display: inline-flex; align-items: center; gap: 0.3rem;"><span>✅</span> الحل النموذجي والشرح:</span>
                     <button type="button" class="sol-tutor-simplify-btn" data-action="ask-tutor-exercise" data-chunk-idx="${idx}" data-ex-idx="${exIdx}" data-q-idx="${qIdx}" data-mode="step_by_step">🪜 فكّك الخطوات مع المعلم</button>
                   </div>
-                  <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qTrimmed, aTrimmed, { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt }) : (useMathFmt ? formatPhysicsMath(aTrimmed) : aTrimmed)}</div>
-                  ${focusNote ? `<p class="exercise-focus-note"><strong>قاعدة هذا البند</strong> ${useMathFmt ? formatPhysicsMath(escapeHtml(focusNote)) : escapeHtml(focusNote)}</p>` : ''}
+                  <div style="direction: ${aDir}; text-align: ${aAlign}; font-weight: 600; color: ${solBodyColor}; white-space: pre-wrap; line-height: 1.7;">${typeof formatHighlightedExerciseAnswer === 'function' ? formatHighlightedExerciseAnswer(qTrimmed, aTrimmed, { options: qObj.options, wordsBox: ex.words_box, exerciseTitle: ex.title, exerciseTitleAr: ex.title_ar, isEnglish: isEnCurr, useMathFmt }) : (useMathFmt ? formatPhysicsMath(typeof formatInlineBoldHtml === 'function' ? formatInlineBoldHtml(aTrimmed) : aTrimmed) : (typeof formatInlineBoldHtml === 'function' ? formatInlineBoldHtml(aTrimmed) : aTrimmed))}</div>
+                  ${focusNote ? `<p class="exercise-focus-note"><strong>قاعدة هذا البند</strong> ${(() => { const fnHtml = typeof formatInlineBoldHtml === 'function' ? formatInlineBoldHtml(escapeHtml(focusNote)) : escapeHtml(focusNote); return useMathFmt ? formatPhysicsMath(fnHtml) : fnHtml; })()}</p>` : ''}
                   ${inlineSvgHtml}
                 </div>
               </div>

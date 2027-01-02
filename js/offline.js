@@ -221,16 +221,33 @@
       });
   }
 
-  // السجل يتبع ما في المخزن لا ما عدّه هذا التبويب، فقد يحفظ تبويب آخر صور الكتاب نفسه أو يحذفها
-  async function settleRecord(job) {
-    const id = job.currId;
-    const have = await cachedPaths(IMAGES_CACHE_NAME);
-    const urls = bookImageUrls(bookEntry(id), (global.BOOK_MANIFEST || {})[id]);
-    if (urls.some((url) => have.has(absolutePath(url)))) {
-      if (addRecord(id)) syncDataScope();
-    } else if (job.isNew) {
-      dropRecord(id);
+  // قفل لكل كتاب لمنع سباق التسوية مع الحذف بين تبويبين، مع بقاء العمل على المتصفحات بلا Web Locks
+  function withBookLock(id, fn) {
+    const locks = global.navigator && global.navigator.locks;
+    if (locks && typeof locks.request === 'function') {
+      return locks.request(`offline-book-${id}`, () => fn());
     }
+    return Promise.resolve().then(fn);
+  }
+
+  async function whenIdle() {
+    while (active && active.promise) {
+      await active.promise;
+    }
+  }
+
+  // السجل يتبع ما في المخزن لا ما عدّه هذا التبويب، فقد يحفظ تبويب آخر صور الكتاب نفسه أو يحذفها
+  function settleRecord(job) {
+    const id = job.currId;
+    return withBookLock(id, async () => {
+      const have = await cachedPaths(IMAGES_CACHE_NAME);
+      const urls = bookImageUrls(bookEntry(id), (global.BOOK_MANIFEST || {})[id]);
+      if (urls.some((url) => have.has(absolutePath(url)))) {
+        if (addRecord(id)) syncDataScope();
+      } else if (job.isNew) {
+        dropRecord(id);
+      }
+    });
   }
 
   function addRecord(id) {
@@ -356,16 +373,18 @@
 
   async function deleteBookImages(entry) {
     const { id } = entry;
-    // ننتظر انتهاء الطلبات الجارية كي لا تعيد صورة إلى المخزن بعد الحذف
+    // ننتظر انتهاء الطلبات الجارية خارج القفل كي لا يحدث جمود متبادل مع settleRecord
     if (active && active.currId === id) await active.promise;
-    const manifest = await loadManifest();
-    if (!manifest) throw new Error('Book manifest unavailable');
-    const cache = await global.caches.open(IMAGES_CACHE_NAME);
-    await Promise.all(bookImageUrls(entry, manifest[id]).map((url) => cache.delete(url)));
-    const map = records();
-    delete map[id];
-    saveRecords(map);
-    errors.delete(id);
+    return withBookLock(id, async () => {
+      const manifest = await loadManifest();
+      if (!manifest) throw new Error('Book manifest unavailable');
+      const cache = await global.caches.open(IMAGES_CACHE_NAME);
+      await Promise.all(bookImageUrls(entry, manifest[id]).map((url) => cache.delete(url)));
+      const map = records();
+      delete map[id];
+      saveRecords(map);
+      errors.delete(id);
+    });
   }
 
   function notifyDone(entry) {
@@ -536,6 +555,7 @@
     startDownload,
     stopDownload,
     removeBook,
+    whenIdle,
     open,
     close
   };

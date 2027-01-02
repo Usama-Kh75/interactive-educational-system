@@ -770,7 +770,8 @@ function switchChapterReviewsItem(itemKey) {
 
 function formatReviewText(cfg, txt) {
   if (!txt) return '';
-  return cfg.usePhysicsMath ? formatPhysicsMath(txt) : txt;
+  const bolded = typeof formatInlineBoldHtml === 'function' ? formatInlineBoldHtml(txt) : txt;
+  return cfg.usePhysicsMath ? formatPhysicsMath(bolded) : bolded;
 }
 
 function renderUnifiedExerciseChunksHTML(cfg, activeMeta, chunkItems) {

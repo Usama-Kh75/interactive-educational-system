@@ -1873,10 +1873,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.14.4';
-const CURRENT_VERSION_LABEL = 'v8.14.4';
+const CURRENT_VERSION = '8.14.5';
+const CURRENT_VERSION_LABEL = 'v8.14.5';
 const CURRENT_FEATURES_VERSION = '8.14.0';
-const SYSTEM_VERSION = 'v8.14.4';
+const SYSTEM_VERSION = 'v8.14.5';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -2280,10 +2280,21 @@ function isolateInlineMathHTML(htmlText) {
     if (/\b(?!(?:sin|cos|tan|cot|sec|csc|log|ln|lim|mod|gcd|lcm|mol|atm|deg|rad)\b)[A-Za-z]{3,}\b/i.test(seg)) {
       return [seg];
     }
+    // قوس مفتوح غير مغلق في بداية المقطع (مثل "(t = 0s: 20 m/s" قبل الفاصلة) لا يرفع عمق الأقواس لبقية المقطع
+    let scanFrom = 0;
+    let openBal = 0;
+    for (let i = 0; i < seg.length; i++) {
+      if (seg[i] === '(' || seg[i] === '[' || seg[i] === '{') openBal++;
+      else if ((seg[i] === ')' || seg[i] === ']' || seg[i] === '}') && openBal > 0) openBal--;
+    }
+    if (openBal > 0) {
+      const mLead = seg.match(/^[ \t]*\(/);
+      if (mLead) scanFrom = mLead[0].length;
+    }
     const parts = [];
     let start = 0;
     let depth = 0;
-    for (let i = 0; i < seg.length; i++) {
+    for (let i = scanFrom; i < seg.length; i++) {
       const ch = seg[i];
       if (ch === '(' || ch === '[' || ch === '{') depth++;
       else if ((ch === ')' || ch === ']' || ch === '}') && depth > 0) depth--;
@@ -2321,7 +2332,7 @@ function isolateInlineMathHTML(htmlText) {
           return subParts.map((sub, sIdx) => {
             const subBeforeArabic = (chunkBeforeArabic && sIdx === 0) || (chunkBeforeArabic && sIdx > 0 && /\)\s*$/.test(subParts[sIdx - 1]));
             const subAfterArabic = (chunkAfterArabic && sIdx === subParts.length - 1) || (chunkAfterArabic && sIdx < subParts.length - 1 && /^\s*\(/.test(subParts[sIdx + 1]));
-            const colonParts = splitAtTopLevelColon(sub, lineHasArabic && pipeChunks.length === 1);
+            const colonParts = splitAtTopLevelColon(sub, lineHasArabic && !/[ \t]\|[ \t]/.test(part));
             return colonParts.map((piece, cIdx) => {
               if (cIdx % 2 === 1) return piece;
               if (!piece) return piece;
@@ -2741,17 +2752,28 @@ function extractExercisePages(ex) {
   return Array.from(found).sort((a, b) => a - b);
 }
 
+function formatInlineBoldHtml(html) {
+  if (!html || typeof html !== 'string' || !html.includes('**')) return html || '';
+  return html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => (
+    tag ? tag : txt.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+  ));
+}
+
 function formatHighlightedExerciseAnswer(rawQuestion, rawAnswer, meta = {}) {
   const ansStr = String(rawAnswer ?? '');
   if (!ansStr) return '';
 
   const useMath = Boolean(meta.useMathFmt) && typeof formatPhysicsMath === 'function';
-  // النص كله دفعة واحدة: تقطيعه عند التظليل كان يعزل كل قطعة وحدها فتنقلب المعادلة
-  const applyMath = (html) => (useMath ? formatPhysicsMath(String(html)) : html);
+  // تحويل **...** إلى <strong> قبل عزل المعادلات كي لا تُبتلع العلامة داخل <span dir="ltr">
+  const applyMath = (html) => {
+    const bolded = formatInlineBoldHtml(String(html));
+    return useMath ? formatPhysicsMath(bolded) : bolded;
+  };
 
   // إذا كان الجواب يحتوي مسبقاً على وسوم HTML منسقة يدوياً فلا نعبث به
   if (/<[a-z][^>]*>/i.test(ansStr)) {
-    return useMath ? formatPhysicsMath(ansStr) : ansStr;
+    const bolded = formatInlineBoldHtml(ansStr);
+    return useMath ? formatPhysicsMath(bolded) : bolded;
   }
 
   const qStr = String(rawQuestion ?? '');

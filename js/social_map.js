@@ -217,31 +217,115 @@ window.SocialMap = (() => {
       const stageRect = stage.getBoundingClientRect();
       if (stageRect.width < 40 || stageRect.height < 40) return;
 
+      // تصفير أي إزاحة سابقة وإزالة خطوط الدليل قبل إعادة الحساب
+      const oldLeaders = stage.querySelector('.smap-leaders');
+      if (oldLeaders) oldLeaders.remove();
+      const rawPins = Array.from(pinsLayer.querySelectorAll('.smap-pin'));
+      for (const pinEl of rawPins) {
+        pinEl.style.removeProperty('--pin-ox');
+        pinEl.style.removeProperty('--pin-oy');
+      }
+
       // كل الدبابيس تدخل الحساب ولو بلا تسمية، فالتسمية قد تُقرأ لجارها
-      const allPins = Array.from(pinsLayer.querySelectorAll('.smap-pin')).map((pinEl) => {
+      const allPins = rawPins.map((pinEl) => {
         const lbl = pinEl.querySelector('.smap-pin-label');
         const dot = pinEl.querySelector('.smap-pin-dot');
         if (!dot) return null;
-        const dr = dot.getBoundingClientRect();
-        const cx = (dr.left + dr.right) / 2 - stageRect.left;
-        const cy = (dr.top + dr.bottom) / 2 - stageRect.top;
-        const r = Math.max(dr.width, dr.height) / 2;
+        const pctX = parseFloat(pinEl.style.left);
+        const pctY = parseFloat(pinEl.style.top);
+        const gx = Number.isFinite(pctX) ? (pctX / 100) * stageRect.width : 0;
+        const gy = Number.isFinite(pctY) ? (pctY / 100) * stageRect.height : 0;
+        const dotSize = Math.ceil(Math.max(dot.offsetWidth || 15, dot.offsetHeight || 15));
+        const r = dotSize / 2;
         return {
           pinEl,
           dot,
           lbl,
-          cx,
-          cy,
-          dotBox: { left: cx - r, right: cx + r, top: cy - r, bottom: cy + r },
+          gx,
+          gy,
+          cx: gx,
+          cy: gy,
+          r,
+          dotSize,
+          dotBox: { left: gx - r, right: gx + r, top: gy - r, bottom: gy + r },
           w: lbl ? lbl.offsetWidth : 0,
           h: lbl ? lbl.offsetHeight : 0
         };
       }).filter(Boolean);
+
+      // إزاحة بصرية طفيفة فقط للدبابيس التي تتلامس نقاطها المرئية دون تغيير الإحداثيات الجغرافية (left/top)
+      if (allPins.length > 1) {
+        const pad = 1.5;
+        const margin = 2;
+        for (let iter = 0; iter < 60; iter++) {
+          let moved = false;
+          for (let i = 0; i < allPins.length; i++) {
+            for (let j = i + 1; j < allPins.length; j++) {
+              const a = allPins[i];
+              const b = allPins[j];
+              const minSep = Math.max(a.dotSize, b.dotSize) + pad;
+              const dx = b.cx - a.cx;
+              const dy = b.cy - a.cy;
+              const ox = minSep - Math.abs(dx);
+              const oy = minSep - Math.abs(dy);
+              if (ox > 0 && oy > 0) {
+                moved = true;
+                if (ox < oy) {
+                  const push = (ox / 2) + 0.1;
+                  const dir = dx === 0 ? (i < j ? -1 : 1) : (dx > 0 ? 1 : -1);
+                  a.cx -= dir * push;
+                  b.cx += dir * push;
+                } else {
+                  const push = (oy / 2) + 0.1;
+                  const dir = dy === 0 ? (i < j ? -1 : 1) : (dy > 0 ? 1 : -1);
+                  a.cy -= dir * push;
+                  b.cy += dir * push;
+                }
+                const clamp = (p) => {
+                  p.cx = Math.max(p.r + margin, Math.min(stageRect.width - p.r - margin, p.cx));
+                  p.cy = Math.max(p.r + margin, Math.min(stageRect.height - p.r - margin, p.cy));
+                };
+                clamp(a);
+                clamp(b);
+              }
+            }
+          }
+          if (!moved) break;
+        }
+      }
+
+      const leaderParts = [];
+      for (const e of allPins) {
+        const ox = e.cx - e.gx;
+        const oy = e.cy - e.gy;
+        if (Math.hypot(ox, oy) >= 0.5) {
+          const rx = Math.round(ox * 10) / 10;
+          const ry = Math.round(oy * 10) / 10;
+          e.pinEl.style.setProperty('--pin-ox', `${rx}px`);
+          e.pinEl.style.setProperty('--pin-oy', `${ry}px`);
+          const color = e.pinEl.style.getPropertyValue('--pin-color').trim() || '#334155';
+          leaderParts.push(
+            `<line x1="${e.gx.toFixed(1)}" y1="${e.gy.toFixed(1)}" x2="${(e.gx + rx).toFixed(1)}" y2="${(e.gy + ry).toFixed(1)}" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>`,
+            `<line x1="${e.gx.toFixed(1)}" y1="${e.gy.toFixed(1)}" x2="${(e.gx + rx).toFixed(1)}" y2="${(e.gy + ry).toFixed(1)}" stroke="${attr(color)}" stroke-width="1.3" stroke-linecap="round"/>`,
+            `<circle cx="${e.gx.toFixed(1)}" cy="${e.gy.toFixed(1)}" r="2.2" fill="${attr(color)}" stroke="#ffffff" stroke-width="1"/>`
+          );
+        }
+        e.dotBox = { left: e.cx - e.r, right: e.cx + e.r, top: e.cy - e.r, bottom: e.cy + e.r };
+      }
+      if (leaderParts.length > 0 && typeof document.createElementNS === 'function') {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'smap-leaders');
+        svg.setAttribute('viewBox', `0 0 ${stageRect.width.toFixed(1)} ${stageRect.height.toFixed(1)}`);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = leaderParts.join('');
+        stage.insertBefore(svg, pinsLayer);
+      }
+
       const entries = allPins.filter((e) => e.lbl && e.w > 0 && e.h > 0);
 
       // تكبير مساحة لمس كل دبوس بتمريرين دون تغيير حجم الدبوس المرئي أو مواضع الأسماء
       for (const e of allPins) {
-        const dotSize = Math.ceil(Math.max(e.dot.offsetWidth || 15, e.dot.offsetHeight || 15));
+        const dotSize = e.dotSize;
         const dotR = dotSize / 2;
         let minCheb = Infinity;
         for (const o of allPins) {

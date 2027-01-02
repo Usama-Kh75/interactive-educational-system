@@ -977,7 +977,8 @@
 .math-ltr {
   direction: ltr !important;
   unicode-bidi: isolate !important;
-  display: inline;
+  display: inline-block;
+  max-width: 100%;
   font-variant-numeric: lining-nums;
 }
 
@@ -4377,10 +4378,15 @@ html[data-reduced-motion="true"] .gl-tile.is-changed {
   }
   .study-mobile-toolbar .study-mobile-tool-btn {
     min-height: 44px;
-    padding-inline: 0.2rem;
-    gap: 0.25rem;
+    padding: 0.25rem 0.2rem;
+    gap: 0.2rem;
     font-size: 0.72rem;
-    white-space: nowrap;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-wrap: break-word;
   }
   .study-lesson-header {
     padding: 0.2rem 0.6rem;

@@ -1857,13 +1857,15 @@ function renderPortalStage(activePortalId) {
       const hasScanned = !regEntry || regEntry.hasScannedPages !== false;
       if (!hasScanned && regEntry) {
         return `
-          <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" data-action="open-diagrams-gallery" data-subject="${regEntry.key}" data-activate-keys="true">
+          <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" data-curr-id="${id}" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};">
             <div class="portal-wave-card-thumb">
               <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" loading="lazy" data-hide-on-error="true">
             </div>
             <div class="portal-wave-card-body">
               <div class="portal-wave-card-top">
-                <strong>${cfg.icon} ${escapeHtml(cfg.shortName)}</strong>
+                <button type="button" class="portal-wave-card-primary" data-action="open-diagrams-gallery" data-subject="${regEntry.key}">
+                  <strong>${cfg.icon} ${escapeHtml(cfg.shortName)}</strong>
+                </button>
                 <span class="wave-meta-pill">رسوم SVG • PDF قريباً</span>
               </div>
               <div class="portal-wave-card-sub">استعرض الرسوم التوضيحية للوحدة الأولى (لم يُرفق ملف PDF بعد)</div>
@@ -1878,13 +1880,15 @@ function renderPortalStage(activePortalId) {
       const hasDual = typeof hasActivityBookCurriculum === 'function' && hasActivityBookCurriculum(id);
       const dualPill = (bookType, label) => `<button type="button" class="wave-lib-pill" data-action="select-library-book-portal" data-curr-id="${id}" data-page="${defaultPage}" data-book-type="${bookType}" data-stop-propagation="true">${label}</button>`;
       return `
-        <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" role="button" tabindex="0" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};" data-action="select-library-book-portal" data-curr-id="${id}" data-page="${defaultPage}" data-book-type="student" data-activate-keys="true">
+        <div class="portal-wave-card portal-wave-library-card ${isLast ? 'is-last-visited' : ''}" data-curr-id="${id}" style="--wave-i: ${idx}; --wave-accent: ${cfg.accent}; --wave-soft: ${cfg.accentSoft};">
           <div class="portal-wave-card-thumb">
             <img src="${cfg.coverSrc}" alt="${escapeHtml(cfg.coverAlt)}" loading="lazy" data-hide-on-error="true">
           </div>
           <div class="portal-wave-card-body">
             <div class="portal-wave-card-top">
-              <strong>${cfg.icon} ${escapeHtml(cfg.shortName)}</strong>
+              <button type="button" class="portal-wave-card-primary" data-action="select-library-book-portal" data-curr-id="${id}" data-page="${defaultPage}" data-book-type="student">
+                <strong>${cfg.icon} ${escapeHtml(cfg.shortName)}</strong>
+              </button>
               ${isLast ? '<span class="wave-last-pill">آخر كتاب</span>' : `<span class="wave-meta-pill">${escapeHtml(cfg.coverPagesText)}</span>`}
             </div>
             <div class="portal-wave-card-sub">${isEng ? 'كتاب الطالب (SB) وكراس النشاط (AB)' : (hasDual ? 'كتاب التلميذ وكتاب التمرينات' : 'تصفح صفحات الكتاب الأصلية بالصوت والتكبير')}</div>

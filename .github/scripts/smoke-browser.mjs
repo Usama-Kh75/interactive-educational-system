@@ -524,7 +524,7 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
     ${drop504};
     window.OfflineManager.stopDownload(504);
   })()`);
-  await sleep(500);
+  await evaluate(`window.OfflineManager.whenIdle()`);
   assert(!(await evaluate(has504)), 'A stopped download restored the record of a book deleted elsewhere');
   await fetch(`${baseUrl}/__test/image-delay?ms=0`);
   // كتاب الصف الآخر يختفي صفه بعد الحذف، فينتقل التركيز إلى العنوان
@@ -537,7 +537,7 @@ async function runOfflineSuite({ send, evaluate, waitForPageLoad, baseUrl, reque
   await waitState(504, 'done');
   // تبويب أنشأ السجل ثم أُوقف بعد أن أكمل تبويب آخر الكتاب: السجل يبقى
   await evaluate(`(() => { ${drop504}; window.OfflineManager.startDownload(504); window.OfflineManager.stopDownload(504); })()`);
-  await sleep(500);
+  await evaluate(`window.OfflineManager.whenIdle()`);
   assert(await evaluate(has504), 'A stopped download dropped the record of a fully downloaded book');
   await waitState(504, 'done');
   await evaluate(`(() => { const b = ${row(504)}.querySelector('[data-action="offline-remove"]'); b.focus(); b.click(); })()`);
