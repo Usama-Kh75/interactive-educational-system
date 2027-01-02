@@ -51,8 +51,48 @@ window.SocialMap = (() => {
     return placement;
   }
 
+  const activeInstances = new Set();
+  let detachObserver = null;
+
+  function ensureDetachObserver() {
+    if (detachObserver || typeof MutationObserver !== 'function' || !document.body) return;
+    detachObserver = new MutationObserver(() => {
+      for (const inst of Array.from(activeInstances)) {
+        if (!inst.widget || !inst.widget.isConnected) {
+          inst.cleanup();
+        }
+      }
+      if (activeInstances.size === 0 && detachObserver) {
+        detachObserver.disconnect();
+        detachObserver = null;
+      }
+    });
+    detachObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function syncBodyFullscreenClass() {
+    let anyFs = false;
+    for (const inst of activeInstances) {
+      if (inst.isFullscreen() && inst.widget && inst.widget.isConnected) {
+        anyFs = true;
+        break;
+      }
+    }
+    document.body.classList.toggle('smap-fullscreen-open', anyFs);
+  }
+
+  // ما بين القوسين يُخفى في الخرائط المزدحمة على الهاتف، ويبقى كاملاً في بطاقة المعلومات وزر الدبوس
+  function shortableName(name) {
+    const m = String(name ?? '').match(/^(.*?)(\s*\([^()]*\))$/);
+    return m && m[1] ? `${esc(m[1])}<span class="smap-lbl-extra">${esc(m[2])}</span>` : esc(name);
+  }
+
   function mount(host, data) {
     if (!host || !data || !data.mapSrc || !Array.isArray(data.pins) || data.pins.length === 0) return;
+
+    if (typeof host.__smapCleanup === 'function') {
+      host.__smapCleanup();
+    }
 
     const mapId = String(data.id || `smap_${Math.random().toString(36).slice(2, 8)}`);
     const resolvedCurrId = finiteNum(data.currId, (window.appData && finiteNum(window.appData.currentCurriculumId, 0)) || 0);
@@ -98,8 +138,10 @@ window.SocialMap = (() => {
     const isUsingBlank = () => hasTrueBlank && (mode === 'locate' || mode === 'review' || !labelsVisible);
     const activeCoords = (p) => (isUsingBlank() ? { curX: p.bx, curY: p.by } : { curX: p.x, curY: p.y });
 
+    const isDenseMap = pins.length >= 12;
+
     host.innerHTML = `
-      <section class="social-map-widget" dir="rtl" data-map-id="${attr(mapId)}" data-mode="explore" data-blank="${isUsingBlank() ? '1' : '0'}" data-has-true-blank="${hasTrueBlank ? '1' : '0'}">
+      <section class="social-map-widget${isDenseMap ? ' is-dense-map' : ''}" dir="rtl" data-map-id="${attr(mapId)}" data-mode="explore" data-blank="${isUsingBlank() ? '1' : '0'}" data-has-true-blank="${hasTrueBlank ? '1' : '0'}">
         <div class="social-map-head">
           <div class="social-map-title-wrap">
             <h4 class="social-map-title">🗺️ ${esc(data.title || 'خريطة تفاعلية')}</h4>
@@ -109,8 +151,6 @@ window.SocialMap = (() => {
             <button type="button" class="smap-btn" data-smap="zoom-in" title="تكبير الخريطة" aria-label="تكبير الخريطة">🔍+</button>
             <button type="button" class="smap-btn" data-smap="zoom-out" title="تصغير الخريطة" aria-label="تصغير الخريطة">🔍−</button>
             <button type="button" class="smap-btn" data-smap="zoom-reset" title="إعادة ضبط التكبير والموقع" aria-label="إعادة ضبط التكبير والموقع">↺</button>
-            <button type="button" class="smap-btn ${labelsVisible ? 'is-active' : ''}" data-smap="toggle-labels" aria-pressed="${labelsVisible ? 'true' : 'false'}">🏷️ ${labelsVisible ? 'خريطة صماء' : 'إظهار التسميات'}</button>
-            <button type="button" class="smap-btn smap-btn-accent" data-smap="toggle-quiz">🎯 تدريب: حدّد الموقع</button>
             <button type="button" class="smap-btn" data-smap="toggle-fullscreen" aria-pressed="false" title="عرض الخريطة بملء الشاشة" aria-label="عرض الخريطة بملء الشاشة">⛶ ملء الشاشة</button>
             ${basePage && resolvedCurrId ? `<button type="button" class="smap-btn" data-action="open-book-page-modal" data-curr-id="${resolvedCurrId}" data-book-type="student" data-page="${basePage}">📖 ص ${basePage}</button>` : ''}
           </div>
@@ -165,10 +205,121 @@ window.SocialMap = (() => {
     const pinsLayer = host.querySelector('.social-map-pins');
     const infoBox = host.querySelector('.social-map-info');
     const quizBar = host.querySelector('.social-map-quiz-bar');
-    const btnLabels = host.querySelector('[data-smap="toggle-labels"]');
-    const btnQuiz = host.querySelector('[data-smap="toggle-quiz"]');
     const btnFs = host.querySelector('[data-smap="toggle-fullscreen"]');
     const tabReview = host.querySelector('[data-smap-mode="review"]');
+
+    function rectsOverlap(a, b, pad = 2) {
+      return !(a.right + pad <= b.left || b.right + pad <= a.left || a.bottom + pad <= b.top || b.bottom + pad <= a.top);
+    }
+
+    function resolveLabelOverlaps() {
+      if (!stage || !pinsLayer) return;
+      const stageRect = stage.getBoundingClientRect();
+      if (stageRect.width < 40 || stageRect.height < 40) return;
+
+      const entries = Array.from(pinsLayer.querySelectorAll('.smap-pin')).map((pinEl) => {
+        const lbl = pinEl.querySelector('.smap-pin-label');
+        const dot = pinEl.querySelector('.smap-pin-dot');
+        if (!dot) return null;
+        const dr = dot.getBoundingClientRect();
+        const cx = (dr.left + dr.right) / 2 - stageRect.left;
+        const cy = (dr.top + dr.bottom) / 2 - stageRect.top;
+        const r = Math.max(dr.width, dr.height) / 2;
+        return {
+          pinEl,
+          lbl,
+          cx,
+          cy,
+          dotBox: { left: cx - r, right: cx + r, top: cy - r, bottom: cy + r },
+          w: lbl ? lbl.offsetWidth : 0,
+          h: lbl ? lbl.offsetHeight : 0
+        };
+      }).filter((e) => e && e.lbl && e.w > 0 && e.h > 0);
+
+      if (!entries.length) return;
+      // الأكثر ازدحاماً يوضع أولاً وحوله متسع
+      const crowd = (a) => Math.min(...entries.filter((o) => o !== a).map((o) => Math.hypot(o.cx - a.cx, o.cy - a.cy)), Infinity);
+      entries.forEach((e) => { e.crowd = crowd(e); });
+      entries.sort((a, b) => (a.crowd - b.crowd) || (a.cy - b.cy) || (a.cx - b.cx));
+      const gapToBox = (x, y, box) => Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
+
+      const placedLabels = [];
+      const allDots = entries.map((e) => e.dotBox);
+      const maxX = stageRect.width - 2;
+      const maxY = stageRect.height - 2;
+      const minX = 2;
+      const minY = 2;
+
+      for (const e of entries) {
+        const { cx, cy, w, h, lbl } = e;
+        const gap = isDenseMap ? 5 : 7;
+        const baseCandidates = [
+          [gap + e.dotBox.right - cx, -h / 2],          // right
+          [-(gap + (cx - e.dotBox.left) + w), -h / 2],  // left
+          [-w / 2, -(gap + (cy - e.dotBox.top) + h)],   // above
+          [-w / 2, gap + e.dotBox.bottom - cy],         // below
+          [e.dotBox.right - cx, e.dotBox.bottom - cy - 3],          // قطرية ملاصقة
+          [e.dotBox.right - cx, e.dotBox.top - cy - h + 3],
+          [e.dotBox.left - cx - w, e.dotBox.bottom - cy - 3],
+          [e.dotBox.left - cx - w, e.dotBox.top - cy - h + 3]
+        ];
+        const offsets = [];
+        for (const [bx, by] of baseCandidates) offsets.push([bx, by]);
+        // Expanded grid search if dense pins collide nearby
+        const stepY = h + 4;
+        const stepX = Math.max(14, Math.round(w * 0.45));
+        for (let ring = 1; ring <= 4; ring++) {
+          for (const [bx, by] of baseCandidates) {
+            offsets.push([bx, by - ring * stepY]);
+            offsets.push([bx, by + ring * stepY]);
+          }
+          offsets.push([-(w / 2) - ring * stepX, -(h + gap + 6)]);
+          offsets.push([-(w / 2) + ring * stepX, -(h + gap + 6)]);
+          offsets.push([-(w / 2) - ring * stepX, gap + 8]);
+          offsets.push([-(w / 2) + ring * stepX, gap + 8]);
+        }
+
+        let best = null;
+        let bestPenalty = Infinity;
+        for (const [dxRaw, dyRaw] of offsets) {
+          let left = cx + dxRaw;
+          let top = cy + dyRaw;
+          // Clamp within stage bounds
+          if (left < minX) left = minX;
+          if (left + w > maxX) left = Math.max(minX, maxX - w);
+          if (top < minY) top = minY;
+          if (top + h > maxY) top = Math.max(minY, maxY - h);
+          const box = { left, top, right: left + w, bottom: top + h };
+
+          let labelHits = 0;
+          for (const pl of placedLabels) {
+            if (rectsOverlap(box, pl, 1)) labelHits++;
+          }
+          let dotHits = 0;
+          for (const db of allDots) {
+            if (rectsOverlap(box, db, 1)) dotHits++;
+          }
+          const dist = Math.hypot((left + w / 2) - cx, (top + h / 2) - cy);
+          // تسمية أقرب إلى دبوس غيرها تُقرأ له، فهي أسوأ من تغطية دبوس
+          const own = gapToBox(cx, cy, box);
+          let misread = 0;
+          for (const o of entries) {
+            if (o !== e && gapToBox(o.cx, o.cy, box) <= own + 2) misread++;
+          }
+          const penalty = labelHits * 100000 + misread * 600 + dotHits * 400 + own * 12 + dist * 0.1;
+          if (penalty < bestPenalty) {
+            bestPenalty = penalty;
+            best = { dx: Math.round(left - cx), dy: Math.round(top - cy), box };
+            if (labelHits === 0 && dotHits === 0 && misread === 0 && own <= gap + 1) break;
+          }
+        }
+        if (best) {
+          lbl.style.setProperty('--lbl-x', `${best.dx}px`);
+          lbl.style.setProperty('--lbl-y', `${best.dy}px`);
+          placedLabels.push(best.box);
+        }
+      }
+    }
 
     function syncImageAndModeUI() {
       const usingBlank = isUsingBlank();
@@ -182,17 +333,6 @@ window.SocialMap = (() => {
       if (widget) {
         widget.setAttribute('data-mode', mode);
         widget.setAttribute('data-blank', usingBlank ? '1' : '0');
-      }
-      if (btnLabels) {
-        btnLabels.disabled = mode === 'locate' || mode === 'review';
-        btnLabels.classList.toggle('is-active', labelsVisible && mode === 'explore');
-        btnLabels.setAttribute('aria-pressed', (labelsVisible && mode === 'explore') ? 'true' : 'false');
-        btnLabels.textContent = labelsVisible ? '⬜ خريطة صماء' : '🏷️ إظهار التسميات';
-      }
-      if (btnQuiz) {
-        const inQuizFlow = mode === 'locate' || mode === 'review';
-        btnQuiz.classList.toggle('is-active', inQuizFlow);
-        btnQuiz.textContent = inQuizFlow ? '✖ إنهاء التدريب' : '🎯 تدريب: حدّد الموقع';
       }
       host.querySelectorAll('.smap-mode-tab').forEach((tab) => {
         const tm = tab.getAttribute('data-smap-mode');
@@ -220,6 +360,11 @@ window.SocialMap = (() => {
           viewport.scrollTop = 0;
         }
       }
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => resolveLabelOverlaps());
+      } else {
+        resolveLabelOverlaps();
+      }
     }
 
     function renderPins() {
@@ -243,7 +388,7 @@ window.SocialMap = (() => {
         const rItem = reviewByTarget.get(p.id);
         const showReviewLabel = mode === 'review' && Boolean(rItem);
         const label = showNames
-          ? `<span class="smap-pin-label">${esc(p.name)}</span>`
+          ? `<span class="smap-pin-label">${shortableName(p.name)}</span>`
           : (showReviewLabel ? `<span class="smap-pin-label is-reveal">${esc(p.name)}</span>` : '');
         const numBadge = (mode === 'locate' || mode === 'review') ? `<span class="smap-pin-num">${idx + 1}</span>` : '';
         const staggerCls = showNames ? (placements.get(p.id) || '') : '';
@@ -277,6 +422,10 @@ window.SocialMap = (() => {
         });
         btn.addEventListener('keydown', (e) => handlePinKeydown(e, Number(btn.getAttribute('data-pin-idx'))));
       });
+      resolveLabelOverlaps();
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => resolveLabelOverlaps());
+      }
     }
 
     function handlePinKeydown(e, idx) {
@@ -488,11 +637,16 @@ window.SocialMap = (() => {
     function setFullscreen(next) {
       isFullscreen = Boolean(next);
       widget.classList.toggle('is-fullscreen', isFullscreen);
-      document.body.classList.toggle('smap-fullscreen-open', isFullscreen);
+      syncBodyFullscreenClass();
       if (btnFs) {
         btnFs.setAttribute('aria-pressed', isFullscreen ? 'true' : 'false');
         btnFs.textContent = isFullscreen ? '⤢ إنهاء الملء' : '⛶ ملء الشاشة';
         btnFs.title = isFullscreen ? 'إغلاق وضع ملء الشاشة' : 'عرض الخريطة بملء الشاشة';
+      }
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => resolveLabelOverlaps());
+      } else {
+        resolveLabelOverlaps();
       }
     }
 
@@ -541,16 +695,52 @@ window.SocialMap = (() => {
       viewport.addEventListener('pointerleave', stopDrag);
     }
 
+    let cleaned = false;
+    let resizeObserver = null;
     const onDocKeydown = (e) => {
+      if (!widget.isConnected) {
+        cleanup();
+        return;
+      }
       if (e.key === 'Escape' && isFullscreen) {
-        if (!document.body.contains(widget)) {
-          document.removeEventListener('keydown', onDocKeydown);
-          return;
-        }
         setFullscreen(false);
       }
     };
+    const instance = {
+      widget,
+      isFullscreen: () => isFullscreen,
+      cleanup
+    };
+    function cleanup() {
+      if (cleaned) return;
+      cleaned = true;
+      document.removeEventListener('keydown', onDocKeydown);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      if (isFullscreen) {
+        isFullscreen = false;
+        widget.classList.remove('is-fullscreen');
+      }
+      activeInstances.delete(instance);
+      if (host.__smapCleanup === cleanup) {
+        delete host.__smapCleanup;
+      }
+      syncBodyFullscreenClass();
+      if (activeInstances.size === 0 && detachObserver) {
+        detachObserver.disconnect();
+        detachObserver = null;
+      }
+    }
+    host.__smapCleanup = cleanup;
+    activeInstances.add(instance);
+    ensureDetachObserver();
     document.addEventListener('keydown', onDocKeydown);
+    if (typeof ResizeObserver === 'function' && stage) {
+      resizeObserver = new ResizeObserver(() => resolveLabelOverlaps());
+      resizeObserver.observe(stage);
+    }
 
     host.querySelector('[data-smap="zoom-in"]')?.addEventListener('click', () => {
       if (zoomIdx < ZOOM_LEVELS.length - 1) { zoomIdx++; applyZoom(); }
@@ -560,14 +750,6 @@ window.SocialMap = (() => {
     });
     host.querySelector('[data-smap="zoom-reset"]')?.addEventListener('click', () => {
       zoomIdx = 0; applyZoom();
-    });
-    btnLabels?.addEventListener('click', () => {
-      labelsVisible = !labelsVisible;
-      renderPins();
-    });
-    btnQuiz?.addEventListener('click', () => {
-      if (mode === 'locate' || mode === 'review') exitQuiz();
-      else startQuiz();
     });
     btnFs?.addEventListener('click', () => setFullscreen(!isFullscreen));
 
@@ -600,7 +782,13 @@ window.SocialMap = (() => {
     renderInfo(pins[0]);
   }
 
-  return { mount };
+  function unmount(host) {
+    if (host && typeof host.__smapCleanup === 'function') {
+      host.__smapCleanup();
+    }
+  }
+
+  return { mount, unmount };
 })();
 
 window.__SOCIAL_MAP_MODULE_READY__ = true;

@@ -4334,11 +4334,15 @@ html[data-contrast="high"] .offline-book.is-highlighted { border-width: 4px; }
   background: #ffffff;
   color: #7c2d12;
   border-radius: 8px;
-  padding: 0.3rem 0.6rem;
-  font-size: 0.76rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .smap-btn:disabled {
   opacity: 0.45;
@@ -4445,7 +4449,7 @@ html[data-contrast="high"] .offline-book.is-highlighted { border-width: 4px; }
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  justify-content: center;
   z-index: 5;
 }
 .smap-pin-dot {
@@ -4473,15 +4477,20 @@ html[data-contrast="high"] .offline-book.is-highlighted { border-width: 4px; }
 .smap-pin.is-correct .smap-pin-dot { background: #16a34a !important; }
 .smap-pin.is-wrong .smap-pin-dot { background: #dc2626 !important; }
 .smap-pin-label {
-  background: rgba(15, 23, 42, 0.88);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(var(--lbl-x, 12px), var(--lbl-y, -50%));
+  background: rgba(15, 23, 42, 0.9);
   color: #ffffff;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 800;
-  padding: 1px 5px;
-  border-radius: 5px;
+  padding: 1px 4px;
+  border-radius: 4px;
   white-space: nowrap;
   pointer-events: none;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  line-height: 1.25;
 }
 .smap-pin-label.is-reveal { background: #15803d; }
 .social-map-legend {
@@ -4923,11 +4932,17 @@ body.dark-mode .quiz-order-move,
   background: #ffffff;
   color: #7c2d12;
   border-radius: 999px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.76rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
-  min-height: 34px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.social-map-widget .btn {
+  min-height: 44px;
 }
 .smap-mode-tab.is-active {
   background: #c2410c;
@@ -4957,11 +4972,20 @@ body.dark-mode .quiz-order-move,
   min-height: 55vh;
 }
 body.smap-fullscreen-open { overflow: hidden; }
-.smap-pin.is-stagger-up .smap-pin-label { transform: translateY(-105%); }
-.smap-pin.is-stagger-down .smap-pin-label { transform: translateY(105%); }
-.smap-pin.is-label-left { flex-direction: row-reverse; }
+@media (max-width: 480px) {
+  .social-map-widget.is-dense-map .smap-pin-label {
+    font-size: 0.54rem;
+    padding: 0 2px;
+    line-height: 1.15;
+    border-radius: 3px;
+  }
+  .social-map-widget.is-dense-map .smap-lbl-extra { display: none; }
+}
 .smap-pin.is-review-missed .smap-pin-dot { background: #dc2626 !important; }
 .smap-pin.is-muted { opacity: 0.45; }
+/* التسمية المشار إليها لا تختفي تحت دبوس مجاور */
+.smap-pin:hover,
+.smap-pin:focus-visible { z-index: 13; }
 .smap-pin:focus-visible,
 .quiz-mappin-dot:focus-visible,
 .smap-btn:focus-visible,

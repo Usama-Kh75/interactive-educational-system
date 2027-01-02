@@ -22,6 +22,7 @@ let quizOrderTokenMap = new Map();
 let quizOrderSeq = 0;
 let quizLastAutoSubmitNotice = null;
 let quizSessionNoticeText = '';
+let quizTimedFeedbackLocked = false;
 let practiceOrigin = null;
 let activeRemediation = null;
 let lastNormalQuizSnapshot = null;
@@ -115,32 +116,54 @@ window.QuizGrader = (() => {
   function parseNumericScalar(str) {
     const raw = convertArabicDigits(String(str ?? '').normalize('NFC'))
       .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/(\d)\s*½/g, '$1 1/2')
       .replace(/½/g, '1/2')
+      .replace(/(\d)\s*¼/g, '$1 1/4')
       .replace(/¼/g, '1/4')
+      .replace(/(\d)\s*¾/g, '$1 3/4')
       .replace(/¾/g, '3/4')
+      .replace(/(\d)\s*⅓/g, '$1 1/3')
       .replace(/⅓/g, '1/3')
+      .replace(/(\d)\s*⅔/g, '$1 2/3')
       .replace(/⅔/g, '2/3')
       .replace(/[إأآٱ]/g, 'ا')
       .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+      .replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2')
       .replace(/[«»“”"'`()[\]{},،؛:!؟?]/g, ' ')
+      // التلميذ يختم جوابه بنقطة أو شرطة: تُحذف من الطرف وحده فتبقى الفاصلة العشرية والإشارة السالبة
+      .replace(/[\s.\-–—]+$/, '')
+      .replace(/^[\s.]+/, '')
       .replace(/(\d)(هـ|ه|م|%|°|كم|سم|متر|مترا|كغم|غم)(?=\s|$)/gi, '$1 $2')
       .replace(/\s+/g, ' ')
       .trim();
     if (!raw) return null;
     const parts = raw.split(' ');
-    const numTok = parts[0];
     let val = NaN;
-    const fracMatch = numTok.match(/^([+-]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
-    if (fracMatch) {
-      const denom = Number(fracMatch[2]);
+    let unitStart = 1;
+    const mixedFracMatch = parts.length >= 2 && /^[+-]?\d+$/.test(parts[0])
+      ? parts[1].match(/^(\d+)\/(\d+)$/)
+      : null;
+    if (mixedFracMatch) {
+      const denom = Number(mixedFracMatch[2]);
       if (!denom) return null;
-      val = Number(fracMatch[1]) / denom;
-    } else if (/^[+-]?\d+(?:\.\d+)?$/.test(numTok)) {
-      val = Number(numTok);
+      const whole = Number(parts[0]);
+      const sign = parts[0].startsWith('-') ? -1 : 1;
+      val = whole + sign * (Number(mixedFracMatch[1]) / denom);
+      unitStart = 2;
     } else {
-      return null;
+      const numTok = parts[0];
+      const fracMatch = numTok.match(/^([+-]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+      if (fracMatch) {
+        const denom = Number(fracMatch[2]);
+        if (!denom) return null;
+        val = Number(fracMatch[1]) / denom;
+      } else if (/^[+-]?\d+(?:\.\d+)?$/.test(numTok)) {
+        val = Number(numTok);
+      } else {
+        return null;
+      }
     }
-    const unitParts = parts.slice(1).map((u) => u.toLowerCase());
+    const unitParts = parts.slice(unitStart).map((u) => u.toLowerCase());
     if (unitParts.length > 2) return null;
     const unitCanon = [];
     for (const u of unitParts) {
@@ -176,7 +199,9 @@ window.QuizGrader = (() => {
       .replace(/\b(?:شمالا|جنوبا|شرقا|غربا|عرض|طول)\b/g, ' ')
       .replace(/\s*([\-–—~])\s*/g, ' $1 ')
       .replace(/\s+و(?=\d)/g, ' و ')
-      .replace(/[،,;]+/g, ' ')
+      .replace(/[،,;«»“”"'`()[\]{}!؟?:؛]+/g, ' ')
+      .replace(/[\s.\-–—~]+$/, '')
+      .replace(/^[\s.]+/, '')
       .replace(/\s+/g, ' ')
       .trim();
     const parts = raw.split(' ').filter(Boolean);
@@ -259,10 +284,23 @@ window.QuizGrader = (() => {
     }
 
     // 3. مطابقة نصية دقيقة حسب اللغة (إنجليزي منفصل عن عربي)
+    // إذا كانت جميع الإجابات المعتمدة أعداداً أو نطاقات عددية فلا يُنتقل إلى المطابقة النصية التي تحذف الشرطة والنقطة
+    const textCandidates = candidates.filter((cand) => !parseNumericScalar(cand) && !parseNumericRange(cand));
+    if (textCandidates.length === 0) {
+      return {
+        status: 'wrong',
+        isCorrect: false,
+        rawInput: rawStr,
+        normalizedInput: hasArabic(rawStr) ? normalizeFillArabic(rawStr) : normalizeFillEnglish(rawStr),
+        matchedCandidate: null,
+        reason: 'numeric_expected'
+      };
+    }
+
     const inputIsPureEnglish = hasLatin(rawStr) && !hasArabic(rawStr);
     if (inputIsPureEnglish) {
       const uEn = normalizeFillEnglish(rawStr);
-      for (const cand of candidates) {
+      for (const cand of textCandidates) {
         if (hasLatin(cand) && !hasArabic(cand) && normalizeFillEnglish(cand) === uEn) {
           return { status: 'correct', isCorrect: true, rawInput: rawStr, normalizedInput: uEn, matchedCandidate: cand };
         }
@@ -274,7 +312,7 @@ window.QuizGrader = (() => {
     if (!uAr) {
       return { status: 'unanswered', isCorrect: false, rawInput: rawStr, normalizedInput: '', matchedCandidate: null };
     }
-    for (const cand of candidates) {
+    for (const cand of textCandidates) {
       if (normalizeFillArabic(cand) === uAr) {
         return { status: 'correct', isCorrect: true, rawInput: rawStr, normalizedInput: uAr, matchedCandidate: cand };
       }
@@ -614,9 +652,52 @@ function getQuizSessionModeLabel(sessionMode) {
   })[sessionMode] || 'اختبار تفاعلي';
 }
 
+function cloneQuizData(val) {
+  if (val === undefined) return undefined;
+  if (val === null) return null;
+  try {
+    return JSON.parse(JSON.stringify(val));
+  } catch {
+    return Array.isArray(val) ? val.slice() : { ...val };
+  }
+}
+
+function formatQuizAnswerText(val) {
+  if (Array.isArray(val)) return val.map((s) => String(s ?? '').trim()).join(' | ');
+  if (val === undefined || val === null) return '';
+  return String(val).trim();
+}
+
+function maybeLatchTimedLock() {
+  if (quizTimerActive || (currentQuizMeta && currentQuizMeta.sessionMode === 'timed_exam')) {
+    quizTimedFeedbackLocked = true;
+  }
+}
+
+function captureOrderLayouts() {
+  const layouts = {};
+  for (const q of (currentQuizQuestions || [])) {
+    if ((q.qType || 'mcq') === 'order') {
+      const list = document.getElementById(`order-list-${q.id}`);
+      if (list) {
+        const idx = getOrderListIndices(list);
+        if (idx.length === (q.sequence || []).length) layouts[q.id] = idx;
+      }
+    }
+  }
+  return layouts;
+}
+
 function isInstantFeedbackLocked() {
   const sm = currentQuizMeta && currentQuizMeta.sessionMode;
-  return quizSubmitted || quizTimerActive || sm === 'timed_exam' || sm === 'remediation_verify';
+  return quizSubmitted || quizTimerActive || quizTimedFeedbackLocked || sm === 'timed_exam' || sm === 'remediation_verify';
+}
+
+function updateQuizSubtitleChip() {
+  const subtitle = document.getElementById('examSubtitle');
+  if (subtitle && currentQuizMeta) {
+    subtitle.innerHTML = `<strong>${escapeHtml(currentQuizMeta.subjectName)}:</strong> ${escapeHtml(currentQuizMeta.title)} (${currentQuizQuestions.length} أسئلة منهجية) · <span class="quiz-mode-chip">${escapeHtml(getQuizSessionModeLabel(currentQuizMeta.sessionMode))}</span>`;
+  }
 }
 
 function syncQuizModeControlsUI() {
@@ -630,7 +711,7 @@ function syncQuizModeControlsUI() {
   if (fbBtn) {
     fbBtn.disabled = locked;
     fbBtn.title = locked && !quizSubmitted
-      ? 'لا يمكن تفعيل التصحيح الفوري أثناء الامتحان المؤقت أو اختبار التحقق'
+      ? 'لا يمكن تفعيل التصحيح الفوري أثناء الامتحان المؤقت أو اختبار التحقق حتى التسليم أو بدء اختبار جديد'
       : '';
   }
   const timerDisplay = document.getElementById('quizTimerDisplay');
@@ -646,6 +727,26 @@ function syncQuizModeControlsUI() {
     }
   }
   if (timerBtn) timerBtn.disabled = quizSubmitted;
+  // تحديث أزرار التحقق والمساعدة داخل بطاقات الأسئلة قبل التسليم
+  if (!quizSubmitted) {
+    document.querySelectorAll('.quiz-fill-hint-wrap, .quiz-fill-opts').forEach((el) => {
+      if (!instantFeedbackMode) el.classList.add('hidden');
+      else if (el.classList.contains('quiz-fill-hint-wrap')) el.classList.remove('hidden');
+    });
+    for (const q of (currentQuizQuestions || [])) {
+      const qt = q.qType || 'mcq';
+      if (qt === 'fill') {
+        const b = document.getElementById(`fill-check-${q.id}`);
+        if (b) b.textContent = instantFeedbackMode ? 'تحقّق' : 'حفظ الإجابة';
+      } else if (qt === 'match') {
+        const b = document.getElementById(`match-check-${q.id}`);
+        if (b) b.textContent = instantFeedbackMode ? 'تحقّق من المطابقة' : 'حفظ المطابقة';
+      } else if (qt === 'order') {
+        const b = document.getElementById(`order-check-${q.id}`);
+        if (b) b.textContent = instantFeedbackMode ? 'تحقّق من الترتيب' : 'حفظ الترتيب';
+      }
+    }
+  }
 }
 
 function showQuizSessionNotice(text, tone = 'warn') {
@@ -711,6 +812,7 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
   quizOrderTokenMap = new Map();
   quizOrderSeq = 0;
   quizLastAutoSubmitNotice = null;
+  quizTimedFeedbackLocked = Boolean(options.restoreTimedLock);
   showQuizSessionNotice('');
   practiceOrigin = options.practiceOrigin || null;
   activeRemediation = options.remediation || null;
@@ -807,13 +909,19 @@ function setupQuizData(questions, title, subjectName, currId = 3, chapterId = nu
   resetQuizTimer();
 
   // رسم الأسئلة وشريط التقدم وشبكة القفز ولوحة التشخيص والعلاج
-  renderQuizQuestions();
+  renderQuizQuestions({ orderLayouts: options.orderLayouts });
+  if (options.restoreResponseState) {
+    quizResponseState = cloneQuizData(options.restoreResponseState) || {};
+  }
+  if (options.restoreQuestionStartMs) {
+    quizQuestionStartMs = { ...options.restoreQuestionStartMs };
+  }
   updateQuizProgressUI();
   renderLessonDiagnosticsPanel(currentQuizMeta.currId);
 }
 
 // رسم أسئلة الاختبار في الحاوية التفاعلية
-function renderQuizQuestions() {
+function renderQuizQuestions(renderOpts = {}) {
   const container = document.getElementById('quizQuestionsContainer');
   if (!container) return;
   container.innerHTML = '';
@@ -947,17 +1055,29 @@ function renderQuizQuestions() {
         </div>
       `;
     } else if (qType === 'order' && Array.isArray(q.sequence) && q.sequence.length >= 2) {
-      const initialOrder = q.sequence.map((txt, origIdx) => {
-        const token = `ord_${++quizOrderSeq}_${Math.random().toString(36).slice(2, 7)}`;
-        quizOrderTokenMap.set(token, origIdx);
-        return { txt, origIdx, token };
-      });
-      for (let i = initialOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [initialOrder[i], initialOrder[j]] = [initialOrder[j], initialOrder[i]];
-      }
-      if (initialOrder.every((it, k) => it.origIdx === k) && initialOrder.length >= 2) {
-        [initialOrder[0], initialOrder[1]] = [initialOrder[1], initialOrder[0]];
+      const savedOrder = renderOpts && renderOpts.orderLayouts && Array.isArray(renderOpts.orderLayouts[q.id]) && renderOpts.orderLayouts[q.id].length === q.sequence.length
+        ? renderOpts.orderLayouts[q.id]
+        : null;
+      let initialOrder;
+      if (savedOrder) {
+        initialOrder = savedOrder.map((origIdx) => {
+          const token = `ord_${++quizOrderSeq}_${Math.random().toString(36).slice(2, 7)}`;
+          quizOrderTokenMap.set(token, origIdx);
+          return { txt: q.sequence[origIdx], origIdx, token };
+        });
+      } else {
+        initialOrder = q.sequence.map((txt, origIdx) => {
+          const token = `ord_${++quizOrderSeq}_${Math.random().toString(36).slice(2, 7)}`;
+          quizOrderTokenMap.set(token, origIdx);
+          return { txt, origIdx, token };
+        });
+        for (let i = initialOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [initialOrder[i], initialOrder[j]] = [initialOrder[j], initialOrder[i]];
+        }
+        if (initialOrder.every((it, k) => it.origIdx === k) && initialOrder.length >= 2) {
+          [initialOrder[0], initialOrder[1]] = [initialOrder[1], initialOrder[0]];
+        }
       }
       answerUiHtml = `
         <div class="quiz-order-box" id="order-box-${q.id}">
@@ -985,13 +1105,17 @@ function renderQuizQuestions() {
       const quizMapSrc = q.blankMapSrc || q.mapSrc;
       answerUiHtml = `
         <div class="quiz-mappin-box" id="mappin-box-${q.id}">
-          <div class="quiz-mappin-stage" dir="ltr" style="aspect-ratio: ${Number(q.w) || 800} / ${Number(q.h) || 600};">
-            <img src="${escapeForAttribute(quizMapSrc)}" alt="خريطة صماء لتحديد الموقع المطلوب" loading="lazy" decoding="async" draggable="false" />
+          <div class="quiz-mappin-stage" id="mappin-stage-${q.id}" dir="ltr" style="aspect-ratio: ${Number(q.w) || 800} / ${Number(q.h) || 600};">
+            <img id="mappin-img-${q.id}" src="${escapeForAttribute(quizMapSrc)}" alt="خريطة صماء لتحديد الموقع المطلوب" loading="eager" decoding="async" draggable="false" />
             ${q.pins.map((pin) => {
               const px = (pin.x !== null && pin.x !== undefined && pin.x !== '' && Number.isFinite(Number(pin.x))) ? Number(pin.x) : 50;
               const py = (pin.y !== null && pin.y !== undefined && pin.y !== '' && Number.isFinite(Number(pin.y))) ? Number(pin.y) : 50;
               return `<button type="button" class="quiz-mappin-dot" data-pin-label="${escapeForAttribute(pin.label)}" style="left:${px}%; top:${py}%;" aria-label="${escapeForAttribute('الموقع ' + pin.label)}">${escapeHtml(pin.label)}</button>`;
             }).join('')}
+          </div>
+          <div class="quiz-visual-error hidden" id="mappin-err-${q.id}" role="alert">
+            ⚠️ تعذّر تحميل صورة الخريطة لهذا السؤال — لن يُحتسب عليك خطأً إن تُرك دون إجابة.
+            <button type="button" class="btn btn-secondary btn-sm" id="mappin-retry-${q.id}">🔄 إعادة تحميل الخريطة</button>
           </div>
           <p class="quiz-order-tip">اضغط على الدبوس الصحيح على الخريطة أو اختر رمز الموقع أدناه:</p>
           <div class="options-group">
@@ -1152,12 +1276,16 @@ function recordGradedAttempt(q, studentAnswer, isCorrect, baseStatus, { revealNo
 
   if (silentSave) {
     // حفظ تلقائي في وضع الامتحان أو قبل الضغط على تحقق: لا يكشف الحل ولا يجمّد المحاولة الأولى
-    rec.status = baseStatus === 'unanswered'
-      ? (rec.mediaLoadFailed ? 'technical_error' : 'unanswered')
-      : (baseStatus === 'incomplete' ? 'incomplete' : 'answered_pending');
+    if (baseStatus !== 'unanswered') maybeLatchTimedLock();
+    if (!rec.firstAttempt) {
+      rec.status = baseStatus === 'unanswered'
+        ? (rec.mediaLoadFailed ? 'technical_error' : 'unanswered')
+        : (baseStatus === 'incomplete' ? 'incomplete' : 'answered_pending');
+    }
     return rec;
   }
 
+  if (baseStatus !== 'unanswered') maybeLatchTimedLock();
   rec.attempts = (rec.attempts || 0) + 1;
   const attemptObj = { answer: studentAnswer, isCorrect: Boolean(isCorrect), status: baseStatus, at: nowIso };
   if (!rec.firstAttempt) {
@@ -1435,8 +1563,8 @@ function wireRichQuizQuestion(qDiv, q) {
 
       if (graded.status === 'incomplete') {
         if (msg) { msg.textContent = 'اختر مطابقة لكل صف أولاً لإتمام التحقق.'; msg.className = 'quiz-widget-msg is-warn'; }
-        recordGradedAttempt(q, vals, false, 'incomplete', { revealNow: false });
-        updateRevealedJumpAndBadge(q.id, rec);
+        recordGradedAttempt(q, vals, false, 'incomplete', { silentSave: true });
+        updateNeutralJumpAndBadge(q.id, true, 'غير مكتمل');
         updateQuizProgressUI();
         return;
       }
@@ -1589,6 +1717,35 @@ function wireRichQuizQuestion(qDiv, q) {
       updateQuizProgressUI();
     });
   } else if (qType === 'map_pin' && Array.isArray(q.pins)) {
+    const stage = qDiv.querySelector(`#mappin-stage-${q.id}`);
+    const img = qDiv.querySelector(`#mappin-img-${q.id}`);
+    const errBox = qDiv.querySelector(`#mappin-err-${q.id}`);
+    const retryBtn = qDiv.querySelector(`#mappin-retry-${q.id}`);
+    const quizMapSrc = q.blankMapSrc || q.mapSrc;
+    const markMapFailed = () => {
+      rec.mediaLoadFailed = true;
+      if (stage) stage.classList.add('hidden');
+      if (errBox) errBox.classList.remove('hidden');
+      if (rec.status === 'unanswered') rec.status = 'technical_error';
+    };
+    const markMapLoaded = () => {
+      rec.mediaLoadFailed = false;
+      if (stage) stage.classList.remove('hidden');
+      if (errBox) errBox.classList.add('hidden');
+      if (rec.status === 'technical_error') rec.status = 'unanswered';
+    };
+    if (img) {
+      img.addEventListener('error', markMapFailed);
+      img.addEventListener('load', markMapLoaded);
+      if (img.complete && img.naturalWidth === 0) markMapFailed();
+    }
+    retryBtn?.addEventListener('click', () => {
+      if (!img || !quizMapSrc) return;
+      errBox?.classList.add('hidden');
+      stage?.classList.remove('hidden');
+      const sep = quizMapSrc.includes('?') ? '&' : '?';
+      img.src = `${quizMapSrc}${sep}_retry=${Date.now()}`;
+    });
     const dots = Array.from(qDiv.querySelectorAll('.quiz-mappin-dot'));
     const compare = qDiv.querySelector(`#mappin-compare-${q.id}`);
     dots.forEach((dot) => {
@@ -1835,27 +1992,12 @@ function syncPendingWidgetAnswers() {
   });
 }
 
-function evaluateQuestionFinalResult(q) {
+function gradeCurrentAnswer(q) {
   const rec = ensureQuizResponseRecord(q);
   const qType = q.qType || 'mcq';
   const correctTarget = (q.correct !== undefined) ? q.correct : q.answer;
   const rawAns = selectedQuizAnswers[q.id];
 
-  // إذا كان الطالب قد أجاب سابقاً في وضع التدريب الحر فالمحاولة الأولى هي المعيار الحقيقي للدرجة
-  if (rec.firstAttempt) {
-    const firstOk = Boolean(rec.firstAttempt.isCorrect);
-    const status = rec.status === 'corrected_after_reveal'
-      ? 'corrected_after_reveal'
-      : (firstOk ? 'first_attempt_correct' : (rec.firstAttempt.status === 'incomplete' ? 'incomplete' : (rec.firstAttempt.status === 'unanswered' ? (rec.mediaLoadFailed ? 'technical_error' : 'unanswered') : 'wrong')));
-    return {
-      isCorrect: firstOk,
-      status,
-      studentAnswer: rec.studentAnswer ?? rec.firstAttempt.answer,
-      modelAnswer: rec.modelAnswer
-    };
-  }
-
-  // تصحيح الإجابات المحفوظة في وضع الامتحان / عند التسليم التلقائي
   if (qType === 'fill') {
     if (typeof rawAns === 'number' && Array.isArray(q.options)) {
       const chosenTxt = String(q.options[rawAns] || '');
@@ -1894,7 +2036,7 @@ function evaluateQuestionFinalResult(q) {
       const chosenTxt = Array.isArray(q.options) ? String(q.options[rawAns] || '') : '';
       return { isCorrect: ok, status: ok ? 'first_attempt_correct' : 'wrong', studentAnswer: chosenTxt, modelAnswer: rec.modelAnswer };
     }
-    return { isCorrect: false, status: 'unanswered', studentAnswer: '', modelAnswer: rec.modelAnswer };
+    return { isCorrect: false, status: rec.mediaLoadFailed ? 'technical_error' : 'unanswered', studentAnswer: '', modelAnswer: rec.modelAnswer };
   }
 
   // MCQ / TF / Visual
@@ -1904,6 +2046,47 @@ function evaluateQuestionFinalResult(q) {
   const ok = rawAns === correctTarget;
   const chosenTxt = Array.isArray(q.options) ? String(q.options[rawAns] || '') : String(rawAns);
   return { isCorrect: ok, status: ok ? 'first_attempt_correct' : 'wrong', studentAnswer: chosenTxt, modelAnswer: rec.modelAnswer };
+}
+
+function evaluateQuestionFinalResult(q) {
+  const rec = ensureQuizResponseRecord(q);
+  const latest = gradeCurrentAnswer(q);
+
+  // إذا كان الطالب قد أجاب سابقاً في وضع التدريب الحر فالمحاولة الأولى هي المعيار الحقيقي للدرجة
+  // لكن آخر إجابة تُصحَّح دائماً وتُحفظ في finalAttempt وتُعرض في التقرير بلا تناقض
+  if (rec.firstAttempt) {
+    const firstOk = Boolean(rec.firstAttempt.isCorrect);
+    const status = firstOk
+      ? 'first_attempt_correct'
+      : (rec.solutionRevealed && latest.isCorrect
+        ? 'corrected_after_reveal'
+        : (rec.status === 'corrected_after_reveal'
+          ? 'corrected_after_reveal'
+          : (rec.firstAttempt.status === 'incomplete'
+            ? 'incomplete'
+            : (rec.firstAttempt.status === 'unanswered' ? (rec.mediaLoadFailed ? 'technical_error' : 'unanswered') : 'wrong'))));
+    return {
+      isCorrect: firstOk,
+      status,
+      studentAnswer: latest.studentAnswer,
+      firstAnswer: rec.firstAttempt.answer,
+      finalAnswer: latest.studentAnswer,
+      finalIsCorrect: Boolean(latest.isCorrect),
+      finalStatus: latest.status,
+      modelAnswer: rec.modelAnswer,
+      chosenLabel: latest.chosenLabel,
+      matchResult: latest.matchResult,
+      orderResult: latest.orderResult
+    };
+  }
+
+  return {
+    ...latest,
+    firstAnswer: latest.studentAnswer,
+    finalAnswer: latest.studentAnswer,
+    finalIsCorrect: Boolean(latest.isCorrect),
+    finalStatus: latest.status
+  };
 }
 
 // تسليم الاختبار وحساب الدرجة وإظهار شهادة الإنجاز
@@ -1935,15 +2118,21 @@ function submitQuiz(restoring = false, submitOpts = {}) {
     rec.status = evalRes.status;
     rec.studentAnswer = evalRes.studentAnswer;
     rec.solutionRevealed = true;
+    const submitNowIso = new Date().toISOString();
     if (!rec.firstAttempt) {
       rec.firstAttempt = {
-        answer: evalRes.studentAnswer,
+        answer: evalRes.firstAnswer ?? evalRes.studentAnswer,
         isCorrect: evalRes.isCorrect,
         status: evalRes.status,
-        at: new Date().toISOString()
+        at: submitNowIso
       };
     }
-    rec.finalAttempt = rec.finalAttempt || rec.firstAttempt;
+    rec.finalAttempt = {
+      answer: evalRes.finalAnswer ?? evalRes.studentAnswer,
+      isCorrect: Boolean(evalRes.finalIsCorrect),
+      status: evalRes.finalStatus || evalRes.status,
+      at: submitNowIso
+    };
 
     const isCorrect = evalRes.isCorrect;
     if (evalRes.status === 'technical_error') {
@@ -1974,8 +2163,13 @@ function submitQuiz(restoring = false, submitOpts = {}) {
       if (tog) tog.disabled = true;
       if (cmp) {
         cmp.classList.remove('hidden');
-        const shownStudent = String(evalRes.studentAnswer || '').trim() || '— (لم تُكتب إجابة)';
-        cmp.innerHTML = `<div><strong>إجابتك:</strong> ${escapeHtml(shownStudent)}</div><div><strong>الإجابة النموذجية:</strong> ${escapeHtml(rec.modelAnswer)}</div>`;
+        const firstTxt = formatQuizAnswerText(rec.firstAttempt?.answer) || '— (لم تُكتب إجابة)';
+        const finalTxt = formatQuizAnswerText(rec.finalAttempt?.answer) || '— (لم تُكتب إجابة)';
+        if (firstTxt !== finalTxt) {
+          cmp.innerHTML = `<div><strong>محاولتك الأولى (المحتسبة):</strong> ${escapeHtml(firstTxt)}</div><div><strong>إجابتك الأخيرة:</strong> ${escapeHtml(finalTxt)}</div><div><strong>الإجابة النموذجية:</strong> ${escapeHtml(rec.modelAnswer)}</div>`;
+        } else {
+          cmp.innerHTML = `<div><strong>إجابتك:</strong> ${escapeHtml(finalTxt)}</div><div><strong>الإجابة النموذجية:</strong> ${escapeHtml(rec.modelAnswer)}</div>`;
+        }
       }
     } else if (qType === 'match' && Array.isArray(q.pairs)) {
       const box = document.getElementById(`match-box-${q.id}`);
@@ -2012,8 +2206,14 @@ function submitQuiz(restoring = false, submitOpts = {}) {
         list.querySelectorAll('.quiz-order-move').forEach((b) => { b.disabled = true; });
         if (cmp) {
           cmp.classList.remove('hidden');
+          const firstSeq = formatQuizAnswerText(rec.firstAttempt?.answer) || '— (لم يُعدَّل الترتيب)';
           const studentSeq = evalRes.status === 'unanswered' ? '— (لم يُعدَّل الترتيب)' : texts.join(' ← ');
-          cmp.innerHTML = `<div><strong>ترتيبك:</strong> ${escapeHtml(studentSeq)}</div><div><strong>الترتيب النموذجي:</strong> ${escapeHtml(q.sequence.join(' ← '))}</div>`;
+          const finalCmp = formatQuizAnswerText(rec.finalAttempt?.answer);
+          if (firstSeq && finalCmp && firstSeq !== finalCmp) {
+            cmp.innerHTML = `<div><strong>ترتيبك الأول (المحتسب):</strong> ${escapeHtml(firstSeq.replace(/\s*\|\s*/g, ' ← '))}</div><div><strong>ترتيبك الأخير:</strong> ${escapeHtml(studentSeq)}</div><div><strong>الترتيب النموذجي:</strong> ${escapeHtml(q.sequence.join(' ← '))}</div>`;
+          } else {
+            cmp.innerHTML = `<div><strong>ترتيبك:</strong> ${escapeHtml(studentSeq)}</div><div><strong>الترتيب النموذجي:</strong> ${escapeHtml(q.sequence.join(' ← '))}</div>`;
+          }
         }
       }
     } else if (qType === 'map_pin') {
@@ -2028,7 +2228,13 @@ function submitQuiz(restoring = false, submitOpts = {}) {
       });
       if (cmp) {
         cmp.classList.remove('hidden');
-        cmp.innerHTML = `<div><strong>اختيارك:</strong> ${escapeHtml(String(evalRes.studentAnswer || '— (لم يُحدَّد موقع)'))}</div><div><strong>الموقع الصحيح:</strong> الموقع «${escapeHtml(q.correctPinLabel || '')}»</div>`;
+        const firstTxt = formatQuizAnswerText(rec.firstAttempt?.answer) || '— (لم يُحدَّد موقع)';
+        const finalTxt = formatQuizAnswerText(evalRes.studentAnswer) || '— (لم يُحدَّد موقع)';
+        if (firstTxt !== finalTxt) {
+          cmp.innerHTML = `<div><strong>اختيارك الأول (المحتسب):</strong> ${escapeHtml(firstTxt)}</div><div><strong>اختيارك الأخير:</strong> ${escapeHtml(finalTxt)}</div><div><strong>الموقع الصحيح:</strong> الموقع «${escapeHtml(q.correctPinLabel || '')}»</div>`;
+        } else {
+          cmp.innerHTML = `<div><strong>اختيارك:</strong> ${escapeHtml(finalTxt)}</div><div><strong>الموقع الصحيح:</strong> الموقع «${escapeHtml(q.correctPinLabel || '')}»</div>`;
+        }
       }
     } else if (qType === 'visual' && q.alt) {
       const imgEl = document.getElementById(`visual-img-${q.id}`);
@@ -2074,9 +2280,9 @@ function submitQuiz(restoring = false, submitOpts = {}) {
       lessonId: q.lessonId ?? null,
       qType,
       question: String(q.question || '').slice(0, 220),
-      studentAnswer: Array.isArray(evalRes.studentAnswer)
-        ? evalRes.studentAnswer.map((s) => String(s || '').slice(0, 80)).join(' | ')
-        : String(evalRes.studentAnswer || '').slice(0, 160),
+      studentAnswer: formatQuizAnswerText(evalRes.studentAnswer).slice(0, 160),
+      firstAnswer: formatQuizAnswerText(rec.firstAttempt?.answer).slice(0, 160),
+      finalAnswer: formatQuizAnswerText(rec.finalAttempt?.answer).slice(0, 160),
       modelAnswer: String(rec.modelAnswer || '').slice(0, 160),
       firstAttemptCorrect: Boolean(rec.firstAttempt && rec.firstAttempt.isCorrect),
       finalCorrect: Boolean(rec.finalAttempt && rec.finalAttempt.isCorrect),
@@ -2513,12 +2719,26 @@ function toggleQuizTimer() {
     startQuizTimer();
   } else {
     stopQuizTimer();
-    if (!activeRemediation && currentQuizMeta.sessionMode === 'timed_exam') {
-      currentQuizMeta.sessionMode = 'deferred_exam';
-      currentQuizMeta.mode = 'exam';
+    const shouldStayLocked = quizTimedFeedbackLocked || (activeRemediation && activeRemediation.mode === 'verify');
+    if (shouldStayLocked) {
+      quizTimedFeedbackLocked = true;
+      instantFeedbackMode = false;
+      if (!activeRemediation && currentQuizMeta.sessionMode === 'timed_exam') {
+        currentQuizMeta.sessionMode = 'deferred_exam';
+        currentQuizMeta.mode = 'exam';
+      }
+      showQuizSessionNotice('🔒 يبقى التصحيح الفوري مقفلاً لأنك بدأت الإجابة في امتحان مؤقت، ويُفتح فقط بعد التسليم أو بدء اختبار جديد.', 'warn');
+    } else {
+      quizTimedFeedbackLocked = false;
+      if (!activeRemediation) {
+        currentQuizMeta.sessionMode = 'free_practice';
+        currentQuizMeta.mode = 'instant';
+        instantFeedbackMode = true;
+      }
+      showQuizSessionNotice('');
     }
-    showQuizSessionNotice('');
   }
+  updateQuizSubtitleChip();
   syncQuizModeControlsUI();
 }
 
@@ -3398,6 +3618,165 @@ function getActiveDiagnosticsCurrId() {
   return 3;
 }
 
+function restoreSingleQuestionDOM(q, ans, rec) {
+  const qType = q.qType || 'mcq';
+  const correctTarget = (q.correct !== undefined) ? q.correct : q.answer;
+  const revealed = Boolean(rec && rec.solutionRevealed);
+
+  if (qType === 'visual' && rec && rec.mediaLoadFailed) {
+    document.getElementById(`visual-img-${q.id}`)?.classList.add('hidden');
+    document.getElementById(`visual-err-${q.id}`)?.classList.remove('hidden');
+  }
+  if (qType === 'map_pin' && rec && rec.mediaLoadFailed) {
+    document.getElementById(`mappin-stage-${q.id}`)?.classList.add('hidden');
+    document.getElementById(`mappin-err-${q.id}`)?.classList.remove('hidden');
+  }
+
+  if (qType === 'fill') {
+    const inp = document.getElementById(`fill-input-${q.id}`);
+    const msg = document.getElementById(`fill-msg-${q.id}`);
+    const cmp = document.getElementById(`fill-compare-${q.id}`);
+    if (ans && typeof ans === 'object' && ans.type === 'fill' && inp) {
+      inp.value = ans.value || '';
+      if (revealed) {
+        const latestOk = Boolean(rec.finalAttempt ? rec.finalAttempt.isCorrect : rec.firstAttempt?.isCorrect);
+        inp.classList.add(latestOk ? 'is-ok' : 'is-err');
+        if (msg) {
+          if (rec.status === 'corrected_after_reveal') {
+            msg.textContent = `↺ تم التصحيح بعد كشف الحل (لا يُحتسب نجاحاً من المحاولة الأولى) — إجابتك الحالية: ${ans.value || ''}`;
+            msg.className = 'quiz-widget-msg is-warn';
+          } else {
+            msg.textContent = latestOk ? `✔ أحسنت! الإجابة صحيحة: ${rec.modelAnswer}` : `✖ إجابة غير مطابقة — الإجابة الصحيحة: «${rec.modelAnswer}»`;
+            msg.className = `quiz-widget-msg ${latestOk ? 'is-ok' : 'is-err'}`;
+          }
+        }
+        if (cmp) {
+          cmp.classList.remove('hidden');
+          cmp.innerHTML = `<div><strong>إجابتك:</strong> ${escapeHtml(ans.value || '')}</div><div><strong>الإجابة النموذجية:</strong> ${escapeHtml(rec.modelAnswer)}</div>`;
+        }
+      }
+    } else if (typeof ans === 'number') {
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${q.id}-${idx}`);
+        if (!btn) return;
+        btn.classList.toggle('selected', idx === ans);
+        if (revealed) {
+          if (idx === correctTarget) btn.classList.add('correct');
+          else if (idx === ans && ans !== correctTarget) btn.classList.add('wrong');
+        }
+      });
+    }
+  } else if (qType === 'match' && Array.isArray(q.pairs)) {
+    const box = document.getElementById(`match-box-${q.id}`);
+    if (box && ans && typeof ans === 'object' && ans.type === 'match' && Array.isArray(ans.values)) {
+      const sels = Array.from(box.querySelectorAll('.quiz-match-select'));
+      sels.forEach((sel, idx) => {
+        sel.value = ans.values[idx] || '';
+        if (revealed) {
+          const row = sel.closest('.quiz-match-row');
+          const rowOk = sel.value === q.pairs[idx][1];
+          row?.classList.remove('is-ok', 'is-err');
+          row?.classList.add(rowOk ? 'is-ok' : 'is-err');
+          const note = row?.querySelector(`[data-row-note="${idx}"]`);
+          if (note) {
+            note.classList.toggle('hidden', rowOk);
+            note.textContent = rowOk ? '' : `الصواب: ${q.pairs[idx][1]}`;
+          }
+        }
+      });
+    }
+  } else if (qType === 'order' && Array.isArray(q.sequence)) {
+    const list = document.getElementById(`order-list-${q.id}`);
+    const cmp = document.getElementById(`order-compare-${q.id}`);
+    if (list && revealed) {
+      const indices = getOrderListIndices(list);
+      const texts = getOrderListTexts(list);
+      Array.from(list.querySelectorAll('.quiz-order-item')).forEach((li, pos) => {
+        li.classList.remove('is-ok', 'is-err');
+        li.classList.add(indices[pos] === pos ? 'is-ok' : 'is-err');
+      });
+      if (cmp) {
+        cmp.classList.remove('hidden');
+        cmp.innerHTML = `<div><strong>ترتيبك:</strong> ${escapeHtml(texts.join(' ← '))}</div><div><strong>الترتيب النموذجي:</strong> ${escapeHtml(q.sequence.join(' ← '))}</div>`;
+      }
+    }
+  } else if (qType === 'map_pin' && Array.isArray(q.pins)) {
+    const chosenLbl = (ans && typeof ans === 'object' && ans.type === 'map_pin')
+      ? ans.label
+      : (typeof ans === 'number' && Array.isArray(q.options)
+        ? (q.pins.find((p) => String(q.options[ans] || '').includes(`«${p.label}»`))?.label || '')
+        : '');
+    const matchedIdx = (ans && typeof ans === 'object' && ans.type === 'map_pin')
+      ? (Number.isInteger(ans.optIdx) ? ans.optIdx : q.options.findIndex((opt) => opt.includes(`«${chosenLbl}»`)))
+      : (typeof ans === 'number' ? ans : -1);
+    const isCorrectPin = chosenLbl === q.correctPinLabel;
+    document.querySelectorAll(`#mappin-box-${q.id} .quiz-mappin-dot`).forEach((d) => {
+      d.classList.remove('is-selected', 'is-ok', 'is-err');
+      if (chosenLbl && d.dataset.pinLabel === chosenLbl) d.classList.add('is-selected');
+      if (revealed) {
+        if (d.dataset.pinLabel === q.correctPinLabel) d.classList.add('is-ok');
+        else if (chosenLbl && d.dataset.pinLabel === chosenLbl && !isCorrectPin) d.classList.add('is-err');
+      }
+    });
+    q.options.forEach((_, idx) => {
+      const optBtn = document.getElementById(`opt-${q.id}-${idx}`);
+      if (!optBtn) return;
+      optBtn.classList.remove('selected', 'correct', 'wrong');
+      if (idx === matchedIdx) optBtn.classList.add('selected');
+      if (revealed) {
+        if (idx === correctTarget) optBtn.classList.add('correct');
+        else if (idx === matchedIdx && !isCorrectPin) optBtn.classList.add('wrong');
+      }
+    });
+    if (revealed && chosenLbl) {
+      const cmp = document.getElementById(`mappin-compare-${q.id}`);
+      if (cmp) {
+        cmp.classList.remove('hidden');
+        cmp.innerHTML = `<div><strong>اختيارك:</strong> الموقع «${escapeHtml(chosenLbl)}»</div><div><strong>الموقع الصحيح:</strong> الموقع «${escapeHtml(q.correctPinLabel || '')}»</div>`;
+      }
+    }
+  } else if (typeof ans === 'number') {
+    q.options.forEach((_, idx) => {
+      const optBtn = document.getElementById(`opt-${q.id}-${idx}`);
+      if (!optBtn) return;
+      optBtn.classList.remove('selected', 'correct', 'wrong');
+      if (idx === ans) optBtn.classList.add('selected');
+      if (revealed) {
+        if (idx === correctTarget) optBtn.classList.add('correct');
+        else if (idx === ans && ans !== correctTarget) optBtn.classList.add('wrong');
+      }
+    });
+  }
+
+  if (revealed) {
+    if (qType === 'visual' && q.alt) {
+      const imgEl = document.getElementById(`visual-img-${q.id}`);
+      if (imgEl) imgEl.alt = q.alt;
+    }
+    const exp = document.getElementById(`explanation-${q.id}`);
+    if (exp) {
+      exp.classList.remove('hidden');
+      if (rec.status === 'technical_error') {
+        exp.style.background = '#f8fafc';
+        exp.style.borderColor = '#cbd5e1';
+      } else if (rec.status === 'first_attempt_correct') {
+        exp.style.background = 'var(--success-light)';
+        exp.style.borderColor = '#86efac';
+      } else if (rec.status === 'corrected_after_reveal') {
+        exp.style.background = '#fffbeb';
+        exp.style.borderColor = '#fcd34d';
+      } else {
+        exp.style.background = '#fef2f2';
+        exp.style.borderColor = '#fca5a5';
+      }
+    }
+    updateRevealedJumpAndBadge(q.id, rec);
+  } else if (ans !== undefined && ans !== null) {
+    const lbl = rec && rec.status === 'incomplete' ? 'غير مكتمل' : 'تم الحفظ';
+    updateNeutralJumpAndBadge(q.id, true, lbl);
+  }
+}
+
 function returnFromRemediationToOriginalQuiz() {
   if (!lastNormalQuizSnapshot) {
     activeRemediation = null;
@@ -3409,21 +3788,28 @@ function returnFromRemediationToOriginalQuiz() {
   setupQuizData(snap.questions, snap.meta.title, snap.meta.subjectName, snap.meta.currId, snap.meta.chapterId, {
     ...snap.meta,
     timerSeconds: snap.timerSeconds,
-    restoreSettings: snap.settings, resume: true, practiceOrigin: snap.practiceOrigin
+    restoreSettings: snap.settings,
+    resume: true,
+    practiceOrigin: snap.practiceOrigin,
+    orderLayouts: snap.orderLayouts,
+    restoreResponseState: snap.responseState,
+    restoreQuestionStartMs: snap.questionStartMs,
+    restoreTimedLock: snap.timedLockActive
   });
-  quizTimerSecondsRemaining = snap.remaining;
-  for (const q of currentQuizQuestions) {
-    if (snap.answers[q.id] !== undefined && typeof snap.answers[q.id] === 'number') {
-      selectQuizAnswer(q.id, snap.answers[q.id]);
-    } else if (snap.answers[q.id] && typeof snap.answers[q.id] === 'object') {
-      selectedQuizAnswers[q.id] = snap.answers[q.id];
-      if (snap.answers[q.id].type === 'fill') {
-        const inp = document.getElementById(`fill-input-${q.id}`);
-        if (inp) inp.value = snap.answers[q.id].value || '';
-      }
-      updateNeutralJumpAndBadge(q.id, true, 'تم الحفظ');
-    }
+  quizTimerSecondsRemaining = Number.isFinite(snap.remaining) ? snap.remaining : currentQuizTimerDurationSeconds;
+  const display = document.getElementById('quizTimerDisplay');
+  if (display) {
+    const mins = Math.floor(quizTimerSecondsRemaining / 60);
+    const secs = quizTimerSecondsRemaining % 60;
+    display.textContent = `⏳ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
+  selectedQuizAnswers = cloneQuizData(snap.answers) || {};
+  quizLastAutoSubmitNotice = snap.lastAutoSubmitNotice || null;
+  showQuizSessionNotice(snap.sessionNoticeText || '');
+  for (const q of currentQuizQuestions) {
+    restoreSingleQuestionDOM(q, selectedQuizAnswers[q.id], quizResponseState[q.id]);
+  }
+  updateQuizProgressUI();
   if (snap.submitted) submitQuiz(true);
   document.getElementById(snap.submitted ? 'quizResultBanner' : 'quizQuestionsContainer')?.scrollIntoView();
 }
@@ -3447,8 +3833,19 @@ async function startLessonRemediationMode(key, mode) {
   }
 
   if (!activeRemediation && currentQuizQuestions.length) {
-    lastNormalQuizSnapshot = { ...captureQuizOrigin(), practiceOrigin,
-      answers: { ...selectedQuizAnswers }, submitted: quizSubmitted, remaining: quizTimerSecondsRemaining };
+    lastNormalQuizSnapshot = {
+      ...captureQuizOrigin(),
+      practiceOrigin,
+      answers: cloneQuizData(selectedQuizAnswers),
+      responseState: cloneQuizData(quizResponseState),
+      questionStartMs: { ...quizQuestionStartMs },
+      orderLayouts: captureOrderLayouts(),
+      timedLockActive: quizTimedFeedbackLocked,
+      sessionNoticeText: quizSessionNoticeText,
+      lastAutoSubmitNotice: quizLastAutoSubmitNotice,
+      submitted: quizSubmitted,
+      remaining: quizTimerSecondsRemaining
+    };
   }
 
   const useCheckBaseline = Boolean(

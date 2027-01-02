@@ -933,6 +933,8 @@ window.CurriculumLoader = (() => {
       qType: String(r.qType || 'mcq').slice(0, 20),
       question: String(r.question || '').slice(0, 220),
       studentAnswer: String(r.studentAnswer || '').slice(0, 160),
+      ...(r.firstAnswer !== undefined ? { firstAnswer: String(r.firstAnswer || '').slice(0, 160) } : {}),
+      ...(r.finalAnswer !== undefined ? { finalAnswer: String(r.finalAnswer || '').slice(0, 160) } : {}),
       modelAnswer: String(r.modelAnswer || '').slice(0, 160),
       firstAttemptCorrect: Boolean(r.firstAttemptCorrect),
       finalCorrect: Boolean(r.finalCorrect),

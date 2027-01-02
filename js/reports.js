@@ -1722,12 +1722,18 @@ window.ReportManager = (() => {
                     <tr>
                       <td colspan="7" style="background:var(--slate-50);padding:0.65rem;">
                         <div class="report-quiz-review-box" style="font-size:0.78rem;display:grid;gap:0.4rem;">
-                          ${q.responses.map((r, ri) => `
+                          ${q.responses.map((r, ri) => {
+                            const hasDistinct = r.firstAnswer !== undefined && r.finalAnswer !== undefined && String(r.firstAnswer) !== String(r.finalAnswer);
+                            const ansHtml = hasDistinct
+                              ? `<strong>المحاولة الأولى (المحتسبة):</strong> ${getEscaped(r.firstAnswer || '—')} (${r.firstAttemptCorrect ? 'صحيحة' : 'خاطئة'}) | <strong>الإجابة الأخيرة:</strong> ${getEscaped(r.finalAnswer || '—')} (${r.finalCorrect ? 'صحيحة' : 'خاطئة'}) | <strong>النموذجية:</strong> ${getEscaped(r.modelAnswer || '—')}`
+                              : `<strong>إجابتك:</strong> ${getEscaped(r.studentAnswer || '—')} | <strong>النموذجية:</strong> ${getEscaped(r.modelAnswer || '—')}`;
+                            return `
                             <div style="padding:0.45rem 0.6rem;border-radius:8px;border:1px solid var(--slate-200);background:var(--white, #fff);">
                               <div style="font-weight:800;">${ri + 1}. ${getEscaped(r.question)} <span style="font-weight:700;font-size:0.72rem;color:#475569;">(${getEscaped(statusMap[r.status] || r.status)})</span></div>
-                              <div><strong>إجابتك:</strong> ${getEscaped(r.studentAnswer || '—')} | <strong>النموذجية:</strong> ${getEscaped(r.modelAnswer || '—')}</div>
+                              <div>${ansHtml}</div>
                             </div>
-                          `).join('')}
+                          `;
+                          }).join('')}
                         </div>
                       </td>
                     </tr>
