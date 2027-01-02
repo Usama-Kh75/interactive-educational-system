@@ -1873,10 +1873,10 @@ function getExerciseGuidance(currIdOrKey, exId, qIdx) {
 }
 window.getExerciseGuidance = getExerciseGuidance;
 
-const CURRENT_VERSION = '8.14.3';
-const CURRENT_VERSION_LABEL = 'v8.14.3';
+const CURRENT_VERSION = '8.14.4';
+const CURRENT_VERSION_LABEL = 'v8.14.4';
 const CURRENT_FEATURES_VERSION = '8.14.0';
-const SYSTEM_VERSION = 'v8.14.3';
+const SYSTEM_VERSION = 'v8.14.4';
 const SYSTEM_AUTHOR = 'المهندس أسامة خليل هاشم';
 const LAST_SEEN_VERSION_KEY = 'interactive_edu_last_seen_version';
 const DISMISSED_UPDATE_KEY = 'interactive_edu_dismissed_update';
@@ -2296,7 +2296,8 @@ function isolateInlineMathHTML(htmlText) {
         i = j - 1;
       }
     }
-    if (parts.length === 0) return [seg];
+    // نقطتان علويتان واحدة فقط: التناسب «a: b = c: d» وجداول «X: … | Y: …» تبقى كتلة واحدة كي لا تنفصل القيم عن أسمائها
+    if (parts.length !== 2) return [seg];
     parts.push(seg.slice(start));
     return parts;
   }
@@ -2320,7 +2321,7 @@ function isolateInlineMathHTML(htmlText) {
           return subParts.map((sub, sIdx) => {
             const subBeforeArabic = (chunkBeforeArabic && sIdx === 0) || (chunkBeforeArabic && sIdx > 0 && /\)\s*$/.test(subParts[sIdx - 1]));
             const subAfterArabic = (chunkAfterArabic && sIdx === subParts.length - 1) || (chunkAfterArabic && sIdx < subParts.length - 1 && /^\s*\(/.test(subParts[sIdx + 1]));
-            const colonParts = splitAtTopLevelColon(sub, lineHasArabic);
+            const colonParts = splitAtTopLevelColon(sub, lineHasArabic && pipeChunks.length === 1);
             return colonParts.map((piece, cIdx) => {
               if (cIdx % 2 === 1) return piece;
               if (!piece) return piece;

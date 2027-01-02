@@ -2529,6 +2529,12 @@ function generateLocalAnswer(query, lessonId, options = {}) {
   return adaptAnswerByLevel(rawRes, level, { query, lessonId, allowExternal });
 }
 
+// «اشرح/وضّح» طلبُ درسٍ فقط إذا كان المشروح هو الدرس نفسه، لا كلمة أو قاعدة «في هذا الدرس»
+function isTutorLessonRequest(qNorm) {
+  return /(لخص|خلاصه|ملخص|اهم|يعلمنا)/.test(qNorm)
+    || /(?:اشرح|وضح|شرح)(?:\s+(?:لي|لنا|بالتفصيل|باختصار))*(?:\s+هذا)?\s+(?:ال)?درس(?![\u0621-\u064A])/.test(qNorm);
+}
+
 function _generateLocalAnswerRaw(query, lessonId) {
   const q = query.toLowerCase().trim();
   const currIdNum = Number(appData.currentCurriculumId || 0);
@@ -2698,16 +2704,16 @@ function _generateLocalAnswerRaw(query, lessonId) {
       const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
       const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
       const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
-      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن[اي]|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
+      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن(?:[اي]ن?|ت[اي]ن?)|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
       if (compoundFirst && (new RegExp('^عشر[ةه]?$').test(w2) || new RegExp(`^و${tens}$`).test(w2) || (w2 === 'و' && new RegExp(`^${tens}$`).test(w3)))) return false;
-      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|حادي|الواحد|واحد|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|حادي|الواحد|واحد|(?:ال)?اثن(?:[اي]ن?|ت[اي]ن?)|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
       const idx = ordinals.indexOf(ordinal);
       return (unit && unit.lessons && unit.lessons[idx]) ? unit.lessons[idx] : false;
     };
-    const isLessonReq = /(لخص|خلاصه|ملخص|اهم|يعلمنا|اشرح|شرح|وضح)/.test(qNorm);
+    const isLessonReq = isTutorLessonRequest(qNorm);
     const titleMatchedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)));
     const refLesson = titleMatchedLesson ? null : lessonByReference();
     if (refLesson === false) return notFound();
@@ -2780,15 +2786,15 @@ function _generateLocalAnswerRaw(query, lessonId) {
       const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
       // رقم أو ترتيب لا درس له في الوحدة (ومنه «الثاني عشر» و«الواحد والعشرين»): لا يُجاب بدرس آخر بدلاً منه
       const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
-      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن[اي]|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
+      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن(?:[اي]ن?|ت[اي]ن?)|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
       if (compoundFirst && (new RegExp('^عشر[ةه]?$').test(w2) || new RegExp(`^و${tens}$`).test(w2) || (w2 === 'و' && new RegExp(`^${tens}$`).test(w3)))) return false;
-      if (!ordinal && (digit !== null || new RegExp(`^(?:السادس|السابع|الثامن|التاسع|العاشر|الحادي|حادي|الواحد|واحد|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:السادس|السابع|الثامن|التاسع|العاشر|الحادي|حادي|الواحد|واحد|(?:ال)?اثن(?:[اي]ن?|ت[اي]ن?)|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
       return (unit ? unit.lessons : []).find((l) => normalizeArabicSearchText(l.title).startsWith(`الدرس ${ordinal}`)) || false;
     };
-    const isLessonReq = /(لخص|خلاصه|ملخص|اهم|يعلمنا|اشرح|شرح|وضح)/.test(qNorm);
+    const isLessonReq = isTutorLessonRequest(qNorm);
     const titleMatchedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)));
     const refLesson = titleMatchedLesson ? null : lessonByReference();
     if (refLesson === false) return notFound();
@@ -2846,16 +2852,16 @@ function _generateLocalAnswerRaw(query, lessonId) {
       const digit = /^[0-9٠-٩]+$/.test(word) ? Number(word.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) : null;
       const ordinal = digit !== null ? ordinals[digit - 1] : ordinals.find((o) => o === word);
       const tens = '(?:ال)?(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)';
-      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن[اي]|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
+      const compoundFirst = Boolean(ordinal) || /^(?:ال)?(?:حادي|واحد|احد|اثن(?:[اي]ن?|ت[اي]ن?)|ثلاث[ةه]?|اربع[ةه]?|خمس[ةه]?|ست[ةه]?|سبع[ةه]?|ثماني?[ةه]?|تسع[ةه]?)$/.test(word);
       if (compoundFirst && (new RegExp('^عشر[ةه]?$').test(w2) || new RegExp(`^و${tens}$`).test(w2) || (w2 === 'و' && new RegExp(`^${tens}$`).test(w3)))) return false;
-      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|حادي|الواحد|واحد|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
+      if (!ordinal && (digit !== null || new RegExp(`^(?:العاشر|الحادي|حادي|الواحد|واحد|(?:ال)?اثن(?:[اي]ن?|ت[اي]ن?)|الاخير|السابق|التالي|القادم|${tens})$`).test(word))) return false;
       const isCurrent = (l) => Number(l.id) === Number(lessonId);
       if (!ordinal) return lessons.find(isCurrent) || null;
       const unit = chapters.find((ch) => (ch.lessons || []).some(isCurrent));
       const idx = ordinals.indexOf(ordinal);
       return (unit && unit.lessons && unit.lessons[idx]) ? unit.lessons[idx] : false;
     };
-    const isLessonReq = /(لخص|خلاصه|ملخص|اهم|يعلمنا|اشرح|شرح|وضح)/.test(qNorm);
+    const isLessonReq = isTutorLessonRequest(qNorm);
     const titleMatchedLesson = lessons.find((l) => qNorm.includes(normalizeArabicSearchText(l.title)));
     const refLesson = titleMatchedLesson ? null : lessonByReference();
     if (refLesson === false) return notFound();
