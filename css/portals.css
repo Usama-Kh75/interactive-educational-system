@@ -2346,7 +2346,12 @@
   box-shadow: 0 10px 20px -12px rgba(15, 23, 42, 0.25);
 }
 
-.portal-wave-card:focus-visible,
+.portal-wave-card:focus-visible {
+  outline: 3px solid var(--wave-accent, var(--primary));
+  outline-offset: 2px;
+}
+
+/* قاعدة مستقلة: متصفح لا يعرف :has يُسقط قائمة المحددات كلها */
 .portal-wave-library-card:has(.portal-wave-card-primary:focus-visible) {
   outline: 3px solid var(--wave-accent, var(--primary));
   outline-offset: 2px;
